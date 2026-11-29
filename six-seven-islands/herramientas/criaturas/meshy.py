@@ -13,6 +13,10 @@
 # --solo limita a esos números (si no, todas las que falten). --dificiles usa Meshy 7.1 (30
 # créditos) en vez de Smart Topology con la textura de la imagen (15): para pelo, membranas o
 # formas con mucho detalle (prompts-meshy.md, «Meshy 7 para las difíciles»).
+#   python3 herramientas/criaturas/meshy.py --carpeta conceptos/fantasmas --dificiles "Fantasma 1,Fantasma 2"
+# --carpeta: otra carpeta (relativa al proyecto), con imágenes de cualquier nombre que no sean
+# criaturas (los fantasmas de la evolución Espectral, 2026-11-29); --solo y --dificiles, por el
+# principio del nombre.
 import argparse
 import base64
 import json
@@ -50,9 +54,19 @@ def bajar(url, destino):
         f.write(resp.read())
 
 
-def pendientes(solo):
-    """Las imágenes «PokN. Nombre» sin su .glb, por número."""
+def pendientes(solo, carpeta=''):
+    """Las imágenes «PokN. Nombre» sin su .glb, por número; o, con otra carpeta, todas las suyas sin
+    .glb, por «carpeta/nombre»."""
     res = {}
+    if carpeta:
+        dentro = os.path.join(RAIZ, carpeta)
+        for nombre in sorted(os.listdir(dentro)):
+            base, ext = os.path.splitext(nombre)
+            if ext.lower() not in TIPOS or (solo and not any(base.startswith(x) for x in solo)):
+                continue
+            if not os.path.exists(os.path.join(dentro, base + '.glb')):
+                res[f'{carpeta}/{base}'] = (base, os.path.join(dentro, nombre))
+        return res
     for nombre in sorted(os.listdir(CARPETA)):
         m = re.match(r'^Pok(\d+)\. (.+)\.(png|jpe?g|webp)$', nombre, re.I)
         if not m:
@@ -72,17 +86,24 @@ def main():
     ap.add_argument('--solo', default='')
     ap.add_argument('--dificiles', default='')
     ap.add_argument('--vistas', default='')
+    ap.add_argument('--carpeta', default='')
     a = ap.parse_args()
     saldo = pedir('GET', '/balance')['balance']
     print(f'Saldo de Meshy: {saldo} créditos.')
     if a.saldo:
         return
-    solo = {int(x) for x in a.solo.split(',') if x}
-    dificiles = {int(x) for x in a.dificiles.split(',') if x}
+    leer = (lambda x: x.strip()) if a.carpeta else int
+    solo = {leer(x) for x in a.solo.split(',') if x.strip()}
+    dificiles = {leer(x) for x in a.dificiles.split(',') if x.strip()}
     tareas = json.load(open(TAREAS)) if os.path.exists(TAREAS) else {}
-    lista = pendientes(solo)
-    coste = sum(COSTE['dificil' if n in dificiles else 'normal'] for n in lista if str(n) not in tareas)
-    print(f'Por hacer: {", ".join(f"Pok{n}" for n in lista) or "ninguna"}. Coste nuevo: unos {coste} créditos.')
+    lista = pendientes(solo, a.carpeta)
+    carpeta_de = {n: (os.path.join(RAIZ, a.carpeta) if a.carpeta else CARPETA) for n in lista}
+    def es_dificil(n):
+        return any(lista[n][0].startswith(d) for d in dificiles) if a.carpeta else n in dificiles
+    def rotulo(n):
+        return lista[n][0] if a.carpeta else f'Pok{n}'
+    coste = sum(COSTE['dificil' if es_dificil(n) else 'normal'] for n in lista if str(n) not in tareas)
+    print(f'Por hacer: {", ".join(rotulo(n) for n in lista) or "ninguna"}. Coste nuevo: unos {coste} créditos.')
     if coste > saldo:
         sys.exit('No hay saldo suficiente.')
     # Crea las tareas que falten (las ya creadas se retoman, sin volver a pagar). Si Meshy rechaza una
@@ -93,16 +114,16 @@ def main():
             continue
         ext = os.path.splitext(ruta)[1].lower()
         uri = f'data:{TIPOS[ext]};base64,' + base64.b64encode(open(ruta, 'rb').read()).decode()
-        cuerpo = {'image_url': uri, **(DIFICIL if n in dificiles else NORMAL)}
+        cuerpo = {'image_url': uri, **(DIFICIL if es_dificil(n) else NORMAL)}
         try:
             id_tarea = pedir('POST', '/image-to-3d', cuerpo)['result']
         except urllib.error.HTTPError as e:
             motivo = e.read().decode(errors='replace')[:300]
-            print(f'Pok{n}: Meshy no crea la tarea ({e.code}): {motivo}. No se crean más; se bajan las ya pagadas.')
+            print(f'{rotulo(n)}: Meshy no crea la tarea ({e.code}): {motivo}. No se crean más; se bajan las ya pagadas.')
             break
-        tareas[str(n)] = {'id': id_tarea, 'base': base, 'modo': 'dificil' if n in dificiles else 'normal'}
+        tareas[str(n)] = {'id': id_tarea, 'base': base, 'modo': 'dificil' if es_dificil(n) else 'normal'}
         json.dump(tareas, open(TAREAS, 'w'), indent=1, ensure_ascii=False)
-        print(f'Pok{n}: tarea creada ({tareas[str(n)]["modo"]}).')
+        print(f'{rotulo(n)}: tarea creada ({tareas[str(n)]["modo"]}).')
     # Espera y descarga.
     for n in lista:
         if str(n) not in tareas:
@@ -112,16 +133,16 @@ def main():
             d = pedir('GET', f'/image-to-3d/{t["id"]}')
             if d['status'] in ('SUCCEEDED', 'FAILED', 'CANCELED', 'EXPIRED'):
                 break
-            print(f'Pok{n}: {d["status"]} {d.get("progress", 0)} %', flush=True)
+            print(f'{rotulo(n)}: {d["status"]} {d.get("progress", 0)} %', flush=True)
             time.sleep(15)
         if d['status'] != 'SUCCEEDED':
-            print(f'Pok{n}: {d["status"]} ({d.get("task_error", {}).get("message", "")}).')
+            print(f'{rotulo(n)}: {d["status"]} ({d.get("task_error", {}).get("message", "")}).')
             continue
-        bajar(d['model_urls']['glb'], os.path.join(CARPETA, t['base'] + '.glb'))
+        bajar(d['model_urls']['glb'], os.path.join(carpeta_de[n], t['base'] + '.glb'))
         if a.vistas and d.get('thumbnail_url'):
             os.makedirs(a.vistas, exist_ok=True)
-            bajar(d['thumbnail_url'], os.path.join(a.vistas, f'Pok{n}.png'))
-        print(f'Pok{n}: hecho, {t["base"]}.glb')
+            bajar(d['thumbnail_url'], os.path.join(a.vistas, f'{rotulo(n)}.png'))
+        print(f'{rotulo(n)}: hecho, {t["base"]}.glb')
     print(f'Saldo al terminar: {pedir("GET", "/balance")["balance"]} créditos.')
 
 

@@ -27,5 +27,7 @@ Enlace de subida: https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main
 
 ## Recibidos
 
-- `Fondos Ev Infernal` (2026-11-28, por el chat): 1375 × 768. Vale para probar; el definitivo, a 1920
-  × 1080 o más.
+- 2026-11-29: los 12 de combate (y los 2 de Lanzarote, iguales a los que ya había), ya en el juego, y
+  los 17 de evolución. Todos a unos 1376 × 768.
+- `Fondos Ev Infernal` es el mismo archivo que llegó por el chat el 2026-11-28 (byte a byte): si
+  había uno nuevo, no se subió.

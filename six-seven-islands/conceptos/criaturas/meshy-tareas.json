@@ -128,5 +128,40 @@
   "id": "01a21de8-9b43-76ec-b871-067661808672",
   "base": "Pok75. Petrowstal",
   "modo": "dificil"
+ },
+ "78": {
+  "id": "01a224b6-4a8f-7740-b70e-f7482dd16ea4",
+  "base": "Pok78. Ampert",
+  "modo": "normal"
+ },
+ "79": {
+  "id": "01a224b6-4fd1-77d1-9384-513aca247f6c",
+  "base": "Pok79. Plasmon",
+  "modo": "normal"
+ },
+ "80": {
+  "id": "01a224b6-530a-767b-a147-848d4677785b",
+  "base": "Pok80. Nageel",
+  "modo": "normal"
+ },
+ "81": {
+  "id": "01a224b6-564a-70d6-ae59-9321b8239794",
+  "base": "Pok81. Levarok",
+  "modo": "normal"
+ },
+ "conceptos/fantasmas/Fantasma 1. Jirones": {
+  "id": "01a224b7-1e67-77f9-97fd-3ffe34b43ba3",
+  "base": "Fantasma 1. Jirones",
+  "modo": "dificil"
+ },
+ "conceptos/fantasmas/Fantasma 2. Cola": {
+  "id": "01a224b7-24fb-7261-a23b-c4f42c6ec40d",
+  "base": "Fantasma 2. Cola",
+  "modo": "dificil"
+ },
+ "conceptos/fantasmas/Fantasma 3. Sabana": {
+  "id": "01a224b7-29cb-7115-b97c-86057dd4956c",
+  "base": "Fantasma 3. Sabana",
+  "modo": "normal"
  }
 }
