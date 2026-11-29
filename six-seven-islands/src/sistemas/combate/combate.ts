@@ -513,6 +513,8 @@ export class Combate implements Subsistema {
         (DATOS.especies[c.especie]?.evoluciona ?? []).map(async (ev) => {
           const modelo = MODELO_DE[ev.a];
           if (!modelo) return;
+          // Si puede evolucionar en este combate, su fondo de evolución, ya pedido.
+          if (c.nivel + 1 >= ev.nivel) void this.cargarFondo(`evolucion-${DATOS.especies[ev.a]?.tipos[0] ?? 'comun'}`);
           const alto = TAMANO[0] * escalaPorAltura(DATOS.especies[ev.a]?.altura);
           this.figurasEvolucion.set(`${c.uid}>${ev.a}`, { figura: await figuraCriatura(modelo, 'color', alto), alto });
         }),
@@ -563,6 +565,8 @@ export class Combate implements Subsistema {
         this.altos.set(uid, alto);
         this.figuras.set(uid, await figuraCriatura(MODELO_DE[c.especie] ?? MODELO_DE['inicial-roca'], 'color', alto));
         const altoNueva = TAMANO[0] * escalaPorAltura(DATOS.especies[a]?.altura);
+        // Fuera de combate la escena empieza ya: su fondo de evolución, cargado antes.
+        await this.cargarFondo(`evolucion-${DATOS.especies[a]?.tipos[0] ?? 'comun'}`);
         this.figurasEvolucion.set(`${uid}>${a}`, { figura: await figuraCriatura(MODELO_DE[a] ?? MODELO_DE['inicial-roca'], 'color', altoNueva), alto: altoNueva });
       }),
     );
