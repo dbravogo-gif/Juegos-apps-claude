@@ -15,7 +15,7 @@
 // para no comprar sin querer al venir pulsando E desde el diálogo. Todo con el teclado: flechas
 // para elegir, A (o E, Enter, Espacio) para confirmar y X (o Z, Esc) para volver.
 
-import { curarDelTodo, nombreDe, objetoUtil, usarObjeto } from '../../core/criatura';
+import { crearCriatura, curarDelTodo, nombreDe, objetoUtil, usarObjeto } from '../../core/criatura';
 import { calcularEstadisticas, vidaMaxima } from '../../core/estadisticas';
 import { exportarCodigo, importarCodigo } from '../../core/guardado';
 import { enVenta } from '../../core/economia';
@@ -233,6 +233,13 @@ export class Menu implements Subsistema {
   /** Modo desarrollador: la especie elegida para añadir y la página de la lista. */
   private devEspecie = '';
   private devPagina = 0;
+  /**
+   * La criatura de muestra de la Caja de criaturas del modo desarrollador (autor, 2026-11-29: ver
+   * cualquiera, con sus datos y su 3D, sin tener que dártela): con ella, Datos y la vitrina la
+   * enseñan a ella en vez de una del equipo. `cajaIndice`, su sitio en la caja.
+   */
+  private muestra: Criatura | null = null;
+  private cajaIndice = 0;
   private eleccion = 0;
   /** La criatura con la que se está haciendo algo (Datos, Mover, Objeto), por su sitio en el equipo. */
   private elegida = 0;
@@ -303,6 +310,33 @@ export class Menu implements Subsistema {
     this.quitar.push(ctx.eventos.on('menu:abrir', abrirDesdeFuera('principal')), ctx.eventos.on('tienda:abrir', abrirDesdeFuera('tienda')));
   }
 
+  /** La criatura que enseñan Datos y la vitrina: la de muestra de la caja o una del equipo. */
+  private vista(): Criatura | undefined {
+    return this.muestra ?? this.partida.equipo[this.elegida];
+  }
+
+  /** Todas las especies en orden: primero las iniciales y después las demás por línea y forma. */
+  private caja() {
+    const clave = (id: string) => (id.startsWith('inicial-') ? `0${id}` : `1${id}`);
+    return Object.values(DATOS.especies).sort((a, b) => clave(a.id).localeCompare(clave(b.id)));
+  }
+
+  /** Abre los datos de la especie que ocupa ese sitio de la caja, a nivel 50 para compararlas. */
+  private verEnCaja(i: number): void {
+    const e = this.caja()[i];
+    if (!e) return;
+    this.cajaIndice = i;
+    this.muestra = crearCriatura(DATOS, e.id, 50, this.ctx.rng);
+    this.abrir('datos');
+  }
+
+  private volverCaja(): void {
+    this.muestra = null;
+    this.devPagina = Math.floor(this.cajaIndice / POR_PAGINA);
+    this.abrir('dev-criatura');
+    this.mover(this.cajaIndice % POR_PAGINA);
+  }
+
   /** Vuelve a la rejilla del equipo con el cursor en esa criatura. */
   private irEquipo(i: number, nota = ''): void {
     this.vuelta.equipo = i;
@@ -321,7 +355,8 @@ export class Menu implements Subsistema {
     this.nota.textContent = '';
     // La vitrina 3D (subsistema «estudio»): junto a la ficha de Datos y, con →, a pantalla completa.
     this.raiz.classList.toggle('en-vitrina', p === 'vitrina');
-    const enEstudio = this.partida.equipo[this.elegida];
+    if (p !== 'datos' && p !== 'vitrina' && p !== 'dev-nivel') this.muestra = null;
+    const enEstudio = this.vista();
     if ((p === 'datos' || p === 'vitrina') && enEstudio) this.ctx.eventos.emit('estudio:mostrar', { especie: enEstudio.especie, modo: p === 'datos' ? 'ficha' : 'grande' });
     else this.ctx.eventos.emit('estudio:cerrar', {});
     const pies: Partial<Record<Pantalla, string>> = {
@@ -398,8 +433,21 @@ export class Menu implements Subsistema {
         break;
       }
       case 'datos':
-        this.titulo.textContent = 'Datos';
-        this.opciones = [{ texto: 'Volver', activa: true, elegir: () => this.irEquipo(this.elegida) }];
+        this.titulo.textContent = this.muestra ? `Caja de criaturas (${this.cajaIndice + 1} de ${this.caja().length})` : 'Datos';
+        this.opciones = this.muestra
+          ? [
+              {
+                texto: 'Añadir al equipo',
+                detalle: equipo.length >= 6 ? 'El equipo está lleno: quita antes la última.' : 'Al nivel que elijas.',
+                activa: equipo.length < 6,
+                elegir: () => {
+                  this.devEspecie = this.muestra!.especie;
+                  this.abrir('dev-nivel');
+                },
+              },
+              { texto: 'Volver a la caja', activa: true, elegir: () => this.volverCaja() },
+            ]
+          : [{ texto: 'Volver', activa: true, elegir: () => this.irEquipo(this.elegida) }];
         break;
       case 'vitrina':
         this.titulo.textContent = '';
@@ -501,16 +549,15 @@ export class Menu implements Subsistema {
         break;
       case 'desarrollador': {
         this.titulo.textContent = 'Desarrollador';
-        const lleno = equipo.length >= 6;
         this.opciones = [
           { texto: 'Viajar a una zona', detalle: `Las zonas de ${this.partida.datos.nombre}.`, activa: true, elegir: () => this.abrir('dev-zona') },
           { texto: 'Viajar a otra isla', detalle: 'En barco, como con el marinero.', activa: true, elegir: () => this.abrir('dev-isla') },
           {
-            texto: 'Añadir una criatura',
-            detalle: lleno ? 'El equipo está lleno: quita antes la última.' : 'Cualquier especie, al nivel que elijas.',
-            activa: !lleno,
+            texto: 'Caja de criaturas',
+            detalle: 'Todas, en orden: sus datos y su 3D, y añadirlas al equipo si quieres.',
+            activa: true,
             elegir: () => {
-              this.devPagina = 0;
+              this.devPagina = Math.floor(this.cajaIndice / POR_PAGINA);
               this.abrir('dev-criatura');
             },
           },
@@ -597,21 +644,16 @@ export class Menu implements Subsistema {
         ];
         break;
       case 'dev-criatura': {
-        // Primero las iniciales y después las del autor.
-        const orden = (id: string) => (id.startsWith('inicial-') ? 0 : 1);
-        const todas = Object.values(DATOS.especies).sort((a, b) => orden(a.id) - orden(b.id));
+        const todas = this.caja();
         const paginas = Math.ceil(todas.length / POR_PAGINA);
         this.devPagina = Math.min(this.devPagina, paginas - 1);
-        this.titulo.textContent = `Añadir una criatura (${this.devPagina + 1} de ${paginas})`;
+        this.titulo.textContent = `Caja de criaturas (${this.devPagina + 1} de ${paginas})`;
         this.opciones = [
-          ...todas.slice(this.devPagina * POR_PAGINA, (this.devPagina + 1) * POR_PAGINA).map((e) => ({
-            texto: e.nombre,
-            detalle: e.tipos.map((t) => TIPOS.find((x) => x.id === t)?.nombre ?? t).join(' / '),
+          ...todas.slice(this.devPagina * POR_PAGINA, (this.devPagina + 1) * POR_PAGINA).map((e, i) => ({
+            texto: `${this.devPagina * POR_PAGINA + i + 1}. ${e.nombre}`,
+            detalle: `${e.tipos.map((t) => TIPOS.find((x) => x.id === t)?.nombre ?? t).join(' / ')}. A: sus datos y su 3D.`,
             activa: true,
-            elegir: () => {
-              this.devEspecie = e.id;
-              this.abrir('dev-nivel');
-            },
+            elegir: () => this.verEnCaja(this.devPagina * POR_PAGINA + i),
           })),
           ...(this.devPagina + 1 < paginas
             ? [{ texto: 'Siguientes', activa: true, elegir: () => { this.devPagina++; this.abrir('dev-criatura'); } }]
@@ -635,7 +677,7 @@ export class Menu implements Subsistema {
               this.nota.textContent = ok ? `${especie?.nombre} (nivel ${n}) se une al equipo.` : 'El equipo está lleno.';
             },
           })),
-          { texto: 'Volver', activa: true, elegir: () => this.abrir('dev-criatura') },
+          { texto: 'Volver', activa: true, elegir: () => (this.muestra ? this.abrir('datos') : this.abrir('dev-criatura')) },
         ];
         break;
       }
@@ -781,7 +823,6 @@ export class Menu implements Subsistema {
   /** Lo de la izquierda, según la pantalla y la opción elegida. */
   private pintarDetalle(): void {
     const o = this.opciones[this.eleccion];
-    const equipo = this.partida.equipo;
     // La mochila no se rehace al subir y bajar por los objetos: solo cambia la descripción (así
     // no se repite la animación del bolsillo).
     const vista = this.pantalla === 'mochila' ? `mochila-${this.bolsillo}` : this.pantalla;
@@ -801,10 +842,10 @@ export class Menu implements Subsistema {
         if (o?.detalle) hijos.push(el('p', 'menu-ayuda', o.detalle));
         break;
       case 'datos':
-        if (equipo[this.elegida]) hijos.push(this.datos(equipo[this.elegida]));
+        if (this.vista()) hijos.push(this.datos(this.vista()!));
         break;
       case 'vitrina':
-        if (equipo[this.elegida]) hijos.push(this.cabeceraVitrina(equipo[this.elegida]));
+        if (this.vista()) hijos.push(this.cabeceraVitrina(this.vista()!));
         break;
       case 'mochila':
         hijos.push(this.bolsa(previa.startsWith('mochila') ? 'cambia' : 'entra', o));
@@ -1102,6 +1143,10 @@ export class Menu implements Subsistema {
         if (dir === 'e') {
           this.ctx.eventos.emit('sonido:tocar', { nombre: 'seleccion' });
           this.abrir('vitrina');
+        } else if (!lado && this.muestra) {
+          const n = this.caja().length;
+          this.ctx.eventos.emit('sonido:tocar', { nombre: 'seleccion' });
+          this.verEnCaja((this.cajaIndice + (dir === 's' ? 1 : -1) + n) % n);
         } else if (!lado && this.partida.equipo.length > 1) {
           const n = this.partida.equipo.length;
           this.elegida = (this.elegida + (dir === 's' ? 1 : -1) + n) % n;
@@ -1126,7 +1171,9 @@ export class Menu implements Subsistema {
         return;
       }
       const atras = ATRAS[this.pantalla];
-      if (atras === 'equipo') this.irEquipo(this.elegida);
+      if (this.pantalla === 'datos' && this.muestra) this.volverCaja();
+      else if (this.pantalla === 'dev-nivel' && this.muestra) this.abrir('datos');
+      else if (atras === 'equipo') this.irEquipo(this.elegida);
       else if (atras) this.abrir(atras);
       else this.cerrar();
       return;
