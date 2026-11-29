@@ -872,15 +872,16 @@ export function crearEscenarioEvolucion(tipo: string, semilla: number, opciones:
   grupo.add(malla);
   const sube = SUBEN.has(p.cae);
   const nacer = (q: Particula, alPrincipio: boolean) => {
-    // Sin isla, lo que sube nace detrás y a los lados (las burbujas grandes tapaban a la criatura).
-    const ang = sube && !conIsla ? Math.PI - 0.4 + r() * (Math.PI + 0.8) : r() * Math.PI * 2;
+    const ang = r() * Math.PI * 2;
     // Las que caen, alrededor de la criatura; las que suben, desde la isla.
     // Lejos del centro: lo que caía cerca cruzaba por delante de la criatura (probador, 2026-11-19).
     const rr = sube ? R_LISO - 0.1 + r() * (R - R_LISO) : conIsla ? 1.05 + Math.sqrt(r()) * 1.6 : 1.1 + Math.sqrt(r()) * 3.4;
     const alto = sube ? alturaSuelo(p, Math.cos(ang) * rr, Math.sin(ang) * rr, s) + 0.02 : 3.2 + r() * 1.4;
     q.pos.set(Math.cos(ang) * rr, alPrincipio && !sube ? alto - r() * 3.6 : alto, Math.sin(ang) * rr * 0.85);
-    // Y lo que cae por delante, apartado del centro, para no cruzar por delante de la criatura.
-    if (!conIsla && q.pos.z > 0 && Math.abs(q.pos.x) < 0.9) q.pos.x = (q.pos.x < 0 ? -1 : 1) * (0.9 + r() * 0.8);
+    // Sin isla: lo que sube, siempre detrás de la criatura (las burbujas grandes de Veneno tapaban
+    // su tripa y el Sello; probador, 2026-11-29); lo que cae por delante, apartado del centro.
+    if (!conIsla && sube && q.pos.z > -0.25) q.pos.z = -0.25 - r() * 0.5;
+    if (!conIsla && !sube && q.pos.z > 0 && Math.abs(q.pos.x) < 0.9) q.pos.x = (q.pos.x < 0 ? -1 : 1) * (0.9 + r() * 0.8);
     const lento = PLANEAN.has(p.cae);
     q.vel.set(0, sube ? 0.35 + r() * 0.45 : lento ? -(0.45 + r() * 0.25) : p.cae === 'gota' ? -4.5 : -(0.6 + r() * 0.6), 0);
     q.giro.set(r() * 6, r() * 6, r() * 6);

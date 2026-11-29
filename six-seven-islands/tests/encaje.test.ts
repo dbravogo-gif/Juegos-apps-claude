@@ -1,7 +1,7 @@
 // El encaje de las criaturas en los fondos pintados (src/sistemas/combate/encaje.ts): cada criatura
 // pisa en la pantalla el punto pintado de su fondo, con el ancho pedido, en 16:9 y en 16:10.
 import { describe, expect, it } from 'vitest';
-import { DERECHA_LIBRE_DOBLES, ENCAJES, EVOLUCIONES, RADIO_LOSA, disponer, sitioEvolucion, sitiosDobles, type Sitio } from '../src/sistemas/combate/encaje';
+import { ENCAJES, EVOLUCIONES, RADIO_LOSA, disponer, sitioEvolucion, sitiosDobles, type Sitio } from '../src/sistemas/combate/encaje';
 import { TIPOS } from '../src/data/tipos';
 
 const FOV = 30;
@@ -53,21 +53,40 @@ describe('encaje de las criaturas en los fondos', () => {
     });
   }
 
-  it('el cuadro de texto no tapa los pies de nadie, ni las fichas a las rivales del dos contra dos', () => {
-    // El cuadro de texto: 880 px centrados y su borde de arriba al 81 % en un portátil de 1280 × 800
-    // (estilo.css, .combate-caja). En Guayadeque tapaba tu criatura (2026-11-29).
-    for (const aspecto of [16 / 9, 16 / 10]) {
-      const rx = Math.min(1, aspecto / (1376 / 768));
+  it('en 1280 × 800 y 1280 × 720, nadie se sale de la pantalla ni queda bajo el cuadro de texto o una ficha', () => {
+    // La interfaz mide píxeles fijos (estilo.css): el cuadro de texto, 880 de ancho centrado y unos
+    // 150 de alto desde abajo (bottom 28); tus fichas, 270 de ancho a 32 de la derecha, la tuya a
+    // 196 de abajo y la del amigo a 322, de unos 105 de alto. En 1280 × 720 (un portátil 1080p al
+    // 150 %) todo ocupa más: ahí tapaba la plataforma de Las Palmas (probador, 2026-11-29).
+    const MEDIO_ANCHO = 0.05; // media criatura, en fracción de pantalla
+    for (const [ancho, alto] of [[1280, 800], [1280, 720]] as const) {
+      const aspecto = ancho / alto;
+      const imagen = 1376 / 768;
+      const enPantalla = (st: Sitio): [number, number] =>
+        aspecto > imagen ? [st.u, 0.5 + (st.v - 0.5) / (imagen / aspecto)] : [0.5 + (st.u - 0.5) / (aspecto / imagen), st.v];
+      const caja = { izq: (ancho - 880) / 2 / ancho, der: (ancho + 880) / 2 / ancho, arriba: (alto - 150) / alto };
+      const ficha = (abajo: number) => ({ izq: (ancho - 302) / ancho, arriba: (alto - abajo - 105) / alto, abajo: (alto - abajo) / alto });
+      const tuya = ficha(196);
+      const amigo = ficha(322);
       for (const [nombre, e] of Object.entries(ENCAJES)) {
-        for (const st of [...e.uno, ...(e.dos ?? sitiosDobles(e.uno))]) {
-          const x = 0.5 + (st.u - 0.5) / rx;
-          if (x > 0.15 && x < 0.85) expect(st.v, `${nombre} (${st.u}, ${st.v})`).toBeLessThanOrEqual(0.8);
-        }
-        // Tu ficha del 1 contra 1, abajo a la derecha (desde el 66 % de alto): la rival, por encima.
-        const rival = e.uno[1];
-        if (0.5 + (rival.u - 0.5) / rx > 0.68) expect(rival.v, `${nombre} rival junto a tu ficha`).toBeLessThanOrEqual(0.63);
         const dos = e.dos ?? sitiosDobles(e.uno);
-        for (const st of dos.slice(2)) expect(st.u, `${nombre} rival del dos contra dos`).toBeLessThanOrEqual(DERECHA_LIBRE_DOBLES);
+        const todos: [Sitio, string][] = [...e.uno.map((st, i): [Sitio, string] => [st, `uno ${i}`]), ...dos.map((st, i): [Sitio, string] => [st, `dos ${i}`])];
+        for (const [st, cual] of todos) {
+          const [x, y] = enPantalla(st);
+          const donde = `${nombre} ${cual} en ${ancho}×${alto} (${x.toFixed(2)}, ${y.toFixed(2)})`;
+          expect(x, `${donde}: se sale`).toBeGreaterThan(0.07);
+          expect(x, `${donde}: se sale`).toBeLessThan(0.93);
+          // Los pies, por encima del cuadro de texto si la criatura cae a su altura.
+          if (x + MEDIO_ANCHO > caja.izq && x - MEDIO_ANCHO < caja.der) expect(y, `${donde}: bajo el cuadro de texto`).toBeLessThan(caja.arriba - 0.02);
+        }
+        // La rival del 1 contra 1, entera por encima de tu ficha si llega a su altura.
+        const [rx, ry] = enPantalla(e.uno[1]);
+        if (rx + MEDIO_ANCHO > tuya.izq) expect(ry, `${nombre} rival junto a tu ficha en ${ancho}×${alto}`).toBeLessThan(tuya.arriba);
+        // En el dos contra dos, las rivales a la izquierda de tus dos fichas (la del amigo va más arriba).
+        for (const st of dos.slice(2)) {
+          const [x, y] = enPantalla(st);
+          if (y > amigo.arriba - 0.25) expect(x + MEDIO_ANCHO, `${nombre} rival del dos contra dos en ${ancho}×${alto}`).toBeLessThan(tuya.izq);
+        }
       }
     }
   });

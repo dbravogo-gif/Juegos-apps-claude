@@ -339,7 +339,10 @@ export class Combate implements Subsistema {
       this.tipoEvolucion = tipoEvolucion ?? null;
       // Ganchos de prueba: un fondo de cualquier isla y, con dos salvajes, el dos contra dos.
       this.fondoForzado = fondo ?? null;
-      const op = dobles && salvajes.length >= 2 ? { formato: 2 as const, aliado: [structuredClone(this.partida.equipo[0]!)], activosRival: [0, 1], nombreAliado: 'Tu amigo' } : {};
+      // La del amigo, una copia de tu primera con otro uid: con el mismo, las figuras (por uid) se
+      // pisaban y solo se veían tres criaturas (probador, 2026-11-29).
+      const copia = { ...structuredClone(this.partida.equipo[0]!), uid: `${this.partida.equipo[0]?.uid ?? 'amigo'}-amigo` };
+      const op = dobles && salvajes.length >= 2 ? { formato: 2 as const, aliado: [copia], activosRival: [0, 1], nombreAliado: 'Tu amigo' } : {};
       void (fondo ? this.cargarFondo(fondo) : Promise.resolve()).then(() => this.empezar(salvajes as Criatura[], null, op));
     });
   }
@@ -2205,8 +2208,10 @@ async function fantasmas(nuevos: { dispose(): void }[]): Promise<{ grupo: Group;
       raiz.position.set(x, altura + Math.sin(t * 1.3 + fase) * 0.12, z);
       // Mira hacia donde va (los de Meshy miran a +z), con un leve balanceo.
       raiz.rotation.set(0, Math.atan2(-Math.sin(a) * vel, Math.cos(a) * vel * 0.75), Math.sin(t * 0.9 + fase) * 0.12);
-      // Aparece poco a poco, late despacio y, delante de la criatura, casi se borra.
-      const delante = z > 0.2 && Math.abs(x) < 1.1 ? 0.25 : 1;
+      // Aparece poco a poco, late despacio y, al pasar por delante de la criatura, se va borrando
+      // (sin saltos: de golpe, parpadeaba).
+      const cerca = Math.min(1, Math.max(0, (1.4 - Math.abs(x)) / 0.6)) * Math.min(1, Math.max(0, (z - 0.05) / 0.4));
+      const delante = 1 - 0.78 * cerca;
       const opacidad = Math.min(1, t / 1.5) * (0.45 + 0.3 * Math.sin(t * 0.7 + fase * 1.7)) * delante;
       for (const m of materiales) m.opacity = opacidad;
     });

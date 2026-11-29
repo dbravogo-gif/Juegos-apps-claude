@@ -285,8 +285,9 @@ Cada fondo de combate lleva su encaje (`sistemas/combate/encaje.ts`): el horizon
 criatura en la imagen, con su ancho, para 1 contra 1 y 2 contra 2. `disponer` calcula con eso la
 cámara (la inclinación sale del horizonte), el sitio 3D (el rayo de la cámara hasta el suelo) y la
 escala de cada criatura, con el tamaño real de la pantalla: pisan su sitio pintado en 16:9 y en 16:10.
-Sin encaje (Lanzarote, las salas de los gimnasios sin fondo), la cámara y los sitios de siempre. Las
-pruebas (`tests/encaje.test.ts`) vigilan que nada tape a las criaturas.
+Sin encaje (Lanzarote, las salas de los gimnasios sin fondo), la cámara, los sitios y las losas de
+siempre; con él, sin losas y con una sombra suave. Las pruebas (`tests/encaje.test.ts`) vigilan, con
+las medidas en píxeles de la interfaz, que nada tape a las criaturas en 1280 × 800 y 1280 × 720.
 
 ## Islas y viajes
 
