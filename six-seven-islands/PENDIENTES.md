@@ -136,6 +136,12 @@ Lista viva (2026-11-13). Lo de arriba son decisiones; esto es trabajo suyo:
   (lo que parece de prototipo).
 - **Pasar la escena de recibir la inicial** (D8): la abrazas o le acercas la mano para que la
   huela.
+- **Aprobar el plan de ataques** (`PLAN-ATAQUES.md`, 2026-11-29) y sus cuatro preguntas: cuántos,
+  nombres, MT y mecánicas nuevas.
+- **Repintar fondos** (autor, 2026-11-29: «ya te haré los fondos de nuevo, recuérdamelo de vez en
+  cuando»): Guayadeque y Cumbres; el terrero y la evolución de Lucha (sin carteles ni escudos);
+  la evolución de Aire (sin «Whirlwind») y la de Roca (sin rótulos); volver a subir el de Infernal.
+  Y decidir si los cinco casi fotográficos de Gran Canaria pasan a dibujo.
 - **Un sonido de referencia** (2026-11-28): los de rango no le gustan del todo, «demasiado retro,
   poco currados». Manda uno de referencia y se rehacen desde ahí.
 - **Probar los fondos nuevos** (2026-11-29), puntuando de 1 a 5:
@@ -158,8 +164,7 @@ Lista viva (2026-11-13). Lo de arriba son decisiones; esto es trabajo suyo:
   mete en el juego (`prompts-meshy.md`, «El flujo con la API»). Hechas Pok50 a Pok75 (2026-11-27) y
   Pok78-81 (2026-11-29, en La Isleta y Agaete).
   Camwee se queda con dos jorobas (autor). Pendiente:
-  - **Ataques eléctricos:** no hay ninguno; Ampert y Plasmon (Eléctricos) aprenden comunes y de Agua.
-    ¿Se crean dos o tres (uno flojo, uno medio y uno fuerte)?
+  - **Ataques eléctricos:** van en el plan de ataques (`PLAN-ATAQUES.md`).
   - **Los nombres de Pok50 a Pok54** (la lisa de duna y el conejo de jable): en el juego salen con el
     apodo, porque sus imágenes llegaron por el chat sin nombre.
   - **Subir las imágenes a `conceptos/criaturas/meshy/`**, no a `conceptos/criaturas/`. La clave de
@@ -194,12 +199,9 @@ Lista viva (2026-11-13). Lo de arriba son decisiones; esto es trabajo suyo:
 - **Tenerife (`ISLA-4.md`):** recorrido decidido por el autor el 2026-11-26, en dos ramas desde
   Santa Cruz (norte y, en la guagua 111, el sur hasta el Teide). Falta que dé la salida para
   construirla.
-- **Fondos de combate** (2026-11-22): los 8 de la lista «para pintar ya» de
-  `src/assets/fondos/LEEME.md` (Fuerteventura y Gran Canaria, uno por paisaje), subidos con su
-  nombre a esa carpeta.
-- **Criaturas de Gran Canaria con Meshy, las primeras** (2026-11-22): el gimnasio Eléctrico y
-  La Isleta no tienen ni una Eléctrica. Por orden: Pok107–108 Voltéro y Raigón, Pok78–79
-  Tembladera, Pok82–83 Chispa de cable y Pok86 Farito (`PLAN-CRIATURAS.md`).
+- **Criaturas Eléctricas de Gran Canaria** (2026-11-22): ya están Ampert y Plasmon (Pok78-79).
+  Faltan, por orden, Pok107-108 Voltéro y Raigón, Pok82-83 Chispa de cable y Pok86 Farito
+  (`PLAN-CRIATURAS.md`): sus imágenes.
 - **Puntuar de 1 a 5** lo último publicado (2026-11-19 a 25):
   - la vitrina 3D: «funciona bien» (autor, 2026-11-25);
   - Gran Canaria entera: el barco desde Morro Jable, Las Palmas, La Isleta, el gimnasio
@@ -207,7 +209,6 @@ Lista viva (2026-11-13). Lo de arriba son decisiones; esto es trabajo suyo:
     cumbres, el Roque Nublo (el comandante y el segundo amigo, que llega solo), Tejeda, el pinar
     de Tamadaba, Agaete y el terrero con el dos contra dos final (si es justo de dificultad);
   - la evolución con la bola de luz, sin silueta, y con el almendrado sin ver la arena;
-  - la evolución nueva, con la isla de su tipo (sube una criatura con el modo desarrollador);
   - el combate: qué hace cada ataque, tipos bajo el nombre y el cursor en el último ataque;
   - las teclas A, Z y X (WASD ya no anda);
   - el gimnasio de Roca: puerta doble, sin las dos compuertas y la de la palanca visible;
@@ -223,5 +224,3 @@ Lista viva (2026-11-13). Lo de arriba son decisiones; esto es trabajo suyo:
   descargan, a su carpeta: combates normales (`combate`), combates importantes (`importante`) y
   ciudades (`lugares`). Enlaces en `src/assets/musica/LEEME.md`.
 - Medir los FPS en los ordenadores del autor y de sus amigos.
-- Prueba de Meshy: pagar Pro el primer mes (~10 $), y descargar y subir `planta-2.glb`
-  (`prompts-meshy.md`). Puede cambiar según el punto 5.
