@@ -182,6 +182,9 @@ interface Paso {
   empezar?: () => void;
   /** t de 0 a 1 a lo largo del paso. */
   animar?: (t: number) => void;
+  /** Si se dice, el paso no acaba hasta que devuelva true (o pasen `maximo` segundos). */
+  listo?: () => boolean;
+  maximo?: number;
 }
 
 interface Luchador {
@@ -516,8 +519,9 @@ export class Combate implements Subsistema {
         (DATOS.especies[c.especie]?.evoluciona ?? []).map(async (ev) => {
           const modelo = MODELO_DE[ev.a];
           if (!modelo) return;
-          // Si puede evolucionar en este combate, su fondo de evolución, ya pedido.
-          if (c.nivel + 1 >= ev.nivel) void this.cargarFondo(`evolucion-${DATOS.especies[ev.a]?.tipos[0] ?? 'comun'}`);
+          // Si puede evolucionar en este combate, su fondo de evolución, ya pedido (el de la escena
+          // elegida, en «Probar evolución»).
+          if (c.nivel + 1 >= ev.nivel) void this.cargarFondo(`evolucion-${this.tipoEvolucion ?? DATOS.especies[ev.a]?.tipos[0] ?? 'comun'}`);
           const alto = TAMANO[0] * escalaPorAltura(DATOS.especies[ev.a]?.altura);
           this.figurasEvolucion.set(`${c.uid}>${ev.a}`, { figura: await figuraCriatura(modelo, 'color', alto), alto });
         }),
@@ -1326,7 +1330,8 @@ export class Combate implements Subsistema {
       this.tPaso += dt;
       const t = Math.min(1, this.tPaso / this.paso.duracion);
       this.paso.animar?.(t);
-      if (t >= 1) {
+      const esperando = this.paso.listo && !this.paso.listo() && this.tPaso < (this.paso.maximo ?? 4);
+      if (t >= 1 && !esperando) {
         for (const l of this.luchadores) if (l && l.escala > 0) l.extra.set(0, 0, 0);
         this.paso = null;
       }
@@ -1796,6 +1801,9 @@ export class Combate implements Subsistema {
     const respirar = (f: Group) => f.scale.set(k, k * (1 + Math.sin(this.reloj * 2.4) * 0.025), k);
     const fichas = () => this.fichas.map((f) => f.nombre.parentElement!);
     const cancelada = () => this.evolucion?.cancelada ?? false;
+    // El fondo pintado puede tardar en llegar por la red: se le espera un poco antes de empezar
+    // (en la web publicada salía la isla de siempre porque no daba tiempo; autor, 2026-11-29).
+    this.encolar({ duracion: 0.05, saltable: false, maximo: 4, listo: () => this.fondos.has(`evolucion-${tipoEscena}`) || !URL_FONDOS.has(`evolucion-${tipoEscena}`) });
     this.encolar({
       texto: `¡El Sello reacciona a ${nombre}! (X: pararlo)`,
       sonido: 'salida',

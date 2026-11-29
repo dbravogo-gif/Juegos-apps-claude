@@ -130,14 +130,21 @@ propuesta de Claude y qué frena mientras siga abierto.
 
 ## Tareas del autor que no son decisiones
 
+Aprobado por el autor el 2026-11-29 y pendiente de Claude, en este orden: los ataques (`PLAN-ATAQUES.md`),
+la agarrada de lucha canaria antes de los combates del terrero (Gran Canaria aprobada), Tenerife por
+fases con sus dos ramas (`ISLA-4.md`, ya tiene la salida) y D7, D5, D8 (miniaturas) y D4 (tiendas;
+las MT, solo en una tienda especial de Santa Cruz).
+
 Lista viva (2026-11-13). Lo de arriba son decisiones; esto es trabajo suyo:
 
 - **Contestado el 2026-11-26:** las decisiones D1 a D8 y T1 a T3 (`RESUMEN-ISLAS.md`). Queda D9
   (lo que parece de prototipo).
 - **Pasar la escena de recibir la inicial** (D8): la abrazas o le acercas la mano para que la
   huela.
-- **Aprobar el plan de ataques** (`PLAN-ATAQUES.md`, 2026-11-29) y sus cuatro preguntas: cuántos,
-  nombres, MT y mecánicas nuevas.
+- **Elegir las mecánicas nuevas de los ataques** (`PLAN-ATAQUES.md`, «Mecánicas nuevas: ideas»).
+  El plan está aprobado (2026-11-29).
+- **Pasar los nombres de Pok50 a Pok54** cuando los tenga (autor, 2026-11-29: «ya te pasaré el
+  nombre»).
 - **Repintar fondos** (autor, 2026-11-29: «ya te haré los fondos de nuevo, recuérdamelo de vez en
   cuando»): Guayadeque y Cumbres; el terrero y la evolución de Lucha (sin carteles ni escudos);
   la evolución de Aire (sin «Whirlwind») y la de Roca (sin rótulos); volver a subir el de Infernal.
@@ -176,9 +183,6 @@ Lista viva (2026-11-13). Lo de arriba son decisiones; esto es trabajo suyo:
   imágenes de concepto (las hace gratis con ChatGPT o Gemini); los fondos los pinta él; la música
   la sube él.
 
-- **Gran Canaria (`ISLA-3.md`):** aprobar el recorrido y los niveles, y decir si se suma la
-  agarrada de lucha canaria antes de los combates del terrero.
-- **Quinta inicial (Tierra):** sus estadísticas, su lámina y su GLB, y su nombre.
 - **Criaturas con Meshy (`PLAN-CRIATURAS.md`, 2026-11-16):**
   - repasar el plan: las ideas de aspecto que no le gusten, los segundos tipos y las zonas de
     Tenerife, La Gomera, La Palma y El Hierro;
@@ -196,9 +200,6 @@ Lista viva (2026-11-13). Lo de arriba son decisiones; esto es trabajo suyo:
 - **Amigos:** sus fotos y GLB de Meshy para las personas jugables, y sus 2 o 3 poses para los
   retratos de diálogo.
 - **Dani con `Idle`** en el GLB (opcional).
-- **Tenerife (`ISLA-4.md`):** recorrido decidido por el autor el 2026-11-26, en dos ramas desde
-  Santa Cruz (norte y, en la guagua 111, el sur hasta el Teide). Falta que dé la salida para
-  construirla.
 - **Criaturas Eléctricas de Gran Canaria** (2026-11-22): ya están Ampert y Plasmon (Pok78-79).
   Faltan, por orden, Pok107-108 Voltéro y Raigón, Pok82-83 Chispa de cable y Pok86 Farito
   (`PLAN-CRIATURAS.md`): sus imágenes.

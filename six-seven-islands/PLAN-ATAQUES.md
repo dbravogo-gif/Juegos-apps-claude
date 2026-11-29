@@ -1,7 +1,14 @@
 # Plan de ataques (propuesta para aprobar)
 
-2026-11-29. **Estado: propuesta.** No se ha construido nada; espera el sí del autor y las cuatro
-preguntas del final.
+2026-11-29. **Estado: aprobado por el autor el 2026-11-29**, con sus respuestas (al final). Falta que
+elija las mecánicas nuevas.
+
+**Respuestas del autor:**
+
+1. **Unos 150.** No todos tienen por qué llevar efecto, como el Lanzallamas del género.
+2. **Los nombres los propone Claude** y van en el Excel de criaturas, en una hoja «Ataques».
+3. **MT, sí**, pero solo en tiendas especiales: en Santa Cruz, un centro comercial como El Meridiano.
+4. **Mecánicas nuevas:** que Claude proponga ideas explicadas (sección «Mecánicas nuevas: ideas»).
 
 ## Qué se pide y para qué
 
@@ -75,14 +82,18 @@ Como comparación, Pokémon rojo y azul tenía 165 ataques para 151 criaturas; a
 
 | Escalón | Potencia | Precisión | PP | Cuántos | Efecto añadido | Se aprende hacia |
 | --- | --- | --- | --- | --- | --- | --- |
-| I · Inicio | 40 | 100 | 35 | 1 (físico o mágico, según el tipo) | ninguno o 10 % | 1 a 9 |
+| I · Inicio | 40 | 100 | 35 | 1 (físico o mágico, según el tipo) | ninguno | 1 a 9 |
 | II · Bajo | 55-60 | 100 | 25 | 2 (uno físico y uno mágico) | 10-30 %, el de su tipo | 9 a 20 |
 | III · Medio | 70-75 | 100 | 20 | 1 | 20-30 % | 20 a 32 |
-| IV · Fuerte | 85-90 | 100 | 15 | 2 (físico y mágico) | 10 % | 30 a 42 |
+| IV · Fuerte | 85-90 | 100 | 15 | 2 (físico y mágico) | uno sin efecto; el otro, 10 % | 30 a 42 |
 | V · Máximo | 110-120 | 80 | 5 | 1 | o bien 100 de precisión y baja una estadística propia | 40 a 50 |
 
 Así, cada tipo tiene ataques físicos y mágicos en los escalones que más se usan. Una criatura de
 Magia alta no se queda con ataques de Fuerza, y al revés.
+
+**No todos llevan efecto** (autor). En el género, un tercio de los de daño no tiene ninguno y los
+más usados, como el Lanzallamas, a menudo tampoco. Aquí, más o menos la mitad: los de inicio y uno
+de cada pareja del escalón IV, sin efecto, más fiables; los demás, con el efecto de su tipo.
 
 ### PP y precisión
 
@@ -127,6 +138,36 @@ La ceguera y la cólera, cada una en cuatro tipos: no las tiene todo el mundo.
 - **Cura:** dos objetos en las tiendas, la Tila (cólera) y el Colirio (ceguera); los nombres, a
   falta de los tuyos. El refugio lo cura todo.
 - **La ceguera** se va al cambiar de criatura y al acabar el combate.
+
+## Mecánicas nuevas: ideas
+
+El núcleo no las tiene. Cada una, con lo que aporta y lo que cuesta; el autor elige.
+
+1. **Daño de rebote.** Un ataque muy fuerte (110-120) hace que quien lo usa pierda un tercio del daño
+   que causa. Es el contrapeso natural de los máximos: pegas mucho, pero te cuesta vida. *Coste:*
+   bajo (es lo contrario de drenar). **Recomendado.**
+2. **Varios golpes.** De 2 a 5 golpes flojos (de 15 a 25 cada uno) en un mismo turno; cada golpe
+   puede ser crítico. Da variedad y es bueno contra quien sube su Escudo. *Coste:* bajo. **Recomendado.**
+3. **Clima de combate.** Ataques que cambian el tiempo durante 5 turnos:
+   - lluvia: Agua +50 %, Infernal −50 %;
+   - sol: al revés;
+   - tormenta de arena: daña un poco cada turno a quien no sea Tierra, Roca o Acero;
+   - granizo: lo mismo para quien no sea Hielo.
+
+   Encaja con los efectos de campo de los fondos, que ya llueven, nievan o levantan arena: se vería
+   en el combate. Ya existe el campo de los gimnasios (arena y viento), así que es ampliarlo.
+   *Coste:* medio. **Recomendado.**
+4. **Cargar.** Un turno se prepara (excava, vuela, se sumerge) y no le pueden dar, y al siguiente
+   golpea fuerte. Da táctica, pero alarga los combates y pide animaciones. *Coste:* medio-alto.
+5. **Congelación.** Un estado alterado de Hielo: no puede actuar hasta que se descongela, con un
+   20 % de probabilidad cada turno. En el género frustra mucho; aquí Hielo ya baja la Celeridad.
+   *Coste:* bajo. No lo recomiendo.
+6. **Desquite.** Más daño si te han golpeado antes en el turno, o si el rival tiene un estado
+   alterado (va bien con la cólera y la ceguera). *Coste:* bajo.
+7. **Recarga.** Tras el ataque máximo, pierde el turno siguiente: otra contrapartida, en vez de
+   fallar más. *Coste:* bajo. Mejor una sola contrapartida: el rebote (1).
+
+**Mi propuesta:** 1, 2 y 3; quizá 6 más adelante.
 
 ## Fase 2: qué aprende cada forma y a qué nivel
 
@@ -206,7 +247,7 @@ Aplicado a los nuestros:
    entrar cada una, con `juego.py`.
 5. **Equilibrio** con el simulador, y probador. Coste medio.
 
-## Preguntas para el autor
+## Preguntas para el autor (contestadas: ver arriba)
 
 1. **¿Cuántos ataques?** (a) Unos 150 (recomendado); (b) unos 110, más justo; (c) unos 200.
 2. **¿Los nombres?** (a) Los propongo yo, en español y con toques canarios donde encajen, y tú los
