@@ -124,6 +124,14 @@ export const ESPECIES_CRIATURAS: readonly Especie[] = [
   { id: 'c052-2', nombre: 'Polisilla', tipos: ['veneno', 'agua'], base: base(111, 83, 68, 92, 82, 39), expBase: 140, ratioCaptura: 90, aprende: [{ nivel: 1, movimiento: 'savia-toxica' }, { nivel: 1, movimiento: 'remojon' }, { nivel: 1, movimiento: 'ola-de-cresta' }, { nivel: 1, movimiento: 'mirada-fija' }], altura: 1.2, descripcion: '' },
   // Pok75: Lunatone (Q3, AE).
   { id: 'c082', nombre: 'Petrowstal', tipos: ['roca', 'mental'], base: base(90, 55, 65, 95, 85, 70), expBase: 140, ratioCaptura: 90, aprende: [{ nivel: 1, movimiento: 'topetazo' }, { nivel: 1, movimiento: 'caparazon' }, { nivel: 5, movimiento: 'rodada-de-piedra' }, { nivel: 8, movimiento: 'polvo-de-picon' }], altura: 1.0, descripcion: '' },
+  // Pok78: Psyduck (Q2, AE).
+  { id: 'c067-1', nombre: 'Ampert', tipos: ['electrico'], base: base(50, 52, 48, 65, 50, 55), expBase: 75, ratioCaptura: 150, aprende: [{ nivel: 1, movimiento: 'topetazo' }, { nivel: 1, movimiento: 'mirada-fija' }, { nivel: 7, movimiento: 'barrito' }, { nivel: 12, movimiento: 'caparazon' }], evoluciona: [{ a: 'c067-2', nivel: 24 }], altura: 0.5, descripcion: '' },
+  // Pok79: Golduck (Q4, AE).
+  { id: 'c067-2', nombre: 'Plasmon', tipos: ['electrico', 'agua'], base: base(80, 82, 78, 95, 80, 85), expBase: 170, ratioCaptura: 60, aprende: [{ nivel: 1, movimiento: 'remojon' }, { nivel: 1, movimiento: 'ola-de-cresta' }, { nivel: 1, movimiento: 'topetazo' }, { nivel: 1, movimiento: 'barrito' }], altura: 1.6, descripcion: '' },
+  // Pok80: Magikarp (Q1, TF).
+  { id: 'c041-1', nombre: 'Nageel', tipos: ['agua'], base: base(20, 10, 55, 15, 20, 80), expBase: 55, ratioCaptura: 200, aprende: [{ nivel: 1, movimiento: 'topetazo' }, { nivel: 1, movimiento: 'mirada-fija' }, { nivel: 10, movimiento: 'chapoteo' }], evoluciona: [{ a: 'c041-2', nivel: 20 }], altura: 0.4, descripcion: '' },
+  // Pok81: Gyarados (Q4, AF).
+  { id: 'c041-2', nombre: 'Levarok', tipos: ['agua'], base: base(95, 125, 79, 60, 100, 81), expBase: 170, ratioCaptura: 60, aprende: [{ nivel: 1, movimiento: 'remojon' }, { nivel: 1, movimiento: 'ola-de-cresta' }, { nivel: 1, movimiento: 'topetazo' }, { nivel: 1, movimiento: 'barrito' }], altura: 4.0, descripcion: '' },
   // Pok131: Cranidos (Q2, AF).
   { id: 'c062-1', nombre: 'Ishiro', tipos: ['roca'], base: base(67, 125, 40, 30, 30, 58), expBase: 75, ratioCaptura: 150, aprende: [{ nivel: 1, movimiento: 'topetazo' }, { nivel: 1, movimiento: 'mirada-fija' }, { nivel: 7, movimiento: 'rodada-de-piedra' }], evoluciona: [{ a: 'c062-2', nivel: 30 }], altura: 0.9, descripcion: '' },
   // Pok132: Rampardos (Q4, AF).
@@ -187,6 +195,10 @@ export const MODELO_CRIATURA: Readonly<Record<string, string>> = {
   'c052-1': 'criaturas/052-1.glb',
   'c052-2': 'criaturas/052-2.glb',
   'c082': 'criaturas/082.glb',
+  'c067-1': 'criaturas/067-1.glb',
+  'c067-2': 'criaturas/067-2.glb',
+  'c041-1': 'criaturas/041-1.glb',
+  'c041-2': 'criaturas/041-2.glb',
   'c062-1': 'criaturas/062-1.glb',
   'c062-2': 'criaturas/062-2.glb',
 };

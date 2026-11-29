@@ -270,7 +270,24 @@ y `?semilla=n`. Mientras exista la vitrina de F04: `?vista=combate|todas|explora
   y 3.ª llevan estadísticas provisionales: las de la 1.ª por 1,3 y por 1,7.
 - **La que te sigue** es tu inicial tal como esté: si evoluciona, sale su forma nueva.
 - **Para probarla:** `poner({ anadir: [{ especie, nivel, casiSube: true }] })` la deja a un punto de
-  subir. Después, `salvaje(...)` y ganar.
+  subir. Después, `salvaje(...)` y ganar. O `probarEvolucion(tipo)`, que la prepara con la escena de
+  ese tipo.
+- **Fondos pintados (2026-11-29):** el tipo de la forma nueva elige `evolucion-<tipo>.webp`
+  (`src/assets/fondos/`), que se pide al encolar la escena. Con él, la criatura y el Sello van sobre
+  su plataforma pintada (`EVOLUCIONES` y `sitioEvolucion` en `encaje.ts`, con la cámara de su
+  horizonte) y del escenario de su tipo solo queda lo que cae (`sinIsla`). Si no ha llegado, la isla
+  de siempre sobre el blanco roto. En la Espectral, los tres fantasmas del autor
+  (`public/modelos/fantasmas/`) rondan a la criatura.
+
+## Combate: los fondos pintados
+
+Cada fondo de combate lleva su encaje (`sistemas/combate/encaje.ts`): el horizonte y dónde pisa cada
+criatura en la imagen, con su ancho, para 1 contra 1 y 2 contra 2. `disponer` calcula con eso la
+cámara (la inclinación sale del horizonte), el sitio 3D (el rayo de la cámara hasta el suelo) y la
+escala de cada criatura, con el tamaño real de la pantalla: pisan su sitio pintado en 16:9 y en 16:10.
+Sin encaje (Lanzarote, las salas de los gimnasios sin fondo), la cámara, los sitios y las losas de
+siempre; con él, sin losas y con una sombra suave. Las pruebas (`tests/encaje.test.ts`) vigilan, con
+las medidas en píxeles de la interfaz, que nada tape a las criaturas en 1280 × 800 y 1280 × 720.
 
 ## Islas y viajes
 

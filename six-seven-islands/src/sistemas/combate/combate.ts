@@ -45,7 +45,8 @@ import { gruposContra } from '../../core/tipos';
 import type { TipoInicial } from '../../data/pueblos';
 import { MaterialDiorama } from '../../arte/material';
 import { figuraCriatura } from '../../arte/criaturas3d';
-import { crearEscenarioEvolucion } from './escenario-evolucion';
+import { crearEscenarioEvolucion, type EscenarioEvolucion } from './escenario-evolucion';
+import { cargarModelo, rutaModelo } from '../../arte/modelos';
 import { escalaPorAltura } from '../../arte/escala-criaturas';
 import { CUBOS, RADIO_CUBO, figuraCubo, girarCubo } from '../../arte/cubos';
 import { SALA_INICIAL } from '../../data/interiores-isla1';
@@ -58,7 +59,7 @@ import type { Entrada } from '../entrada/entrada';
 import type { Partida } from '../partida/partida';
 import type { Render } from '../render/render';
 import { sonidoDe, type NombreEfecto } from '../sonido/sonido';
-import { ENCAJES, RADIO_LOSA, disponer, sitiosDobles, type Encaje } from './encaje';
+import { ENCAJES, RADIO_LOSA, disponer, sitioEvolucion, sitiosDobles, type Encaje, type Sitio } from './encaje';
 
 const DATOS = DATOS_COMBATE_PRUEBA;
 /** La arena, lejos de la isla y de los interiores. */
@@ -252,6 +253,11 @@ export class Combate implements Subsistema {
   private encaje: Encaje | null = null;
   /** La cámara, los sitios y las escalas que salen del encaje, para la pantalla de ahora. */
   private disp: { camara: Vector3; mira: Vector3; sitios: Vector3[]; escalas: number[] } | null = null;
+  /** En la evolución con fondo pintado (encaje.ts, EVOLUCIONES): su encaje y lo que sale de él. */
+  private encajeEvolucion: { horizonte: number; sitio: Sitio } | null = null;
+  private dispEvolucion: { camara: Vector3; mira: Vector3; sitio: Vector3; escala: number } | null = null;
+  /** El grupo de la evolución en curso, para recolocarlo si cambia el tamaño de la ventana. */
+  private grupoEvolucion: Group | null = null;
   /** Las sombras suaves bajo las criaturas, en los fondos sin plataforma de jable. */
   private sombras: Mesh[] = [];
   /** Lo que la evolución apaga de la arena (las plataformas): se vuelve a encender al abrirla otra vez. */
@@ -333,7 +339,10 @@ export class Combate implements Subsistema {
       this.tipoEvolucion = tipoEvolucion ?? null;
       // Ganchos de prueba: un fondo de cualquier isla y, con dos salvajes, el dos contra dos.
       this.fondoForzado = fondo ?? null;
-      const op = dobles && salvajes.length >= 2 ? { formato: 2 as const, aliado: [structuredClone(this.partida.equipo[0]!)], activosRival: [0, 1], nombreAliado: 'Tu amigo' } : {};
+      // La del amigo, una copia de tu primera con otro uid: con el mismo, las figuras (por uid) se
+      // pisaban y solo se veían tres criaturas (probador, 2026-11-29).
+      const copia = { ...structuredClone(this.partida.equipo[0]!), uid: `${this.partida.equipo[0]?.uid ?? 'amigo'}-amigo` };
+      const op = dobles && salvajes.length >= 2 ? { formato: 2 as const, aliado: [copia], activosRival: [0, 1], nombreAliado: 'Tu amigo' } : {};
       void (fondo ? this.cargarFondo(fondo) : Promise.resolve()).then(() => this.empezar(salvajes as Criatura[], null, op));
     });
   }
@@ -507,6 +516,8 @@ export class Combate implements Subsistema {
         (DATOS.especies[c.especie]?.evoluciona ?? []).map(async (ev) => {
           const modelo = MODELO_DE[ev.a];
           if (!modelo) return;
+          // Si puede evolucionar en este combate, su fondo de evolución, ya pedido.
+          if (c.nivel + 1 >= ev.nivel) void this.cargarFondo(`evolucion-${DATOS.especies[ev.a]?.tipos[0] ?? 'comun'}`);
           const alto = TAMANO[0] * escalaPorAltura(DATOS.especies[ev.a]?.altura);
           this.figurasEvolucion.set(`${c.uid}>${ev.a}`, { figura: await figuraCriatura(modelo, 'color', alto), alto });
         }),
@@ -557,6 +568,8 @@ export class Combate implements Subsistema {
         this.altos.set(uid, alto);
         this.figuras.set(uid, await figuraCriatura(MODELO_DE[c.especie] ?? MODELO_DE['inicial-roca'], 'color', alto));
         const altoNueva = TAMANO[0] * escalaPorAltura(DATOS.especies[a]?.altura);
+        // Fuera de combate la escena empieza ya: su fondo de evolución, cargado antes.
+        await this.cargarFondo(`evolucion-${DATOS.especies[a]?.tipos[0] ?? 'comun'}`);
         this.figurasEvolucion.set(`${uid}>${a}`, { figura: await figuraCriatura(MODELO_DE[a] ?? MODELO_DE['inicial-roca'], 'color', altoNueva), alto: altoNueva });
       }),
     );
@@ -640,6 +653,9 @@ export class Combate implements Subsistema {
       escena.background = (propio && this.fondos.get(propio)) || (enGimnasio && this.salaDeGimnasio(e.dentro!)) || this.fondos.get(enGimnasio ? 'combate-gimnasio' : 'combate-exterior') || this.fondoProvisional;
       escena.fog = null;
       this.escenaEvolucion = false;
+      this.encajeEvolucion = null;
+      this.dispEvolucion = null;
+      this.grupoEvolucion = null;
       const nombreFondo = [...this.fondos].find(([, t]) => t === escena.background)?.[0];
       this.encaje = (nombreFondo && ENCAJES[nombreFondo]) || null;
       this.ajustarFondo();
@@ -657,6 +673,9 @@ export class Combate implements Subsistema {
       this.guardado = null;
       this.escenaEvolucion = false;
       this.fondoForzado = null;
+      this.encajeEvolucion = null;
+      this.dispEvolucion = null;
+      this.grupoEvolucion = null;
     }
   }
 
@@ -686,6 +705,16 @@ export class Combate implements Subsistema {
    * como siempre.
    */
   private disponerArena(imagen: number): void {
+    if (this.escenaEvolucion && this.encajeEvolucion) {
+      const { horizonte, sitio } = this.encajeEvolucion;
+      const d = disponer([sitio], horizonte, window.innerWidth / window.innerHeight, imagen, (this.ctx.camara as { fov?: number }).fov ?? 30, [CENTRO_EVOLUCION.x, CENTRO_EVOLUCION.z]);
+      const p = d.sitios[0]!;
+      this.dispEvolucion = { camara: new Vector3(...d.camara), mira: new Vector3(...d.mira), sitio: new Vector3(p.x, 0, p.z), escala: p.escala };
+      this.grupoEvolucion?.position.copy(this.dispEvolucion.sitio);
+      this.grupoEvolucion?.scale.setScalar(this.dispEvolucion.escala);
+      return;
+    }
+    this.dispEvolucion = null;
     const e = this.encaje;
     const losas = this.plataformas.filter((pl) => pl.userData.formato === this.formato);
     for (const pl of this.plataformas) pl.visible = pl.userData.formato === this.formato && (e?.losas ?? true);
@@ -717,6 +746,12 @@ export class Combate implements Subsistema {
 
   private colocarCamara(): void {
     const c = this.ctx.camara;
+    const ev = this.escenaEvolucion ? this.dispEvolucion : null;
+    if (ev) {
+      c.position.copy(ARENA).add(ev.camara);
+      c.lookAt(ARENA.clone().add(ev.mira));
+      return;
+    }
     if (this.disp && !this.escenaEvolucion) {
       c.position.copy(ARENA).add(this.disp.camara);
       c.lookAt(ARENA.clone().add(this.disp.mira));
@@ -1654,17 +1689,45 @@ export class Combate implements Subsistema {
     geoLineas.setAttribute('position', new Float32BufferAttribute(puntos, 3));
     const geoOnda = new RingGeometry(0.85, 1, 72);
     nuevos.push(anillo, disco, esfera, mota, geoLineas, geoOnda);
-    // La isla de su tipo y lo que cae alrededor (escenario-evolucion.ts; autor, 2026-11-19).
+    // El fondo pintado de su tipo (autor, 2026-11-29: «Fondos Ev <tipo>»), que se pide ya para que
+    // esté al empezar la escena; si no ha llegado, la isla de su tipo (escenario-evolucion.ts).
+    const tipoEscena = this.tipoEvolucion ?? especieNueva.tipos[0];
+    void this.cargarFondo(`evolucion-${tipoEscena}`);
     const semilla = [...`${uid}>${a}`].reduce((h, letra) => (Math.imul(h, 31) + letra.charCodeAt(0)) >>> 0, 7);
-    const escenario = crearEscenarioEvolucion(this.tipoEvolucion ?? especieNueva.tipos[0], semilla, {
-      sonar: (n) => this.ctx.eventos.emit('sonido:tocar', { nombre: n }),
-      fondo: (c) => {
-        // Solo mientras se ve la evolución: al volver a la arena, el fondo es el suyo.
-        if (this.evolucion) this.ctx.escena.background = c ?? FONDO_EVOLUCION;
-      },
-    });
-    nuevos.push(escenario);
-    const caer = (tiempo: number) => escenario.animar(tiempo);
+    let escenario: EscenarioEvolucion | null = null;
+    /** Al empezar la escena: con el fondo pintado, la criatura en su plataforma y solo lo que cae. */
+    const montarEscenario = () => {
+      const pintado = this.fondos.get(`evolucion-${tipoEscena}`);
+      this.encajeEvolucion = pintado ? sitioEvolucion(tipoEscena) : null;
+      if (!this.encajeEvolucion) this.dispEvolucion = null;
+      escenario = crearEscenarioEvolucion(tipoEscena, semilla, {
+        sonar: (n) => this.ctx.eventos.emit('sonido:tocar', { nombre: n }),
+        fondo: (c) => {
+          // Solo mientras se ve la evolución: al volver a la arena, el fondo es el suyo.
+          if (this.evolucion && !this.encajeEvolucion) this.ctx.escena.background = c ?? FONDO_EVOLUCION;
+        },
+        sinIsla: !!this.encajeEvolucion,
+      });
+      nuevos.push(escenario);
+      grupo.add(escenario.grupo);
+      this.ctx.escena.background = (this.encajeEvolucion && pintado) || FONDO_EVOLUCION;
+      this.grupoEvolucion = grupo;
+      // ajustarFondo recoloca el grupo en la plataforma y a su escala (disponerArena).
+      if (this.encajeEvolucion) this.ajustarFondo();
+      if (this.encajeEvolucion && tipoEscena === 'espectral') {
+        void fantasmas(nuevos).then((f) => {
+          if (!this.escenaEvolucion) return;
+          grupo.add(f.grupo);
+          rondar = f.animar;
+        });
+      }
+    };
+    // En la Espectral, los fantasmas del autor (Meshy, 2026-11-29) rondan a la criatura.
+    let rondar: ((tiempo: number) => void) | null = null;
+    const caer = (tiempo: number) => {
+      escenario?.animar(tiempo);
+      rondar?.(tiempo);
+    };
     const suelo = new Mesh(disco, matSuelo);
     suelo.rotation.x = -Math.PI / 2;
     suelo.position.y = 0.01;
@@ -1694,7 +1757,7 @@ export class Combate implements Subsistema {
     onda.position.y = 0.04;
     onda.visible = false;
     grupo.add(onda);
-    grupo.add(escenario.grupo, suelo, sello, destello);
+    grupo.add(suelo, sello, destello);
     const bola = new Mesh(esfera, matBola);
     bola.visible = false;
     let bolaFinal = 1;
@@ -1745,13 +1808,13 @@ export class Combate implements Subsistema {
         for (const l of this.luchadores) l?.raiz.removeFromParent();
         this.luchadores = [null, null, null, null];
         for (const f of fichas()) f.style.visibility = 'hidden';
-        this.ctx.escena.background = FONDO_EVOLUCION;
         for (const o of this.arena.children) {
           if (o.visible) {
             o.visible = false;
             this.apagadasEvolucion.push(o);
           }
         }
+        montarEscenario();
         vieja.position.set(0, 0, 0);
         vieja.rotation.y = 0.35;
         vieja.scale.setScalar(k);
@@ -2091,4 +2154,67 @@ function fondoDeSala(color: number): Texture {
   const t = new CanvasTexture(lienzo);
   t.colorSpace = SRGBColorSpace;
   return t;
+}
+
+/**
+ * Los tres fantasmas del autor (public/modelos/fantasmas, de Meshy; 2026-11-29) para la evolución
+ * Espectral: sin luz propia y algo transparentes, dan vueltas alrededor de la criatura a distintas
+ * alturas y velocidades, flotan, miran hacia donde van y se desvanecen y vuelven. Al pasar por
+ * delante de la criatura casi desaparecen, para no taparla. `nuevos` recoge lo que hay que soltar.
+ */
+async function fantasmas(nuevos: { dispose(): void }[]): Promise<{ grupo: Group; animar: (t: number) => void }> {
+  const grupo = new Group();
+  // Radio, altura, velocidad (rad/s; negativa, al revés), tamaño y fase de cada uno.
+  const rondas: [number, number, number, number, number][] = [
+    [2.3, 1.25, 0.32, 1.35, 0],
+    [1.8, 0.95, -0.42, 1.1, 2.1],
+    [2.7, 0.7, 0.24, 0.85, 4.2],
+  ];
+  const figuras = await Promise.all(
+    rondas.map(async ([, , , tamano], i) => {
+      const gltf = await cargarModelo(rutaModelo(`fantasmas/fantasma-${i + 1}.glb`));
+      const copia = gltf.scene.clone(true);
+      const materiales: MeshBasicNodeMaterial[] = [];
+      copia.traverse((o: Object3D) => {
+        const malla = o as Mesh;
+        if (!malla.isMesh) return;
+        const viejo = (Array.isArray(malla.material) ? malla.material[0] : malla.material) as Material & { map?: Texture | null };
+        const m = new MeshBasicNodeMaterial({ map: viejo.map ?? null, transparent: true, opacity: 0, depthWrite: false });
+        m.toneMapped = false;
+        materiales.push(m);
+        nuevos.push(m);
+        malla.material = m;
+      });
+      const caja = new Box3().setFromObject(copia);
+      const alto = caja.getSize(new Vector3()).y || 1;
+      copia.scale.setScalar(tamano / alto);
+      copia.position.y = -caja.getCenter(new Vector3()).y * (tamano / alto);
+      const raiz = new Group();
+      raiz.add(copia);
+      grupo.add(raiz);
+      return { raiz, materiales };
+    }),
+  );
+  // `reloj` es el del combate: se cuenta desde que aparecen.
+  let inicio: number | null = null;
+  const animar = (reloj: number) => {
+    inicio ??= reloj;
+    const t = reloj - inicio;
+    figuras.forEach(({ raiz, materiales }, i) => {
+      const [radio, altura, vel, , fase] = rondas[i]!;
+      const a = fase + t * vel;
+      const x = Math.cos(a) * radio;
+      const z = Math.sin(a) * radio * 0.75;
+      raiz.position.set(x, altura + Math.sin(t * 1.3 + fase) * 0.12, z);
+      // Mira hacia donde va (los de Meshy miran a +z), con un leve balanceo.
+      raiz.rotation.set(0, Math.atan2(-Math.sin(a) * vel, Math.cos(a) * vel * 0.75), Math.sin(t * 0.9 + fase) * 0.12);
+      // Aparece poco a poco, late despacio y, al pasar por delante de la criatura, se va borrando
+      // (sin saltos: de golpe, parpadeaba).
+      const cerca = Math.min(1, Math.max(0, (1.4 - Math.abs(x)) / 0.6)) * Math.min(1, Math.max(0, (z - 0.05) / 0.4));
+      const delante = 1 - 0.78 * cerca;
+      const opacidad = Math.min(1, t / 1.5) * (0.45 + 0.3 * Math.sin(t * 0.7 + fase * 1.7)) * delante;
+      for (const m of materiales) m.opacity = opacidad;
+    });
+  };
+  return { grupo, animar };
 }

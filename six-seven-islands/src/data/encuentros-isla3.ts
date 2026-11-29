@@ -10,8 +10,8 @@ export const ENCUENTROS_ISLA3: TablaEncuentros = {
   isleta: [
     { especie: 'c035-1', nivel: [18, 20], peso: 30 },
     { especie: 'c018-1', nivel: [18, 20], peso: 25 },
-    { especie: 'c005-1', nivel: [18, 20], peso: 20 },
-    { especie: 'c043-1', nivel: [18, 19], peso: 15 },
+    { especie: 'c067-1', nivel: [18, 20], peso: 20 },
+    { especie: 'c041-1', nivel: [18, 19], peso: 15 },
     { especie: 'c013-2', nivel: [19, 20], peso: 10 },
   ],
   // Fase 2 (PLAN-CRIATURAS.md: Veneno, Oscuridad, Tierra y Lucha; mientras, las que hay).
@@ -61,7 +61,8 @@ export const ENCUENTROS_ISLA3: TablaEncuentros = {
     { especie: 'c052-2', nivel: [25, 27], peso: 20 },
   ],
   agaete: [
-    { especie: 'c018-1', nivel: [25, 27], peso: 35 },
+    { especie: 'c067-2', nivel: [25, 27], peso: 20 },
+    { especie: 'c041-2', nivel: [25, 27], peso: 15 },
     { especie: 'c035-2', nivel: [25, 27], peso: 35 },
     { especie: 'c051-2', nivel: [25, 27], peso: 30 },
   ],

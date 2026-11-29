@@ -261,3 +261,14 @@ nivel: de nota a regla, y de regla a prueba o hook.
   - Se puso en `src/data/isla1.ts`, que genera `herramientas/isla1.py`, y desapareció al regenerar
   para cambiar los nombres de Lanzarote. Se vio en el diff antes de subir.
   - Barrera: `tests/generados.test.ts` regenera las tres islas y falla si no coinciden con el juego.
+- **2026-11-29 · Las fichas del dos contra dos volvían a tapar a una rival** (Six-seven islands, el
+  terrero con su fondo pintado). Ya pasó el 2026-11-23 y se arregló a ojo moviendo los sitios.
+  - Con los fondos pintados, cada fondo tiene sus sitios (`encaje.ts`) y la segunda rival cayó
+    otra vez bajo la ficha de tu amigo; en Guayadeque y Cumbres, el cuadro de texto tapaba a la tuya.
+  - Barrera: `tests/encaje.test.ts` prueba, para cada fondo y en 16:9 y 16:10, que ningún sitio cae
+    bajo el cuadro de texto, que la rival del 1 contra 1 no toca tu ficha y que las rivales del dos
+    contra dos quedan a la izquierda de tus fichas.
+- **2026-11-29 · Dije al autor algo del juego sin mirarlo** (Six-seven islands, sonidos por rango).
+  - Le dije que el rango era el de toda la línea evolutiva; en los datos cambia de una forma a otra
+    (Dragosil 55, Dragalis 170). Se vio al meter Pok78-81 y se le corrigió.
+  - Barrera: antes de afirmar cómo funciona algo del juego, se comprueba en los datos (R2).

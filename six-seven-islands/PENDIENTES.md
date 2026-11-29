@@ -138,9 +138,14 @@ Lista viva (2026-11-13). Lo de arriba son decisiones; esto es trabajo suyo:
   huela.
 - **Un sonido de referencia** (2026-11-28): los de rango no le gustan del todo, «demasiado retro,
   poco currados». Manda uno de referencia y se rehacen desde ahí.
-- **Fondos pintados** (2026-11-28): los de evolución, uno por tipo, y los de combate, uno por
-  paisaje, en `six-seven-islands/fondos/` (`fondos/LEEME.md`: nombres, medidas y composición).
-  También las imágenes de los fantasmas del escenario Espectral, para pasarlas a 3D con Meshy.
+- **Probar los fondos nuevos** (2026-11-29), puntuando de 1 a 5:
+  - combates en Fuerteventura y Gran Canaria (cada paisaje tiene el suyo), y el dos contra dos del
+    terrero de Agaete;
+  - la evolución, con «Probar evolución» del modo desarrollador: cada tipo, sobre su fondo, y la
+    Espectral con los fantasmas.
+- **Opcional, repintar** (`src/assets/fondos/LEEME.md`): Guayadeque y Cumbres (plataformas muy abajo
+  y la del fondo demasiado grande), el terrero y la evolución de Lucha (carteles con texto y escudos
+  reales), Aire («Whirlwind» escrito) y Roca (rótulos en inglés).
 - **Probar lo de la revisión** (2026-11-25, `REVISION.md`), puntuando de 1 a 5:
   - los tres sonidos nuevos en Opciones → Probar sonidos (choque, fallo y pintadera). El choque
     no se oía (2026-11-25: era demasiado grave para un portátil); ya está más agudo;
@@ -150,10 +155,11 @@ Lista viva (2026-11-13). Lo de arriba son decisiones; esto es trabajo suyo:
   - en la portada, «Partida nueva» con una guardada: ahora pregunta antes de borrar.
 - **Imágenes de criaturas** (2026-11-26): el autor las hace (ChatGPT o Gemini) y las envía o las
   sube como «PokN. Nombre»; Claude las pasa a 3D con la API de Meshy (créditos de su plan) y las
-  mete en el juego (`prompts-meshy.md`, «El flujo con la API»). Hechas Pok50 a Pok75 (2026-11-27).
+  mete en el juego (`prompts-meshy.md`, «El flujo con la API»). Hechas Pok50 a Pok75 (2026-11-27) y
+  Pok78-81 (2026-11-29, en La Isleta y Agaete).
   Camwee se queda con dos jorobas (autor). Pendiente:
-  - **Pok78 a Pok81** (Ampert, Plasmon, Nageel y Levarok): Meshy las rechazó por el tope mensual de
-    la clave (402); hay que subirlo en la página de claves de Meshy, o esperar al mes que viene.
+  - **Ataques eléctricos:** no hay ninguno; Ampert y Plasmon (Eléctricos) aprenden comunes y de Agua.
+    ¿Se crean dos o tres (uno flojo, uno medio y uno fuerte)?
   - **Los nombres de Pok50 a Pok54** (la lisa de duna y el conejo de jable): en el juego salen con el
     apodo, porque sus imágenes llegaron por el chat sin nombre.
   - **Subir las imágenes a `conceptos/criaturas/meshy/`**, no a `conceptos/criaturas/`. La clave de

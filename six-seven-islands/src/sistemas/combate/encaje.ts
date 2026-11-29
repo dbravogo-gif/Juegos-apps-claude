@@ -26,8 +26,10 @@ export interface Encaje {
   uno: readonly [Sitio, Sitio];
   /** 2 contra 2: la tuya, la del amigo y las dos rivales. Si falta, salen de `uno` (sitiosDobles). */
   dos?: readonly [Sitio, Sitio, Sitio, Sitio];
-  /** Las plataformas de jable debajo: sí en los de arena sin nada pintado; no si el fondo trae su
-   *  plataforma, su terrero o un suelo que no es arena (llevan una sombra suave en su lugar). */
+  /**
+   * Las plataformas de jable 3D debajo. Ninguno las lleva desde el 2026-11-29: sobre la arena pintada
+   * parecían platos de plástico (probador); en su lugar, una sombra suave. Siguen en Lanzarote.
+   */
   losas: boolean;
 }
 
@@ -38,30 +40,37 @@ const s = (u: number, v: number, ancho: number): Sitio => ({ u, v, ancho });
  * necesitan: se pintaron para la cámara de siempre. Medidos el 2026-11-29 sobre los del autor.
  */
 export const ENCAJES: Readonly<Record<string, Encaje>> = {
-  'fv-costa': { horizonte: 0.37, uno: [s(0.27, 0.72, 0.3), s(0.7, 0.56, 0.19)], losas: true },
-  'fv-dunas': { horizonte: 0.4, uno: [s(0.27, 0.74, 0.3), s(0.7, 0.58, 0.19)], losas: true },
-  'fv-interior': { horizonte: 0.38, uno: [s(0.27, 0.74, 0.3), s(0.68, 0.58, 0.19)], losas: true },
+  'fv-costa': { horizonte: 0.37, uno: [s(0.27, 0.72, 0.3), s(0.7, 0.56, 0.19)], losas: false },
+  'fv-dunas': { horizonte: 0.4, uno: [s(0.27, 0.74, 0.3), s(0.7, 0.58, 0.19)], losas: false },
+  'fv-interior': { horizonte: 0.38, uno: [s(0.27, 0.74, 0.3), s(0.68, 0.58, 0.19)], losas: false },
   // La cueva: en la roca entre las pozas, no dentro del agua.
   'fv-cueva': { horizonte: 0.38, uno: [s(0.26, 0.67, 0.26), s(0.66, 0.57, 0.18)], losas: false },
   // El gimnasio de Aire se ve casi a la altura de los ojos: el horizonte, a media altura.
-  'fv-gimnasio-aire': { horizonte: 0.52, uno: [s(0.28, 0.79, 0.3), s(0.62, 0.665, 0.19)], losas: false },
-  'gc-ciudad': { horizonte: 0.42, uno: [s(0.27, 0.76, 0.3), s(0.66, 0.64, 0.19)], losas: true },
-  'gc-isleta': { horizonte: 0.31, uno: [s(0.27, 0.75, 0.3), s(0.7, 0.6, 0.19)], losas: false },
+  'fv-gimnasio-aire': { horizonte: 0.52, uno: [s(0.28, 0.765, 0.3), s(0.62, 0.665, 0.19)], losas: false },
+  'gc-ciudad': { horizonte: 0.42, uno: [s(0.27, 0.76, 0.3), s(0.66, 0.64, 0.19)], losas: false },
+  'gc-isleta': { horizonte: 0.31, uno: [s(0.27, 0.75, 0.3), s(0.68, 0.57, 0.19)], losas: false },
   // Con plataformas pintadas: cada criatura, en la suya.
-  'gc-gimnasio-electrico': { horizonte: 0.24, uno: [s(0.19, 0.77, 0.28), s(0.8, 0.51, 0.16)], losas: false },
-  // La plataforma de delante está tan abajo que el cuadro de texto la tapa: tu criatura, en su
-  // borde izquierdo, fuera del cuadro.
-  'gc-barranco': {
-    horizonte: 0.3,
-    uno: [s(0.13, 0.875, 0.3), s(0.79, 0.48, 0.24)],
-    dos: [s(0.09, 0.87, 0.24), s(0.28, 0.79, 0.24), s(0.5, 0.5, 0.2), s(0.64, 0.49, 0.2)],
+  'gc-gimnasio-electrico': {
+    horizonte: 0.24,
+    uno: [s(0.19, 0.765, 0.28), s(0.8, 0.51, 0.16)],
+    // En el dos contra dos, las rivales en el suelo: su plataforma queda bajo tus fichas.
+    dos: [s(0.15, 0.765, 0.2), s(0.3, 0.75, 0.2), s(0.5, 0.53, 0.15), s(0.64, 0.52, 0.15)],
     losas: false,
   },
-  // Como en Guayadeque: tu criatura, en el borde izquierdo de su losa, fuera del cuadro de texto.
+  // Guayadeque y Cumbres: la losa de delante está tan abajo que no hay sitio en ella que no tape el
+  // cuadro de texto o que no se salga por la izquierda (en 16:9 o en 16:10): tu criatura, justo
+  // encima. Y la del fondo está pintada tan grande que la rival se escala casi ×3. Para repintar
+  // (src/assets/fondos/LEEME.md).
+  'gc-barranco': {
+    horizonte: 0.3,
+    uno: [s(0.2, 0.765, 0.28), s(0.79, 0.48, 0.24)],
+    dos: [s(0.16, 0.765, 0.24), s(0.34, 0.75, 0.24), s(0.5, 0.5, 0.2), s(0.64, 0.49, 0.2)],
+    losas: false,
+  },
   'gc-cumbres': {
     horizonte: 0.27,
-    uno: [s(0.11, 0.86, 0.24), s(0.87, 0.42, 0.2)],
-    dos: [s(0.08, 0.86, 0.2), s(0.3, 0.79, 0.2), s(0.5, 0.45, 0.17), s(0.64, 0.44, 0.17)],
+    uno: [s(0.2, 0.765, 0.26), s(0.84, 0.42, 0.17)],
+    dos: [s(0.16, 0.765, 0.2), s(0.34, 0.75, 0.2), s(0.5, 0.45, 0.17), s(0.64, 0.44, 0.17)],
     losas: false,
   },
   'gc-pinar': { horizonte: 0.37, uno: [s(0.32, 0.76, 0.3), s(0.75, 0.535, 0.2)], losas: false },
@@ -70,7 +79,8 @@ export const ENCAJES: Readonly<Record<string, Encaje>> = {
     horizonte: 0.2,
     uno: [s(0.32, 0.77, 0.28), s(0.66, 0.6, 0.2)],
     // Las rivales, a la izquierda de tus fichas, que van a la derecha (si no, las tapan).
-    dos: [s(0.24, 0.76, 0.22), s(0.45, 0.79, 0.22), s(0.46, 0.575, 0.17), s(0.63, 0.595, 0.17)],
+    // En diagonal, para que la del amigo no tape a la primera rival (probador, 2026-11-29).
+    dos: [s(0.18, 0.76, 0.21), s(0.36, 0.765, 0.21), s(0.52, 0.57, 0.17), s(0.66, 0.59, 0.17)],
     losas: false,
   },
 };
@@ -90,8 +100,9 @@ export function sitiosDobles(uno: readonly [Sitio, Sitio]): [Sitio, Sitio, Sitio
   const a = t.ancho * 0.78;
   const b = r.ancho * 0.78;
   const derecha = Math.min(r.u + r.ancho * 0.1, DERECHA_LIBRE_DOBLES);
-  // La del amigo, algo más cerca, pero sin bajar del 80 %: ahí empieza el cuadro de texto.
-  return [s(t.u - t.ancho * 0.35, t.v - 0.01, a), s(t.u + t.ancho * 0.35, Math.min(t.v + 0.02, 0.8), a), s(Math.min(r.u - r.ancho * 0.55, derecha - 0.12), r.v - 0.01, b), s(derecha, r.v + 0.005, b)];
+  // La del amigo, algo más cerca, pero sin bajar del 76,5 %: más abajo, en 1280 × 720, la tapa el
+  // cuadro de texto.
+  return [s(t.u - t.ancho * 0.35, Math.min(t.v - 0.01, 0.765), a), s(t.u + t.ancho * 0.35, Math.min(t.v + 0.02, 0.765), a), s(Math.min(r.u - r.ancho * 0.55, derecha - 0.12), r.v - 0.01, b), s(derecha, r.v + 0.005, b)];
 }
 
 /** El radio de la plataforma de referencia: la criatura, a escala 1, cabe en una de este radio. */
@@ -144,4 +155,40 @@ export function disponer(sitios: readonly Sitio[], horizonte: number, aspecto: n
     mira: [dx, altura - 10 * sen, dz - 10 * cos],
     sitios: crudos.map((c, i) => ({ x: c.x * altura + dx, z: c.z * altura + dz, escala: (sitios[i]!.ancho * altura) / c.ancho })),
   };
+}
+
+/**
+ * Los fondos de evolución (autor, 2026-11-29: «Fondos Ev <tipo>»), por tipo: el horizonte y la
+ * plataforma pintada (su centro y su ancho en la imagen). Medidos sobre los del autor. El archivo es
+ * `evolucion-<tipo>.webp` en src/assets/fondos/.
+ */
+export const EVOLUCIONES: Readonly<Record<string, { horizonte: number; plataforma: Sitio }>> = {
+  infernal: { horizonte: 0.41, plataforma: s(0.505, 0.63, 0.49) },
+  tierra: { horizonte: 0.42, plataforma: s(0.475, 0.63, 0.51) },
+  veneno: { horizonte: 0.34, plataforma: s(0.5, 0.615, 0.38) },
+  acero: { horizonte: 0.26, plataforma: s(0.505, 0.625, 0.41) },
+  agua: { horizonte: 0.38, plataforma: s(0.49, 0.6, 0.38) },
+  aire: { horizonte: 0.27, plataforma: s(0.5, 0.575, 0.4) },
+  ancestral: { horizonte: 0.42, plataforma: s(0.495, 0.61, 0.55) },
+  bicho: { horizonte: 0.37, plataforma: s(0.49, 0.585, 0.38) },
+  comun: { horizonte: 0.47, plataforma: s(0.49, 0.615, 0.54) },
+  electrico: { horizonte: 0.43, plataforma: s(0.495, 0.62, 0.55) },
+  espectral: { horizonte: 0.36, plataforma: s(0.5, 0.605, 0.42) },
+  hielo: { horizonte: 0.45, plataforma: s(0.5, 0.6, 0.55) },
+  lucha: { horizonte: 0.37, plataforma: s(0.5, 0.61, 0.66) },
+  mental: { horizonte: 0.49, plataforma: s(0.495, 0.635, 0.55) },
+  oscuridad: { horizonte: 0.47, plataforma: s(0.495, 0.645, 0.55) },
+  planta: { horizonte: 0.29, plataforma: s(0.49, 0.6, 0.4) },
+  roca: { horizonte: 0.31, plataforma: s(0.49, 0.62, 0.38) },
+};
+
+/** El ancho de la criatura (con su Sello) en la evolución: el mismo en todos los fondos (probador). */
+export const ANCHO_EVOLUCION = 0.28;
+
+/** Dónde evoluciona la criatura en un fondo de evolución: en el centro de la plataforma. */
+export function sitioEvolucion(tipo: string): { horizonte: number; sitio: Sitio } | null {
+  const e = EVOLUCIONES[tipo];
+  if (!e) return null;
+  const { u, v } = e.plataforma;
+  return { horizonte: e.horizonte, sitio: s(u, v, ANCHO_EVOLUCION) };
 }
