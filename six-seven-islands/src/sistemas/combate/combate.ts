@@ -49,7 +49,7 @@ import { crearEscenarioEvolucion } from './escenario-evolucion';
 import { escalaPorAltura } from '../../arte/escala-criaturas';
 import { CUBOS, RADIO_CUBO, figuraCubo, girarCubo } from '../../arte/cubos';
 import { SALA_INICIAL } from '../../data/interiores-isla1';
-import { attribute, dot, mix, normalView, positionViewDirection, pow, vec3 } from 'three/tsl';
+import { attribute, dot, float, mix, normalView, positionViewDirection, pow, smoothstep, uv, vec3 } from 'three/tsl';
 import { DATOS_COMBATE_PRUEBA, ESPECIE_INICIAL, MODELO_DE } from '../../data/combate-prueba';
 import { equipoDeEntrenador } from '../../data/equipos';
 import { TIPOS } from '../../data/tipos';
@@ -58,6 +58,7 @@ import type { Entrada } from '../entrada/entrada';
 import type { Partida } from '../partida/partida';
 import type { Render } from '../render/render';
 import { sonidoDe, type NombreEfecto } from '../sonido/sonido';
+import { ENCAJES, RADIO_LOSA, disponer, sitiosDobles, type Encaje } from './encaje';
 
 const DATOS = DATOS_COMBATE_PRUEBA;
 /** La arena, lejos de la isla y de los interiores. */
@@ -243,6 +244,16 @@ export class Combate implements Subsistema {
   private figurasEvolucion = new Map<string, { figura: Group; alto: number }>();
   /** La evolución en curso: hasta el destello, Esc la para. */
   private evolucion: { parable: boolean; cancelada: boolean } | null = null;
+  /** Desde que empieza la escena de la evolución hasta que se cierra la arena: su cámara es la de siempre. */
+  private escenaEvolucion = false;
+  /** Solo los ganchos de prueba: el fondo de este combate, de cualquier isla. */
+  private fondoForzado: string | null = null;
+  /** El encaje del fondo de este combate (encaje.ts), o null: la cámara y los sitios de siempre. */
+  private encaje: Encaje | null = null;
+  /** La cámara, los sitios y las escalas que salen del encaje, para la pantalla de ahora. */
+  private disp: { camara: Vector3; mira: Vector3; sitios: Vector3[]; escalas: number[] } | null = null;
+  /** Las sombras suaves bajo las criaturas, en los fondos sin plataforma de jable. */
+  private sombras: Mesh[] = [];
   /** Lo que la evolución apaga de la arena (las plataformas): se vuelve a encender al abrirla otra vez. */
   private apagadasEvolucion: Object3D[] = [];
   /** Lo que queda de cada evolución hasta que se cierra la arena: su grupo y lo que hay que soltar. */
@@ -293,14 +304,7 @@ export class Combate implements Subsistema {
     // todo, y los de cada paisaje de esta isla (DatosIsla.fondos). Solo se piden los que existen; si
     // falta uno, el de Lanzarote, y sin ninguno, el provisional hecho por código.
     const nombres = new Set(['combate-exterior', 'combate-gimnasio', ...Object.values(this.partida.datos.fondos ?? {})]);
-    for (const nombre of nombres) {
-      const url = URL_FONDOS.get(nombre);
-      if (!url) continue;
-      new TextureLoader().load(url, (t) => {
-        t.colorSpace = SRGBColorSpace;
-        this.fondos.set(nombre, t);
-      });
-    }
+    for (const nombre of nombres) void this.cargarFondo(nombre);
     // Hablar con un entrenador no vencido (o que te vea) acaba en combate (F16).
     ctx.eventos.on('dialogo:cerrar', ({ guionId }) => {
       const inicial = this.partida.estado.inicial;
@@ -325,10 +329,31 @@ export class Combate implements Subsistema {
       void this.empezar(equipo, guionId);
     });
     ctx.eventos.on('evolucion:fuera', () => void this.evolucionarFuera());
-    ctx.eventos.on('encuentro:inicio', ({ salvajes, tipoEvolucion }) => {
+    ctx.eventos.on('encuentro:inicio', ({ salvajes, tipoEvolucion, fondo, dobles }) => {
       this.tipoEvolucion = tipoEvolucion ?? null;
-      void this.empezar(salvajes as Criatura[], null);
+      // Ganchos de prueba: un fondo de cualquier isla y, con dos salvajes, el dos contra dos.
+      this.fondoForzado = fondo ?? null;
+      const op = dobles && salvajes.length >= 2 ? { formato: 2 as const, aliado: [structuredClone(this.partida.equipo[0]!)], activosRival: [0, 1], nombreAliado: 'Tu amigo' } : {};
+      void (fondo ? this.cargarFondo(fondo) : Promise.resolve()).then(() => this.empezar(salvajes as Criatura[], null, op));
     });
+  }
+
+  /** Carga un fondo pintado (src/assets/fondos/) si existe y no estaba ya. */
+  private cargarFondo(nombre: string): Promise<void> {
+    const url = URL_FONDOS.get(nombre);
+    if (!url || this.fondos.has(nombre)) return Promise.resolve();
+    return new Promise((listo) =>
+      new TextureLoader().load(
+        url,
+        (t) => {
+          t.colorSpace = SRGBColorSpace;
+          this.fondos.set(nombre, t);
+          listo();
+        },
+        undefined,
+        () => listo(),
+      ),
+    );
   }
 
   /** La arena: dos plataformas de jable con su canto, una para cada criatura. */
@@ -355,6 +380,19 @@ export class Combate implements Subsistema {
       losa.visible = formato === 1;
       this.arena.add(losa);
       this.plataformas.push(losa);
+    }
+    // Una sombra suave por posición, oscura en el centro y que se desvanece hacia el borde.
+    const matSombra = new MeshBasicNodeMaterial({ color: '#1d1410', transparent: true, depthWrite: false });
+    matSombra.opacityNode = float(0.42).mul(float(1).sub(smoothstep(0.12, 0.5, uv().sub(0.5).length())));
+    this.materiales.push(matSombra);
+    const geoSombra = new CircleGeometry(1, 32);
+    for (let p = 0; p < 4; p++) {
+      const sombra = new Mesh(geoSombra, matSombra);
+      sombra.rotation.x = -Math.PI / 2;
+      sombra.renderOrder = -1;
+      sombra.visible = false;
+      this.arena.add(sombra);
+      this.sombras.push(sombra);
     }
     this.ctx.escena.add(this.arena);
   }
@@ -563,7 +601,7 @@ export class Combate implements Subsistema {
     if (!f) return;
     const lado = (p >> 1) as 0 | 1;
     this.luchadores[p]?.raiz.removeFromParent();
-    const alto = this.altos.get(uid) ?? TAMANO[lado];
+    const alto = (this.altos.get(uid) ?? TAMANO[lado]) * this.escalaSitio(p);
     // Centradas en su círculo por el centro del cuerpo (figuraCriatura), sin desplazarlas (autor).
     const ajuste = new Vector3();
     this.luchadores[p] = { raiz: f, giro: GIRO[lado], extra: new Vector3(), escala: 0, visible: false, alto, ajuste };
@@ -598,9 +636,12 @@ export class Combate implements Subsistema {
       this.clima.hidden = !(campo?.clima === 'arena' || campo?.vientoAFavor !== undefined);
       this.clima.classList.toggle('viento', campo?.vientoAFavor !== undefined && campo.clima !== 'arena');
       const e = this.partida.estado;
-      const propio = this.partida.datos.fondos?.[e.dentro ?? e.zona];
+      const propio = this.fondoForzado ?? this.partida.datos.fondos?.[e.dentro ?? e.zona];
       escena.background = (propio && this.fondos.get(propio)) || (enGimnasio && this.salaDeGimnasio(e.dentro!)) || this.fondos.get(enGimnasio ? 'combate-gimnasio' : 'combate-exterior') || this.fondoProvisional;
       escena.fog = null;
+      this.escenaEvolucion = false;
+      const nombreFondo = [...this.fondos].find(([, t]) => t === escena.background)?.[0];
+      this.encaje = (nombreFondo && ENCAJES[nombreFondo]) || null;
       this.ajustarFondo();
       this.render.enfocar(ARENA.x, 0, ARENA.z);
       this.colocarCamara();
@@ -614,13 +655,18 @@ export class Combate implements Subsistema {
       escena.background = this.guardado.fondo;
       escena.fog = this.guardado.niebla;
       this.guardado = null;
+      this.escenaEvolucion = false;
+      this.fondoForzado = null;
     }
   }
 
   /** El fondo cubre la pantalla sin deformarse, como `background-size: cover`. */
   private ajustarFondo(): void {
     const t = this.ctx.escena.background as Texture | null;
-    if (!t || !(t as Texture).isTexture || !t.image) return;
+    if (!t || !(t as Texture).isTexture || !t.image) {
+      this.disponerArena(16 / 9);
+      return;
+    }
     const img = t.image as { width: number; height: number };
     const pantalla = window.innerWidth / window.innerHeight;
     const imagen = img.width / img.height;
@@ -631,12 +677,59 @@ export class Combate implements Subsistema {
       t.repeat.set(pantalla / imagen, 1);
       t.offset.set((1 - t.repeat.x) / 2, 0);
     }
+    this.disponerArena(img.width / img.height);
+  }
+
+  /**
+   * Con un fondo con encaje (encaje.ts): la cámara, los sitios y las escalas para esta pantalla, y las
+   * plataformas de jable en su sitio (o, si el fondo trae la suya, sombras suaves). Sin encaje, todo
+   * como siempre.
+   */
+  private disponerArena(imagen: number): void {
+    const e = this.encaje;
+    const losas = this.plataformas.filter((pl) => pl.userData.formato === this.formato);
+    for (const pl of this.plataformas) pl.visible = pl.userData.formato === this.formato && (e?.losas ?? true);
+    if (!e) {
+      this.disp = null;
+      losas.forEach((pl, i) => {
+        const s = this.sitio(this.formato === 2 ? i : i * 2);
+        pl.position.set(s.x, -0.07, s.z);
+        pl.scale.set(1, 1, 1);
+      });
+      return;
+    }
+    const lista = this.formato === 2 ? (e.dos ?? sitiosDobles(e.uno)) : e.uno;
+    const d = disponer(lista, e.horizonte, window.innerWidth / window.innerHeight, imagen, (this.ctx.camara as { fov?: number }).fov ?? 30);
+    this.disp = {
+      camara: new Vector3(...d.camara),
+      mira: new Vector3(...d.mira),
+      sitios: d.sitios.map((p) => new Vector3(p.x, 0, p.z)),
+      escalas: d.sitios.map((p) => p.escala),
+    };
+    losas.forEach((pl, i) => {
+      const p = d.sitios[i]!;
+      const radio = (pl.geometry as CylinderGeometry).parameters.radiusTop;
+      const k = (p.escala * RADIO_LOSA) / radio;
+      pl.position.set(p.x, -0.07, p.z);
+      pl.scale.set(k, 1, k);
+    });
   }
 
   private colocarCamara(): void {
     const c = this.ctx.camara;
+    if (this.disp && !this.escenaEvolucion) {
+      c.position.copy(ARENA).add(this.disp.camara);
+      c.lookAt(ARENA.clone().add(this.disp.mira));
+      return;
+    }
     c.position.copy(ARENA).add(this.formato === 2 ? CAMARA2 : CAMARA);
     c.lookAt(ARENA.clone().add(MIRA));
+  }
+
+  /** Por cuánto se escala la criatura de cada posición (el encaje del fondo; 1 sin él). */
+  private escalaSitio(p: number): number {
+    if (!this.disp || this.escenaEvolucion) return 1;
+    return this.disp.escalas[this.formato === 2 ? p : p >> 1] ?? 1;
   }
 
   /**
@@ -798,6 +891,7 @@ export class Combate implements Subsistema {
 
   /** Dónde está cada posición en la arena, según el formato. */
   private sitio(p: number): Vector3 {
+    if (this.disp && !this.escenaEvolucion) return this.disp.sitios[this.formato === 2 ? p : p >> 1] ?? SITIO[0];
     return this.formato === 2 ? SITIO2[p]! : SITIO[(p >> 1) as 0 | 1];
   }
 
@@ -884,13 +978,14 @@ export class Combate implements Subsistema {
             saltable: false,
             animar: (t) => {
               const l = this.luchadores[p]!;
+              const e = this.escalaSitio(p);
               if (estado) {
-                l.extra.set(0, Math.sin(t * Math.PI) * 0.25, 0);
+                l.extra.set(0, Math.sin(t * Math.PI) * 0.25 * e, 0);
                 return;
               }
               const hacia = this.centroRival(lado).sub(this.sitio(p)).normalize();
               const k = t < 0.45 ? -Math.sin((t / 0.45) * Math.PI) * 0.15 : Math.sin(((t - 0.45) / 0.55) * Math.PI) * 0.8;
-              l.extra.copy(hacia).multiplyScalar(k);
+              l.extra.copy(hacia).multiplyScalar(k * e);
             },
           });
           break;
@@ -1423,15 +1518,17 @@ export class Combate implements Subsistema {
    * criatura con un rebote.
    */
   private animarSalida(p: number, t: number, cubo: Group, destello: Mesh, abierto: { chispas: boolean }): void {
-    const suelo = RADIO_CUBO * 1.05;
+    // Todo a la escala de su sitio (encaje del fondo): el cubo de una rival lejana, también grande.
+    const k = this.escalaSitio(p);
+    const suelo = RADIO_CUBO * 1.05 * k;
     const l = this.luchadores[p]!;
     girarCubo(cubo, this.reloj * (t < 0.6 ? 3 : 1));
     if (t < 0.36) {
       const u = t / 0.36;
-      cubo.position.y = suelo + (CAIDA - suelo) * (1 - u * u);
+      cubo.position.y = suelo + (CAIDA * k - suelo) * (1 - u * u);
     } else if (t < 0.6) {
       const u = (t - 0.36) / 0.24;
-      cubo.position.y = suelo + REBOTE * Math.sin(u * Math.PI);
+      cubo.position.y = suelo + REBOTE * k * Math.sin(u * Math.PI);
     } else {
       cubo.position.y = suelo;
       cubo.rotation.z = t < 0.66 ? Math.sin(t * 120) * 0.12 : 0;
@@ -1441,10 +1538,11 @@ export class Combate implements Subsistema {
       abierto.chispas = true;
       this.chispas(p, 0xffe39a);
     }
+    if (abre < 0) cubo.scale.setScalar(k);
     if (abre >= 0) {
-      cubo.scale.setScalar(Math.max(0, 1 - abre * 5));
+      cubo.scale.setScalar(Math.max(0, 1 - abre * 5) * k);
       destello.visible = abre < 0.6;
-      destello.scale.setScalar(0.3 + abre * 3.2);
+      destello.scale.setScalar((0.3 + abre * 3.2) * k);
       (destello.material as MeshBasicNodeMaterial).opacity = Math.max(0, 1 - abre / 0.6);
       this.velo.style.cssText = `opacity:${Math.max(0, 0.35 - abre) * 1.2};background:#fffbe8`;
       l.visible = true;
@@ -1642,6 +1740,7 @@ export class Combate implements Subsistema {
       saltable: false,
       empezar: () => {
         this.evolucion = { parable: true, cancelada: false };
+        this.escenaEvolucion = true;
         // Fuera la rival y las fichas; la que evoluciona, sola en el centro y de cara.
         for (const l of this.luchadores) l?.raiz.removeFromParent();
         this.luchadores = [null, null, null, null];
@@ -1805,8 +1904,19 @@ export class Combate implements Subsistema {
       l.raiz.visible = l.visible && l.escala > 0.01;
       l.raiz.position.set(s.x + l.ajuste.x + l.extra.x, s.y + l.extra.y, s.z + l.ajuste.z + l.extra.z);
       l.raiz.rotation.y = l.giro;
-      l.raiz.scale.set(l.escala, l.escala * respira, l.escala);
+      const k = l.escala * this.escalaSitio(p);
+      l.raiz.scale.set(k, k * respira, k);
     }
+    // Las sombras, solo donde no hay plataforma de jable y mientras se ve la criatura.
+    const conSombra = !!this.disp && !this.escenaEvolucion && !this.encaje?.losas;
+    this.sombras.forEach((sombra, p) => {
+      const l = this.luchadores[p];
+      sombra.visible = conSombra && !!l && l.raiz.visible;
+      if (!sombra.visible || !l) return;
+      const s = this.sitio(p);
+      sombra.position.set(s.x + l.ajuste.x + l.extra.x, 0.012, s.z + l.ajuste.z + l.extra.z);
+      sombra.scale.setScalar(Math.max(0.01, l.alto * 0.55 * l.escala));
+    });
   }
 
   /** Chispas del color del ataque sobre una criatura; `sube` 1 o -1 para las de subir o bajar. */

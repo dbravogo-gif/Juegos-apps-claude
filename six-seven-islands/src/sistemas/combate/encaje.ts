@@ -1,0 +1,147 @@
+// Cómo encajan las criaturas en cada fondo pintado de combate (autor, 2026-11-29: «algunos tienen una
+// disposición que no es la de siempre; ajusta el ángulo de los pokemons para que cuadren»).
+//
+// Cada fondo dice, en coordenadas de la imagen (0 a 1, desde arriba a la izquierda), dónde está el
+// horizonte y dónde pisa cada criatura, con el ancho que debe ocupar allí su plataforma. Con eso se
+// calcula la cámara (su inclinación sale del horizonte: así el suelo 3D casa con el pintado) y dónde
+// va cada criatura en 3D: el rayo de la cámara por ese punto de la pantalla hasta el suelo. Como el
+// fondo se recorta para cubrir la pantalla (`cover`), se hace con el tamaño real de la pantalla y la
+// criatura pisa siempre su sitio pintado, sea el portátil 16:9 o 16:10.
+//
+// Muchos fondos no tienen una perspectiva exacta (en Guayadeque, la plataforma del fondo es tan ancha
+// como la de delante): por eso cada sitio lleva su ancho, y la criatura se escala para llenarlo.
+// Puro: sin Three.js ni DOM, con pruebas (tests/encaje.test.ts).
+
+/** Un sitio en la imagen: dónde pisa la criatura y lo ancha que se ve allí su plataforma. */
+export interface Sitio {
+  u: number;
+  v: number;
+  ancho: number;
+}
+
+export interface Encaje {
+  /** El horizonte (o la altura de los ojos) en la imagen: da el ángulo desde el que se mira. */
+  horizonte: number;
+  /** 1 contra 1: la tuya y la rival. */
+  uno: readonly [Sitio, Sitio];
+  /** 2 contra 2: la tuya, la del amigo y las dos rivales. Si falta, salen de `uno` (sitiosDobles). */
+  dos?: readonly [Sitio, Sitio, Sitio, Sitio];
+  /** Las plataformas de jable debajo: sí en los de arena sin nada pintado; no si el fondo trae su
+   *  plataforma, su terrero o un suelo que no es arena (llevan una sombra suave en su lugar). */
+  losas: boolean;
+}
+
+const s = (u: number, v: number, ancho: number): Sitio => ({ u, v, ancho });
+
+/**
+ * Los fondos con encaje, por nombre de archivo (src/assets/fondos/). Los de Lanzarote no lo
+ * necesitan: se pintaron para la cámara de siempre. Medidos el 2026-11-29 sobre los del autor.
+ */
+export const ENCAJES: Readonly<Record<string, Encaje>> = {
+  'fv-costa': { horizonte: 0.37, uno: [s(0.27, 0.72, 0.3), s(0.7, 0.56, 0.19)], losas: true },
+  'fv-dunas': { horizonte: 0.4, uno: [s(0.27, 0.74, 0.3), s(0.7, 0.58, 0.19)], losas: true },
+  'fv-interior': { horizonte: 0.38, uno: [s(0.27, 0.74, 0.3), s(0.68, 0.58, 0.19)], losas: true },
+  // La cueva: en la roca entre las pozas, no dentro del agua.
+  'fv-cueva': { horizonte: 0.38, uno: [s(0.26, 0.67, 0.26), s(0.66, 0.57, 0.18)], losas: false },
+  // El gimnasio de Aire se ve casi a la altura de los ojos: el horizonte, a media altura.
+  'fv-gimnasio-aire': { horizonte: 0.52, uno: [s(0.28, 0.79, 0.3), s(0.62, 0.665, 0.19)], losas: false },
+  'gc-ciudad': { horizonte: 0.42, uno: [s(0.27, 0.76, 0.3), s(0.66, 0.64, 0.19)], losas: true },
+  'gc-isleta': { horizonte: 0.31, uno: [s(0.27, 0.75, 0.3), s(0.7, 0.6, 0.19)], losas: false },
+  // Con plataformas pintadas: cada criatura, en la suya.
+  'gc-gimnasio-electrico': { horizonte: 0.24, uno: [s(0.19, 0.77, 0.28), s(0.8, 0.51, 0.16)], losas: false },
+  // La plataforma de delante está tan abajo que el cuadro de texto la tapa: tu criatura, en su
+  // borde izquierdo, fuera del cuadro.
+  'gc-barranco': {
+    horizonte: 0.3,
+    uno: [s(0.13, 0.875, 0.3), s(0.79, 0.48, 0.24)],
+    dos: [s(0.09, 0.87, 0.24), s(0.28, 0.79, 0.24), s(0.5, 0.5, 0.2), s(0.64, 0.49, 0.2)],
+    losas: false,
+  },
+  // Como en Guayadeque: tu criatura, en el borde izquierdo de su losa, fuera del cuadro de texto.
+  'gc-cumbres': {
+    horizonte: 0.27,
+    uno: [s(0.11, 0.86, 0.24), s(0.87, 0.42, 0.2)],
+    dos: [s(0.08, 0.86, 0.2), s(0.3, 0.79, 0.2), s(0.5, 0.45, 0.17), s(0.64, 0.44, 0.17)],
+    losas: false,
+  },
+  'gc-pinar': { horizonte: 0.37, uno: [s(0.32, 0.76, 0.3), s(0.75, 0.535, 0.2)], losas: false },
+  // El terrero de Agaete: dentro del círculo. Es el único fondo con dos contra dos (los dos líderes).
+  'gc-terrero': {
+    horizonte: 0.2,
+    uno: [s(0.32, 0.77, 0.28), s(0.66, 0.6, 0.2)],
+    // Las rivales, a la izquierda de tus fichas, que van a la derecha (si no, las tapan).
+    dos: [s(0.24, 0.76, 0.22), s(0.45, 0.79, 0.22), s(0.46, 0.575, 0.17), s(0.63, 0.595, 0.17)],
+    losas: false,
+  },
+};
+
+/**
+ * Más a la derecha de esto (en la imagen), las fichas de tus dos criaturas del dos contra dos tapan a
+ * las rivales (2026-11-23 y 2026-11-29).
+ */
+export const DERECHA_LIBRE_DOBLES = 0.64;
+
+/**
+ * El dos contra dos de un fondo sin el suyo: cada pareja, junto al sitio de su lado. Las rivales, a
+ * la izquierda de tus fichas.
+ */
+export function sitiosDobles(uno: readonly [Sitio, Sitio]): [Sitio, Sitio, Sitio, Sitio] {
+  const [t, r] = uno;
+  const a = t.ancho * 0.78;
+  const b = r.ancho * 0.78;
+  const derecha = Math.min(r.u + r.ancho * 0.1, DERECHA_LIBRE_DOBLES);
+  // La del amigo, algo más cerca, pero sin bajar del 80 %: ahí empieza el cuadro de texto.
+  return [s(t.u - t.ancho * 0.35, t.v - 0.01, a), s(t.u + t.ancho * 0.35, Math.min(t.v + 0.02, 0.8), a), s(Math.min(r.u - r.ancho * 0.55, derecha - 0.12), r.v - 0.01, b), s(derecha, r.v + 0.005, b)];
+}
+
+/** El radio de la plataforma de referencia: la criatura, a escala 1, cabe en una de este radio. */
+export const RADIO_LOSA = 1.15;
+
+export interface Disposicion {
+  /** La cámara y adónde mira, relativos a la arena. */
+  camara: [number, number, number];
+  mira: [number, number, number];
+  /** Cada sitio en el suelo (y = 0) y por cuánto se escala la criatura (y su plataforma). */
+  sitios: { x: number; z: number; escala: number }[];
+}
+
+/**
+ * Coloca la cámara y las criaturas para un fondo: `aspecto`, el de la pantalla; `imagen`, el del
+ * fondo; `fov`, el campo vertical de la cámara en grados. Los sitios por encima del horizonte (no
+ * tocan el suelo) se bajan justo por debajo. `centro`: dónde queda el punto medio de los dos primeros
+ * sitios, para que todo siga cerca de donde estaba.
+ */
+export function disponer(sitios: readonly Sitio[], horizonte: number, aspecto: number, imagen: number, fov: number, centro: [number, number] = [0.4, -0.4]): Disposicion {
+  const masAncha = aspecto > imagen;
+  const ry = imagen / aspecto;
+  const rx = aspecto / imagen;
+  const pantalla = (u: number, v: number): [number, number] => (masAncha ? [u, 0.5 + (v - 0.5) / ry] : [0.5 + (u - 0.5) / rx, v]);
+  const tanV = Math.tan((fov / 2) * (Math.PI / 180));
+  const yh = pantalla(0.5, horizonte)[1];
+  const inclinacion = Math.atan((1 - 2 * yh) * tanV);
+  const sen = Math.sin(inclinacion);
+  const cos = Math.cos(inclinacion);
+  // Con la cámara a altura 1: dónde toca el suelo cada rayo y lo ancha que se ve allí la plataforma.
+  const crudos = sitios.map((st) => {
+    const [x, y] = pantalla(st.u, Math.max(st.v, horizonte + 0.03));
+    const nx = 2 * x - 1;
+    const ny = 1 - 2 * y;
+    const wx = nx * tanV * aspecto;
+    const wy = ny * tanV * cos - sen;
+    const wz = -ny * tanV * sen - cos;
+    // El rayo tiene componente 1 hacia delante: t es también su profundidad.
+    const t = 1 / -wy;
+    const anchoPantalla = RADIO_LOSA / (t * tanV * aspecto);
+    return { x: t * wx, z: t * wz, ancho: masAncha ? anchoPantalla : anchoPantalla * rx };
+  });
+  // La altura de la cámara hace que la primera criatura ocupe justo su ancho (escala 1).
+  const altura = crudos[0]!.ancho / sitios[0]!.ancho;
+  const medio = crudos.length > 1 ? [((crudos[0]!.x + crudos[1]!.x) / 2) * altura, ((crudos[0]!.z + crudos[1]!.z) / 2) * altura] : [crudos[0]!.x * altura, crudos[0]!.z * altura];
+  const dx = centro[0] - medio[0]!;
+  const dz = centro[1] - medio[1]!;
+  return {
+    camara: [dx, altura, dz],
+    mira: [dx, altura - 10 * sen, dz - 10 * cos],
+    sitios: crudos.map((c, i) => ({ x: c.x * altura + dx, z: c.z * altura + dz, escala: (sitios[i]!.ancho * altura) / c.ancho })),
+  };
+}

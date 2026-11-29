@@ -8,7 +8,8 @@ export interface MapaEventos {
   /** `tipoEvolucion`: solo en «Probar evolución» (modo desarrollador), el escenario que se verá. */
   /** Una criatura ha llegado a su nivel de evolución fuera de combate (el almendrado): evoluciona ya. */
   'evolucion:fuera': Record<string, never>;
-  'encuentro:inicio': { salvajes: unknown[]; visible: boolean; tipoEvolucion?: string };
+  /** `fondo` y `dobles`: solo los ganchos de prueba (un fondo de cualquier isla; dos contra dos). */
+  'encuentro:inicio': { salvajes: unknown[]; visible: boolean; tipoEvolucion?: string; fondo?: string; dobles?: boolean };
   'combate:evento': unknown;
   /** Una acción del jugador para un hueco (`Accion` de src/core/combate.ts, con su objetivo). */
   'combate:decision': { lado: number; hueco: number; accion: unknown };

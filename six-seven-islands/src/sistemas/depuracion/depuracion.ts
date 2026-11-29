@@ -30,8 +30,9 @@ export interface GanchosJuego {
   poner(estado: unknown): void;
   /** Viaja en barco a otra isla, como al decir que sí al marinero (recarga la página). */
   viajar(isla: number): void;
-  /** Empieza un combate contra una salvaje de esa especie y nivel. */
-  salvaje(especie: string, nivel?: number): void;
+  /** Empieza un combate contra una salvaje de esa especie y nivel; `fondo`, con ese fondo pintado
+   *  (de cualquier isla); `dobles`, dos contra dos contra dos de ella, con tu primera repetida de amiga. */
+  salvaje(especie: string, nivel?: number, op?: { fondo?: string; dobles?: boolean }): void;
   probarEvolucion(tipo: string): void;
   /** Los últimos efectos de sonido pedidos, del más viejo al más nuevo. */
   sonidos(): string[];
@@ -100,9 +101,10 @@ export class Depuracion implements Subsistema {
       },
       sonidos: () => (ctx.tiene('sonido') ? [...ctx.get<Subsistema & { sonados: string[] }>('sonido').sonados] : []),
       // Combate contra una salvaje cualquiera, para ver una criatura nueva y su tamaño.
-      salvaje: (especie, nivel = 5) => {
+      salvaje: (especie, nivel = 5, op = {}) => {
         if (!DATOS_COMBATE_PRUEBA.especies[especie]) throw new Error(`Especie desconocida: «${especie}»`);
-        ctx.eventos.emit('encuentro:inicio', { salvajes: [crearCriatura(DATOS_COMBATE_PRUEBA, especie, nivel, ctx.rng)], visible: false });
+        const una = () => crearCriatura(DATOS_COMBATE_PRUEBA, especie, nivel, ctx.rng);
+        ctx.eventos.emit('encuentro:inicio', { salvajes: op.dobles ? [una(), una()] : [una()], visible: false, fondo: op.fondo, dobles: op.dobles });
       },
       // La escena de evolución de un tipo, aunque aún no haya criaturas de él (como en el menú de desarrollador).
       probarEvolucion: (tipo) => {
