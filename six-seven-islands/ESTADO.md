@@ -1,6 +1,6 @@
 # Estado de Six-seven islands
 
-Actualizado: 2026-11-25. Solo el presente; el historial está en git. Máximo 40 líneas.
+Actualizado: 2026-11-29. Solo el presente; el historial está en git. Máximo 40 líneas.
 
 ## Fase actual
 
@@ -17,8 +17,10 @@ media en la rúbrica visual: no es premium.
 (iniciales) y D3 (repartidor, que da Chano en Las Palmas); refugios comprobados. Primeras criaturas
 pasadas a 3D por Claude con la API de Meshy: la lisa de duna y el conejo de jable (Pok50-54), Chestil,
 Marach, Camwee, Perstin y Presin (Pok55, Pok57-60) y, el 2026-11-27, Pok56 y Pok61 a Pok75: 57
-criaturas en el juego, en la hierba de Fuerteventura y Gran Canaria. Pok78-81, a la espera del tope de
-la clave de Meshy. Quedan por pasos: D7 tamaños, D5
+criaturas en el juego, en la hierba de Fuerteventura y Gran Canaria; el 2026-11-29, Pok78-81 (61).
+Fondos pintados del autor (2026-11-29): los 12 de combate, con las criaturas encajadas en cada uno
+(`encaje.ts`), y los 17 de evolución, con la criatura en su plataforma y fantasmas en la Espectral.
+Quedan por pasos: D7 tamaños, D5
 gimnasio de Aire, D8 miniaturas y D4 tiendas (cubos en su orden de siempre). Tenerife: recorrido
 del autor en dos ramas (`ISLA-4.md`); se construye cuando dé la salida. Sonidos por rango
 (2026-11-27): aparecer y salir del cubo, más épicos del rango 1 al 5 y propios para legendarias

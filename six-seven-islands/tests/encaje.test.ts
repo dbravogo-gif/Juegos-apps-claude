@@ -1,7 +1,8 @@
 // El encaje de las criaturas en los fondos pintados (src/sistemas/combate/encaje.ts): cada criatura
 // pisa en la pantalla el punto pintado de su fondo, con el ancho pedido, en 16:9 y en 16:10.
 import { describe, expect, it } from 'vitest';
-import { DERECHA_LIBRE_DOBLES, ENCAJES, RADIO_LOSA, disponer, sitiosDobles, type Sitio } from '../src/sistemas/combate/encaje';
+import { DERECHA_LIBRE_DOBLES, ENCAJES, EVOLUCIONES, RADIO_LOSA, disponer, sitioEvolucion, sitiosDobles, type Sitio } from '../src/sistemas/combate/encaje';
+import { TIPOS } from '../src/data/tipos';
 
 const FOV = 30;
 
@@ -68,6 +69,21 @@ describe('encaje de las criaturas en los fondos', () => {
         const dos = e.dos ?? sitiosDobles(e.uno);
         for (const st of dos.slice(2)) expect(st.u, `${nombre} rival del dos contra dos`).toBeLessThanOrEqual(DERECHA_LIBRE_DOBLES);
       }
+    }
+  });
+
+  it('cada tipo tiene su fondo de evolución, con la plataforma por debajo del horizonte', async () => {
+    const { existsSync } = (await import('node:fs' as string)) as { existsSync(ruta: string): boolean };
+    for (const { id } of TIPOS) {
+      const e = EVOLUCIONES[id];
+      expect(e, id).toBeDefined();
+      expect(existsSync(`src/assets/fondos/evolucion-${id}.webp`), id).toBe(true);
+      expect(e!.plataforma.v, id).toBeGreaterThan(e!.horizonte + 0.03);
+      const sitio = sitioEvolucion(id)!.sitio;
+      // La criatura y el Sello caben en la plataforma.
+      expect(sitio.ancho, id).toBeLessThanOrEqual(e!.plataforma.ancho);
+      const d = disponer([sitio], e!.horizonte, 16 / 10, 1376 / 768, FOV);
+      expect(d.sitios[0]!.escala, id).toBeCloseTo(1, 6);
     }
   });
 

@@ -756,6 +756,11 @@ const PESAN: ReadonlySet<Cae> = new Set(['piedra', 'arena', 'tuerca']);
 export interface OpcionesEscenario {
   sonar?: (nombre: string) => void;
   fondo?: (color: Color | null) => void;
+  /**
+   * Sobre un fondo pintado con su plataforma (autor, 2026-11-29): sin la isla, sus decorados, los
+   * peñascos ni la sombra; solo lo que cae (o sube), más repartido, como el clima del sitio.
+   */
+  sinIsla?: boolean;
 }
 
 export function crearEscenarioEvolucion(tipo: string, semilla: number, opciones: OpcionesEscenario = {}): EscenarioEvolucion {
@@ -793,9 +798,10 @@ export function crearEscenarioEvolucion(tipo: string, semilla: number, opciones:
   const matIsla = new MaterialDiorama({ bordes: [-0.12, 0.42], especular: 0.04, rebote: 0 }, color, propia);
   matIsla.side = DoubleSide;
   nuevos.push(geoIsla, matIsla);
-  grupo.add(new Mesh(geoIsla, matIsla));
-  extras(grupo, p, s, r, nuevos, vivos);
-  decorado?.vivo?.({
+  const conIsla = !opciones.sinIsla;
+  if (conIsla) grupo.add(new Mesh(geoIsla, matIsla));
+  if (conIsla) extras(grupo, p, s, r, nuevos, vivos);
+  if (conIsla) decorado?.vivo?.({
     ...ctxBase,
     grupo,
     matLuz: matIsla,
@@ -817,7 +823,7 @@ export function crearEscenarioEvolucion(tipo: string, semilla: number, opciones:
   for (let i = 0; i < 3; i++) MF.ponDegradado(plano(abollar(new IcosahedronGeometry(0.1 + i * 0.03, 1), 0.3, s + 50 + i).scale(1, 0.8, 1)), p.roca, p.capas[0]);
   const geoFlota = MF.fusionar();
   nuevos.push(geoFlota);
-  const flotantes = (p.flotantes === false ? [] : [
+  const flotantes = (p.flotantes === false || !conIsla ? [] : [
     [-2.05, -0.55, -0.6],
     [2.1, -0.25, -0.9],
     [1.7, -0.95, 0.5],
@@ -842,7 +848,7 @@ export function crearEscenarioEvolucion(tipo: string, semilla: number, opciones:
   matSombra.toneMapped = false;
   const geoSombra = new CircleGeometry(1, 40).rotateX(-Math.PI / 2);
   nuevos.push(matSombra, geoSombra);
-  for (const radio of [1.7, 1.35, 1.0, 0.65]) {
+  for (const radio of conIsla ? [1.7, 1.35, 1.0, 0.65] : []) {
     const m = new Mesh(geoSombra, matSombra);
     m.scale.set(radio, 1, radio * 0.75);
     m.position.y = -1.9;
@@ -858,19 +864,23 @@ export function crearEscenarioEvolucion(tipo: string, semilla: number, opciones:
   if (brilla) (matCae as MeshBasicNodeMaterial).toneMapped = false;
   matCae.side = DoubleSide;
   nuevos.push(geoCae, matCae);
-  const n = CUANTAS[p.cae];
+  // Sin isla, más y más repartido: el clima de todo el sitio, no solo alrededor de la criatura.
+  const n = Math.round(CUANTAS[p.cae] * (conIsla ? 1 : 1.8));
   const malla = new InstancedMesh(geoCae, matCae, n);
   malla.instanceMatrix.setUsage(DynamicDrawUsage);
   malla.frustumCulled = false;
   grupo.add(malla);
   const sube = SUBEN.has(p.cae);
   const nacer = (q: Particula, alPrincipio: boolean) => {
-    const ang = r() * Math.PI * 2;
+    // Sin isla, lo que sube nace detrás y a los lados (las burbujas grandes tapaban a la criatura).
+    const ang = sube && !conIsla ? Math.PI - 0.4 + r() * (Math.PI + 0.8) : r() * Math.PI * 2;
     // Las que caen, alrededor de la criatura; las que suben, desde la isla.
     // Lejos del centro: lo que caía cerca cruzaba por delante de la criatura (probador, 2026-11-19).
-    const rr = sube ? R_LISO - 0.1 + r() * (R - R_LISO) : 1.05 + Math.sqrt(r()) * 1.6;
+    const rr = sube ? R_LISO - 0.1 + r() * (R - R_LISO) : conIsla ? 1.05 + Math.sqrt(r()) * 1.6 : 1.1 + Math.sqrt(r()) * 3.4;
     const alto = sube ? alturaSuelo(p, Math.cos(ang) * rr, Math.sin(ang) * rr, s) + 0.02 : 3.2 + r() * 1.4;
     q.pos.set(Math.cos(ang) * rr, alPrincipio && !sube ? alto - r() * 3.6 : alto, Math.sin(ang) * rr * 0.85);
+    // Y lo que cae por delante, apartado del centro, para no cruzar por delante de la criatura.
+    if (!conIsla && q.pos.z > 0 && Math.abs(q.pos.x) < 0.9) q.pos.x = (q.pos.x < 0 ? -1 : 1) * (0.9 + r() * 0.8);
     const lento = PLANEAN.has(p.cae);
     q.vel.set(0, sube ? 0.35 + r() * 0.45 : lento ? -(0.45 + r() * 0.25) : p.cae === 'gota' ? -4.5 : -(0.6 + r() * 0.6), 0);
     q.giro.set(r() * 6, r() * 6, r() * 6);

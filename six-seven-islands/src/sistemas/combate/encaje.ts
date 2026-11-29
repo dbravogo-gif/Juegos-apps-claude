@@ -145,3 +145,39 @@ export function disponer(sitios: readonly Sitio[], horizonte: number, aspecto: n
     sitios: crudos.map((c, i) => ({ x: c.x * altura + dx, z: c.z * altura + dz, escala: (sitios[i]!.ancho * altura) / c.ancho })),
   };
 }
+
+/**
+ * Los fondos de evolución (autor, 2026-11-29: «Fondos Ev <tipo>»), por tipo: el horizonte y la
+ * plataforma pintada (su centro y su ancho en la imagen). Medidos sobre los del autor. El archivo es
+ * `evolucion-<tipo>.webp` en src/assets/fondos/.
+ */
+export const EVOLUCIONES: Readonly<Record<string, { horizonte: number; plataforma: Sitio }>> = {
+  infernal: { horizonte: 0.41, plataforma: s(0.505, 0.63, 0.49) },
+  tierra: { horizonte: 0.42, plataforma: s(0.475, 0.63, 0.51) },
+  veneno: { horizonte: 0.34, plataforma: s(0.5, 0.615, 0.38) },
+  acero: { horizonte: 0.26, plataforma: s(0.505, 0.625, 0.41) },
+  agua: { horizonte: 0.38, plataforma: s(0.49, 0.6, 0.38) },
+  aire: { horizonte: 0.27, plataforma: s(0.5, 0.56, 0.4) },
+  ancestral: { horizonte: 0.42, plataforma: s(0.495, 0.61, 0.55) },
+  bicho: { horizonte: 0.37, plataforma: s(0.49, 0.585, 0.38) },
+  comun: { horizonte: 0.47, plataforma: s(0.49, 0.615, 0.54) },
+  electrico: { horizonte: 0.43, plataforma: s(0.495, 0.62, 0.55) },
+  espectral: { horizonte: 0.36, plataforma: s(0.5, 0.605, 0.42) },
+  hielo: { horizonte: 0.45, plataforma: s(0.5, 0.6, 0.55) },
+  lucha: { horizonte: 0.37, plataforma: s(0.5, 0.61, 0.66) },
+  mental: { horizonte: 0.49, plataforma: s(0.495, 0.635, 0.55) },
+  oscuridad: { horizonte: 0.47, plataforma: s(0.495, 0.645, 0.55) },
+  planta: { horizonte: 0.29, plataforma: s(0.49, 0.6, 0.4) },
+  roca: { horizonte: 0.31, plataforma: s(0.49, 0.62, 0.38) },
+};
+
+/**
+ * Dónde evoluciona la criatura en un fondo de evolución: en el centro de la plataforma, con el Sello
+ * dentro de ella (unas tres quintas partes de su ancho) y de un tamaño parecido en todos los fondos.
+ */
+export function sitioEvolucion(tipo: string): { horizonte: number; sitio: Sitio } | null {
+  const e = EVOLUCIONES[tipo];
+  if (!e) return null;
+  const { u, v, ancho } = e.plataforma;
+  return { horizonte: e.horizonte, sitio: s(u, v, Math.min(0.32, Math.max(0.25, ancho * 0.6))) };
+}
