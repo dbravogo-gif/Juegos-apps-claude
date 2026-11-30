@@ -107,13 +107,32 @@ export const GUION_ISLA3: Guion = {
   'tendero-tejeda': [{ dialogo: { lineas: [{ quien: 'Tendero', texto: '¡Buenas! Para el pinar, pociones. La niebla cansa más de lo que parece.' }] } }],
   'enfermera-agaete': [{ dialogo: { lineas: [{ quien: 'Enfermera', texto: 'Bienvenido a Agaete. Antes del terrero, deja a tu equipo como nuevo.' }] } }],
   'tendero-agaete': [{ dialogo: { lineas: [{ quien: 'Tendero', texto: '¡Buenas! Los luchadores del terrero no dan tregua: llévate de todo.' }] } }],
+  // El barco a Tenerife (2026-11-30), como los de antes: con la pintadera entera de Gran Canaria.
   'marinero-agaete': [
     {
+      sin: 'gimnasio3-vencido',
       dialogo: {
         lineas: [
           { quien: 'Marinero', texto: 'Este barco va a Tenerife. Saldrá en cuanto el capitán vuelva del terrero.' },
           { quien: 'Marinero', texto: 'Dicen que en Tenerife hay una puerta en el Teide que nadie abre desde hace años.' },
         ],
+      },
+    },
+    {
+      sin: 'isla3-completada',
+      dialogo: {
+        lineas: [{ quien: 'Marinero', texto: '¡Has unido la pintadera de Gran Canaria! El capitán ha vuelto: el barco sale hacia Tenerife cuando tú digas.' }],
+        pregunta: { quien: 'Marinero', texto: '¿Subes al barco?' },
+        efecto: { viaje: 4, condicion: 'isla3-completada' },
+        tras: [{ quien: 'Marinero', texto: '¡Pues arriba! Rumbo a Santa Cruz.' }],
+      },
+    },
+    {
+      dialogo: {
+        lineas: [{ quien: 'Marinero', texto: 'El barco a Tenerife sale cuando tú digas.' }],
+        pregunta: { quien: 'Marinero', texto: '¿Vuelves a Tenerife?' },
+        efecto: { viaje: 4 },
+        tras: [{ quien: 'Marinero', texto: '¡Levamos anclas!' }],
       },
     },
   ],

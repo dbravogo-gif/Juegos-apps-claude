@@ -21,6 +21,15 @@ dónde pisa cada criatura en la imagen (1 contra 1 y 2 contra 2), con su ancho. 
 fichas las tapan, en 1280 × 800 y 1280 × 720. Ninguno lleva las losas de jable 3D (sobre la arena
 pintada parecían platos de plástico): una sombra suave bajo cada criatura.
 
+## Faltan: los cuatro de Tenerife (`ISLA-4.md`)
+
+Mientras no estén, Santa Cruz y La Laguna usan `gc-ciudad`, y Anaga, `gc-pinar`.
+
+- `tf-laurisilva`: el monte de Anaga, bosque de laureles con niebla.
+- `tf-medianias`: La Laguna, La Matanza y Tegueste (y Santa Cruz mientras no haya otro de ciudad).
+- `tf-costa`: Puerto de la Cruz, Los Gigantes y Los Cristianos.
+- `tf-canadas`: la subida al Teide, lava y piedras de colores.
+
 ## Pendiente de repintar (opcional)
 
 - `gc-barranco` y `gc-cumbres`: la plataforma de delante está tan abajo que el cuadro de texto la

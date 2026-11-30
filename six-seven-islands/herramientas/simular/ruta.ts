@@ -72,6 +72,16 @@ export const RECORRIDOS: readonly Recorrido[] = [
     ],
     jefes: ['aprendiz-electrico-3', 'comandante-nublo', 'lider-lucha'],
   },
+  // Tenerife, fase 1 (ISLA-4.md): sin jefe hasta el gimnasio de Agua (fase 2).
+  {
+    isla: 4,
+    tramos: [
+      { zona: 'santacruz', entrenadores: [o('paseante-rambla'), o('pescador-darsena')] },
+      { zona: 'laguna', entrenadores: [o('estudiante-laguna'), o('paseante-laguna'), o('tuno-laguna')] },
+      { zona: 'anaga', entrenadores: [o('excursionista-anaga'), o('buscador-anaga'), o('pastor-anaga'), o('guarda-anaga')] },
+    ],
+    jefes: [],
+  },
 ];
 
 /** Los entrenadores que no se luchan por separado (van con otro en un dos contra dos). */

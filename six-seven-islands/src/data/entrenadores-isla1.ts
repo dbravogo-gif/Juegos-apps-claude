@@ -60,6 +60,8 @@ const OFICIO: Readonly<Record<string, string>> = {
   pescador: 'Pescador',
   pulpero: 'Pulpero',
   surfista: 'Surfista',
+  // La tuna de la universidad de La Laguna (Tenerife): estudiantes que cantan por la calle.
+  tuno: 'Tuno',
   soldado: 'Soldado de {rama}',
   // Tu amigo habla con el nombre que le pusiste.
   amigo: '{amigo}',

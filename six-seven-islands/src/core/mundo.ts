@@ -100,7 +100,7 @@ export type Condicion =
   | 'gimnasio-vencido'
   /** Se zarpa por primera vez de Morro Jable a Gran Canaria. */
   | 'isla2-completada'
-  /** Aún no se cumple: llegará con el barco de Agaete a Tenerife. */
+  /** Se zarpa por primera vez de Agaete a Tenerife. */
   | 'isla3-completada'
   /** Ya te ha llegado el mensaje del rival al salir del museo (HISTORIA.md). */
   | 'mensaje-rival'
@@ -124,6 +124,8 @@ export type Condicion =
   | 'amigo2-conocido'
   /** Has vencido a los dos líderes de Gran Canaria en el terrero: la pintadera entera. */
   | 'gimnasio3-vencido'
+  /** Aún no se cumple: llegará con el gimnasio de Agua del Puerto de la Cruz (Tenerife, fase 2). */
+  | 'gimnasio4-vencido'
   /** Has dicho que sí a luchar ya con un entrenador que lo pregunta (el terrero de Agaete). */
   | `listo:${string}`;
 export const TODAS_LAS_CONDICIONES: ReadonlySet<Condicion> = new Set(['inicial-elegida', 'anciano', 'gimnasio-vencido', 'mensaje-rival', 'soldados-fuego']);
@@ -207,8 +209,8 @@ export interface DefZona {
   casas?: EstiloCasas;
   /** Qué árbol son sus `T` (por defecto, palmeras). */
   arboles?: 'palmera' | 'laurel' | 'almendro' | 'pino';
-  /** Qué crece entre sus rocas: secano (por defecto), humedad o volcán. */
-  flora?: 'seca' | 'humeda' | 'volcan';
+  /** Qué crece entre sus rocas: secano (por defecto), humedad, volcán o laurisilva (piedra con musgo, sin tajinastes). */
+  flora?: 'seca' | 'humeda' | 'volcan' | 'laurisilva';
   /** El tiempo que hace: la calima de Las Dunas (unas partículas de polvo; solo se ve). */
   clima?: 'calima' | 'viento' | 'niebla';
   /** Colores propios del suelo de la zona, por letra; mandan sobre los de la isla. */

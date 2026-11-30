@@ -1,6 +1,6 @@
-# Isla 4: Tenerife (recorrido del autor, sin construir)
+# Isla 4: Tenerife (recorrido del autor; fase 1 hecha)
 
-2026-11-23. **No se construye nada hasta que el autor la apruebe.** Ya estaba decidido:
+2026-11-23. Ya estaba decidido:
 - el gimnasio, de Agua, en el Puerto de la Cruz, con el líder a nivel 36-38
   (`herramientas/criaturas/plan.py`);
 - la Liga, al final del juego, dentro del Teide;
@@ -110,6 +110,26 @@ laberinto a oscuras (Eléctrico).
 
 ## Estado
 
-Recorrido decidido por el autor (2026-11-26). Se construye por fases cuando él dé la salida; la
-propuesta de Claude es hacerlo después de las decisiones pendientes de la revisión (D7, D3, D5, D8
-y D4, en `RESUMEN-ISLAS.md`).
+Recorrido decidido por el autor (2026-11-26); salida dada el 2026-11-30 («vete generando Tenerife»).
+
+**Fase 1, hecha (2026-11-30):** `herramientas/isla4.py` → `src/data/isla4.ts`, con sus interiores,
+guion, entrenadores y salvajes (`*-isla4.ts`) y `tests/isla4.test.ts`.
+- **El barco:** el marinero de Agaete zarpa a Santa Cruz tras el terrero (`isla3-completada`), y el
+  de Santa Cruz vuelve al muelle de Agaete.
+- **Santa Cruz:** casas blancas de balcones, la Rambla con laureles, el parque García Sanabria con
+  su reloj de flores, la plaza de España con su lago, el museo, el refugio y la tienda. El
+  conductor de la guagua 111 espera en la parada (sale en la fase 3).
+- **La Laguna:** calles rectas, casas de colores, la catedral, la universidad, el refugio, la
+  tienda, la plaza del Adelantado y la vega con hierba. Al oeste, la carretera del Puerto de la
+  Cruz, en obras (dos obreros) hasta la fase 2.
+- **Anaga:** laurisilva cerrada con niebla, hierba que corta la senda tres veces, el mirador del
+  Teide, el caserío de casas cueva de Chinamada y, al final, el guarda y la playa de Benijo con los
+  roques. Flora de roca propia (`laurisilva`), sin tajinastes, que son de Las Cañadas.
+- **Niveles, provisionales:** salvajes 26 a 30 y entrenadores 28 a 31, con criaturas que ya hay.
+  El simulador llega a Gran Canaria con la inicial a 27: si los entrenadores de Tenerife se hacen
+  duros, se bajan.
+- **Fondos:** los de Gran Canaria que más se parecen (`gc-ciudad` y `gc-pinar`) hasta que el autor
+  pinte los cuatro de Tenerife.
+
+**Siguiente: la fase 2** (Puerto de la Cruz con el gimnasio de Agua y su regata, La Matanza y la
+romería de Tegueste). Antes, proponerle al autor el manejo de la regata.

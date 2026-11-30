@@ -1,6 +1,6 @@
 # Equilibrio de Six-seven islands
 
-Generado el 2026-11-29 con `npm run equilibrio` (`herramientas/simular/`). No se edita a mano.
+Generado el 2026-11-30 con `npm run equilibrio` (`herramientas/simular/`). No se edita a mano.
 
 **Cómo se calcula** (supuestos, para leer los números con cuidado):
 
@@ -155,3 +155,4 @@ Nivel de la inicial al llegar a cada jefe; entre paréntesis, si toda la experie
 | Lanzarote | 3650 |
 | Fuerteventura | 9190 |
 | Gran Canaria | 19500 |
+| Tenerife | 8980 |
