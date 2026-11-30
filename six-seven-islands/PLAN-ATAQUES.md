@@ -169,6 +169,27 @@ El núcleo no las tiene. Cada una, con lo que aporta y lo que cuesta; el autor e
 
 **Mi propuesta:** 1, 2 y 3; quizá 6 más adelante.
 
+**Elegido por el autor (2026-11-30):**
+
+- **Daño de rebote y recarga, dos ataques de cada uno**, para que sean especiales. Propuesta:
+  - rebote: uno Común físico de 120 y uno de Aire físico de 120;
+  - recarga: uno Común mágico de 150 y uno de Lucha físico de 150.
+
+  Los Comunes podrán ser MT, para que los tenga quien los busque.
+- **Climas:** primero, que **los de los gimnasios favorezcan a su tipo**, además de lo que ya hacen.
+  Los ataques de ese tipo pegan ×1,3 mientras dure el campo:
+
+  | Gimnasio | Campo | Lo que ya hace | Lo que se añade |
+  | --- | --- | --- | --- |
+  | Roca | tormenta de arena | 1/16 de daño cada turno a quien no sea Roca, Tierra ni Acero | Roca ×1,3 |
+  | Aire | viento | los del gimnasio, el doble de rápidos | Aire ×1,3 |
+  | Eléctrico | campo eléctrico | Eléctrico ×1,3 | las Eléctricas no se paralizan |
+  | Lucha | agarre | tus criaturas empiezan confusas | Lucha ×1,3 |
+
+  Al empezar el combate, un cartel lo dice. Ataques que traigan el clima (lluvia, sol…): se
+  pregunta al autor, porque reutilizan esto mismo.
+- **Varios golpes, cargar, congelación y desquite:** no, por ahora.
+
 ## Fase 2: qué aprende cada forma y a qué nivel
 
 **Método, forma por forma:**

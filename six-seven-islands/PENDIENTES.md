@@ -141,8 +141,16 @@ Lista viva (2026-11-13). Lo de arriba son decisiones; esto es trabajo suyo:
   (lo que parece de prototipo).
 - **Pasar la escena de recibir la inicial** (D8): la abrazas o le acercas la mano para que la
   huela.
-- **Elegir las mecánicas nuevas de los ataques** (`PLAN-ATAQUES.md`, «Mecánicas nuevas: ideas»).
-  El plan está aprobado (2026-11-29).
+- **Ataques de clima** (lluvia, sol, arena, granizo): sí o no (`PLAN-ATAQUES.md`). Rebote y
+  recarga, elegidos (2026-11-30).
+- **D9, lo que parece de prototipo:** elegir de la lista de candidatas (2026-11-30): pasos cerrados de
+  bloques lisos; vacíos de Sotavento, Ajuy y Cofete; jardines de Puerto del Rosario y Morro Jable sin
+  nada encima; gimnasio de Aire por dentro; edificios provisionales (museo, gimnasios, faro); gente y
+  estatuas de KayKit; criaturas sin animación; golpes sin animación de ataque; chispas y partículas
+  de bolitas y píldoras; luz sin contorno.
+- **Criatura transformable** (autor, 2026-11-30: robot ↔ avión, en la 2.ª y 3.ª forma de una
+  línea): propuesta enviada (despiece y reensamblaje por código; Meshy no anima transformaciones).
+  Falta que conteste si cambiar de forma gasta el turno y que haga las imágenes de las dos formas.
 - **Pasar los nombres de Pok50 a Pok54** cuando los tenga (autor, 2026-11-29: «ya te pasaré el
   nombre»).
 - **Repintar fondos** (autor, 2026-11-29: «ya te haré los fondos de nuevo, recuérdamelo de vez en

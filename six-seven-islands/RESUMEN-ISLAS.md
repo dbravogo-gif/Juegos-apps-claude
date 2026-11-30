@@ -146,7 +146,8 @@ Dos ramas desde Santa Cruz, una detrás de otra. El detalle está en `ISLA-4.md`
 - **D7, los tamaños:** un tamaño mínimo para todo, para que se vea bien: la compañera y las
   criaturas pequeñas.
 - **D8, los momentos:**
-  - la escena de recibir la inicial (la abrazas o le acercas la mano para que la huela) la
-    pasará el autor;
+  - la escena de recibir la inicial (la abrazas o le acercas la mano para que la huela): **la
+    diseña Claude** (autor, 2026-11-30), con esas dos ideas;
   - en el Equipo, una miniatura de cada criatura (las hace Claude).
-- **D9, lo que parece de prototipo:** queda pendiente.
+- **D9, lo que parece de prototipo:** Claude propone las candidatas y el autor elige (2026-11-30).
+  Lista en el mensaje de ese día y en `PENDIENTES.md`.
