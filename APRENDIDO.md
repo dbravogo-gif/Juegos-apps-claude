@@ -272,3 +272,10 @@ nivel: de nota a regla, y de regla a prueba o hook.
   - Le dije que el rango era el de toda la línea evolutiva; en los datos cambia de una forma a otra
     (Dragosil 55, Dragalis 170). Se vio al meter Pok78-81 y se le corrigió.
   - Barrera: antes de afirmar cómo funciona algo del juego, se comprueba en los datos (R2).
+- **2026-11-30 · Un bosque hecho con roca parecía un secarral** (Six-seven islands, Anaga). La
+  primera versión de la laurisilva salió con suelo de tierra (`:`), crestas de roca y la flora
+  `humeda`, que pone tajinastes, una planta de Las Cañadas.
+  - Se vio en la captura antes de publicar: suelo de hierba oscura, crestas de laureles (`T`, van
+    instanciados, así que cuestan poco) y una flora `laurisilva` sin tajinastes.
+  - Barrera: cada zona nueva se mira en una captura antes de darla por hecha, y la flora y los
+    árboles se eligen por el paisaje real, no por el que ya existe.
