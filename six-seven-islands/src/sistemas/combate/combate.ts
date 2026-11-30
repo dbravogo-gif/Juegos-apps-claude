@@ -32,7 +32,8 @@ import {
   type Texture,
 } from 'three/webgpu';
 import { describirMovimiento } from '../../core/describir';
-import { delAliado, iniciarCombate, objetivoDe, reemplazar, resolverTurno, type Accion, type EstadoCombate, type Evento, type FichaCombate, type Ref, type Resultado } from '../../core/combate';
+import { delAliado, esperaTransformacion, iniciarCombate, objetivoDe, reemplazar, resolverTurno, type Accion, type EstadoCombate, type Evento, type FichaCombate, type Ref, type Resultado } from '../../core/combate';
+import { separar, soltarPiezas, trocear } from '../../arte/despiece';
 import { nombreDe, objetoUtil } from '../../core/criatura';
 import type { Criatura } from '../../core/modelo';
 import { CALIDAD_ZONA, MEDIA_BLANCA, MEDIA_VERDE, zonaBarra } from '../../core/captura';
@@ -240,6 +241,11 @@ export class Combate implements Subsistema {
   private opciones: Opcion[] = [];
   /** La figura de cada criatura del combate, por su uid: se cargan todas al empezar. */
   private figuras = new Map<string, Group>();
+  /** La figura de la otra forma de las tuyas que se transforman (y su alto), cargada al empezar. */
+  private figurasAlternas = new Map<string, Group>();
+  private altosAlternos = new Map<string, number>();
+  /** Elegido «Transformar»: el ataque que se elija irá con la transformación delante. */
+  private transformarPendiente = false;
   /** El alto de cada figura en la arena, por uid. */
   private altos = new Map<string, number>();
   /** Nivel de cada criatura tuya al empezar: las que suben y ya pueden, evolucionan al ganar. */
@@ -500,6 +506,9 @@ export class Combate implements Subsistema {
     this.estado = r.estado;
     // Todas las figuras, antes del fundido: un cambio de criatura no espera a cargar nada.
     this.figuras.clear();
+    this.figurasAlternas.clear();
+    this.altosAlternos.clear();
+    this.transformarPendiente = false;
     const todas = r.estado.lados.flatMap((l, lado) => l.equipo.map((c) => [lado, c] as const));
     // Cada una a su altura, con la diferencia comprimida (ARTE.md, «Escala de las criaturas»).
     this.altos.clear();
@@ -508,6 +517,13 @@ export class Combate implements Subsistema {
         const alto = TAMANO[lado] * escalaPorAltura(DATOS.especies[c.especie]?.altura);
         this.altos.set(c.uid, alto);
         this.figuras.set(c.uid, await figuraCriatura(MODELO_DE[c.especie] ?? MODELO_DE['inicial-roca'], 'color', alto));
+        // La otra forma de las tuyas que se transforman, para que el cambio no espere a cargar nada.
+        const alterna = DATOS.especies[c.especie]?.formaAlterna;
+        if (lado === 0 && alterna && MODELO_DE[alterna]) {
+          const altoAlterna = TAMANO[0] * escalaPorAltura(DATOS.especies[alterna]?.altura);
+          this.altosAlternos.set(c.uid, altoAlterna);
+          this.figurasAlternas.set(c.uid, await figuraCriatura(MODELO_DE[alterna], 'color', altoAlterna));
+        }
       }),
     );
     // Lo que hace falta para evolucionar al final, ya cargado: el nivel de cada una y su forma siguiente.
@@ -840,6 +856,8 @@ export class Combate implements Subsistema {
 
   /** Manda la acción del jugador al núcleo y enseña lo que pasa en el turno. */
   private enviar(a: Accion): void {
+    if (a.tipo === 'movimiento' && this.transformarPendiente) a = { ...a, transformar: true };
+    this.transformarPendiente = false;
     let r: Resultado;
     try {
       r = resolverTurno(this.estado!, { 0: [a] }, DATOS);
@@ -1000,6 +1018,10 @@ export class Combate implements Subsistema {
             },
             animar: (t) => this.animarSalida(p, t, cubo!, destello!, abierto),
           });
+          break;
+        }
+        case 'transforma': {
+          this.encolarTransformacion(this.pos(ev.ref), ev.ficha.uid, ev.nombre);
           break;
         }
         case 'usa': {
@@ -1368,10 +1390,27 @@ export class Combate implements Subsistema {
           { html: boton('Equipo'), activa: (this.formato === 2 ? this.nPropias : e.lados[0].equipo.length) > 1, elegir: () => this.abrirMenu('equipo') },
           { html: boton('Huir'), activa: e.salvaje, elegir: () => this.enviar({ tipo: 'huir' }) },
         ];
+        {
+          // La que se transforma (autor, 2026-11-30): no gasta el turno; después se elige el ataque.
+          this.transformarPendiente = false;
+          const espera = esperaTransformacion(e, { lado: 0, hueco: 0 }, DATOS);
+          if (espera !== null) {
+            this.opciones.push({
+              html: boton('Transformar', espera > 0 ? `En ${espera} ${espera === 1 ? 'turno' : 'turnos'}` : 'No gasta el turno'),
+              activa: espera === 0,
+              elegir: () => {
+                this.transformarPendiente = true;
+                this.abrirMenu('ataques');
+              },
+            });
+          }
+        }
         break;
       case 'ataques': {
         // Sin pistas en los botones (al autor no le gustaron, 2026-11-15): la tabla, con la T.
-        texto = `¿Qué hará ${nombre}? (T: tabla de tipos · X: volver)`;
+        texto = this.transformarPendiente
+          ? `${nombre} se transformará. ¿Y después? (X: no transformarse)`
+          : `¿Qué hará ${nombre}? (T: tabla de tipos · X: volver)`;
         this.opciones = c.movimientos.map((m, indice) => {
           const mov = DATOS.movimientos[m.id];
           return {
@@ -1963,6 +2002,95 @@ export class Combate implements Subsistema {
         this.velo.style.cssText = 'opacity:0';
         this.restosEvolucion.push({ grupo, nuevos });
         this.evolucion = null;
+      },
+    });
+  }
+
+  /**
+   * La transformación (autor, 2026-11-30; opción A): tiembla, se despieza en unas 30 piezas que salen
+   * girando con chispas y ruido de engranajes, las piezas cambian a las de la otra forma y vuelven a
+   * su sitio con un golpe de metal. Al final, la figura de la otra forma en su lugar.
+   */
+  private encolarTransformacion(p: number, uid: string, nombre: string): void {
+    const nueva = this.figurasAlternas.get(uid);
+    const vieja = this.figuras.get(uid);
+    if (!nueva || !vieja) {
+      this.encolar({ texto: `¡${nombre}!`, duracion: 0.8, saltable: true });
+      return;
+    }
+    let piezasVieja: ReturnType<typeof trocear> | null = null;
+    let piezasNueva: ReturnType<typeof trocear> | null = null;
+    let hecho = false;
+    // Que se despliegue, no que estalle: las piezas, a poco menos de media altura de su sitio.
+    const lejos = () => (this.luchadores[p]?.alto ?? 1) * 0.42;
+    const suave = (u: number) => 1 - (1 - u) ** 3;
+    const conRebote = (u: number) => 1 + 2.2 * (u - 1) ** 3 + 1.2 * (u - 1) ** 2;
+    this.encolar({
+      texto: `¡${nombre.replace(/ \(robot\)$/, '')} se transforma!`,
+      sonido: 'transformar',
+      duracion: 1.6,
+      saltable: false,
+      empezar: () => {
+        const l = this.luchadores[p];
+        if (!l) return;
+        piezasVieja = trocear(vieja);
+        piezasNueva = trocear(nueva);
+        vieja.add(piezasVieja.grupo, piezasNueva.grupo);
+        piezasVieja.grupo.visible = false;
+        piezasNueva.grupo.visible = false;
+        this.chispas(p, 0xffe39a);
+      },
+      animar: (t) => {
+        const l = this.luchadores[p];
+        if (!l || !piezasVieja || !piezasNueva || hecho) return;
+        const modelo = vieja.children.filter((o) => o !== piezasVieja!.grupo && o !== piezasNueva!.grupo);
+        if (t < 0.12) {
+          // Tiembla, como cogiendo carrerilla.
+          l.extra.set(Math.sin(t * 160) * 0.03, 0, 0);
+          return;
+        }
+        l.extra.set(0, 0, 0);
+        for (const o of modelo) o.visible = false;
+        if (t < 0.5) {
+          piezasVieja.grupo.visible = true;
+          piezasNueva.grupo.visible = false;
+          separar(piezasVieja.piezas, suave((t - 0.12) / 0.38), lejos());
+          piezasVieja.grupo.scale.setScalar(1);
+        } else if (t < 0.6) {
+          // El cruce: las viejas se encogen fuera y las nuevas crecen fuera.
+          const u = (t - 0.5) / 0.1;
+          // Un destello suave en el cruce.
+          this.velo.style.cssText = `opacity:${(0.28 * (1 - Math.abs(u - 0.5) * 2)).toFixed(3)};background:#fffbe8`;
+          piezasVieja.grupo.scale.setScalar(1 - u);
+          piezasNueva.grupo.visible = true;
+          separar(piezasNueva.piezas, 1, lejos());
+          piezasNueva.grupo.scale.setScalar(u);
+        } else if (t < 0.95) {
+          this.velo.style.cssText = 'opacity:0';
+          piezasVieja.grupo.visible = false;
+          piezasNueva.grupo.scale.setScalar(1);
+          separar(piezasNueva.piezas, Math.max(0, 1 - conRebote((t - 0.6) / 0.35)), lejos());
+        } else {
+          // Montada: la figura de la otra forma ocupa su sitio (y la vieja queda para volver).
+          hecho = true;
+          for (const o of modelo) o.visible = true;
+          piezasVieja.grupo.removeFromParent();
+          piezasNueva.grupo.removeFromParent();
+          soltarPiezas(piezasVieja.piezas);
+          soltarPiezas(piezasNueva.piezas);
+          this.figuras.set(uid, nueva);
+          this.figurasAlternas.set(uid, vieja);
+          const altoViejo = this.altos.get(uid);
+          this.altos.set(uid, this.altosAlternos.get(uid) ?? altoViejo ?? 1);
+          if (altoViejo !== undefined) this.altosAlternos.set(uid, altoViejo);
+          this.ponerLuchador(p, uid);
+          const n = this.luchadores[p]!;
+          n.visible = true;
+          n.escala = 1;
+          this.chispas(p, 0xbfe6ff, 1);
+          this.ctx.eventos.emit('sonido:tocar', { nombre: 'metal' });
+          this.pintarFicha(p, true);
+        }
       },
     });
   }

@@ -11,7 +11,9 @@ import { DATOS_COMBATE_PRUEBA as DATOS, ESPECIE_INICIAL } from '../src/data/comb
 
 const especies = Object.values(DATOS.especies);
 const evolucionadas = new Set(especies.flatMap((e) => (e.evoluciona ?? []).map((ev) => ev.a)));
-const primeras = especies.filter((e) => !evolucionadas.has(e.id));
+// Las formas alternas (el robot de la línea que se transforma) son de la misma etapa que su pareja.
+const alternas = new Set(especies.flatMap((e) => (e.formaAlterna ? [e.formaAlterna] : [])));
+const primeras = especies.filter((e) => !evolucionadas.has(e.id) && !alternas.has(e.id));
 /** Los ataques de tipo que se permiten desde el principio, por especie (autor, 2026-11-26). */
 const DESDE_EL_PRINCIPIO: Record<string, string> = { 'inicial-agua': 'chapoteo' };
 

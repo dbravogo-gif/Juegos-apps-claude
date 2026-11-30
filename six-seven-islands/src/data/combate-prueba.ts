@@ -5,6 +5,7 @@
 
 import type { DatosJuego, Especie, Estadisticas, Movimiento } from '../core/modelo';
 import { ESPECIES_CRIATURAS, MODELO_CRIATURA } from './criaturas';
+import { ESPECIES_TRANSFORMABLES, MODELO_TRANSFORMABLE } from './transformables';
 import { TEMPERAMENTOS } from './temperamentos';
 import { TABLA_TIPOS } from './tipos';
 
@@ -113,7 +114,7 @@ const conFormas = especies.flatMap((e) => {
 });
 
 export const DATOS_COMBATE_PRUEBA: DatosJuego = {
-  especies: Object.fromEntries([...conFormas, ...ESPECIES_CRIATURAS].map((e) => [e.id, e])),
+  especies: Object.fromEntries([...conFormas, ...ESPECIES_CRIATURAS, ...ESPECIES_TRANSFORMABLES].map((e) => [e.id, e])),
   movimientos: Object.fromEntries(movimientos.map((m) => [m.id, m])),
   temperamentos: TEMPERAMENTOS,
   tipos: TABLA_TIPOS,
@@ -155,8 +156,9 @@ export const MODELO_DE: Readonly<Record<string, string>> = {
   ...Object.fromEntries(
     ['agua', 'planta', 'infernal', 'roca', 'tierra'].flatMap((t) => [2, 3].map((n) => [`inicial-${t}-${n}`, `iniciales/inicial-${t}-${n}.glb`])),
   ),
-  // Las del autor, con su modelo (criaturas.ts, generado).
+  // Las del autor, con su modelo (criaturas.ts, generado), y la línea que se transforma.
   ...MODELO_CRIATURA,
+  ...MODELO_TRANSFORMABLE,
 };
 
 /** Con lo que empieza la mochila al elegir la inicial: poco (autor, 2026-11-11). */

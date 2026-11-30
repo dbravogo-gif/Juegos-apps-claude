@@ -176,18 +176,18 @@ El núcleo no las tiene. Cada una, con lo que aporta y lo que cuesta; el autor e
   - recarga: uno Común mágico de 150 y uno de Lucha físico de 150.
 
   Los Comunes podrán ser MT, para que los tenga quien los busque.
-- **Climas:** primero, que **los de los gimnasios favorezcan a su tipo**, además de lo que ya hacen.
-  Los ataques de ese tipo pegan ×1,3 mientras dure el campo:
-
-  | Gimnasio | Campo | Lo que ya hace | Lo que se añade |
-  | --- | --- | --- | --- |
-  | Roca | tormenta de arena | 1/16 de daño cada turno a quien no sea Roca, Tierra ni Acero | Roca ×1,3 |
-  | Aire | viento | los del gimnasio, el doble de rápidos | Aire ×1,3 |
-  | Eléctrico | campo eléctrico | Eléctrico ×1,3 | las Eléctricas no se paralizan |
-  | Lucha | agarre | tus criaturas empiezan confusas | Lucha ×1,3 |
-
-  Al empezar el combate, un cartel lo dice. Ataques que traigan el clima (lluvia, sol…): se
-  pregunta al autor, porque reutilizan esto mismo.
+- **Climas (autor, 2026-11-30):**
+  - **Aire, Eléctrico y Lucha se quedan como están:** el viento solo sube la Celeridad (más sería
+    demasiado fuerte), el campo eléctrico solo sube los ataques eléctricos y el agarre solo confunde.
+  - **La tormenta de arena favorece a Tierra, no a Roca.** Dos caminos, a elegir:
+    - (a) La tormenta, como en el género: daña a quien no sea Tierra, Roca ni Acero y sube el
+      Escudo de los de Tierra. El gimnasio de Roca se queda con ella.
+    - (b) **Recomendada:** la tormenta de arena para Tierra (lo de a) y un clima nuevo para el
+      gimnasio de Roca, el **desprendimiento**: caen piedras que dañan un poco a quien no sea Roca,
+      y los ataques de Roca pegan ×1,3. El fondo de evolución de Roca ya tiene piedras que caen.
+  - **Ataques de clima, sí:** lluvia, sol, tormenta de arena, granizo y desprendimiento, durante 5
+    turnos, con el mismo sistema que los campos de los gimnasios.
+  - **Más adelante, pasivas que ponen un campo** al salir la criatura.
 - **Varios golpes, cargar, congelación y desquite:** no, por ahora.
 
 ## Fase 2: qué aprende cada forma y a qué nivel

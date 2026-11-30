@@ -163,5 +163,30 @@
   "id": "01a224b7-29cb-7115-b97c-86057dd4956c",
   "base": "Fantasma 3. Sabana",
   "modo": "normal"
+ },
+ "conceptos/transformer/1. Papel": {
+  "id": "01a22a0e-330c-7686-a9cf-0d4840efe2bc",
+  "base": "1. Papel",
+  "modo": "normal"
+ },
+ "conceptos/transformer/2. Avion": {
+  "id": "01a22a0e-36af-7753-8721-53c68cbbb5b0",
+  "base": "2. Avion",
+  "modo": "normal"
+ },
+ "conceptos/transformer/2. Robot": {
+  "id": "01a22a0e-3a7a-7381-bd0c-06295bfaf0b6",
+  "base": "2. Robot",
+  "modo": "dificil"
+ },
+ "conceptos/transformer/3. Avion": {
+  "id": "01a22a0e-3f42-7074-b441-7d447563daec",
+  "base": "3. Avion",
+  "modo": "dificil"
+ },
+ "conceptos/transformer/3. Robot": {
+  "id": "01a22a0e-43c4-71e0-bb95-ac45a17a3975",
+  "base": "3. Robot",
+  "modo": "dificil"
  }
 }
