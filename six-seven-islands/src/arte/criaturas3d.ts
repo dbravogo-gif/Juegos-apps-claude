@@ -38,8 +38,20 @@ export type Acabado = 'color' | 'piedra';
  * dibujo es gris carbón (unos 65): con 0,7 queda en unos 55 y las llamas, igual de naranjas
  * (autor, 2026-11-13).
  */
-export const RETOQUE: Readonly<Record<string, { luz: number }>> = {
+/**
+ * Retoques por modelo: `luz`, la de su textura; `giro`, radianes sobre el eje vertical antes de
+ * medirlo, para los que Meshy no hizo mirando al frente (+z).
+ */
+export const RETOQUE: Readonly<Record<string, { luz?: number; giro?: number }>> = {
   'iniciales/inicial-infernal-1.glb': { luz: 0.7 },
+  // La línea que se transforma (autor, 2026-11-30): los aviones salen de Meshy con el morro hacia −x
+  // (de perfil); un cuarto de vuelta y miran al frente. Los robots, un poco de lado, para que no se
+  // vean tan de espaldas en tu lado del combate.
+  'criaturas/x1-1.glb': { giro: Math.PI / 2 },
+  'criaturas/x1-2.glb': { giro: Math.PI / 2 },
+  'criaturas/x1-3.glb': { giro: Math.PI / 2 },
+  'criaturas/x1-2r.glb': { giro: -0.45 },
+  'criaturas/x1-3r.glb': { giro: -0.45 },
 };
 
 const materiales = new Map<string, Material>();
@@ -91,6 +103,8 @@ export async function figuraCriatura(modelo: string, acabado: Acabado, tamano: n
     malla.castShadow = true;
     malla.receiveShadow = acabado === 'piedra';
   });
+  copia.rotation.y = RETOQUE[modelo]?.giro ?? 0;
+  copia.updateMatrixWorld(true);
   const caja = new Box3().setFromObject(copia);
   const tam = caja.getSize(new Vector3());
   const escala = tamano / Math.max(tam.y, Math.max(tam.x, tam.z) * 0.75);

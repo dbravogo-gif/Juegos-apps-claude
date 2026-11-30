@@ -117,8 +117,8 @@ export const EFECTOS = {
   salida5: { onda: 'square', desde: 440, hasta: 440, duracion: 0.09, volumen: 0.1, notas: [0, 4, 7, 12, 16], con: ['salida4', 'redoble'] },
   salidaLeyenda: { onda: 'sawtooth', desde: 220, hasta: 220, duracion: 1.4, volumen: 0.07, acorde: [1, 1.189, 1.498, 2], ataque: 0.25, con: ['salida1', 'retumbo', 'campana'] },
   // La transformación (autor, 2026-11-30): un zumbido de motor que sube y engranajes que chascan.
-  transformar: { onda: 'square', desde: 220, hasta: 880, duracion: 0.85, volumen: 0.05, ataque: 0.1, con: 'engranajes' },
-  engranajes: { onda: 'ruido', desde: 3000, hasta: 1800, duracion: 0.03, volumen: 0.1, filtro: 'bandpass', q: 5, granos: 12, separacion: 0.06 },
+  transformar: { onda: 'square', desde: 220, hasta: 880, duracion: 1.25, volumen: 0.05, ataque: 0.15, con: 'engranajes' },
+  engranajes: { onda: 'ruido', desde: 3000, hasta: 1800, duracion: 0.03, volumen: 0.1, filtro: 'bandpass', q: 5, granos: 18, separacion: 0.065 },
   // Piezas que solo suenan debajo de otras.
   redoble: { onda: 'ruido', desde: 1000, hasta: 400, duracion: 0.07, volumen: 0.12, filtro: 'bandpass', q: 1.2, granos: 6, separacion: 0.055 },
   llamadaLeyenda: { onda: 'square', desde: 440, hasta: 440, duracion: 0.12, volumen: 0.1, notas: [0, 7, 12, 15, 19, 24], retraso: 0.45 },

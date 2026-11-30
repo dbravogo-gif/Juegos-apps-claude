@@ -2028,7 +2028,8 @@ export class Combate implements Subsistema {
     this.encolar({
       texto: `¡${nombre.replace(/ \(robot\)$/, '')} se transforma!`,
       sonido: 'transformar',
-      duracion: 1.6,
+      // Algo más despacio que al principio (autor, 2026-11-30: «¿puedes ralentizarla un poco?»).
+      duracion: 2.3,
       saltable: false,
       empezar: () => {
         const l = this.luchadores[p];

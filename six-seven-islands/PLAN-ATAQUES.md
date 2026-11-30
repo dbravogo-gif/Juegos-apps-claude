@@ -179,10 +179,10 @@ El núcleo no las tiene. Cada una, con lo que aporta y lo que cuesta; el autor e
 - **Climas (autor, 2026-11-30):**
   - **Aire, Eléctrico y Lucha se quedan como están:** el viento solo sube la Celeridad (más sería
     demasiado fuerte), el campo eléctrico solo sube los ataques eléctricos y el agarre solo confunde.
-  - **La tormenta de arena favorece a Tierra, no a Roca.** Dos caminos, a elegir:
+  - **La tormenta de arena favorece a Tierra, no a Roca.** Elegida la **(b)** (autor, 2026-11-30):
     - (a) La tormenta, como en el género: daña a quien no sea Tierra, Roca ni Acero y sube el
       Escudo de los de Tierra. El gimnasio de Roca se queda con ella.
-    - (b) **Recomendada:** la tormenta de arena para Tierra (lo de a) y un clima nuevo para el
+    - **(b), la elegida:** la tormenta de arena para Tierra (lo de a) y un clima nuevo para el
       gimnasio de Roca, el **desprendimiento**: caen piedras que dañan un poco a quien no sea Roca,
       y los ataques de Roca pegan ×1,3. El fondo de evolución de Roca ya tiene piedras que caen.
   - **Ataques de clima, sí:** lluvia, sol, tormenta de arena, granizo y desprendimiento, durante 5
