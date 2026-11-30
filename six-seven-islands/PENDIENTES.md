@@ -149,7 +149,6 @@ Lista viva (2026-11-13). Lo de arriba son decisiones; esto es trabajo suyo:
 - **La línea que se transforma** (avión de papel → hélice → caza, en el juego desde el 2026-11-30):
   sus **nombres**, sus **tipos** (provisionales: Aire y Eléctrico/Aire), si valen sus estadísticas y
   **dónde se encuentra** (hoy, solo en la Caja de criaturas del modo desarrollador).
-- **Climas:** elegir (a) o (b) para la tormenta de arena y el gimnasio de Roca (`PLAN-ATAQUES.md`).
 - **Pasar los nombres de Pok50 a Pok54** cuando los tenga (autor, 2026-11-29: «ya te pasaré el
   nombre»).
 - **Repintar fondos** (autor, 2026-11-29: «ya te haré los fondos de nuevo, recuérdamelo de vez en
