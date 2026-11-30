@@ -25,6 +25,11 @@ import { INTERIORES_ISLA3 } from './interiores-isla3';
 import { ENCUENTROS_ISLA3 } from './encuentros-isla3';
 import { ENTRENADORES_ISLA3 } from './entrenadores-isla3';
 import { GUION_ISLA3 } from './guion-isla3';
+import { ISLA_4, PUERTAS_ISLA4 } from './isla4';
+import { INTERIORES_ISLA4 } from './interiores-isla4';
+import { ENCUENTROS_ISLA4 } from './encuentros-isla4';
+import { ENTRENADORES_ISLA4 } from './entrenadores-isla4';
+import { GUION_ISLA4 } from './guion-isla4';
 
 export interface DatosIsla {
   numero: number;
@@ -135,17 +140,45 @@ export const GRAN_CANARIA: DatosIsla = {
     { hasta: 'amigo2-conocido', texto: 'Sube por Guayadeque y las cumbres hasta el Roque Nublo' },
     { hasta: 'vencido:luchador-3', texto: 'Cruza Tejeda y el pinar de Tamadaba hasta el terrero de Agaete' },
     { hasta: 'gimnasio3-vencido', texto: 'En el terrero de Agaete, lucha con tu amigo contra los dos líderes' },
-    { hasta: 'isla3-completada', texto: 'El barco de Agaete a Tenerife saldrá pronto' },
+    { hasta: 'isla3-completada', texto: 'Toma el barco a Tenerife en el muelle de Agaete' },
   ],
   curanderos: { 'enfermera-palmas': 'refugio-palmas', 'enfermera-guayadeque': 'refugio-guayadeque', 'enfermera-tejeda': 'refugio-tejeda', 'enfermera-agaete': 'refugio-agaete' },
   tenderos: new Set(['tendero-palmas', 'tendero-tejeda', 'tendero-agaete']),
   refugio: 'refugio-palmas',
   llegada: { zona: 'palmas', x: 26, y: 4 },
+  // Desde Tenerife se llega al muelle de Agaete, el del barco.
+  llegadas: { 4: { zona: 'agaete', x: 15, y: 6 } },
   // El gimnasio Eléctrico, con su campo eléctrico (autor, 2026-11-15).
   // El agarre del terrero: tus criaturas pueden quedar confusas (autor, 2026-11-15).
   campos: { 'gimnasio-electrico': { terreno: 'electrico' }, 'gimnasio-lucha': { agarre: true } },
   fondos: { palmas: 'gc-ciudad', isleta: 'gc-isleta', 'gimnasio-electrico': 'gc-gimnasio-electrico', guayadeque: 'gc-barranco', cumbres: 'gc-cumbres', nublo: 'gc-cumbres', tejeda: 'gc-cumbres', tamadaba: 'gc-pinar', agaete: 'gc-isleta', 'gimnasio-lucha': 'gc-terrero', bandama: 'gc-cumbres', maspalomas: 'fv-dunas' },
 };
 
+/**
+ * Tenerife (ISLA-4.md). Fase 1: Santa Cruz, la llegada en barco desde Agaete, La Laguna y los montes
+ * de Anaga. El gimnasio de Agua, en el Puerto de la Cruz, llega en la fase 2.
+ */
+export const TENERIFE: DatosIsla = {
+  numero: 4,
+  nombre: 'Tenerife',
+  def: ISLA_4,
+  puertas: PUERTAS_ISLA4,
+  interiores: INTERIORES_ISLA4,
+  encuentros: ENCUENTROS_ISLA4,
+  entrenadores: ENTRENADORES_ISLA4,
+  guion: GUION_ISLA4,
+  objetivos: [
+    { hasta: 'vencido:guarda-anaga', texto: 'Sube a La Laguna y cruza los montes de Anaga hasta la playa de Benijo' },
+    { hasta: 'gimnasio4-vencido', texto: 'La carretera de La Laguna al Puerto de la Cruz está en obras: abrirá pronto' },
+  ],
+  curanderos: { 'enfermera-santacruz': 'refugio-santacruz', 'enfermera-laguna': 'refugio-laguna' },
+  tenderos: new Set(['tendero-santacruz', 'tendero-laguna']),
+  refugio: 'refugio-santacruz',
+  llegada: { zona: 'santacruz', x: 29, y: 11 },
+  // Sin fondos propios todavía (los pintará el autor: laurisilva, medianías, costa y Las Cañadas):
+  // mientras, los de Gran Canaria que más se parecen.
+  fondos: { santacruz: 'gc-ciudad', laguna: 'gc-ciudad', anaga: 'gc-pinar' },
+};
+
 /** Las islas por su número, de este a oeste. */
-export const ISLAS: Readonly<Record<number, DatosIsla>> = { 1: LANZAROTE, 2: FUERTEVENTURA, 3: GRAN_CANARIA };
+export const ISLAS: Readonly<Record<number, DatosIsla>> = { 1: LANZAROTE, 2: FUERTEVENTURA, 3: GRAN_CANARIA, 4: TENERIFE };

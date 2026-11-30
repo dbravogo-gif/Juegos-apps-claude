@@ -132,7 +132,7 @@ propuesta de Claude y qué frena mientras siga abierto.
 
 Aprobado por el autor el 2026-11-29 y pendiente de Claude, en este orden: los ataques (`PLAN-ATAQUES.md`),
 la agarrada de lucha canaria antes de los combates del terrero (Gran Canaria aprobada), Tenerife por
-fases con sus dos ramas (`ISLA-4.md`, ya tiene la salida) y D7, D5, D8 (miniaturas) y D4 (tiendas;
+fases con sus dos ramas (`ISLA-4.md`; la fase 1, hecha el 2026-11-30) y D7, D5, D8 (miniaturas) y D4 (tiendas;
 las MT, solo en una tienda especial de Santa Cruz).
 
 Lista viva (2026-11-13). Lo de arriba son decisiones; esto es trabajo suyo:
@@ -151,6 +151,11 @@ Lista viva (2026-11-13). Lo de arriba son decisiones; esto es trabajo suyo:
   **dónde se encuentra** (hoy, solo en la Caja de criaturas del modo desarrollador).
 - **Pasar los nombres de Pok50 a Pok54** cuando los tenga (autor, 2026-11-29: «ya te pasaré el
   nombre»).
+- **Probar Tenerife, fase 1** (2026-11-30), puntuando de 1 a 5: el barco de Agaete tras el
+  terrero, Santa Cruz, La Laguna y el monte de Anaga hasta la playa de Benijo. Con el modo
+  desarrollador se puede ir directo.
+- **Pintar los cuatro fondos de Tenerife** (`src/assets/fondos/LEEME.md`): laurisilva, medianías,
+  costa y Las Cañadas. Se suben a `six-seven-islands/fondos/` como «Fondos Combate <paisaje>».
 - **Repintar fondos** (autor, 2026-11-29: «ya te haré los fondos de nuevo, recuérdamelo de vez en
   cuando»): Guayadeque y Cumbres; el terrero y la evolución de Lucha (sin carteles ni escudos);
   la evolución de Aire (sin «Whirlwind») y la de Roca (sin rótulos); volver a subir el de Infernal.

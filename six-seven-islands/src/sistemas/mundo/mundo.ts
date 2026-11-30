@@ -83,6 +83,8 @@ const RISCO: Record<NonNullable<DefZona['flora']>, Reparto> = {
   seca: [['roca', 28], ['organos', 6], ['escoria', 8], ['cardon', 12], ['tabaiba', 14], ['tunera', 6], [null, 26]],
   humeda: [['roca', 30], ['escoria', 5], ['tajinaste', 14], ['tabaiba', 8], [null, 43]],
   volcan: [['roca', 25], ['escoria', 35], ['organos', 12], [null, 28]],
+  // El monte de Anaga (Tenerife): solo piedra. Los tajinastes de `humeda` son de la alta montaña.
+  laurisilva: [['roca', 34], ['escoria', 4], [null, 62]],
 };
 /** Escala mínima y máxima de cada pieza del kit en las rocas. */
 const ESCALA_RISCO: Partial<Record<PiezaKit, [number, number]>> = {

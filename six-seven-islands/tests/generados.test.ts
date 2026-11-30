@@ -1,4 +1,4 @@
-// Los mapas de las islas los generan los scripts de herramientas/ (isla1.py, isla2.py e isla3.py):
+// Los mapas de las islas los generan los scripts de herramientas/ (isla1.py a isla4.py):
 // lo que se edita a mano en src/data/islaN.ts se pierde al regenerar. Pasó con la poción de Famara
 // (2026-11-26): se puso en el archivo generado y desapareció al cambiar los nombres de Lanzarote.
 // Esta prueba regenera cada isla y exige que coincida con la del juego.
@@ -14,7 +14,7 @@ interface Hijos {
 }
 
 describe('mapas generados', () => {
-  for (const n of [1, 2, 3]) {
+  for (const n of [1, 2, 3, 4]) {
     it(`src/data/isla${n}.ts es lo que genera herramientas/isla${n}.py (no se edita a mano)`, async () => {
       const fs = (await import('node:fs' as string)) as Fs;
       const hijos = (await import('node:child_process' as string)) as Hijos;

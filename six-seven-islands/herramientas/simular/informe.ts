@@ -72,7 +72,7 @@ export function informe(fecha: string): string {
   l.push('');
   l.push('## El dinero que hay en cada isla', '');
   l.push('| Isla | Lo que pagan todos sus entrenadores |', '| --- | --- |');
-  for (const n of [1, 2, 3]) {
+  for (const n of Object.keys(ISLAS).map(Number)) {
     const total = Object.values(ISLAS[n]!.entrenadores).reduce((s, e) => s + e.premio, 0);
     l.push(`| ${ISLAS[n]!.nombre} | ${total} |`);
   }

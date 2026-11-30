@@ -214,8 +214,8 @@ for y in range(26):
     alt.append(fila)
 zonas['tamadaba'] = dict(nombre='Tamadaba', origen=(-60, -24), z=z, alturas=alt, hierba=True, arboles='pino', clima='niebla', flora='humeda')
 
-# 8. Agaete (34 × 24, fase 3): el pueblo blanco del oeste, con el muelle y el barco a Tenerife (aún no
-# sale), el refugio, la tienda y el terrero de lucha canaria, que es el gimnasio de Lucha. Se entra
+# 8. Agaete (34 × 24, fase 3): el pueblo blanco del oeste, con el muelle y el barco a Tenerife (sale
+# tras el terrero), el refugio, la tienda y el terrero de lucha canaria, que es el gimnasio de Lucha. Se entra
 # por abajo (x 16..18, desde Tamadaba). En la costa, el roque con forma de dedo que sale del mar.
 z = Z(34, 24, ':'); z.borde('#')
 z.r(16, 23, 3, 1, ',')
@@ -342,7 +342,7 @@ PERSONAJES['tamadaba'] = [
    "{ id: 'guarda-tamadaba', x: 29, y: 8, mira: 'o', entrenador: { vision: 1, obligatorio: false }, frase: 'Soy el guarda del pinar. Nadie baja a Agaete sin demostrar que respeta el monte.' }",
 ]
 PERSONAJES['agaete'] = [
-   "{ id: 'marinero-agaete', x: 16, y: 6, mira: 'n', frase: 'El barco a Tenerife saldrá pronto.' }",
+   "{ id: 'marinero-agaete', x: 16, y: 6, mira: 'n', frase: 'Este barco va y viene de Santa Cruz de Tenerife.' }",
    "{ id: 'pescador-agaete', x: 24, y: 5, mira: 's', entrenador: { vision: 2, obligatorio: false }, frase: 'De este muelle salen los barcos grandes. Y yo, a por criaturas. ¡Vamos!' }",
    "{ id: 'vecina-agaete', x: 10, y: 11, mira: 's', frase: 'Ese roque del agua es el Dedo de Dios. Lleva miles de años señalando al cielo.' }",
    # El segundo amigo te espera en la puerta del terrero (fase 3): entrará contigo al final.

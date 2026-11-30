@@ -539,7 +539,7 @@ export const ISLA_3: DefIsla = {
       // El terrero: el gimnasio de Lucha, no el Eléctrico de la isla.
       gimnasio: 'lucha',
       personajes: [
-        { id: 'marinero-agaete', x: 16, y: 6, mira: 'n', frase: 'El barco a Tenerife saldrá pronto.' },
+        { id: 'marinero-agaete', x: 16, y: 6, mira: 'n', frase: 'Este barco va y viene de Santa Cruz de Tenerife.' },
         { id: 'pescador-agaete', x: 24, y: 5, mira: 's', entrenador: { vision: 2, obligatorio: false }, frase: 'De este muelle salen los barcos grandes. Y yo, a por criaturas. ¡Vamos!' },
         { id: 'vecina-agaete', x: 10, y: 11, mira: 's', frase: 'Ese roque del agua es el Dedo de Dios. Lleva miles de años señalando al cielo.' },
         { id: 'amigo2-agaete', x: 28, y: 18, mira: 'o', con: 'amigo2-conocido', uniforme: 'amigo2' },
