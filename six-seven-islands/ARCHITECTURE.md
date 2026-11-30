@@ -279,6 +279,24 @@ y `?semilla=n`. Mientras exista la vitrina de F04: `?vista=combate|todas|explora
   de siempre sobre el blanco roto. En la Espectral, los tres fantasmas del autor
   (`public/modelos/fantasmas/`) rondan a la criatura.
 
+## Formas alternas: la línea que se transforma
+
+- **Datos:** `src/data/transformables.ts`, escrito a mano (no lo genera `juego.py`). Cada forma que se
+  transforma es una especie con `formaAlterna` apuntando a la otra, con sus estadísticas y su modelo;
+  al evolucionar, cada una va a la de su misma forma.
+- **Núcleo** (`core/combate.ts`): `transformar` en la acción de movimiento la aplica al empezar el
+  turno, antes de ordenar (cambia la Celeridad), y no gasta el turno. `ESPERA_TRANSFORMACION` (3)
+  turnos entre una y otra, por criatura (`EstadoCombate.transformaciones`). `transformarCriatura`
+  conserva el porcentaje de vida, los ataques, el estado y las etapas. Pruebas en
+  `tests/transformar.test.ts`.
+- **Combate:** el botón «Transformar» bajo los otros cuatro (o «En N turnos»), y después se elige el
+  ataque. La animación (`arte/despiece.ts`) trocea la figura por celdas de una rejilla, separa las
+  piezas girando, las cambia por las de la otra forma con un destello y las vuelve a montar. La figura
+  de la otra forma se carga al empezar el combate.
+- **Fuera de combate:** Equipo → la criatura → «Transformar».
+- **Para grabarla** (dura 1,6 s y aquí cada captura tarda segundos): `page.clock.install()` y
+  `runFor(100)` entre captura y captura.
+
 ## Combate: los fondos pintados
 
 Cada fondo de combate lleva su encaje (`sistemas/combate/encaje.ts`): el horizonte y dónde pisa cada

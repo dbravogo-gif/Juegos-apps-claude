@@ -72,6 +72,12 @@ export interface Especie {
   altura?: number;
   /** Las legendarias (forma única de quintil 5): tienen sus propios sonidos (core/rango.ts). */
   legendaria?: boolean;
+  /**
+   * La otra forma en que se puede transformar (autor, 2026-11-30: la línea que pasa de avión a
+   * robot): otra especie, con sus estadísticas y su modelo. En combate no gasta el turno, pero
+   * solo una vez cada `ESPERA_TRANSFORMACION` turnos (core/combate.ts).
+   */
+  formaAlterna?: string;
   descripcion: string;
 }
 

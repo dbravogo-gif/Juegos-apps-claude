@@ -100,11 +100,16 @@ export interface EstadoCombate {
   rebeldes: string[];
   /** El campo del gimnasio, si lo hay. */
   campo?: Campo;
+  /** Por uid, el turno en que se transformó por última vez (para la espera entre transformaciones). */
+  transformaciones?: Record<string, number>;
 }
 
 export type Accion =
-  /** `indice` del movimiento. Sin PP en ninguno, se usa el Empujón y el índice no importa. */
-  | { tipo: 'movimiento'; indice: number; objetivo?: Ref }
+  /**
+   * `indice` del movimiento. Sin PP en ninguno, se usa el Empujón y el índice no importa.
+   * `transformar`: antes, al empezar el turno, cambia a su forma alterna (no gasta el turno).
+   */
+  | { tipo: 'movimiento'; indice: number; objetivo?: Ref; transformar?: boolean }
   | { tipo: 'cambio'; indice: number }
   /** `objetivo`: índice del equipo propio (curas) o se ignora (captura). `calidad`: del lanzamiento. */
   | { tipo: 'objeto'; objeto: string; objetivo?: number; calidad?: number }
@@ -141,6 +146,8 @@ export type Evento =
   | { tipo: 'danio'; ref: Ref; cantidad: number; vida: number; vidaMax: number; eficacia: number; critico: boolean; causa: CausaDanio }
   /** Al empezar, el campo del gimnasio. */
   | { tipo: 'campo'; campo: Campo }
+  /** Cambia a su forma alterna al empezar el turno: `ficha`, ya con la especie nueva. */
+  | { tipo: 'transforma'; ref: Ref; nombre: string; de: string; ficha: FichaCombate }
   /** Confusa: al empezar (por el agarre) o al ir a moverse. */
   | { tipo: 'confuso'; ref: Ref; nombre: string; inicio: boolean }
   | { tipo: 'seHiere'; ref: Ref; nombre: string }
@@ -391,6 +398,28 @@ interface Turno {
 
 const GRUPO: Record<Accion['tipo'], number> = { huir: 3, cambio: 2, objeto: 1, movimiento: 0 };
 
+/** Turnos entre una transformación y la siguiente de la misma criatura (autor, 2026-11-30: 1 de cada 3). */
+export const ESPERA_TRANSFORMACION = 3;
+
+/** Turnos que le faltan para poder transformarse (0: ya puede); null si no tiene forma alterna. */
+export function esperaTransformacion(e: EstadoCombate, ref: Ref, datos: DatosJuego): number | null {
+  const c = criaturaEn(e, ref);
+  if (!c || !datos.especies[c.especie]?.formaAlterna) return null;
+  const ultima = e.transformaciones?.[c.uid];
+  // El turno que se resolverá es el siguiente (`turno + 1`).
+  return ultima === undefined ? 0 : Math.max(0, ultima + ESPERA_TRANSFORMACION - (e.turno + 1));
+}
+
+/** Cambia a su forma alterna con el mismo porcentaje de vida; conserva ataques, estado y etapas. */
+export function transformarCriatura(c: Criatura, datos: DatosJuego): Criatura {
+  const a = datos.especies[c.especie]?.formaAlterna;
+  if (!a || !datos.especies[a]) throw new Error(`${c.especie} no tiene forma alterna`);
+  const antes = vidaMaxima(c, datos);
+  const r: Criatura = { ...structuredClone(c), especie: a };
+  r.vida = c.vida <= 0 ? 0 : Math.max(1, Math.round((c.vida / antes) * vidaMaxima(r, datos)));
+  return r;
+}
+
 /** Resuelve un turno completo. No modifica el estado recibido. */
 export function resolverTurno(estado: EstadoCombate, decisiones: Decisiones, datos: DatosJuego): Resultado {
   if (estado.fin) throw new Error('El combate ya ha terminado');
@@ -411,6 +440,17 @@ export function resolverTurno(estado: EstadoCombate, decisiones: Decisiones, dat
     validarDecisiones(e, lado, acciones, datos);
     for (const ref of refsVivas(e, lado)) {
       const accion = acciones[ref.hueco]!;
+      // La transformación va primero, antes de ordenar: cambia su Celeridad. Si aún no puede, no.
+      // (`e.turno` ya es el de este turno: la espera se cuenta desde él.)
+      const ultima = e.transformaciones?.[criaturaEn(e, ref)!.uid];
+      const puede = !!datos.especies[criaturaEn(e, ref)!.especie]?.formaAlterna && (ultima === undefined || e.turno - ultima >= ESPERA_TRANSFORMACION);
+      if (accion.tipo === 'movimiento' && accion.transformar && puede) {
+        const vieja = criaturaEn(e, ref)!;
+        const nueva = transformarCriatura(vieja, datos);
+        e.lados[lado].equipo[e.lados[lado].activos[ref.hueco]!] = nueva;
+        (e.transformaciones ??= {})[nueva.uid] = e.turno;
+        ev.push({ tipo: 'transforma', ref, nombre: nombreDe(nueva, datos), de: vieja.especie, ficha: fichaDe(nueva, datos) });
+      }
       const c = criaturaEn(e, ref)!;
       const mov = accion.tipo === 'movimiento' ? movimientoUsado(c, accion.indice, datos) : null;
       turnos.push({

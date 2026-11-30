@@ -16,6 +16,7 @@
 // para elegir, A (o E, Enter, Espacio) para confirmar y X (o Z, Esc) para volver.
 
 import { crearCriatura, curarDelTodo, nombreDe, objetoUtil, usarObjeto } from '../../core/criatura';
+import { transformarCriatura } from '../../core/combate';
 import { calcularEstadisticas, vidaMaxima } from '../../core/estadisticas';
 import { exportarCodigo, importarCodigo } from '../../core/guardado';
 import { enVenta } from '../../core/economia';
@@ -169,6 +170,8 @@ const NOMBRE_EFECTO: Record<NombreEfecto, string | null> = {
   brillo: null,
   brilloLargo: null,
   campana: null,
+  transformar: 'Transformarse',
+  engranajes: null,
 };
 
 interface Opcion {
@@ -428,6 +431,23 @@ export class Menu implements Subsistema {
               this.abrir('mochila');
             },
           },
+          // La línea que se transforma (autor, 2026-11-30): fuera del combate, cuando quieras.
+          ...(DATOS.especies[c.especie]?.formaAlterna
+            ? [
+                {
+                  texto: 'Transformar',
+                  detalle: `Pasar a ${DATOS.especies[DATOS.especies[c.especie]!.formaAlterna!]?.nombre ?? 'su otra forma'}. En combate no gasta el turno, pero solo una vez cada 3 turnos.`,
+                  activa: true,
+                  elegir: () => {
+                    equipo[this.elegida] = transformarCriatura(c, DATOS);
+                    this.partida.guardar();
+                    this.ctx.eventos.emit('sonido:tocar', { nombre: 'transformar' });
+                    this.abrir('criatura');
+                    this.nota.textContent = `${nombreDe(c, DATOS)} se transforma.`;
+                  },
+                },
+              ]
+            : []),
           { texto: 'Volver', activa: true, elegir: () => this.irEquipo(this.elegida) },
         ];
         break;
