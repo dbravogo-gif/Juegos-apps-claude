@@ -14,7 +14,7 @@ import {
 } from 'three/webgpu';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { EDIFICIOS, TRANSITABLES, clave, deClave, type Casilla, type CasillaMundo, type DefZona, type Mundo } from '../../core/mundo';
-import { FONDO, alturaSuelo } from '../../arte/escala';
+import { ESCALON, FONDO, alturaSuelo } from '../../arte/escala';
 import { COLORES } from '../../arte/paleta';
 import { piezaKit } from './kit';
 
@@ -102,6 +102,8 @@ export function pseudo(k: number): number {
   return (h ^ (h >>> 13)) >>> 0;
 }
 
+/** Lo que el cauce seco queda por debajo del suelo de su casilla: a altura 0, justo sobre el mar. */
+export const BAJA_CAUCE = 0.15;
 const SUBIDA_ENCUENTRO = 0.12;
 /**
  * Las coladas de lava, que no se pisan, van claramente más altas que el camino y el malpaís, que sí
@@ -127,6 +129,11 @@ export function alturaCara(cm: CasillaMundo | undefined, cumbre: number | undefi
       return alturaSuelo(cm.h) - 0.15;
     case '#':
       return alturaSuelo(cm.h) + 0.9;
+    case '-':
+      // El cauce seco del barranco, hundido: los bancales de los lados hacen de paredes (como roca
+      // `#` era una meseta; probador, 2026-12-02). No más: el mar va a altura 0 bajo toda la isla y
+      // taparía el cauce (salía azul).
+      return alturaSuelo(cm.h) - BAJA_CAUCE;
     case 'K': // la cresta de la duna: el lomo redondo lo pone «mundo» encima (kit `duna`)
       return alturaSuelo(cm.h) + 0.1;
     case '"':
@@ -174,6 +181,8 @@ const COLOR_ARRIBA: Partial<Record<Casilla, string>> = {
   // El mar de nubes, blanco azulado (las nubes las pone «mundo» encima).
   x: '#E4EAEE',
   I: '#8C7A66',
+  // El cauce del barranco: grava gris parda.
+  '-': '#8F857A',
 };
 
 type ColoresIsla = Mundo['isla']['colores'];
@@ -210,7 +219,7 @@ function colorTimanfaya(x: number, y: number, c: Color): Color {
  * de alrededor, para que no quede un cuadro de otro color (bajo las cabras de Cofete se veía uno;
  * probador, 2026-11-24).
  */
-const PLANTAS: ReadonlySet<string> = new Set(['T', 'U', 'Y', 'b', 'O', 't', 'A']);
+const PLANTAS: ReadonlySet<string> = new Set(['T', 'U', 'Y', 'b', 'O', 't', 'A', 'Z', '&']);
 
 /** El suelo más repetido alrededor de una planta (sin contar plantas ni edificios), si hay. */
 function sueloAlrededor(m: Mundo, x: number, y: number): CasillaMundo | undefined {
@@ -236,7 +245,11 @@ export function colorDeCasilla(m: Mundo, k: number, esCumbre = false, c = new Co
   if (cm && PLANTAS.has(cm.c)) cm = sueloAlrededor(m, x, y) ?? cm;
   const zona = cm ? m.zonas.get(cm.zona) : undefined;
   if (!esCumbre && zona?.flora === 'volcan' && (cm?.c === '_' || cm?.c === ':')) return colorTimanfaya(x, y, c);
-  return c.set(colorArriba(cm, esCumbre, m.isla.colores, zona));
+  c.set(colorArriba(cm, esCumbre, m.isla.colores, zona));
+  // La arena, a manchas claras y oscuras: la playa negra del Puerto era una franja lisa (probador,
+  // 2026-12-02).
+  if (!esCumbre && cm?.c === 'a') c.multiplyScalar(0.9 + manchas(x, y, 3) * 0.2);
+  return c;
 }
 
 function colorArriba(cm: CasillaMundo | undefined, esCumbre: boolean, isla: ColoresIsla, zona?: DefZona): string {
@@ -253,6 +266,9 @@ function colorLado(cm: CasillaMundo | undefined, esCumbre: boolean, isla: Colore
   if (cm?.c === '_' || cm?.c === ';' || cm?.c === 'L' || cm?.c === 'Q') return '#4A4247';
   return '#8E6A4D';
 }
+
+/** El tono de cada estrato de los riscos altos, de abajo arriba. */
+const ESTRATOS = [0.9, 1.04, 0.96, 1.1, 0.86, 1];
 
 /** El terreno entero en una malla: caras de arriba y laterales solo donde hay desnivel. */
 export function geometriaTerreno(m: Mundo, cumbre: Map<number, number>): BufferGeometry {
@@ -295,6 +311,15 @@ export function geometriaTerreno(m: Mundo, cumbre: Map<number, number>): BufferG
       const kv = clave(vx, vy);
       const abajo = alturaCara(m.casillas.get(kv), cumbre.get(kv));
       if (abajo >= top) continue;
+      if (cm?.c === '#' && top - abajo > 1.4) {
+        // Los riscos altos, por estratos de un escalón, de tono algo distinto cada uno: lisos, los
+        // acantilados de Los Gigantes parecían un bloque (probador, 2026-12-02).
+        for (let y0 = abajo, i = 0; y0 < top - 0.001; y0 += ESCALON, i++) {
+          const y1 = Math.min(top, y0 + ESCALON);
+          quad([ax, y0, az], [bx, y0, bz], [bx, y1, bz], [ax, y1, az], n, lado, ESTRATOS[(i + (pseudo(k) & 1)) % ESTRATOS.length]);
+        }
+        continue;
+      }
       quad([ax, abajo, az], [bx, abajo, bz], [bx, top, bz], [ax, top, az], n, lado);
     }
   }
@@ -452,6 +477,12 @@ function decoracionDe(m: Mundo, claves: number[]): Record<NombreDeco, Matrix4[]>
       const sube = colada ? SUBIDA_COLADA : SUBIDA_ENCUENTRO;
       const alto = colada ? 1.7 + ((r >>> 7) & 3) * 0.12 : 0.55 + ((r >>> 7) & 3) * 0.08;
       (colada ? coladas : lajas)[r % LAJAS].push(new Matrix4().compose(v.set(x, base + sube, y), giro, new Vector3(1, alto, 1)));
+    } else if (cm.c === '-') {
+      // El cauce seco: cantos rodados, claros y oscuros, por toda la grava.
+      for (let i = 0; i < 2; i++) {
+        giro.setFromAxisAngle(arriba, (r >>> (6 + i)) % 7);
+        (i ? guijarrosOscuros : guijarrosClaros).push(new Matrix4().compose(v.set(x + j(3 + i * 8) * 2.4, base - BAJA_CAUCE, y + j(11 + i * 8) * 2.4), giro, new Vector3(1.6, 1.6, 1.6)));
+      }
     } else if ((cm.c === 'a' || cm.c === ':' || cm.c === '_') && r % 4 === 1) {
       // Guijarros sueltos en la arena, la tierra y el picón: el suelo liso parecía sin trabajar.
       giro.setFromAxisAngle(arriba, (r >>> 6) % 7);

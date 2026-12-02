@@ -214,3 +214,18 @@ buenas empujan.
 
 **Fases 1 a 4, hechas.** Falta la 5: pulido y revisión del probador. El Teide de fondo, visto desde
 toda la isla, sigue aplazado.
+
+**Arreglos del probador (2026-12-02), en dos tandas.**
+- **Regata y gimnasio (PR #190):** dificultad con un jugador de reflejos humanos (los tramos 2 y 3
+  se ganan unas tres de cada cuatro veces), rival visible con flecha, barra de progreso, avisos y
+  destellos, abandonar con Esc, «Sí» por defecto en la pregunta del juez y la nave clara.
+- **Zonas:** el buceo hunde hasta el pecho, con ondas (sin silueta en el agua); marquesina (`Z`) y
+  guagua (`&`) en cada parada; pinar en la tierra de la silueta (`bosque: 'pino'`); el barranco de
+  La Matanza es un cauce seco hundido (`-`) y sus viñas van en espaldera (`vid: 'espaldera'`); los
+  magos de Tegueste con la figura del sabio y de su color; bueyes redondeados; acantilados de Los
+  Gigantes en escalones de 7 a 9, con estratos; una ola de verdad en el gimnasio del Puerto; manchas
+  en la arena; sobre un risco con camino al norte, solo piedras bajas (no tapan); los entrenadores
+  que no cierran el paso, del color de su oficio y la mitad sin gorro.
+- **Pendiente del informe:** el sanatorio de Abades se lee como muretes (X-01) y la plaza de
+  Tegueste está vacía de fiesta (T-04).
+

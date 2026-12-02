@@ -66,6 +66,8 @@ z.p(19, 15, 'f')                                                # la fuente del 
 z.edificio(6, 21, 4, 4, 'C', 7, 'casa-santacruz-4')
 z.r(12, 21, 6, 3, '.')                                          # una placita con árboles
 for x, y in ((12, 21), (17, 21), (14, 23)): z.p(x, y, 'T')
+# La parada de la 111: la marquesina (`Z`) y la guagua aparcada (`&`), junto al conductor (3, 26).
+z.p(1, 26, 'Z'); z.r(1, 23, 1, 3, '&')
 alt = alturas(z, lambda x, y, c: 0 if c == '~' else 1 if x <= 5 and y <= 2 else 0)
 zonas['santacruz'] = dict(nombre='Santa Cruz', origen=(0, 0), z=z, alturas=alt, casas='balcones-blanca', arboles='laurel',
                           suelo="{ ':': '#C9C3BA', ',': '#A9A39B' }")
@@ -186,7 +188,7 @@ z = Z(36, 22, ':'); z.borde('#')
 z.r(11, 0, 1, 1, ','); z.r(35, 1, 1, 2, ',')                    # del Puerto y a La Laguna
 for y in (5, 10, 15):                                           # los muros de los bancales
     z.r(1, y, 16, 1, '='); z.r(20, y, 15, 1, '=')
-z.r(17, 1, 3, 15, '#')                                          # el barranco
+z.r(17, 1, 3, 15, '-')                                          # el barranco, un cauce seco hundido
 z.r(2, 2, 7, 2, 'V'); z.r(2, 7, 7, 2, 'V'); z.r(13, 7, 3, 2, 'V')   # las viñas del oeste
 z.r(26, 7, 6, 2, 'V'); z.r(21, 12, 6, 2, 'V')                   # y las del este
 z.camino([(11,0),(11,17)])                                      # la bajada por los bancales
@@ -200,8 +202,10 @@ z.edificio(4, 14, 5, 3, 'C', 6, 'guachinche-matanza-1')
 z.edificio(21, 14, 5, 3, 'C', 23, 'guachinche-matanza-2')
 z.edificio(21, 1, 4, 3, 'C', 22, 'casa-matanza')
 for x, y in ((2, 19), (7, 20), (14, 20), (25, 20), (31, 19), (33, 13), (14, 2), (31, 4)): z.p(x, y, 'T')
-alt = alturas(z, lambda x, y, c: (1 if y < 5 else 2 if y < 10 else 3 if y < 15 else 4) + (1 if c == '#' and 0 < x < 35 and 0 < y < 21 else 0))
-zonas['matanza'] = dict(nombre='La Matanza', origen=(-62, -4), z=z, alturas=alt, hierba=True, casas='rural', arboles='almendro', flora='laurisilva')
+# El cauce, a altura 0: los bancales de los lados (de 1 a 4) hacen de paredes y se lee como hondonada.
+alt = alturas(z, lambda x, y, c: 0 if c == '-' else (1 if y < 5 else 2 if y < 10 else 3 if y < 15 else 4) + (1 if c == '#' and 0 < x < 35 and 0 < y < 21 else 0))
+zonas['matanza'] = dict(nombre='La Matanza', origen=(-62, -4), z=z, alturas=alt, hierba=True, casas='rural', arboles='almendro', flora='laurisilva', vid='espaldera',
+                        suelo="{ V: '#6E5038' }", nota_suelo='Bajo las viñas en espaldera, tierra parda: el picón negro es de La Geria.')
 
 # 6. Tegueste (30 × 24, fase 2): el pueblo de campo al norte de La Laguna, el día de su romería: la
 # calle mayor sube desde La Laguna (abajo, x 7..8) hasta la plaza de la iglesia, donde espera el mago
@@ -244,6 +248,7 @@ z.r(20, 15, 1, 7, '#')                                          # la escollera q
 z.r(11, 17, 9, 4, 'i')                                          # la zona de buceo
 z.r(1, 18, 9, 3, '"')                                           # el solar de hierba, junto a la parada
 for x, y in ((6, 3), (14, 3), (6, 20), (15, 8)): z.p(x, y, 'T')
+z.p(1, 1, 'Z'); z.r(1, 4, 1, 3, '&')                            # la parada: marquesina y guagua
 alt = alturas(z, lambda x, y, c: 0 if c in '~Pi' or x >= 20 else 1)
 zonas['radazul'] = dict(nombre='Radazul', origen=(2, 34), z=z, alturas=alt, hierba=False, casas='balcones-blanca')
 
@@ -268,6 +273,7 @@ z.edificio(16, 15, 4, 3, 'C', 17, 'casa-abades-1')
 z.camino([(17,19),(17,20)])                                     # de la puerta de la casa al camino de abajo
 # Tuneras sueltas, del sur seco (las peñas sueltas salían a veces como cubos grises pelados).
 for x, y in ((6, 15), (2, 17), (7, 22), (14, 22), (19, 22), (5, 6), (2, 9)): z.p(x, y, 'U')
+z.p(1, 1, 'Z'); z.r(1, 4, 1, 3, '&')                            # la parada: marquesina y guagua
 alt = alturas(z, lambda x, y, c: 0 if c in '~a' or x >= 21 else 1)
 zonas['abades'] = dict(nombre='Abades', origen=(0, 60), z=z, alturas=alt, hierba=False, casas='majorera')
 
@@ -286,6 +292,7 @@ z.r(1, 16, 9, 3, '=')                                           # el corral, de 
 z.r(2, 17, 7, 1, ':')
 for x in (3, 5, 7): z.p(x, 17, 'A')                             # las cabras
 for x, y in ((22, 2), (1, 3), (12, 2), (24, 14), (13, 17)): z.p(x, y, 'U')
+z.p(1, 1, 'Z'); z.r(1, 4, 1, 3, '&')                            # la parada: marquesina y guagua
 alt = alturas(z, lambda x, y, c: 2)
 zonas['buzanada'] = dict(nombre='Buzanada', origen=(-40, 60), z=z, alturas=alt, hierba=False, casas='rural', flora='seca')
 
@@ -307,6 +314,7 @@ z.r(26, 9, 6, 3, '"')                                           # un solar con h
 z.r(0, 9, 1, 2, ','); z.camino([(0,9),(3,9)], ancho=2)          # al oeste, el camino de Los Gigantes
 for x in (9, 15, 21, 27): z.p(x, 15, 'T')                       # palmeras en la playa
 for x, y in ((24, 2), (29, 4), (2, 10)): z.p(x, y, 'T')
+z.p(1, 1, 'Z'); z.r(1, 4, 1, 3, '&')                            # la parada: marquesina y guagua
 alt = alturas(z, lambda x, y, c: 0 if c in '~aPB' or y >= 15 else 1)
 zonas['cristianos'] = dict(nombre='Los Cristianos', origen=(-50, 88), z=z, alturas=alt, hierba=False, casas='balcones-blanca')
 
@@ -316,7 +324,9 @@ zonas['cristianos'] = dict(nombre='Los Cristianos', origen=(-50, 88), z=z, altur
 z = Z(32, 24, ':'); z.borde('#')
 z.r(31, 17, 1, 2, ','); z.r(14, 0, 2, 1, ',')                   # de Los Cristianos y a Las Cañadas
 z.r(0, 0, 4, 24, '~')                                           # el mar, al oeste
-z.r(4, 0, 6, 14, '#')                                           # los acantilados
+# Los acantilados, en escalones hacia el sur: cada escalón enseña su pared a la cámara (de un bloque,
+# no se leían; probador, 2026-12-02).
+z.r(4, 0, 6, 4, '#'); z.r(4, 4, 5, 4, '#'); z.r(4, 8, 4, 3, '#'); z.r(4, 11, 3, 3, '#')
 z.r(4, 14, 3, 8, 'a')                                           # la playa negra a sus pies
 z.camino([(7,17),(31,17)], ancho=2)                             # el camino del pueblo, a la playa
 z.camino([(14,0),(14,17)], ancho=2)                             # la subida a Las Cañadas
@@ -326,7 +336,7 @@ z.edificio(18, 19, 4, 3, 'C', 19, 'casa-gigantes-3')
 z.r(10, 2, 4, 10, '"'); z.r(16, 2, 6, 8, '"')                   # las laderas con hierba
 z.r(14, 5, 2, 2, '"')                                           # la que corta la subida
 for x, y in ((24, 3), (27, 7), (11, 20), (28, 21)): z.p(x, y, 'U')
-alt = alturas(z, lambda x, y, c: 0 if c in '~a' else 6 if c == '#' and 3 < x < 10 else 1 if y >= 13 else 2 if y >= 7 else 3)
+alt = alturas(z, lambda x, y, c: 0 if c in '~a' else (9 if x <= 6 else 8 if x == 7 else 7) if c == '#' and 3 < x < 10 else 1 if y >= 13 else 2 if y >= 7 else 3)
 zonas['gigantes'] = dict(nombre='Los Gigantes', origen=(-82, 80), z=z, alturas=alt, hierba=True, casas='balcones-blanca')
 
 # 12. Las Cañadas del Teide (40 × 30, fase 4): la subida al Teide. Un desierto de lava y piedras de
@@ -354,6 +364,7 @@ def h_canadas(x, y, c):
     d = ((x - cx) ** 2 + ((y - cy) * 1.6) ** 2) ** 0.5
     if c == '#' and d < 13: return max(4, min(9, int(9 - d * 0.4)))
     return 3
+z.p(7, 21, 'Z'); z.r(4, 22, 3, 1, '&')                          # la parada de la guagua del Teide
 alt = alturas(z, h_canadas)
 zonas['canadas'] = dict(nombre='Las Cañadas del Teide', origen=(-90, 50), z=z, alturas=alt, hierba=False, flora='humeda',
                         suelo="{ _: '#B98E6A', ',': '#C9B08A' }", nota_suelo='Piedras de colores: picón ocre y la senda clara. El malpaís, con su rojizo de siempre: oscurecido, no se distinguía de las coladas, que no se pisan.')
@@ -529,6 +540,7 @@ for zid, v in zonas.items():
     t+=bloque(PERSONAJES.get(zid,[]),'personajes') if PERSONAJES.get(zid) else "      personajes: [],\n"
     t+=bloque(OBJETOS.get(zid,[]),'objetos')
     if v.get('arboles'): t+=f"      arboles: '{v['arboles']}',\n"
+    if v.get('vid'): t+=f"      vid: '{v['vid']}',\n"
     if v.get('alturas'): t+="      alturas: [\n"+''.join(f"        '{f}',\n" for f in v['alturas'])+"      ],\n"
     else: t+=f"      altura: {v['altura']},\n"
     t+="      mapa: [\n"+''.join(f"        '{f}',\n" for f in z.filas())+"      ],\n    },\n"
@@ -550,6 +562,7 @@ ts=("// Isla 4, inspirada en Tenerife (2026-11-30): el mapa por casillas (ISLA-4
 "  // El gimnasio de Agua, en el Puerto de la Cruz: olas pintadas en la azotea.\n  gimnasio: 'agua',\n"
 "  // El norte, verde y húmedo: cumbres pardas y la hierba alta, verde oscuro, como la laurisilva.\n"
 "  colores: {\n    cumbre: '#8A8064',\n    ladoCumbre: '#6A604A',\n    matas: '#4E7A3A',\n  },\n"
+"  // Pinar sobre la tierra entre zonas: lisa, era media pantalla de llano caqui (probador, 2026-12-02).\n  bosque: 'pino',\n"
 "  // La costa de Tenerife, solo lo construido (herramientas/isla4.py).\n"
 "  silueta: [\n"+''.join(f"    [{x}, {y}],\n" for x, y in SILUETA)+"  ],\n"
 "  zonas: [\n"+''.join(partes)+"  ],\n};\n\n"

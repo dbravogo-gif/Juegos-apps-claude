@@ -62,6 +62,11 @@ export const LEYENDA = {
   /** La puerta del Sello, al pie del Teide (Tenerife): no se pisa; se lee como un letrero. */
   s: 'puerta del Sello',
   y: 'yunta de bueyes',
+  // Tenerife, tanda del probador (2026-12-02): la marquesina de la guagua, la guagua aparcada y el
+  // cauce seco de un barranco, hundido entre bancales.
+  Z: 'parada de guagua',
+  '&': 'guagua',
+  '-': 'cauce seco de barranco',
   // Gran Canaria (2026-11-22): el Roque Nublo y el mar de nubes que se ve por debajo de las cumbres.
   // Ninguno se pisa.
   I: 'roque',
@@ -222,6 +227,8 @@ export interface DefZona {
   casas?: EstiloCasas;
   /** Qué árbol son sus `T` (por defecto, palmeras). */
   arboles?: 'palmera' | 'laurel' | 'almendro' | 'pino';
+  /** Cómo son sus viñas (`V`): en su hoyo de picón, como en La Geria (por defecto), o en espaldera, en filas. */
+  vid?: 'hoyo' | 'espaldera';
   /** Qué crece entre sus rocas: secano (por defecto), humedad, volcán o laurisilva (piedra con musgo, sin tajinastes). */
   flora?: 'seca' | 'humeda' | 'volcan' | 'laurisilva';
   /** El tiempo que hace: la calima de Las Dunas (unas partículas de polvo; solo se ve). */
@@ -267,6 +274,11 @@ export interface DefIsla {
   silueta?: readonly (readonly [number, number])[];
   /** Islotes que se ven desde la costa y no se pisan (Lobos), con polígonos como la silueta. */
   islotes?: readonly (readonly (readonly [number, number])[])[];
+  /**
+   * El árbol que cubre la tierra de la silueta, lejos de las zonas (Tenerife: pinar). Sin él, esa
+   * tierra es lisa: en Tenerife se veía media pantalla de llano caqui (probador, 2026-12-02).
+   */
+  bosque?: 'pino';
 }
 
 export interface CasillaMundo {

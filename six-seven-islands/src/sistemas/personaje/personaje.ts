@@ -23,6 +23,7 @@ import {
   Mesh,
   MeshBasicNodeMaterial,
   PlaneGeometry,
+  RingGeometry,
   SphereGeometry,
   Vector3,
   type AnimationAction,
@@ -35,7 +36,7 @@ import { clone as clonarConEsqueleto } from 'three/addons/utils/SkeletonUtils.js
 import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import { PASOS_POR_CASILLA, posicionVisual } from '../../core/explorar';
 import { Suavizado } from './suavizado';
-import { DE_ENCUENTROS, clave, deClave, enIsla, presente, vision, type Direccion, type Mundo as MundoLogico, type Personaje as DefPersonaje } from '../../core/mundo';
+import { DE_ENCUENTROS, clave, deClave, enIsla, presente, vision, type CasillaMundo, type Direccion, type Mundo as MundoLogico, type Personaje as DefPersonaje } from '../../core/mundo';
 import { TIPOS } from '../../data/tipos';
 import { colorUniforme, inicialesDeAmigos, puebloQueTePersigue, type TipoInicial } from '../../data/pueblos';
 import { AMIGOS } from '../../data/textos-isla1';
@@ -56,6 +57,15 @@ const PENDIENTE = Math.tan((50 * Math.PI) / 180);
 /** Altura del pecho del jugador: si algo la tapa, se enseña la silueta. */
 const PECHO = 0.7;
 const OPACIDAD_SILUETA = 0.7;
+/**
+ * Lo que se hunde quien está en el agua de buceo (`i`, Radazul): el agua le llega al pecho. Antes se
+ * andaba por encima del agua y nada decía que se buceaba (probador, 2026-12-02).
+ */
+const HUNDIDO_BUCEO = 0.72;
+/** La superficie del agua de buceo queda esto por debajo del suelo de su casilla (terreno.ts). */
+const BAJA_AGUA = 0.18;
+/** Dónde apoya los pies quien está en una casilla: en el agua de buceo, hundido. */
+const pies = (cm: CasillaMundo | undefined): number => alturaSuelo(cm?.h ?? 0) - (cm?.c === 'i' ? HUNDIDO_BUCEO : 0);
 
 interface Figura {
   raiz: Group;
@@ -83,6 +93,9 @@ const rgb = (hex: number): [number, number, number] => [((hex >> 16) & 255) / 25
 const esLider = (p: DefPersonaje): boolean => p.id.startsWith('lider-');
 /** El color de la ropa de cada vecino según su oficio; sin oficio conocido, uno de varios, fijo por id. */
 const OFICIOS: readonly [RegExp, number][] = [
+  // La romería de Tegueste: las magas, de falda roja; los magos, de chaleco oscuro.
+  [/^(maga|romera)-tegueste/, 0xa8323a],
+  [/-tegueste$/, 0x5a4636],
   [/^madre/, 0x9b6fb5],
   [/camarer/, 0x8e3b46],
   [/tender/, 0xc0583c],
@@ -96,23 +109,36 @@ const OFICIOS: readonly [RegExp, number][] = [
   [/vigilante|guarda|guardiana/, 0x4f5d75],
   [/guia/, 0xd08a2c],
   [/escultor/, 0x6f6a8f],
-  [/nino/, 0xe0b23a],
+  [/nin[oa]/, 0xe0b23a],
 ];
 const VARIOS = [0xc9a227, 0x5b8c5a, 0xb86b4b, 0x6b7fb8, 0x9a5b8c, 0x4f8f8f];
 export function colorDeOficio(id: string): number {
   const oficio = OFICIOS.find(([re]) => re.test(id));
   if (oficio) return oficio[1];
-  let h = 0;
-  for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return VARIOS[h % VARIOS.length]!;
+  return VARIOS[hashId(id) % VARIOS.length]!;
 }
 
 /** Los jefes de los soldados de la rama (`comandante-nublo`). */
 const esComandante = (p: DefPersonaje): boolean => p.id.startsWith('comandante-');
 
 /** Qué modelo de KayKit hace de cada personaje, hasta que lleguen las personas de Meshy. */
+/**
+ * Los vecinos de Tegueste vestidos de magos para la romería: con la figura del sabio, sin sombrero
+ * y de su color. Con la capucha o el gorro de los demás parecían caballeros con casco (probador,
+ * 2026-12-02). La niña, no: sigue de niña.
+ */
+const MAGOS = /^(mago|maga|romera|tocador|vecino|boyero)-tegueste$/;
+
+/** Un número fijo por id, para variar sin azar. */
+const hashId = (id: string): number => {
+  let h = 0;
+  for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return h;
+};
+
 function modeloDe(p: DefPersonaje): string {
   if (p.postura === 'tumbado') return p.quemado ? 'Barbarian' : 'Rogue';
+  if (MAGOS.test(p.id)) return 'Mage';
   if (p.id === 'anciano' || p.id === 'doctora') return 'Mage';
   // Las líderes, con la figura de maga y más grandes (abajo): antes llevaban la misma que sus
   // aprendices o que el vigilante y no se distinguían (probador, 2026-11-13).
@@ -171,6 +197,9 @@ export class Personaje implements Subsistema {
   private objetos: Object3D[] = [];
   private quitar: (() => void)[] = [];
   private reloj = 0;
+  /** Las ondas del agua de buceo alrededor del jugador, y su reloj. */
+  private ondas: Mesh[] = [];
+  private tOndas = 0;
   private personaJugador: NombrePersona = PERSONA_JUGADOR;
   /** La exclamación sobre el entrenador que acaba de ver al jugador (F16). */
   private exclamacion!: Sprite;
@@ -213,6 +242,17 @@ export class Personaje implements Subsistema {
     }
     ctx.escena.add(this.jugador.raiz);
     this.objetos.push(this.jugador.raiz);
+    const anillo = new RingGeometry(0.34, 0.42, 28).rotateX(-Math.PI / 2);
+    this.geometrias.push(anillo);
+    for (let i = 0; i < 2; i++) {
+      const mat = new MeshBasicNodeMaterial({ color: '#F7F4EC', transparent: true, opacity: 0, depthWrite: false });
+      this.materiales.push(mat);
+      const onda = new Mesh(anillo, mat);
+      onda.visible = false;
+      ctx.escena.add(onda);
+      this.objetos.push(onda);
+      this.ondas.push(onda);
+    }
 
     // Personajes de la isla y de los interiores, y lo que ven los entrenadores.
     const visiones: Matrix4[] = [];
@@ -233,17 +273,20 @@ export class Personaje implements Subsistema {
           // madre, el camarero y el tendero parecían la misma persona; probador, 2026-11-24).
           const vecino = !persona && !p.entrenador && nombre === 'Rogue_Hooded' && !p.id.startsWith('viejo-');
           const sabio = nombre === 'Mage' && !tipoLider;
-          const tinte = p.silueta ? SILUETA : p.quemado ? QUEMADO : tipoLider ? rgb(tipoLider.color) : vecino || sabio ? rgb(colorDeOficio(p.id)) : undefined;
+          // Los entrenadores que no cierran el paso, con la ropa del color de su oficio y la mitad sin
+          // gorro: eran todos la misma figura (en La Matanza, cuatro iguales; probador, 2026-12-02).
+          const retador = !persona && !!p.entrenador && !p.entrenador.obligatorio && nombre === 'Barbarian' && !p.silueta && !p.quemado && !tipoLider;
+          const tinte = p.silueta ? SILUETA : p.quemado ? QUEMADO : tipoLider ? rgb(tipoLider.color) : vecino || sabio || retador ? rgb(colorDeOficio(p.id)) : undefined;
           // La silueta, negra del todo (mezcla completa); multiplicando, quedaba verde oscuro. Los
           // líderes, con la ropa del color de su tipo y la cara sin teñir, como los uniformes. La
           // doctora y el anciano, sin el sombrero de mago: de cerca solo se les veía el sombrero.
-          const op = p.silueta ? { mezcla: 1 } : tipoLider ? { cabezaSinTinte: true, mezcla: 0.55 } : vecino ? { soloVerde: true } : sabio ? { cabezaSinTinte: true, mezcla: 0.5, sinSombrero: true } : {};
+          const op = p.silueta ? { mezcla: 1 } : tipoLider ? { cabezaSinTinte: true, mezcla: 0.55 } : vecino ? { soloVerde: true } : sabio ? { cabezaSinTinte: true, mezcla: 0.5, sinSombrero: true } : retador ? { cabezaSinTinte: true, mezcla: 0.45, sinSombrero: hashId(p.id) % 2 === 1 } : {};
           const f = persona ? await this.figuraPersona(persona) : this.figura(await cargar(nombre), nombre, tinte, op);
           this.defs.set(p.id, p);
           if (p.con || p.sin) this.condicionados.push({ p, raiz: f.raiz });
           const k = enIsla(mapa, z.id, p.x, p.y);
           const [x, y] = deClave(k);
-          f.raiz.position.set(x, alturaSuelo(mapa.casillas.get(k)!.h), y);
+          f.raiz.position.set(x, pies(mapa.casillas.get(k)), y);
           if (esLider(p)) f.raiz.scale.setScalar(1.25);
           if (p.postura === 'tumbado') {
             // Boca arriba sobre su toalla, con la cabeza al norte y los pies en el borde sur de la
@@ -472,8 +515,8 @@ export class Personaje implements Subsistema {
     const m = this.partida.activo();
     const e = this.partida.estado;
     const p = posicionVisual(e, 0);
-    const h0 = alturaSuelo(m.casillas.get(clave(e.desdeX, e.desdeY))?.h ?? 0);
-    const h1 = alturaSuelo(m.casillas.get(clave(e.x, e.y))?.h ?? 0);
+    const h0 = pies(m.casillas.get(clave(e.desdeX, e.desdeY)));
+    const h1 = pies(m.casillas.get(clave(e.x, e.y)));
     const t = e.paso === 0 ? 1 : Math.min(1, e.paso / PASOS_POR_CASILLA);
     return { x: p.x, y: h0 + (h1 - h0) * t, z: p.y };
   }
@@ -500,10 +543,30 @@ export class Personaje implements Subsistema {
     this.giro += (objetivo - this.giro) * Math.min(1, dt * 18 || 1);
     this.jugador.raiz.rotation.y = this.giro;
 
-    const tapado = !e.dentro && this.tapado(Math.round(p.x), Math.round(p.z), this.posicion.y);
+    // En el agua de buceo no hay silueta: dibujaría también lo que el agua tapa.
+    const casilla = e.dentro ? undefined : this.partida.activo().casillas.get(clave(Math.round(p.x), Math.round(p.z)));
+    const enAgua = casilla?.c === 'i';
+    const tapado = !e.dentro && !enAgua && this.tapado(Math.round(p.x), Math.round(p.z), this.posicion.y);
+    this.colocarOndas(enAgua && casilla ? alturaSuelo(casilla.h) - BAJA_AGUA : null, p.x, p.z, dt);
     this.opacidad += ((tapado ? OPACIDAD_SILUETA : 0) - this.opacidad) * Math.min(1, dt * 10 || 1);
     this.silueta.opacity = this.opacidad;
     for (const malla of this.mallasSilueta) malla.visible = this.opacidad > 0.02;
+  }
+
+  /**
+   * Las ondas en el agua alrededor de quien bucea: dos anillos que se abren y se apagan, uno detrás
+   * de otro. Con `agua` nulo, fuera del agua, se esconden.
+   */
+  private colocarOndas(agua: number | null, x: number, z: number, dt: number): void {
+    this.tOndas += dt;
+    this.ondas.forEach((o, i) => {
+      o.visible = agua !== null;
+      if (agua === null) return;
+      const t = (this.tOndas / 1.4 + i / this.ondas.length) % 1;
+      o.position.set(x, agua + 0.02, z);
+      o.scale.setScalar(0.7 + t * 0.9);
+      (o.material as MeshBasicNodeMaterial).opacity = 0.75 * (1 - t);
+    });
   }
 
   /** ¿Tapa algo el pecho del jugador? Mira las casillas al sur, entre él y la cámara. */
@@ -546,7 +609,7 @@ export class Personaje implements Subsistema {
     const f = this.figura(await cargarModelo(rutaModelo(`kaykit/${nombre}.glb`)), nombre, tinte, op);
     const k = enIsla(u.mapa, u.zona, u.p.x, u.p.y);
     const [x, y] = deClave(k);
-    f.raiz.position.set(x, alturaSuelo(u.mapa.casillas.get(k)!.h), y);
+    f.raiz.position.set(x, pies(u.mapa.casillas.get(k)), y);
     f.raiz.rotation.y = GIRO[u.p.mira];
     // El comandante no era distinto de sus soldados (probador, 2026-11-24): más grande, como un líder.
     if (esComandante(u.p)) f.raiz.scale.setScalar(1.3);

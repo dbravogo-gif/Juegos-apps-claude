@@ -35,7 +35,13 @@ const PRESUPUESTO: Record<PiezaKit, number> = {
   molino: 900,
   cabra: 300,
   carreta: 900,
-  yunta: 500,
+  // Solo tres yuntas en todo el juego (Tegueste): pueden ser más redondas.
+  yunta: 1000,
+  parada: 400,
+  guagua: 500,
+  // El pinar son cientos de pinos en una malla: muy ligero.
+  pinoLejano: 80,
+  espaldera: 700,
   sello: 700,
   almendro: 500,
   roque: 900,
@@ -75,7 +81,13 @@ const RADIO: Record<PiezaKit, number> = {
   cabra: 0.45,
   // La lanza de la carreta llega a la casilla de su yunta.
   carreta: 0.9,
-  yunta: 0.6,
+  yunta: 0.65,
+  parada: 0.75,
+  // La guagua ocupa tres casillas en fila.
+  guagua: 1.45,
+  pinoLejano: 0.6,
+  // Las hojas tocan las de la casilla de al lado: así la fila se ve seguida.
+  espaldera: 0.6,
   sello: 0.7,
   almendro: 0.8,
   roque: 1.3,
