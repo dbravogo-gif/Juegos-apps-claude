@@ -55,6 +55,9 @@ export const LEYENDA = {
   // El kit majorero (Fuerteventura, 2026-11-22): molinos y cabras. No se pisan.
   N: 'molino majorero',
   A: 'cabra',
+  /** La romería de Tegueste (Tenerife): las carretas adornadas y las yuntas que tiran de ellas. */
+  r: 'carreta de romería',
+  y: 'yunta de bueyes',
   // Gran Canaria (2026-11-22): el Roque Nublo y el mar de nubes que se ve por debajo de las cumbres.
   // Ninguno se pisa.
   I: 'roque',

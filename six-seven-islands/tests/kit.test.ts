@@ -34,6 +34,8 @@ const PRESUPUESTO: Record<PiezaKit, number> = {
   cometa: 300,
   molino: 900,
   cabra: 300,
+  carreta: 900,
+  yunta: 500,
   almendro: 500,
   roque: 900,
   pino: 500,
@@ -70,6 +72,9 @@ const RADIO: Record<PiezaKit, number> = {
   // Las aspas se salen de la casilla, por encima: el molino va siempre fuera del camino.
   molino: 0.95,
   cabra: 0.45,
+  // La lanza de la carreta llega a la casilla de su yunta.
+  carreta: 0.9,
+  yunta: 0.6,
   almendro: 0.8,
   roque: 1.3,
   pino: 0.7,

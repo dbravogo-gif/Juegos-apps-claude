@@ -163,4 +163,12 @@ buenas empujan.
   - **Pendiente para el pulido:** el interior se ve como una cueva oscura, y unas piscinas
     naturales deberían verse a cielo abierto. Falta además el campo de lluvia, que llega con los
     climas de `PLAN-ATAQUES.md`.
-- **2c:** las carretas y los bueyes de la romería, piezas nuevas por código.
+- **2c, hecho (2026-12-02):** la romería de Tegueste. Dos piezas nuevas por código
+  (`kit.ts`): la carreta adornada con arco de palma, flores y frutas (`r`) y la yunta de bueyes
+  rubios con yugo y manta roja (`y`). Tres carretas en fila hacia la iglesia y vecinos vestidos de
+  magos.
+  - **Pendiente para el pulido:** los bueyes siguen siendo de bloques, y falta la música de la
+    romería.
+
+**Fase 2, hecha.** Siguiente: la fase 3, la guagua 111 al sur con Radazul (buceo), Abades y
+Buzanada.

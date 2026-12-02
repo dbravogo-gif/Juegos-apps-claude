@@ -160,6 +160,7 @@ Lista viva (2026-11-13). Lo de arriba son decisiones; esto es trabajo suyo:
   - Fase 2b (2026-12-02): **las regatas del gimnasio de Agua**. Puntúa sobre todo si se entiende
     sin explicación, si el rumbo con ← y → responde bien, si la dificultad de los tres tramos es
     justa y si el canal visto desde arriba te gusta o lo prefieres en 3D.
+  - Fase 2c (2026-12-02): la romería de Tegueste (carretas, bueyes y magos).
 - **Pintar los cuatro fondos de Tenerife** (`src/assets/fondos/LEEME.md`): laurisilva, medianías,
   costa y Las Cañadas. Se suben a `six-seven-islands/fondos/` como «Fondos Combate <paisaje>».
 - **Repintar fondos** (autor, 2026-11-29: «ya te haré los fondos de nuevo, recuérdamelo de vez en

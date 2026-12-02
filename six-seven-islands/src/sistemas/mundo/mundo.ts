@@ -405,6 +405,11 @@ export class Mundo implements Subsistema {
         this.subirTapa(k, colocarKit('molino', r, x, y, suelo, 1, 0));
       } else if (cm.c === 'A') {
         colocarKit('cabra', r, x + dx, y + dz, suelo, 1, giro);
+      } else if (cm.c === 'r' || cm.c === 'y') {
+        // La romería: carretas y yuntas en fila hacia el este (+x), sin giro ni desplazamiento al azar:
+        // la lanza de cada carreta tiene que llegar a su yunta.
+        // Algo más grandes que una casilla: a la altura de la cámara, a tamaño real no se leían.
+        this.subirTapa(k, colocarKit(cm.c === 'r' ? 'carreta' : 'yunta', r, x, y, suelo, 1.3, 0));
       } else if (cm.c === 'K') {
         // Las crestas de las dunas: un lomo redondo por casilla, de altura algo distinta, estirado
         // hacia las crestas vecinas para que la fila se lea como un lomo seguido y no como bolas.
