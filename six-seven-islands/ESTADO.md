@@ -14,7 +14,8 @@ autor en `RESUMEN-ISLAS.md`; quedan por pasos D7 tamaños, D5 gimnasio de Aire, 
 tiendas. 61 criaturas en el juego, pasadas a 3D con la API de Meshy. Fondos pintados del autor: los
 12 de combate, encajados (`encaje.ts`), y los 17 de evolución. Sonidos por rango (`core/rango.ts`).
 La línea que se transforma, avión ↔ robot (`data/transformables.ts`), con su despiece animado.
-Aprobados y pendientes de Claude: los ataques (`PLAN-ATAQUES.md`) y la agarrada del terrero.
+Ataques (`PLAN-ATAQUES.md`): cólera y ceguera en el núcleo (2026-12-02); sigue la lista de unos 150.
+Pendiente de Claude también: la agarrada del terrero.
 
 ## Hecho
 

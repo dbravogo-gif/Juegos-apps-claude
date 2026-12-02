@@ -11,11 +11,14 @@ export type Estadisticas = Record<Estadistica, number>;
 export type Etapas = Record<EstadisticaCombate, number>;
 
 export type Categoria = 'fisico' | 'magico' | 'estado';
-export type EstadoAlterado = 'quemado' | 'dormido' | 'paralizado' | 'envenenado' | 'intoxicado';
+/** La cólera (PLAN-ATAQUES.md, de Leyendas): dura hasta que se cura; a veces usa otro ataque. */
+export type EstadoAlterado = 'quemado' | 'dormido' | 'paralizado' | 'envenenado' | 'intoxicado' | 'colera';
 
 export type Efecto =
   /** Provoca un estado alterado al objetivo. `prob` en tanto por ciento. */
   | { tipo: 'estado'; estado: EstadoAlterado; prob: number }
+  /** Ciega al objetivo de 2 a 5 turnos: falla un 30 % más (PLAN-ATAQUES.md, de Leyendas). */
+  | { tipo: 'cegar'; prob: number }
   /** El objetivo pierde el turno si todavía no ha actuado. */
   | { tipo: 'retroceso'; prob: number }
   /** Sube o baja etapas de una estadística. */
@@ -121,7 +124,8 @@ export type Objeto = ObjetoBase &
   (
     | { tipo: 'captura'; bonus: number }
     | { tipo: 'curar'; cantidad: number | 'toda' }
-    | { tipo: 'remedio'; estados: EstadoAlterado[] }
+    /** Cura esos estados; con `ceguera`, también la ceguera (solo en combate: fuera no dura). */
+    | { tipo: 'remedio'; estados: EstadoAlterado[]; ceguera?: boolean }
     | { tipo: 'revivir'; fraccion: number }
     /** Objeto de la historia, para los recados: no se vende ni se usa en combate. */
     | { tipo: 'clave' }
@@ -143,7 +147,9 @@ export type EstadoCriatura =
   | { tipo: 'paralizado' }
   | { tipo: 'envenenado' }
   /** Veneno grave: cada turno hace más daño (`turnos`/16). */
-  | { tipo: 'intoxicado'; turnos: number };
+  | { tipo: 'intoxicado'; turnos: number }
+  /** En cólera: el 20 % de las veces usa otro de sus ataques en vez del elegido. */
+  | { tipo: 'colera' };
 
 export interface MovimientoAprendido {
   id: string;

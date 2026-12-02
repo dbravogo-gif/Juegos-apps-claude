@@ -113,7 +113,7 @@ const NOMBRE_ESTADISTICA: Record<Estadistica, string> = {
   resMagica: 'Res. mágica',
   celeridad: 'Celeridad',
 };
-const NOMBRE_ESTADO: Record<string, string> = { quemado: 'Quemada', dormido: 'Dormida', paralizado: 'Paralizada', envenenado: 'Envenenada', intoxicado: 'Intoxicada' };
+const NOMBRE_ESTADO: Record<string, string> = { quemado: 'Quemada', dormido: 'Dormida', paralizado: 'Paralizada', envenenado: 'Envenenada', intoxicado: 'Intoxicada', colera: 'En cólera' };
 const NOMBRE_CATEGORIA: Record<string, string> = { fisico: 'Física', magico: 'Mágica', estado: 'Estado' };
 /** Cómo se llama cada efecto de sonido en «Probar sonidos». */
 // null: una pieza que solo suena debajo de otra; no sale en «Probar sonidos».

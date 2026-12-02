@@ -1,7 +1,7 @@
 // Decisiones de los lados que maneja la máquina. Usa el generador del combate, así que dos
 // jugadores que resuelven el mismo combate obtienen las mismas decisiones de la IA.
 
-import { banquillo, criaturaEn, objetivoDe, refsVivas, type Accion, type EstadoCombate, type IdLado, type Ref } from './combate';
+import { banquillo, criaturaEn, objetivoDe, refsVivas, type Accion, type EstadoCombate, type IdLado, type Ref, FALLO_CEGADO } from './combate';
 import { calcularDanio, MULT_VARIOS_OBJETIVOS } from './danio';
 import { vidaMaxima } from './estadisticas';
 import type { DatosJuego, Movimiento } from './modelo';
@@ -16,7 +16,9 @@ function danioEstimado(e: EstadoCombate, ref: Ref, obj: Ref, mov: Movimiento, ex
 
 /** Puntuación de usar `mov` contra `obj`: fracción de Vida que quita, más un premio si debilita. */
 function puntuar(e: EstadoCombate, ref: Ref, obj: Ref, mov: Movimiento, datos: DatosJuego): number {
-  const precision = (mov.precision ?? 100) / 100;
+  // Cegada, contra un rival, falla un 30 % más: lo que espera hacer, también (PLAN-ATAQUES.md).
+  const cegada = (e.lados[ref.lado].volatil[ref.hueco]!.ceguera ?? 0) > 0 && obj.lado !== ref.lado;
+  const precision = ((mov.precision ?? 100) / 100) * (cegada ? 1 - FALLO_CEGADO / 100 : 1);
   const c = criaturaEn(e, ref)!;
   const destino = objetivoDe(mov);
   if (mov.categoria !== 'estado') {
@@ -34,6 +36,7 @@ function puntuar(e: EstadoCombate, ref: Ref, obj: Ref, mov: Movimiento, datos: D
   let p = 0;
   for (const f of mov.efectos ?? []) {
     if (f.tipo === 'estado' && !d.estado) p += 0.35;
+    if (f.tipo === 'cegar' && !((e.lados[obj.lado].volatil[obj.hueco]!.ceguera ?? 0) > 0)) p += 0.35;
     // Subirse una estadística o bajársela al rival, solo mientras sirva: hasta +2 y −2. Antes la IA
     // repetía Mirada fija sin fin cuando sus golpes hacían poco (probador, 2026-11-24).
     if (f.tipo === 'etapa') {

@@ -32,9 +32,9 @@ import {
   type Texture,
 } from 'three/webgpu';
 import { describirMovimiento } from '../../core/describir';
-import { delAliado, esperaTransformacion, iniciarCombate, objetivoDe, reemplazar, resolverTurno, type Accion, type EstadoCombate, type Evento, type FichaCombate, type Ref, type Resultado } from '../../core/combate';
+import { delAliado, esperaTransformacion, iniciarCombate, objetivoDe, objetoUtilEnCombate, reemplazar, resolverTurno, type Accion, type EstadoCombate, type Evento, type FichaCombate, type Ref, type Resultado } from '../../core/combate';
 import { separar, soltarPiezas, trocear } from '../../arte/despiece';
-import { nombreDe, objetoUtil } from '../../core/criatura';
+import { nombreDe } from '../../core/criatura';
 import type { Criatura } from '../../core/modelo';
 import { CALIDAD_ZONA, MEDIA_BLANCA, MEDIA_VERDE, zonaBarra } from '../../core/captura';
 import { crearRng } from '../../core/rng';
@@ -1105,7 +1105,20 @@ export class Combate implements Subsistema {
           break;
         }
         case 'estado':
-          this.encolar({ texto: `¡${ev.nombre} está ${ev.estado}!`, duracion: 1, saltable: true });
+          this.encolar({ texto: ev.estado === 'colera' ? `¡${ev.nombre} se ha puesto en cólera!` : `¡${ev.nombre} está ${ev.estado}!`, duracion: 1, saltable: true });
+          break;
+        // La cólera y la ceguera (PLAN-ATAQUES.md).
+        case 'arrebato':
+          this.encolar({ texto: `¡${ev.nombre} está en cólera y usa otro ataque!`, duracion: 1, saltable: true });
+          break;
+        case 'cegado':
+          this.encolar({ texto: `¡${ev.nombre} se ha quedado cegada!`, duracion: 1, saltable: true });
+          break;
+        case 'recuperaVista':
+          this.encolar({ texto: `${ev.nombre} ya ve bien.`, duracion: 1, saltable: true });
+          break;
+        case 'fallaCiego':
+          this.encolar({ texto: `${ev.nombre} no ve bien… ¡y falla!`, duracion: 1, saltable: true });
           break;
         case 'noSeMueve':
           this.encolar({ texto: `${ev.nombre} no se puede mover.`, duracion: 1, saltable: true });
@@ -1440,7 +1453,7 @@ export class Combate implements Subsistema {
           const captura = o.tipo === 'captura';
           return {
             html: boton(`${o.nombre} ×${n}`, o.descripcion),
-            activa: captura ? e.salvaje : objetoUtil(c, id, DATOS),
+            activa: captura ? e.salvaje : objetoUtilEnCombate(e, 0, activo, id, DATOS),
             elegir: () => (captura ? this.abrirBarra(id) : this.enviar({ tipo: 'objeto', objeto: id, objetivo: activo })),
           };
         });

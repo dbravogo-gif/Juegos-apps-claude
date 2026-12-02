@@ -261,7 +261,13 @@ Aplicado a los nuestros:
 ## Orden y coste
 
 1. **Tú:** aprobar este plan y contestar las cuatro preguntas.
-2. **Núcleo:** cólera y ceguera, con pruebas, mensajes, IA y curas. Coste medio.
+2. **Núcleo:** cólera y ceguera, con pruebas, mensajes, IA y curas. Coste medio. **Hecho
+   (2026-12-02):**
+   - `core/combate.ts`, con las reglas de Leyendas: cólera, estado `colera` con `PROB_ARREBATO` del
+     20 %; ceguera, `volatil.ceguera` con efecto `cegar` y `FALLO_CEGADO` del 30 %.
+   - Los mensajes del combate y la IA ya cuentan con ellas.
+   - La Tila y el Colirio están en los datos, sin precio hasta que haya ataques que las provoquen.
+   - Pruebas en `tests/colera-ceguera.test.ts`.
 3. **La lista de unos 150 ataques**, con nombres propuestos que puedes cambiar en el Excel. Coste
    medio-alto.
 4. **El aprendizaje** de las 61 criaturas que ya están y de las iniciales. Coste alto. Las demás, al
