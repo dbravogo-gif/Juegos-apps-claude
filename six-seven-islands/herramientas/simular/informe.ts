@@ -12,6 +12,7 @@ const NOMBRE_JEFE: Record<string, string> = {
   'aprendiz-electrico-3': '3.er aprendiz Eléctrico (llegada a Gran Canaria)',
   'comandante-nublo': 'Comandante (Roque Nublo)',
   'lider-lucha': 'Los dos líderes, 2 contra 2 (Agaete)',
+  'lider-agua': 'Líder de Agua (Puerto de la Cruz)',
 };
 
 export function informe(fecha: string): string {

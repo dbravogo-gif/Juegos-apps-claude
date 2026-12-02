@@ -3,6 +3,7 @@
 // ellas en barco: se guarda la partida en la isla de destino y se recarga la página.
 
 import type { Campo } from '../core/combate';
+import type { DefRegata } from '../core/regata';
 import { RECADOS_ISLA1 } from './recados-isla1';
 import type { DefRecado } from '../core/recados';
 import type { Condicion, DefInterior, DefIsla } from '../core/mundo';
@@ -30,6 +31,7 @@ import { INTERIORES_ISLA4 } from './interiores-isla4';
 import { ENCUENTROS_ISLA4 } from './encuentros-isla4';
 import { ENTRENADORES_ISLA4 } from './entrenadores-isla4';
 import { GUION_ISLA4 } from './guion-isla4';
+import { REGATAS_AGUA } from './gimnasio-agua';
 
 export interface DatosIsla {
   numero: number;
@@ -64,6 +66,8 @@ export interface DatosIsla {
   fondos?: Readonly<Record<string, string>>;
   /** Los recados, por el id del personaje que los da (HISTORIA.md). */
   recados?: Readonly<Record<string, DefRecado>>;
+  /** Las regatas de su gimnasio (Tenerife), por el id del tramo (core/regata.ts). */
+  regatas?: Readonly<Record<string, DefRegata>>;
 }
 
 export const LANZAROTE: DatosIsla = {
@@ -156,7 +160,7 @@ export const GRAN_CANARIA: DatosIsla = {
 
 /**
  * Tenerife (ISLA-4.md). Fase 1: Santa Cruz, la llegada en barco desde Agaete, La Laguna y los montes
- * de Anaga. Fase 2: el Puerto de la Cruz (el gimnasio de Agua abre con la regata), La Matanza y
+ * de Anaga. Fase 2: el Puerto de la Cruz con el gimnasio de Agua y sus regatas, La Matanza y
  * Tegueste.
  */
 export const TENERIFE: DatosIsla = {
@@ -170,7 +174,7 @@ export const TENERIFE: DatosIsla = {
   guion: GUION_ISLA4,
   objetivos: [
     { hasta: 'vencido:guarda-anaga', texto: 'Sube a La Laguna y cruza los montes de Anaga hasta la playa de Benijo' },
-    { hasta: 'gimnasio4-vencido', texto: 'Ve por la carretera del oeste al Puerto de la Cruz: el gimnasio de Agua abre pronto' },
+    { hasta: 'gimnasio4-vencido', texto: 'Ve por la carretera del oeste al Puerto de la Cruz y gana las regatas del gimnasio de Agua' },
     { hasta: 'vencido:mago-tegueste', texto: 'Sube por La Matanza hasta la romería de Tegueste' },
     { hasta: 'guagua-sur', texto: 'Vuelve a Santa Cruz: la guagua 111 al sur saldrá pronto' },
   ],
@@ -180,7 +184,8 @@ export const TENERIFE: DatosIsla = {
   llegada: { zona: 'santacruz', x: 29, y: 11 },
   // Sin fondos propios todavía (los pintará el autor: laurisilva, medianías, costa y Las Cañadas):
   // mientras, los de Gran Canaria que más se parecen.
-  fondos: { santacruz: 'gc-ciudad', laguna: 'gc-ciudad', anaga: 'gc-pinar', puerto: 'gc-isleta', matanza: 'gc-cumbres', tegueste: 'gc-cumbres' },
+  fondos: { santacruz: 'gc-ciudad', laguna: 'gc-ciudad', anaga: 'gc-pinar', puerto: 'gc-isleta', matanza: 'gc-cumbres', tegueste: 'gc-cumbres', 'gimnasio-agua': 'gc-isleta' },
+  regatas: REGATAS_AGUA,
 };
 
 /** Las islas por su número, de este a oeste. */

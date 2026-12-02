@@ -38,6 +38,8 @@ export interface MapaEventos {
   'amigo:nombrar': { id: string };
   /** Se zarpa hacia otra isla (justo antes de recargar en ella). */
   'jugador:viaja': { isla: number };
+  /** El juez del gimnasio de Agua da la salida a la regata de un tramo (sistemas/regata). */
+  'regata:empezar': { tramo: string };
   /** Empieza un combate (o una evolución fuera de combate): la música se elige por el rival. */
   'combate:rival': { entrenador: string | null; soloEvolucion?: boolean };
   /** Que suene un efecto de la tabla EFECTOS de «sonido». */

@@ -1642,3 +1642,50 @@ body {
   filter: blur(6px);
   animation-duration: calc(var(--d, 8s) * 2.2);
 }
+
+/* La regata del gimnasio de Agua (sistemas/regata): el canal a pantalla completa, con el título
+   arriba, la cuenta atrás y el resultado en el centro y la ayuda de teclas abajo. */
+.regata {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  background: #2e2b29;
+}
+.regata canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.regata-titulo,
+.regata-ayuda {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 18px;
+  border-radius: 12px;
+  background: rgb(255 246 234 / 0.94);
+  color: var(--texto);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.regata-titulo {
+  top: 18px;
+  font-size: 18px;
+}
+.regata-ayuda {
+  bottom: 18px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.regata-aviso {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff6ea;
+  font-size: clamp(36px, 7vw, 76px);
+  font-weight: 800;
+  text-shadow: 0 4px 18px rgb(0 0 0 / 0.55);
+  pointer-events: none;
+}

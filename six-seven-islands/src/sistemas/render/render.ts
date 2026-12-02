@@ -153,7 +153,14 @@ export class Render implements Subsistema {
     ctx.camara.updateProjectionMatrix();
   }
 
+  /**
+   * Sin dibujar el mundo 3D: lo pide quien lo tapa entero (la regata). En los portátiles flojos, el
+   * mundo detrás le quitaba fotogramas y la regata iba a cámara lenta.
+   */
+  pausa = false;
+
   dibujar(ctx: Ctx): void {
+    if (this.pausa) return;
     this.renderer.render(ctx.escena, ctx.camara);
     // Foto de los contadores justo al dibujar: el bucle interno de Three.js (Animation.js) los
     // pone a cero al empezar cada fotograma, así que leídos en otro momento salen a 0.

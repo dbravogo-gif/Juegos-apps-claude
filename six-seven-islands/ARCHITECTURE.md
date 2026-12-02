@@ -316,7 +316,7 @@ las medidas en píxeles de la interfaz, que nada tape a las criaturas en 1280 ×
   de destino, junto a su muelle, y se recarga la página. Así cada isla se monta desde cero con
   todos los subsistemas, sin tener que desmontar la anterior. El guardado lleva `isla`.
 
-## Gimnasios: compuertas, palancas, viento y oscuridad
+## Gimnasios: compuertas, palancas, viento, oscuridad y regatas
 
 Todo en el núcleo (`core/mundo.ts` y `core/explorar.ts`), igual en zonas e interiores:
 - **Compuertas** (`cierres`, por casilla `"x,y"`): cerradas hasta cumplir su condición. Se dibujan
@@ -329,6 +329,16 @@ Todo en el núcleo (`core/mundo.ts` y `core/explorar.ts`), igual en zonas e inte
 - **Salas a oscuras** (`oscura` del interior; el gimnasio Eléctrico): solo se dibujan así. El
   subsistema «oscuridad» pone una capa negra bajo la interfaz, con un círculo de luz en el jugador
   y relámpagos cada pocos segundos (`ENTRE_RAYOS`). Sus muros bajos de chapa son `=`.
+- **Regatas** (el gimnasio de Agua, `data/gimnasio-agua.ts`). Un diálogo con efecto
+  `{ regata: '<tramo>' }` pasa la partida al modo `regata` al cerrarse (evento `regata:empezar`).
+  - El subsistema «regata» juega `core/regata.ts` a paso fijo y lo dibuja en un lienzo 2D a
+    pantalla completa. Mientras tanto pone `render.pausa`, porque el mundo 3D quedaba tapado y le
+    robaba fotogramas.
+  - Al acabar llama a `partida.terminarRegata(tramo, gana)`. Si ganas, te lleva a `llegada`,
+    delante del aprendiz, que te reta con el mismo aviso que al verte. Si pierdes, te quedas donde
+    estabas.
+  - Las regatas de una isla van en `DatosIsla.regatas`.
+  - Para probar: `window.__JUEGO__.pilotoRegata(true)` pone al piloto experto a llevar el rumbo.
 - Vencer a cualquiera cumple `vencido:<id>`. Las salas los dibujan en vivo (`salas.ts`).
 - **Rocas grabadas y esculturas** (`g` y `f`, `letreros`): no se pisan; al mirarlas se lee su texto
   (cada línea, una caja). Sirven de letreros en cualquier zona: los pies grabados de Tindaya y

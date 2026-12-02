@@ -146,8 +146,8 @@ zonas['anaga'] = dict(nombre='Anaga', origen=(6, -30), z=z, alturas=alt, hierba=
 # 4. El Puerto de la Cruz (36 × 26, fase 2): el pueblo de costa del norte, lejos al oeste. Se llega
 # desde La Laguna por la derecha (y 12..13), entre plataneras. En la costa, la playa Jardín, de arena
 # negra, las piscinas naturales de roca y el muelle de los pescadores. El gimnasio de Agua, junto a
-# las piscinas, con el refugio y la tienda antes. Sale al sur (x 11) a La Matanza, cortada hasta
-# vencer al gimnasio.
+# las piscinas, con el refugio y la tienda antes (dentro, gimnasio-agua.ts: las regatas). Sale al sur
+# (x 11) a La Matanza, cortada hasta vencer al gimnasio.
 z = Z(36, 26, ':'); z.borde('#')
 z.r(35, 12, 1, 2, ','); z.r(11, 25, 1, 1, ',')                  # de La Laguna y a La Matanza
 z.r(0, 0, 36, 4, '~')                                           # el mar del norte
@@ -162,7 +162,7 @@ z.camino([(11,14),(11,25)])                                     # la subida a La
 z.camino([(1,24),(10,24)])
 z.edificio(2, 9, 4, 3, 'R', 3, 'refugio-puerto')
 z.edificio(7, 9, 4, 3, 'S', 8, 'tienda-puerto')
-z.r(13, 7, 9, 5, 'G')                                           # el gimnasio de Agua (abre con la regata)
+z.edificio(13, 7, 9, 5, 'G', 17, 'gimnasio-agua')                # el gimnasio de Agua
 z.edificio(23, 9, 4, 3, 'C', 24, 'casa-puerto-1')
 z.r(2, 14, 8, 4, '.'); z.p(6, 15, 'f')                          # la plaza del Charco
 for x, y in ((2, 14), (9, 14), (2, 17), (9, 17)): z.p(x, y, 'T')
@@ -272,8 +272,7 @@ PERSONAJES = {
 }
 PERSONAJES['puerto'] = [
    "{ id: 'guia-puerto', x: 30, y: 13, mira: 'o', frase: '¡Bienvenido al Puerto de la Cruz! El gimnasio de Agua está junto a las piscinas, en la costa.' }",
-   # El gimnasio, cerrado hasta que llegue la regata (fase 2b).
-   "{ id: 'vigilante-puerto', x: 17, y: 12, mira: 's', frase: 'El gimnasio de Agua abre pronto: están llenando las piscinas para la regata.' }",
+   "{ id: 'nadadora-puerto', x: 20, y: 13, mira: 'n', frase: 'Dentro del gimnasio hay piscinas de agua de mar. ¡Y regatas! Yo nunca he ganado ninguna.' }",
    "{ id: 'surfista-jardin', x: 4, y: 5, mira: 'e', entrenador: { vision: 3, obligatorio: false }, frase: 'La arena de la playa Jardín es negra: quema los pies, pero las olas son buenísimas.' }",
    "{ id: 'pescador-muelle', x: 27, y: 2, mira: 's', entrenador: { vision: 3, obligatorio: false }, frase: 'Desde este muelle salían los barcos cargados de plátanos. Hoy salgo yo, a por criaturas.' }",
    "{ id: 'paseante-charco', x: 6, y: 14, mira: 'n', entrenador: { vision: 2, obligatorio: false }, frase: 'Vengo a la plaza del Charco a ver pasar a la gente. ¡Y a retar a quien pase!' }",

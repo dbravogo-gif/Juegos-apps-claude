@@ -66,6 +66,36 @@ export const ENTRENADORES_ISLA4: Readonly<Record<string, DefEntrenador>> = {
     premio: 1220,
     tras: 'Siéntate un rato en la plaza, anda. Con lo que has luchado, te lo mereces.',
   },
+  // El gimnasio de Agua (gimnasio-agua.ts): un aprendiz al final de cada regata y el líder. Solo
+  // criaturas de Agua. El plan decía 36 a 38 (ISLA-4.md), pero el simulador llega con la inicial a 33
+  // y con eso casi nadie le ganaba ni con la inicial por delante: 34 a 36, como pedía el de Lucha.
+  'aprendiz-agua-1': {
+    equipo: [{ especie: 'c041-2', nivel: 32 }, { especie: 'c035-2', nivel: 32 }],
+    premio: 1300,
+    tras: 'La siguiente piscina tiene remolinos. Si te pillan, te frenan y te llevan al centro.',
+  },
+  'aprendiz-agua-2': {
+    equipo: [{ especie: 'c052-2', nivel: 33 }, { especie: 'c067-2', nivel: 33 }],
+    premio: 1360,
+    tras: 'La última regata es la más estrecha. Busca las olas: empujan más que cualquier remo.',
+  },
+  'aprendiz-agua-3': {
+    equipo: [{ especie: 'c051-2', nivel: 34 }, { especie: 'c018-2', nivel: 34 }],
+    premio: 1420,
+    tras: 'El líder te espera en la plataforma. Fue pescador antes que entrenador: conoce el mar mejor que nadie.',
+  },
+  'lider-agua': {
+    equipo: [{ especie: 'c052-2', nivel: 34 }, { especie: 'c051-2', nivel: 35 }, { especie: 'c037-2', nivel: 35 }, { especie: 'c018-2', nivel: 36 }],
+    premio: 2800,
+    tras: 'El mar no se gana: se respeta. Y tú lo has respetado. Sube a La Matanza y a la romería de Tegueste.',
+    condicion: 'gimnasio4-vencido',
+    medalla: 4,
+    alVencer: [
+      'Me has ganado en mi propia agua. Hacía años que no pasaba.',
+      'Toma la pintadera de Agua. Con ella ya puedes subir a La Matanza: los vendimiadores te dejarán pasar.',
+      'Y esta tarde es la romería de Tegueste, al norte de La Laguna. ¡No te la pierdas!',
+    ],
+  },
   // Después del gimnasio: La Matanza y la romería de Tegueste.
   'vendimiadora-matanza': {
     equipo: [{ especie: 'c054-2', nivel: 35 }, { especie: 'c007-3', nivel: 35 }],

@@ -34,7 +34,7 @@ import type { Entrada } from '../entrada/entrada';
 /** El id del diálogo con el que un amigo se presenta antes de ponerle nombre. */
 const PRESENTARSE = 'presentarse';
 
-export type Modo = 'titulo' | 'explorar' | 'dialogo' | 'fundido' | 'combate' | 'menu' | 'viaje' | 'nombrar';
+export type Modo = 'titulo' | 'explorar' | 'dialogo' | 'fundido' | 'combate' | 'menu' | 'viaje' | 'nombrar' | 'regata';
 
 /** Pasos fijos de cada mitad del fundido al cruzar una puerta: 0,2 s a negro y 0,2 s de vuelta. */
 export const PASOS_FUNDIDO = 12;
@@ -117,6 +117,8 @@ export class Partida implements Subsistema {
   persona: string = PERSONA_JUGADOR;
   /** Se ha dicho que sí al barco: la isla a la que se zarpa. */
   private viajePendiente: number | null = null;
+  /** La regata que empieza al acabar el diálogo del juez (el gimnasio de Agua). */
+  private regataPendiente: string | null = null;
   /** Pasos fijos del fundido del viaje. */
   private pasosViaje = 0;
   /** Lo que dice el entrenador recién vencido, al volver del combate (compuertas, pintadera). */
@@ -482,7 +484,7 @@ export class Partida implements Subsistema {
     if (this.modo !== 'explorar') this.menuPendiente = false;
     // En combate manda el subsistema «combate»; en el menú, «menu», y en la portada y el final, «inicio».
     // Mientras se escribe el nombre de un amigo, manda la «interfaz».
-    if (this.modo === 'combate' || this.modo === 'menu' || this.modo === 'titulo' || this.modo === 'nombrar') return;
+    if (this.modo === 'combate' || this.modo === 'menu' || this.modo === 'titulo' || this.modo === 'nombrar' || this.modo === 'regata') return;
     if (this.modo === 'viaje') return this.pasoViaje();
     if (this.modo === 'fundido') return this.pasoFundido();
     if (this.modo === 'dialogo') return this.pasoDialogo();
@@ -581,6 +583,13 @@ export class Partida implements Subsistema {
         this.pedirNombre();
       } else if (this.hablando === 'tras-combate' && luego) {
         this.atender({ tipo: 'hablar', zona: this.estado.zona, personaje: luego });
+      } else if (this.regataPendiente !== null) {
+        // El juez da la salida: la regata la juega y la dibuja el subsistema «regata».
+        const tramo = this.regataPendiente;
+        this.regataPendiente = null;
+        this.modo = 'regata';
+        this.entrada.olvidar();
+        this.ctx.eventos.emit('regata:empezar', { tramo });
       } else if (this.viajePendiente !== null) {
         this.viajar(this.viajePendiente);
       } else if (this.datos.tenderos.has(this.hablando)) {
@@ -788,6 +797,32 @@ export class Partida implements Subsistema {
     this.guardar();
   }
 
+  /**
+   * Lo llama «regata» al acabar. Si ganas, llegas a la roca del aprendiz, que te ve y te reta (no
+   * ahorra combates); si pierdes, sigues en la orilla, junto al juez, para volver a intentarlo.
+   */
+  terminarRegata(tramo: string, gana: boolean): void {
+    this.modo = 'explorar';
+    this.espera = ESPERA_TRAS_DIALOGO;
+    this.entrada.olvidar();
+    const def = this.datos.regatas?.[tramo];
+    if (!def) return;
+    if (!gana) {
+      this.abrir({ lineas: [{ quien: 'Juez', texto: 'El aprendiz ha llegado antes a la meta. Cuando quieras, sales otra vez.' }] }, 'regata');
+      return;
+    }
+    const sala = this.activo().zonas.get(def.sala);
+    if (!sala) return;
+    const x = sala.origen.x + def.llegada.x;
+    const y = sala.origen.y + def.llegada.y;
+    Object.assign(this.estado, { x, y, desdeX: x, desdeY: y, paso: 0, mira: def.llegada.mira });
+    this.ctx.eventos.emit('sonido:tocar', { nombre: 'nivel' });
+    if (!this.vencidos.includes(def.rival) && this.equipo.some((c) => c.vida > 0)) {
+      this.alerta = { zona: def.sala, personaje: def.rival, pasos: PASOS_ALERTA };
+      this.ctx.eventos.emit('entrenador:visto', { id: def.rival });
+    }
+  }
+
   /** Lo llama «combate» al empezar (ya en negro) y al terminar. */
   empezarCombate(): void {
     this.modo = 'combate';
@@ -852,6 +887,7 @@ export class Partida implements Subsistema {
   private aplicar(e: Efecto): void {
     if (e.condicion) cumplir(this.estado, e.condicion);
     if (e.viaje !== undefined && ISLAS[e.viaje]) this.viajePendiente = e.viaje;
+    if (e.regata && this.datos.regatas?.[e.regata]) this.regataPendiente = e.regata;
     if (e.objeto && DATOS.objetos[e.objeto]) {
       this.mochila[e.objeto] = (this.mochila[e.objeto] ?? 0) + 1;
       this.ctx.eventos.emit('sonido:tocar', { nombre: 'nivel' });

@@ -156,8 +156,10 @@ Lista viva (2026-11-13). Lo de arriba son decisiones; esto es trabajo suyo:
   - Fase 1: el barco de Agaete tras el terrero, Santa Cruz, La Laguna y el monte de Anaga hasta la
     playa de Benijo.
   - Fase 2a (2026-12-02): la carretera del oeste al Puerto de la Cruz (plataneras, playa negra,
-    plaza del Charco), y los cortes de La Matanza y Tegueste. Para pasarlos, hace falta vencer al
-    gimnasio de Agua (llega en el paso 2b) o, en el modo desarrollador, «Viajar a una zona».
+    plaza del Charco), y los cortes de La Matanza y Tegueste, que se abren al vencer al gimnasio.
+  - Fase 2b (2026-12-02): **las regatas del gimnasio de Agua**. Puntúa sobre todo si se entiende
+    sin explicación, si el rumbo con ← y → responde bien, si la dificultad de los tres tramos es
+    justa y si el canal visto desde arriba te gusta o lo prefieres en 3D.
 - **Pintar los cuatro fondos de Tenerife** (`src/assets/fondos/LEEME.md`): laurisilva, medianías,
   costa y Las Cañadas. Se suben a `six-seven-islands/fondos/` como «Fondos Combate <paisaje>».
 - **Repintar fondos** (autor, 2026-11-29: «ya te haré los fondos de nuevo, recuérdamelo de vez en

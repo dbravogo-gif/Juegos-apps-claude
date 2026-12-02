@@ -266,7 +266,7 @@ export const ISLA_4: DefIsla = {
       },
       personajes: [
         { id: 'guia-puerto', x: 30, y: 13, mira: 'o', frase: '¡Bienvenido al Puerto de la Cruz! El gimnasio de Agua está junto a las piscinas, en la costa.' },
-        { id: 'vigilante-puerto', x: 17, y: 12, mira: 's', frase: 'El gimnasio de Agua abre pronto: están llenando las piscinas para la regata.' },
+        { id: 'nadadora-puerto', x: 20, y: 13, mira: 'n', frase: 'Dentro del gimnasio hay piscinas de agua de mar. ¡Y regatas! Yo nunca he ganado ninguna.' },
         { id: 'surfista-jardin', x: 4, y: 5, mira: 'e', entrenador: { vision: 3, obligatorio: false }, frase: 'La arena de la playa Jardín es negra: quema los pies, pero las olas son buenísimas.' },
         { id: 'pescador-muelle', x: 27, y: 2, mira: 's', entrenador: { vision: 3, obligatorio: false }, frase: 'Desde este muelle salían los barcos cargados de plátanos. Hoy salgo yo, a por criaturas.' },
         { id: 'paseante-charco', x: 6, y: 14, mira: 'n', entrenador: { vision: 2, obligatorio: false }, frase: 'Vengo a la plaza del Charco a ver pasar a la gente. ¡Y a retar a quien pase!' },
@@ -318,7 +318,7 @@ export const ISLA_4: DefIsla = {
         '#:RRRR:SSSS::GGGGGGGGG:CCCC::b:b:b:#',
         '#:RRRR:SSSS::GGGGGGGGG:CCCC::::::::#',
         '#:RRRR:SSSS::GGGGGGGGG:CCCC::::::::#',
-        '#,,d,,,,d,,,,,,,,,,,,,,,d,,,,,,,,,,,',
+        '#,,d,,,,d,,,,,,,,d,,,,,,d,,,,,,,,,,,',
         '#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,',
         '#:T......T:,::::::::::::"""""""""""#',
         '#:....f...:,:CCCC:CCCC::"""""""""""#',
@@ -451,7 +451,7 @@ export const PUERTAS_ISLA4: Readonly<Record<string, Readonly<Record<string, stri
   santacruz: { '7,12': 'refugio-santacruz', '12,12': 'tienda-santacruz', '17,12': 'casa-santacruz-1', '22,12': 'casa-santacruz-2', '7,19': 'casa-santacruz-3', '7,25': 'casa-santacruz-4' },
   laguna: { '3,8': 'casa-laguna-1', '22,8': 'universidad-laguna', '3,15': 'refugio-laguna', '11,15': 'tienda-laguna', '22,15': 'casa-laguna-2', '3,22': 'casa-laguna-3', '22,22': 'casa-laguna-4' },
   anaga: { '6,22': 'casa-cueva-chinamada-1', '10,22': 'casa-cueva-chinamada-2' },
-  puerto: { '3,12': 'refugio-puerto', '8,12': 'tienda-puerto', '24,12': 'casa-puerto-1', '14,19': 'casa-puerto-2', '19,19': 'casa-puerto-3', '3,24': 'casa-puerto-4' },
+  puerto: { '3,12': 'refugio-puerto', '8,12': 'tienda-puerto', '17,12': 'gimnasio-agua', '24,12': 'casa-puerto-1', '14,19': 'casa-puerto-2', '19,19': 'casa-puerto-3', '3,24': 'casa-puerto-4' },
   matanza: { '6,17': 'guachinche-matanza-1', '23,17': 'guachinche-matanza-2', '22,4': 'casa-matanza' },
   tegueste: { '11,12': 'casa-tegueste-1', '17,12': 'casa-tegueste-2' },
 };
