@@ -132,4 +132,25 @@ export const ENTRENADORES_ISLA4: Readonly<Record<string, DefEntrenador>> = {
     premio: 1900,
     tras: '¡Eres de los nuestros! Ven a la romería y come lo que quieras. Luego, baja a Santa Cruz: dicen que la guagua del sur vuelve a salir pronto.',
   },
+  // Fase 3: Radazul, la primera parada de la guagua 111 al sur.
+  'regatista-radazul': {
+    equipo: [{ especie: 'c041-2', nivel: 36 }, { especie: 'c035-2', nivel: 37 }],
+    premio: 1560,
+    tras: 'En el mar abierto hay olas de verdad, no como en las piscinas. ¡Pero tú también las manejas!',
+  },
+  'pescadora-escollera': {
+    equipo: [{ especie: 'c044-2', nivel: 37 }, { especie: 'c018-2', nivel: 37 }],
+    premio: 1580,
+    tras: 'Si bajas a bucear, ve despacio: las criaturas del fondo se asustan con nada.',
+  },
+  'buceador-radazul': {
+    equipo: [{ especie: 'c051-2', nivel: 37 }, { especie: 'c052-2', nivel: 37 }],
+    premio: 1580,
+    tras: 'La instructora está al fondo, junto a la escollera. Es la que mejor bucea de toda la isla.',
+  },
+  'instructora-radazul': {
+    equipo: [{ especie: 'c067-2', nivel: 37 }, { especie: 'c037-2', nivel: 38 }, { especie: 'c018-2', nivel: 38 }],
+    premio: 1950,
+    tras: 'Sabes tratar a las criaturas del fondo. La guagua sigue hacia el sur: en Abades, cuidado, que dicen que pasan cosas raras.',
+  },
 };

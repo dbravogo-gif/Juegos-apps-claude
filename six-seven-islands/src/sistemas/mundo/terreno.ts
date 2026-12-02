@@ -118,6 +118,9 @@ export function alturaCara(cm: CasillaMundo | undefined, cumbre: number | undefi
     case '~':
     case 'B':
       return -0.7;
+    case 'i':
+      // El agua de buceo (Radazul): a ras del agua del muelle, algo por debajo del paseo.
+      return alturaSuelo(cm.h) - 0.18;
     case 'w':
       // 10 cm por encima del mar, que va bajo toda la isla: a la misma altura, el azul del mar y el
       // verde del charco se peleaban por cada píxel (autor, 2026-11-10).
@@ -159,6 +162,8 @@ const COLOR_ARRIBA: Partial<Record<Casilla, string>> = {
   // Las coladas, negras y con lajas altas: se distinguen del malpaís rojizo, que sí se pisa.
   L: COLORES.lavaNegra,
   w: COLORES.charcoVerde,
+  // Agua clara y somera, más turquesa que el mar: se ve el fondo.
+  i: '#43B4C6',
   a: COLORES.arenaDorada,
   Q: COLORES.lavaNegra,
   D: COLORES.arenaDuna,

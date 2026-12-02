@@ -57,6 +57,8 @@ export const EFECTOS = {
   hierba: { onda: 'ruido', desde: 5200, hasta: 2800, duracion: 0.12, volumen: 0.06, variacion: 0.18, filtro: 'bandpass', q: 0.9, granos: 3, separacion: 0.045, ataque: 0.025 },
   malpais: { onda: 'ruido', desde: 2600, hasta: 1700, duracion: 0.028, volumen: 0.08, variacion: 0.25, filtro: 'bandpass', q: 4, granos: 7, separacion: 0.016, con: 'pisada' },
   pisada: { onda: 'ruido', desde: 260, hasta: 120, duracion: 0.1, volumen: 0.16, filtro: 'lowpass', q: 0.7 },
+  // Chapoteo al bucear (Radazul): ruido grave y blando, con dos golpes de agua.
+  agua: { onda: 'ruido', desde: 900, hasta: 380, duracion: 0.18, volumen: 0.07, variacion: 0.2, filtro: 'lowpass', q: 0.8, granos: 2, separacion: 0.07, ataque: 0.03 },
   arena: { onda: 'ruido', desde: 1400, hasta: 700, duracion: 0.16, volumen: 0.05, variacion: 0.15, filtro: 'lowpass', q: 0.5, granos: 2, separacion: 0.05, ataque: 0.04 },
   objeto: { onda: 'triangle', desde: 784, hasta: 784, duracion: 0.08, volumen: 0.2, notas: [0, 4, 7, 12] },
   encuentro: { onda: 'sawtooth', desde: 220, hasta: 880, duracion: 0.45, volumen: 0.16 },
@@ -251,6 +253,7 @@ export const AMBIENTE: Record<string, { mar?: number; viento?: number; volcan?: 
   anaga: { pajaros: 0.8, viento: 0.45 },
   matanza: { pajaros: 0.6, viento: 0.3 },
   tegueste: { pajaros: 0.55, viento: 0.2 },
+  radazul: { mar: 0.8, viento: 0.3, pajaros: 0.2 },
 };
 const CAPAS = ['mar', 'viento', 'volcan', 'pajaros'] as const;
 type Capa = (typeof CAPAS)[number];

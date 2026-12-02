@@ -82,4 +82,43 @@ export const GUION_ISLA4: Guion = {
     },
     { dialogo: { lineas: [{ quien: 'Juez', texto: 'Esta regata ya la ganaste. La pasarela de la derecha está abierta.' }] } },
   ],
+  // La guagua 111 al sur (fase 3): sale de Santa Cruz cuando has terminado la rama del norte.
+  'conductor-guagua': [
+    {
+      sin: 'vencido:mago-tegueste',
+      dialogo: {
+        lineas: [
+          { quien: 'Conductor', texto: 'La guagua 111 baja al sur por la autopista, parando en cada pueblo, hasta Los Cristianos.' },
+          { quien: 'Conductor', texto: 'Hoy no sale: están arreglando la carretera. Date una vuelta por el norte, que para cuando vuelvas ya estará.' },
+        ],
+      },
+    },
+    {
+      dialogo: {
+        lineas: [{ quien: 'Conductor', texto: '¡La 111 ya sale! Baja por la autopista del sur y para en cada pueblo.' }],
+        pregunta: { quien: 'Conductor', texto: '¿Te subes? La primera parada es Radazul.' },
+        efecto: { guagua: 'radazul', condicion: 'guagua-sur' },
+        tras: [{ quien: 'Conductor', texto: '¡Agárrate, que la autopista tiene curvas!' }],
+      },
+    },
+  ],
+  'conductor-radazul': [
+    {
+      dialogo: {
+        lineas: [
+          { quien: 'Conductor', texto: 'Parada de Radazul. La siguiente guagua, a Abades, sale cuando terminen las obras de la autopista.' },
+          { quien: 'Conductor', texto: 'Mientras, si quieres, te llevo de vuelta a Santa Cruz.' },
+        ],
+        pregunta: { quien: 'Conductor', texto: '¿Vuelves a Santa Cruz?' },
+        efecto: { guagua: 'santacruz' },
+        tras: [{ quien: 'Conductor', texto: '¡Arriba, que salimos!' }],
+      },
+    },
+  ],
+  'enfermera-radazul': [
+    { dialogo: { lineas: [{ quien: 'Enfermera', texto: 'Bienvenido a Radazul. Si buceas mucho, vuelve a que te miremos: el agua cansa más de lo que parece.' }] } },
+  ],
+  'tendero-radazul': [
+    { dialogo: { lineas: [{ quien: 'Tendero', texto: '¡Buenas! Para bucear, pociones. Las criaturas del fondo pegan fuerte.' }] } },
+  ],
 };

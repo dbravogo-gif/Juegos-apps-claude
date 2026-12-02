@@ -226,6 +226,27 @@ z.r(10, 14, 1, 7, '='); z.r(11, 14, 16, 7, '"')                 # y la del este
 for x, y in ((4, 2), (17, 2), (4, 5), (17, 5), (27, 4), (2, 22), (13, 22), (27, 16)): z.p(x, y, 'T')
 zonas['tegueste'] = dict(nombre='Tegueste', origen=(-26, -50), z=z, altura=1, hierba=False, casas='rural', arboles='laurel', flora='laurisilva')
 
+# 7. Radazul (30 × 22, fase 3): el puerto deportivo al sur de Santa Cruz, la primera parada de la
+# guagua 111. No se llega andando: la guagua te deja en la parada (arriba a la izquierda). El paseo
+# baja al muelle, con sus pantalanes, el club náutico y el refugio, y al sur, tras la escollera, la
+# zona de buceo (`i`): agua somera que se pisa, con salvajes de Agua. Al fondo, la instructora.
+z = Z(30, 22, ':'); z.borde('#')
+z.r(20, 0, 10, 22, '~')                                         # el mar, al este
+for y in (4, 8, 12): z.r(20, y, 6, 1, 'P')                      # los pantalanes del puerto deportivo
+z.camino([(3,1),(3,17)], ancho=2)                               # la calle de la parada
+z.camino([(3,10),(19,10)], ancho=2)                             # la bajada al puerto
+z.camino([(18,2),(18,15)], ancho=2)                             # el paseo del muelle
+z.camino([(3,16),(19,16)])                                      # la calle de abajo, hacia la escollera
+z.edificio(8, 6, 5, 3, 'C', 10, 'club-radazul')                 # el club náutico
+z.edificio(8, 13, 4, 3, 'R', 9, 'refugio-radazul')
+z.edificio(13, 13, 4, 3, 'S', 14, 'tienda-radazul')
+z.r(20, 15, 1, 7, '#')                                          # la escollera que guarda la zona de buceo
+z.r(11, 17, 9, 4, 'i')                                          # la zona de buceo
+z.r(1, 18, 9, 3, '"')                                           # el solar de hierba, junto a la parada
+for x, y in ((6, 3), (14, 3), (6, 20), (15, 8)): z.p(x, y, 'T')
+alt = alturas(z, lambda x, y, c: 0 if c in '~Pi' or x >= 20 else 1)
+zonas['radazul'] = dict(nombre='Radazul', origen=(2, 34), z=z, alturas=alt, hierba=False, casas='balcones-blanca')
+
 # Toda la isla, desplazada para que no haya coordenadas negativas (la silueta entera cabe). Las fases
 # siguientes crecen al oeste y al sur: si cambia, las partidas guardadas se reubican (reubicar).
 DESPLAZAMIENTO = 66
@@ -236,8 +257,10 @@ for v in zonas.values(): v['origen'] = (v['origen'][0] + DESPLAZAMIENTO, v['orig
 # fase): en casillas, sin desplazar. El mar de Santa Cruz, el del norte de Anaga y el del Puerto
 # quedan fuera. Al sur de La Matanza y al norte de Tegueste, tierra: los dos están tierra adentro
 # (con el mar justo detrás, parecían de costa; 2026-12-02).
+# Al sur de Santa Cruz, Radazul (fase 3), con su mar fuera; y al oeste, tierra para las paradas
+# siguientes.
 SILUETA = [(-63.5,-26.5),(-26.5,-26.5),(-26.5,-57.5),(4.5,-57.5),(4.5,-27.5),(39.5,-27.5),(39.5,-2.5),
-           (27.5,-2.5),(27.5,27.5),(-63.5,27.5)]
+           (27.5,-2.5),(27.5,27.5),(21.5,33.5),(21.5,56.5),(-63.5,56.5)]
 mover = lambda pts: [(x + DESPLAZAMIENTO, y + DESPLAZAMIENTO_Y) for x, y in pts]
 SILUETA = mover(SILUETA)
 
@@ -250,7 +273,7 @@ PERSONAJES = {
    "{ id: 'vecina-santacruz', x: 14, y: 13, mira: 's', frase: 'Por la noche, la Rambla huele a flores. Y en carnaval no se puede ni pasar.' }",
    "{ id: 'nino-santacruz', x: 22, y: 18, mira: 'n', frase: '¡En carnaval esta plaza se llena de comparsas! Yo voy de criatura de agua.' }",
    # La guagua 111 al sur (fase 3): el conductor espera en la parada.
-   "{ id: 'conductor-guagua', x: 3, y: 26, mira: 'n', frase: 'La guagua 111 baja al sur por la autopista, hasta Los Cristianos. Hoy no sale: están arreglando la carretera.' }",
+   "{ id: 'conductor-guagua', x: 3, y: 26, mira: 'n', frase: 'La guagua 111 baja al sur por la autopista, parando en cada pueblo, hasta Los Cristianos.' }",
  ],
  'laguna': [
    "{ id: 'guia-laguna', x: 16, y: 7, mira: 's', frase: 'Esta es la catedral de La Laguna. La ciudad entera es patrimonio de la humanidad.' }",
@@ -301,12 +324,23 @@ PERSONAJES['tegueste'] = [
    "{ id: 'maga-tegueste', x: 16, y: 5, mira: 's', frase: 'De la carreta te dan de todo: papas, pescado salado, vino… ¡Coge, coge, que es romería!' }",
    "{ id: 'boyero-tegueste', x: 20, y: 7, mira: 'o', frase: 'Los bueyes van despacito, que llevan la carreta llena. En la romería nadie tiene prisa.' }",
 ]
+PERSONAJES['radazul'] = [
+   # La parada: el conductor de la 111, que lleva de vuelta a Santa Cruz y, más adelante, a Abades.
+   "{ id: 'conductor-radazul', x: 2, y: 2, mira: 'e', frase: 'Parada de Radazul. La 111 sigue hacia el sur.' }",
+   "{ id: 'regatista-radazul', x: 24, y: 4, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: '¿Tú eres quien ganó las regatas del Puerto? ¡Aquí, en el mar de verdad, a ver qué tal!' }",
+   "{ id: 'pescadora-escollera', x: 19, y: 14, mira: 'n', entrenador: { vision: 2, obligatorio: false }, frase: 'Desde la escollera se pescan las criaturas que salen de la zona de buceo. ¡Y a quien pase!' }",
+   "{ id: 'buceador-radazul', x: 13, y: 18, mira: 'e', entrenador: { vision: 2, obligatorio: false }, frase: 'Con las gafas puestas, el fondo se ve como si no hubiera agua. ¡Y mis criaturas también!' }",
+   # La instructora de buceo, al fondo de la zona de buceo: vencerla abre la guagua siguiente.
+   "{ id: 'instructora-radazul', x: 19, y: 20, mira: 'o', entrenador: { vision: 2, obligatorio: false }, frase: 'Soy la instructora del club. Aquí abajo viven criaturas que no salen en ningún otro sitio de la isla. Demuéstrame que sabes tratarlas.' }",
+   "{ id: 'vecino-radazul', x: 15, y: 11, mira: 'n', frase: 'Los barcos de vela de aquí salen a ver ballenas y delfines. Se ven casi todo el año.' }",
+]
 OBJETOS = {'santacruz': ["{ id: 'superpocion-sanabria', x: 23, y: 1, objeto: 'superpocion' }"],
            'laguna': ["{ id: 'pocion-vega', x: 6, y: 24, objeto: 'pocion' }"],
            'anaga': ["{ id: 'superpocion-chinamada', x: 12, y: 25, objeto: 'superpocion' }", "{ id: 'cubo-benijo', x: 32, y: 3, objeto: 'cubo-blanco' }"],
            'puerto': ["{ id: 'superpocion-platanera', x: 34, y: 23, objeto: 'superpocion' }", "{ id: 'pocion-jardin', x: 1, y: 4, objeto: 'pocion' }"],
            'matanza': ["{ id: 'superpocion-bancal', x: 33, y: 11, objeto: 'superpocion' }"],
-           'tegueste': ["{ id: 'cubo-huerta', x: 26, y: 20, objeto: 'cubo-blanco' }"]}
+           'tegueste': ["{ id: 'cubo-huerta', x: 26, y: 20, objeto: 'cubo-blanco' }"],
+           'radazul': ["{ id: 'superpocion-buceo', x: 11, y: 20, objeto: 'superpocion' }", "{ id: 'pocion-solar', x: 1, y: 20, objeto: 'pocion' }"]}
 LETREROS = {'santacruz': {'14,2': 'Un reloj hecho de flores, en medio del parque.\nY marca la hora de verdad.',
                           '19,15': 'La fuente del lago de la plaza de España.\nCuando el agua está quieta, refleja la ciudad y el cielo.'},
             'laguna': {'13,18': 'La fuente de la plaza del Adelantado.\nLas calles de La Laguna se trazaron rectas hace más de quinientos años, y así siguen.'},
