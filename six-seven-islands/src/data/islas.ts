@@ -6,7 +6,7 @@ import type { Campo } from '../core/combate';
 import type { DefRegata } from '../core/regata';
 import { RECADOS_ISLA1 } from './recados-isla1';
 import type { DefRecado } from '../core/recados';
-import type { Condicion, DefInterior, DefIsla } from '../core/mundo';
+import type { Condicion, DefInterior, DefIsla, Direccion } from '../core/mundo';
 import type { Guion } from '../core/guion';
 import type { TablaEncuentros } from '../core/encuentros';
 import type { DefEntrenador } from './entrenadores-isla1';
@@ -68,6 +68,11 @@ export interface DatosIsla {
   recados?: Readonly<Record<string, DefRecado>>;
   /** Las regatas de su gimnasio (Tenerife), por el id del tramo (core/regata.ts). */
   regatas?: Readonly<Record<string, DefRegata>>;
+  /**
+   * Las paradas de la guagua (Tenerife, la 111 al sur): dónde te deja, en coordenadas de su zona. Se
+   * va de una a otra con un fundido, sin andar: las zonas del sur no se tocan con las del norte.
+   */
+  paradas?: Readonly<Record<string, { zona: string; x: number; y: number; mira: Direccion }>>;
 }
 
 export const LANZAROTE: DatosIsla = {

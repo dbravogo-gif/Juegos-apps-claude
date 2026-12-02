@@ -2,9 +2,8 @@
 // efecto apunta a otro que no existe. Que suene bien lo dice el autor: Claude no oye.
 import { describe, expect, it } from 'vitest';
 import { construirMundo } from '../src/core/mundo';
-import { ISLA_1 } from '../src/data/isla1';
-import { ISLA_2 } from '../src/data/isla2';
 import { RANGOS, rangoDe } from '../src/core/rango';
+import { ISLAS } from '../src/data/islas';
 import { AMBIENTE, EFECTOS, MUSICA, SONIDO_RANGO, sonidoDe } from '../src/sistemas/sonido/sonido';
 
 describe('sonido', () => {
@@ -19,9 +18,9 @@ describe('sonido', () => {
     }
   });
 
-  it('cada zona de Lanzarote y Fuerteventura tiene su ambiente', () => {
-    for (const isla of [ISLA_1, ISLA_2]) {
-      for (const zona of construirMundo(isla).zonas.keys()) expect(AMBIENTE[zona], zona).toBeDefined();
+  it('cada zona de cada isla tiene su ambiente (Gran Canaria y Tenerife no lo tenían: solo viento)', () => {
+    for (const isla of Object.values(ISLAS).map((d) => d.def)) {
+      for (const zona of construirMundo(isla).zonas.keys()) expect(AMBIENTE[zona], `${isla.id}: ${zona}`).toBeDefined();
     }
   });
 

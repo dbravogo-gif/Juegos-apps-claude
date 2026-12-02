@@ -233,6 +233,24 @@ export const AMBIENTE: Record<string, { mar?: number; viento?: number; volcan?: 
   morro: { mar: 0.6, viento: 0.5 },
   tindaya: { viento: 0.6, pajaros: 0.2 },
   cofete: { mar: 0.9, viento: 0.6 },
+  // Gran Canaria (antes sin ambiente propio: sonaban solo con un poco de viento; 2026-12-02).
+  palmas: { mar: 0.6, pajaros: 0.3, viento: 0.2 },
+  isleta: { mar: 0.9, viento: 0.4 },
+  guayadeque: { pajaros: 0.6, viento: 0.3 },
+  cumbres: { viento: 0.7, pajaros: 0.3 },
+  nublo: { viento: 0.9 },
+  'nubes-nublo': { viento: 0.8 },
+  tejeda: { pajaros: 0.5, viento: 0.4 },
+  tamadaba: { viento: 0.6, pajaros: 0.6 },
+  agaete: { mar: 0.8, viento: 0.3 },
+  bandama: { pajaros: 0.6, viento: 0.2 },
+  maspalomas: { mar: 0.7, viento: 0.6 },
+  // Tenerife. El Puerto de la Cruz comparte id con Puerto del Rosario («puerto»): mar y pájaros.
+  santacruz: { mar: 0.6, pajaros: 0.3, viento: 0.2 },
+  laguna: { pajaros: 0.5, viento: 0.25 },
+  anaga: { pajaros: 0.8, viento: 0.45 },
+  matanza: { pajaros: 0.6, viento: 0.3 },
+  tegueste: { pajaros: 0.55, viento: 0.2 },
 };
 const CAPAS = ['mar', 'viento', 'volcan', 'pajaros'] as const;
 type Capa = (typeof CAPAS)[number];
