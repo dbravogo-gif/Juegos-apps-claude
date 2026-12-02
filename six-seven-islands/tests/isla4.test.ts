@@ -1,8 +1,9 @@
-// Tenerife (2026-11-30; ISLA-4.md), fase 1: Santa Cruz, La Laguna y Anaga, con el barco desde
-// Agaete. Desde el muelle se llega a todo; las zonas se tocan; los entrenadores ven por donde se
-// pasa; en Anaga, la hierba y el guarda no se esquivan camino de la playa.
+// Tenerife (2026-11-30; ISLA-4.md). Fase 1: Santa Cruz, La Laguna y Anaga, con el barco desde
+// Agaete. Fase 2: el Puerto de la Cruz, La Matanza y Tegueste. Desde el muelle se llega a todo; las
+// zonas se tocan; los entrenadores ven por donde se pasa; en Anaga y en La Matanza, la hierba no se
+// esquiva; lo de después del gimnasio de Agua no se alcanza antes de vencerlo.
 import { describe, expect, it } from 'vitest';
-import { alcanzables, clave, construirInterior, construirMundo, deClave, DE_ENCUENTROS, transitable, vision } from '../src/core/mundo';
+import { alcanzables, clave, construirInterior, construirMundo, deClave, DE_ENCUENTROS, transitable, vision, type Condicion } from '../src/core/mundo';
 import { ISLAS, GRAN_CANARIA, TENERIFE } from '../src/data/islas';
 import { ISLA_4, PUERTAS_ISLA4 } from '../src/data/isla4';
 import { GUION_ISLA3 } from '../src/data/guion-isla3';
@@ -24,7 +25,7 @@ const vecinas = (k: number) => {
 const llegaALaPlaya = (prohibidas: Set<number>) =>
   [...alcanzables(m, [llegada], { prohibidas })].some((k) => m.casillas.get(k)?.zona === 'anaga' && m.casillas.get(k)?.c === 'a');
 
-describe('Tenerife (isla 4), fase 1', () => {
+describe('Tenerife (isla 4), fases 1 y 2', () => {
   it('está registrada con su número, se llega en barco desde Agaete tras el terrero y la llegada se pisa', () => {
     expect(ISLAS[4]).toBe(TENERIFE);
     expect(transitable(m, zona('santacruz').origen.x + TENERIFE.llegada.x, zona('santacruz').origen.y + TENERIFE.llegada.y)).toBe(true);
@@ -46,8 +47,9 @@ describe('Tenerife (isla 4), fase 1', () => {
 
   it('desde el muelle se llega a La Laguna y a Anaga, a cada puerta, a cada personaje y a cada objeto', () => {
     for (const z of ['laguna', 'anaga']) expect([...r].some((k) => m.casillas.get(k)?.zona === z), z).toBe(true);
-    // Y a nada más: la carretera del Puerto de la Cruz (fase 2) no lleva a ningún sitio todavía.
-    for (const k of r) expect(m.casillas.get(k)?.zona, `${deClave(k)}`).toMatch(/^(santacruz|laguna|anaga)$/);
+    for (const z of ['puerto', 'matanza', 'tegueste']) expect([...r].some((k) => m.casillas.get(k)?.zona === z), z).toBe(true);
+    // Y a nada más: no hay huecos que den fuera de las zonas.
+    for (const k of r) expect(m.casillas.get(k)?.zona, `${deClave(k)}`).toMatch(/^(santacruz|laguna|anaga|puerto|matanza|tegueste)$/);
     for (const [z, puertas] of Object.entries(PUERTAS_ISLA4)) {
       for (const xy of Object.keys(puertas)) {
         const [x, y] = xy.split(',').map(Number);
@@ -79,9 +81,9 @@ describe('Tenerife (isla 4), fase 1', () => {
       expect(def.equipo.length, id).toBeGreaterThan(0);
       for (const e of def.equipo) {
         expect(DATOS.especies[e.especie], e.especie).toBeDefined();
-        // Por encima de los líderes de Gran Canaria (28 a 30) y del 28 al 31 en esta fase.
+        // Por encima de los líderes de Gran Canaria (28 a 30) y hasta el 38 (ISLA-4.md).
         expect(e.nivel, `${id}: ${e.especie}`).toBeGreaterThanOrEqual(28);
-        expect(e.nivel, `${id}: ${e.especie}`).toBeLessThanOrEqual(31);
+        expect(e.nivel, `${id}: ${e.especie}`).toBeLessThanOrEqual(38);
         // Ninguna, evolucionada antes de tiempo.
         const previa = Object.values(DATOS.especies).find((s) => s.evoluciona?.some((ev) => ev.a === e.especie));
         const a = previa?.evoluciona?.find((ev) => ev.a === e.especie)?.nivel ?? 0;
@@ -90,7 +92,7 @@ describe('Tenerife (isla 4), fase 1', () => {
     }
   });
 
-  it('sus salvajes existen, van del nivel 26 al 30 y ninguna sale evolucionada antes de tiempo', () => {
+  it('sus salvajes existen, van del nivel 26 al 35 y ninguna sale evolucionada antes de tiempo', () => {
     for (const [z, t] of Object.entries(TENERIFE.encuentros)) {
       expect(zona(z), z).toBeDefined();
       // Cada zona con tabla tiene hierba, y cada zona con hierba, tabla.
@@ -98,7 +100,7 @@ describe('Tenerife (isla 4), fase 1', () => {
       for (const e of t) {
         expect(DATOS.especies[e.especie], e.especie).toBeDefined();
         expect(e.nivel[0]).toBeGreaterThanOrEqual(26);
-        expect(e.nivel[1], z).toBeLessThanOrEqual(30);
+        expect(e.nivel[1], z).toBeLessThanOrEqual(35);
         const previa = Object.values(DATOS.especies).find((s) => s.evoluciona?.some((ev) => ev.a === e.especie));
         expect(e.nivel[0], e.especie).toBeGreaterThanOrEqual(previa?.evoluciona?.find((ev) => ev.a === e.especie)?.nivel ?? 0);
       }
@@ -120,11 +122,60 @@ describe('Tenerife (isla 4), fase 1', () => {
     expect(TENERIFE.interiores.some((d) => d.id === TENERIFE.refugio)).toBe(true);
   });
 
-  it('el objetivo lleva a Anaga y, tras el guarda, avisa de que el resto llega pronto', () => {
+  it('el objetivo lleva a Anaga, al Puerto y, tras el gimnasio, a la romería de Tegueste', () => {
     const o = TENERIFE.objetivos;
     expect(objetivoActual(o, [])).toBe(o[0]!.texto);
     expect(objetivoActual(o, ['vencido:guarda-anaga'])).toBe(o[1]!.texto);
+    expect(objetivoActual(o, ['gimnasio4-vencido'])).toBe(o[2]!.texto);
+    expect(objetivoActual(o, ['gimnasio4-vencido', 'vencido:mago-tegueste'])).toBe(o[3]!.texto);
     // Y en Gran Canaria, el último objetivo ya dice que el barco sale.
     expect(GRAN_CANARIA.objetivos.at(-1)!.texto).toMatch(/Toma el barco a Tenerife/);
+  });
+});
+
+describe('Tenerife, fase 2: el orden de la rama del norte', () => {
+  /** Desde la llegada, con estas condiciones y sin pasar por los personajes que estén. */
+  const llega = (destino: string, condiciones: string[]) => {
+    const hasta = alcanzables(m, [llegada], { condiciones: new Set(condiciones as Condicion[]), sinTemporales: false });
+    return [...hasta].some((k) => m.casillas.get(k)?.zona === destino);
+  };
+
+  it('al Puerto se llega desde La Laguna; La Matanza y Tegueste, solo tras vencer al gimnasio de Agua', () => {
+    expect(llega('puerto', [])).toBe(true);
+    expect(llega('matanza', [])).toBe(false);
+    expect(llega('tegueste', [])).toBe(false);
+    expect(llega('matanza', ['gimnasio4-vencido'])).toBe(true);
+    expect(llega('tegueste', ['gimnasio4-vencido'])).toBe(true);
+  });
+
+  it('en La Matanza, la hierba corta la bajada y la subida: no se cruza sin pisarla', () => {
+    expect(zona('matanza').hierbaObligatoria).toBe(true);
+    // Solo dentro de La Matanza: por fuera se da la vuelta por el Puerto y La Laguna.
+    const fuera = [...m.casillas].filter(([, c]) => c.zona !== 'matanza').map(([k]) => k);
+    const hierba = [...m.casillas].filter(([, c]) => c.zona === 'matanza' && DE_ENCUENTROS.has(c.c)).map(([k]) => k);
+    const z = zona('matanza');
+    // Desde el Puerto (la entrada de arriba) a la salida a La Laguna (la de la derecha).
+    const entrada = clave(z.origen.x + 11, z.origen.y);
+    const salida = clave(z.origen.x + 35, z.origen.y + 1);
+    expect(alcanzables(m, [entrada], { prohibidas: new Set(fuera) }).has(salida)).toBe(true);
+    expect(alcanzables(m, [entrada], { prohibidas: new Set([...fuera, ...hierba]) }).has(salida)).toBe(false);
+  });
+
+  it('el Puerto tiene refugio y tienda antes del gimnasio, y el gimnasio aún está cerrado', () => {
+    for (const sala of ['refugio-puerto', 'tienda-puerto']) expect(Object.values(PUERTAS_ISLA4.puerto ?? {})).toContain(sala);
+    expect(zona('puerto').mapa.join('')).toContain('G');
+    expect(Object.values(PUERTAS_ISLA4.puerto ?? {}).some((s) => s.startsWith('gimnasio'))).toBe(false);
+  });
+});
+
+describe('todas las islas', () => {
+  it('ningún entrenador repite id en otra isla: «vencido:<id>» lo daría por vencido en las dos', () => {
+    const visto = new Map<string, string>();
+    for (const d of Object.values(ISLAS)) {
+      for (const id of Object.keys(d.entrenadores)) {
+        expect(visto.get(id), `${id}: en ${visto.get(id)} y en ${d.nombre}`).toBeUndefined();
+        visto.set(id, d.nombre);
+      }
+    }
   });
 });

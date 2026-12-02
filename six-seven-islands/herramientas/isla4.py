@@ -1,8 +1,10 @@
 # Generador de la isla 4, Tenerife (2026-11-30; ISLA-4.md): dibuja cada zona con rectángulos y
 # caminos y escribe src/data/isla4.ts con el mapa, los personajes y a qué sala lleva cada puerta.
-# Fase 1: Santa Cruz (la llegada en barco desde Agaete), La Laguna y los montes de Anaga, la primera
-# rama, la del norte. Las zonas están donde están en la isla de verdad: La Laguna, al noroeste de
-# Santa Cruz y más arriba; Anaga, al noreste, entre los dos mares.
+# Fase 1: Santa Cruz (la llegada en barco desde Agaete), La Laguna y los montes de Anaga. Fase 2: el
+# Puerto de la Cruz (con el gimnasio de Agua), La Matanza y Tegueste, que cierran la rama del norte.
+# Las zonas están donde están en la isla de verdad: La Laguna, al noroeste de Santa Cruz y más
+# arriba; Anaga, al noreste; el Puerto, lejos al oeste, en la costa; La Matanza, en las medianías
+# entre el Puerto y La Laguna; Tegueste, al norte de La Laguna.
 # Uso, desde six-seven-islands/: python3 herramientas/isla4.py src/data/isla4.ts
 import sys
 
@@ -71,10 +73,13 @@ zonas['santacruz'] = dict(nombre='Santa Cruz', origen=(0, 0), z=z, alturas=alt, 
 # 2. La Laguna (32 × 26): la ciudad antigua, más arriba y más fresca, con sus calles rectas, que se
 # trazaron así hace más de quinientos años. Casas de colores con balcones de madera, la catedral, la
 # universidad, el refugio y la tienda, y la plaza del Adelantado con su fuente. Se baja a Santa Cruz
-# por abajo (x 28..30), a Anaga por la derecha (y 8..9) y, al oeste, la carretera del Puerto de la
-# Cruz está en obras hasta la fase 2.
+# por abajo (x 28..30), a Anaga por la derecha (y 8..9) y al Puerto de la Cruz por la izquierda
+# (y 8..9). Desde la fase 2, además: arriba, a Tegueste (x 7..8), y por la vega, a La Matanza
+# (y 23..24); las dos, cortadas hasta vencer al gimnasio de Agua.
 z = Z(32, 26, ':'); z.borde('#')
-z.r(28, 25, 3, 1, ','); z.r(31, 8, 1, 2, ','); z.r(0, 8, 1, 2, ',')   # a Santa Cruz, a Anaga y al Puerto (fase 2)
+z.r(28, 25, 3, 1, ','); z.r(31, 8, 1, 2, ','); z.r(0, 8, 1, 2, ',')   # a Santa Cruz, a Anaga y al Puerto
+z.r(7, 0, 2, 1, ','); z.r(0, 23, 1, 2, ',')                     # a Tegueste y a La Matanza
+z.camino([(7,0),(7,8)], ancho=2)                                # la subida a Tegueste
 z.camino([(28,8),(28,25)], ancho=3)                             # la bajada a Santa Cruz
 z.camino([(0,8),(31,8)], ancho=2)                               # la calle de La Carrera, de oeste a este
 z.camino([(1,15),(27,15)])
@@ -90,7 +95,7 @@ z.edificio(2, 18, 4, 4, 'C', 3, 'casa-laguna-3')
 z.r(10, 16, 7, 6, '.'); z.p(13, 18, 'f')                        # la plaza del Adelantado, con su fuente
 for x, y in ((10, 16), (16, 16), (10, 21), (16, 21)): z.p(x, y, 'T')
 z.edificio(20, 18, 5, 4, 'C', 22, 'casa-laguna-4')
-z.r(1, 23, 10, 2, '"')                                          # la vega, con hierba (fuera del camino)
+z.r(1, 23, 10, 2, '"')                                          # la vega, con hierba (por ella se va a La Matanza)
 z.p(26, 3, 'Y')                                                 # un drago en el patio del seminario
 for x, y in ((4, 2), (7, 3), (17, 2), (27, 5), (13, 10), (26, 12), (26, 19), (14, 24)): z.p(x, y, 'T')
 zonas['laguna'] = dict(nombre='La Laguna', origen=(-26, -26), z=z, altura=1, casas='balcones', arboles='laurel',
@@ -138,17 +143,97 @@ alt = alturas(z, lambda x, y, c: 0 if c in '~aI' or (y == 5 and x >= 22) else 3 
 zonas['anaga'] = dict(nombre='Anaga', origen=(6, -30), z=z, alturas=alt, hierba=True, arboles='laurel', clima='niebla', flora='laurisilva',
                       suelo="{ '.': '#54804A', ',': '#9A8462', ':': '#8C7B5E' }", nota_suelo='El monte: hierba de sombra, verde oscuro, y la senda de tierra húmeda.')
 
+# 4. El Puerto de la Cruz (36 × 26, fase 2): el pueblo de costa del norte, lejos al oeste. Se llega
+# desde La Laguna por la derecha (y 12..13), entre plataneras. En la costa, la playa Jardín, de arena
+# negra, las piscinas naturales de roca y el muelle de los pescadores. El gimnasio de Agua, junto a
+# las piscinas, con el refugio y la tienda antes. Sale al sur (x 11) a La Matanza, cortada hasta
+# vencer al gimnasio.
+z = Z(36, 26, ':'); z.borde('#')
+z.r(35, 12, 1, 2, ','); z.r(11, 25, 1, 1, ',')                  # de La Laguna y a La Matanza
+z.r(0, 0, 36, 4, '~')                                           # el mar del norte
+z.r(1, 4, 9, 2, 'a')                                            # la playa Jardín
+z.r(11, 4, 24, 2, '#')                                          # la costa de roca
+for x in (13, 16, 22): z.r(x, 4, 2, 1, '~')                     # las piscinas naturales, en la roca
+z.r(27, 1, 1, 5, 'P')                                           # el muelle de los pescadores
+z.camino([(1,6),(34,6)])                                        # el paseo del mar
+z.camino([(1,12),(35,12)], ancho=2)                             # la calle mayor, que sigue a La Laguna
+z.camino([(1,19),(22,19)])
+z.camino([(11,14),(11,25)])                                     # la subida a La Matanza
+z.camino([(1,24),(10,24)])
+z.edificio(2, 9, 4, 3, 'R', 3, 'refugio-puerto')
+z.edificio(7, 9, 4, 3, 'S', 8, 'tienda-puerto')
+z.r(13, 7, 9, 5, 'G')                                           # el gimnasio de Agua (abre con la regata)
+z.edificio(23, 9, 4, 3, 'C', 24, 'casa-puerto-1')
+z.r(2, 14, 8, 4, '.'); z.p(6, 15, 'f')                          # la plaza del Charco
+for x, y in ((2, 14), (9, 14), (2, 17), (9, 17)): z.p(x, y, 'T')
+z.edificio(13, 15, 4, 4, 'C', 14, 'casa-puerto-2')
+z.edificio(18, 15, 4, 4, 'C', 19, 'casa-puerto-3')
+z.edificio(2, 21, 4, 3, 'C', 3, 'casa-puerto-4')
+for x, y in ((29, 7), (31, 7), (33, 7), (29, 9), (31, 9), (33, 9)): z.p(x, y, 'b')   # plataneras junto a la calle
+for y in range(15, 24):                                         # la finca de plataneras, con hierba entre las filas
+    z.r(25, y, 10, 1, 'b' if y % 2 == 0 else '"')
+z.r(24, 14, 1, 10, '"'); z.r(24, 14, 11, 1, '"')
+alt = alturas(z, lambda x, y, c: 0 if c in '~aP' or y <= 5 else 1 if x >= 28 else 0)
+zonas['puerto'] = dict(nombre='Puerto de la Cruz', origen=(-62, -30), z=z, alturas=alt, hierba=False, casas='balcones',
+                       suelo="{ ':': '#C7BBA6', ',': '#AE9F88', a: '#4A4542' }", nota_suelo='El pueblo, adoquinado, y la arena negra de la playa Jardín.')
+
+# 5. La Matanza (36 × 22, fase 2): las medianías de viñas en bancales, con sus guachinches, casas de
+# comida casera donde se juntan los vecinos. Se entra desde el Puerto (arriba, x 11) y se sale a la
+# vega de La Laguna (a la derecha, y 1..2). Un barranco (x 17..19) parte la zona: se baja por los
+# bancales del oeste, se cruza por abajo, junto a los guachinches, y se sube por los del este. La
+# hierba corta la bajada y la subida.
+z = Z(36, 22, ':'); z.borde('#')
+z.r(11, 0, 1, 1, ','); z.r(35, 1, 1, 2, ',')                    # del Puerto y a La Laguna
+for y in (5, 10, 15):                                           # los muros de los bancales
+    z.r(1, y, 16, 1, '='); z.r(20, y, 15, 1, '=')
+z.r(17, 1, 3, 15, '#')                                          # el barranco
+z.r(2, 2, 7, 2, 'V'); z.r(2, 7, 7, 2, 'V'); z.r(13, 7, 3, 2, 'V')   # las viñas del oeste
+z.r(26, 7, 6, 2, 'V'); z.r(21, 12, 6, 2, 'V')                   # y las del este
+z.camino([(11,0),(11,17)])                                      # la bajada por los bancales
+z.camino([(11,17),(28,17)], ancho=2)                            # el camino de abajo, por los guachinches
+z.camino([(28,1),(28,18)])                                      # la subida por los bancales del este
+z.camino([(28,1),(35,1)], ancho=2)                              # y la salida a La Laguna
+# La hierba, después de los caminos: si no, el camino la tapa y se esquiva.
+z.r(1, 11, 16, 2, '"')                                          # la hierba que corta la bajada
+z.r(20, 6, 14, 1, '"'); z.r(20, 7, 6, 2, '"'); z.r(32, 7, 2, 2, '"')   # y la que corta la subida
+z.edificio(4, 14, 5, 3, 'C', 6, 'guachinche-matanza-1')
+z.edificio(21, 14, 5, 3, 'C', 23, 'guachinche-matanza-2')
+z.edificio(21, 1, 4, 3, 'C', 22, 'casa-matanza')
+for x, y in ((2, 19), (7, 20), (14, 20), (25, 20), (31, 19), (33, 13), (14, 2), (31, 4)): z.p(x, y, 'T')
+alt = alturas(z, lambda x, y, c: (1 if y < 5 else 2 if y < 10 else 3 if y < 15 else 4) + (1 if c == '#' and 0 < x < 35 and 0 < y < 21 else 0))
+zonas['matanza'] = dict(nombre='La Matanza', origen=(-62, -4), z=z, alturas=alt, hierba=True, casas='rural', arboles='almendro', flora='laurisilva')
+
+# 6. Tegueste (30 × 24, fase 2): el pueblo de campo al norte de La Laguna, el día de su romería: la
+# calle mayor, por donde pasan las carretas, sube desde La Laguna (abajo, x 7..8) hasta la plaza de
+# la iglesia, donde espera el mago que organiza la fiesta. A los lados, casas de campo, muros de
+# piedra y huertas con hierba. Cierra la rama del norte.
+z = Z(30, 24, ':'); z.borde('#')
+z.r(7, 23, 2, 1, ',')                                           # de La Laguna
+z.r(4, 2, 14, 4, '.')                                           # la plaza
+z.r(19, 1, 6, 5, 'M')                                           # la iglesia (sin puerta)
+z.camino([(7,6),(7,23)], ancho=2)                               # la calle mayor, la de la romería
+z.camino([(7,6),(26,6)], ancho=2)
+z.camino([(9,12),(26,12)])
+z.edificio(10, 9, 4, 3, 'C', 11, 'casa-tegueste-1')
+z.edificio(16, 9, 4, 3, 'C', 17, 'casa-tegueste-2')
+z.r(22, 8, 6, 4, '"')
+z.r(1, 8, 5, 1, '='); z.r(1, 9, 5, 12, '"')                     # la huerta del oeste
+z.r(10, 14, 1, 7, '='); z.r(11, 14, 16, 7, '"')                 # y la del este
+for x, y in ((4, 2), (17, 2), (4, 5), (17, 5), (27, 4), (2, 22), (13, 22), (27, 16)): z.p(x, y, 'T')
+zonas['tegueste'] = dict(nombre='Tegueste', origen=(-26, -50), z=z, altura=1, hierba=False, casas='rural', arboles='laurel', flora='laurisilva')
+
 # Toda la isla, desplazada para que no haya coordenadas negativas (la silueta entera cabe). Las fases
 # siguientes crecen al oeste y al sur: si cambia, las partidas guardadas se reubican (reubicar).
-DESPLAZAMIENTO = 36
-DESPLAZAMIENTO_Y = 34
+DESPLAZAMIENTO = 66
+DESPLAZAMIENTO_Y = 60
 for v in zonas.values(): v['origen'] = (v['origen'][0] + DESPLAZAMIENTO, v['origen'][1] + DESPLAZAMIENTO_Y)
 
-# La costa del noreste de Tenerife, solo el trozo construido (como en Gran Canaria, crece con cada
-# fase): en casillas, sin desplazar. El mar de Santa Cruz y el del norte de Anaga quedan fuera; al
-# oeste de La Laguna, tierra hacia el Puerto de la Cruz, para que su carretera no dé al mar.
-SILUETA = [(-34.5,-26.5),(5.5,-26.5),(5.5,-27.5),(39.5,-27.5),(39.5,-2.5),(27.5,-2.5),(27.5,27.5),
-           (-0.5,27.5),(-0.5,-0.5),(-34.5,-0.5)]
+# La costa del norte de Tenerife, solo el trozo construido (como en Gran Canaria, crece con cada
+# fase): en casillas, sin desplazar. El mar de Santa Cruz, el del norte de Anaga y el del Puerto
+# quedan fuera. Al sur de La Matanza y al norte de Tegueste, tierra: los dos están tierra adentro
+# (con el mar justo detrás, parecían de costa; 2026-12-02).
+SILUETA = [(-63.5,-26.5),(-26.5,-26.5),(-26.5,-57.5),(4.5,-57.5),(4.5,-27.5),(39.5,-27.5),(39.5,-2.5),
+           (27.5,-2.5),(27.5,27.5),(-63.5,27.5)]
 mover = lambda pts: [(x + DESPLAZAMIENTO, y + DESPLAZAMIENTO_Y) for x, y in pts]
 SILUETA = mover(SILUETA)
 
@@ -169,9 +254,12 @@ PERSONAJES = {
    "{ id: 'paseante-laguna', x: 9, y: 18, mira: 'o', entrenador: { vision: 2, obligatorio: false }, frase: 'Las calles de aquí son rectas: no hay donde esconderse de un combate.' }",
    "{ id: 'tuno-laguna', x: 19, y: 16, mira: 'o', entrenador: { vision: 1, obligatorio: false }, frase: '¡La tuna de la universidad nunca pierde una ronda! Ni un combate.' }",
    "{ id: 'vecino-laguna', x: 6, y: 16, mira: 's', frase: 'Aquí siempre hace más fresco que en Santa Cruz. Llévate chaqueta, que en La Laguna llueve cuando quiere.' }",
-   # La carretera del Puerto de la Cruz, en obras hasta la fase 2.
-   "{ id: 'obrero-laguna-1', x: 1, y: 8, mira: 'e', frase: 'La carretera del Puerto de la Cruz está en obras. Vuelve en unos días.' }",
-   "{ id: 'obrero-laguna-2', x: 1, y: 9, mira: 'e', frase: 'Por aquí no se pasa hasta que terminemos. Mientras, sube a Anaga: merece la pena.' }",
+   # Fase 2: el camino viejo de La Matanza, en obras, y la calle de Tegueste, cortada por la romería,
+   # hasta vencer al gimnasio de Agua (si no, se llegaba a los entrenadores de después del gimnasio).
+   "{ id: 'obrero-laguna-1', x: 1, y: 23, mira: 'e', sin: 'gimnasio4-vencido', frase: 'El camino viejo de La Matanza está en obras. Para ir al oeste, coge la carretera del Puerto.' }",
+   "{ id: 'obrero-laguna-2', x: 1, y: 24, mira: 'e', sin: 'gimnasio4-vencido', frase: 'Esto lo terminamos cuando el Puerto tenga campeón. Bueno, eso dice el capataz.' }",
+   "{ id: 'romero-laguna-1', x: 7, y: 1, mira: 's', sin: 'gimnasio4-vencido', frase: 'La calle de Tegueste está cortada: estamos preparando la romería. Ve antes al Puerto, que allí hay gimnasio.' }",
+   "{ id: 'romero-laguna-2', x: 8, y: 1, mira: 's', sin: 'gimnasio4-vencido', frase: '¡Qué ganas de que empiece la romería! En cuanto pasen las carretas, abrimos.' }",
  ],
  'anaga': [
    "{ id: 'excursionista-anaga', x: 12, y: 10, mira: 'o', entrenador: { vision: 2, obligatorio: false }, frase: 'Con esta niebla, el monte parece de otro mundo. Las criaturas de aquí no salen en ningún otro sitio.' }",
@@ -182,13 +270,43 @@ PERSONAJES = {
    "{ id: 'banista-benijo', x: 25, y: 4, mira: 'n', frase: 'Esos roques del agua son los de Anaga. Al atardecer se ponen rojos.' }",
  ],
 }
+PERSONAJES['puerto'] = [
+   "{ id: 'guia-puerto', x: 30, y: 13, mira: 'o', frase: '¡Bienvenido al Puerto de la Cruz! El gimnasio de Agua está junto a las piscinas, en la costa.' }",
+   # El gimnasio, cerrado hasta que llegue la regata (fase 2b).
+   "{ id: 'vigilante-puerto', x: 17, y: 12, mira: 's', frase: 'El gimnasio de Agua abre pronto: están llenando las piscinas para la regata.' }",
+   "{ id: 'surfista-jardin', x: 4, y: 5, mira: 'e', entrenador: { vision: 3, obligatorio: false }, frase: 'La arena de la playa Jardín es negra: quema los pies, pero las olas son buenísimas.' }",
+   "{ id: 'pescador-muelle', x: 27, y: 2, mira: 's', entrenador: { vision: 3, obligatorio: false }, frase: 'Desde este muelle salían los barcos cargados de plátanos. Hoy salgo yo, a por criaturas.' }",
+   "{ id: 'paseante-charco', x: 6, y: 14, mira: 'n', entrenador: { vision: 2, obligatorio: false }, frase: 'Vengo a la plaza del Charco a ver pasar a la gente. ¡Y a retar a quien pase!' }",
+   "{ id: 'vecina-puerto', x: 5, y: 18, mira: 's', frase: 'Los días claros, desde el paseo se ve el Teide entero, con nieve arriba en invierno.' }",
+   # El camino de La Matanza, cortado por la vendimia hasta vencer al gimnasio.
+   "{ id: 'vendimiador-puerto', x: 11, y: 24, mira: 'n', sin: 'gimnasio4-vencido', frase: 'Arriba, en La Matanza, estamos de vendimia y el camino está lleno de cajas. Ve antes al gimnasio.' }",
+]
+PERSONAJES['matanza'] = [
+   "{ id: 'vendimiadora-matanza', x: 13, y: 9, mira: 'o', entrenador: { vision: 2, obligatorio: false }, frase: 'Llevo desde el alba cortando uvas. ¡Un combate me despeja!' }",
+   "{ id: 'bodeguero-matanza', x: 16, y: 16, mira: 's', entrenador: { vision: 2, obligatorio: false }, frase: 'Mi vino lo prueban en todos los guachinches de La Matanza. ¿Y mis criaturas? ¡Pruébalas!' }",
+   "{ id: 'cantador-matanza', x: 26, y: 16, mira: 's', entrenador: { vision: 2, obligatorio: false }, frase: 'En el guachinche se canta y se lucha. Hoy toca lo segundo.' }",
+   "{ id: 'cazador-matanza', x: 29, y: 12, mira: 'o', entrenador: { vision: 1, obligatorio: false }, frase: 'Mi podenco y yo conocemos cada bancal. Mis criaturas, también.' }",
+   "{ id: 'vecina-matanza', x: 9, y: 16, mira: 's', frase: 'Un guachinche es una casa donde se vende el vino de la cosecha, con comida casera. Solo abren unos meses al año.' }",
+]
+PERSONAJES['tegueste'] = [
+   # El mago que organiza la romería: el último entrenador de la rama del norte.
+   "{ id: 'mago-tegueste', x: 8, y: 3, mira: 's', entrenador: { vision: 2, obligatorio: false }, frase: 'Aquí, a la gente del campo nos dicen magos. Y este mago organiza la romería: si quieres verla de cerca, gánatelo.' }",
+   "{ id: 'romera-tegueste', x: 6, y: 14, mira: 'e', entrenador: { vision: 1, obligatorio: false }, frase: '¡Llevo el traje de maga de mi abuela! Y sus criaturas, que son de las de antes.' }",
+   "{ id: 'tocador-tegueste', x: 9, y: 18, mira: 'o', entrenador: { vision: 1, obligatorio: false }, frase: 'Toco el timple en la carreta de mi barrio. ¿Bailas? Mejor, luchamos.' }",
+   "{ id: 'vecino-tegueste', x: 12, y: 7, mira: 's', frase: 'En la romería, las carretas van adornadas con flores y frutas, tiradas por bueyes. Y la gente reparte comida a todo el que pasa.' }",
+   "{ id: 'nina-tegueste', x: 14, y: 4, mira: 's', frase: '¡Mira la iglesia! Cuando acabe la romería, tiran voladores desde la plaza.' }",
+]
 OBJETOS = {'santacruz': ["{ id: 'superpocion-sanabria', x: 23, y: 1, objeto: 'superpocion' }"],
-           'laguna': ["{ id: 'pocion-vega', x: 1, y: 24, objeto: 'pocion' }"],
-           'anaga': ["{ id: 'superpocion-chinamada', x: 12, y: 25, objeto: 'superpocion' }", "{ id: 'cubo-benijo', x: 32, y: 3, objeto: 'cubo-blanco' }"]}
+           'laguna': ["{ id: 'pocion-vega', x: 6, y: 24, objeto: 'pocion' }"],
+           'anaga': ["{ id: 'superpocion-chinamada', x: 12, y: 25, objeto: 'superpocion' }", "{ id: 'cubo-benijo', x: 32, y: 3, objeto: 'cubo-blanco' }"],
+           'puerto': ["{ id: 'superpocion-platanera', x: 34, y: 23, objeto: 'superpocion' }", "{ id: 'pocion-jardin', x: 1, y: 4, objeto: 'pocion' }"],
+           'matanza': ["{ id: 'superpocion-bancal', x: 33, y: 11, objeto: 'superpocion' }"],
+           'tegueste': ["{ id: 'cubo-huerta', x: 26, y: 20, objeto: 'cubo-blanco' }"]}
 LETREROS = {'santacruz': {'14,2': 'Un reloj hecho de flores, en medio del parque.\nY marca la hora de verdad.',
                           '19,15': 'La fuente del lago de la plaza de España.\nCuando el agua está quieta, refleja la ciudad y el cielo.'},
             'laguna': {'13,18': 'La fuente de la plaza del Adelantado.\nLas calles de La Laguna se trazaron rectas hace más de quinientos años, y así siguen.'},
-            'anaga': {'15,5': 'Mirador. Desde aquí se ven las dos costas de Anaga.\nY al sur, por encima de las nubes, el Teide.'}}
+            'anaga': {'15,5': 'Mirador. Desde aquí se ven las dos costas de Anaga.\nY al sur, por encima de las nubes, el Teide.'},
+            'puerto': {'6,15': 'La plaza del Charco. Dicen que, con la marea alta, el mar llegaba hasta aquí\ny dejaba un charco lleno de camarones.'}}
 
 def bloque(lista, nombre):
     if not lista: return ''
@@ -226,6 +344,7 @@ ts=("// Isla 4, inspirada en Tenerife (2026-11-30): el mapa por casillas (ISLA-4
 "// objetos son de su zona: x hacia el este, y hacia el sur. Los interiores van aparte.\n"
 "import type { DefIsla } from '../core/mundo';\n\n"
 "export const ISLA_4: DefIsla = {\n  id: 'tenerife',\n  inicio: { zona: 'santacruz', x: 29, y: 11 },\n"
+"  // El gimnasio de Agua, en el Puerto de la Cruz: olas pintadas en la azotea.\n  gimnasio: 'agua',\n"
 "  // El norte, verde y húmedo: cumbres pardas y la hierba alta, verde oscuro, como la laurisilva.\n"
 "  colores: {\n    cumbre: '#8A8064',\n    ladoCumbre: '#6A604A',\n    matas: '#4E7A3A',\n  },\n"
 "  // La costa de Tenerife, solo lo construido (herramientas/isla4.py).\n"

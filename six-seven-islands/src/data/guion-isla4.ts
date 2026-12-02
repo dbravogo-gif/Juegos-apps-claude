@@ -26,4 +26,10 @@ export const GUION_ISLA4: Guion = {
   'tendero-laguna': [
     { dialogo: { lineas: [{ quien: 'Tendero', texto: '¡Buenas! Los estudiantes me lo compran todo antes de los exámenes. Aún queda algo.' }] } },
   ],
+  'enfermera-puerto': [
+    { dialogo: { lineas: [{ quien: 'Enfermera', texto: 'Bienvenido al Puerto de la Cruz. Antes del gimnasio de Agua, deja a tu equipo como nuevo.' }] } },
+  ],
+  'tendero-puerto': [
+    { dialogo: { lineas: [{ quien: 'Tendero', texto: '¡Buenas! Para el gimnasio, pociones: los de Agua aguantan mucho.' }] } },
+  ],
 };

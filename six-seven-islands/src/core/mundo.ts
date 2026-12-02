@@ -124,8 +124,10 @@ export type Condicion =
   | 'amigo2-conocido'
   /** Has vencido a los dos líderes de Gran Canaria en el terrero: la pintadera entera. */
   | 'gimnasio3-vencido'
-  /** Aún no se cumple: llegará con el gimnasio de Agua del Puerto de la Cruz (Tenerife, fase 2). */
+  /** Has vencido al gimnasio de Agua del Puerto de la Cruz (Tenerife). Aún no se cumple: llega con la regata. */
   | 'gimnasio4-vencido'
+  /** Aún no se cumple: llegará con la guagua 111 al sur (Tenerife, fase 3). */
+  | 'guagua-sur'
   /** Has dicho que sí a luchar ya con un entrenador que lo pregunta (el terrero de Agaete). */
   | `listo:${string}`;
 export const TODAS_LAS_CONDICIONES: ReadonlySet<Condicion> = new Set(['inicial-elegida', 'anciano', 'gimnasio-vencido', 'mensaje-rival', 'soldados-fuego']);

@@ -72,13 +72,16 @@ export const RECORRIDOS: readonly Recorrido[] = [
     ],
     jefes: ['aprendiz-electrico-3', 'comandante-nublo', 'lider-lucha'],
   },
-  // Tenerife, fase 1 (ISLA-4.md): sin jefe hasta el gimnasio de Agua (fase 2).
+  // Tenerife (ISLA-4.md), fases 1 y 2: sin jefe hasta que abra el gimnasio de Agua (con la regata).
   {
     isla: 4,
     tramos: [
       { zona: 'santacruz', entrenadores: [o('paseante-rambla'), o('pescador-darsena')] },
       { zona: 'laguna', entrenadores: [o('estudiante-laguna'), o('paseante-laguna'), o('tuno-laguna')] },
       { zona: 'anaga', entrenadores: [o('excursionista-anaga'), o('buscador-anaga'), o('pastor-anaga'), o('guarda-anaga')] },
+      { zona: 'puerto', entrenadores: [o('surfista-jardin'), o('pescador-muelle'), o('paseante-charco')] },
+      { zona: 'matanza', entrenadores: [o('vendimiadora-matanza'), o('bodeguero-matanza'), o('cantador-matanza'), o('cazador-matanza')] },
+      { zona: 'tegueste', entrenadores: [o('romera-tegueste'), o('tocador-tegueste'), o('mago-tegueste')] },
     ],
     jefes: [],
   },

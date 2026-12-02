@@ -62,6 +62,14 @@ const OFICIO: Readonly<Record<string, string>> = {
   surfista: 'Surfista',
   // La tuna de la universidad de La Laguna (Tenerife): estudiantes que cantan por la calle.
   tuno: 'Tuno',
+  // La Matanza y Tegueste (Tenerife). En Canarias, a la gente del campo se le dice «mago».
+  vendimiadora: 'Vendimiadora',
+  bodeguero: 'Bodeguero',
+  cantador: 'Cantador',
+  cazador: 'Cazador',
+  romera: 'Romera',
+  tocador: 'Tocador de timple',
+  mago: 'Mago',
   soldado: 'Soldado de {rama}',
   // Tu amigo habla con el nombre que le pusiste.
   amigo: '{amigo}',
