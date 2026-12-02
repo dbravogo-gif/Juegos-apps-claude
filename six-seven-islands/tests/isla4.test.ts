@@ -51,9 +51,9 @@ describe('Tenerife (isla 4), fases 1 y 2', () => {
 
   it('desde el muelle se llega a La Laguna y a Anaga, a cada puerta, a cada personaje y a cada objeto', () => {
     for (const z of ['laguna', 'anaga']) expect([...r].some((k) => m.casillas.get(k)?.zona === z), z).toBe(true);
-    for (const z of ['puerto', 'matanza', 'tegueste', 'radazul', 'abades']) expect([...r].some((k) => m.casillas.get(k)?.zona === z), z).toBe(true);
+    for (const z of ['puerto', 'matanza', 'tegueste', 'radazul', 'abades', 'buzanada']) expect([...r].some((k) => m.casillas.get(k)?.zona === z), z).toBe(true);
     // Y a nada más: no hay huecos que den fuera de las zonas.
-    for (const k of r) expect(m.casillas.get(k)?.zona, `${deClave(k)}`).toMatch(/^(santacruz|laguna|anaga|puerto|matanza|tegueste|radazul|abades)$/);
+    for (const k of r) expect(m.casillas.get(k)?.zona, `${deClave(k)}`).toMatch(/^(santacruz|laguna|anaga|puerto|matanza|tegueste|radazul|abades|buzanada)$/);
     // Andando desde el muelle no se llega al sur: solo en guagua.
     expect([...alcanzables(m, [llegada])].some((k) => m.casillas.get(k)?.zona === 'radazul')).toBe(false);
     for (const [z, puertas] of Object.entries(PUERTAS_ISLA4)) {
@@ -258,10 +258,16 @@ describe('Tenerife, fase 3: la guagua 111 al sur', () => {
     expect(r[0]!.dialogo.efecto?.guagua).not.toBe('abades');
     expect(r.some((e) => e.dialogo.efecto?.guagua === 'abades')).toBe(true);
     expect(GUION_ISLA4['conductor-abades']!.some((e) => e.dialogo.efecto?.guagua === 'radazul')).toBe(true);
+    // A Buzanada, solo tras la guardesa; de Buzanada se vuelve a Abades.
+    const a = GUION_ISLA4['conductor-abades']!;
+    expect(a[0]!.sin).toBe('vencido:guardesa-abades');
+    expect(a[0]!.dialogo.efecto?.guagua).not.toBe('buzanada');
+    expect(a.some((e) => e.dialogo.efecto?.guagua === 'buzanada')).toBe(true);
+    expect(GUION_ISLA4['conductor-buzanada']!.some((e) => e.dialogo.efecto?.guagua === 'abades')).toBe(true);
   });
 
   it('cada parada se pisa y te deja mirando a su conductor, para volver a hablarle', () => {
-    const conductor: Record<string, string> = { santacruz: 'conductor-guagua', radazul: 'conductor-radazul', abades: 'conductor-abades' };
+    const conductor: Record<string, string> = { santacruz: 'conductor-guagua', radazul: 'conductor-radazul', abades: 'conductor-abades', buzanada: 'conductor-buzanada' };
     for (const [id, p] of Object.entries(TENERIFE.paradas ?? {})) {
       const z = zona(p.zona);
       expect(transitable(m, z.origen.x + p.x, z.origen.y + p.y), id).toBe(true);

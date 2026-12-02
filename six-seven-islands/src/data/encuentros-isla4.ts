@@ -56,4 +56,11 @@ export const ENCUENTROS_ISLA4: TablaEncuentros = {
     { especie: 'c082', nivel: [35, 37], peso: 25 },
     { especie: 'c079', nivel: [35, 37], peso: 20 },
   ],
+  // Las huertas de tomateros de Buzanada: lo del campo seco del sur.
+  buzanada: [
+    { especie: 'c009-3', nivel: [36, 37], peso: 25 },
+    { especie: 'c034-2', nivel: [36, 37], peso: 25 },
+    { especie: 'c044-2', nivel: [36, 37], peso: 25 },
+    { especie: 'c062-2', nivel: [36, 37], peso: 25 },
+  ],
 };

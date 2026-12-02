@@ -190,4 +190,9 @@ buenas empujan.
   - **El tono:** se cuenta como historia y leyenda, sin nada que se burle de la enfermedad.
   - **Pendiente:** los capirotes (no hay modelo) y criaturas Espectrales de verdad (aún no hay
     ninguna; salen las de Oscuridad que ya existen).
-- **3c:** Buzanada, con su refugio; la guagua seguirá hacia Los Cristianos (fase 4).
+- **3c, hecho (2026-12-02):** Buzanada. El pueblo de paso del interior de Arona, con refugio,
+  tienda, la plaza con su drago, tomateros con hierba y un corral de cabras entre tuneras. El
+  último entrenador es el pastor; la guagua a Los Cristianos llega en la fase 4.
+
+**Fase 3, hecha.** Siguiente: la fase 4, con Los Cristianos (puerto y barco a la siguiente isla),
+Los Gigantes y la subida al Teide por Las Cañadas, la puerta del Sello y la silueta.
