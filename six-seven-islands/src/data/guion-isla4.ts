@@ -102,16 +102,40 @@ export const GUION_ISLA4: Guion = {
       },
     },
   ],
+  // En cada parada, el conductor lleva a la siguiente cuando has terminado la zona (el último
+  // entrenador); si no, solo de vuelta a Santa Cruz.
   'conductor-radazul': [
     {
+      sin: 'vencido:instructora-radazul',
       dialogo: {
         lineas: [
-          { quien: 'Conductor', texto: 'Parada de Radazul. La siguiente guagua, a Abades, sale cuando terminen las obras de la autopista.' },
+          { quien: 'Conductor', texto: 'Parada de Radazul. La guagua sigue hacia Abades en cuanto hayas buceado con la instructora del club.' },
           { quien: 'Conductor', texto: 'Mientras, si quieres, te llevo de vuelta a Santa Cruz.' },
         ],
         pregunta: { quien: 'Conductor', texto: '¿Vuelves a Santa Cruz?' },
         efecto: { guagua: 'santacruz' },
         tras: [{ quien: 'Conductor', texto: '¡Arriba, que salimos!' }],
+      },
+    },
+    {
+      dialogo: {
+        lineas: [{ quien: 'Conductor', texto: '¿Ya has buceado con la instructora? Pues seguimos hacia el sur.' }],
+        pregunta: { quien: 'Conductor', texto: '¿Te llevo a Abades?' },
+        efecto: { guagua: 'abades' },
+        tras: [{ quien: 'Conductor', texto: 'Siguiente parada: Abades. Agárrate.' }],
+      },
+    },
+  ],
+  'conductor-abades': [
+    {
+      dialogo: {
+        lineas: [
+          { quien: 'Conductor', texto: 'Parada de Abades. La guagua a Buzanada saldrá cuando terminen de arreglar la carretera de arriba.' },
+          { quien: 'Conductor', texto: 'Si quieres, te llevo de vuelta a Radazul.' },
+        ],
+        pregunta: { quien: 'Conductor', texto: '¿Vuelves a Radazul?' },
+        efecto: { guagua: 'radazul' },
+        tras: [{ quien: 'Conductor', texto: '¡Vámonos!' }],
       },
     },
   ],

@@ -180,5 +180,14 @@ buenas empujan.
   - **Radazul:** el puerto deportivo con pantalanes, el club náutico, el refugio y la tienda. La
     zona de buceo (`i`) es agua somera que se pisa, con encuentros, sonido de chapoteo y salvajes
     de Agua que en la isla solo salen allí. Al fondo espera la instructora (`vencido:instructora-radazul`).
-- **3b:** Abades, con el sanatorio, la iglesia y los cofrades, tratado con respeto.
+- **3b, hecho (2026-12-02):** Abades.
+  - **El sanatorio:** una ruina sin techo, con muros bajos y la hierba crecida dentro, que es la
+    zona de encuentros de misterio (oscuridad y lo raro).
+  - **Alrededor:** la iglesia con una placa («que se recuerde con respeto»), una casa de
+    pescadores, la playa y tuneras.
+  - **La gente:** cofrades que vienen a recordar, una estudiosa de leyendas y la guardesa del
+    lugar. Al vencer a la guardesa sigue la guagua.
+  - **El tono:** se cuenta como historia y leyenda, sin nada que se burle de la enfermedad.
+  - **Pendiente:** los capirotes (no hay modelo) y criaturas Espectrales de verdad (aún no hay
+    ninguna; salen las de Oscuridad que ya existen).
 - **3c:** Buzanada, con su refugio; la guagua seguirá hacia Los Cristianos (fase 4).

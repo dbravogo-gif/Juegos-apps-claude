@@ -49,4 +49,11 @@ export const ENCUENTROS_ISLA4: TablaEncuentros = {
     { especie: 'c041-2', nivel: [34, 36], peso: 25 },
     { especie: 'c067-2', nivel: [35, 36], peso: 20 },
   ],
+  // Dentro de las ruinas del sanatorio de Abades: lo de la oscuridad y lo raro, la zona de misterio.
+  abades: [
+    { especie: 'c038-2', nivel: [35, 37], peso: 30 },
+    { especie: 'c051-2', nivel: [35, 37], peso: 25 },
+    { especie: 'c082', nivel: [35, 37], peso: 25 },
+    { especie: 'c079', nivel: [35, 37], peso: 20 },
+  ],
 };

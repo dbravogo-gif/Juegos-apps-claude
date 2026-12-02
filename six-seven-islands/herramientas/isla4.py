@@ -247,6 +247,30 @@ for x, y in ((6, 3), (14, 3), (6, 20), (15, 8)): z.p(x, y, 'T')
 alt = alturas(z, lambda x, y, c: 0 if c in '~Pi' or x >= 20 else 1)
 zonas['radazul'] = dict(nombre='Radazul', origen=(2, 34), z=z, alturas=alt, hierba=False, casas='balcones-blanca')
 
+# 8. Abades (32 × 24, fase 3): la segunda parada de la guagua, en la costa del sureste, entre
+# cardones. El sanatorio, que se construyó para cuidar a enfermos de lepra y nunca llegó a abrir, es
+# hoy una ruina sin techo: muros bajos (`=`) y la hierba que ha crecido dentro. Alrededor hay
+# leyendas, así que es la zona de misterio de la isla; se trata con respeto (ISLA-4.md). La iglesia,
+# las casas de los pescadores y la playa. La parada, arriba a la izquierda; la guardesa, en la playa.
+z = Z(32, 24, ':'); z.borde('#')
+z.r(24, 0, 8, 24, '~'); z.r(21, 2, 3, 20, 'a')                  # el mar y la playa
+z.camino([(3,1),(3,12)], ancho=2)                               # la calle de la parada
+z.camino([(3,12),(20,12)], ancho=2)                             # el camino a la playa
+z.camino([(13,10),(13,11)])                                     # la entrada al sanatorio
+z.r(8, 2, 12, 8, '"')                                           # dentro del sanatorio, la hierba
+z.r(8, 2, 12, 1, '='); z.r(8, 9, 12, 1, '='); z.r(8, 2, 1, 8, '='); z.r(19, 2, 1, 8, '=')   # los muros
+z.r(13, 3, 1, 4, '='); z.r(9, 6, 3, 1, '='); z.r(15, 5, 3, 1, '=')   # tabiques de lo que fueron salas
+z.p(13, 9, ':')                                                 # el hueco de la puerta
+z.r(9, 15, 5, 4, 'M')                                           # la iglesia (sin puerta)
+z.p(11, 19, 'g')                                                # la placa
+z.camino([(5,20),(20,20)])
+z.edificio(16, 15, 4, 3, 'C', 17, 'casa-abades-1')
+z.camino([(17,19),(17,20)])                                     # de la puerta de la casa al camino de abajo
+# Tuneras sueltas, del sur seco (las peñas sueltas salían a veces como cubos grises pelados).
+for x, y in ((6, 15), (2, 17), (7, 22), (14, 22), (19, 22), (5, 6), (2, 9)): z.p(x, y, 'U')
+alt = alturas(z, lambda x, y, c: 0 if c in '~a' or x >= 21 else 1)
+zonas['abades'] = dict(nombre='Abades', origen=(0, 60), z=z, alturas=alt, hierba=False, casas='majorera')
+
 # Toda la isla, desplazada para que no haya coordenadas negativas (la silueta entera cabe). Las fases
 # siguientes crecen al oeste y al sur: si cambia, las partidas guardadas se reubican (reubicar).
 DESPLAZAMIENTO = 66
@@ -257,10 +281,10 @@ for v in zonas.values(): v['origen'] = (v['origen'][0] + DESPLAZAMIENTO, v['orig
 # fase): en casillas, sin desplazar. El mar de Santa Cruz, el del norte de Anaga y el del Puerto
 # quedan fuera. Al sur de La Matanza y al norte de Tegueste, tierra: los dos están tierra adentro
 # (con el mar justo detrás, parecían de costa; 2026-12-02).
-# Al sur de Santa Cruz, Radazul (fase 3), con su mar fuera; y al oeste, tierra para las paradas
-# siguientes.
+# Al sur de Santa Cruz, Radazul y Abades (fase 3), con su mar fuera; y al oeste, tierra para las
+# paradas siguientes.
 SILUETA = [(-63.5,-26.5),(-26.5,-26.5),(-26.5,-57.5),(4.5,-57.5),(4.5,-27.5),(39.5,-27.5),(39.5,-2.5),
-           (27.5,-2.5),(27.5,27.5),(21.5,33.5),(21.5,56.5),(-63.5,56.5)]
+           (27.5,-2.5),(27.5,27.5),(21.5,33.5),(21.5,84.5),(-63.5,84.5)]
 mover = lambda pts: [(x + DESPLAZAMIENTO, y + DESPLAZAMIENTO_Y) for x, y in pts]
 SILUETA = mover(SILUETA)
 
@@ -334,17 +358,30 @@ PERSONAJES['radazul'] = [
    "{ id: 'instructora-radazul', x: 19, y: 20, mira: 'o', entrenador: { vision: 2, obligatorio: false }, frase: 'Soy la instructora del club. Aquí abajo viven criaturas que no salen en ningún otro sitio de la isla. Demuéstrame que sabes tratarlas.' }",
    "{ id: 'vecino-radazul', x: 15, y: 11, mira: 'n', frase: 'Los barcos de vela de aquí salen a ver ballenas y delfines. Se ven casi todo el año.' }",
 ]
+PERSONAJES['abades'] = [
+   "{ id: 'conductor-abades', x: 2, y: 2, mira: 'e', frase: 'Parada de Abades. Aquí la guagua para poco: a la gente le da respeto.' }",
+   "{ id: 'vecina-abades', x: 6, y: 13, mira: 'n', frase: 'El sanatorio se hizo para cuidar a enfermos de lepra, pero nunca llegó a abrir. Hoy quedan las paredes… y las historias que se cuentan de él.' }",
+   # Los cofrades vienen a rezar por quienes nunca llegaron; luchan, pero con respeto (ISLA-4.md).
+   "{ id: 'cofrade-abades-1', x: 10, y: 4, mira: 'e', entrenador: { vision: 2, obligatorio: false }, frase: 'Venimos cada año a recordar a quienes iban a cuidarse aquí. Si quieres pasar, lucha con respeto.' }",
+   "{ id: 'cofrade-abades-2', x: 17, y: 7, mira: 'o', entrenador: { vision: 2, obligatorio: false }, frase: 'Dicen que de noche se oyen pasos en estas salas vacías. Yo solo oigo el viento… y a mis criaturas.' }",
+   "{ id: 'estudiosa-abades', x: 7, y: 20, mira: 'e', entrenador: { vision: 3, obligatorio: false }, frase: 'Recojo las leyendas de Abades para que no se pierdan. Esta la escribo contigo: la del combate junto a la iglesia.' }",
+   "{ id: 'pescador-abades', x: 21, y: 18, mira: 'n', entrenador: { vision: 2, obligatorio: false }, frase: 'En esta playa se pesca desde siempre. Lo del sanatorio, mejor ni mencionarlo después de que anochezca.' }",
+   # La guardesa cuida del lugar: vencerla abre la guagua siguiente.
+   "{ id: 'guardesa-abades', x: 21, y: 12, mira: 'o', entrenador: { vision: 2, obligatorio: false }, frase: 'Cuido de este lugar para que nadie lo maltrate. Si has venido con respeto, enséñamelo en un combate.' }",
+]
 OBJETOS = {'santacruz': ["{ id: 'superpocion-sanabria', x: 23, y: 1, objeto: 'superpocion' }"],
            'laguna': ["{ id: 'pocion-vega', x: 6, y: 24, objeto: 'pocion' }"],
            'anaga': ["{ id: 'superpocion-chinamada', x: 12, y: 25, objeto: 'superpocion' }", "{ id: 'cubo-benijo', x: 32, y: 3, objeto: 'cubo-blanco' }"],
            'puerto': ["{ id: 'superpocion-platanera', x: 34, y: 23, objeto: 'superpocion' }", "{ id: 'pocion-jardin', x: 1, y: 4, objeto: 'pocion' }"],
            'matanza': ["{ id: 'superpocion-bancal', x: 33, y: 11, objeto: 'superpocion' }"],
            'tegueste': ["{ id: 'cubo-huerta', x: 26, y: 20, objeto: 'cubo-blanco' }"],
-           'radazul': ["{ id: 'superpocion-buceo', x: 11, y: 20, objeto: 'superpocion' }", "{ id: 'pocion-solar', x: 1, y: 20, objeto: 'pocion' }"]}
+           'radazul': ["{ id: 'superpocion-buceo', x: 11, y: 20, objeto: 'superpocion' }", "{ id: 'pocion-solar', x: 1, y: 20, objeto: 'pocion' }"],
+           'abades': ["{ id: 'superpocion-sanatorio', x: 18, y: 3, objeto: 'superpocion' }"]}
 LETREROS = {'santacruz': {'14,2': 'Un reloj hecho de flores, en medio del parque.\nY marca la hora de verdad.',
                           '19,15': 'La fuente del lago de la plaza de España.\nCuando el agua está quieta, refleja la ciudad y el cielo.'},
             'laguna': {'13,18': 'La fuente de la plaza del Adelantado.\nLas calles de La Laguna se trazaron rectas hace más de quinientos años, y así siguen.'},
             'anaga': {'15,5': 'Mirador. Desde aquí se ven las dos costas de Anaga.\nY al sur, por encima de las nubes, el Teide.'},
+            'abades': {'11,19': 'Una placa junto a la iglesia: «Este lugar se levantó para cuidar.\nQue se recuerde con respeto».'},
             'puerto': {'6,15': 'La plaza del Charco. Dicen que, con la marea alta, el mar llegaba hasta aquí\ny dejaba un charco lleno de camarones.'}}
 
 def bloque(lista, nombre):
