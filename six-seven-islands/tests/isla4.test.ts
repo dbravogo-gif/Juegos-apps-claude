@@ -11,6 +11,8 @@ import { GUION_ISLA4 } from '../src/data/guion-isla4';
 import { DATOS_COMBATE_PRUEBA as DATOS } from '../src/data/combate-prueba';
 import { quienEs } from '../src/data/entrenadores-isla1';
 import { objetivoActual } from '../src/core/guion';
+import { GIMNASIO_AGUA } from '../src/data/gimnasio-agua';
+import { MEDALLAS } from '../src/data/medallas';
 
 const m = construirMundo(ISLA_4);
 const zona = (id: string) => m.zonas.get(id)!;
@@ -161,10 +163,55 @@ describe('Tenerife, fase 2: el orden de la rama del norte', () => {
     expect(alcanzables(m, [entrada], { prohibidas: new Set([...fuera, ...hierba]) }).has(salida)).toBe(false);
   });
 
-  it('el Puerto tiene refugio y tienda antes del gimnasio, y el gimnasio aún está cerrado', () => {
-    for (const sala of ['refugio-puerto', 'tienda-puerto']) expect(Object.values(PUERTAS_ISLA4.puerto ?? {})).toContain(sala);
-    expect(zona('puerto').mapa.join('')).toContain('G');
-    expect(Object.values(PUERTAS_ISLA4.puerto ?? {}).some((s) => s.startsWith('gimnasio'))).toBe(false);
+  it('el Puerto tiene refugio y tienda antes del gimnasio, y la puerta del gimnasio lleva a sus piscinas', () => {
+    for (const sala of ['refugio-puerto', 'tienda-puerto', 'gimnasio-agua']) expect(Object.values(PUERTAS_ISLA4.puerto ?? {})).toContain(sala);
+  });
+});
+
+describe('el gimnasio de Agua: las regatas (autor, 2026-12-02: rumbo)', () => {
+  const g = construirInterior(GIMNASIO_AGUA, { x: 0, y: 0 });
+  const entrada = clave(GIMNASIO_AGUA.entrada.x, GIMNASIO_AGUA.entrada.y);
+  /** ¿Se llega andando a la fila `y` (o más arriba) con estos aprendices vencidos? */
+  const llegaA = (y: number, vencidos: string[]) => {
+    const r = alcanzables(g, [entrada], { condiciones: new Set(vencidos.map((v) => `vencido:${v}` as Condicion)) });
+    return [...r].some((k) => deClave(k)[1] <= y);
+  };
+
+  it('las piscinas no se cruzan andando: cada orilla, solo ganando su regata o con su pasarela abierta', () => {
+    expect(llegaA(13, [])).toBe(false);
+    expect(llegaA(12, ['aprendiz-agua-1'])).toBe(true);
+    expect(llegaA(8, ['aprendiz-agua-1'])).toBe(false);
+    expect(llegaA(7, ['aprendiz-agua-1', 'aprendiz-agua-2'])).toBe(true);
+    expect(llegaA(3, ['aprendiz-agua-1', 'aprendiz-agua-2'])).toBe(false);
+    expect(llegaA(2, ['aprendiz-agua-1', 'aprendiz-agua-2', 'aprendiz-agua-3'])).toBe(true);
+  });
+
+  it('cada juez propone su regata y se le alcanza antes de ganarla; al ganar, llegas a la vista del aprendiz', () => {
+    const vencidosAntes: Record<string, string[]> = { 'tramo-1': [], 'tramo-2': ['aprendiz-agua-1'], 'tramo-3': ['aprendiz-agua-1', 'aprendiz-agua-2'] };
+    for (const [tramo, def] of Object.entries(TENERIFE.regatas ?? {})) {
+      const juez = `juez-agua-${def.numero}`;
+      expect(GUION_ISLA4[juez]!.some((e) => e.dialogo.efecto?.regata === tramo), juez).toBe(true);
+      const p = GIMNASIO_AGUA.personajes.find((x) => x.id === juez)!;
+      const r = alcanzables(g, [entrada], { condiciones: new Set(vencidosAntes[tramo]!.map((v) => `vencido:${v}` as Condicion)) });
+      expect(vecinas(clave(p.x, p.y)).some((v) => r.has(v)), juez).toBe(true);
+      // La llegada se pisa y el aprendiz la ve: te reta nada más llegar.
+      expect(transitable(g, def.llegada.x, def.llegada.y), tramo).toBe(true);
+      const aprendiz = GIMNASIO_AGUA.personajes.find((x) => x.id === def.rival)!;
+      expect(vision(g, GIMNASIO_AGUA.id, aprendiz), tramo).toContain(clave(def.llegada.x, def.llegada.y));
+      expect(def.tramo.id).toBe(tramo);
+    }
+    expect(Object.keys(TENERIFE.regatas ?? {})).toHaveLength(3);
+  });
+
+  it('el líder da la pintadera de Agua y abre La Matanza y Tegueste', () => {
+    const l = TENERIFE.entrenadores['lider-agua']!;
+    expect(l.condicion).toBe('gimnasio4-vencido');
+    expect(l.medalla).toBe(4);
+    expect(MEDALLAS.find((x) => x.isla === 4)?.condicion).toBe('gimnasio4-vencido');
+    for (const e of l.equipo) expect(e.nivel).toBeGreaterThanOrEqual(34);
+    for (const id of ['aprendiz-agua-1', 'aprendiz-agua-2', 'aprendiz-agua-3', 'lider-agua']) {
+      for (const e of TENERIFE.entrenadores[id]!.equipo) expect(DATOS.especies[e.especie]!.tipos, `${id}: ${e.especie}`).toContain('agua');
+    }
   });
 });
 

@@ -5,8 +5,8 @@ Actualizado: 2026-12-02. Solo el presente; el historial está en git. Máximo 40
 ## Fase actual
 
 **Tenerife (`ISLA-4.md`):** fase 1 hecha (2026-11-30: barco, Santa Cruz, La Laguna y Anaga) y, de
-la fase 2, las zonas (2026-12-02: Puerto de la Cruz, La Matanza y Tegueste). Siguiente: la regata
-por rumbo (elegida por el autor) y el gimnasio de Agua.
+la fase 2, las zonas y el gimnasio de Agua con sus regatas por rumbo (2026-12-02). Siguiente: las
+carretas y los bueyes de la romería de Tegueste, y después la fase 3 (la guagua 111 al sur).
 
 Gran Canaria (`ISLA-3.md`), hecha entera. Revisión de todo el juego con las skills (`REVISION.md`)
 y el simulador de partida (`npm run equilibrio`, `EQUILIBRIO.md`). Decisiones D1 a D8 y T1 a T3 del

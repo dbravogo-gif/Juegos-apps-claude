@@ -34,6 +34,8 @@ export interface GanchosJuego {
    *  (de cualquier isla); `dobles`, dos contra dos contra dos de ella, con tu primera repetida de amiga. */
   salvaje(especie: string, nivel?: number, op?: { fondo?: string; dobles?: boolean }): void;
   probarEvolucion(tipo: string): void;
+  /** La regata en curso: el piloto experto lleva el rumbo (`true`) o lo lleva quien juega. */
+  pilotoRegata(experto: boolean): void;
   /** Los últimos efectos de sonido pedidos, del más viejo al más nuevo. */
   sonidos(): string[];
   contadores(): Contadores;
@@ -98,6 +100,10 @@ export class Depuracion implements Subsistema {
       viajar: (isla) => {
         if (!ctx.tiene('partida')) throw new Error('En la vitrina no hay partida');
         ctx.get<Subsistema & { viajar(n: number): void }>('partida').viajar(isla);
+      },
+      pilotoRegata: (experto) => {
+        if (!ctx.tiene('regata')) throw new Error('No hay regata');
+        ctx.get<Subsistema & { piloto: boolean }>('regata').piloto = experto;
       },
       sonidos: () => (ctx.tiene('sonido') ? [...ctx.get<Subsistema & { sonados: string[] }>('sonido').sonados] : []),
       // Combate contra una salvaje cualquiera, para ver una criatura nueva y su tamaño.

@@ -31,7 +31,7 @@ export const MEDALLAS: readonly DefMedalla[] = [
   { isla: 1, nombre: 'Lanzarote', gimnasio: 'Roca', condicion: 'gimnasio-vencido' },
   { isla: 2, nombre: 'Fuerteventura', gimnasio: 'Aire', condicion: 'gimnasio2-vencido' },
   { isla: 3, nombre: 'Gran Canaria', gimnasio: 'Eléctrico y Lucha', condicion: 'gimnasio3-vencido' },
-  { isla: 4, nombre: 'Tenerife', gimnasio: null, condicion: null },
+  { isla: 4, nombre: 'Tenerife', gimnasio: 'Agua', condicion: 'gimnasio4-vencido' },
   { isla: 5, nombre: 'La Gomera', gimnasio: null, condicion: null },
   { isla: 6, nombre: 'La Palma', gimnasio: null, condicion: null },
   // La última, en la isla escondida (autor, 2026-11-15): siete en total. La de Gran Canaria es una

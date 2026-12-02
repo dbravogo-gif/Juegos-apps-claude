@@ -38,7 +38,7 @@ y el porqué.
 - **2026-11-22 · Cada gimnasio, una mecánica que no se parezca a ninguna anterior** (autor: los de
   Roca y Aire se parecían). Antes de construir uno, se le proponen opciones y elige. Hechas:
   palanca y compuertas (Roca), corrientes y aspas (Aire), laberinto a oscuras con relámpagos
-  (Eléctrico).
+  (Eléctrico), regatas por rumbo en piscinas (Agua).
 - **2026-11-22 · Generaciones caras, las justas** (autor). Fondos de combate, uno por paisaje y no
   por zona (`src/assets/fondos/LEEME.md`); nada de pantallas de final de isla.
 - **2026-11-13 · En cada mensaje, la lista de lo que le toca al autor** (autor). Al final de cada

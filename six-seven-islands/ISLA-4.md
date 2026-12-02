@@ -148,5 +148,19 @@ buenas empujan.
     hasta `gimnasio4-vencido`.
   - **Niveles:** salvajes del 30 al 35 y entrenadores del 31 al 33 antes del gimnasio y del 35 al
     38 después.
-- **2b:** la regata y el gimnasio de Agua, con su líder (36 a 38).
+- **2b, hecho (2026-12-02):** la regata y el gimnasio de Agua.
+  - **Núcleo:** `core/regata.ts`, puro y con semilla. Las rocas paran en seco, las boyas y los
+    remolinos frenan (los remolinos arrastran al centro) y las olas empujan.
+  - **Los tres canales** (`data/regata-agua.ts`) salen de semillas fijas. El rival va a ritmo fijo
+    y deja de margen unos 4,5, 3,5 y 3 s sobre un piloto perfecto; cada choque cuesta unos 2,5 s.
+  - **El dibujo:** `sistemas/regata`, un lienzo 2D a pantalla completa visto desde arriba, con el
+    mundo 3D en pausa mientras dura.
+  - **El gimnasio** (`data/gimnasio-agua.ts`): tres piscinas. En cada orilla, un juez propone la
+    regata; si ganas, llegas delante del aprendiz y te reta; si pierdes, sigues en la orilla. Al
+    vencer al aprendiz se abre su pasarela.
+  - **El líder**, del 34 al 36 y no del 36 al 38: con esos niveles el simulador casi nunca le
+    ganaba, ni con la inicial por delante. Da la pintadera de Agua (`gimnasio4-vencido`).
+  - **Pendiente para el pulido:** el interior se ve como una cueva oscura, y unas piscinas
+    naturales deberían verse a cielo abierto. Falta además el campo de lluvia, que llega con los
+    climas de `PLAN-ATAQUES.md`.
 - **2c:** las carretas y los bueyes de la romería, piezas nuevas por código.

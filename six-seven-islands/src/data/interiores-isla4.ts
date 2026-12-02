@@ -1,9 +1,10 @@
 // Los interiores de la isla 4, Tenerife (2026-11-30): como en las otras, uno por edificio, generado a
-// partir de su exterior. El gimnasio de Agua llegará en la fase 2.
+// partir de su exterior, y el gimnasio de Agua, hecho a mano (gimnasio-agua.ts).
 
 import type { DefInterior } from '../core/mundo';
 import { ISLA_4, PUERTAS_ISLA4 } from './isla4';
 import { generarInteriores, vive, type DefSala } from './interiores-isla1';
+import { GIMNASIO_AGUA } from './gimnasio-agua';
 
 const SALAS: Record<string, DefSala> = {
   'refugio-santacruz': { nombre: 'Refugio de Santa Cruz', gente: vive('enfermera-santacruz') },
@@ -35,4 +36,4 @@ const SALAS: Record<string, DefSala> = {
   'casa-tegueste-2': { nombre: 'Casa de Tegueste', gente: vive('vecino-tegueste-2', 'Mis bueyes son los más tranquilos de la romería. Ni los voladores los asustan.') },
 };
 
-export const INTERIORES_ISLA4: readonly DefInterior[] = generarInteriores(ISLA_4, PUERTAS_ISLA4, SALAS);
+export const INTERIORES_ISLA4: readonly DefInterior[] = generarInteriores(ISLA_4, PUERTAS_ISLA4, SALAS, [GIMNASIO_AGUA]);
