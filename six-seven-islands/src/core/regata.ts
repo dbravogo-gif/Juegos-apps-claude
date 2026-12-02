@@ -169,10 +169,49 @@ export function jugarTramo(def: DefTramo, piloto: (e: EstadoRegata) => -1 | 0 | 
   return e;
 }
 
-/** Por dónde va el rival en cada fila: la ruta del piloto experto, para dibujarlo esquivando. */
-export function rutaRival(def: DefTramo): number[] {
+/**
+ * La velocidad del rival (filas por segundo) para que llegue `margen` segundos después que un piloto
+ * perfecto: así el margen sigue igual aunque cambie el canal.
+ */
+export function rivalPorMargen(canal: readonly string[], margen: number): number {
+  const sinRival: DefTramo = { id: 'medir', canal, rival: 0.0001 };
+  const perfecto = jugarTramo(sinRival, (e) => rumboExperto(sinRival, e)).t;
+  return canal.length / (perfecto + margen);
+}
+
+/**
+ * Un jugador de carne y hueso, para medir la dificultad: decide como el piloto experto, pero con lo
+ * que vio hace un rato (su tiempo de reacción, al azar entre `rmin` y `rmax` segundos, nuevo en
+ * cada cambio de rumbo). Determinista con la semilla.
+ */
+export function jugarComoPersona(def: DefTramo, rmin: number, rmax: number, semilla: number, dt = 1 / 60): EstadoRegata {
+  const rng = crearRng(semilla);
+  const reaccion = () => rmin + siguiente(rng) * (rmax - rmin);
+  let e = iniciarRegata(def);
+  const vistos: EstadoRegata[] = [];
+  let rumbo: -1 | 0 | 1 = 0;
+  let r = reaccion();
+  for (let t = 0; t < 120 && !e.fin; t += dt) {
+    vistos.push(e);
+    const visto = vistos[Math.max(0, vistos.length - 1 - Math.round(r / dt))]!;
+    const quiere = rumboExperto(def, visto, 6);
+    if (quiere !== rumbo) {
+      rumbo = quiere;
+      r = reaccion();
+    }
+    e = pasoRegata(def, e, rumbo, dt);
+  }
+  return e;
+}
+
+/**
+ * Por dónde va el rival en cada fila: la ruta del piloto experto, para dibujarlo esquivando. Sale dos
+ * carriles a la derecha del tuyo: desde el mismo, se dibujaba debajo de tu barco y no se veía
+ * (probador, 2026-12-02).
+ */
+export function rutaRival(def: DefTramo, x0 = Math.min(ancho(def) - 1, Math.floor(ancho(def) / 2) + 2)): number[] {
   const xs: number[] = [];
-  let e = { ...iniciarRegata(def), rivalY: -Infinity };
+  let e = { ...iniciarRegata(def), x: x0, rivalY: -Infinity };
   // El rival no gana nunca aquí: solo se quiere la ruta. Se fuerza su avance a cero.
   const sinRival: DefTramo = { ...def, rival: 0 };
   for (let n = 0; n < 60 * 120 && e.y < largo(def); n++) {
@@ -192,12 +231,18 @@ export function rutaRival(def: DefTramo): number[] {
 export function generarCanal(semilla: string, filas: number, w: number, dificultad: 0 | 1 | 2): string[] {
   const rng = crearRng(semilla);
   const canal: string[][] = Array.from({ length: filas }, () => Array<string>(w).fill('.'));
+  // Lo que puede saltar el hueco de una tanda de rocas a la siguiente: con saltos de lado a lado,
+  // ni con 7 s de margen ganaba una persona con reflejos normales el último tramo (probador,
+  // 2026-12-02: se le acaba el tiempo de cruzar el canal antes de ver la tanda siguiente).
+  const saltoMax = dificultad === 2 ? 2 : dificultad === 1 ? 3 : 4;
+  let previo = Math.floor(w / 2) - 1;
   let f = 6;
   while (f < filas - 5) {
     const fila = canal[f]!;
     // Un hueco de 2 o 3 carriles; el resto, rocas (con algún hueco más si es fácil).
     const hueco = entero(rng, 2, dificultad === 2 ? 2 : 3);
-    const desde = entero(rng, 0, w - hueco);
+    const desde = Math.max(0, Math.min(w - hueco, previo + entero(rng, -saltoMax, saltoMax)));
+    previo = desde;
     for (let c = 0; c < w; c++) {
       const libre = c >= desde && c < desde + hueco;
       if (!libre && !(dificultad === 0 && probabilidad(rng, 35))) fila[c] = '#';

@@ -4,20 +4,29 @@
 // La física va a paso fijo (pasoFijo), determinista; el dibujo, una vez por fotograma.
 // Solo teclado (CLAUDE.md del proyecto): ← y → para el rumbo.
 
-import { ancho, casillaEn, iniciarRegata, largo, pasoRegata, rumboExperto, rutaRival, type DefRegata, type EstadoRegata } from '../../core/regata';
+import { BARCO, ancho, casillaEn, iniciarRegata, largo, pasoRegata, rumboExperto, rutaRival, type DefRegata, type EstadoRegata } from '../../core/regata';
 import type { Ctx, Subsistema } from '../../motor/motor';
 import type { Entrada } from '../entrada/entrada';
 import type { Partida } from '../partida/partida';
 import type { Render } from '../render/render';
-import { quienEs } from '../../data/entrenadores-isla1';
 
 /** Segundos de la cuenta atrás y de la pantalla del resultado. */
 const CUENTA = 3;
 const RESULTADO = 1.8;
 
+/** Lo que se ve un momento sobre el barquillo: un choque, una ola, una boya o un remolino. */
+interface Destello {
+  texto: string;
+  color: string;
+  t: number;
+}
+const DURA_DESTELLO = 0.9;
+const ORDINAL = ['primer', 'segundo', 'tercer'];
+
 const COLOR = {
   orilla: '#2E2B29',
   orillaClara: '#45403B',
+  piedra: '#3B3734',
   agua: '#1F6FA6',
   aguaClara: '#2C86C2',
   espuma: 'rgba(240, 248, 255, 0.55)',
@@ -54,6 +63,9 @@ export class Regata implements Subsistema {
   private resultado = 0;
   private choques = 0;
   private tiempo = 0;
+  private destellos: Destello[] = [];
+  /** De 1 a 0: el destello rojo de la pantalla al chocar. */
+  private golpe = 0;
   /** Solo pruebas (window.__JUEGO__.pilotoRegata): el piloto experto lleva el rumbo. */
   piloto = false;
 
@@ -72,7 +84,9 @@ export class Regata implements Subsistema {
     this.aviso.className = 'regata-aviso';
     const ayuda = document.createElement('div');
     ayuda.className = 'regata-ayuda';
-    ayuda.textContent = '← → rumbo · las rocas paran · las olas empujan';
+    // Lo que hace cada cosa del canal, y cómo salir (probador, 2026-12-02: no nombraba boyas ni
+    // remolinos, y no había forma de abandonar).
+    ayuda.textContent = '← → rumbo · rocas: te paran · olas: te empujan · boyas y remolinos: te frenan · Esc: abandonar';
     this.capa.append(this.lienzo, this.titulo, this.aviso, ayuda);
     document.body.append(this.capa);
     const fuera = ctx.eventos.on('regata:empezar', ({ tramo }) => this.empezar(tramo));
@@ -92,7 +106,9 @@ export class Regata implements Subsistema {
     this.cuenta = CUENTA;
     this.resultado = 0;
     this.choques = 0;
-    this.titulo.textContent = `Regata · tramo ${def.numero} de 3 · contra ${quienEs(def.rival) ?? 'el aprendiz'}`;
+    this.destellos = [];
+    this.golpe = 0;
+    this.titulo.textContent = `Regata · tramo ${def.numero} de 3 · contra el ${ORDINAL[def.numero - 1] ?? ''} aprendiz`;
     this.aviso.textContent = '';
     this.capa.hidden = false;
     this.render.pausa = true;
@@ -115,19 +131,49 @@ export class Regata implements Subsistema {
       if (this.resultado <= 0) this.terminar();
       return;
     }
+    // Esc, Z o X: se abandona y se vuelve a la orilla, como si se perdiera.
+    if (this.entrada.consumir('cancelar')) {
+      this.estado = { ...this.estado, fin: 'pierde' };
+      this.resultado = 1;
+      this.aviso.textContent = 'Abandonas la regata';
+      return;
+    }
     const d = this.entrada.direccion();
     const rumbo = this.piloto ? rumboExperto(this.def.tramo, this.estado) : d === 'o' ? -1 : d === 'e' ? 1 : 0;
+    const antes = this.estado;
     this.estado = pasoRegata(this.def.tramo, this.estado, rumbo, h);
+    this.notar(antes, this.estado);
     if (this.aviso.textContent === '¡Ya!' && this.estado.t > 0.8) this.aviso.textContent = '';
-    if (this.estado.choques > this.choques) {
-      this.choques = this.estado.choques;
-      this.ctx.eventos.emit('sonido:tocar', { nombre: 'choque' });
-    }
     if (this.estado.fin) {
       this.resultado = RESULTADO;
       const gana = this.estado.fin === 'gana';
       this.aviso.textContent = gana ? '¡Ganas la regata!' : 'El aprendiz llega antes';
       this.ctx.eventos.emit('sonido:tocar', { nombre: gana ? 'nivel' : 'choque' });
+    }
+  }
+
+  /** Lo que acaba de pasar, para que se vea y se oiga: antes, solo temblaba el barco al chocar. */
+  private notar(antes: EstadoRegata, ahora: EstadoRegata): void {
+    const def = this.def!.tramo;
+    const poner = (texto: string, color: string) => this.destellos.push({ texto, color, t: 0 });
+    if (ahora.choques > this.choques) {
+      this.choques = ahora.choques;
+      this.golpe = 1;
+      poner('¡Choque!', '#FF8A7A');
+      this.ctx.eventos.emit('sonido:tocar', { nombre: 'choque' });
+      return;
+    }
+    const aqui = casillaEn(def, ahora.x, ahora.y);
+    const cogido = ahora.enfriar > antes.enfriar;
+    if (cogido && aqui === '^') {
+      poner('¡Ola!', '#FFFFFF');
+      this.ctx.eventos.emit('sonido:tocar', { nombre: 'brillo' });
+    } else if (cogido && aqui === 'o') {
+      poner('Boya', '#FFB199');
+      this.ctx.eventos.emit('sonido:tocar', { nombre: 'golpe' });
+    } else if (aqui === '@' && casillaEn(def, antes.x, antes.y) !== '@') {
+      poner('Remolino', '#BFE6FF');
+      this.ctx.eventos.emit('sonido:tocar', { nombre: 'agua' });
     }
   }
 
@@ -145,6 +191,9 @@ export class Regata implements Subsistema {
   actualizar(dt: number): void {
     if (!this.def || !this.estado) return;
     this.tiempo += dt;
+    this.golpe = Math.max(0, this.golpe - dt * 2.5);
+    for (const d of this.destellos) d.t += dt;
+    this.destellos = this.destellos.filter((d) => d.t < DURA_DESTELLO);
     this.dibujarCanal();
   }
 
@@ -169,13 +218,22 @@ export class Regata implements Subsistema {
     const baseY = H * 0.76;
     const filaEnPantalla = (fila: number) => baseY - (fila - e.y) * lado;
     // Las orillas de basalto y el agua, con franjas de espuma que avanzan.
+    // La roca de basalto de las piscinas naturales: piedras redondeadas que pasan con el agua (antes,
+    // rectángulos grises sobre un gris liso; probador, 2026-12-02).
     g.fillStyle = COLOR.orilla;
     g.fillRect(0, 0, W, H);
-    for (let i = 0; i < 14; i++) {
-      g.fillStyle = COLOR.orillaClara;
-      const yy = ((i * 97 + e.y * lado * 0.999) % (H + 80)) - 40;
-      g.fillRect(x0 - lado * (0.6 + (i % 3) * 0.2), yy, lado * 0.35, lado * 0.25);
-      g.fillRect(x0 + lado * w + lado * (0.2 + (i % 2) * 0.3), (yy + 230) % H, lado * 0.3, lado * 0.22);
+    const avance = e.y * lado;
+    for (let i = 0; i < 60; i++) {
+      const izq = i % 2 === 0;
+      const dentro = ((i * 37) % 100) / 100;
+      const ancho0 = x0 * (izq ? 1 : 1);
+      const px = izq ? x0 - 0.15 * lado - dentro * Math.min(ancho0, lado * 3.2) : x0 + lado * w + 0.15 * lado + dentro * Math.min(W - x0 - lado * w, lado * 3.2);
+      const py = (((i * 131 + avance) % (H + lado * 2)) + H + lado * 2) % (H + lado * 2) - lado;
+      const r = lado * (0.18 + ((i * 17) % 7) * 0.035);
+      g.fillStyle = i % 3 === 0 ? COLOR.orillaClara : COLOR.piedra;
+      g.beginPath();
+      g.ellipse(px, py, r * 1.3, r, (i % 5) * 0.6, 0, Math.PI * 2);
+      g.fill();
     }
     const grad = g.createLinearGradient(x0, 0, x0 + lado * w, 0);
     grad.addColorStop(0, COLOR.agua);
@@ -211,14 +269,61 @@ export class Regata implements Subsistema {
         else if (cas === '^') this.ola(g, cx, cy, lado);
       }
     }
-    // El rival por su ruta (si se ve) y tu barquillo.
+    // El rival por su ruta y tu barquillo. Si el rival queda fuera de la pantalla, una flecha en el
+    // borde dice dónde va y a cuántas filas (probador, 2026-12-02: se corría solo).
     const filaRival = Math.min(e.rivalY, largo(def) + 1);
     const xr = this.ruta[Math.min(this.ruta.length - 1, Math.floor(filaRival))] ?? w / 2;
-    this.barco(g, x0 + (xr + 0.5) * lado, filaEnPantalla(filaRival) - lado * 0.1, lado, COLOR.rival, COLOR.velaRival, 0.9);
-    const golpe = e.golpe > 0 ? Math.sin(this.tiempo * 60) * lado * 0.05 : 0;
-    this.barco(g, x0 + (e.x + 0.5) * lado + golpe, baseY - lado * 0.1, lado, COLOR.tuyo, COLOR.velaTuya, 1);
-    // La barra de lo que falta: tú y el rival.
-    this.progreso(g, W, H, e.y / largo(def), e.rivalY / largo(def));
+    const yRival = filaEnPantalla(filaRival) - lado * 0.1;
+    const xRival = x0 + (xr + 0.5) * lado;
+    if (yRival < lado * 0.6 || yRival > H - lado * 0.6) this.fueraDePantalla(g, xRival, yRival < lado ? 'arriba' : 'abajo', filaRival - e.y, lado, H);
+    else this.barco(g, xRival, yRival, lado, COLOR.rival, COLOR.velaRival, 0.95);
+    const temblor = e.golpe > 0 ? Math.sin(this.tiempo * 60) * lado * 0.05 : 0;
+    const xTuyo = x0 + (e.x + 0.5) * lado + temblor;
+    // Estela de velocidad cuando va más rápido que de costumbre (tras coger una ola).
+    if (e.v > BARCO.base + 0.4) {
+      g.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+      g.lineWidth = Math.max(2, lado * 0.05);
+      for (const dx of [-0.32, 0, 0.32]) {
+        g.beginPath();
+        g.moveTo(xTuyo + dx * lado, baseY + lado * 0.45);
+        g.lineTo(xTuyo + dx * lado * 1.3, baseY + lado * (0.85 + (e.v - BARCO.base) * 0.15));
+        g.stroke();
+      }
+    }
+    this.barco(g, xTuyo, baseY - lado * 0.1, lado, COLOR.tuyo, COLOR.velaTuya, 1);
+    // Lo que acaba de pasar, sobre el barquillo, subiendo y apagándose.
+    g.textAlign = 'center';
+    g.font = `800 ${Math.round(lado * 0.42)}px system-ui, sans-serif`;
+    for (const d of this.destellos) {
+      const u = d.t / DURA_DESTELLO;
+      g.globalAlpha = 1 - u;
+      g.fillStyle = d.color;
+      g.fillText(d.texto, xTuyo, baseY - lado * (0.8 + u * 0.9));
+    }
+    g.globalAlpha = 1;
+    // El choque: un destello rojo en toda la pantalla, que se apaga en medio segundo.
+    if (this.golpe > 0) {
+      g.fillStyle = `rgba(226, 75, 59, ${0.28 * this.golpe})`;
+      g.fillRect(0, 0, W, H);
+    }
+    // La barra de lo que falta: tú y el rival, con su leyenda y el tiempo.
+    this.progreso(g, W, H, e.y / largo(def), e.rivalY / largo(def), e.t);
+  }
+
+  /** El rival fuera de la pantalla: una flecha en el borde, en su carril, con las filas que os separan. */
+  private fueraDePantalla(g: CanvasRenderingContext2D, x: number, borde: 'arriba' | 'abajo', filas: number, lado: number, H: number): void {
+    const y = borde === 'arriba' ? lado * 0.55 : H - lado * 0.55;
+    const s = borde === 'arriba' ? -1 : 1;
+    g.fillStyle = COLOR.rival;
+    g.beginPath();
+    g.moveTo(x, y + s * lado * 0.3);
+    g.lineTo(x - lado * 0.22, y - s * lado * 0.05);
+    g.lineTo(x + lado * 0.22, y - s * lado * 0.05);
+    g.closePath();
+    g.fill();
+    g.font = `700 ${Math.round(lado * 0.26)}px system-ui, sans-serif`;
+    g.textAlign = 'center';
+    g.fillText(`aprendiz ${filas > 0 ? '+' : '−'}${Math.round(Math.abs(filas))}`, x, y - s * lado * 0.3);
   }
 
   private roca(g: CanvasRenderingContext2D, cx: number, cy: number, lado: number, semilla: number): void {
@@ -321,20 +426,32 @@ export class Regata implements Subsistema {
     g.restore();
   }
 
-  private progreso(g: CanvasRenderingContext2D, W: number, H: number, tu: number, rival: number): void {
+  private progreso(g: CanvasRenderingContext2D, W: number, H: number, tu: number, rival: number, t: number): void {
     const x = W * 0.82;
-    const y0 = H * 0.18;
-    const alto = H * 0.62;
+    const y0 = H * 0.2;
+    const alto = H * 0.56;
+    const letra = Math.max(13, Math.round(H * 0.024));
     g.fillStyle = 'rgba(255, 246, 234, 0.25)';
     g.fillRect(x - 3, y0, 6, alto);
-    const punto = (u: number, color: string) => {
+    g.fillStyle = '#FFF6EA';
+    g.font = `700 ${letra}px system-ui, sans-serif`;
+    g.textAlign = 'center';
+    g.fillText('Meta', x, y0 - letra * 0.8);
+    g.fillText(`${t.toFixed(1).replace('.', ',')} s`, x, y0 + alto + letra * 1.6);
+    // Cada punto, con su nombre al lado (antes, dos puntos sin leyenda).
+    g.textAlign = 'left';
+    const punto = (u: number, color: string, nombre: string, dy: number) => {
+      const y = y0 + alto * (1 - Math.min(1, Math.max(0, u)));
       g.fillStyle = color;
       g.beginPath();
-      g.arc(x, y0 + alto * (1 - Math.min(1, Math.max(0, u))), Math.max(6, H * 0.012), 0, Math.PI * 2);
+      g.arc(x, y, Math.max(6, H * 0.012), 0, Math.PI * 2);
       g.fill();
+      g.fillText(nombre, x + letra, y + letra * 0.35 + dy);
     };
-    punto(rival, COLOR.rival);
-    punto(tu, COLOR.velaTuya);
+    // Si van casi a la par, los nombres se separan para que no se pisen.
+    const juntos = Math.abs(tu - rival) * alto < letra * 1.2;
+    punto(rival, COLOR.rival, 'Aprendiz', juntos ? (rival >= tu ? -letra * 0.6 : letra * 0.6) : 0);
+    punto(tu, COLOR.velaTuya, 'Tú', juntos ? (tu > rival ? -letra * 0.6 : letra * 0.6) : 0);
   }
 
   dispose(): void {

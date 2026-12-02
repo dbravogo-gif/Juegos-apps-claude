@@ -31,6 +31,11 @@ export interface Dialogo {
   lineas: readonly Linea[];
   /** Pregunta de sí o no al final. El efecto solo se aplica si se dice que sí. */
   pregunta?: Linea;
+  /**
+   * La pregunta empieza con «Sí» marcado (por defecto, «No»). Para lo que se repite mucho y no tiene
+   * riesgo, como la regata del juez (probador, 2026-12-02: había que pulsar ← en cada reintento).
+   */
+  siPorDefecto?: boolean;
   /** Lo que pasa al terminar, o al decir que sí si hay pregunta. */
   efecto?: Efecto;
   /** Lo que se dice después de decir que sí. */
@@ -87,7 +92,7 @@ export interface Resultado {
 
 export function abrirDialogo(dialogo: Dialogo): EstadoDialogo {
   if (!dialogo.lineas.length && !dialogo.pregunta) throw new Error('Un diálogo necesita al menos una línea o una pregunta');
-  return { dialogo, tramo: dialogo.lineas.length ? 'lineas' : 'pregunta', linea: 0, opcion: 1, revelado: 0 };
+  return { dialogo, tramo: dialogo.lineas.length ? 'lineas' : 'pregunta', linea: 0, opcion: !dialogo.lineas.length && dialogo.siPorDefecto ? 0 : 1, revelado: 0 };
 }
 
 /** La línea que se ve ahora (en la pregunta, la propia pregunta). */
@@ -148,7 +153,7 @@ function siguienteTramo(s: EstadoDialogo, tramo: EstadoDialogo['tramo']): void {
   s.tramo = tramo;
   s.linea = 0;
   s.revelado = 0;
-  s.opcion = 1;
+  s.opcion = tramo === 'pregunta' && s.dialogo.siPorDefecto ? 0 : 1;
 }
 
 /**
