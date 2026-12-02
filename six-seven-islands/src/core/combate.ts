@@ -39,6 +39,11 @@ export interface Volatil {
   actuado: boolean;
   /** Turnos de confusión que le quedan (el agarre del gimnasio de Lucha); se quita al cambiarla. */
   confusion?: number;
+  /**
+   * Turnos de ceguera que le quedan, contando el que la cura (como la confusión del género): se
+   * cuenta cada vez que actúa; mientras dure, falla un 30 % más. Se quita al cambiarla.
+   */
+  ceguera?: number;
 }
 
 /**
@@ -59,6 +64,10 @@ export interface Campo {
 export const INMUNES_ARENA: readonly string[] = ['roca', 'tierra', 'acero'];
 /** El campo eléctrico, sobre los ataques eléctricos. */
 export const MULT_CAMPO_ELECTRICO = 1.3;
+/** En cólera, este tanto por ciento de las veces usa otro de sus ataques (de Leyendas). */
+export const PROB_ARREBATO = 20;
+/** Cegada, falla este tanto por ciento más (de Leyendas): la precisión se multiplica por 0,7. */
+export const FALLO_CEGADO = 30;
 /** Probabilidad (sobre 100) de que una criatura confusa se haga daño a sí misma. */
 export const PROB_CONFUSION = 33;
 
@@ -152,6 +161,12 @@ export type Evento =
   | { tipo: 'confuso'; ref: Ref; nombre: string; inicio: boolean }
   | { tipo: 'seHiere'; ref: Ref; nombre: string }
   | { tipo: 'desconfusa'; ref: Ref; nombre: string }
+  /** En cólera, usa otro de sus ataques en vez del elegido. */
+  | { tipo: 'arrebato'; ref: Ref; nombre: string }
+  | { tipo: 'cegado'; ref: Ref; nombre: string }
+  | { tipo: 'recuperaVista'; ref: Ref; nombre: string }
+  /** Ha fallado por estar cegada. */
+  | { tipo: 'fallaCiego'; ref: Ref; nombre: string }
   | { tipo: 'curacion'; ref: Ref; cantidad: number; vida: number; vidaMax: number }
   | { tipo: 'estado'; ref: Ref; nombre: string; estado: EstadoAlterado }
   | { tipo: 'etapa'; ref: Ref; nombre: string; estadistica: EstadisticaCombate; cambio: number }
@@ -250,7 +265,7 @@ export function fichaDe(c: Criatura, datos: DatosJuego): FichaCombate {
 
 export function objetivoDe(mov: Movimiento): ObjetivoMovimiento {
   if (mov.objetivo) return mov.objetivo;
-  const alRival = (mov.efectos ?? []).some((f) => f.tipo === 'estado' || f.tipo === 'retroceso' || (f.tipo === 'etapa' && f.a === 'objetivo'));
+  const alRival = (mov.efectos ?? []).some((f) => f.tipo === 'estado' || f.tipo === 'cegar' || f.tipo === 'retroceso' || (f.tipo === 'etapa' && f.a === 'objetivo'));
   return mov.categoria === 'estado' && !alRival ? 'propio' : 'uno';
 }
 
@@ -353,7 +368,7 @@ export function validarAccion(e: EstadoCombate, ref: Ref, a: Accion, datos: Dato
       }
       if (o.tipo === 'clave') throw new Error('Los objetos clave no se usan en combate');
       const objetivo = lado.equipo[a.objetivo ?? -1];
-      if (!objetivo || !objetoUtil(objetivo, a.objeto, datos)) throw new Error(`${a.objeto} no sirve sobre esa criatura`);
+      if (!objetivo || !objetoUtilEnCombate(e, ref.lado, a.objetivo ?? -1, a.objeto, datos)) throw new Error(`${a.objeto} no sirve sobre esa criatura`);
       return;
     }
   }
@@ -539,9 +554,16 @@ function actuar(e: EstadoCombate, ref: Ref, a: Accion, datos: DatosJuego, ev: Ev
       }
       const i = a.objetivo!;
       const antes = lado.equipo[i].vida;
-      lado.equipo[i] = usarObjeto(lado.equipo[i], a.objeto, datos);
-      ev.push({ tipo: 'objetoUsado', lado: ref.lado, objeto: a.objeto, objetivo: i });
       const hueco = lado.activos.indexOf(i);
+      // El colirio: quita la ceguera de la que está en el campo (fuera de combate no hay ceguera).
+      const def = datos.objetos[a.objeto]!;
+      const quitaCeguera = def.tipo === 'remedio' && def.ceguera && hueco >= 0 && (lado.volatil[hueco]!.ceguera ?? 0) > 0;
+      if (objetoUtil(lado.equipo[i], a.objeto, datos)) lado.equipo[i] = usarObjeto(lado.equipo[i], a.objeto, datos);
+      ev.push({ tipo: 'objetoUsado', lado: ref.lado, objeto: a.objeto, objetivo: i });
+      if (quitaCeguera) {
+        lado.volatil[hueco]!.ceguera = 0;
+        ev.push({ tipo: 'recuperaVista', ref: { lado: ref.lado, hueco }, nombre: nombreDe(lado.equipo[i], datos) });
+      }
       const c = lado.equipo[i];
       if (hueco >= 0 && c.vida !== antes) {
         ev.push({ tipo: 'curacion', ref: { lado: ref.lado, hueco }, cantidad: c.vida - antes, vida: c.vida, vidaMax: vidaMaxima(c, datos) });
@@ -608,6 +630,12 @@ function ejecutarMovimiento(
     }
   }
 
+  // Cegada: la ceguera se cuenta cada vez que actúa; la última vez, ya ve (de Leyendas).
+  if ((vol.ceguera ?? 0) > 0) {
+    vol.ceguera = vol.ceguera! - 1;
+    if (vol.ceguera === 0) ev.push({ tipo: 'recuperaVista', ref, nombre });
+  }
+
   // La inicial rebelde (F25): la mitad de las veces que no obedece usa otro movimiento; la otra
   // mitad se distrae y pierde el turno.
   let indice = a.indice;
@@ -619,6 +647,14 @@ function ejecutarMovimiento(
     } else {
       ev.push({ tipo: 'desobedece', ref, nombre, como: 'distrae' });
       return;
+    }
+  }
+  // En cólera, una de cada cinco veces usa otro de sus ataques (con PP) en vez del elegido.
+  if (c.estado?.tipo === 'colera' && probabilidad(e.rng, PROB_ARREBATO)) {
+    const otros = c.movimientos.map((_, i) => i).filter((i) => i !== indice && c.movimientos[i].pp > 0);
+    if (otros.length) {
+      indice = otros[entero(e.rng, 0, otros.length - 1)];
+      ev.push({ tipo: 'arrebato', ref, nombre });
     }
   }
   const mov = movimientoUsado(c, indice, datos);
@@ -673,9 +709,14 @@ function golpear(e: EstadoCombate, ref: Ref, obj: Ref, mov: Movimiento, extra: n
     ev.push({ tipo: 'protegido', ref: obj, nombre: nombreDef });
     return false;
   }
-  if (mov.precision !== null && !probabilidad(e.rng, mov.precision)) {
-    ev.push({ tipo: 'falla', ref, nombre: nombreDe(at, datos) });
-    return false;
+  // Cegada, contra un rival: falla un 30 % más, aunque el ataque no falle nunca (de Leyendas).
+  const cegada = (e.lados[ref.lado].volatil[ref.hueco]!.ceguera ?? 0) > 0 && obj.lado !== ref.lado;
+  if (mov.precision !== null || cegada) {
+    const acierto = (mov.precision ?? 100) * (cegada ? 1 - FALLO_CEGADO / 100 : 1);
+    if (!probabilidad(e.rng, acierto)) {
+      ev.push({ tipo: cegada ? 'fallaCiego' : 'falla', ref, nombre: nombreDe(at, datos) });
+      return false;
+    }
   }
   const efectos = mov.efectos ?? [];
   if (mov.categoria !== 'estado') {
@@ -702,6 +743,7 @@ function golpear(e: EstadoCombate, ref: Ref, obj: Ref, mov: Movimiento, extra: n
 /** Efecto sobre el objetivo. Devuelve si ha hecho algo. */
 function efectoSecundario(e: EstadoCombate, obj: Ref, f: Efecto, datos: DatosJuego, ev: Evento[]): boolean {
   if (f.tipo === 'estado') return probabilidad(e.rng, f.prob) && provocarEstado(e, obj, f.estado, datos, ev);
+  if (f.tipo === 'cegar') return probabilidad(e.rng, f.prob) && cegar(e, obj, datos, ev);
   if (f.tipo === 'etapa' && f.a === 'objetivo') return probabilidad(e.rng, f.prob) && cambiarEtapa(e, obj, f.estadistica, f.cambio, datos, ev);
   if (f.tipo === 'retroceso') {
     const v = e.lados[obj.lado].volatil[obj.hueco];
@@ -714,6 +756,29 @@ function efectoSecundario(e: EstadoCombate, obj: Ref, f: Efecto, datos: DatosJue
 
 function combatiente(e: EstadoCombate, ref: Ref): Combatiente {
   return { criatura: criaturaEn(e, ref)!, etapas: e.lados[ref.lado].etapas[ref.hueco] };
+}
+
+/** La deja cegada de 2 a 5 turnos, si está en pie y no lo estaba ya (de Leyendas). */
+function cegar(e: EstadoCombate, ref: Ref, datos: DatosJuego, ev: Evento[]): boolean {
+  const c = criaturaEn(e, ref);
+  const v = e.lados[ref.lado].volatil[ref.hueco]!;
+  if (!vivo(c) || (v.ceguera ?? 0) > 0) return false;
+  v.ceguera = entero(e.rng, 2, 5);
+  ev.push({ tipo: 'cegado', ref, nombre: nombreDe(c!, datos) });
+  return true;
+}
+
+/**
+ * Si un objeto sirve ahora sobre esa criatura del equipo, en combate: lo de siempre y, además, el
+ * colirio sobre una que esté cegada en el campo.
+ */
+export function objetoUtilEnCombate(e: EstadoCombate, lado: IdLado, indice: number, objetoId: string, datos: DatosJuego): boolean {
+  const c = e.lados[lado].equipo[indice];
+  if (!c) return false;
+  if (objetoUtil(c, objetoId, datos)) return true;
+  const o = datos.objetos[objetoId];
+  const hueco = e.lados[lado].activos.indexOf(indice);
+  return !!o && o.tipo === 'remedio' && !!o.ceguera && hueco >= 0 && c.vida > 0 && (e.lados[lado].volatil[hueco]!.ceguera ?? 0) > 0;
 }
 
 function provocarEstado(e: EstadoCombate, ref: Ref, estado: EstadoAlterado, datos: DatosJuego, ev: Evento[]): boolean {

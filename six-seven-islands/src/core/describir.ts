@@ -16,6 +16,7 @@ const PROVOCA: Record<string, string> = {
   paralizado: 'paralizar',
   envenenado: 'envenenar',
   intoxicado: 'intoxicar',
+  colera: 'enfurecer',
 };
 
 const conProbabilidad = (texto: string, prob: number) => (prob >= 100 ? `${texto}.` : `${texto} (${prob} %).`);
@@ -27,6 +28,8 @@ function efecto(e: Efecto): string {
       return conProbabilidad(`Puede ${PROVOCA[e.estado] ?? e.estado} al rival`, e.prob);
     case 'retroceso':
       return conProbabilidad('Puede hacer que el rival pierda el turno', e.prob);
+    case 'cegar':
+      return conProbabilidad('Puede cegar al rival unos turnos: fallará más', e.prob);
     case 'etapa': {
       const mucho = Math.abs(e.cambio) > 1 ? ' mucho' : '';
       const verbo = e.cambio > 0 ? 'Sube' : 'Baja';

@@ -129,6 +129,10 @@ export const DATOS_COMBATE_PRUEBA: DatosJuego = {
     // El primer objeto clave (autor, 2026-11-26, D3): te lo da Chano al llegar a Gran Canaria.
     repartidor: { id: 'repartidor', nombre: 'Repartidor de experiencia', descripcion: 'Encendido, las que luchan se llevan la mitad de la experiencia y el resto del equipo se reparte la otra mitad.', tipo: 'clave', precio: 0 },
     'cubo-blanco': { id: 'cubo-blanco', nombre: 'Cubo blanco', descripcion: 'El cubo de captura más sencillo.', tipo: 'captura', bonus: 1, precio: 200 },
+    // Las curas de la cólera y la ceguera (PLAN-ATAQUES.md; nombres provisionales). Sin precio hasta
+    // que lleguen los ataques que las provocan: si no, se venderían sin servir para nada.
+    tila: { id: 'tila', nombre: 'Tila', descripcion: 'Calma a una criatura en cólera.', tipo: 'remedio', estados: ['colera'] },
+    colirio: { id: 'colirio', nombre: 'Colirio', descripcion: 'Quita la ceguera en combate.', tipo: 'remedio', estados: [], ceguera: true },
   },
 };
 
