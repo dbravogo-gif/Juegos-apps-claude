@@ -271,6 +271,24 @@ for x, y in ((6, 15), (2, 17), (7, 22), (14, 22), (19, 22), (5, 6), (2, 9)): z.p
 alt = alturas(z, lambda x, y, c: 0 if c in '~a' or x >= 21 else 1)
 zonas['abades'] = dict(nombre='Abades', origen=(0, 60), z=z, alturas=alt, hierba=False, casas='majorera')
 
+# 9. Buzanada (26 × 20, fase 3): el pueblo pequeño del interior de Arona, la tercera parada de la
+# guagua, de paso hacia el sur. Refugio y tienda, la plaza, huertas de tomateros con hierba y un
+# corral de cabras entre tuneras. La parada, arriba a la izquierda; el pastor, junto al corral.
+z = Z(26, 20, ':'); z.borde('#')
+z.camino([(3,1),(3,14)], ancho=2)                               # la calle de la parada
+z.camino([(3,9),(22,9)], ancho=2)                               # la calle mayor
+z.edificio(7, 5, 4, 3, 'R', 8, 'refugio-buzanada')
+z.edificio(12, 5, 4, 3, 'S', 13, 'tienda-buzanada')
+z.edificio(17, 5, 4, 3, 'C', 18, 'casa-buzanada')
+z.r(7, 12, 6, 3, '.'); z.p(9, 13, 'Y')                          # la plaza, con su drago
+z.r(15, 12, 9, 6, '"')                                          # las huertas de tomateros
+z.r(1, 16, 9, 3, '=')                                           # el corral, de piedra
+z.r(2, 17, 7, 1, ':')
+for x in (3, 5, 7): z.p(x, 17, 'A')                             # las cabras
+for x, y in ((22, 2), (1, 3), (12, 2), (24, 14), (13, 17)): z.p(x, y, 'U')
+alt = alturas(z, lambda x, y, c: 2)
+zonas['buzanada'] = dict(nombre='Buzanada', origen=(-40, 60), z=z, alturas=alt, hierba=False, casas='rural', flora='seca')
+
 # Toda la isla, desplazada para que no haya coordenadas negativas (la silueta entera cabe). Las fases
 # siguientes crecen al oeste y al sur: si cambia, las partidas guardadas se reubican (reubicar).
 DESPLAZAMIENTO = 66
@@ -369,6 +387,14 @@ PERSONAJES['abades'] = [
    # La guardesa cuida del lugar: vencerla abre la guagua siguiente.
    "{ id: 'guardesa-abades', x: 21, y: 12, mira: 'o', entrenador: { vision: 2, obligatorio: false }, frase: 'Cuido de este lugar para que nadie lo maltrate. Si has venido con respeto, enséñamelo en un combate.' }",
 ]
+PERSONAJES['buzanada'] = [
+   "{ id: 'conductor-buzanada', x: 2, y: 2, mira: 'e', frase: 'Parada de Buzanada. De aquí, la guagua baja a Los Cristianos.' }",
+   "{ id: 'agricultor-buzanada', x: 14, y: 11, mira: 's', entrenador: { vision: 1, obligatorio: false }, frase: 'Aquí se plantaban tomates para medio mundo. Ahora planto menos… y lucho más.' }",
+   "{ id: 'cabrera-buzanada', x: 12, y: 15, mira: 'o', entrenador: { vision: 2, obligatorio: false }, frase: 'Mis cabras no se asustan de nada. Mis criaturas, todavía menos.' }",
+   # El pastor, junto al corral: vencerlo abre la guagua a Los Cristianos (fase 4).
+   "{ id: 'pastor-buzanada', x: 10, y: 17, mira: 'n', entrenador: { vision: 2, obligatorio: false }, frase: 'Desde aquí se ve el mar del sur y, detrás, el Teide. Antes de bajar a la costa, demuéstrame lo que vales.' }",
+   "{ id: 'vecina-buzanada', x: 6, y: 11, mira: 's', frase: 'Buzanada es pequeñito, pero aquí la guagua para siempre. Es el pueblo de paso de todo el sur.' }",
+]
 OBJETOS = {'santacruz': ["{ id: 'superpocion-sanabria', x: 23, y: 1, objeto: 'superpocion' }"],
            'laguna': ["{ id: 'pocion-vega', x: 6, y: 24, objeto: 'pocion' }"],
            'anaga': ["{ id: 'superpocion-chinamada', x: 12, y: 25, objeto: 'superpocion' }", "{ id: 'cubo-benijo', x: 32, y: 3, objeto: 'cubo-blanco' }"],
@@ -376,7 +402,8 @@ OBJETOS = {'santacruz': ["{ id: 'superpocion-sanabria', x: 23, y: 1, objeto: 'su
            'matanza': ["{ id: 'superpocion-bancal', x: 33, y: 11, objeto: 'superpocion' }"],
            'tegueste': ["{ id: 'cubo-huerta', x: 26, y: 20, objeto: 'cubo-blanco' }"],
            'radazul': ["{ id: 'superpocion-buceo', x: 11, y: 20, objeto: 'superpocion' }", "{ id: 'pocion-solar', x: 1, y: 20, objeto: 'pocion' }"],
-           'abades': ["{ id: 'superpocion-sanatorio', x: 18, y: 3, objeto: 'superpocion' }"]}
+           'abades': ["{ id: 'superpocion-sanatorio', x: 18, y: 3, objeto: 'superpocion' }"],
+           'buzanada': ["{ id: 'superpocion-tomateros', x: 23, y: 17, objeto: 'superpocion' }"]}
 LETREROS = {'santacruz': {'14,2': 'Un reloj hecho de flores, en medio del parque.\nY marca la hora de verdad.',
                           '19,15': 'La fuente del lago de la plaza de España.\nCuando el agua está quieta, refleja la ciudad y el cielo.'},
             'laguna': {'13,18': 'La fuente de la plaza del Adelantado.\nLas calles de La Laguna se trazaron rectas hace más de quinientos años, y así siguen.'},

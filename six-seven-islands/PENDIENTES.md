@@ -165,6 +165,7 @@ Lista viva (2026-11-13). Lo de arriba son decisiones; esto es trabajo suyo:
     Radazul, con su zona de buceo. Puntúa si bucear se entiende y se ve bien.
   - Fase 3b (2026-12-02): Abades (la guagua sigue desde Radazul tras vencer a la instructora). Dime
     si el tono del sanatorio te parece respetuoso.
+  - Fase 3c (2026-12-02): Buzanada (la guagua sigue desde Abades tras vencer a la guardesa).
 - **Pintar los cuatro fondos de Tenerife** (`src/assets/fondos/LEEME.md`): laurisilva, medianías,
   costa y Las Cañadas. Se suben a `six-seven-islands/fondos/` como «Fondos Combate <paisaje>».
 - **Repintar fondos** (autor, 2026-11-29: «ya te haré los fondos de nuevo, recuérdamelo de vez en

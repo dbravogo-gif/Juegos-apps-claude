@@ -184,21 +184,23 @@ export const TENERIFE: DatosIsla = {
     { hasta: 'guagua-sur', texto: 'Vuelve a Santa Cruz y coge la guagua 111 al sur, en la parada de abajo' },
     { hasta: 'vencido:instructora-radazul', texto: 'Bucea en Radazul y vence a la instructora del club náutico' },
     { hasta: 'vencido:guardesa-abades', texto: 'Coge la guagua a Abades y habla con la guardesa del sanatorio' },
-    { hasta: 'isla4-completada', texto: 'La guagua siguiente, a Buzanada, saldrá pronto' },
+    { hasta: 'vencido:pastor-buzanada', texto: 'Sigue en guagua hasta Buzanada, en el interior de Arona' },
+    { hasta: 'isla4-completada', texto: 'La guagua a Los Cristianos, en la costa del sur, saldrá pronto' },
   ],
-  curanderos: { 'enfermera-santacruz': 'refugio-santacruz', 'enfermera-laguna': 'refugio-laguna', 'enfermera-puerto': 'refugio-puerto', 'enfermera-radazul': 'refugio-radazul' },
-  tenderos: new Set(['tendero-santacruz', 'tendero-laguna', 'tendero-puerto', 'tendero-radazul']),
+  curanderos: { 'enfermera-santacruz': 'refugio-santacruz', 'enfermera-laguna': 'refugio-laguna', 'enfermera-puerto': 'refugio-puerto', 'enfermera-radazul': 'refugio-radazul', 'enfermera-buzanada': 'refugio-buzanada' },
+  tenderos: new Set(['tendero-santacruz', 'tendero-laguna', 'tendero-puerto', 'tendero-radazul', 'tendero-buzanada']),
   refugio: 'refugio-santacruz',
   llegada: { zona: 'santacruz', x: 29, y: 11 },
   // Sin fondos propios todavía (los pintará el autor: laurisilva, medianías, costa y Las Cañadas):
   // mientras, los de Gran Canaria que más se parecen.
-  fondos: { santacruz: 'gc-ciudad', laguna: 'gc-ciudad', anaga: 'gc-pinar', puerto: 'gc-isleta', matanza: 'gc-cumbres', tegueste: 'gc-cumbres', 'gimnasio-agua': 'gc-isleta', radazul: 'gc-isleta', abades: 'fv-interior' },
+  fondos: { santacruz: 'gc-ciudad', laguna: 'gc-ciudad', anaga: 'gc-pinar', puerto: 'gc-isleta', matanza: 'gc-cumbres', tegueste: 'gc-cumbres', 'gimnasio-agua': 'gc-isleta', radazul: 'gc-isleta', abades: 'fv-interior', buzanada: 'fv-interior' },
   regatas: REGATAS_AGUA,
   // La guagua 111 al sur (fase 3): se coge en Santa Cruz y para en cada zona del sur.
   paradas: {
     santacruz: { zona: 'santacruz', x: 4, y: 26, mira: 'o' },
     radazul: { zona: 'radazul', x: 3, y: 2, mira: 'o' },
     abades: { zona: 'abades', x: 3, y: 2, mira: 'o' },
+    buzanada: { zona: 'buzanada', x: 3, y: 2, mira: 'o' },
   },
 };
 

@@ -179,4 +179,20 @@ export const ENTRENADORES_ISLA4: Readonly<Record<string, DefEntrenador>> = {
     premio: 2000,
     tras: 'Has venido con respeto. La guagua sigue hacia Buzanada, en el interior. Allí hay refugio.',
   },
+  // Buzanada, la tercera parada.
+  'agricultor-buzanada': {
+    equipo: [{ especie: 'c034-2', nivel: 38 }, { especie: 'c007-3', nivel: 38 }],
+    premio: 1640,
+    tras: 'Te regalaría unos tomates, pero este año la cosecha ha sido corta.',
+  },
+  'cabrera-buzanada': {
+    equipo: [{ especie: 'c043-2', nivel: 38 }, { especie: 'c009-3', nivel: 38 }],
+    premio: 1640,
+    tras: 'Vuelvo con las cabras, que si no se me escapan al barranco.',
+  },
+  'pastor-buzanada': {
+    equipo: [{ especie: 'c062-2', nivel: 38 }, { especie: 'c044-2', nivel: 39 }, { especie: 'c013-3', nivel: 39 }],
+    premio: 2050,
+    tras: 'Bien luchado. Abajo, en Los Cristianos, sale el barco a la siguiente isla. Y arriba espera el Teide.',
+  },
 };

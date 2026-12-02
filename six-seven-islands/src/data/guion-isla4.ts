@@ -128,9 +128,10 @@ export const GUION_ISLA4: Guion = {
   ],
   'conductor-abades': [
     {
+      sin: 'vencido:guardesa-abades',
       dialogo: {
         lineas: [
-          { quien: 'Conductor', texto: 'Parada de Abades. La guagua a Buzanada saldrá cuando terminen de arreglar la carretera de arriba.' },
+          { quien: 'Conductor', texto: 'Parada de Abades. La guagua sigue hacia Buzanada cuando hayas hablado con la guardesa, en la playa.' },
           { quien: 'Conductor', texto: 'Si quieres, te llevo de vuelta a Radazul.' },
         ],
         pregunta: { quien: 'Conductor', texto: '¿Vuelves a Radazul?' },
@@ -138,6 +139,33 @@ export const GUION_ISLA4: Guion = {
         tras: [{ quien: 'Conductor', texto: '¡Vámonos!' }],
       },
     },
+    {
+      dialogo: {
+        lineas: [{ quien: 'Conductor', texto: 'La guardesa te ha dejado seguir, ¿eh? Pues arriba, que subimos al interior.' }],
+        pregunta: { quien: 'Conductor', texto: '¿Te llevo a Buzanada?' },
+        efecto: { guagua: 'buzanada' },
+        tras: [{ quien: 'Conductor', texto: 'Siguiente parada: Buzanada.' }],
+      },
+    },
+  ],
+  'conductor-buzanada': [
+    {
+      dialogo: {
+        lineas: [
+          { quien: 'Conductor', texto: 'Parada de Buzanada. La guagua a Los Cristianos sale cuando abran el puerto del sur.' },
+          { quien: 'Conductor', texto: 'Si quieres, te llevo de vuelta a Abades.' },
+        ],
+        pregunta: { quien: 'Conductor', texto: '¿Vuelves a Abades?' },
+        efecto: { guagua: 'abades' },
+        tras: [{ quien: 'Conductor', texto: '¡Vámonos!' }],
+      },
+    },
+  ],
+  'enfermera-buzanada': [
+    { dialogo: { lineas: [{ quien: 'Enfermera', texto: 'Bienvenido a Buzanada. Aquí paran todos los que van al sur: descansa, que lo que viene es largo.' }] } },
+  ],
+  'tendero-buzanada': [
+    { dialogo: { lineas: [{ quien: 'Tendero', texto: '¡Buenas! Última tienda antes de la costa del sur. Llévate lo que necesites.' }] } },
   ],
   'enfermera-radazul': [
     { dialogo: { lineas: [{ quien: 'Enfermera', texto: 'Bienvenido a Radazul. Si buceas mucho, vuelve a que te miremos: el agua cansa más de lo que parece.' }] } },
