@@ -279,3 +279,10 @@ nivel: de nota a regla, y de regla a prueba o hook.
     instanciados, así que cuestan poco) y una flora `laurisilva` sin tajinastes.
   - Barrera: cada zona nueva se mira en una captura antes de darla por hecha, y la flora y los
     árboles se eligen por el paisaje real, no por el que ya existe.
+- **2026-12-02 · Un camino dibujado después tapó la puerta de una casa** (Six-seven islands,
+  Abades). En los generadores de islas, `edificio()` pone la `d` y apunta la sala; un `camino()`
+  posterior la pisó, y la puerta seguía registrada sobre una casilla de camino. Ya había pasado con
+  la hierba tapada por caminos en La Matanza: el orden de dibujo importa.
+  - Barrera: `tests/isla4.test.ts` («todas las islas») exige que cada puerta registrada sea una
+    `d` en el mapa, en todas las islas. Lo que deba quedar encima (puertas, hierba que corta el
+    paso) se dibuja después de los caminos.
