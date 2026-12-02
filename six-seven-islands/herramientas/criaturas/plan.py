@@ -734,6 +734,9 @@ def excel(filas, c, ruta):
     wt.append(['Tipo principal', 'Objetivo', 'En el plan', 'Como secundario'])
     for t, obj in OBJETIVO.items():
         wt.append([t, obj, c['principal'][t], c['secundario'].get(t, 0)])
+    # La lista de ataques propuesta (PLAN-ATAQUES.md, paso 3): el autor cambia ahí nombres y números.
+    import ataques
+    ataques.hoja(wb)
     wb.save(ruta)
 
 

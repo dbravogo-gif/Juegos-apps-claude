@@ -170,6 +170,9 @@ Lista viva (2026-11-13). Lo de arriba son decisiones; esto es trabajo suyo:
     Buzanada).
   - Fases 4b y 4c (2026-12-02): a pie, de Los Cristianos a Los Gigantes y a Las Cañadas del Teide,
     con la puerta del Sello, el líder de Agua y la silueta.
+- **Revisar la lista de ataques** (2026-12-02): hoja «Ataques» de
+  `conceptos/criaturas/plan-criaturas.xlsx`. Cambia los nombres que no te gusten (y los números, si
+  quieres) y súbelo; o dime solo qué cambiar. Son 151, por tipo y por escalón.
 - **Pintar los cuatro fondos de Tenerife** (`src/assets/fondos/LEEME.md`): laurisilva, medianías,
   costa y Las Cañadas. Se suben a `six-seven-islands/fondos/` como «Fondos Combate <paisaje>».
 - **Repintar fondos** (autor, 2026-11-29: «ya te haré los fondos de nuevo, recuérdamelo de vez en
