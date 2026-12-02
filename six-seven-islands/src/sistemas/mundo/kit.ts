@@ -651,6 +651,75 @@ export function cabra(semilla: number): BufferGeometry {
 }
 
 /**
+ * Una carreta de romería (Tegueste, 2026-12-02): la caja de madera sobre dos ruedas grandes, la lanza
+ * hacia delante (+x, hacia la yunta) y, encima, un arco de hojas de palma con flores y frutas, como
+ * las que se adornan para la romería. Dos variantes de colores.
+ */
+export function carreta(semilla: number): BufferGeometry {
+  const r = azar(semilla);
+  const M = new Montaje();
+  const madera = '#6E4426';
+  // La caja y sus barandas.
+  M.pon(new BoxGeometry(0.72, 0.08, 0.5).translate(-0.05, 0.36, 0), madera);
+  for (const z of [-0.24, 0.24]) M.pon(new BoxGeometry(0.72, 0.14, 0.03).translate(-0.05, 0.46, z), '#7A4E2C');
+  M.pon(new BoxGeometry(0.03, 0.14, 0.5).translate(-0.41, 0.46, 0), '#7A4E2C');
+  // Las ruedas, con su eje.
+  for (const z of [-0.29, 0.29]) {
+    M.pon(new CylinderGeometry(0.22, 0.22, 0.05, 12).rotateX(Math.PI / 2).translate(-0.08, 0.22, z), '#5E3E24');
+    M.pon(new CylinderGeometry(0.06, 0.06, 0.07, 8).rotateX(Math.PI / 2).translate(-0.08, 0.22, z), '#3B2A20');
+  }
+  M.pon(new BoxGeometry(0.04, 0.04, 0.6).translate(-0.08, 0.22, 0), '#3B2A20');
+  // La lanza, hacia la yunta.
+  M.pon(new BoxGeometry(0.55, 0.035, 0.035).translate(0.55, 0.36, 0), madera);
+  // El arco de palma, de lado a lado, con flores y frutas colgando.
+  const flores = semilla % 2 ? ['#E24B3B', '#F2C94C', '#F6E3EA', '#E98A3A'] : ['#C2407A', '#F2C94C', '#FFFFFF', '#7B5BB6'];
+  for (let i = 0; i <= 6; i++) {
+    const a = (i / 6) * Math.PI;
+    const y = 0.5 + Math.sin(a) * 0.42;
+    const z = Math.cos(a) * 0.24;
+    M.pon(new BoxGeometry(0.06, 0.05, 0.1).rotateX(a).translate(-0.05, y, z), i % 2 ? '#4E8A3A' : '#3F7A30');
+    if (i > 0 && i < 6) M.pon(new SphereGeometry(0.05, 6, 4).translate(-0.05 + (r() - 0.5) * 0.06, y - 0.05, z), flores[i % 4]!);
+  }
+  // Frutas y hojas en la caja: plátanos, naranjas y algún saco.
+  for (let i = 0; i < 5; i++) M.pon(new SphereGeometry(0.06, 6, 4).translate(-0.3 + i * 0.12, 0.45, (r() - 0.5) * 0.25), i % 2 ? '#E98A3A' : '#F2C94C');
+  M.pon(new BoxGeometry(0.16, 0.12, 0.14).translate(-0.28, 0.46, 0.1), '#C9B48A', 0.95);
+  return M.fusionar();
+}
+
+/**
+ * Una yunta de bueyes (la romería de Tegueste): dos bueyes canarios, rubios y fuertes, lado a lado,
+ * con el yugo de madera sobre el cuello. Miran hacia +x; la lanza de la carreta llega por detrás.
+ */
+export function yunta(semilla: number): BufferGeometry {
+  const M = new Montaje();
+  // Rubios rojizos, como los bueyes canarios, bien distintos de la madera de la carreta (con el
+  // pardo de antes, desde la cámara parecían mesitas; 2026-12-02).
+  const [pelo, sombra] = semilla % 2 ? ['#D08A3E', '#9C5A28'] : ['#C9763A', '#8E4E22'];
+  // Cada variante, con el cuerpo y los cuernos algo distintos: no son clones.
+  const largo = 0.48 + (semilla % 3) * 0.03;
+  const cuerno = 0.2 + (semilla % 2) * 0.04;
+  for (const z of [-0.17, 0.17]) {
+    M.pon(new BoxGeometry(largo, 0.26, 0.22).translate(-0.02, 0.4, z), pelo);
+    M.pon(new BoxGeometry(0.2, 0.14, 0.225).translate(-0.12, 0.47, z), sombra, 0.96);
+    for (const [x, dz] of [[0.16, 0.07], [0.16, -0.07], [-0.18, 0.07], [-0.18, -0.07]] as const) {
+      M.pon(new BoxGeometry(0.06, 0.28, 0.06).translate(x, 0.14, z + dz), pelo, 0.92);
+      M.pon(new BoxGeometry(0.065, 0.04, 0.065).translate(x, 0.02, z + dz), '#2B2320');
+    }
+    // La cabeza, baja y hacia delante, con el hocico claro y los cuernos hacia los lados.
+    M.pon(new BoxGeometry(0.16, 0.15, 0.15).translate(0.3, 0.43, z), pelo, 1.03);
+    M.pon(new BoxGeometry(0.07, 0.08, 0.12).translate(0.39, 0.39, z), '#E9D8BE');
+    for (const s of [-1, 1]) M.pon(new ConeGeometry(0.03, cuerno, 5).rotateX((s * Math.PI) / 2.6).translate(0.29, 0.56, z + s * 0.12), '#F3EBDD');
+    M.pon(new BoxGeometry(0.1, 0.06, 0.1).translate(0.31, 0.51, z), '#F3EBDD');
+    M.pon(new BoxGeometry(0.05, 0.1, 0.03).rotateZ(0.4).translate(-0.29, 0.38, z), sombra, 0.9);
+  }
+  // El yugo, de un buey al otro, sobre el cuello, con su manta roja.
+  M.pon(new BoxGeometry(0.07, 0.07, 0.62).translate(0.22, 0.56, 0), '#4A3020');
+  M.pon(new BoxGeometry(0.12, 0.02, 0.5).translate(0.2, 0.6, 0), '#B3263A');
+  M.pon(new BoxGeometry(0.4, 0.03, 0.03).translate(-0.05, 0.4, 0), '#6A4426');
+  return M.fusionar();
+}
+
+/**
  * Un almendro en flor (las cumbres de Gran Canaria, 2026-11-22): tronco oscuro y torcido, con la
  * copa de flores blancas y rosas, más ligera y abierta que la del laurel.
  */
@@ -775,6 +844,8 @@ export const KIT = {
   cometa,
   molino,
   cabra,
+  carreta,
+  yunta,
   almendro,
   roque,
   pino,
@@ -815,6 +886,8 @@ export const VARIANTES: Record<PiezaKit, number> = {
   cometa: 3,
   molino: 2,
   cabra: 3,
+  carreta: 2,
+  yunta: 2,
   almendro: 3,
   roque: 1,
   pino: 3,

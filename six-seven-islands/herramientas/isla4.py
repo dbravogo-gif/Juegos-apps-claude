@@ -204,8 +204,8 @@ alt = alturas(z, lambda x, y, c: (1 if y < 5 else 2 if y < 10 else 3 if y < 15 e
 zonas['matanza'] = dict(nombre='La Matanza', origen=(-62, -4), z=z, alturas=alt, hierba=True, casas='rural', arboles='almendro', flora='laurisilva')
 
 # 6. Tegueste (30 × 24, fase 2): el pueblo de campo al norte de La Laguna, el día de su romería: la
-# calle mayor, por donde pasan las carretas, sube desde La Laguna (abajo, x 7..8) hasta la plaza de
-# la iglesia, donde espera el mago que organiza la fiesta. A los lados, casas de campo, muros de
+# calle mayor sube desde La Laguna (abajo, x 7..8) hasta la plaza de la iglesia, donde espera el mago
+# que organiza la fiesta; por la calle de arriba pasan las carretas tiradas por bueyes. A los lados, casas de campo, muros de
 # piedra y huertas con hierba. Cierra la rama del norte.
 z = Z(30, 24, ':'); z.borde('#')
 z.r(7, 23, 2, 1, ',')                                           # de La Laguna
@@ -214,6 +214,10 @@ z.r(19, 1, 6, 5, 'M')                                           # la iglesia (si
 z.camino([(7,6),(7,23)], ancho=2)                               # la calle mayor, la de la romería
 z.camino([(7,6),(26,6)], ancho=2)
 z.camino([(9,12),(26,12)])
+# La romería: tres carretas adornadas (`r`), cada una tras su yunta de bueyes (`y`), en fila hacia la
+# iglesia por la calle de arriba. Ocupan solo la fila de arriba: la de abajo se sigue pisando.
+for x in (11, 14, 17):
+    z.p(x, 6, 'r'); z.p(x + 1, 6, 'y')
 z.edificio(10, 9, 4, 3, 'C', 11, 'casa-tegueste-1')
 z.edificio(16, 9, 4, 3, 'C', 17, 'casa-tegueste-2')
 z.r(22, 8, 6, 4, '"')
@@ -294,6 +298,8 @@ PERSONAJES['tegueste'] = [
    "{ id: 'tocador-tegueste', x: 9, y: 18, mira: 'o', entrenador: { vision: 1, obligatorio: false }, frase: 'Toco el timple en la carreta de mi barrio. ¿Bailas? Mejor, luchamos.' }",
    "{ id: 'vecino-tegueste', x: 12, y: 7, mira: 's', frase: 'En la romería, las carretas van adornadas con flores y frutas, tiradas por bueyes. Y la gente reparte comida a todo el que pasa.' }",
    "{ id: 'nina-tegueste', x: 14, y: 4, mira: 's', frase: '¡Mira la iglesia! Cuando acabe la romería, tiran voladores desde la plaza.' }",
+   "{ id: 'maga-tegueste', x: 16, y: 5, mira: 's', frase: 'De la carreta te dan de todo: papas, pescado salado, vino… ¡Coge, coge, que es romería!' }",
+   "{ id: 'boyero-tegueste', x: 20, y: 7, mira: 'o', frase: 'Los bueyes van despacito, que llevan la carreta llena. En la romería nadie tiene prisa.' }",
 ]
 OBJETOS = {'santacruz': ["{ id: 'superpocion-sanabria', x: 23, y: 1, objeto: 'superpocion' }"],
            'laguna': ["{ id: 'pocion-vega', x: 6, y: 24, objeto: 'pocion' }"],
