@@ -59,6 +59,8 @@ export const LEYENDA = {
   r: 'carreta de romería',
   /** La zona de buceo de Radazul (Tenerife): agua somera que se pisa, con sus salvajes. */
   i: 'agua de buceo',
+  /** La puerta del Sello, al pie del Teide (Tenerife): no se pisa; se lee como un letrero. */
+  s: 'puerta del Sello',
   y: 'yunta de bueyes',
   // Gran Canaria (2026-11-22): el Roque Nublo y el mar de nubes que se ve por debajo de las cumbres.
   // Ninguno se pisa.
@@ -133,7 +135,9 @@ export type Condicion =
   | 'gimnasio4-vencido'
   /** Has cogido por primera vez la guagua 111 al sur, en Santa Cruz (Tenerife, fase 3). */
   | 'guagua-sur'
-  /** Aún no se cumple: llegará con el barco de Los Cristianos (Tenerife, fase 4). */
+  /** Has llegado a la puerta del Sello, en Las Cañadas, y has visto a la silueta (Tenerife). */
+  | 'sello-visto'
+  /** Aún no se cumple: llegará con el barco de Los Cristianos a La Gomera (isla 5). */
   | 'isla4-completada'
   /** Has dicho que sí a luchar ya con un entrenador que lo pregunta (el terrero de Agaete). */
   | `listo:${string}`;
@@ -451,7 +455,7 @@ export function corrienteEn(m: Mundo, k: number, condiciones: readonly string[])
 /** El texto de la roca grabada o la escultura de la casilla `k`, si la hay. */
 export function letreroEn(m: Mundo, k: number): string | undefined {
   const cm = m.casillas.get(k);
-  const z = cm?.c === 'g' || cm?.c === 'f' ? m.zonas.get(cm.zona) : undefined;
+  const z = cm?.c === 'g' || cm?.c === 'f' || cm?.c === 's' ? m.zonas.get(cm.zona) : undefined;
   if (!z) return undefined;
   const [x, y] = deClave(k);
   return z.letreros?.[`${x - z.origen.x},${y - z.origen.y}`];

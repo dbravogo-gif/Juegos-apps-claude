@@ -1,5 +1,5 @@
 // Qué criaturas salen en cada zona de la isla 4, Tenerife (PROVISIONAL): las que ya tienen modelo, a
-// los niveles de la isla (26 a 37; ISLA-4.md), hasta que lleguen las de la isla
+// los niveles de la isla (26 a 40; ISLA-4.md), hasta que lleguen las de la isla
 // (PLAN-CRIATURAS.md). Ninguna sale evolucionada antes de tiempo.
 
 import type { TablaEncuentros } from '../core/encuentros';
@@ -69,5 +69,19 @@ export const ENCUENTROS_ISLA4: TablaEncuentros = {
     { especie: 'c044-2', nivel: [36, 37], peso: 25 },
     { especie: 'c009-3', nivel: [36, 37], peso: 25 },
     { especie: 'c041-2', nivel: [36, 37], peso: 25 },
+  ],
+  // Las laderas de Los Gigantes: lo que vuela junto a los acantilados.
+  gigantes: [
+    { especie: 'c032-2', nivel: [37, 38], peso: 25 },
+    { especie: 'c004-3', nivel: [37, 38], peso: 25 },
+    { especie: 'c009-3', nivel: [37, 38], peso: 25 },
+    { especie: 'c061-2', nivel: [37, 38], peso: 25 },
+  ],
+  // El malpaís de Las Cañadas: piedra y fuego, lo más duro de la isla.
+  canadas: [
+    { especie: 'c012-3', nivel: [38, 40], peso: 25 },
+    { especie: 'c062-2', nivel: [38, 40], peso: 25 },
+    { especie: 'c013-3', nivel: [38, 40], peso: 25 },
+    { especie: 'c082', nivel: [38, 40], peso: 25 },
   ],
 };

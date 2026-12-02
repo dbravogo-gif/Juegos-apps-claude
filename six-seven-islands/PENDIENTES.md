@@ -168,6 +168,8 @@ Lista viva (2026-11-13). Lo de arriba son decisiones; esto es trabajo suyo:
   - Fase 3c (2026-12-02): Buzanada (la guagua sigue desde Abades tras vencer a la guardesa).
   - Fase 4a (2026-12-02): Los Cristianos, el puerto del sur (la guagua baja tras vencer al pastor de
     Buzanada).
+  - Fases 4b y 4c (2026-12-02): a pie, de Los Cristianos a Los Gigantes y a Las Cañadas del Teide,
+    con la puerta del Sello, el líder de Agua y la silueta.
 - **Pintar los cuatro fondos de Tenerife** (`src/assets/fondos/LEEME.md`): laurisilva, medianías,
   costa y Las Cañadas. Se suben a `six-seven-islands/fondos/` como «Fondos Combate <paisaje>».
 - **Repintar fondos** (autor, 2026-11-29: «ya te haré los fondos de nuevo, recuérdamelo de vez en

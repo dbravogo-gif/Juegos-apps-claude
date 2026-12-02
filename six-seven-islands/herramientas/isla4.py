@@ -304,14 +304,63 @@ z.edificio(7, 9, 4, 3, 'R', 8, 'refugio-cristianos')
 z.edificio(12, 9, 4, 3, 'S', 13, 'tienda-cristianos')
 z.edificio(20, 9, 5, 3, 'C', 22, 'casa-cristianos-3')
 z.r(26, 9, 6, 3, '"')                                           # un solar con hierba, al este
+z.r(0, 9, 1, 2, ','); z.camino([(0,9),(3,9)], ancho=2)          # al oeste, el camino de Los Gigantes
 for x in (9, 15, 21, 27): z.p(x, 15, 'T')                       # palmeras en la playa
 for x, y in ((24, 2), (29, 4), (2, 10)): z.p(x, y, 'T')
 alt = alturas(z, lambda x, y, c: 0 if c in '~aPB' or y >= 15 else 1)
 zonas['cristianos'] = dict(nombre='Los Cristianos', origen=(-50, 88), z=z, alturas=alt, hierba=False, casas='balcones-blanca')
 
+# 11. Los Gigantes (32 × 24, fase 4): los acantilados enormes del oeste, que caen a pico sobre el mar,
+# con una playa de arena negra a sus pies. Se llega a pie desde Los Cristianos (por la derecha, y
+# 17..18). El pueblo, las laderas con hierba y, al norte (x 14..15), la subida a Las Cañadas.
+z = Z(32, 24, ':'); z.borde('#')
+z.r(31, 17, 1, 2, ','); z.r(14, 0, 2, 1, ',')                   # de Los Cristianos y a Las Cañadas
+z.r(0, 0, 4, 24, '~')                                           # el mar, al oeste
+z.r(4, 0, 6, 14, '#')                                           # los acantilados
+z.r(4, 14, 3, 8, 'a')                                           # la playa negra a sus pies
+z.camino([(7,17),(31,17)], ancho=2)                             # el camino del pueblo, a la playa
+z.camino([(14,0),(14,17)], ancho=2)                             # la subida a Las Cañadas
+z.edificio(18, 13, 4, 3, 'C', 19, 'casa-gigantes-1')
+z.edificio(24, 13, 4, 3, 'C', 25, 'casa-gigantes-2')
+z.edificio(18, 19, 4, 3, 'C', 19, 'casa-gigantes-3')
+z.r(10, 2, 4, 10, '"'); z.r(16, 2, 6, 8, '"')                   # las laderas con hierba
+z.r(14, 5, 2, 2, '"')                                           # la que corta la subida
+for x, y in ((24, 3), (27, 7), (11, 20), (28, 21)): z.p(x, y, 'U')
+alt = alturas(z, lambda x, y, c: 0 if c in '~a' else 6 if c == '#' and 3 < x < 10 else 1 if y >= 13 else 2 if y >= 7 else 3)
+zonas['gigantes'] = dict(nombre='Los Gigantes', origen=(-82, 80), z=z, alturas=alt, hierba=True, casas='balcones-blanca')
+
+# 12. Las Cañadas del Teide (40 × 30, fase 4): la subida al Teide. Un desierto de lava y piedras de
+# colores dentro de la caldera, con coladas (`L`) que no se pisan, malpaís con criaturas (`;`), conos
+# y los roques. Al norte, el Teide: un volcán enorme hecho con el propio relieve (la altura sube
+# hasta 9). A su pie, la puerta del Sello (`s`), sellada, con el líder de Agua y la silueta. Se entra
+# por abajo (x 22..23, desde Los Gigantes); hay refugio y la guagua del Teide, que baja a Los
+# Cristianos.
+z = Z(40, 30, '_'); z.borde('#')
+z.r(22, 29, 2, 1, ',')                                          # de Los Gigantes
+cx, cy = 20, 3                                                  # la cumbre del Teide
+for y in range(1, 14):
+    for x in range(1, 39):
+        if ((x - cx) ** 2 + ((y - cy) * 1.6) ** 2) ** 0.5 < 13: z.p(x, y, '#')
+z.camino([(22,29),(22,15)], ancho=2)                            # la subida por la caldera
+z.camino([(8,22),(23,22)], ancho=2)                             # al refugio y a la guagua
+z.camino([(20,15),(23,15)]); z.camino([(20,12),(20,15)])        # hasta la puerta
+z.p(20, 11, 's')                                                # la puerta del Sello, en la falda del Teide
+z.edificio(9, 18, 5, 3, 'R', 11, 'refugio-canadas')
+for x, y, w, h in ((3, 15, 5, 2), (27, 18, 6, 2), (13, 25, 6, 2), (30, 24, 5, 3)): z.r(x, y, w, h, 'L')   # coladas
+z.r(25, 15, 10, 2, ';'); z.r(24, 20, 2, 7, ';'); z.r(2, 24, 9, 4, ';'); z.r(19, 17, 3, 3, ';')   # malpaís
+for x, y in ((27, 22), (29, 22), (31, 21)): z.p(x, y, 'I')      # los roques
+for x, y in ((6, 20), (35, 20), (16, 27)): z.p(x, y, 'Q')       # conos
+def h_canadas(x, y, c):
+    d = ((x - cx) ** 2 + ((y - cy) * 1.6) ** 2) ** 0.5
+    if c == '#' and d < 13: return max(4, min(9, int(9 - d * 0.4)))
+    return 3
+alt = alturas(z, h_canadas)
+zonas['canadas'] = dict(nombre='Las Cañadas del Teide', origen=(-90, 50), z=z, alturas=alt, hierba=False, flora='humeda',
+                        suelo="{ _: '#B98E6A', ',': '#C9B08A' }", nota_suelo='Piedras de colores: picón ocre y la senda clara. El malpaís, con su rojizo de siempre: oscurecido, no se distinguía de las coladas, que no se pisan.')
+
 # Toda la isla, desplazada para que no haya coordenadas negativas (la silueta entera cabe). Las fases
 # siguientes crecen al oeste y al sur: si cambia, las partidas guardadas se reubican (reubicar).
-DESPLAZAMIENTO = 66
+DESPLAZAMIENTO = 94
 DESPLAZAMIENTO_Y = 60
 for v in zonas.values(): v['origen'] = (v['origen'][0] + DESPLAZAMIENTO, v['origen'][1] + DESPLAZAMIENTO_Y)
 
@@ -319,10 +368,11 @@ for v in zonas.values(): v['origen'] = (v['origen'][0] + DESPLAZAMIENTO, v['orig
 # fase): en casillas, sin desplazar. El mar de Santa Cruz, el del norte de Anaga y el del Puerto
 # quedan fuera. Al sur de La Matanza y al norte de Tegueste, tierra: los dos están tierra adentro
 # (con el mar justo detrás, parecían de costa; 2026-12-02).
-# Al sur de Santa Cruz, Radazul y Abades (fase 3) y Los Cristianos (fase 4), con su mar fuera; y al
-# oeste, tierra para lo que falta.
+# Al sur de Santa Cruz, Radazul y Abades (fase 3) y Los Cristianos (fase 4), con su mar fuera; al
+# oeste, Los Gigantes, con el mar al pie de los acantilados, y Las Cañadas, en el centro.
 SILUETA = [(-63.5,-26.5),(-26.5,-26.5),(-26.5,-57.5),(4.5,-57.5),(4.5,-27.5),(39.5,-27.5),(39.5,-2.5),
-           (27.5,-2.5),(27.5,27.5),(21.5,33.5),(21.5,84.5),(-16.5,84.5),(-16.5,105.5),(-63.5,105.5)]
+           (27.5,-2.5),(27.5,27.5),(21.5,33.5),(21.5,84.5),(-16.5,84.5),(-16.5,105.5),(-51.5,105.5),
+           (-51.5,103.5),(-78.5,103.5),(-78.5,79.5),(-91.5,79.5),(-91.5,49.5),(-63.5,49.5)]
 mover = lambda pts: [(x + DESPLAZAMIENTO, y + DESPLAZAMIENTO_Y) for x, y in pts]
 SILUETA = mover(SILUETA)
 
@@ -423,6 +473,24 @@ PERSONAJES['cristianos'] = [
    "{ id: 'pescadora-cristianos', x: 6, y: 16, mira: 'n', entrenador: { vision: 2, obligatorio: false }, frase: 'De este muelle salen los barcos a La Gomera. Y yo, a pescar lo que se cruce.' }",
    "{ id: 'vecino-cristianos', x: 25, y: 12, mira: 's', frase: 'Desde la playa se ve La Gomera, enfrente. Y si miras hacia arriba, el Teide.' }",
 ]
+PERSONAJES['gigantes'] = [
+   "{ id: 'escaladora-gigantes', x: 11, y: 13, mira: 'e', entrenador: { vision: 2, obligatorio: false }, frase: 'He escalado estos acantilados de abajo arriba. ¡Seiscientos metros! Un combate no me asusta.' }",
+   "{ id: 'pescador-gigantes', x: 6, y: 16, mira: 'e', entrenador: { vision: 1, obligatorio: false }, frase: 'Esta playa solo se ve entera con la marea baja. Y a mí, solo me ves si vienes a luchar.' }",
+   # El que guarda la subida a Las Cañadas.
+   "{ id: 'montanero-gigantes', x: 16, y: 10, mira: 'o', entrenador: { vision: 2, obligatorio: false }, frase: 'Por aquí se sube al Teide. Arriba hace frío y las criaturas son de piedra. ¿Seguro que estás preparado?' }",
+   "{ id: 'vecina-gigantes', x: 24, y: 18, mira: 'n', frase: 'Los antiguos llamaban a estos acantilados «la muralla del infierno». Desde un barco parecen todavía más altos.' }",
+]
+PERSONAJES['canadas'] = [
+   # La guagua del Teide: baja a Los Cristianos, donde sale el barco.
+   "{ id: 'conductor-canadas', x: 7, y: 22, mira: 'e', frase: 'Esta guagua baja del Teide a Los Cristianos.' }",
+   "{ id: 'geologa-canadas', x: 26, y: 14, mira: 's', entrenador: { vision: 1, obligatorio: false }, frase: 'Cada color de estas piedras es una erupción distinta. ¡Y cada criatura de aquí, más dura que la anterior!' }",
+   "{ id: 'astronomo-canadas', x: 12, y: 24, mira: 'n', entrenador: { vision: 2, obligatorio: false }, frase: 'Subo por las noches a mirar las estrellas. Hoy he subido de día… a luchar.' }",
+   "{ id: 'guarda-canadas', x: 24, y: 17, mira: 'o', entrenador: { vision: 2, obligatorio: false }, frase: 'Soy guarda del parque. Para llegar a la puerta del Teide, antes tienes que pasar por mí.' }",
+   # Junto a la puerta del Sello, el líder de Agua: te explica por qué nadie entra (HISTORIA.md).
+   "{ id: 'lider-agua-teide', x: 19, y: 12, mira: 'e', con: 'gimnasio4-vencido' }",
+   # Y la silueta, que vuelve a aparecer junto a la puerta y se va al verte (HISTORIA.md).
+   "{ id: 'silueta-teide', x: 21, y: 12, mira: 'o', escena: { vision: 1 }, sin: 'sello-visto', silueta: true }",
+]
 OBJETOS = {'santacruz': ["{ id: 'superpocion-sanabria', x: 23, y: 1, objeto: 'superpocion' }"],
            'laguna': ["{ id: 'pocion-vega', x: 6, y: 24, objeto: 'pocion' }"],
            'anaga': ["{ id: 'superpocion-chinamada', x: 12, y: 25, objeto: 'superpocion' }", "{ id: 'cubo-benijo', x: 32, y: 3, objeto: 'cubo-blanco' }"],
@@ -432,11 +500,14 @@ OBJETOS = {'santacruz': ["{ id: 'superpocion-sanabria', x: 23, y: 1, objeto: 'su
            'radazul': ["{ id: 'superpocion-buceo', x: 11, y: 20, objeto: 'superpocion' }", "{ id: 'pocion-solar', x: 1, y: 20, objeto: 'pocion' }"],
            'abades': ["{ id: 'superpocion-sanatorio', x: 18, y: 3, objeto: 'superpocion' }"],
            'buzanada': ["{ id: 'superpocion-tomateros', x: 23, y: 17, objeto: 'superpocion' }"],
-           'cristianos': ["{ id: 'superpocion-playa', x: 30, y: 16, objeto: 'superpocion' }"]}
+           'cristianos': ["{ id: 'superpocion-playa', x: 30, y: 16, objeto: 'superpocion' }"],
+           'gigantes': ["{ id: 'superpocion-acantilado', x: 4, y: 21, objeto: 'superpocion' }"],
+           'canadas': ["{ id: 'superpocion-canadas', x: 3, y: 27, objeto: 'superpocion' }"]}
 LETREROS = {'santacruz': {'14,2': 'Un reloj hecho de flores, en medio del parque.\nY marca la hora de verdad.',
                           '19,15': 'La fuente del lago de la plaza de España.\nCuando el agua está quieta, refleja la ciudad y el cielo.'},
             'laguna': {'13,18': 'La fuente de la plaza del Adelantado.\nLas calles de La Laguna se trazaron rectas hace más de quinientos años, y así siguen.'},
             'anaga': {'15,5': 'Mirador. Desde aquí se ven las dos costas de Anaga.\nY al sur, por encima de las nubes, el Teide.'},
+            'canadas': {'20,11': 'Una puerta enorme de piedra, al pie del Teide, sellada. En el centro, trece círculos grabados:\nuno en medio, seis alrededor y seis más afuera. Algunos huecos esperan una pieza.'},
             'abades': {'11,19': 'Una placa junto a la iglesia: «Este lugar se levantó para cuidar.\nQue se recuerde con respeto».'},
             'puerto': {'6,15': 'La plaza del Charco. Dicen que, con la marea alta, el mar llegaba hasta aquí\ny dejaba un charco lleno de camarones.'}}
 

@@ -720,6 +720,25 @@ export function yunta(semilla: number): BufferGeometry {
 }
 
 /**
+ * La puerta del Sello (Las Cañadas del Teide, 2026-12-02): una losa de piedra enorme en la falda del
+ * volcán, con su marco, y en el centro los trece círculos del Sello (uno en medio, seis alrededor y
+ * seis más afuera), de color ocre. Mira hacia +z (hacia la cámara).
+ */
+export function sello(semilla: number): BufferGeometry {
+  const M = new Montaje();
+  M.pon(abollar(new BoxGeometry(1.3, 1.9, 0.5, 2, 3, 1), 0.05, semilla).translate(0, 0.95, -0.1), '#5E5650');
+  M.pon(new BoxGeometry(1.05, 1.55, 0.12).translate(0, 0.9, 0.17), '#7C736A');
+  const disco = (x: number, y: number, r: number) => M.pon(new CylinderGeometry(r, r, 0.04, 12).rotateX(Math.PI / 2).translate(x, y, 0.25), '#C9A24E');
+  disco(0, 0.95, 0.08);
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2 + Math.PI / 2;
+    disco(Math.cos(a) * 0.22, 0.95 + Math.sin(a) * 0.22, 0.07);
+    disco(Math.cos(a) * 0.42, 0.95 + Math.sin(a) * 0.42, 0.06);
+  }
+  return M.fusionar();
+}
+
+/**
  * Un almendro en flor (las cumbres de Gran Canaria, 2026-11-22): tronco oscuro y torcido, con la
  * copa de flores blancas y rosas, más ligera y abierta que la del laurel.
  */
@@ -846,6 +865,7 @@ export const KIT = {
   cabra,
   carreta,
   yunta,
+  sello,
   almendro,
   roque,
   pino,
@@ -888,6 +908,7 @@ export const VARIANTES: Record<PiezaKit, number> = {
   cabra: 3,
   carreta: 2,
   yunta: 2,
+  sello: 1,
   almendro: 3,
   roque: 1,
   pino: 3,

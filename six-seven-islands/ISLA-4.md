@@ -200,6 +200,17 @@ buenas empujan.
 - **4a, hecho (2026-12-02):** Los Cristianos, el final de la guagua 111. El muelle con el barco a La
   Gomera, que no zarpa hasta haber subido al Teide; la playa, el paseo con palmeras, el refugio y la
   tienda.
-- **4b:** Los Gigantes, a pie hacia el oeste: los acantilados y la playa a sus pies.
-- **4c:** la subida al Teide (Las Cañadas), con refugio, la puerta del Sello, el líder que explica
-  lo de la pieza de El Hierro y la silueta. Al terminar, `isla4-completada` y el barco.
+- **4b y 4c, hecho (2026-12-02):**
+  - **Los Gigantes:** se llega a pie desde Los Cristianos. Los acantilados altos caen sobre el mar,
+    con la playa negra a sus pies, el pueblo y las laderas con hierba.
+  - **Las Cañadas del Teide:** picón ocre, malpaís, coladas, conos, los roques y tajinastes, con
+    refugio y la guagua del Teide, que baja a Los Cristianos. El Teide está hecho con el relieve
+    del terreno, que sube hasta la altura 9.
+  - **La puerta del Sello** (`s`, pieza nueva): una losa de piedra con los trece círculos, que se
+    lee. Al pisar la casilla de delante te para la silueta (`sello-visto`). El líder de Agua explica
+    que nadie entra porque falta la pieza de El Hierro.
+  - **El barco a La Gomera** no zarpa: «saldrá pronto», porque la isla 5 aún no existe.
+  - **Niveles:** salvajes hasta el 40 y entrenadores hasta el 41.
+
+**Fases 1 a 4, hechas.** Falta la 5: pulido y revisión del probador. El Teide de fondo, visto desde
+toda la isla, sigue aplazado.
