@@ -195,4 +195,20 @@ export const ENTRENADORES_ISLA4: Readonly<Record<string, DefEntrenador>> = {
     premio: 2050,
     tras: 'Bien luchado. Abajo, en Los Cristianos, sale el barco a la siguiente isla. Y arriba espera el Teide.',
   },
+  // Fase 4: Los Cristianos, el puerto del sur.
+  'surfista-cristianos': {
+    equipo: [{ especie: 'c035-2', nivel: 38 }, { especie: 'c018-2', nivel: 39 }],
+    premio: 1680,
+    tras: 'Mañana vuelvo a por la revancha. Y pasado. Y al otro.',
+  },
+  'turista-cristianos': {
+    equipo: [{ especie: 'c054-2', nivel: 38 }, { especie: 'c011-3', nivel: 39 }],
+    premio: 1700,
+    tras: 'Me llevo el mejor recuerdo del viaje: una derrota contra alguien de aquí.',
+  },
+  'pescadora-cristianos': {
+    equipo: [{ especie: 'c051-2', nivel: 38 }, { especie: 'c052-2', nivel: 39 }],
+    premio: 1680,
+    tras: 'El barco a La Gomera no sale hasta que el capitán lo diga. Y el capitán es muy suyo.',
+  },
 };

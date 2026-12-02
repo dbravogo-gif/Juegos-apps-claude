@@ -63,4 +63,11 @@ export const ENCUENTROS_ISLA4: TablaEncuentros = {
     { especie: 'c044-2', nivel: [36, 37], peso: 25 },
     { especie: 'c062-2', nivel: [36, 37], peso: 25 },
   ],
+  // Fase 4. El solar de Los Cristianos, junto al mar.
+  cristianos: [
+    { especie: 'c035-2', nivel: [36, 37], peso: 25 },
+    { especie: 'c044-2', nivel: [36, 37], peso: 25 },
+    { especie: 'c009-3', nivel: [36, 37], peso: 25 },
+    { especie: 'c041-2', nivel: [36, 37], peso: 25 },
+  ],
 };

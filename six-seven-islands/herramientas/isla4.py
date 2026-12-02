@@ -289,6 +289,26 @@ for x, y in ((22, 2), (1, 3), (12, 2), (24, 14), (13, 17)): z.p(x, y, 'U')
 alt = alturas(z, lambda x, y, c: 2)
 zonas['buzanada'] = dict(nombre='Buzanada', origen=(-40, 60), z=z, alturas=alt, hierba=False, casas='rural', flora='seca')
 
+# 10. Los Cristianos (34 × 24, fase 4): el puerto del sur, donde termina la guagua 111. El muelle con
+# el barco a la siguiente isla (no sale hasta terminar Tenerife), la playa, el paseo con palmeras, el
+# refugio y la tienda. La parada, arriba a la izquierda. Desde aquí se sube al Teide (fase 4).
+z = Z(34, 24, ':'); z.borde('#')
+z.r(0, 18, 34, 6, '~'); z.r(12, 15, 20, 3, 'a')                  # el mar del sur y la playa
+z.r(4, 15, 2, 7, 'P'); z.r(6, 19, 2, 2, 'B')                    # el muelle y el barco
+z.camino([(3,1),(3,14)], ancho=2)                               # la calle de la parada
+z.camino([(1,13),(32,13)], ancho=2)                             # el paseo marítimo
+z.camino([(3,7),(30,7)])                                        # la calle de arriba
+z.edificio(7, 3, 4, 3, 'C', 8, 'casa-cristianos-1')
+z.edificio(14, 3, 4, 3, 'C', 15, 'casa-cristianos-2')
+z.edificio(7, 9, 4, 3, 'R', 8, 'refugio-cristianos')
+z.edificio(12, 9, 4, 3, 'S', 13, 'tienda-cristianos')
+z.edificio(20, 9, 5, 3, 'C', 22, 'casa-cristianos-3')
+z.r(26, 9, 6, 3, '"')                                           # un solar con hierba, al este
+for x in (9, 15, 21, 27): z.p(x, 15, 'T')                       # palmeras en la playa
+for x, y in ((24, 2), (29, 4), (2, 10)): z.p(x, y, 'T')
+alt = alturas(z, lambda x, y, c: 0 if c in '~aPB' or y >= 15 else 1)
+zonas['cristianos'] = dict(nombre='Los Cristianos', origen=(-50, 88), z=z, alturas=alt, hierba=False, casas='balcones-blanca')
+
 # Toda la isla, desplazada para que no haya coordenadas negativas (la silueta entera cabe). Las fases
 # siguientes crecen al oeste y al sur: si cambia, las partidas guardadas se reubican (reubicar).
 DESPLAZAMIENTO = 66
@@ -299,10 +319,10 @@ for v in zonas.values(): v['origen'] = (v['origen'][0] + DESPLAZAMIENTO, v['orig
 # fase): en casillas, sin desplazar. El mar de Santa Cruz, el del norte de Anaga y el del Puerto
 # quedan fuera. Al sur de La Matanza y al norte de Tegueste, tierra: los dos están tierra adentro
 # (con el mar justo detrás, parecían de costa; 2026-12-02).
-# Al sur de Santa Cruz, Radazul y Abades (fase 3), con su mar fuera; y al oeste, tierra para las
-# paradas siguientes.
+# Al sur de Santa Cruz, Radazul y Abades (fase 3) y Los Cristianos (fase 4), con su mar fuera; y al
+# oeste, tierra para lo que falta.
 SILUETA = [(-63.5,-26.5),(-26.5,-26.5),(-26.5,-57.5),(4.5,-57.5),(4.5,-27.5),(39.5,-27.5),(39.5,-2.5),
-           (27.5,-2.5),(27.5,27.5),(21.5,33.5),(21.5,84.5),(-63.5,84.5)]
+           (27.5,-2.5),(27.5,27.5),(21.5,33.5),(21.5,84.5),(-16.5,84.5),(-16.5,105.5),(-63.5,105.5)]
 mover = lambda pts: [(x + DESPLAZAMIENTO, y + DESPLAZAMIENTO_Y) for x, y in pts]
 SILUETA = mover(SILUETA)
 
@@ -395,6 +415,14 @@ PERSONAJES['buzanada'] = [
    "{ id: 'pastor-buzanada', x: 10, y: 17, mira: 'n', entrenador: { vision: 2, obligatorio: false }, frase: 'Desde aquí se ve el mar del sur y, detrás, el Teide. Antes de bajar a la costa, demuéstrame lo que vales.' }",
    "{ id: 'vecina-buzanada', x: 6, y: 11, mira: 's', frase: 'Buzanada es pequeñito, pero aquí la guagua para siempre. Es el pueblo de paso de todo el sur.' }",
 ]
+PERSONAJES['cristianos'] = [
+   "{ id: 'conductor-cristianos', x: 2, y: 2, mira: 'e', frase: 'Parada de Los Cristianos, final de la 111.' }",
+   "{ id: 'marinero-cristianos', x: 3, y: 16, mira: 'e', frase: 'Este barco va a La Gomera.' }",
+   "{ id: 'surfista-cristianos', x: 18, y: 16, mira: 'n', entrenador: { vision: 3, obligatorio: false }, frase: 'Aquí abajo el sol sale todos los días del año. ¡Y yo salgo a luchar todos los días también!' }",
+   "{ id: 'turista-cristianos', x: 11, y: 8, mira: 's', entrenador: { vision: 1, obligatorio: false }, frase: 'He venido de vacaciones y me he traído a mis criaturas. ¡Un combate es lo mejor del viaje!' }",
+   "{ id: 'pescadora-cristianos', x: 6, y: 16, mira: 'n', entrenador: { vision: 2, obligatorio: false }, frase: 'De este muelle salen los barcos a La Gomera. Y yo, a pescar lo que se cruce.' }",
+   "{ id: 'vecino-cristianos', x: 25, y: 12, mira: 's', frase: 'Desde la playa se ve La Gomera, enfrente. Y si miras hacia arriba, el Teide.' }",
+]
 OBJETOS = {'santacruz': ["{ id: 'superpocion-sanabria', x: 23, y: 1, objeto: 'superpocion' }"],
            'laguna': ["{ id: 'pocion-vega', x: 6, y: 24, objeto: 'pocion' }"],
            'anaga': ["{ id: 'superpocion-chinamada', x: 12, y: 25, objeto: 'superpocion' }", "{ id: 'cubo-benijo', x: 32, y: 3, objeto: 'cubo-blanco' }"],
@@ -403,7 +431,8 @@ OBJETOS = {'santacruz': ["{ id: 'superpocion-sanabria', x: 23, y: 1, objeto: 'su
            'tegueste': ["{ id: 'cubo-huerta', x: 26, y: 20, objeto: 'cubo-blanco' }"],
            'radazul': ["{ id: 'superpocion-buceo', x: 11, y: 20, objeto: 'superpocion' }", "{ id: 'pocion-solar', x: 1, y: 20, objeto: 'pocion' }"],
            'abades': ["{ id: 'superpocion-sanatorio', x: 18, y: 3, objeto: 'superpocion' }"],
-           'buzanada': ["{ id: 'superpocion-tomateros', x: 23, y: 17, objeto: 'superpocion' }"]}
+           'buzanada': ["{ id: 'superpocion-tomateros', x: 23, y: 17, objeto: 'superpocion' }"],
+           'cristianos': ["{ id: 'superpocion-playa', x: 30, y: 16, objeto: 'superpocion' }"]}
 LETREROS = {'santacruz': {'14,2': 'Un reloj hecho de flores, en medio del parque.\nY marca la hora de verdad.',
                           '19,15': 'La fuente del lago de la plaza de España.\nCuando el agua está quieta, refleja la ciudad y el cielo.'},
             'laguna': {'13,18': 'La fuente de la plaza del Adelantado.\nLas calles de La Laguna se trazaron rectas hace más de quinientos años, y así siguen.'},

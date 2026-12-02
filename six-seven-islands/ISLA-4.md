@@ -194,5 +194,12 @@ buenas empujan.
   tienda, la plaza con su drago, tomateros con hierba y un corral de cabras entre tuneras. El
   último entrenador es el pastor; la guagua a Los Cristianos llega en la fase 4.
 
-**Fase 3, hecha.** Siguiente: la fase 4, con Los Cristianos (puerto y barco a la siguiente isla),
-Los Gigantes y la subida al Teide por Las Cañadas, la puerta del Sello y la silueta.
+**Fase 3, hecha.**
+
+**Fase 4, por pasos.**
+- **4a, hecho (2026-12-02):** Los Cristianos, el final de la guagua 111. El muelle con el barco a La
+  Gomera, que no zarpa hasta haber subido al Teide; la playa, el paseo con palmeras, el refugio y la
+  tienda.
+- **4b:** Los Gigantes, a pie hacia el oeste: los acantilados y la playa a sus pies.
+- **4c:** la subida al Teide (Las Cañadas), con refugio, la puerta del Sello, el líder que explica
+  lo de la pieza de El Hierro y la silueta. Al terminar, `isla4-completada` y el barco.
