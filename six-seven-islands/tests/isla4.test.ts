@@ -51,9 +51,9 @@ describe('Tenerife (isla 4), fases 1 y 2', () => {
 
   it('desde el muelle se llega a La Laguna y a Anaga, a cada puerta, a cada personaje y a cada objeto', () => {
     for (const z of ['laguna', 'anaga']) expect([...r].some((k) => m.casillas.get(k)?.zona === z), z).toBe(true);
-    for (const z of ['puerto', 'matanza', 'tegueste', 'radazul']) expect([...r].some((k) => m.casillas.get(k)?.zona === z), z).toBe(true);
+    for (const z of ['puerto', 'matanza', 'tegueste', 'radazul', 'abades']) expect([...r].some((k) => m.casillas.get(k)?.zona === z), z).toBe(true);
     // Y a nada más: no hay huecos que den fuera de las zonas.
-    for (const k of r) expect(m.casillas.get(k)?.zona, `${deClave(k)}`).toMatch(/^(santacruz|laguna|anaga|puerto|matanza|tegueste|radazul)$/);
+    for (const k of r) expect(m.casillas.get(k)?.zona, `${deClave(k)}`).toMatch(/^(santacruz|laguna|anaga|puerto|matanza|tegueste|radazul|abades)$/);
     // Andando desde el muelle no se llega al sur: solo en guagua.
     expect([...alcanzables(m, [llegada])].some((k) => m.casillas.get(k)?.zona === 'radazul')).toBe(false);
     for (const [z, puertas] of Object.entries(PUERTAS_ISLA4)) {
@@ -87,9 +87,9 @@ describe('Tenerife (isla 4), fases 1 y 2', () => {
       expect(def.equipo.length, id).toBeGreaterThan(0);
       for (const e of def.equipo) {
         expect(DATOS.especies[e.especie], e.especie).toBeDefined();
-        // Por encima de los líderes de Gran Canaria (28 a 30) y hasta el 38 (ISLA-4.md).
+        // Por encima de los líderes de Gran Canaria (28 a 30) y hasta el 39 en el sur (ISLA-4.md).
         expect(e.nivel, `${id}: ${e.especie}`).toBeGreaterThanOrEqual(28);
-        expect(e.nivel, `${id}: ${e.especie}`).toBeLessThanOrEqual(38);
+        expect(e.nivel, `${id}: ${e.especie}`).toBeLessThanOrEqual(39);
         // Ninguna, evolucionada antes de tiempo.
         const previa = Object.values(DATOS.especies).find((s) => s.evoluciona?.some((ev) => ev.a === e.especie));
         const a = previa?.evoluciona?.find((ev) => ev.a === e.especie)?.nivel ?? 0;
@@ -221,6 +221,19 @@ describe('el gimnasio de Agua: las regatas (autor, 2026-12-02: rumbo)', () => {
 });
 
 describe('todas las islas', () => {
+  it('cada puerta registrada es una puerta en el mapa (un camino dibujado después la tapó en Abades)', () => {
+    for (const d of Object.values(ISLAS)) {
+      const mi = construirMundo(d.def);
+      for (const [z, puertas] of Object.entries(d.puertas)) {
+        const o = mi.zonas.get(z)!.origen;
+        for (const xy of Object.keys(puertas)) {
+          const [x, y] = xy.split(',').map(Number);
+          expect(mi.casillas.get(clave(o.x + x!, o.y + y!))?.c, `${d.nombre}: ${z} ${xy}`).toBe('d');
+        }
+      }
+    }
+  });
+
   it('ningún entrenador repite id en otra isla: «vencido:<id>» lo daría por vencido en las dos', () => {
     const visto = new Map<string, string>();
     for (const d of Object.values(ISLAS)) {
@@ -239,10 +252,16 @@ describe('Tenerife, fase 3: la guagua 111 al sur', () => {
     expect(g[0]!.dialogo.efecto?.guagua).toBeUndefined();
     expect(g.some((e) => e.dialogo.efecto?.guagua === 'radazul' && e.dialogo.efecto.condicion === 'guagua-sur')).toBe(true);
     expect(GUION_ISLA4['conductor-radazul']!.some((e) => e.dialogo.efecto?.guagua === 'santacruz')).toBe(true);
+    // A Abades, solo tras vencer a la instructora; de Abades se puede volver a Radazul.
+    const r = GUION_ISLA4['conductor-radazul']!;
+    expect(r[0]!.sin).toBe('vencido:instructora-radazul');
+    expect(r[0]!.dialogo.efecto?.guagua).not.toBe('abades');
+    expect(r.some((e) => e.dialogo.efecto?.guagua === 'abades')).toBe(true);
+    expect(GUION_ISLA4['conductor-abades']!.some((e) => e.dialogo.efecto?.guagua === 'radazul')).toBe(true);
   });
 
   it('cada parada se pisa y te deja mirando a su conductor, para volver a hablarle', () => {
-    const conductor: Record<string, string> = { santacruz: 'conductor-guagua', radazul: 'conductor-radazul' };
+    const conductor: Record<string, string> = { santacruz: 'conductor-guagua', radazul: 'conductor-radazul', abades: 'conductor-abades' };
     for (const [id, p] of Object.entries(TENERIFE.paradas ?? {})) {
       const z = zona(p.zona);
       expect(transitable(m, z.origen.x + p.x, z.origen.y + p.y), id).toBe(true);

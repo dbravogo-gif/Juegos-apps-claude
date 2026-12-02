@@ -166,4 +166,4 @@ Nivel de la inicial al llegar a cada jefe; entre paréntesis, si toda la experie
 | Lanzarote | 3650 |
 | Fuerteventura | 9190 |
 | Gran Canaria | 19500 |
-| Tenerife | 36950 |
+| Tenerife | 45390 |

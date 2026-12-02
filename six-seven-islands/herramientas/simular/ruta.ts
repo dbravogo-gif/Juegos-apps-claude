@@ -84,6 +84,7 @@ export const RECORRIDOS: readonly Recorrido[] = [
       { zona: 'matanza', entrenadores: [o('vendimiadora-matanza'), o('bodeguero-matanza'), o('cantador-matanza'), o('cazador-matanza')] },
       { zona: 'tegueste', entrenadores: [o('romera-tegueste'), o('tocador-tegueste'), o('mago-tegueste')] },
       { zona: 'radazul', entrenadores: [o('regatista-radazul'), o('pescadora-escollera'), o('buceador-radazul'), o('instructora-radazul')] },
+      { zona: 'abades', entrenadores: [o('cofrade-abades-1'), o('cofrade-abades-2'), o('estudiosa-abades'), o('pescador-abades'), o('guardesa-abades')] },
     ],
     jefes: ['lider-agua'],
   },

@@ -153,4 +153,30 @@ export const ENTRENADORES_ISLA4: Readonly<Record<string, DefEntrenador>> = {
     premio: 1950,
     tras: 'Sabes tratar a las criaturas del fondo. La guagua sigue hacia el sur: en Abades, cuidado, que dicen que pasan cosas raras.',
   },
+  // Abades, la segunda parada: la zona de misterio, tratada con respeto.
+  'cofrade-abades-1': {
+    equipo: [{ especie: 'c038-2', nivel: 37 }, { especie: 'c082', nivel: 37 }],
+    premio: 1600,
+    tras: 'Has luchado con respeto. Eso es lo que pedimos a quien entra aquí.',
+  },
+  'cofrade-abades-2': {
+    equipo: [{ especie: 'c051-2', nivel: 37 }, { especie: 'c079', nivel: 38 }],
+    premio: 1620,
+    tras: 'Los pasos que se oyen… seguramente son de las cabras. Seguramente.',
+  },
+  'estudiosa-abades': {
+    equipo: [{ especie: 'c062-2', nivel: 37 }, { especie: 'c038-2', nivel: 38 }],
+    premio: 1620,
+    tras: 'Apuntado: «Y llegó alguien que luchó junto a la iglesia, y no pasó nada raro». Bueno, casi nada.',
+  },
+  'pescador-abades': {
+    equipo: [{ especie: 'c018-2', nivel: 37 }, { especie: 'c041-2', nivel: 38 }],
+    premio: 1600,
+    tras: 'Mejor vuelvo a casa antes de que se haga de noche. Por si acaso.',
+  },
+  'guardesa-abades': {
+    equipo: [{ especie: 'c082', nivel: 38 }, { especie: 'c051-2', nivel: 38 }, { especie: 'c012-3', nivel: 39 }],
+    premio: 2000,
+    tras: 'Has venido con respeto. La guagua sigue hacia Buzanada, en el interior. Allí hay refugio.',
+  },
 };
