@@ -286,3 +286,9 @@ nivel: de nota a regla, y de regla a prueba o hook.
   - Barrera: `tests/isla4.test.ts` («todas las islas») exige que cada puerta registrada sea una
     `d` en el mapa, en todas las islas. Lo que deba quedar encima (puertas, hierba que corta el
     paso) se dibuja después de los caminos.
+- **2026-12-02 · Un cauce hundido salió azul** (Six-seven islands, La Matanza). El mar es un plano a
+  altura 0 bajo toda la isla: el cauce seco, bajado 0,3 desde la altura 0, quedó por debajo y el
+  mar lo tapaba. Lo vi en la captura, no en las pruebas.
+  - Barrera: `tests/terreno.test.ts` («todas las islas») exige que ninguna casilla que no sea agua
+    quede por debajo del mar.
+

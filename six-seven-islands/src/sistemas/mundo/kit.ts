@@ -689,33 +689,131 @@ export function carreta(semilla: number): BufferGeometry {
 /**
  * Una yunta de bueyes (la romería de Tegueste): dos bueyes canarios, rubios y fuertes, lado a lado,
  * con el yugo de madera sobre el cuello. Miran hacia +x; la lanza de la carreta llega por detrás.
+ * Cuerpos redondeados, con cruz, cuello, cabeza grande y cuernos claros abiertos, y el rabo: hechos
+ * de cajas, a la distancia de juego se leían como sillas o arcones (probador, 2026-12-02).
  */
 export function yunta(semilla: number): BufferGeometry {
   const M = new Montaje();
-  // Rubios rojizos, como los bueyes canarios, bien distintos de la madera de la carreta (con el
-  // pardo de antes, desde la cámara parecían mesitas; 2026-12-02).
-  const [pelo, sombra] = semilla % 2 ? ['#D08A3E', '#9C5A28'] : ['#C9763A', '#8E4E22'];
-  // Cada variante, con el cuerpo y los cuernos algo distintos: no son clones.
-  const largo = 0.48 + (semilla % 3) * 0.03;
+  const [pelo, sombra] = semilla % 2 ? ['#B8672E', '#7E4120'] : ['#A9582A', '#723818'];
+  const largo = 0.36 + (semilla % 3) * 0.015;
   const cuerno = 0.2 + (semilla % 2) * 0.04;
-  for (const z of [-0.17, 0.17]) {
-    M.pon(new BoxGeometry(largo, 0.26, 0.22).translate(-0.02, 0.4, z), pelo);
-    M.pon(new BoxGeometry(0.2, 0.14, 0.225).translate(-0.12, 0.47, z), sombra, 0.96);
-    for (const [x, dz] of [[0.16, 0.07], [0.16, -0.07], [-0.18, 0.07], [-0.18, -0.07]] as const) {
-      M.pon(new BoxGeometry(0.06, 0.28, 0.06).translate(x, 0.14, z + dz), pelo, 0.92);
-      M.pon(new BoxGeometry(0.065, 0.04, 0.065).translate(x, 0.02, z + dz), '#2B2320');
+  for (const [n, z] of [[0, -0.18], [1, 0.18]] as const) {
+    // El cuerpo, un barril redondo, y la cruz, algo más alta, sobre las patas de delante.
+    M.pon(abollar(new SphereGeometry(0.5, 10, 6), 0.05, semilla + n).scale(largo * 2, 0.34, 0.27).translate(-0.04, 0.42, z), pelo);
+    M.pon(abollar(new SphereGeometry(0.5, 6, 4), 0.05, semilla + n + 3).scale(0.26, 0.24, 0.24).translate(0.17, 0.5, z), pelo, 1.04);
+    M.pon(new SphereGeometry(0.5, 6, 3).scale(0.42, 0.12, 0.22).translate(-0.06, 0.29, z), sombra, 0.95);
+    for (const [x, dz] of [[0.18, 0.07], [0.18, -0.07], [-0.24, 0.07], [-0.24, -0.07]] as const) {
+      M.pon(new CylinderGeometry(0.04, 0.032, 0.26, 5, 1, true).translate(x, 0.18, z + dz), sombra);
+      M.pon(new CylinderGeometry(0.034, 0.04, 0.05, 5, 1, true).translate(x, 0.025, z + dz), '#2B2320');
     }
-    // La cabeza, baja y hacia delante, con el hocico claro y los cuernos hacia los lados.
-    M.pon(new BoxGeometry(0.16, 0.15, 0.15).translate(0.3, 0.43, z), pelo, 1.03);
-    M.pon(new BoxGeometry(0.07, 0.08, 0.12).translate(0.39, 0.39, z), '#E9D8BE');
-    for (const s of [-1, 1]) M.pon(new ConeGeometry(0.03, cuerno, 5).rotateX((s * Math.PI) / 2.6).translate(0.29, 0.56, z + s * 0.12), '#F3EBDD');
-    M.pon(new BoxGeometry(0.1, 0.06, 0.1).translate(0.31, 0.51, z), '#F3EBDD');
-    M.pon(new BoxGeometry(0.05, 0.1, 0.03).rotateZ(0.4).translate(-0.29, 0.38, z), sombra, 0.9);
+    // El cuello, inclinado hacia la cabeza, grande y baja, con el hocico claro.
+    M.pon(new CylinderGeometry(0.08, 0.11, 0.2, 6, 1, true).rotateZ(-1.0).translate(0.3, 0.46, z), pelo);
+    M.pon(abollar(new SphereGeometry(0.5, 7, 5), 0.06, semilla + n + 7).scale(0.22, 0.17, 0.16).translate(0.42, 0.42, z), pelo, 1.05);
+    M.pon(new SphereGeometry(0.5, 6, 4).scale(0.11, 0.1, 0.13).translate(0.53, 0.38, z), '#E3CFAF');
+    for (const s2 of [-1, 1]) {
+      // Los cuernos, claros con la punta oscura, abiertos hacia los lados y hacia arriba.
+      M.pon(new ConeGeometry(0.03, cuerno, 6).translate(0, cuerno / 2, 0).rotateX(s2 * 1.05).translate(0.4, 0.5, z + s2 * 0.06), '#F1E6D2');
+      M.pon(new ConeGeometry(0.012, 0.05, 5).translate(0, 0.025, 0).rotateX(s2 * 0.7).translate(0.4, 0.5 + cuerno * 0.5, z + s2 * (0.06 + cuerno * 0.86)), '#3B2A20');
+      M.pon(new BoxGeometry(0.05, 0.03, 0.07).translate(0.38, 0.45, z + s2 * 0.1), sombra);
+    }
+    // El rabo, colgando, con su borla oscura.
+    M.pon(new CylinderGeometry(0.012, 0.015, 0.26, 5).rotateZ(-0.15).translate(-0.4, 0.34, z), pelo);
+    M.pon(new SphereGeometry(0.03, 4, 3).scale(1, 1.6, 1).translate(-0.42, 0.21, z), '#2B2320');
   }
   // El yugo, de un buey al otro, sobre el cuello, con su manta roja.
-  M.pon(new BoxGeometry(0.07, 0.07, 0.62).translate(0.22, 0.56, 0), '#4A3020');
-  M.pon(new BoxGeometry(0.12, 0.02, 0.5).translate(0.2, 0.6, 0), '#B3263A');
-  M.pon(new BoxGeometry(0.4, 0.03, 0.03).translate(-0.05, 0.4, 0), '#6A4426');
+  M.pon(new BoxGeometry(0.07, 0.07, 0.62).translate(0.27, 0.58, 0), '#4A3020');
+  M.pon(new BoxGeometry(0.12, 0.02, 0.5).translate(0.25, 0.62, 0), '#B3263A');
+  M.pon(new BoxGeometry(0.5, 0.03, 0.03).translate(-0.05, 0.4, 0), '#6A4426');
+  return M.fusionar();
+}
+
+/**
+ * La marquesina de la guagua (Tenerife, 2026-12-02; el probador: «no hay parada ni guagua»): techo
+ * verde, cristal detrás, un banco y, al lado, el poste con su disco de parada. De frente a la
+ * cámara (+z).
+ */
+export function parada(_semilla: number): BufferGeometry {
+  const M = new Montaje();
+  const verde = '#2E7D4F';
+  for (const x of [-0.42, 0.42]) M.pon(new BoxGeometry(0.05, 0.95, 0.05).translate(x, 0.475, -0.18), '#5A6470');
+  M.pon(new BoxGeometry(1.02, 0.06, 0.56).translate(0, 0.98, -0.02), verde);
+  M.pon(new BoxGeometry(1.04, 0.03, 0.58).translate(0, 1.02, -0.02), '#E9E4D8');
+  M.pon(new BoxGeometry(0.84, 0.62, 0.03).translate(0, 0.58, -0.2), '#A9D3DE', 0.95);
+  M.pon(new BoxGeometry(0.84, 0.05, 0.035).translate(0, 0.28, -0.2), '#5A6470');
+  // El banco, con sus patas.
+  M.pon(new BoxGeometry(0.7, 0.05, 0.16).translate(0, 0.3, -0.1), '#C9A26B');
+  for (const x of [-0.3, 0.3]) M.pon(new BoxGeometry(0.04, 0.28, 0.04).translate(x, 0.14, -0.1), '#5A6470');
+  // El poste de la parada, con el disco verde y blanco.
+  M.pon(new CylinderGeometry(0.025, 0.025, 1.25, 8).translate(0.58, 0.625, 0.12), '#5A6470');
+  M.pon(new CylinderGeometry(0.15, 0.15, 0.03, 18).rotateX(Math.PI / 2).translate(0.58, 1.25, 0.12), verde);
+  M.pon(new CylinderGeometry(0.1, 0.1, 0.035, 18).rotateX(Math.PI / 2).translate(0.58, 1.25, 0.125), '#F7F4EC');
+  M.pon(new BoxGeometry(0.1, 0.03, 0.04).translate(0.58, 1.25, 0.145), verde);
+  return M.fusionar();
+}
+
+/**
+ * La guagua (Tenerife, 2026-12-02): verde por abajo y crema por arriba, con la fila de ventanas,
+ * el parabrisas, el letrero de destino ámbar y cuatro ruedas. Mira hacia +x; ocupa unas tres casillas.
+ */
+export function guagua(semilla: number): BufferGeometry {
+  const M = new Montaje();
+  const verde = semilla % 2 ? '#2F8A4E' : '#33804A';
+  // Dos modelos: la larga, con el aire acondicionado detrás, y la corta, con él delante.
+  const L = semilla % 2 ? 2.4 : 2.6;
+  M.pon(new BoxGeometry(L, 0.34, 0.86).translate(0, 0.38, 0), verde);
+  M.pon(new BoxGeometry(L, 0.44, 0.84).translate(0, 0.77, 0), '#EFE8D6');
+  M.pon(new BoxGeometry(L - 0.4, 0.24, 0.87).translate(-0.12, 0.78, 0), '#2B3A4A');
+  for (let i = 0; i < 6; i++) M.pon(new BoxGeometry(0.05, 0.25, 0.875).translate(-L / 2 + 0.2 + i * (L - 0.6) / 5, 0.78, 0), '#EFE8D6');
+  M.pon(new BoxGeometry(L - 0.1, 0.05, 0.8).translate(0, 1.01, 0), '#F7F4EC');
+  M.pon(new BoxGeometry(0.6, 0.09, 0.5).translate(semilla % 2 ? 0.3 : -0.4, 1.07, 0), '#D9D3C6');
+  // Delante (+x): el parabrisas, el letrero de destino y los faros.
+  M.pon(new BoxGeometry(0.03, 0.36, 0.72).translate(L / 2 + 0.005, 0.74, 0), '#2B3A4A');
+  M.pon(new BoxGeometry(0.035, 0.08, 0.5).translate(L / 2 + 0.01, 0.94, 0), '#F2C94C');
+  for (const z of [-0.3, 0.3]) M.pon(new BoxGeometry(0.03, 0.06, 0.1).translate(L / 2 + 0.01, 0.34, z), '#FFF3C4');
+  M.pon(new BoxGeometry(0.03, 0.5, 0.2).translate(L / 2 - 0.25, 0.6, 0.435), '#2B3A4A');
+  for (const x of [-0.85, 0.85]) {
+    for (const z of [-0.43, 0.43]) M.pon(new CylinderGeometry(0.17, 0.17, 0.1, 12).rotateX(Math.PI / 2).translate(x, 0.17, z), '#22252A');
+  }
+  return M.fusionar();
+}
+
+/**
+ * Un pino lejano del pinar que cubre la tierra entre zonas (Tenerife): tronco y tres conos de pocas
+ * caras. Ligero, porque son cientos en una sola malla.
+ */
+export function pinoLejano(semilla: number): BufferGeometry {
+  const r = azar(semilla);
+  const M = new Montaje();
+  M.pon(new CylinderGeometry(0.06, 0.09, 0.7, 5).translate(0, 0.35, 0), '#6E4430');
+  const verdes = ['#2F5A36', '#3A6A40', '#28482E'];
+  for (let i = 0; i < 3; i++) {
+    const rad = 0.55 - i * 0.14;
+    M.pon(new ConeGeometry(rad, 0.75 - i * 0.08, 6).translate((r() - 0.5) * 0.06, 0.75 + i * 0.36, (r() - 0.5) * 0.06), verdes[(i + semilla) % 3]!, 0.92 + r() * 0.14);
+  }
+  return M.fusionar();
+}
+
+/**
+ * Una viña en espaldera (La Matanza, 2026-12-02): un tramo de fila de un metro, con su seto de hojas
+ * sobre los alambres, los postes y racimos colgando por delante. Las casillas seguidas hacen filas
+ * largas; en su hoyo de La Geria, desde la cámara parecían lechugas (probador).
+ */
+export function espaldera(semilla: number): BufferGeometry {
+  const r = azar(semilla);
+  const M = new Montaje();
+  for (const x of [-0.5, 0.5]) M.pon(new BoxGeometry(0.05, 0.7, 0.05).translate(x, 0.35, 0), '#7A5A3A');
+  M.pon(new BoxGeometry(1.0, 0.015, 0.015).translate(0, 0.62, 0), '#9A9A9A');
+  for (let i = 0; i < 3; i++) {
+    M.pon(rama(new Vector3(-0.33 + i * 0.33, 0, 0), new Vector3((r() - 0.5) * 0.2, 1, 0), 0.3, 0.035, 0.025, 4), COLORES.troncoLaurel);
+    const hojas = abollar(new SphereGeometry(0.5, 8, 6), 0.2, semilla * 3 + i).scale(0.44, 0.34, 0.26);
+    M.pon(hojas.translate(-0.33 + i * 0.33, 0.52 + r() * 0.05, 0), COLORES.verdeVid, 0.9 + r() * 0.15);
+  }
+  for (let i = 0; i < 3; i++) {
+    const x = -0.4 + i * 0.4 + (r() - 0.5) * 0.1;
+    for (const [dx, dy] of [[0, 0], [0.04, 0.04], [-0.04, 0.04], [0, 0.08]] as const) {
+      M.pon(new SphereGeometry(0.038, 4, 3).translate(x + dx, 0.36 + dy, 0.13), COLORES.uva);
+    }
+  }
   return M.fusionar();
 }
 
@@ -865,6 +963,10 @@ export const KIT = {
   cabra,
   carreta,
   yunta,
+  parada,
+  guagua,
+  pinoLejano,
+  espaldera,
   sello,
   almendro,
   roque,
@@ -908,6 +1010,10 @@ export const VARIANTES: Record<PiezaKit, number> = {
   cabra: 3,
   carreta: 2,
   yunta: 2,
+  parada: 1,
+  guagua: 2,
+  pinoLejano: 3,
+  espaldera: 2,
   sello: 1,
   almendro: 3,
   roque: 1,

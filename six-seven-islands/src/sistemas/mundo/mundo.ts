@@ -97,6 +97,9 @@ const ESCALA_RISCO: Partial<Record<PiezaKit, [number, number]>> = {
   tunera: [0.9, 1.2],
 };
 
+/** Las piezas de las rocas que no tapan a quien pasa por delante. */
+const BAJAS_RISCO: ReadonlySet<PiezaKit> = new Set(['roca', 'escoria']);
+
 function repartir(lista: Reparto, n: number): PiezaKit | null {
   let a = n % 100;
   for (const [pieza, peso] of lista) {
@@ -380,8 +383,17 @@ export class Mundo implements Subsistema {
         this.subirTapa(k, colocarKit('platanera', r, x + dx, y + dz, suelo, 0.9 + ((r >>> 4) & 7) * 0.04, giro));
       } else if (cm.c === 'Y') {
         this.subirTapa(k, colocarKit('drago', r, x, y, suelo, 1, giro));
+      } else if (cm.c === 'V' && zona.vid === 'espaldera') {
+        // En filas de este a oeste, sin giro: las casillas seguidas hacen una fila larga.
+        this.subirTapa(k, colocarKit('espaldera', r, x, y, suelo, 1, 0));
       } else if (cm.c === 'V') {
         this.subirTapa(k, colocarKit('vid', r, x, y, suelo, 1, (r % 3) * 0.2 - 0.2));
+      } else if (cm.c === 'Z') {
+        // La marquesina de la guagua, de frente a la cámara.
+        this.subirTapa(k, colocarKit('parada', r, x, y, suelo, 1, 0));
+      } else if (cm.c === '-' && r % 3 === 0) {
+        // En el cauce seco del barranco, algún canto grande o una tabaiba.
+        colocarKit(r & 64 ? 'tabaiba' : 'roca', r >>> 5, x + dx, y + dz, alturaCara(cm, undefined), 0.6, giro);
       } else if (cm.c === 'O') {
         this.subirTapa(k, colocarKit('sombrilla', r, x, y, suelo, 1, 0));
       } else if (cm.c === 't') {
@@ -426,9 +438,13 @@ export class Mundo implements Subsistema {
         // En las coladas, alguna escoria o roca suelta sobre las lajas.
         colocarKit(r & 64 ? 'escoria' : 'roca', r >>> 5, x + dx, y + dz, alturaCara(cm, undefined), 0.8, giro);
       } else if (cm.c === '#') {
-        const tipo = repartir(RISCO[zona.flora ?? 'seca'], r >>> 3);
+        let tipo = repartir(RISCO[zona.flora ?? 'seca'], r >>> 3);
         if (!tipo) continue;
-        const [min, max] = ESCALA_RISCO[tipo] ?? [1, 1];
+        // Con un camino justo al norte, solo piedras bajas: un cardón o un arbusto encima de la roca
+        // tapa a quien pasa por delante (en Radazul, en la salida de La Matanza; probador, 2026-12-02).
+        const orilla = TRANSITABLES.has(m.casillas.get(clave(x, y - 1))?.c ?? '');
+        if (orilla && !BAJAS_RISCO.has(tipo)) tipo = 'roca';
+        const [min, max] = orilla ? [0.6, 0.85] : (ESCALA_RISCO[tipo] ?? [1, 1]);
         const escala = min + (((r >>> 20) & 15) / 15) * (max - min);
         this.subirTapa(k, colocarKit(tipo, r >>> 5, x + dx, y + dz, alturaCara(cm, undefined), escala, giro));
       } else if (cm.c === '=') {
@@ -448,6 +464,19 @@ export class Mundo implements Subsistema {
       const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
       const cz = (Math.min(...ys) + Math.max(...ys)) / 2;
       colocarKit('barco', pseudo(grupo[0]), cx, cz, NIVEL_MAR - 0.05, 0.85, fondo > ancho ? Math.PI / 2 : 0);
+    }
+    // La guagua aparcada en cada grupo de `&` (junto a la parada), a lo largo del grupo, con el
+    // morro hacia el este o hacia el sur.
+    for (const grupo of gruposDe(m, '&')) {
+      const xs = grupo.map((k) => deClave(k)[0]);
+      const ys = grupo.map((k) => deClave(k)[1]);
+      const ancho = Math.max(...xs) - Math.min(...xs) + 1;
+      const fondo = Math.max(...ys) - Math.min(...ys) + 1;
+      const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+      const cz = (Math.min(...ys) + Math.max(...ys)) / 2;
+      const suelo = alturaSuelo(m.casillas.get(grupo[0])!.h);
+      for (const k of grupo) this.subirTapa(k, suelo + 1.1);
+      colocarKit('guagua', pseudo(grupo[0]), cx, cz, suelo, 1, fondo > ancho ? -Math.PI / 2 : 0);
     }
     for (const grupo of gruposDe(m, 'Q')) {
       const xs = grupo.map((k) => deClave(k)[0]);
@@ -506,6 +535,7 @@ export class Mundo implements Subsistema {
       for (const v of volcanes) v.dispose();
       if (g) this.anadir(new Mesh(g, this.materialColores));
     }
+    if (m.isla.bosque) this.colocarBosque(cumbre, cercaDeZona);
     // Algunas nubes sobre el mar del norte. Solo allí: con la cámara mirando al norte, una nube
     // a 10 de altura tapa lo que hay unas 8 casillas al norte de ella (tapaban la zona inicial).
     for (let i = 0; i < 8; i++) {
@@ -513,6 +543,39 @@ export class Mundo implements Subsistema {
       colocarKit('nube', r, -12 + (r % (m.ancho + 24)), -6 - ((r >>> 9) % 10), 9 + (r % 4), 2.3 + (r % 3) * 0.4, 0, TROZO_GRANDE);
     }
     for (const g of grupos.values()) this.instanciar(this.pieza(g.nombre), this.materialColores, g.matrices);
+  }
+
+  /**
+   * El pinar sobre la tierra de la silueta (Tenerife): un pino cada tres casillas más o menos, lejos
+   * de las zonas para no tapar sus caminos (al sur de una zona, un pino tapa las filas de detrás:
+   * ahí, más lejos todavía). Todo en una malla, de pinos de pocas caras: son cientos.
+   */
+  private colocarBosque(cumbre: Map<number, number>, cercaDeZona: (x: number, y: number, radio: number) => boolean): void {
+    const m = this.partida.mundo;
+    const pinos: BufferGeometry[] = [];
+    const q = new Quaternion();
+    const eje = new Vector3(0, 1, 0);
+    const zonaAlNorte = (x: number, y: number): boolean => {
+      for (let dy = 1; dy <= 3; dy++) for (let dx = -2; dx <= 2; dx++) if (m.casillas.has(clave(x + dx, y - dy))) return true;
+      return false;
+    };
+    for (const [k, h] of cumbre) {
+      const [x, y] = deClave(k);
+      if (x % 3 !== 0 || y % 3 !== 0) continue;
+      const r = pseudo(k);
+      if (r % 5 === 0) continue;
+      const px = x + (((r >>> 4) % 5) - 2) * 0.35;
+      const py = y + (((r >>> 7) % 5) - 2) * 0.35;
+      if (cercaDeZona(Math.round(px), Math.round(py), 1) || zonaAlNorte(Math.round(px), Math.round(py))) continue;
+      const escala = 0.9 + ((r >>> 10) % 5) * 0.12;
+      q.setFromAxisAngle(eje, (r % 6) * (Math.PI / 3));
+      const mt = new Matrix4().compose(new Vector3(px, alturaSuelo(h), py), q, new Vector3(escala, escala, escala));
+      pinos.push(this.pieza(`pinoLejano_${r % VARIANTES.pinoLejano}`).clone().applyMatrix4(mt));
+    }
+    if (!pinos.length) return;
+    const g = mergeGeometries(pinos, false);
+    for (const p of pinos) p.dispose();
+    if (g) this.anadir(new Mesh(g, this.materialColores));
   }
 
   /** Abre los pasos cumplidos y quita los objetos recogidos. Solo trabaja cuando algo cambia. */

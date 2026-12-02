@@ -4,7 +4,7 @@
 // por vértice, para dibujarlas con un solo material. Funciones puras y deterministas: la misma
 // semilla da siempre la misma pieza.
 
-import { BoxGeometry, BufferAttribute, BufferGeometry, ConeGeometry, CylinderGeometry, RingGeometry, SphereGeometry } from 'three/webgpu';
+import { BoxGeometry, BufferAttribute, BufferGeometry, ConeGeometry, CylinderGeometry, RingGeometry, SphereGeometry, TorusGeometry } from 'three/webgpu';
 import { COLORES } from '../../arte/paleta';
 import { Montaje, abollar, azar, elegir, triangulo } from '../../arte/montaje';
 
@@ -160,7 +160,7 @@ export function casaCanaria(op: OpcionesCasa): BufferGeometry {
   if (uso === 'gimnasio') {
     // Letrero sobre la puerta, con un disco blanco, del color de su tipo (Roca o Luz).
     const y = 0.12 + alPuerta + 0.1;
-    M.caja(0.8, 0.28, 0.06, px, y, frente + 0.03, op.emblema === 'volcan' ? COLORES.rocaGimnasio : COLORES.amarilloLuz);
+    M.caja(0.8, 0.28, 0.06, px, y, frente + 0.03, op.emblema === 'volcan' ? COLORES.rocaGimnasio : op.emblema === 'ola' ? AZUL_OLA : COLORES.amarilloLuz);
     M.pon(new CylinderGeometry(0.09, 0.09, 0.03, 12).rotateX(Math.PI / 2).translate(px, y + 0.14, frente + 0.07), COLORES.crema);
   }
   if (uso === 'refugio') {
@@ -306,6 +306,18 @@ export function casaCanaria(op: OpcionesCasa): BufferGeometry {
           M.pon(new BoxGeometry(0.24, 0.03, 0.07).rotateY(-pendiente).translate(x, y + 0.02, fila + 0.2 + Math.sin(i * (Math.PI / 2)) * 0.07), '#F3EBDD');
         }
       }
+      // Y una ola de verdad sobre el pretil de delante, de frente a la cámara, que rompe con su
+      // espuma: pintadas, las olas apenas asomaban y desde la calle era una casa de balcones más
+      // (probador, 2026-12-02). Como el torreón del molino del gimnasio de Aire.
+      const e = 1.5;
+      const zOla = frente - 0.45;
+      M.pon(new BoxGeometry(1.5 * e, 0.12, 0.5).translate(0, y + 0.06, zOla), AZUL_OLA, 0.85);
+      M.pon(new TorusGeometry(0.42 * e, 0.14 * e, 8, 20, Math.PI * 1.3).rotateZ(-0.35).translate(0.1 * e, y + 0.12 + 0.42 * e, zOla), AZUL_OLA);
+      M.pon(new TorusGeometry(0.42 * e, 0.07 * e, 6, 14, Math.PI * 0.45).rotateZ(Math.PI * 0.6).translate(0.1 * e, y + 0.12 + 0.42 * e, zOla + 0.08 * e), '#7FC4E8');
+      for (let i = 0; i < 5; i++) {
+        const a = Math.PI * (0.95 - i * 0.12);
+        M.pon(new SphereGeometry(0.07 * e + (i % 2) * 0.02, 7, 5).translate(0.1 * e + Math.cos(a - 0.35) * 0.46 * e, y + 0.12 + 0.42 * e + Math.sin(a - 0.35) * 0.46 * e, zOla + 0.05), '#F7F4EC');
+      }
     } else if (uso === 'gimnasio') {
       // Un sol pintado en la azotea: el gimnasio de tipo Luz se reconoce desde arriba.
       M.pon(new CylinderGeometry(0.75, 0.75, 0.03, 20).translate(0, H + 0.135, 0.2), COLORES.solPintado);
@@ -364,6 +376,9 @@ function piezasEmblema(cual: 'corazon' | 'cesta', s: number): BufferGeometry[] {
     new RingGeometry(0.43 * s, 0.53 * s, 18, 1, 0, Math.PI).rotateX(-Math.PI / 2).translate(0, 0.003, -0.02 * s),
   ];
 }
+
+/** El azul de mar del gimnasio de Agua. */
+const AZUL_OLA = '#1F6FA6';
 
 /** Un letrero redondo de cara a la calle, con el emblema en blanco. */
 function letreroRedondo(M: Montaje, x: number, y: number, z: number, radio: number, color: string, cual: 'corazon' | 'cesta'): void {

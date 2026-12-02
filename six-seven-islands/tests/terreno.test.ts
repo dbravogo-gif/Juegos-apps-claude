@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { Color } from 'three/webgpu';
 import { clave, construirMundo, type Casilla } from '../src/core/mundo';
 import { ISLA_1 } from '../src/data/isla1';
+import { ISLAS } from '../src/data/islas';
 import { alturaCara, colorDeCasilla, manchas } from '../src/sistemas/mundo/terreno';
 import { NIVEL_MAR } from '../src/arte/escala';
 
@@ -65,5 +66,18 @@ describe('terreno de Lanzarote', () => {
     expect(min).toBeGreaterThanOrEqual(0);
     expect(max).toBeLessThan(1);
     expect(max - min).toBeGreaterThan(0.5);
+  });
+});
+
+describe('terreno de todas las islas', () => {
+  it('nada de tierra queda bajo el mar, que va a altura 0 bajo toda la isla y lo taparía (el cauce de La Matanza salía azul)', () => {
+    const AGUA = new Set(['~', 'B']);
+    for (const datos of Object.values(ISLAS)) {
+      const mundo = construirMundo(datos.def);
+      for (const [k, cm] of mundo.casillas) {
+        if (AGUA.has(cm.c)) continue;
+        expect(alturaCara(cm, undefined), `${datos.def.id} ${cm.zona} ${cm.c} ${k}`).toBeGreaterThan(NIVEL_MAR + 0.05);
+      }
+    }
   });
 });
