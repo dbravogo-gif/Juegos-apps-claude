@@ -151,9 +151,13 @@ Lista viva (2026-11-13). Lo de arriba son decisiones; esto es trabajo suyo:
   **dónde se encuentra** (hoy, solo en la Caja de criaturas del modo desarrollador).
 - **Pasar los nombres de Pok50 a Pok54** cuando los tenga (autor, 2026-11-29: «ya te pasaré el
   nombre»).
-- **Probar Tenerife, fase 1** (2026-11-30), puntuando de 1 a 5: el barco de Agaete tras el
-  terrero, Santa Cruz, La Laguna y el monte de Anaga hasta la playa de Benijo. Con el modo
-  desarrollador se puede ir directo.
+- **Probar Tenerife** (2026-11-30; el autor lo probará todo junto), puntuando de 1 a 5. Con el modo
+  desarrollador, «Viajar a otra isla» → Tenerife.
+  - Fase 1: el barco de Agaete tras el terrero, Santa Cruz, La Laguna y el monte de Anaga hasta la
+    playa de Benijo.
+  - Fase 2a (2026-12-02): la carretera del oeste al Puerto de la Cruz (plataneras, playa negra,
+    plaza del Charco), y los cortes de La Matanza y Tegueste. Para pasarlos, hace falta vencer al
+    gimnasio de Agua (llega en el paso 2b) o, en el modo desarrollador, «Viajar a una zona».
 - **Pintar los cuatro fondos de Tenerife** (`src/assets/fondos/LEEME.md`): laurisilva, medianías,
   costa y Las Cañadas. Se suben a `six-seven-islands/fondos/` como «Fondos Combate <paisaje>».
 - **Repintar fondos** (autor, 2026-11-29: «ya te haré los fondos de nuevo, recuérdamelo de vez en

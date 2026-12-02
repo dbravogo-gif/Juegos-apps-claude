@@ -156,7 +156,8 @@ export const GRAN_CANARIA: DatosIsla = {
 
 /**
  * Tenerife (ISLA-4.md). Fase 1: Santa Cruz, la llegada en barco desde Agaete, La Laguna y los montes
- * de Anaga. El gimnasio de Agua, en el Puerto de la Cruz, llega en la fase 2.
+ * de Anaga. Fase 2: el Puerto de la Cruz (el gimnasio de Agua abre con la regata), La Matanza y
+ * Tegueste.
  */
 export const TENERIFE: DatosIsla = {
   numero: 4,
@@ -169,15 +170,17 @@ export const TENERIFE: DatosIsla = {
   guion: GUION_ISLA4,
   objetivos: [
     { hasta: 'vencido:guarda-anaga', texto: 'Sube a La Laguna y cruza los montes de Anaga hasta la playa de Benijo' },
-    { hasta: 'gimnasio4-vencido', texto: 'La carretera de La Laguna al Puerto de la Cruz está en obras: abrirá pronto' },
+    { hasta: 'gimnasio4-vencido', texto: 'Ve por la carretera del oeste al Puerto de la Cruz: el gimnasio de Agua abre pronto' },
+    { hasta: 'vencido:mago-tegueste', texto: 'Sube por La Matanza hasta la romería de Tegueste' },
+    { hasta: 'guagua-sur', texto: 'Vuelve a Santa Cruz: la guagua 111 al sur saldrá pronto' },
   ],
-  curanderos: { 'enfermera-santacruz': 'refugio-santacruz', 'enfermera-laguna': 'refugio-laguna' },
-  tenderos: new Set(['tendero-santacruz', 'tendero-laguna']),
+  curanderos: { 'enfermera-santacruz': 'refugio-santacruz', 'enfermera-laguna': 'refugio-laguna', 'enfermera-puerto': 'refugio-puerto' },
+  tenderos: new Set(['tendero-santacruz', 'tendero-laguna', 'tendero-puerto']),
   refugio: 'refugio-santacruz',
   llegada: { zona: 'santacruz', x: 29, y: 11 },
   // Sin fondos propios todavía (los pintará el autor: laurisilva, medianías, costa y Las Cañadas):
   // mientras, los de Gran Canaria que más se parecen.
-  fondos: { santacruz: 'gc-ciudad', laguna: 'gc-ciudad', anaga: 'gc-pinar' },
+  fondos: { santacruz: 'gc-ciudad', laguna: 'gc-ciudad', anaga: 'gc-pinar', puerto: 'gc-isleta', matanza: 'gc-cumbres', tegueste: 'gc-cumbres' },
 };
 
 /** Las islas por su número, de este a oeste. */

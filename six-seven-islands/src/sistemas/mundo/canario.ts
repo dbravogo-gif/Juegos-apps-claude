@@ -22,7 +22,7 @@ export interface OpcionesCasa {
   /** Las de balcones, blancas, de azotea y sin cantería en las esquinas (la capital de Lanzarote). */
   blanca?: boolean;
   /** Lo que lleva pintado en la azotea el gimnasio: el sol (Luz) o un volcán (Roca). */
-  emblema?: 'sol' | 'volcan' | 'molino' | 'rayo' | 'terrero';
+  emblema?: 'sol' | 'volcan' | 'molino' | 'rayo' | 'terrero' | 'ola';
   uso?: UsoCasa;
   /** Ancho de la fachada y fondo del solar, en casillas. La fachada mira al sur (+z). */
   ancho: number;
@@ -294,6 +294,18 @@ export function casaCanaria(op: OpcionesCasa): BufferGeometry {
       M.pon(new CylinderGeometry(0.78, 0.78, 0.035, 26).translate(0, y + 0.004, 0.2), '#DCC291');
       M.pon(new CylinderGeometry(0.12, 0.12, 0.04, 12).translate(-0.22, y + 0.008, 0.2), '#9F1239');
       M.pon(new CylinderGeometry(0.12, 0.12, 0.04, 12).translate(0.22, y + 0.008, 0.2), '#9F1239');
+    } else if (uso === 'gimnasio' && op.emblema === 'ola') {
+      // Tres olas blancas sobre un disco azul de mar: el gimnasio de Agua (Tenerife). Cada ola, un
+      // zigzag de tablillas que sube y baja como una sinusoide.
+      const y = H + 0.135;
+      M.pon(new CylinderGeometry(0.92, 0.92, 0.03, 26).translate(0, y, 0.2), '#1F6FA6');
+      for (const fila of [-0.32, 0.02, 0.36]) {
+        for (let i = 0; i < 6; i++) {
+          const x = -0.55 + i * 0.22;
+          const pendiente = Math.cos((i + 0.5) * (Math.PI / 2)) * 0.6;
+          M.pon(new BoxGeometry(0.24, 0.03, 0.07).rotateY(-pendiente).translate(x, y + 0.02, fila + 0.2 + Math.sin(i * (Math.PI / 2)) * 0.07), '#F3EBDD');
+        }
+      }
     } else if (uso === 'gimnasio') {
       // Un sol pintado en la azotea: el gimnasio de tipo Luz se reconoce desde arriba.
       M.pon(new CylinderGeometry(0.75, 0.75, 0.03, 20).translate(0, H + 0.135, 0.2), COLORES.solPintado);

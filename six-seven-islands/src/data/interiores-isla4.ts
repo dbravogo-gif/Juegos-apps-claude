@@ -21,6 +21,18 @@ const SALAS: Record<string, DefSala> = {
   'casa-laguna-4': { nombre: 'Casa de La Laguna', juguetes: true, gente: vive('nino-laguna', 'Cuando sea mayor, voy a cruzar todas las islas con mis criaturas. ¡Como tú!') },
   'casa-cueva-chinamada-1': { nombre: 'Casa cueva de Chinamada', gente: vive('vecino-chinamada-1', 'Hasta hace poco, aquí no llegaba ni la carretera. Lo subíamos todo a lomos de burro.') },
   'casa-cueva-chinamada-2': { nombre: 'Casa cueva de Chinamada', gente: vive('vecina-chinamada-2', 'En la laurisilva vive una criatura que solo sale con niebla. Mi abuelo decía que la vio una vez.') },
+  // Fase 2: el Puerto de la Cruz, La Matanza (sus guachinches, por dentro como el bar) y Tegueste.
+  'refugio-puerto': { nombre: 'Refugio del Puerto', gente: vive('enfermera-puerto') },
+  'tienda-puerto': { nombre: 'Tienda del Puerto', gente: vive('tendero-puerto') },
+  'casa-puerto-1': { nombre: 'Casa del Puerto', gente: vive('vecino-puerto-1', 'Mi abuelo cargaba plátanos en el muelle. Los barcos iban hasta Inglaterra.') },
+  'casa-puerto-2': { nombre: 'Casa del Puerto', gente: vive('vecina-puerto-2', 'El líder del gimnasio entrena en las piscinas desde que era un chiquillo.') },
+  'casa-puerto-3': { nombre: 'Casa del Puerto', juguetes: true, gente: vive('nino-puerto', '¡Yo de mayor quiero ganar la regata del gimnasio! Ahora solo gano a mi primo.') },
+  'casa-puerto-4': { nombre: 'Casa del Puerto', gente: vive('vecino-puerto-4', 'Cuando hay mar de fondo, las olas saltan por encima del paseo. ¡Ni se te ocurra acercarte!') },
+  'guachinche-matanza-1': { nombre: 'Guachinche de la Parra', tipo: 'bar', gente: vive('guachinchera-1', 'Hoy hay carne fiesta, papas y vino de la casa. Aquí se come lo que hay, y lo que hay está buenísimo.') },
+  'guachinche-matanza-2': { nombre: 'Guachinche del Lagar', tipo: 'bar', gente: vive('guachinchero-2', 'Este guachinche solo abre mientras dura el vino de la cosecha. Cuando se acaba, cerramos hasta el año que viene.') },
+  'casa-matanza': { nombre: 'Casa de La Matanza', gente: vive('vecina-matanza-1', 'Desde el bancal de arriba se ve el mar y, detrás, el Teide. No hay vista igual en toda la isla.') },
+  'casa-tegueste-1': { nombre: 'Casa de Tegueste', gente: vive('vecina-tegueste-1', 'Llevo toda la semana adornando la carreta con flores de papel. ¡Este año ganamos seguro!') },
+  'casa-tegueste-2': { nombre: 'Casa de Tegueste', gente: vive('vecino-tegueste-2', 'Mis bueyes son los más tranquilos de la romería. Ni los voladores los asustan.') },
 };
 
 export const INTERIORES_ISLA4: readonly DefInterior[] = generarInteriores(ISLA_4, PUERTAS_ISLA4, SALAS);

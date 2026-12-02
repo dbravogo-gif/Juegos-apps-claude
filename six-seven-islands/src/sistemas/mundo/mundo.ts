@@ -107,7 +107,7 @@ function repartir(lista: Reparto, n: number): PiezaKit | null {
 }
 
 /** El emblema pintado en la azotea de cada gimnasio, por su tipo. */
-const EMBLEMA: Readonly<Record<string, OpcionesCasa['emblema']>> = { roca: 'volcan', aire: 'molino', electrico: 'rayo', lucha: 'terrero' };
+const EMBLEMA: Readonly<Record<string, OpcionesCasa['emblema']>> = { roca: 'volcan', aire: 'molino', electrico: 'rayo', lucha: 'terrero', agua: 'ola' };
 
 /** Las opciones de casa de una zona: rural de teja por defecto y de balcones en la capital. */
 function estiloDe(z: DefZona): Pick<OpcionesCasa, 'estilo' | 'blanca'> {

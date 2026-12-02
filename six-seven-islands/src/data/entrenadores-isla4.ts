@@ -1,5 +1,6 @@
 // Los entrenadores de la isla 4, Tenerife (PROVISIONAL): justo por encima de los líderes de Gran
-// Canaria, del 28 al 31 en la fase 1, con las criaturas que ya hay. Se suben al llegar las de la isla.
+// Canaria, del 28 al 31 en la fase 1; del 31 al 33 en el Puerto, antes del gimnasio de Agua, y del 35
+// al 38 en La Matanza y Tegueste, después. Con las criaturas que ya hay hasta que lleguen las de la isla.
 
 import type { DefEntrenador } from './entrenadores-isla1';
 
@@ -48,5 +49,57 @@ export const ENTRENADORES_ISLA4: Readonly<Record<string, DefEntrenador>> = {
     equipo: [{ especie: 'c017-2', nivel: 30 }, { especie: 'c007-2', nivel: 31 }, { especie: 'c004-3', nivel: 31 }],
     premio: 1200,
     tras: 'Respetas el monte: puedes bajar a la playa. Desde allí, los roques parecen guardianes.',
+  },
+  // Fase 2: el Puerto de la Cruz, antes del gimnasio de Agua.
+  'surfista-jardin': {
+    equipo: [{ especie: 'c035-2', nivel: 32 }, { especie: 'c041-2', nivel: 32 }],
+    premio: 1240,
+    tras: 'Me has revolcado como una ola de las grandes. ¡Qué gozada!',
+  },
+  'pescador-muelle': {
+    equipo: [{ especie: 'c051-2', nivel: 32 }, { especie: 'c018-2', nivel: 33 }],
+    premio: 1280,
+    tras: 'El líder del gimnasio era pescador como yo. Dicen que nadie le gana en el agua.',
+  },
+  'paseante-charco': {
+    equipo: [{ especie: 'c044-2', nivel: 31 }, { especie: 'c054-2', nivel: 32 }],
+    premio: 1220,
+    tras: 'Siéntate un rato en la plaza, anda. Con lo que has luchado, te lo mereces.',
+  },
+  // Después del gimnasio: La Matanza y la romería de Tegueste.
+  'vendimiadora-matanza': {
+    equipo: [{ especie: 'c054-2', nivel: 35 }, { especie: 'c007-3', nivel: 35 }],
+    premio: 1400,
+    tras: 'Vuelvo a las uvas. Si bajas a los guachinches, di que vas de mi parte.',
+  },
+  'bodeguero-matanza': {
+    equipo: [{ especie: 'c017-3', nivel: 35 }, { especie: 'c038-2', nivel: 36 }],
+    premio: 1440,
+    tras: 'Tienes buena mano. Para el vino no sé, pero para luchar, sí.',
+  },
+  'cantador-matanza': {
+    equipo: [{ especie: 'c009-3', nivel: 35 }, { especie: 'c031-2', nivel: 36 }],
+    premio: 1440,
+    tras: 'Te voy a sacar una copla: la del forastero que ganó en La Matanza.',
+  },
+  'cazador-matanza': {
+    equipo: [{ especie: 'c034-2', nivel: 36 }, { especie: 'c004-3', nivel: 36 }],
+    premio: 1480,
+    tras: 'Sube, sube. Arriba, en la vega, ya se oyen los tambores de la romería.',
+  },
+  'romera-tegueste': {
+    equipo: [{ especie: 'c062-2', nivel: 36 }, { especie: 'c043-2', nivel: 36 }],
+    premio: 1500,
+    tras: 'Mi abuela habría ganado. ¡Pero no se lo digas, que se enfada!',
+  },
+  'tocador-tegueste': {
+    equipo: [{ especie: 'c011-3', nivel: 36 }, { especie: 'c067-2', nivel: 37 }],
+    premio: 1520,
+    tras: 'Se me ha desafinado el timple de tanto combate. Ahora te toco una de victoria.',
+  },
+  'mago-tegueste': {
+    equipo: [{ especie: 'c012-3', nivel: 37 }, { especie: 'c007-3', nivel: 37 }, { especie: 'c037-2', nivel: 38 }],
+    premio: 1900,
+    tras: '¡Eres de los nuestros! Ven a la romería y come lo que quieras. Luego, baja a Santa Cruz: dicen que la guagua del sur vuelve a salir pronto.',
   },
 };

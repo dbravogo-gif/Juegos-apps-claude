@@ -1,5 +1,5 @@
 // Qué criaturas salen en cada zona de la isla 4, Tenerife (PROVISIONAL): las que ya tienen modelo, a
-// los niveles de la llegada (26 a 30; ISLA-4.md), hasta que lleguen las de la isla
+// los niveles de la isla (26 a 35; ISLA-4.md), hasta que lleguen las de la isla
 // (PLAN-CRIATURAS.md). Ninguna sale evolucionada antes de tiempo.
 
 import type { TablaEncuentros } from '../core/encuentros';
@@ -19,5 +19,27 @@ export const ENCUENTROS_ISLA4: TablaEncuentros = {
     { especie: 'c017-2', nivel: [27, 30], peso: 20 },
     { especie: 'c061-2', nivel: [27, 30], peso: 20 },
     { especie: 'c032-2', nivel: [28, 30], peso: 15 },
+  ],
+  // Fase 2. La finca de plataneras del Puerto: lo que vive junto al mar.
+  puerto: [
+    { especie: 'c041-2', nivel: [30, 32], peso: 30 },
+    { especie: 'c035-2', nivel: [30, 32], peso: 25 },
+    { especie: 'c044-2', nivel: [30, 32], peso: 25 },
+    { especie: 'c052-2', nivel: [31, 32], peso: 20 },
+  ],
+  // Los bancales de viña de La Matanza.
+  matanza: [
+    { especie: 'c007-3', nivel: [32, 34], peso: 20 },
+    { especie: 'c017-3', nivel: [32, 34], peso: 20 },
+    { especie: 'c009-3', nivel: [32, 34], peso: 20 },
+    { especie: 'c054-2', nivel: [32, 34], peso: 20 },
+    { especie: 'c029-2', nivel: [32, 34], peso: 20 },
+  ],
+  // Las huertas de Tegueste.
+  tegueste: [
+    { especie: 'c038-2', nivel: [33, 35], peso: 25 },
+    { especie: 'c011-3', nivel: [33, 35], peso: 25 },
+    { especie: 'c034-2', nivel: [33, 35], peso: 25 },
+    { especie: 'c062-2', nivel: [33, 35], peso: 25 },
   ],
 };

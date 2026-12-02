@@ -1,11 +1,12 @@
 # Estado de Six-seven islands
 
-Actualizado: 2026-11-30. Solo el presente; el historial está en git. Máximo 40 líneas.
+Actualizado: 2026-12-02. Solo el presente; el historial está en git. Máximo 40 líneas.
 
 ## Fase actual
 
-**Tenerife, fase 1 hecha (2026-11-30, `ISLA-4.md`):** el barco de Agaete, Santa Cruz, La Laguna y
-el monte de Anaga. Siguiente, la fase 2: Puerto de la Cruz con el gimnasio de Agua (regata).
+**Tenerife (`ISLA-4.md`):** fase 1 hecha (2026-11-30: barco, Santa Cruz, La Laguna y Anaga) y, de
+la fase 2, las zonas (2026-12-02: Puerto de la Cruz, La Matanza y Tegueste). Siguiente: la regata
+por rumbo (elegida por el autor) y el gimnasio de Agua.
 
 Gran Canaria (`ISLA-3.md`), hecha entera. Revisión de todo el juego con las skills (`REVISION.md`)
 y el simulador de partida (`npm run equilibrio`, `EQUILIBRIO.md`). Decisiones D1 a D8 y T1 a T3 del

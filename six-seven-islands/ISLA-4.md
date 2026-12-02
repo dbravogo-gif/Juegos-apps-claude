@@ -131,5 +131,22 @@ guion, entrenadores y salvajes (`*-isla4.ts`) y `tests/isla4.test.ts`.
 - **Fondos:** los de Gran Canaria que más se parecen (`gc-ciudad` y `gc-pinar`) hasta que el autor
   pinte los cuatro de Tenerife.
 
-**Siguiente: la fase 2** (Puerto de la Cruz con el gimnasio de Agua y su regata, La Matanza y la
-romería de Tegueste). Antes, proponerle al autor el manejo de la regata.
+**Fase 2, en tres pasos.** El autor eligió el manejo de la regata el 2026-12-02: **rumbo**. El
+barquillo avanza solo y se lleva con ← y → entre rocas, boyas y remolinos; chocar frena y las olas
+buenas empujan.
+- **2a, hecho (2026-12-02):** las zonas.
+  - **Puerto de la Cruz:** se llega desde La Laguna, por el oeste, entre plataneras. Tiene la playa
+    Jardín de arena negra, las piscinas naturales, el muelle, la plaza del Charco, el refugio y la
+    tienda, y el gimnasio con olas en la azotea, cerrado hasta la regata.
+  - **La Matanza:** bancales de viña con muros de piedra, dos guachinches (por dentro, como el bar)
+    y un barranco que obliga a bajar por el oeste y subir por el este. La hierba corta la bajada y
+    la subida.
+  - **Tegueste:** la calle de la romería, la plaza de la iglesia, huertas y el mago que organiza la
+    fiesta, el último entrenador de la rama.
+  - **El orden:** La Laguna → Puerto (gimnasio) → La Matanza → vega de La Laguna, y Tegueste al
+    norte de La Laguna. La Matanza y Tegueste están cortadas (vendimiador, obreros y romeros)
+    hasta `gimnasio4-vencido`.
+  - **Niveles:** salvajes del 30 al 35 y entrenadores del 31 al 33 antes del gimnasio y del 35 al
+    38 después.
+- **2b:** la regata y el gimnasio de Agua, con su líder (36 a 38).
+- **2c:** las carretas y los bueyes de la romería, piezas nuevas por código.
