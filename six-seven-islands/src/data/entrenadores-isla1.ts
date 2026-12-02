@@ -82,6 +82,8 @@ const OFICIO: Readonly<Record<string, string>> = {
   // Buzanada (Tenerife).
   agricultor: 'Agricultor',
   cabrera: 'Cabrera',
+  // Los Cristianos (Tenerife).
+  turista: 'Turista',
   soldado: 'Soldado de {rama}',
   // Tu amigo habla con el nombre que le pusiste.
   amigo: '{amigo}',

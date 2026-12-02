@@ -41,6 +41,11 @@ const SALAS: Record<string, DefSala> = {
   'refugio-buzanada': { nombre: 'Refugio de Buzanada', gente: vive('enfermera-buzanada') },
   'tienda-buzanada': { nombre: 'Tienda de Buzanada', gente: vive('tendero-buzanada') },
   'casa-buzanada': { nombre: 'Casa de Buzanada', gente: vive('vecino-buzanada', 'Mi familia lleva aquí desde que esto eran solo huertas y cabras. Bueno… sigue siendo casi eso.') },
+  'refugio-cristianos': { nombre: 'Refugio de Los Cristianos', gente: vive('enfermera-cristianos') },
+  'tienda-cristianos': { nombre: 'Tienda de Los Cristianos', gente: vive('tendero-cristianos') },
+  'casa-cristianos-1': { nombre: 'Casa de Los Cristianos', gente: vive('vecina-cristianos-1', 'Antes esto era un pueblo de pescadores. Ahora viene gente de todo el mundo, pero el barco a La Gomera sigue saliendo de aquí.') },
+  'casa-cristianos-2': { nombre: 'Casa de Los Cristianos', juguetes: true, gente: vive('nino-cristianos', '¡Mi padre sube al Teide en invierno a ver la nieve! Yo todavía no he ido.') },
+  'casa-cristianos-3': { nombre: 'Casa de Los Cristianos', gente: vive('vecino-cristianos-3', 'Desde la azotea, por la noche, se ven más estrellas que en ningún sitio. Por eso hay telescopios en lo alto del Teide.') },
   'casa-abades-1': { nombre: 'Casa de Abades', gente: vive('vecino-abades-1', 'Mi abuelo trabajó en las obras del sanatorio. Decía que era el edificio más grande que había visto, y que daba pena verlo vacío.') },
 };
 

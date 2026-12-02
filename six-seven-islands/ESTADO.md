@@ -5,7 +5,8 @@ Actualizado: 2026-12-02. Solo el presente; el historial está en git. Máximo 40
 ## Fase actual
 
 **Tenerife (`ISLA-4.md`):** fases 1 y 2 hechas, con el gimnasio de Agua y sus regatas por rumbo;
-y la fase 3: la guagua 111, Radazul con buceo, Abades y Buzanada (2026-12-02). Siguiente: fase 4.
+la 3 (guagua 111, Radazul con buceo, Abades y Buzanada) y Los Cristianos (2026-12-02). Siguiente:
+Los Gigantes y la subida al Teide.
 
 Gran Canaria (`ISLA-3.md`), hecha entera. Revisión de todo el juego con las skills (`REVISION.md`)
 y el simulador de partida (`npm run equilibrio`, `EQUILIBRIO.md`). Decisiones D1 a D8 y T1 a T3 del

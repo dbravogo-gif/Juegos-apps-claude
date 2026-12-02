@@ -72,7 +72,7 @@ export const RECORRIDOS: readonly Recorrido[] = [
     ],
     jefes: ['aprendiz-electrico-3', 'comandante-nublo', 'lider-lucha'],
   },
-  // Tenerife (ISLA-4.md), fases 1 a 3, con el gimnasio de Agua (las regatas se dan por ganadas).
+  // Tenerife (ISLA-4.md), fases 1 a 4, con el gimnasio de Agua (las regatas se dan por ganadas).
   {
     isla: 4,
     tramos: [
@@ -86,6 +86,7 @@ export const RECORRIDOS: readonly Recorrido[] = [
       { zona: 'radazul', entrenadores: [o('regatista-radazul'), o('pescadora-escollera'), o('buceador-radazul'), o('instructora-radazul')] },
       { zona: 'abades', entrenadores: [o('cofrade-abades-1'), o('cofrade-abades-2'), o('estudiosa-abades'), o('pescador-abades'), o('guardesa-abades')] },
       { zona: 'buzanada', entrenadores: [o('agricultor-buzanada'), o('cabrera-buzanada'), o('pastor-buzanada')] },
+      { zona: 'cristianos', entrenadores: [o('surfista-cristianos'), o('turista-cristianos'), o('pescadora-cristianos')] },
     ],
     jefes: ['lider-agua'],
   },

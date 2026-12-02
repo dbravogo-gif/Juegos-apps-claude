@@ -150,9 +150,10 @@ export const GUION_ISLA4: Guion = {
   ],
   'conductor-buzanada': [
     {
+      sin: 'vencido:pastor-buzanada',
       dialogo: {
         lineas: [
-          { quien: 'Conductor', texto: 'Parada de Buzanada. La guagua a Los Cristianos sale cuando abran el puerto del sur.' },
+          { quien: 'Conductor', texto: 'Parada de Buzanada. La guagua baja a Los Cristianos cuando hayas hablado con el pastor, junto al corral.' },
           { quien: 'Conductor', texto: 'Si quieres, te llevo de vuelta a Abades.' },
         ],
         pregunta: { quien: 'Conductor', texto: '¿Vuelves a Abades?' },
@@ -160,6 +161,41 @@ export const GUION_ISLA4: Guion = {
         tras: [{ quien: 'Conductor', texto: '¡Vámonos!' }],
       },
     },
+    {
+      dialogo: {
+        lineas: [{ quien: 'Conductor', texto: 'Última bajada: Los Cristianos, el puerto del sur.' }],
+        pregunta: { quien: 'Conductor', texto: '¿Te llevo a Los Cristianos?' },
+        efecto: { guagua: 'cristianos' },
+        tras: [{ quien: 'Conductor', texto: 'Siguiente y última parada: Los Cristianos.' }],
+      },
+    },
+  ],
+  'conductor-cristianos': [
+    {
+      dialogo: {
+        lineas: [{ quien: 'Conductor', texto: 'Final de la 111. Desde aquí vuelvo al norte, parando en todos los pueblos.' }],
+        pregunta: { quien: 'Conductor', texto: '¿Vuelves a Buzanada?' },
+        efecto: { guagua: 'buzanada' },
+        tras: [{ quien: 'Conductor', texto: '¡Arriba!' }],
+      },
+    },
+  ],
+  // El barco a la siguiente isla: no sale hasta terminar Tenerife (ISLA-4.md).
+  'marinero-cristianos': [
+    {
+      dialogo: {
+        lineas: [
+          { quien: 'Marinero', texto: 'Este barco va a La Gomera, la isla de enfrente.' },
+          { quien: 'Marinero', texto: 'El capitán dice que nadie se va de Tenerife sin subir al Teide. Cuando lo hayas visto de cerca, zarpamos.' },
+        ],
+      },
+    },
+  ],
+  'enfermera-cristianos': [
+    { dialogo: { lineas: [{ quien: 'Enfermera', texto: 'Bienvenido a Los Cristianos. Antes de subir al Teide, deja a tu equipo como nuevo.' }] } },
+  ],
+  'tendero-cristianos': [
+    { dialogo: { lineas: [{ quien: 'Tendero', texto: '¡Buenas! Para la subida al Teide, abrigo y pociones: arriba hace frío y las criaturas son duras.' }] } },
   ],
   'enfermera-buzanada': [
     { dialogo: { lineas: [{ quien: 'Enfermera', texto: 'Bienvenido a Buzanada. Aquí paran todos los que van al sur: descansa, que lo que viene es largo.' }] } },
