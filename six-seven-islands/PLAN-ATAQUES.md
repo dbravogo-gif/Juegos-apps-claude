@@ -269,7 +269,17 @@ Aplicado a los nuestros:
    - La Tila y el Colirio están en los datos, sin precio hasta que haya ataques que las provoquen.
    - Pruebas en `tests/colera-ceguera.test.ts`.
 3. **La lista de unos 150 ataques**, con nombres propuestos que puedes cambiar en el Excel. Coste
-   medio-alto.
+   medio-alto. **Propuesta hecha (2026-12-02):** 151 ataques en `herramientas/criaturas/ataques.py`,
+   que se comprueban solos (ids y nombres únicos, plantilla, los 23 de hoy dentro).
+   - **Dónde revisarla:** en la hoja «Ataques» de `conceptos/criaturas/plan-criaturas.xlsx`.
+   - **Qué hay:** 123 de daño y 28 de estado o clima; 23 ya existen, 50 llevan nombres de Leyendas
+     y 2 son MT.
+   - **Los nombres:** con toques canarios donde encajan (Silbo, Calima, Solajero, Mar de fondo,
+     Alisio, Garabato, Naife, Jején, Leche de tabaiba…).
+   - **Lo de los antiguos canarios** (Tabona, Magado, Tagoror) va tratado con respeto.
+   - **Ataques de hoy:** la columna «Hoy» dice cómo están ahora y cambian a la plantilla.
+   - **Pendiente:** aún no está en el juego. Faltan las tres mecánicas nuevas en el núcleo (rebote,
+     recarga y clima) y el aprendizaje (paso 4).
 4. **El aprendizaje** de las 61 criaturas que ya están y de las iniciales. Coste alto. Las demás, al
    entrar cada una, con `juego.py`.
 5. **Equilibrio** con el simulador, y probador. Coste medio.
