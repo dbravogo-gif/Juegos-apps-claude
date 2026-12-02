@@ -87,6 +87,8 @@ export const RECORRIDOS: readonly Recorrido[] = [
       { zona: 'abades', entrenadores: [o('cofrade-abades-1'), o('cofrade-abades-2'), o('estudiosa-abades'), o('pescador-abades'), o('guardesa-abades')] },
       { zona: 'buzanada', entrenadores: [o('agricultor-buzanada'), o('cabrera-buzanada'), o('pastor-buzanada')] },
       { zona: 'cristianos', entrenadores: [o('surfista-cristianos'), o('turista-cristianos'), o('pescadora-cristianos')] },
+      { zona: 'gigantes', entrenadores: [o('escaladora-gigantes'), o('pescador-gigantes'), o('montanero-gigantes')] },
+      { zona: 'canadas', entrenadores: [o('geologa-canadas'), o('astronomo-canadas'), o('guarda-canadas')] },
     ],
     jefes: ['lider-agua'],
   },

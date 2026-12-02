@@ -211,4 +211,36 @@ export const ENTRENADORES_ISLA4: Readonly<Record<string, DefEntrenador>> = {
     premio: 1680,
     tras: 'El barco a La Gomera no sale hasta que el capitán lo diga. Y el capitán es muy suyo.',
   },
+  // Los Gigantes.
+  'escaladora-gigantes': {
+    equipo: [{ especie: 'c004-3', nivel: 39 }, { especie: 'c061-2', nivel: 39 }],
+    premio: 1720,
+    tras: 'Mañana subo por la pared norte. Hoy ya he tenido bastante con tu equipo.',
+  },
+  'pescador-gigantes': {
+    equipo: [{ especie: 'c018-2', nivel: 39 }, { especie: 'c037-2', nivel: 39 }],
+    premio: 1720,
+    tras: 'Sube con cuidado. En Las Cañadas no hay ni una sombra donde descansar.',
+  },
+  'montanero-gigantes': {
+    equipo: [{ especie: 'c032-2', nivel: 39 }, { especie: 'c034-2', nivel: 40 }],
+    premio: 1760,
+    tras: 'Estás preparado. Arriba verás la caldera y, al fondo, el Teide. No hay nada igual.',
+  },
+  // Las Cañadas del Teide: los últimos entrenadores de la isla.
+  'geologa-canadas': {
+    equipo: [{ especie: 'c062-2', nivel: 40 }, { especie: 'c082', nivel: 40 }],
+    premio: 1800,
+    tras: 'Apuntado: «criaturas de piedra, derrotadas por alguien de fuera». Para mi tesis.',
+  },
+  'astronomo-canadas': {
+    equipo: [{ especie: 'c009-3', nivel: 40 }, { especie: 'c067-2', nivel: 40 }],
+    premio: 1800,
+    tras: 'Esta noche miraré las estrellas pensando en este combate.',
+  },
+  'guarda-canadas': {
+    equipo: [{ especie: 'c013-3', nivel: 40 }, { especie: 'c012-3', nivel: 41 }],
+    premio: 1900,
+    tras: 'La puerta del Teide está al pie del volcán, sube por el camino. Pero no la vas a poder abrir: nadie puede.',
+  },
 };

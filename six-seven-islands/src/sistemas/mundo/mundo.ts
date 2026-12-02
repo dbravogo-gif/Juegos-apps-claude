@@ -405,6 +405,9 @@ export class Mundo implements Subsistema {
         this.subirTapa(k, colocarKit('molino', r, x, y, suelo, 1, 0));
       } else if (cm.c === 'A') {
         colocarKit('cabra', r, x + dx, y + dz, suelo, 1, giro);
+      } else if (cm.c === 's') {
+        // La puerta del Sello, de frente a la cámara (sin giro).
+        this.subirTapa(k, colocarKit('sello', r, x, y, suelo, 1.2, 0));
       } else if (cm.c === 'r' || cm.c === 'y') {
         // La romería: carretas y yuntas en fila hacia el este (+x), sin giro ni desplazamiento al azar:
         // la lanza de cada carreta tiene que llegar a su yunta.

@@ -46,6 +46,10 @@ const SALAS: Record<string, DefSala> = {
   'casa-cristianos-1': { nombre: 'Casa de Los Cristianos', gente: vive('vecina-cristianos-1', 'Antes esto era un pueblo de pescadores. Ahora viene gente de todo el mundo, pero el barco a La Gomera sigue saliendo de aquí.') },
   'casa-cristianos-2': { nombre: 'Casa de Los Cristianos', juguetes: true, gente: vive('nino-cristianos', '¡Mi padre sube al Teide en invierno a ver la nieve! Yo todavía no he ido.') },
   'casa-cristianos-3': { nombre: 'Casa de Los Cristianos', gente: vive('vecino-cristianos-3', 'Desde la azotea, por la noche, se ven más estrellas que en ningún sitio. Por eso hay telescopios en lo alto del Teide.') },
+  'casa-gigantes-1': { nombre: 'Casa de Los Gigantes', gente: vive('vecino-gigantes-1', 'Desde mi balcón veo los acantilados al atardecer. Se ponen rojos, como si ardieran.') },
+  'casa-gigantes-2': { nombre: 'Casa de Los Gigantes', gente: vive('vecina-gigantes-2', 'Por la subida del norte se llega a Las Cañadas. Llévate abrigo: allí arriba hace frío hasta en verano.') },
+  'casa-gigantes-3': { nombre: 'Casa de Los Gigantes', gente: vive('vecino-gigantes-3', 'En el mar de aquí delante viven delfines y ballenas piloto todo el año.') },
+  'refugio-canadas': { nombre: 'Refugio de Las Cañadas', gente: vive('enfermera-canadas') },
   'casa-abades-1': { nombre: 'Casa de Abades', gente: vive('vecino-abades-1', 'Mi abuelo trabajó en las obras del sanatorio. Decía que era el edificio más grande que había visto, y que daba pena verlo vacío.') },
 };
 

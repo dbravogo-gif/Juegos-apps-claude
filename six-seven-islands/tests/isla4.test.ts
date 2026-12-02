@@ -51,9 +51,9 @@ describe('Tenerife (isla 4), fases 1 y 2', () => {
 
   it('desde el muelle se llega a La Laguna y a Anaga, a cada puerta, a cada personaje y a cada objeto', () => {
     for (const z of ['laguna', 'anaga']) expect([...r].some((k) => m.casillas.get(k)?.zona === z), z).toBe(true);
-    for (const z of ['puerto', 'matanza', 'tegueste', 'radazul', 'abades', 'buzanada', 'cristianos']) expect([...r].some((k) => m.casillas.get(k)?.zona === z), z).toBe(true);
+    for (const z of ['puerto', 'matanza', 'tegueste', 'radazul', 'abades', 'buzanada', 'cristianos', 'gigantes', 'canadas']) expect([...r].some((k) => m.casillas.get(k)?.zona === z), z).toBe(true);
     // Y a nada más: no hay huecos que den fuera de las zonas.
-    for (const k of r) expect(m.casillas.get(k)?.zona, `${deClave(k)}`).toMatch(/^(santacruz|laguna|anaga|puerto|matanza|tegueste|radazul|abades|buzanada|cristianos)$/);
+    for (const k of r) expect(m.casillas.get(k)?.zona, `${deClave(k)}`).toMatch(/^(santacruz|laguna|anaga|puerto|matanza|tegueste|radazul|abades|buzanada|cristianos|gigantes|canadas)$/);
     // Andando desde el muelle no se llega al sur: solo en guagua.
     expect([...alcanzables(m, [llegada])].some((k) => m.casillas.get(k)?.zona === 'radazul')).toBe(false);
     for (const [z, puertas] of Object.entries(PUERTAS_ISLA4)) {
@@ -87,9 +87,9 @@ describe('Tenerife (isla 4), fases 1 y 2', () => {
       expect(def.equipo.length, id).toBeGreaterThan(0);
       for (const e of def.equipo) {
         expect(DATOS.especies[e.especie], e.especie).toBeDefined();
-        // Por encima de los líderes de Gran Canaria (28 a 30) y hasta el 39 en el sur (ISLA-4.md).
+        // Por encima de los líderes de Gran Canaria (28 a 30) y hasta el 41 en Las Cañadas (ISLA-4.md).
         expect(e.nivel, `${id}: ${e.especie}`).toBeGreaterThanOrEqual(28);
-        expect(e.nivel, `${id}: ${e.especie}`).toBeLessThanOrEqual(39);
+        expect(e.nivel, `${id}: ${e.especie}`).toBeLessThanOrEqual(41);
         // Ninguna, evolucionada antes de tiempo.
         const previa = Object.values(DATOS.especies).find((s) => s.evoluciona?.some((ev) => ev.a === e.especie));
         const a = previa?.evoluciona?.find((ev) => ev.a === e.especie)?.nivel ?? 0;
@@ -98,7 +98,7 @@ describe('Tenerife (isla 4), fases 1 y 2', () => {
     }
   });
 
-  it('sus salvajes existen, van del nivel 26 al 37 y ninguna sale evolucionada antes de tiempo', () => {
+  it('sus salvajes existen, van del nivel 26 al 40 y ninguna sale evolucionada antes de tiempo', () => {
     for (const [z, t] of Object.entries(TENERIFE.encuentros)) {
       expect(zona(z), z).toBeDefined();
       // Cada zona con tabla tiene hierba, y cada zona con hierba, tabla.
@@ -106,7 +106,7 @@ describe('Tenerife (isla 4), fases 1 y 2', () => {
       for (const e of t) {
         expect(DATOS.especies[e.especie], e.especie).toBeDefined();
         expect(e.nivel[0]).toBeGreaterThanOrEqual(26);
-        expect(e.nivel[1], z).toBeLessThanOrEqual(37);
+        expect(e.nivel[1], z).toBeLessThanOrEqual(40);
         const previa = Object.values(DATOS.especies).find((s) => s.evoluciona?.some((ev) => ev.a === e.especie));
         expect(e.nivel[0], e.especie).toBeGreaterThanOrEqual(previa?.evoluciona?.find((ev) => ev.a === e.especie)?.nivel ?? 0);
       }
@@ -272,7 +272,7 @@ describe('Tenerife, fase 3: la guagua 111 al sur', () => {
   });
 
   it('cada parada se pisa y te deja mirando a su conductor, para volver a hablarle', () => {
-    const conductor: Record<string, string> = { santacruz: 'conductor-guagua', radazul: 'conductor-radazul', abades: 'conductor-abades', buzanada: 'conductor-buzanada', cristianos: 'conductor-cristianos' };
+    const conductor: Record<string, string> = { santacruz: 'conductor-guagua', radazul: 'conductor-radazul', abades: 'conductor-abades', buzanada: 'conductor-buzanada', cristianos: 'conductor-cristianos', canadas: 'conductor-canadas' };
     for (const [id, p] of Object.entries(TENERIFE.paradas ?? {})) {
       const z = zona(p.zona);
       expect(transitable(m, z.origen.x + p.x, z.origen.y + p.y), id).toBe(true);
@@ -293,5 +293,38 @@ describe('Tenerife, fase 3: la guagua 111 al sur', () => {
     const p = TENERIFE.paradas!.radazul!;
     const r2 = alcanzables(m, [enIsla('radazul', p.x, p.y)], { prohibidas: sinBuceo });
     expect(vecinas(enIsla('radazul', instr.x, instr.y)).some((v) => r2.has(v))).toBe(false);
+  });
+});
+
+describe('Tenerife, fase 4: el Teide y la puerta del Sello', () => {
+  it('a Los Gigantes se va andando desde Los Cristianos, y a Las Cañadas desde Los Gigantes', () => {
+    const p = TENERIFE.paradas!.cristianos!;
+    const r2 = alcanzables(m, [enIsla('cristianos', p.x, p.y)]);
+    for (const z of ['gigantes', 'canadas']) expect([...r2].some((k) => m.casillas.get(k)?.zona === z), z).toBe(true);
+  });
+
+  it('la puerta del Sello se lee, y quien llega a ella ve al líder y a la silueta, que la deja vista', () => {
+    const z = zona('canadas');
+    const puerta = Object.keys(z.letreros ?? {}).find((xy) => {
+      const [x, y] = xy.split(',').map(Number);
+      return m.casillas.get(enIsla('canadas', x!, y!))?.c === 's';
+    });
+    expect(puerta).toBeDefined();
+    const [px, py] = puerta!.split(',').map(Number);
+    const delante = enIsla('canadas', px!, py! + 1);
+    expect(r.has(delante)).toBe(true);
+    const silueta = z.personajes.find((p) => p.id === 'silueta-teide')!;
+    expect(silueta.silueta).toBe(true);
+    expect(vision(m, 'canadas', silueta)).toContain(delante);
+    expect(GUION_ISLA4['silueta-teide']![0]!.dialogo.efecto?.condicion).toBe('sello-visto');
+    const lider = z.personajes.find((p) => p.id === 'lider-agua-teide')!;
+    expect(vecinas(enIsla('canadas', lider.x, lider.y))).toContain(delante);
+    // Y el barco a La Gomera no zarpa: la isla 5 aún no existe.
+    expect(GUION_ISLA4['marinero-cristianos']!.some((e) => e.dialogo.efecto?.viaje !== undefined)).toBe(false);
+  });
+
+  it('el Teide se ve enorme: su cumbre está mucho más alta que la caldera', () => {
+    const alturas = [...m.casillas.values()].filter((c) => c.zona === 'canadas').map((c) => c.h);
+    expect(Math.max(...alturas) - Math.min(...alturas)).toBeGreaterThanOrEqual(5);
   });
 });

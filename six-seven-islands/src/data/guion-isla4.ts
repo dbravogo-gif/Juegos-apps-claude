@@ -180,9 +180,11 @@ export const GUION_ISLA4: Guion = {
       },
     },
   ],
-  // El barco a la siguiente isla: no sale hasta terminar Tenerife (ISLA-4.md).
+  // El barco a la siguiente isla: no sale hasta terminar Tenerife (ISLA-4.md). La Gomera (isla 5)
+  // aún no existe: tras el Teide, el barco «saldrá pronto».
   'marinero-cristianos': [
     {
+      sin: 'sello-visto',
       dialogo: {
         lineas: [
           { quien: 'Marinero', texto: 'Este barco va a La Gomera, la isla de enfrente.' },
@@ -190,6 +192,51 @@ export const GUION_ISLA4: Guion = {
         ],
       },
     },
+    {
+      dialogo: {
+        lineas: [
+          { quien: 'Marinero', texto: '¿Has visto la puerta del Teide? Dicen que nadie la abre desde hace años.' },
+          { quien: 'Marinero', texto: 'El barco a La Gomera saldrá pronto: el capitán está esperando el buen tiempo.' },
+        ],
+      },
+    },
+  ],
+  // Las Cañadas: la puerta del Sello, el líder de Agua y la silueta (HISTORIA.md).
+  'lider-agua-teide': [
+    {
+      dialogo: {
+        lineas: [
+          { quien: 'Líder de Agua', texto: '¡Has llegado hasta aquí! Esta es la puerta del Sello. Dicen que dentro del Teide está la Liga.' },
+          { quien: 'Líder de Agua', texto: 'Nadie entra desde hace años: falta una pieza, la de El Hierro, la isla que no sale en los mapas.' },
+          { quien: 'Líder de Agua', texto: 'Cuando juntes todas las pintaderas, quizás se abra. Baja a Los Cristianos: el barco a La Gomera te espera.' },
+        ],
+      },
+    },
+  ],
+  'silueta-teide': [
+    {
+      dialogo: {
+        lineas: [
+          { quien: 'Silueta', texto: 'Así que has llegado hasta la puerta. Bien… muy bien.' },
+          { quien: 'Silueta', texto: 'Sigue juntando pintaderas. Cuando estén todas, aquí nos veremos.' },
+          { texto: 'La silueta se aleja entre las piedras de colores y desaparece.' },
+        ],
+        efecto: { condicion: 'sello-visto' },
+      },
+    },
+  ],
+  'conductor-canadas': [
+    {
+      dialogo: {
+        lineas: [{ quien: 'Conductor', texto: 'La guagua del Teide baja a Los Cristianos, donde sale el barco.' }],
+        pregunta: { quien: 'Conductor', texto: '¿Bajas a Los Cristianos?' },
+        efecto: { guagua: 'cristianos' },
+        tras: [{ quien: 'Conductor', texto: 'Agárrate, que la bajada tiene muchas curvas.' }],
+      },
+    },
+  ],
+  'enfermera-canadas': [
+    { dialogo: { lineas: [{ quien: 'Enfermera', texto: 'Bienvenido al refugio de Las Cañadas. Aquí arriba el aire es fino: descansa bien.' }] } },
   ],
   'enfermera-cristianos': [
     { dialogo: { lineas: [{ quien: 'Enfermera', texto: 'Bienvenido a Los Cristianos. Antes de subir al Teide, deja a tu equipo como nuevo.' }] } },

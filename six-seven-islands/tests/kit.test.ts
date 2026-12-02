@@ -36,6 +36,7 @@ const PRESUPUESTO: Record<PiezaKit, number> = {
   cabra: 300,
   carreta: 900,
   yunta: 500,
+  sello: 700,
   almendro: 500,
   roque: 900,
   pino: 500,
@@ -75,6 +76,7 @@ const RADIO: Record<PiezaKit, number> = {
   // La lanza de la carreta llega a la casilla de su yunta.
   carreta: 0.9,
   yunta: 0.6,
+  sello: 0.7,
   almendro: 0.8,
   roque: 1.3,
   pino: 0.7,

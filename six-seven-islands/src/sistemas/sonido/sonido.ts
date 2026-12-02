@@ -257,6 +257,8 @@ export const AMBIENTE: Record<string, { mar?: number; viento?: number; volcan?: 
   abades: { viento: 0.7, mar: 0.5 },
   buzanada: { viento: 0.5, pajaros: 0.4 },
   cristianos: { mar: 0.8, pajaros: 0.3, viento: 0.2 },
+  gigantes: { mar: 0.9, viento: 0.5 },
+  canadas: { viento: 0.9 },
 };
 const CAPAS = ['mar', 'viento', 'volcan', 'pajaros'] as const;
 type Capa = (typeof CAPAS)[number];
