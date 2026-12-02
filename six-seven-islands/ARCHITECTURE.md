@@ -339,6 +339,11 @@ Todo en el núcleo (`core/mundo.ts` y `core/explorar.ts`), igual en zonas e inte
     estabas.
   - Las regatas de una isla van en `DatosIsla.regatas`.
   - Para probar: `window.__JUEGO__.pilotoRegata(true)` pone al piloto experto a llevar el rumbo.
+- **Guagua** (Tenerife). Un diálogo con efecto `{ guagua: '<parada>' }` lleva, con un fundido
+  (`cruce.salto`), a la parada de `DatosIsla.paradas`, en coordenadas de su zona. Las zonas del sur
+  no se tocan con las del norte: solo se llega en guagua.
+- **Agua de buceo** (`i`, Radazul): agua somera que se pisa y da encuentros, como la hierba, con su
+  sonido (`agua`).
 - Vencer a cualquiera cumple `vencido:<id>`. Las salas los dibujan en vivo (`salas.ts`).
 - **Rocas grabadas y esculturas** (`g` y `f`, `letreros`): no se pisan; al mirarlas se lee su texto
   (cada línea, una caja). Sirven de letreros en cualquier zona: los pies grabados de Tindaya y

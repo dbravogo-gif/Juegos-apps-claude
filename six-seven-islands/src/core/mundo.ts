@@ -57,6 +57,8 @@ export const LEYENDA = {
   A: 'cabra',
   /** La romería de Tegueste (Tenerife): las carretas adornadas y las yuntas que tiran de ellas. */
   r: 'carreta de romería',
+  /** La zona de buceo de Radazul (Tenerife): agua somera que se pisa, con sus salvajes. */
+  i: 'agua de buceo',
   y: 'yunta de bueyes',
   // Gran Canaria (2026-11-22): el Roque Nublo y el mar de nubes que se ve por debajo de las cumbres.
   // Ninguno se pisa.
@@ -84,11 +86,11 @@ export const LEYENDA = {
 export type Casilla = keyof typeof LEYENDA;
 
 /** Se pueden pisar. Las X también, cuando su condición se cumple. */
-export const TRANSITABLES: ReadonlySet<string> = new Set(['.', ',', ':', '_', '"', ';', 'a', 'd', 'P', 'm', 't', 'D', 'W', 'u']);
+export const TRANSITABLES: ReadonlySet<string> = new Set(['.', ',', ':', '_', '"', ';', 'a', 'd', 'P', 'm', 't', 'D', 'W', 'u', 'i']);
 /** Muebles de los interiores: no se pisan y se dibujan como piezas. */
 export const MUEBLES: ReadonlySet<string> = new Set(['o', 'h', 'c', 'k', 'l', 'v', 'e', 'j', 'n', 'q', 'z']);
-/** Terreno de encuentros: la hierba alta, el malpaís y la arena de las dunas (como los desiertos). */
-export const DE_ENCUENTROS: ReadonlySet<string> = new Set(['"', ';', 'D']);
+/** Terreno de encuentros: la hierba alta, el malpaís, la arena de las dunas y el agua de buceo. */
+export const DE_ENCUENTROS: ReadonlySet<string> = new Set(['"', ';', 'D', 'i']);
 /** Las letras de los edificios. Cada grupo de casillas iguales y contiguas es un edificio. */
 export const EDIFICIOS: ReadonlySet<string> = new Set(['C', 'M', 'R', 'S', 'G', 'F', 'J']);
 
@@ -129,8 +131,10 @@ export type Condicion =
   | 'gimnasio3-vencido'
   /** Has vencido al gimnasio de Agua del Puerto de la Cruz (Tenerife). Aún no se cumple: llega con la regata. */
   | 'gimnasio4-vencido'
-  /** Aún no se cumple: llegará con la guagua 111 al sur (Tenerife, fase 3). */
+  /** Has cogido por primera vez la guagua 111 al sur, en Santa Cruz (Tenerife, fase 3). */
   | 'guagua-sur'
+  /** Aún no se cumple: llegará con el barco de Los Cristianos (Tenerife, fase 4). */
+  | 'isla4-completada'
   /** Has dicho que sí a luchar ya con un entrenador que lo pregunta (el terrero de Agaete). */
   | `listo:${string}`;
 export const TODAS_LAS_CONDICIONES: ReadonlySet<Condicion> = new Set(['inicial-elegida', 'anciano', 'gimnasio-vencido', 'mensaje-rival', 'soldados-fuego']);

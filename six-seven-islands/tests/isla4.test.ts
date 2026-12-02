@@ -18,7 +18,9 @@ const m = construirMundo(ISLA_4);
 const zona = (id: string) => m.zonas.get(id)!;
 const enIsla = (z: string, x: number, y: number) => clave(zona(z).origen.x + x, zona(z).origen.y + y);
 const llegada = enIsla(TENERIFE.llegada.zona, TENERIFE.llegada.x, TENERIFE.llegada.y);
-const r = alcanzables(m, [llegada]);
+/** Las paradas de la guagua: las zonas del sur no se tocan con el norte; se llega en guagua. */
+const paradas = Object.values(TENERIFE.paradas ?? {}).map((p) => enIsla(p.zona, p.x, p.y));
+const r = alcanzables(m, [llegada, ...paradas]);
 const vecinas = (k: number) => {
   const [x, y] = deClave(k);
   return [clave(x + 1, y), clave(x - 1, y), clave(x, y + 1), clave(x, y - 1)];
@@ -49,9 +51,11 @@ describe('Tenerife (isla 4), fases 1 y 2', () => {
 
   it('desde el muelle se llega a La Laguna y a Anaga, a cada puerta, a cada personaje y a cada objeto', () => {
     for (const z of ['laguna', 'anaga']) expect([...r].some((k) => m.casillas.get(k)?.zona === z), z).toBe(true);
-    for (const z of ['puerto', 'matanza', 'tegueste']) expect([...r].some((k) => m.casillas.get(k)?.zona === z), z).toBe(true);
+    for (const z of ['puerto', 'matanza', 'tegueste', 'radazul']) expect([...r].some((k) => m.casillas.get(k)?.zona === z), z).toBe(true);
     // Y a nada más: no hay huecos que den fuera de las zonas.
-    for (const k of r) expect(m.casillas.get(k)?.zona, `${deClave(k)}`).toMatch(/^(santacruz|laguna|anaga|puerto|matanza|tegueste)$/);
+    for (const k of r) expect(m.casillas.get(k)?.zona, `${deClave(k)}`).toMatch(/^(santacruz|laguna|anaga|puerto|matanza|tegueste|radazul)$/);
+    // Andando desde el muelle no se llega al sur: solo en guagua.
+    expect([...alcanzables(m, [llegada])].some((k) => m.casillas.get(k)?.zona === 'radazul')).toBe(false);
     for (const [z, puertas] of Object.entries(PUERTAS_ISLA4)) {
       for (const xy of Object.keys(puertas)) {
         const [x, y] = xy.split(',').map(Number);
@@ -94,7 +98,7 @@ describe('Tenerife (isla 4), fases 1 y 2', () => {
     }
   });
 
-  it('sus salvajes existen, van del nivel 26 al 35 y ninguna sale evolucionada antes de tiempo', () => {
+  it('sus salvajes existen, van del nivel 26 al 37 y ninguna sale evolucionada antes de tiempo', () => {
     for (const [z, t] of Object.entries(TENERIFE.encuentros)) {
       expect(zona(z), z).toBeDefined();
       // Cada zona con tabla tiene hierba, y cada zona con hierba, tabla.
@@ -102,7 +106,7 @@ describe('Tenerife (isla 4), fases 1 y 2', () => {
       for (const e of t) {
         expect(DATOS.especies[e.especie], e.especie).toBeDefined();
         expect(e.nivel[0]).toBeGreaterThanOrEqual(26);
-        expect(e.nivel[1], z).toBeLessThanOrEqual(35);
+        expect(e.nivel[1], z).toBeLessThanOrEqual(37);
         const previa = Object.values(DATOS.especies).find((s) => s.evoluciona?.some((ev) => ev.a === e.especie));
         expect(e.nivel[0], e.especie).toBeGreaterThanOrEqual(previa?.evoluciona?.find((ev) => ev.a === e.especie)?.nivel ?? 0);
       }
@@ -130,6 +134,7 @@ describe('Tenerife (isla 4), fases 1 y 2', () => {
     expect(objetivoActual(o, ['vencido:guarda-anaga'])).toBe(o[1]!.texto);
     expect(objetivoActual(o, ['gimnasio4-vencido'])).toBe(o[2]!.texto);
     expect(objetivoActual(o, ['gimnasio4-vencido', 'vencido:mago-tegueste'])).toBe(o[3]!.texto);
+    expect(objetivoActual(o, ['gimnasio4-vencido', 'vencido:mago-tegueste', 'guagua-sur'])).toBe(o[4]!.texto);
     // Y en Gran Canaria, el último objetivo ya dice que el barco sale.
     expect(GRAN_CANARIA.objetivos.at(-1)!.texto).toMatch(/Toma el barco a Tenerife/);
   });
@@ -224,5 +229,39 @@ describe('todas las islas', () => {
         visto.set(id, d.nombre);
       }
     }
+  });
+});
+
+describe('Tenerife, fase 3: la guagua 111 al sur', () => {
+  it('sale de Santa Cruz cuando has terminado la rama del norte, y lleva a Radazul', () => {
+    const g = GUION_ISLA4['conductor-guagua']!;
+    expect(g[0]!.sin).toBe('vencido:mago-tegueste');
+    expect(g[0]!.dialogo.efecto?.guagua).toBeUndefined();
+    expect(g.some((e) => e.dialogo.efecto?.guagua === 'radazul' && e.dialogo.efecto.condicion === 'guagua-sur')).toBe(true);
+    expect(GUION_ISLA4['conductor-radazul']!.some((e) => e.dialogo.efecto?.guagua === 'santacruz')).toBe(true);
+  });
+
+  it('cada parada se pisa y te deja mirando a su conductor, para volver a hablarle', () => {
+    const conductor: Record<string, string> = { santacruz: 'conductor-guagua', radazul: 'conductor-radazul' };
+    for (const [id, p] of Object.entries(TENERIFE.paradas ?? {})) {
+      const z = zona(p.zona);
+      expect(transitable(m, z.origen.x + p.x, z.origen.y + p.y), id).toBe(true);
+      const c = z.personajes.find((x) => x.id === conductor[id])!;
+      const delante = { n: [0, -1], s: [0, 1], e: [1, 0], o: [-1, 0] }[p.mira];
+      expect([p.x + delante[0]!, p.y + delante[1]!], id).toEqual([c.x, c.y]);
+    }
+  });
+
+  it('en Radazul se bucea: el agua de buceo se pisa y tiene encuentros, y la instructora está al fondo', () => {
+    const buceo = [...m.casillas.values()].filter((c) => c.zona === 'radazul' && c.c === 'i');
+    expect(buceo.length).toBeGreaterThan(20);
+    expect(DE_ENCUENTROS.has('i')).toBe(true);
+    const instr = zona('radazul').personajes.find((p) => p.id === 'instructora-radazul')!;
+    expect(m.casillas.get(enIsla('radazul', instr.x, instr.y))?.c).toBe('i');
+    // Para llegar a ella hay que bucear.
+    const sinBuceo = new Set([...m.casillas].filter(([, c]) => c.c === 'i').map(([k]) => k));
+    const p = TENERIFE.paradas!.radazul!;
+    const r2 = alcanzables(m, [enIsla('radazul', p.x, p.y)], { prohibidas: sinBuceo });
+    expect(vecinas(enIsla('radazul', instr.x, instr.y)).some((v) => r2.has(v))).toBe(false);
   });
 });

@@ -1,5 +1,5 @@
 // Qué criaturas salen en cada zona de la isla 4, Tenerife (PROVISIONAL): las que ya tienen modelo, a
-// los niveles de la isla (26 a 35; ISLA-4.md), hasta que lleguen las de la isla
+// los niveles de la isla (26 a 37; ISLA-4.md), hasta que lleguen las de la isla
 // (PLAN-CRIATURAS.md). Ninguna sale evolucionada antes de tiempo.
 
 import type { TablaEncuentros } from '../core/encuentros';
@@ -41,5 +41,12 @@ export const ENCUENTROS_ISLA4: TablaEncuentros = {
     { especie: 'c011-3', nivel: [33, 35], peso: 25 },
     { especie: 'c034-2', nivel: [33, 35], peso: 25 },
     { especie: 'c062-2', nivel: [33, 35], peso: 25 },
+  ],
+  // Fase 3. La zona de buceo de Radazul: criaturas de Agua que en la isla solo salen aquí.
+  radazul: [
+    { especie: 'c037-2', nivel: [34, 36], peso: 30 },
+    { especie: 'c018-2', nivel: [34, 36], peso: 25 },
+    { especie: 'c041-2', nivel: [34, 36], peso: 25 },
+    { especie: 'c067-2', nivel: [35, 36], peso: 20 },
   ],
 };

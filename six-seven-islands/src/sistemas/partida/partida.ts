@@ -119,6 +119,8 @@ export class Partida implements Subsistema {
   private viajePendiente: number | null = null;
   /** La regata que empieza al acabar el diálogo del juez (el gimnasio de Agua). */
   private regataPendiente: string | null = null;
+  /** La parada a la que lleva la guagua al acabar el diálogo del conductor (Tenerife). */
+  private guaguaPendiente: string | null = null;
   /** Pasos fijos del fundido del viaje. */
   private pasosViaje = 0;
   /** Lo que dice el entrenador recién vencido, al volver del combate (compuertas, pintadera). */
@@ -151,7 +153,14 @@ export class Partida implements Subsistema {
     return this.puertas.get(k);
   }
   /** El fundido de una puerta: a dónde se va y de qué sala se sale (para el mensaje del rival). */
-  private cruce: { paso: number; destino: string | null; desde?: string | null; piso?: { id: string; punto: { x: number; y: number }; mira: Direccion } } | null = null;
+  private cruce: {
+    paso: number;
+    destino: string | null;
+    desde?: string | null;
+    piso?: { id: string; punto: { x: number; y: number }; mira: Direccion };
+    /** La guagua: a otra casilla de la isla, en coordenadas de la isla. */
+    salto?: { zona: string; x: number; y: number; mira: Direccion };
+  } | null = null;
   private hablando = '';
   private espera = 0;
   private quitar: (() => void) | null = null;
@@ -590,6 +599,14 @@ export class Partida implements Subsistema {
         this.modo = 'regata';
         this.entrada.olvidar();
         this.ctx.eventos.emit('regata:empezar', { tramo });
+      } else if (this.guaguaPendiente !== null) {
+        // La guagua: fundido a negro y, en negro, a la parada de destino (core: `salto`).
+        const p = this.datos.paradas![this.guaguaPendiente]!;
+        this.guaguaPendiente = null;
+        const z = this.mundo.zonas.get(p.zona)!;
+        this.ctx.eventos.emit('sonido:tocar', { nombre: 'salida' });
+        this.cruce = { paso: 0, destino: null, salto: { zona: p.zona, x: z.origen.x + p.x, y: z.origen.y + p.y, mira: p.mira } };
+        this.modo = 'fundido';
       } else if (this.viajePendiente !== null) {
         this.viajar(this.viajePendiente);
       } else if (this.datos.tenderos.has(this.hablando)) {
@@ -607,7 +624,10 @@ export class Partida implements Subsistema {
     if (c.paso === PASOS_FUNDIDO) {
       // En negro: se cambia de sitio.
       c.desde = this.estado.dentro;
-      if (c.piso) cambiarDePiso(this.estado, c.piso.id, this.interiores.get(c.piso.id)!, c.piso.punto, c.piso.mira);
+      if (c.salto) {
+        if (this.estado.dentro) salir(this.estado);
+        Object.assign(this.estado, { x: c.salto.x, y: c.salto.y, desdeX: c.salto.x, desdeY: c.salto.y, paso: 0, zona: c.salto.zona, mira: c.salto.mira });
+      } else if (c.piso) cambiarDePiso(this.estado, c.piso.id, this.interiores.get(c.piso.id)!, c.piso.punto, c.piso.mira);
       else if (c.destino) entrar(this.estado, c.destino, this.interiores.get(c.destino)!);
       else salir(this.estado);
       this.ctx.eventos.emit('zona:entrar', { zonaId: this.estado.zona });
@@ -729,7 +749,7 @@ export class Partida implements Subsistema {
         break;
       case 'hierba': {
         // Cada terreno suena a lo suyo: hierba alta, malpaís o arena de duna (autor, 2026-11-19).
-        this.ctx.eventos.emit('sonido:tocar', { nombre: ev.terreno === ';' ? 'malpais' : ev.terreno === 'D' ? 'arena' : 'hierba' });
+        this.ctx.eventos.emit('sonido:tocar', { nombre: ev.terreno === ';' ? 'malpais' : ev.terreno === 'D' ? 'arena' : ev.terreno === 'i' ? 'agua' : 'hierba' });
         // Sin una criatura en pie no se lucha: la hierba se cruza sin más.
         if (!this.equipo.some((c) => c.vida > 0)) break;
         const s = sortearEncuentro(this.datos.encuentros, ev.zona, this.ctx.rng);
@@ -888,6 +908,7 @@ export class Partida implements Subsistema {
     if (e.condicion) cumplir(this.estado, e.condicion);
     if (e.viaje !== undefined && ISLAS[e.viaje]) this.viajePendiente = e.viaje;
     if (e.regata && this.datos.regatas?.[e.regata]) this.regataPendiente = e.regata;
+    if (e.guagua && this.datos.paradas?.[e.guagua]) this.guaguaPendiente = e.guagua;
     if (e.objeto && DATOS.objetos[e.objeto]) {
       this.mochila[e.objeto] = (this.mochila[e.objeto] ?? 0) + 1;
       this.ctx.eventos.emit('sonido:tocar', { nombre: 'nivel' });

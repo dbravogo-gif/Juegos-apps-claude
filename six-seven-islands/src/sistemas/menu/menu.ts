@@ -127,6 +127,7 @@ const NOMBRE_EFECTO: Record<NombreEfecto, string | null> = {
   malpais: 'Pisar el malpaís',
   pisada: null,
   arena: 'Pisar arena de duna',
+  agua: 'Bucear en Radazul',
   objeto: 'Encontrar un objeto',
   encuentro: 'Empieza una evolución',
   exclamacion: 'Un entrenador te ve',

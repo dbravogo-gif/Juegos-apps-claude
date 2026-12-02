@@ -170,5 +170,15 @@ buenas empujan.
   - **Pendiente para el pulido:** los bueyes siguen siendo de bloques, y falta la música de la
     romería.
 
-**Fase 2, hecha.** Siguiente: la fase 3, la guagua 111 al sur con Radazul (buceo), Abades y
-Buzanada.
+**Fase 2, hecha.**
+
+**Fase 3, por pasos.**
+- **3a, hecho (2026-12-02):** la guagua 111 y Radazul.
+  - **La guagua:** un efecto de diálogo `{ guagua: '<parada>' }` y `DatosIsla.paradas`. Hay
+    fundido a negro y se llega a la parada mirando al conductor. Sale de Santa Cruz al vencer al
+    mago de Tegueste (`guagua-sur`).
+  - **Radazul:** el puerto deportivo con pantalanes, el club náutico, el refugio y la tienda. La
+    zona de buceo (`i`) es agua somera que se pisa, con encuentros, sonido de chapoteo y salvajes
+    de Agua que en la isla solo salen allí. Al fondo espera la instructora (`vencido:instructora-radazul`).
+- **3b:** Abades, con el sanatorio, la iglesia y los cofrades, tratado con respeto.
+- **3c:** Buzanada, con su refugio; la guagua seguirá hacia Los Cristianos (fase 4).

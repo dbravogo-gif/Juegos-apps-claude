@@ -70,6 +70,11 @@ const OFICIO: Readonly<Record<string, string>> = {
   romera: 'Romera',
   tocador: 'Tocador de timple',
   mago: 'Mago',
+  // Radazul (Tenerife).
+  regatista: 'Regatista',
+  pescadora: 'Pescadora',
+  buceador: 'Buceador',
+  instructora: 'Instructora de buceo',
   soldado: 'Soldado de {rama}',
   // Tu amigo habla con el nombre que le pusiste.
   amigo: '{amigo}',

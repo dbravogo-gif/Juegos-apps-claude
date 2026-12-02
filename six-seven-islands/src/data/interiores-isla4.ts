@@ -34,6 +34,10 @@ const SALAS: Record<string, DefSala> = {
   'casa-matanza': { nombre: 'Casa de La Matanza', gente: vive('vecina-matanza-1', 'Desde el bancal de arriba se ve el mar y, detrás, el Teide. No hay vista igual en toda la isla.') },
   'casa-tegueste-1': { nombre: 'Casa de Tegueste', gente: vive('vecina-tegueste-1', 'Llevo toda la semana adornando la carreta con flores de papel. ¡Este año ganamos seguro!') },
   'casa-tegueste-2': { nombre: 'Casa de Tegueste', gente: vive('vecino-tegueste-2', 'Mis bueyes son los más tranquilos de la romería. Ni los voladores los asustan.') },
+  // Fase 3: Radazul.
+  'club-radazul': { nombre: 'Club náutico de Radazul', gente: vive('socia-club', 'En el club enseñamos a bucear y a navegar. La instructora está abajo, en la zona de buceo.') },
+  'refugio-radazul': { nombre: 'Refugio de Radazul', gente: vive('enfermera-radazul') },
+  'tienda-radazul': { nombre: 'Tienda de Radazul', gente: vive('tendero-radazul') },
 };
 
 export const INTERIORES_ISLA4: readonly DefInterior[] = generarInteriores(ISLA_4, PUERTAS_ISLA4, SALAS, [GIMNASIO_AGUA]);
