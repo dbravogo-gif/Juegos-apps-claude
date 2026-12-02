@@ -52,6 +52,7 @@ export const GUION_ISLA4: Guion = {
       dialogo: {
         lineas: [{ quien: 'Juez', texto: 'Esta es la piscina más tranquila: pocas rocas y alguna ola.' }],
         pregunta: { quien: 'Juez', texto: '¿Sales a la regata? Flechas a los lados para el rumbo.' },
+        siPorDefecto: true,
         efecto: { regata: 'tramo-1' },
         tras: [{ quien: 'Juez', texto: '¡Preparados…!' }],
       },
@@ -64,6 +65,7 @@ export const GUION_ISLA4: Guion = {
       dialogo: {
         lineas: [{ quien: 'Juez', texto: 'En esta piscina hay boyas y remolinos: las boyas frenan y los remolinos te arrastran al centro.' }],
         pregunta: { quien: 'Juez', texto: '¿Sales a la regata? Flechas a los lados para el rumbo.' },
+        siPorDefecto: true,
         efecto: { regata: 'tramo-2' },
         tras: [{ quien: 'Juez', texto: '¡Preparados…!' }],
       },
@@ -76,6 +78,7 @@ export const GUION_ISLA4: Guion = {
       dialogo: {
         lineas: [{ quien: 'Juez', texto: 'La última piscina: estrecha, con rocas, boyas y remolinos. El aprendiz no perdona.' }],
         pregunta: { quien: 'Juez', texto: '¿Sales a la regata? Flechas a los lados para el rumbo.' },
+        siPorDefecto: true,
         efecto: { regata: 'tramo-3' },
         tras: [{ quien: 'Juez', texto: '¡Preparados…!' }],
       },

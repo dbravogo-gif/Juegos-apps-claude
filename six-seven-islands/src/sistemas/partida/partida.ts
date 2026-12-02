@@ -119,6 +119,8 @@ export class Partida implements Subsistema {
   private viajePendiente: number | null = null;
   /** La regata que empieza al acabar el diálogo del juez (el gimnasio de Agua). */
   private regataPendiente: string | null = null;
+  /** El juez que dio la salida: al perder, habla él (y la cámara se le acerca). */
+  private juezRegata = '';
   /** La parada a la que lleva la guagua al acabar el diálogo del conductor (Tenerife). */
   private guaguaPendiente: string | null = null;
   /** Pasos fijos del fundido del viaje. */
@@ -596,6 +598,7 @@ export class Partida implements Subsistema {
         // El juez da la salida: la regata la juega y la dibuja el subsistema «regata».
         const tramo = this.regataPendiente;
         this.regataPendiente = null;
+        this.juezRegata = this.hablando;
         this.modo = 'regata';
         this.entrada.olvidar();
         this.ctx.eventos.emit('regata:empezar', { tramo });
@@ -828,7 +831,7 @@ export class Partida implements Subsistema {
     const def = this.datos.regatas?.[tramo];
     if (!def) return;
     if (!gana) {
-      this.abrir({ lineas: [{ quien: 'Juez', texto: 'El aprendiz ha llegado antes a la meta. Cuando quieras, sales otra vez.' }] }, 'regata');
+      this.abrir({ lineas: [{ quien: 'Juez', texto: 'Esta vez no ha podido ser. Cuando quieras, sales otra vez.' }] }, this.juezRegata || 'regata');
       return;
     }
     const sala = this.activo().zonas.get(def.sala);

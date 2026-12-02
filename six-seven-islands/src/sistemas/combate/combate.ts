@@ -201,6 +201,12 @@ interface Luchador {
   ajuste: Vector3;
 }
 
+/**
+ * Los líderes que son hombres (los demás son mujeres: Roca, Aire y Lucha). Antes salía «La líder»
+ * para todos (probador, 2026-12-02: «¡La líder saca a Polisilla!» con el líder de Agua).
+ */
+const LIDERES_EL: ReadonlySet<string> = new Set(['lider-electrico', 'lider-agua']);
+
 export class Combate implements Subsistema {
   static readonly id = 'combate';
   static readonly deps: readonly string[] = ['render', 'entrada', 'partida'];
@@ -999,7 +1005,7 @@ export class Combate implements Subsistema {
                 : this.formato === 2 && this.esDelAliado(uid)
                   ? `¡${this.nombreAliado} saca a ${ev.ficha.nombre}!`
                   : lado === 1
-                    ? `¡${this.entrenador?.startsWith('lider') ? 'La líder' : 'El entrenador'} saca a ${ev.ficha.nombre}!`
+                    ? `¡${this.entrenador?.startsWith('lider') ? (LIDERES_EL.has(this.entrenador) ? 'El líder' : 'La líder') : 'El entrenador'} saca a ${ev.ficha.nombre}!`
                     : `¡Adelante, ${ev.ficha.nombre}!`,
             // Más épico cuanto mejor es la criatura (core/rango.ts).
             sonido: sonidoDe('salida', ev.ficha.especie),

@@ -92,7 +92,7 @@ export const ENTRENADORES_ISLA4: Readonly<Record<string, DefEntrenador>> = {
     medalla: 4,
     alVencer: [
       'Me has ganado en mi propia agua. Hacía años que no pasaba.',
-      'Toma la pintadera de Agua. Con ella ya puedes subir a La Matanza: los vendimiadores te dejarán pasar.',
+      'Toma la pintadera de Tenerife, la del Agua. Con ella ya puedes subir a La Matanza: los vendimiadores te dejarán pasar.',
       'Y esta tarde es la romería de Tegueste, al norte de La Laguna. ¡No te la pierdas!',
     ],
   },

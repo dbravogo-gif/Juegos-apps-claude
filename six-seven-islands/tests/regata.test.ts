@@ -2,7 +2,7 @@
 // con ← y →; las rocas paran en seco, las boyas y los remolinos frenan y las olas empujan. Contra un
 // rival a ritmo fijo, con un margen que perdona pocos choques y menos en cada tramo.
 import { describe, expect, it } from 'vitest';
-import { BARCO, casillaEn, generarCanal, iniciarRegata, jugarTramo, largo, pasoRegata, rumboExperto, rutaRival, type DefTramo } from '../src/core/regata';
+import { BARCO, casillaEn, generarCanal, iniciarRegata, jugarComoPersona, jugarTramo, largo, pasoRegata, rumboExperto, rutaRival, type DefTramo } from '../src/core/regata';
 import { RIVAL_TRAMO, TRAMOS_AGUA } from '../src/data/regata-agua';
 
 const DT = 1 / 60;
@@ -39,12 +39,22 @@ describe('la regata', () => {
     }
   });
 
-  it('cada tramo perdona menos: el margen sobre el piloto perfecto baja del primero al último', () => {
-    const margen = tramos.map((d) => largo(d) / d.rival - jugarTramo(sinRival(d), (e) => rumboExperto(d, e)).t);
-    expect(margen[0]!).toBeGreaterThan(margen[1]!);
-    expect(margen[1]!).toBeGreaterThan(margen[2]!);
-    // Y tres choques en el último tramo ya no dan para ganar (unos 2,5 s cada uno).
-    expect(margen[2]!).toBeLessThan(3 * 2.5);
+  // El probador (2026-12-02) jugó con teclado y simuló reflejos humanos: con el canal y los márgenes de
+  // antes, el último tramo no lo ganaba casi nadie. Ahora se mide con un jugador de carne y hueso.
+  it('una persona de reflejos normales gana casi siempre el primero y la mayoría de las veces los otros', () => {
+    const gana = (d: DefTramo, rmin: number, rmax: number) => {
+      let n = 0;
+      for (let i = 0; i < 120; i++) if (jugarComoPersona(d, rmin, rmax, 1000 + i * 7).fin === 'gana') n++;
+      return n / 120;
+    };
+    const [t1, t2, t3] = tramos;
+    expect(gana(t1!, 0.15, 0.35)).toBeGreaterThan(0.9);
+    expect(gana(t2!, 0.15, 0.35)).toBeGreaterThan(0.55);
+    expect(gana(t3!, 0.15, 0.35)).toBeGreaterThan(0.55);
+    // Quien tiene buenos reflejos gana casi siempre; y el último sigue siendo el más difícil para
+    // quien va lento.
+    for (const t of tramos) expect(gana(t, 0.1, 0.2), t.id).toBeGreaterThan(0.85);
+    expect(gana(t3!, 0.25, 0.45)).toBeLessThan(gana(t1!, 0.25, 0.45));
   });
 
   it('una roca delante para en seco y cuenta un choque; de lado no se entra en ella', () => {

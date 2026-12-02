@@ -247,7 +247,11 @@ export function geometriaSala(sala: Mundo, id: string): BufferGeometry {
   // El gimnasio de Roca es una cueva volcánica (gimnasio-roca.ts): basalto en vez de tablas y de
   // cal, y lava que brilla en sus coladas (la pone `Salas`, sin luz, para que se vea encendida).
   // También las cuevas (la de Ajuy), con pozas de agua (`~`) en vez de lava.
-  const volcanica = [...sala.casillas.values()].some((c) => c.c === 'L' || c.c === '~');
+  // El gimnasio de Agua (gimnasio-agua.ts): piscinas naturales en una nave encalada, con suelo de
+  // basalto claro y pasarelas de madera. Por tener agua salía como una cueva oscura (probador,
+  // 2026-12-02).
+  const piscinas = id === 'gimnasio-agua';
+  const volcanica = !piscinas && [...sala.casillas.values()].some((c) => c.c === 'L' || c.c === '~');
   // La cueva marina (pozas y sin lava): roca vieja y húmeda, sin cuadros ni paredes lisas, que
   // parecían tablas de madera (probador, 2026-11-13).
   const cueva = volcanica && ![...sala.casillas.values()].some((c) => c.c === 'L');
@@ -259,7 +263,7 @@ export function geometriaSala(sala: Mundo, id: string): BufferGeometry {
   // (solo la puerta da a la calle) y con suelo de barro. Antes eran una casa más, con ventanas
   // (probador, 2026-11-23).
   const casaCueva = !volcanica && /(^|-)cueva(-|$)/.test(id);
-  const suelo = volcanica ? [COLORES.basalto, COLORES.lavaNegra] : electrico ? ['#8E98A2', '#7C8690'] : terrero ? ['#D9BD8C', '#D2B583'] : casaCueva ? ['#B4704A', '#AA6743'] : [COLORES.maderaSuelo, COLORES.maderaSueloOscura];
+  const suelo = volcanica ? [COLORES.basalto, COLORES.lavaNegra] : piscinas ? ['#9A948D', '#8E8881'] : electrico ? ['#8E98A2', '#7C8690'] : terrero ? ['#D9BD8C', '#D2B583'] : casaCueva ? ['#B4704A', '#AA6743'] : [COLORES.maderaSuelo, COLORES.maderaSueloOscura];
   // La arena del terrero y el barro de la cueva, con grano en vez de cuadros: en dos tonos
   // alternos parecían un damero (probador, 2026-11-23).
   const granulado = terrero || casaCueva;
@@ -288,7 +292,7 @@ export function geometriaSala(sala: Mundo, id: string): BufferGeometry {
     M.caja(an, alto, fo, cx, SUELO, cz, volcanica ? COLORES.lavaParda : COLORES.cal);
     // El zócalo sobresale solo hacia los lados de la pared; en las columnas se queda 1 cm corto
     // por cada punta para no solaparse con el de la fila en la esquina.
-    if (alto > ALTO_DELANTE) M.caja(fila ? an - 0.02 : 1.02, 0.45, fila ? 1.02 : fo - 0.02, cx, SUELO, cz, volcanica ? COLORES.escoriaHonda : COLORES.zocaloOcre);
+    if (alto > ALTO_DELANTE) M.caja(fila ? an - 0.02 : 1.02, 0.45, fila ? 1.02 : fo - 0.02, cx, SUELO, cz, volcanica ? COLORES.escoriaHonda : piscinas ? '#1F6FA6' : COLORES.zocaloOcre);
     // El remate, 1 cm más alto que la pared: con la cara de arriba a la misma altura, las dos
     // se peleaban por cada píxel.
     if (t.y0 === minY && fila) M.caja(an + 0.02, 0.13, 1.02, cx, SUELO + alto - 0.12, cz, volcanica ? COLORES.basalto : COLORES.balcon);
@@ -316,6 +320,12 @@ export function geometriaSala(sala: Mundo, id: string): BufferGeometry {
     }
     // Bajo las compuertas y en los puentes, basalto más claro sobre la colada.
     // En la cueva, arena húmeda y oscura de un solo tono, con alguna piedra: nada de cuadros.
+    // Las pasarelas del gimnasio de Agua, de tablas sobre el agua: abiertas, se distinguen del suelo.
+    if (piscinas && cm.c === 'X') {
+      M.pon(new PlaneGeometry(1, 1).rotateX(-Math.PI / 2).translate(x, SUELO + 0.002, y), '#2E7F9A');
+      for (let i = 0; i < 4; i++) M.caja(0.94, 0.07, 0.2, x, SUELO + 0.02, y - 0.36 + i * 0.24, COLORES.maderaTostada, 0.92 + (i % 2) * 0.08);
+      continue;
+    }
     const colorSuelo = cueva ? '#3B3836' : cm.c === 'X' || cm.c === 'u' ? COLORES.basaltoClaro : granulado ? suelo[0]! : (x + y) % 2 ? suelo[0] : suelo[1];
     // El grano: un tono solo, con una variación mínima y sin patrón (con el de `n` se leía damero).
     const grano = (((x * 73856093) ^ (y * 19349663)) >>> 0) % 4;
@@ -403,6 +413,19 @@ export function geometriaSala(sala: Mundo, id: string): BufferGeometry {
       g.computeVertexNormals();
       M.pon(g, '#2B2F35');
     }
+  } else if (piscinas) {
+    // Lo que dice «regata»: en cada orilla de salida, un barquillo varado con su vela, y en la de
+    // llegada, una boya roja junto a la roca del aprendiz.
+    for (const y of [maxY - 2, minY + 11, minY + 6]) {
+      const x = centroX - 3;
+      M.pon(new CylinderGeometry(0.16, 0.22, 0.9, 8).rotateZ(Math.PI / 2).scale(1, 0.5, 1).translate(x, SUELO + 0.1, y), '#F3EBDD');
+      M.caja(0.04, 0.8, 0.04, x, SUELO + 0.12, y, COLORES.maderaTostada);
+      M.pon(new ConeGeometry(0.28, 0.6, 3).rotateY(Math.PI / 6).translate(x + 0.12, SUELO + 0.55, y), '#E24B3B');
+    }
+    for (const y of [minY + 12, minY + 7, minY + 2]) {
+      M.pon(new SphereGeometry(0.18, 10, 6).translate(centroX + 2, SUELO + 0.18, y), '#E24B3B');
+      M.caja(0.36, 0.06, 0.36, centroX + 2, SUELO + 0.17, y, '#F3EBDD');
+    }
   } else if (terrero) {
     // El círculo del terrero, marcado en la arena.
     const cy = minY + 4.5;
@@ -440,6 +463,7 @@ export class Salas implements Subsistema {
   private reloj = 0;
   private geometrias: BufferGeometry[] = [];
   private materialesExtra: { dispose(): void }[] = [];
+  private readonly grupos = new Map<string, Group>();
 
   async init(ctx: Ctx): Promise<void> {
     const partida = ctx.get<Partida>('partida');
@@ -451,15 +475,24 @@ export class Salas implements Subsistema {
     const viento = new MeshBasicNodeMaterial({ color: '#5BB8DE' });
     const piedraClara = new MaterialDiorama({ color: COLORES.cal, bordes: [-0.1, 0.4], especular: 0.05, rebote: 0.12 });
     const piedraCompuerta = new MaterialDiorama({ color: COLORES.canteria, bordes: [-0.1, 0.4], especular: 0.05, rebote: 0.12 });
-    this.materialesExtra.push(piedra, lava, agua, viento, piedraClara, piedraCompuerta);
+    // En el gimnasio de Agua, la pasarela cerrada es una barrera de madera con un aspa azul.
+    const maderaCompuerta = new MaterialDiorama({ color: COLORES.maderaTostada, bordes: [-0.1, 0.4], especular: 0.05, rebote: 0.12 });
+    const aspaAgua = new MeshBasicNodeMaterial({ color: '#1F6FA6' });
+    this.materialesExtra.push(piedra, lava, agua, viento, piedraClara, piedraCompuerta, maderaCompuerta, aspaAgua);
     this.lavaMaterial = lava;
     this.piedraMaterial = piedra;
     const cargas: Promise<void>[] = [];
     for (const [id, sala] of partida.interiores) {
+      // Cada sala, en su grupo: solo se ve la sala en la que se está. Las salas están en fila a 24
+      // casillas, y desde una se veía la de al lado por encima de los muros (probador, 2026-12-02).
+      const grupo = new Group();
+      grupo.visible = false;
+      ctx.escena.add(grupo);
+      this.grupos.set(id, grupo);
       const malla = new Mesh(geometriaSala(sala, id), this.material);
       malla.castShadow = true;
       malla.receiveShadow = true;
-      ctx.escena.add(malla);
+      grupo.add(malla);
       this.mallas.push(malla);
       // La lava de las coladas, sin luz: brilla aunque la sala esté en sombra.
       const charcos = [...sala.casillas].filter(([, c]) => c.c === 'L').map(([k]) => {
@@ -470,7 +503,7 @@ export class Salas implements Subsistema {
         const g = mergeGeometries(charcos);
         for (const c of charcos) c.dispose();
         const m = new Mesh(g, lava);
-        ctx.escena.add(m);
+        grupo.add(m);
         this.mallas.push(m);
       }
       // Las pozas de agua de las cuevas, igual: sin luz, sobre la losa (en el hueco del suelo).
@@ -482,7 +515,7 @@ export class Salas implements Subsistema {
         const g = mergeGeometries(pozas);
         for (const c of pozas) c.dispose();
         const m = new Mesh(g, agua);
-        ctx.escena.add(m);
+        grupo.add(m);
         this.mallas.push(m);
       }
       for (const [k, c] of sala.casillas) {
@@ -494,17 +527,18 @@ export class Salas implements Subsistema {
           // se ve de lejos que corta el paso. La de basalto oscuro se confundía con las baldosas
           // (autor, 2026-11-19).
           const losa = new Group();
+          const deAgua = id === 'gimnasio-agua';
           const g = new BoxGeometry(0.98, ALTO_COMPUERTA, 0.5).translate(0, ALTO_COMPUERTA / 2, 0);
-          const cuerpo = new Mesh(g, piedraCompuerta);
+          const cuerpo = new Mesh(g, deAgua ? maderaCompuerta : piedraCompuerta);
           cuerpo.castShadow = true;
           losa.add(cuerpo);
           for (const giro of [-0.62, 0.62]) {
             const v = new BoxGeometry(0.09, 1.25, 0.03).rotateZ(giro).translate(0, ALTO_COMPUERTA / 2, 0.26);
-            losa.add(new Mesh(v, lava));
+            losa.add(new Mesh(v, deAgua ? aspaAgua : lava));
             this.geometrias.push(v);
           }
           losa.position.set(x, SUELO, y);
-          ctx.escena.add(losa);
+          grupo.add(losa);
           this.geometrias.push(g);
           this.compuertas.push({ malla: losa, condicion: cierre.condicion, abierta: partida.estado.condiciones.includes(cierre.condicion) ? 1 : 0 });
         } else if (c.c === 'W') {
@@ -512,7 +546,7 @@ export class Salas implements Subsistema {
           const g = new ConeGeometry(0.22, 0.42, 3).rotateX(-Math.PI / 2).scale(1, 0.25, 1);
           const flecha = new Mesh(g, viento);
           flecha.position.set(x, SUELO + 0.05, y);
-          ctx.escena.add(flecha);
+          grupo.add(flecha);
           this.geometrias.push(g);
           this.flechas.push({ malla: flecha, sala, k, x, y });
         } else if (c.c === 'H') {
@@ -529,7 +563,7 @@ export class Salas implements Subsistema {
           const eje = new Mesh(ejeG, piedra);
           aspas.add(eje);
           aspas.position.set(x, SUELO + 1.5, y + 0.12);
-          ctx.escena.add(aspas);
+          grupo.add(aspas);
           this.geometrias.push(pala, ejeG);
           this.molinos.push({ aspas, eje, condicion: `aspas:${id}` });
         } else if (c.c === 'p') {
@@ -540,7 +574,7 @@ export class Salas implements Subsistema {
           const mango = new Group();
           mango.add(new Mesh(g, piedra), new Mesh(pomo, lava));
           mango.position.set(x, SUELO + 0.56, y);
-          ctx.escena.add(mango);
+          grupo.add(mango);
           this.geometrias.push(g, pomo);
           const condicion: Condicion = `palanca:${id}`;
           this.palancas.push({ mango, condicion, bajada: partida.estado.condiciones.includes(condicion) ? 1 : 0 });
@@ -556,7 +590,7 @@ export class Salas implements Subsistema {
         cargas.push(
           figuraCriatura(modelo, 'piedra', MODELO_FINAL_INICIAL[tipo] ? ALTO_ESTATUA : 0.8).then((f) => {
             f.position.set(x, SUELO + PEDESTAL, y);
-            ctx.escena.add(f);
+            grupo.add(f);
             this.estatuas.push(f);
           }),
         );
@@ -572,6 +606,8 @@ export class Salas implements Subsistema {
   /** Las compuertas se hunden en la lava y las palancas bajan, poco a poco, al cumplirse lo suyo. */
   actualizar(dt: number): void {
     const hechas = this.partida.estado.condiciones;
+    const dentro = this.partida.estado.dentro;
+    for (const [id, g] of this.grupos) g.visible = id === dentro;
     this.reloj += dt;
     // Las flechas del viento: hacia donde sopla cada corriente, y avanzando un poco, en bucle.
     const giro: Record<Direccion, number> = { n: 0, o: Math.PI / 2, s: Math.PI, e: -Math.PI / 2 };
@@ -621,6 +657,7 @@ export class Salas implements Subsistema {
     for (const mo of this.molinos) mo.aspas.removeFromParent();
     for (const g of this.geometrias) g.dispose();
     for (const m of this.materialesExtra) m.dispose();
+    for (const g of this.grupos.values()) g.removeFromParent();
     this.material.dispose();
   }
 }

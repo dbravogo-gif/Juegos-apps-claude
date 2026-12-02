@@ -57,9 +57,13 @@ export const GIMNASIO_AGUA: DefInterior = {
   objetos: [{ id: 'superpocion-piscinas', x: 1, y: 7, objeto: 'superpocion' }],
 };
 
-/** La regata de cada piscina: el canal, a quién se corre y dónde se llega al ganarla. */
+/**
+ * La regata de cada piscina: el canal, a quién se corre y dónde se llega al ganarla. Se llega mirando
+ * al este: así la compañera aparece detrás, en la orilla (mirando al norte quedaba sobre el agua;
+ * probador, 2026-12-02).
+ */
 export const REGATAS_AGUA: Readonly<Record<string, DefRegata>> = {
-  'tramo-1': { tramo: TRAMOS_AGUA['tramo-1']!, sala: 'gimnasio-agua', llegada: { x: 9, y: 13, mira: 'n' }, rival: RIVAL_TRAMO['tramo-1']!, numero: 1 },
-  'tramo-2': { tramo: TRAMOS_AGUA['tramo-2']!, sala: 'gimnasio-agua', llegada: { x: 9, y: 8, mira: 'n' }, rival: RIVAL_TRAMO['tramo-2']!, numero: 2 },
-  'tramo-3': { tramo: TRAMOS_AGUA['tramo-3']!, sala: 'gimnasio-agua', llegada: { x: 9, y: 3, mira: 'n' }, rival: RIVAL_TRAMO['tramo-3']!, numero: 3 },
+  'tramo-1': { tramo: TRAMOS_AGUA['tramo-1']!, sala: 'gimnasio-agua', llegada: { x: 9, y: 13, mira: 'e' }, rival: RIVAL_TRAMO['tramo-1']!, numero: 1 },
+  'tramo-2': { tramo: TRAMOS_AGUA['tramo-2']!, sala: 'gimnasio-agua', llegada: { x: 9, y: 8, mira: 'e' }, rival: RIVAL_TRAMO['tramo-2']!, numero: 2 },
+  'tramo-3': { tramo: TRAMOS_AGUA['tramo-3']!, sala: 'gimnasio-agua', llegada: { x: 9, y: 3, mira: 'e' }, rival: RIVAL_TRAMO['tramo-3']!, numero: 3 },
 };

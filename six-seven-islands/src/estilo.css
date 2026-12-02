@@ -1671,7 +1671,9 @@ body {
 }
 .regata-titulo {
   top: 18px;
-  font-size: 18px;
+  left: 18px;
+  transform: none;
+  font-size: 17px;
 }
 .regata-ayuda {
   bottom: 18px;

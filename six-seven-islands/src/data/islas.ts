@@ -183,7 +183,7 @@ export const TENERIFE: DatosIsla = {
     { hasta: 'vencido:mago-tegueste', texto: 'Sube por La Matanza hasta la romería de Tegueste' },
     { hasta: 'guagua-sur', texto: 'Vuelve a Santa Cruz y coge la guagua 111 al sur, en la parada de abajo' },
     { hasta: 'vencido:instructora-radazul', texto: 'Bucea en Radazul y vence a la instructora del club náutico' },
-    { hasta: 'vencido:guardesa-abades', texto: 'Coge la guagua a Abades y habla con la guardesa del sanatorio' },
+    { hasta: 'vencido:guardesa-abades', texto: 'Coge la guagua a Abades y vence a la guardesa, en la playa' },
     { hasta: 'vencido:pastor-buzanada', texto: 'Sigue en guagua hasta Buzanada, en el interior de Arona' },
     { hasta: 'sello-visto', texto: 'Baja a Los Cristianos y sube al Teide por Los Gigantes y Las Cañadas' },
     { hasta: 'isla4-completada', texto: 'El barco de Los Cristianos a La Gomera saldrá pronto' },
