@@ -26,6 +26,11 @@ export interface DefEntrenador {
    */
   pregunta?: boolean;
   /**
+   * Antes del combate, una agarrada de lucha canaria decide quién empieza (los del terrero de Agaete;
+   * ISLA-3.md, C): la barra de la captura; en el verde ganas siempre, en el blanco la mitad de las veces.
+   */
+  agarrada?: boolean;
+  /**
    * Lucha junto a otro entrenador, dos contra dos, y tú con tu segundo amigo al lado (los líderes del
    * terrero de Agaete). El amigo lleva la primera de las iniciales que quedan, evolucionada a
    * `nivelAliado`, y `extraAliado`. `nombres`: quién saca a cada rival (este y el otro).

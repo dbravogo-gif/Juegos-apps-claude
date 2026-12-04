@@ -132,7 +132,7 @@ propuesta de Claude y qué frena mientras siga abierto.
 ## Tareas del autor que no son decisiones
 
 Aprobado por el autor el 2026-11-29 y pendiente de Claude, en este orden: los ataques (`PLAN-ATAQUES.md`),
-la agarrada de lucha canaria antes de los combates del terrero (Gran Canaria aprobada), Tenerife por
+la agarrada de lucha canaria antes de los combates del terrero (hecha el 2026-12-04), Tenerife por
 fases con sus dos ramas (`ISLA-4.md`; la fase 1, hecha el 2026-11-30) y D7, D5, D8 (miniaturas) y D4 (tiendas;
 las MT, solo en una tienda especial de Santa Cruz).
 
