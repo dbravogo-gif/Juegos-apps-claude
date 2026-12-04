@@ -22,6 +22,8 @@ const COLOR: Partial<Record<Casilla, string>> = {
   Y: '#5d8a3a',
   b: '#9fcf5a',
   '=': '#9a8f88',
+  '%': '#d9d2c3',
+  '^': '#d9d2c3',
   C: '#FFF4E0',
   M: '#f6d7a6',
   R: '#ffb3b3',

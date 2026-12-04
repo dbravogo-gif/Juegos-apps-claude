@@ -114,6 +114,15 @@ function probarIsla(c: Isla): void {
       expect(() => construirMundo(roto)).toThrow(/mide/);
     });
 
+    it('detecta una guirnalda que se sale de su zona', () => {
+      const z = ISLA.zonas[0];
+      const ancho = z.mapa[0].length;
+      const rota: DefIsla = { ...ISLA, zonas: [{ ...z, guirnaldas: [[0, 0, ancho, 0]] }] };
+      expect(() => construirMundo(rota)).toThrow(/guirnalda/);
+      const buena: DefIsla = { ...ISLA, zonas: [{ ...z, guirnaldas: [[0, 0, ancho - 1, 0]] }] };
+      expect(() => construirMundo(buena)).not.toThrow();
+    });
+
     it('tiene los tamaños de su documento', () => {
       const tam = Object.fromEntries(ISLA.zonas.map((z) => [z.id, [z.mapa[0].length, z.mapa.length]]));
       expect(tam).toEqual(c.tam);

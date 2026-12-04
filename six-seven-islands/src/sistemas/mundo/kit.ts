@@ -267,6 +267,50 @@ export function muroPiedra(semilla: number): BufferGeometry {
   return M.fusionar();
 }
 
+/**
+ * Un tramo del sanatorio en ruinas de Abades (Tenerife; probador, 2026-12-02: «se lee como muretes de
+ * huerta»): muro de cal desgastada, alto y sin techo, a lo largo de x (de -0,5 a 0,5). Manchas de
+ * humedad y trozos donde se ve la piedra. Una variante tiene el hueco de una ventana; la otra, el
+ * remate roto y cascotes al pie.
+ */
+export function ruina(semilla: number): BufferGeometry {
+  const r = azar(semilla);
+  const M = new Montaje();
+  const cal = '#D9D2C3';
+  const mancha = '#B8AE9C';
+  const piedra = '#8F857A';
+  const G = 0.22;
+  const tramo = (x0: number, x1: number, y0: number, y1: number, color = cal) =>
+    M.pon(new BoxGeometry(x1 - x0, y1 - y0, G).translate((x0 + x1) / 2, (y0 + y1) / 2, 0), color, 0.94 + r() * 0.1);
+  if (semilla % 2 === 0) {
+    // El hueco de la ventana, entre dos pilares, con su alféizar y su dintel.
+    tramo(-0.5, 0.5, 0, 0.55);
+    // Remate recto: con escalones aquí también, el muro de fondo parecía almenado, de castillo.
+    tramo(-0.5, -0.17, 0.55, 1.28);
+    tramo(0.17, 0.5, 0.55, 1.26);
+    tramo(-0.17, 0.17, 1.02, 1.27);
+    M.pon(new BoxGeometry(0.4, 0.04, G + 0.06).translate(0, 0.57, 0), mancha);
+  } else {
+    // El remate roto, a escalones, y los cascotes que se cayeron.
+    tramo(-0.5, 0.5, 0, 0.78);
+    tramo(-0.5, -0.12, 0.78, 1.3);
+    tramo(-0.12, 0.2, 0.78, 1.04);
+    tramo(0.2, 0.5, 0.78, 0.9);
+    for (let i = 0; i < 3; i++) {
+      const g = abollar(new SphereGeometry(0.07 + r() * 0.04, 5, 3), 0.25, semilla + i * 13)
+        .translate(0.05 + i * 0.16 + (r() - 0.5) * 0.05, 0.05, 0.2 + r() * 0.08);
+      M.pon(g, i === 1 ? piedra : cal, 0.85 + r() * 0.15);
+    }
+  }
+  // La humedad que sube desde el suelo y los trozos donde se cayó la cal, por las dos caras.
+  for (const z of [G / 2 + 0.005, -G / 2 - 0.005]) {
+    M.pon(new BoxGeometry(0.96, 0.16 + r() * 0.08, 0.01).translate(0, 0.09, z), mancha, 0.95);
+    const px = (r() - 0.5) * 0.5;
+    M.pon(new BoxGeometry(0.16 + r() * 0.1, 0.12 + r() * 0.08, 0.012).translate(px, 0.32 + r() * 0.15, z), piedra);
+  }
+  return M.fusionar();
+}
+
 /** Un laurel de la laurisilva: tronco algo torcido y una copa redonda de varias bolas abolladas. */
 export function laurel(semilla: number): BufferGeometry {
   const r = azar(semilla);
@@ -946,6 +990,7 @@ export const KIT = {
   lajas: (s: number) => lajasMalpais(s),
   colada,
   muro: muroPiedra,
+  ruina,
   vid,
   tunera,
   volcan,
@@ -993,6 +1038,7 @@ export const VARIANTES: Record<PiezaKit, number> = {
   lajas: 3,
   colada: 3,
   muro: 2,
+  ruina: 2,
   vid: 2,
   tunera: 2,
   volcan: 3,

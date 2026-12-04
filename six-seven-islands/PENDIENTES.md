@@ -174,7 +174,8 @@ Lista viva (2026-11-13). Lo de arriba son decisiones; esto es trabajo suyo:
     «Meta», avisos al chocar, Esc para abandonar, dificultad más justa en los tramos 2 y 3); el
     buceo de Radazul (ahora te hundes hasta el pecho, con ondas); la parada y la guagua en cada
     pueblo; el pinar entre zonas; el barranco hundido y las viñas en filas de La Matanza; los
-    magos de Tegueste y los bueyes; los acantilados de Los Gigantes; la ola en el gimnasio del Puerto.
+    magos de Tegueste y los bueyes; los acantilados de Los Gigantes; la ola en el gimnasio del Puerto;
+    el sanatorio en ruinas de Abades; la plaza de Tegueste de fiesta, con guirnaldas y bailadores.
 - **Revisar la lista de ataques** (2026-12-02): hoja «Ataques» de
   `conceptos/criaturas/plan-criaturas.xlsx`. Cambia los nombres que no te gusten (y los números, si
   quieres) y súbelo; o dime solo qué cambiar. Son 151, por tipo y por escalón.

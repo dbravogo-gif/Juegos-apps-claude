@@ -94,7 +94,7 @@ const esLider = (p: DefPersonaje): boolean => p.id.startsWith('lider-');
 /** El color de la ropa de cada vecino según su oficio; sin oficio conocido, uno de varios, fijo por id. */
 const OFICIOS: readonly [RegExp, number][] = [
   // La romería de Tegueste: las magas, de falda roja; los magos, de chaleco oscuro.
-  [/^(maga|romera)-tegueste/, 0xa8323a],
+  [/^(maga|romera|bailadora)-tegueste/, 0xa8323a],
   [/-tegueste$/, 0x5a4636],
   [/^madre/, 0x9b6fb5],
   [/camarer/, 0x8e3b46],
@@ -127,7 +127,9 @@ const esComandante = (p: DefPersonaje): boolean => p.id.startsWith('comandante-'
  * y de su color. Con la capucha o el gorro de los demás parecían caballeros con casco (probador,
  * 2026-12-02). La niña, no: sigue de niña.
  */
-const MAGOS = /^(mago|maga|romera|tocador|vecino|boyero)-tegueste$/;
+const MAGOS = /^(mago|maga|romera|tocador|vecino|boyero|bailador|bailadora)-tegueste$/;
+/** Los que bailan la isa en la plaza de Tegueste: en vez de estar quietos, celebran (probador, 2026-12-02). */
+const BAILAN = /^bailadora?-tegueste$/;
 
 /** Un número fijo por id, para variar sin azar. */
 const hashId = (id: string): number => {
@@ -288,6 +290,13 @@ export class Personaje implements Subsistema {
           const [x, y] = deClave(k);
           f.raiz.position.set(x, pies(mapa.casillas.get(k)), y);
           if (esLider(p)) f.raiz.scale.setScalar(1.25);
+          const baile = BAILAN.test(p.id) ? f.acciones.get('Cheer') : undefined;
+          if (baile) {
+            f.parado = 'Cheer';
+            this.animar(f, 'Cheer');
+            // Cada uno a su compás: los dos a la vez parecían una máquina.
+            baile.time = ((hashId(p.id) % 10) / 10) * baile.getClip().duration;
+          }
           if (p.postura === 'tumbado') {
             // Boca arriba sobre su toalla, con la cabeza al norte y los pies en el borde sur de la
             // casilla. No se gira al hablar.

@@ -38,6 +38,7 @@ const PRESUPUESTO: Record<PiezaKit, number> = {
   // Solo tres yuntas en todo el juego (Tegueste): pueden ser más redondas.
   yunta: 1000,
   parada: 400,
+  ruina: 300,
   guagua: 500,
   // El pinar son cientos de pinos en una malla: muy ligero.
   pinoLejano: 80,
@@ -86,6 +87,7 @@ const RADIO: Record<PiezaKit, number> = {
   // La guagua ocupa tres casillas en fila.
   guagua: 1.45,
   pinoLejano: 0.6,
+  ruina: 0.6,
   // Las hojas tocan las de la casilla de al lado: así la fila se ve seguida.
   espaldera: 0.6,
   sello: 0.7,

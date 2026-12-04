@@ -228,7 +228,10 @@ z.r(22, 8, 6, 4, '"')
 z.r(1, 8, 5, 1, '='); z.r(1, 9, 5, 12, '"')                     # la huerta del oeste
 z.r(10, 14, 1, 7, '='); z.r(11, 14, 16, 7, '"')                 # y la del este
 for x, y in ((4, 2), (17, 2), (4, 5), (17, 5), (27, 4), (2, 22), (13, 22), (27, 16)): z.p(x, y, 'T')
-zonas['tegueste'] = dict(nombre='Tegueste', origen=(-26, -50), z=z, altura=1, hierba=False, casas='rural', arboles='laurel', flora='laurisilva')
+# La plaza, de fiesta (probador, 2026-12-02: «no parece de fiesta»): guirnaldas de banderitas entre los
+# laureles de las esquinas, por el borde de arriba y cruzadas, y una pareja bailando la isa.
+zonas['tegueste'] = dict(nombre='Tegueste', origen=(-26, -50), z=z, altura=1, hierba=False, casas='rural', arboles='laurel', flora='laurisilva',
+                         guirnaldas=[(4, 2, 17, 2), (4, 2, 17, 5), (4, 5, 17, 2)])
 
 # 7. Radazul (30 × 22, fase 3): el puerto deportivo al sur de Santa Cruz, la primera parada de la
 # guagua 111. No se llega andando: la guagua te deja en la parada (arriba a la izquierda). El paseo
@@ -254,7 +257,9 @@ zonas['radazul'] = dict(nombre='Radazul', origen=(2, 34), z=z, alturas=alt, hier
 
 # 8. Abades (32 × 24, fase 3): la segunda parada de la guagua, en la costa del sureste, entre
 # cardones. El sanatorio, que se construyó para cuidar a enfermos de lepra y nunca llegó a abrir, es
-# hoy una ruina sin techo: muros bajos (`=`) y la hierba que ha crecido dentro. Alrededor hay
+# hoy una ruina sin techo: muros altos de cal (`%`) al fondo, a los lados y en las esquinas, y el de
+# delante y los tabiques, de la misma cal pero derrumbados (`^`, bajos para que no tapen a quien
+# entra; probador, 2026-12-02: «se lee como muretes de huerta»). Dentro ha crecido la hierba. Alrededor hay
 # leyendas, así que es la zona de misterio de la isla; se trata con respeto (ISLA-4.md). La iglesia,
 # las casas de los pescadores y la playa. La parada, arriba a la izquierda; la guardesa, en la playa.
 z = Z(32, 24, ':'); z.borde('#')
@@ -263,8 +268,9 @@ z.camino([(3,1),(3,12)], ancho=2)                               # la calle de la
 z.camino([(3,12),(20,12)], ancho=2)                             # el camino a la playa
 z.camino([(13,10),(13,11)])                                     # la entrada al sanatorio
 z.r(8, 2, 12, 8, '"')                                           # dentro del sanatorio, la hierba
-z.r(8, 2, 12, 1, '='); z.r(8, 9, 12, 1, '='); z.r(8, 2, 1, 8, '='); z.r(19, 2, 1, 8, '=')   # los muros
-z.r(13, 3, 1, 4, '='); z.r(9, 6, 3, 1, '='); z.r(15, 5, 3, 1, '=')   # tabiques de lo que fueron salas
+z.r(8, 9, 12, 1, '^')                                           # el muro de delante, derrumbado
+z.r(8, 2, 12, 1, '%'); z.r(8, 2, 1, 8, '%'); z.r(19, 2, 1, 8, '%')   # los muros que siguen en pie
+z.r(13, 3, 1, 4, '^'); z.r(9, 6, 3, 1, '^'); z.r(15, 5, 3, 1, '^')   # tabiques de lo que fueron salas
 z.p(13, 9, ':')                                                 # el hueco de la puerta
 z.r(9, 15, 5, 4, 'M')                                           # la iglesia (sin puerta)
 z.p(11, 19, 'g')                                                # la placa
@@ -446,6 +452,8 @@ PERSONAJES['tegueste'] = [
    "{ id: 'nina-tegueste', x: 14, y: 4, mira: 's', frase: '¡Mira la iglesia! Cuando acabe la romería, tiran voladores desde la plaza.' }",
    "{ id: 'maga-tegueste', x: 16, y: 5, mira: 's', frase: 'De la carreta te dan de todo: papas, pescado salado, vino… ¡Coge, coge, que es romería!' }",
    "{ id: 'boyero-tegueste', x: 20, y: 7, mira: 'o', frase: 'Los bueyes van despacito, que llevan la carreta llena. En la romería nadie tiene prisa.' }",
+   "{ id: 'bailador-tegueste', x: 11, y: 3, mira: 'e', frase: 'La isa se baila en filas que se cruzan y se vuelven a juntar. Si pierdes el paso, sonríe y sigue, que nadie se fija.' }",
+   "{ id: 'bailadora-tegueste', x: 12, y: 3, mira: 'o', frase: 'Mi abuela aprendió la isa en esta plaza, y yo con ella. Cuando el tocador vuelva a empezar, ¡te toca bailar a ti!' }",
 ]
 PERSONAJES['radazul'] = [
    # La parada: el conductor de la 111, que lleva de vuelta a Santa Cruz y, más adelante, a Abades.
@@ -541,6 +549,7 @@ for zid, v in zonas.items():
     t+=bloque(OBJETOS.get(zid,[]),'objetos')
     if v.get('arboles'): t+=f"      arboles: '{v['arboles']}',\n"
     if v.get('vid'): t+=f"      vid: '{v['vid']}',\n"
+    if v.get('guirnaldas'): t+="      guirnaldas: ["+", ".join(f"[{', '.join(map(str, g))}]" for g in v['guirnaldas'])+"],\n"
     if v.get('alturas'): t+="      alturas: [\n"+''.join(f"        '{f}',\n" for f in v['alturas'])+"      ],\n"
     else: t+=f"      altura: {v['altura']},\n"
     t+="      mapa: [\n"+''.join(f"        '{f}',\n" for f in z.filas())+"      ],\n    },\n"
