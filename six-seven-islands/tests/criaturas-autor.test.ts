@@ -2,7 +2,7 @@
 // herramientas/criaturas/juego.py) y su escala por altura (ARTE.md, «Escala de las criaturas»).
 import { describe, expect, it } from 'vitest';
 import { MODELO_FINAL_INICIAL, MODELO_INICIAL } from '../src/arte/criaturas3d';
-import { ESCALA_MAXIMA, ESCALA_MINIMA, escalaPorAltura } from '../src/arte/escala-criaturas';
+import { ALTO_MINIMO_COMPANERA, ESCALA_MAXIMA, ESCALA_MINIMA, TAMANO_COMPANERA, altoCompanera, escalaPorAltura } from '../src/arte/escala-criaturas';
 import { DATOS_COMBATE_PRUEBA as DATOS, MODELO_DE } from '../src/data/combate-prueba';
 import { ESPECIES_CRIATURAS } from '../src/data/criaturas';
 
@@ -45,10 +45,21 @@ describe('escala por altura', () => {
     expect(escalaPorAltura(0.6)).toBeCloseTo(1);
   });
 
-  it('comprime la diferencia: 0,3 m frente a 3 m se ve unas 3 veces, no 10', () => {
-    const razon = escalaPorAltura(1.8) / escalaPorAltura(0.3);
-    expect(razon).toBeCloseTo(Math.sqrt(6), 5);
+  it('comprime la diferencia: 0,3 m frente a 3 m se ve menos de 3,5 veces, no 10', () => {
+    const razon = escalaPorAltura(2.4) / escalaPorAltura(0.6);
+    expect(razon).toBeCloseTo(2, 5);
     expect(escalaPorAltura(3) / escalaPorAltura(0.3)).toBeLessThan(3.5);
+  });
+
+  it('D7: las pequeñas se ven al menos al 85 % y la compañera, a algo más de media persona', () => {
+    expect(escalaPorAltura(0.3)).toBe(0.85);
+    expect(escalaPorAltura(0.4)).toBe(0.85);
+    expect(escalaPorAltura(0.5)).toBeGreaterThan(0.85);
+    expect(altoCompanera(0.4)).toBe(ALTO_MINIMO_COMPANERA);
+    expect(ALTO_MINIMO_COMPANERA / 1.25).toBeGreaterThan(0.5);
+    // Las grandes, a su altura comprimida: más que el mínimo y menos que una persona.
+    expect(altoCompanera(3)).toBeCloseTo(TAMANO_COMPANERA * ESCALA_MAXIMA, 5);
+    expect(altoCompanera(3)).toBeLessThan(1.25);
   });
 
   it('ni la más pequeña desaparece ni la más grande se sale', () => {

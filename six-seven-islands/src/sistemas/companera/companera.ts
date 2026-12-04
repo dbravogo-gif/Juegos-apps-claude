@@ -4,7 +4,7 @@
 
 import { type Group } from 'three/webgpu';
 import { figuraCriatura } from '../../arte/criaturas3d';
-import { escalaPorAltura } from '../../arte/escala-criaturas';
+import { altoCompanera } from '../../arte/escala-criaturas';
 import { DATOS_COMBATE_PRUEBA, ESPECIE_INICIAL, MODELO_DE } from '../../data/combate-prueba';
 import type { Direccion } from '../../core/mundo';
 import type { Ctx, Subsistema } from '../../motor/motor';
@@ -14,8 +14,6 @@ import { Rastro, type Punto } from './rastro';
 
 /** A cuánto va detrás del jugador, en casillas. */
 const DISTANCIA = 1;
-/** Tamaño de las primeras formas, más pequeñas que las personas (1,25). */
-export const TAMANO_COMPANERA = 0.6;
 /** Un salto más largo que esto (entrar en una sala, aparecer) recoloca a la compañera detrás. */
 const SALTO = 2.5;
 const DETRAS: Record<Direccion, [number, number]> = { n: [0, 1], s: [0, -1], e: [-1, 0], o: [1, 0] };
@@ -57,9 +55,10 @@ export class Companera implements Subsistema {
     this.pedida = especie;
     const modelo = MODELO_DE[especie];
     if (!modelo) return;
-    // A su altura respecto al jugador, comprimida como en combate (ARTE.md, «Escala de las criaturas»).
+    // A su altura respecto al jugador, comprimida como en combate y con un mínimo (ARTE.md, «Escala
+    // de las criaturas»).
     const altura = DATOS_COMBATE_PRUEBA.especies[especie]?.altura;
-    void figuraCriatura(modelo, 'color', TAMANO_COMPANERA * escalaPorAltura(altura)).then((f) => {
+    void figuraCriatura(modelo, 'color', altoCompanera(altura)).then((f) => {
       if (this.pedida !== especie) return;
       this.figura?.removeFromParent();
       this.figura = f;
