@@ -5,7 +5,6 @@
 // combate contra la de Roca.
 import { describe, expect, it } from 'vitest';
 import { crearCriatura } from '../src/core/criatura';
-import { MAX_MOVIMIENTOS } from '../src/core/progreso';
 import { crearRng } from '../src/core/rng';
 import { DATOS_COMBATE_PRUEBA as DATOS, ESPECIE_INICIAL } from '../src/data/combate-prueba';
 
@@ -28,10 +27,6 @@ describe('ataques que se aprenden', () => {
         else expect(m.tipo, `${e.id}: ${m.id}`).toBe('comun');
       }
     }
-  });
-
-  it('ninguna aprende más de cuatro: aún no hay pantalla para olvidar uno', () => {
-    for (const e of especies) expect(new Set(e.aprende.map((a) => a.movimiento)).size, e.id).toBeLessThanOrEqual(MAX_MOVIMIENTOS);
   });
 
   it('las iniciales aprenden su primer ataque de tipo entre el 7 y el 9, antes del gimnasio de Roca', () => {

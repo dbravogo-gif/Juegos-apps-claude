@@ -1563,6 +1563,29 @@ body {
   padding: 5px 12px;
 }
 
+/* Al olvidar un ataque: cinco botones de una línea, para que la caja no crezca y tape tu ficha. */
+.combate-menu.compacto .combate-ataque {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+}
+
+.combate-menu.compacto .combate-ataque b {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.combate-menu.compacto .combate-ataque small i {
+  margin-right: 0;
+}
+
+.combate-menu.compacto .combate-ataque:last-child {
+  grid-column: 1 / -1;
+}
+
 .combate-ataque.apagado {
   opacity: 0.45;
 }

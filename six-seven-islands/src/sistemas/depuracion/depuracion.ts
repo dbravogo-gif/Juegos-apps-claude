@@ -34,6 +34,8 @@ export interface GanchosJuego {
    *  (de cualquier isla); `dobles`, dos contra dos contra dos de ella, con tu primera repetida de amiga. */
   salvaje(especie: string, nivel?: number, op?: { fondo?: string; dobles?: boolean }): void;
   probarEvolucion(tipo: string): void;
+  /** Que una especie enseñe un ataque a un nivel: para ver la pantalla de olvidar un ataque. */
+  ensenar(especie: string, nivel: number, movimiento: string): void;
   /** La regata en curso: el piloto experto lleva el rumbo (`true`) o lo lleva quien juega. */
   pilotoRegata(experto: boolean): void;
   /** Los últimos efectos de sonido pedidos, del más viejo al más nuevo. */
@@ -116,6 +118,11 @@ export class Depuracion implements Subsistema {
       probarEvolucion: (tipo) => {
         if (!ctx.tiene('partida')) throw new Error('En la vitrina no hay partida');
         ctx.get<Subsistema & { probarEvolucion(t: string): void }>('partida').probarEvolucion(tipo);
+      },
+      ensenar: (especie, nivel, movimiento) => {
+        const e = DATOS_COMBATE_PRUEBA.especies[especie];
+        if (!e || !DATOS_COMBATE_PRUEBA.movimientos[movimiento]) throw new Error(`No existe «${especie}» o «${movimiento}»`);
+        e.aprende.push({ nivel, movimiento });
       },
       contadores: () => this.render.contadores(),
       calidad: cambiarCalidad,

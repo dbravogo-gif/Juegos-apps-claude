@@ -38,7 +38,7 @@ import { nombreDe } from '../../core/criatura';
 import type { Clima, Criatura } from '../../core/modelo';
 import { CALIDAD_ZONA, MEDIA_BLANCA, MEDIA_VERDE, zonaBarra } from '../../core/captura';
 import { crearRng } from '../../core/rng';
-import { evolucionar, evolucionesPosibles, evolucionesTrasCombate, type SubidaNivel } from '../../core/progreso';
+import { aprenderMovimiento, evolucionar, evolucionesPosibles, evolucionesTrasCombate, MAX_MOVIMIENTOS, movimientosDelNivel, repartirMovimientos, type SubidaNivel } from '../../core/progreso';
 import { perdidaPorDerrota } from '../../core/economia';
 import { BOLSILLOS, bolsilloDe, type IdBolsillo } from '../../data/bolsillos';
 import { vidaMaxima } from '../../core/estadisticas';
@@ -162,8 +162,11 @@ const chipsTipos = (tipos: readonly string[]) => tipos.map(chipTipo).join('');
 const ESTADISTICA: Record<string, string> = { fuerza: 'la fuerza', escudo: 'el escudo', magia: 'la magia', resMagica: 'la resistencia mágica', celeridad: 'la celeridad' };
 
 type Fase = 'fuera' | 'entrando' | 'mensajes' | 'menu' | 'barra' | 'saliendo';
-/** Qué menú está abierto: el principal, los ataques, la mochila, el equipo o el cambio obligado. */
-type Menu = 'raiz' | 'ataques' | 'mochila' | 'equipo' | 'forzado' | 'objetivo';
+/**
+ * Qué menú está abierto: el principal, los ataques, la mochila, el equipo, el cambio obligado, la
+ * rival a la que atacar, o qué ataque olvidar para aprender uno nuevo (y su «¿seguro?»).
+ */
+type Menu = 'raiz' | 'ataques' | 'mochila' | 'equipo' | 'forzado' | 'objetivo' | 'olvidar' | 'olvidar-si';
 
 interface Opcion {
   html: string;
@@ -261,6 +264,11 @@ export class Combate implements Subsistema {
   private figurasEvolucion = new Map<string, { figura: Group; alto: number }>();
   /** La evolución en curso: hasta el destello, Esc la para. */
   private evolucion: { parable: boolean; cancelada: boolean } | null = null;
+  /**
+   * La pregunta de qué ataque olvidar: de quién (su índice en tu equipo), el ataque nuevo, el hueco
+   * que se ha elegido para olvidar y el aviso de que ya se ha decidido (el paso de la cola espera).
+   */
+  private olvido: { indice: number; nuevo: string; hueco?: number; hecho: { listo: boolean } } | null = null;
   /** Desde que empieza la escena de la evolución hasta que se cierra la arena: su cámara es la de siempre. */
   private escenaEvolucion = false;
   /** Solo los ganchos de prueba: el fondo de este combate, de cualquier isla. */
@@ -1215,7 +1223,7 @@ export class Combate implements Subsistema {
           this.repartoContado = !!ev.repartida;
           for (const s of ev.subidas) {
             this.encolar({ texto: `¡${ev.nombre} sube al nivel ${s.nivel}!`, sonido: 'nivel', duracion: 1.3, saltable: true, empezar: () => this.pintarSubida(ev.indice, s) });
-            for (const m of s.aprendidos) this.encolar({ texto: `¡${ev.nombre} aprende ${DATOS.movimientos[m]?.nombre ?? m}!`, duracion: 1.2, saltable: true });
+            for (const p of this.pasosAprender(ev.indice, s.aprendidos, s.pendientes)) this.encolar(p);
           }
           break;
         }
@@ -1330,7 +1338,7 @@ export class Combate implements Subsistema {
     }
     // La T abre o cierra la tabla de tipos; con ella abierta, Esc solo la cierra.
     const tabla = this.entrada.consumir('tabla');
-    if (this.fase === 'menu' && tabla) this.alternarTipos();
+    if (this.fase === 'menu' && tabla && !this.olvido) this.alternarTipos();
     if (!this.panelTipos.hidden && (cancelar || this.fase !== 'menu')) {
       this.panelTipos.hidden = true;
       if (cancelar) return;
@@ -1346,7 +1354,8 @@ export class Combate implements Subsistema {
         const columnas = this.menu.classList.contains('lista') ? 1 : 2;
         const paso = dir === 'e' ? 1 : dir === 'o' ? -1 : dir === 's' ? columnas : -columnas;
         if (columnas === 2 || dir === 'n' || dir === 's') {
-          const n = this.eleccion + paso;
+          // Al olvidar, el quinto (no aprender) ocupa toda la fila de abajo: ↓ llega desde las dos columnas.
+          const n = this.menuActual === 'olvidar' && dir === 's' ? Math.min(this.eleccion + paso, this.opciones.length - 1) : this.eleccion + paso;
           if (n >= 0 && n < this.opciones.length && n !== this.eleccion) {
             this.eleccion = n;
             this.ctx.eventos.emit('sonido:tocar', { nombre: 'seleccion' });
@@ -1363,9 +1372,14 @@ export class Combate implements Subsistema {
       if ((confirmar || (numero !== null && numero < this.opciones.length)) && o?.activa) {
         this.ctx.eventos.emit('sonido:tocar', { nombre: 'confirmar' });
         o.elegir();
+      } else if (cancelar && this.menuActual === 'olvidar') {
+        // X no decide sola: lleva a «no aprenderlo», que se confirma con A.
+        this.ctx.eventos.emit('sonido:tocar', { nombre: 'atras' });
+        this.eleccion = this.opciones.length - 1;
+        this.pintarMenu();
       } else if (cancelar && this.menuActual !== 'raiz' && this.menuActual !== 'forzado') {
         this.ctx.eventos.emit('sonido:tocar', { nombre: 'atras' });
-        this.abrirMenu(this.menuActual === 'objetivo' ? 'ataques' : 'raiz');
+        this.abrirMenu(this.menuActual === 'objetivo' ? 'ataques' : this.menuActual === 'olvidar-si' ? 'olvidar' : 'raiz');
       }
       return;
     }
@@ -1421,7 +1435,9 @@ export class Combate implements Subsistema {
     this.fase = 'menu';
     this.menuActual = cual;
     const e = this.estado!;
-    const c = this.activa(0)!;
+    // Al olvidar un ataque, la que aprende: puede no estar luchando (el repartidor, la evolución).
+    const olvido = cual === 'olvidar' || cual === 'olvidar-si' ? this.olvido : null;
+    const c = olvido ? e.lados[0].equipo[olvido.indice]! : this.activa(0)!;
     const nombre = nombreDe(c, DATOS);
     const boton = (titulo: string, detalle = '') => `<b>${titulo}</b>${detalle ? `<small>${detalle}</small>` : ''}`;
     let texto = `¿Qué hará ${nombre}?`;
@@ -1502,6 +1518,37 @@ export class Combate implements Subsistema {
         });
         break;
       }
+      case 'olvidar': {
+        // Sus cuatro ataques y, el quinto, el nuevo: elegirlo es no aprenderlo (como en el género).
+        const nuevo = DATOS.movimientos[olvido!.nuevo]!;
+        texto = `¿Qué ataque olvida ${nombre} para aprender ${nuevo.nombre}?`;
+        this.opciones = [
+          ...c.movimientos.map((m, hueco) => {
+            const mov = DATOS.movimientos[m.id]!;
+            return {
+              // En una línea, sin los PP (van en el panel): con cinco, la caja tapaba tu ficha.
+              html: boton(mov.nombre, chipTipo(mov.tipo || 'comun')),
+              activa: true,
+              elegir: () => {
+                olvido!.hueco = hueco;
+                this.abrirMenu('olvidar-si');
+              },
+            };
+          }),
+          { html: boton(`No aprender ${nuevo.nombre}`, chipTipo(nuevo.tipo || 'comun')), activa: true, elegir: () => this.acabarOlvido(null) },
+        ];
+        break;
+      }
+      case 'olvidar-si': {
+        // Un «¿seguro?»: olvidar no tiene vuelta atrás.
+        const viejo = DATOS.movimientos[c.movimientos[olvido!.hueco!]!.id]!;
+        texto = `¿Seguro que ${nombre} olvida ${viejo.nombre} para aprender ${DATOS.movimientos[olvido!.nuevo]!.nombre}?`;
+        this.opciones = [
+          { html: boton(`Sí, olvidar ${viejo.nombre}`), activa: true, elegir: () => this.acabarOlvido(olvido!.hueco!) },
+          { html: boton('No'), activa: true, elegir: () => this.abrirMenu('olvidar') },
+        ];
+        break;
+      }
       case 'equipo':
       case 'forzado': {
         texto = cual === 'forzado' ? '¿A quién sacas?' : '¿A quién sacas? (X: volver)';
@@ -1520,6 +1567,7 @@ export class Combate implements Subsistema {
     this.texto.textContent = texto;
     this.menu.hidden = false;
     this.menu.classList.toggle('lista', cual === 'mochila' || cual === 'equipo' || cual === 'forzado' || cual === 'objetivo');
+    this.menu.classList.toggle('compacto', cual === 'olvidar');
     this.menu.replaceChildren();
     this.botones = this.opciones.map((o) => {
       const b = document.createElement('span');
@@ -1533,7 +1581,64 @@ export class Combate implements Subsistema {
     this.eleccion = Math.max(0, this.opciones.findIndex((o) => o.activa));
     const ultimo = cual === 'ataques' ? c.movimientos.findIndex((m) => m.id === this.ultimoAtaque.get(c.uid)) : -1;
     if (ultimo >= 0 && this.opciones[ultimo]?.activa) this.eleccion = ultimo;
+    // Al volver del «¿seguro?», en el ataque que se iba a olvidar.
+    if (cual === 'olvidar' && olvido?.hueco !== undefined) this.eleccion = olvido.hueco;
     this.pintarMenu();
+  }
+
+  /**
+   * Los pasos de lo que aprende al subir de nivel o al evolucionar: los ataques que caben, con su
+   * mensaje, y por cada uno que no cabe, la pregunta de cuál olvidar (antes el quinto se perdía sin
+   * preguntar; PENDIENTES 11). `indice` es su sitio en tu equipo del combate.
+   */
+  private pasosAprender(indice: number, aprendidos: readonly string[], pendientes: readonly string[]): Paso[] {
+    const nombre = nombreDe(this.estado!.lados[0].equipo[indice]!, DATOS);
+    const nombreMov = (m: string) => DATOS.movimientos[m]?.nombre ?? m;
+    const pasos: Paso[] = aprendidos.map((m) => ({ texto: `¡${nombre} aprende ${nombreMov(m)}!`, duracion: 1.2, saltable: true }));
+    for (const m of pendientes) {
+      const hecho = { listo: false };
+      pasos.push(
+        { texto: `${nombre} quiere aprender ${nombreMov(m)}, pero ya sabe cuatro ataques.`, duracion: 1.8, saltable: true },
+        // Espera lo que haga falta: hasta que el jugador decida.
+        { duracion: 0.01, saltable: false, maximo: Infinity, empezar: () => this.abrirOlvido(indice, m, hecho), listo: () => hecho.listo },
+      );
+    }
+    return pasos;
+  }
+
+  private abrirOlvido(indice: number, nuevo: string, hecho: { listo: boolean }): void {
+    const c = this.estado?.lados[0].equipo[indice];
+    // Si entretanto ya lo sabe, o le cabe, no hay nada que preguntar.
+    if (!c || c.movimientos.some((m) => m.id === nuevo)) {
+      hecho.listo = true;
+      return;
+    }
+    if (c.movimientos.length < MAX_MOVIMIENTOS) {
+      this.estado!.lados[0].equipo[indice] = aprenderMovimiento(c, nuevo, c.movimientos.length, DATOS);
+      hecho.listo = true;
+      return;
+    }
+    this.olvido = { indice, nuevo, hecho };
+    this.abrirMenu('olvidar');
+  }
+
+  /** Olvida el ataque del hueco y aprende el nuevo; con `null`, no lo aprende. Sigue la cola. */
+  private acabarOlvido(hueco: number | null): void {
+    const o = this.olvido!;
+    const lista = this.estado!.lados[0].equipo;
+    const c = lista[o.indice]!;
+    const nombre = nombreDe(c, DATOS);
+    const nuevo = DATOS.movimientos[o.nuevo]!.nombre;
+    let texto = `${nombre} no aprende ${nuevo}.`;
+    if (hueco !== null) {
+      texto = `1, 2 y... ¡puf! ${nombre} olvida ${DATOS.movimientos[c.movimientos[hueco]!.id]!.nombre}. ¡Y aprende ${nuevo}!`;
+      lista[o.indice] = aprenderMovimiento(c, o.nuevo, hueco, DATOS);
+    }
+    this.olvido = null;
+    this.menu.hidden = true;
+    this.fase = 'mensajes';
+    o.hecho.listo = true;
+    this.cola.unshift({ texto, duracion: 1.8, saltable: true });
   }
 
   /** Abre o cierra la tabla de tipos para las dos criaturas que están luchando ahora. */
@@ -1571,6 +1676,18 @@ export class Combate implements Subsistema {
           `<span class="combate-titulo-ataque">${iconoCategoria(mov.categoria)}<b>${mov.nombre}</b></span>` +
           `<small>${cifras}</small><small class="combate-efecto">${d.efecto || '&nbsp;'}</small><small class="combate-pista">T: tabla de tipos · X: volver</small>`;
       }
+    }
+    // Al olvidar, lo mismo del ataque marcado (de los suyos o el nuevo), para comparar.
+    if (this.fase === 'menu' && this.menuActual === 'olvidar' && this.olvido) {
+      const c = this.estado!.lados[0].equipo[this.olvido.indice]!;
+      const m = c.movimientos[this.eleccion];
+      const mov = DATOS.movimientos[m?.id ?? this.olvido.nuevo]!;
+      const d = describirMovimiento(mov);
+      const cifras = [d.cifras, `PP ${m ? m.pp : mov.pp}/${mov.pp}`].filter(Boolean).join(' · ');
+      const pista = m ? `A: olvidarlo por ${DATOS.movimientos[this.olvido.nuevo]!.nombre} · X: no aprender` : 'Nuevo · A: no aprenderlo';
+      this.texto.innerHTML =
+        `<span class="combate-titulo-ataque">${iconoCategoria(mov.categoria)}<b>${mov.nombre}</b></span>` +
+        `<small>${cifras}</small><small class="combate-efecto">${d.efecto || '&nbsp;'}</small><small class="combate-pista">${pista}</small>`;
     }
   }
 
@@ -2044,6 +2161,15 @@ export class Combate implements Subsistema {
         // abrirla otra vez.
         this.velo.style.cssText = 'opacity:0';
         this.restosEvolucion.push({ grupo, nuevos });
+        // La forma nueva enseña lo suyo de ese nivel (si no se ha parado): justo después, antes de
+        // la siguiente evolución o del fundido.
+        if (!this.evolucion?.cancelada) {
+          const lista = equipo();
+          const i = lista.findIndex((c) => c.uid === uid);
+          const r = repartirMovimientos(lista[i]!, movimientosDelNivel(lista[i]!, DATOS), DATOS);
+          lista[i] = r.criatura;
+          this.cola.unshift(...this.pasosAprender(i, r.aprendidos, r.pendientes));
+        }
         this.evolucion = null;
       },
     });

@@ -278,7 +278,8 @@ Aplicado a los nuestros:
      Alisio, Garabato, Naife, Jején, Leche de tabaiba…).
    - **Lo de los antiguos canarios** (Tabona, Magado, Tagoror) va tratado con respeto.
    - **Ataques de hoy:** la columna «Hoy» dice cómo están ahora y cambian a la plantilla.
-   - **Pendiente:** aún no está en el juego; falta el aprendizaje (paso 4).
+   - **En los datos del juego (2026-12-04):** `src/data/ataques.ts`, generado por `ataques.py`. Nadie
+     la aprende todavía (paso 4) y los 23 de hoy mandan sobre la lista.
    - **Las tres mecánicas nuevas, hechas en el núcleo (2026-12-04):** rebote, recarga y los cinco
      climas, con la IA, los mensajes, lo que se ve al caer (piedras, lluvia, granizo) y pruebas
      (`ARCHITECTURE.md`, «Rebote, recarga y climas»). El gimnasio de Roca ya tiene desprendimiento.
@@ -289,6 +290,8 @@ Aplicado a los nuestros:
      recarga (`debeRecargar`); hoy le preguntaría y su elección no contaría.
 4. **El aprendizaje** de las 61 criaturas que ya están y de las iniciales. Coste alto. Las demás, al
    entrar cada una, con `juego.py`.
+   - **Hecho antes (2026-12-04):** la pantalla para olvidar un ataque. Sin ella, ninguna podía
+     aprender más de cuatro.
 5. **Equilibrio** con el simulador, y probador. Coste medio.
 
 ## Preguntas para el autor (contestadas: ver arriba)

@@ -43,10 +43,10 @@ propuesta de Claude y qué frena mientras siga abierto.
     - **Propuesta:** los del juego. Parpadean, se cierran al debilitarse y son iguales en
       todas (`prompts-meshy.md`).
 
-11. **Más ataques y la pantalla para olvidar uno** (2026-11-19). Hay solo unos 17 ataques y
-    ninguna criatura aprende más de cuatro, porque si ya sabe cuatro el quinto se pierde sin
-    preguntar. **Propuesta:** la pantalla de «¿Olvidar un ataque?» al subir de nivel, y después más
-    ataques por tipo (también uno flojo de fuego y otro de roca para las iniciales). Coste medio.
+11. **Más ataques y la pantalla para olvidar uno** (2026-11-19). **La pantalla, hecha
+    (2026-12-04):** al subir de nivel, al evolucionar y con el almendrado se elige cuál olvidar o no
+    aprenderlo (`ARCHITECTURE.md`). Los 151 ataques ya están en los datos; falta qué aprende cada
+    criatura (`PLAN-ATAQUES.md`, paso 4).
 
 12. **Las leyendas, fuera de Lanzarote:** aprobado por el autor el 2026-11-20; está en `HISTORIA.md`
     («Las cinco leyendas, escondidas»). Falta hacer sus escondites cuando lleguen esas islas.

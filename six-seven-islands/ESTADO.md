@@ -14,7 +14,7 @@ autor en `RESUMEN-ISLAS.md`; quedan por pasos D7 tamaños, D5 gimnasio de Aire, 
 tiendas. 61 criaturas en el juego, pasadas a 3D con la API de Meshy. Fondos pintados del autor: los
 12 de combate, encajados (`encaje.ts`), y los 17 de evolución. Sonidos por rango (`core/rango.ts`).
 La línea que se transforma, avión ↔ robot (`data/transformables.ts`). Ataques (`PLAN-ATAQUES.md`):
-en el núcleo, cólera, ceguera, rebote, recarga y climas (Roca: desprendimiento).
+núcleo con cólera, ceguera, rebote, recarga y climas; los 151 en los datos; pantalla para olvidar uno.
 
 ## Hecho
 
@@ -23,7 +23,7 @@ en el núcleo, cólera, ceguera, rebote, recarga y climas (Roca: desprendimiento
 
 ## Siguiente
 
-1. Ataques: la lista al juego y el aprendizaje (`PLAN-ATAQUES.md`, 3 y 4); luego, la agarrada.
+1. Ataques: qué aprende cada criatura y el equilibrio (`PLAN-ATAQUES.md`, 4 y 5); luego, la agarrada.
 2. Criaturas: reglas en `CRIATURAS.md`, plan de las 203 en `PLAN-CRIATURAS.md`, al juego con
    `herramientas/criaturas/juego.py`. Las Eléctricas, cuando el autor las haga en Meshy.
 3. Música grabada lista: falta que el autor suba las pistas (`src/assets/musica/LEEME.md`).

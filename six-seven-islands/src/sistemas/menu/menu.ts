@@ -21,7 +21,8 @@ import { calcularEstadisticas, vidaMaxima } from '../../core/estadisticas';
 import { exportarCodigo, importarCodigo } from '../../core/guardado';
 import { enVenta } from '../../core/economia';
 import { ESTADISTICAS, type Criatura, type Estadistica } from '../../core/modelo';
-import { evolucionesPosibles, expParaNivel } from '../../core/progreso';
+import { aprenderMovimiento, evolucionesPosibles, expParaNivel, movimientosDelNivel, repartirMovimientos } from '../../core/progreso';
+import { describirMovimiento } from '../../core/describir';
 import { svgMochila } from '../../arte/mochila';
 import { svgPintadera } from '../../arte/pintaderas';
 import { BOLSILLOS, bolsilloDe } from '../../data/bolsillos';
@@ -55,6 +56,8 @@ type Pantalla =
   | 'nueva'
   | 'tienda'
   | 'compra'
+  | 'olvidar'
+  | 'olvidar-si'
   | 'salir'
   | 'desarrollador'
   | 'dev-zona'
@@ -251,6 +254,11 @@ export class Menu implements Subsistema {
   private bolsillo = 0;
   /** Con la mochila abierta desde Equipo → Objeto: la criatura a la que se le usa lo que se elija. */
   private usarEn: number | null = null;
+  /**
+   * Qué ataque olvidar tras el almendrado (como en el combate; PENDIENTES 11): de quién, los ataques
+   * que no le caben, el hueco elegido, lo que se va contando y qué hacer al acabar.
+   */
+  private olvido: { indice: number; pendientes: string[]; hueco?: number; notas: string[]; seguir: (nota: string) => void } | null = null;
   /** El objeto que se va a usar (mientras se elige sobre quién) o a comprar (mientras se confirma). */
   private objeto: string | null = null;
   /** La opción elegida en las pantallas con vuelta, para volver a ella al regresar. */
@@ -366,6 +374,8 @@ export class Menu implements Subsistema {
     const pies: Partial<Record<Pantalla, string>> = {
       tienda: '',
       compra: '',
+      olvidar: '↑ ↓ elegir · A: aceptar · X: a «No aprender»',
+      'olvidar-si': '↑ ↓ elegir · A: aceptar · X: volver',
       mochila: '← → bolsillo · ↑ ↓ objeto · A: usar · X: volver',
       datos: '↑ ↓ otra criatura · →: verla en 3D · X: volver',
       vitrina: '← → girar · ↑ ↓ acercar · A: pose · X: volver',
@@ -753,6 +763,37 @@ export class Menu implements Subsistema {
         ];
         break;
       }
+      case 'olvidar': {
+        // Como en el combate: sus cuatro ataques y el nuevo, que es no aprenderlo.
+        const o = this.olvido!;
+        const c = equipo[o.indice]!;
+        const nuevo = DATOS.movimientos[o.pendientes[0]!]!;
+        this.titulo.textContent = `¿Qué olvida ${nombreDe(c, DATOS)} para aprender ${nuevo.nombre}?`;
+        this.opciones = [
+          ...c.movimientos.map((m, hueco) => ({
+            texto: DATOS.movimientos[m.id]!.nombre,
+            detalle: textoAtaque(m.id, m.pp),
+            activa: true,
+            elegir: () => {
+              o.hueco = hueco;
+              this.abrir('olvidar-si');
+            },
+          })),
+          { texto: `No aprender ${nuevo.nombre}`, detalle: `Nuevo: ${textoAtaque(nuevo.id)}`, activa: true, elegir: () => this.acabarOlvido(null) },
+        ];
+        break;
+      }
+      case 'olvidar-si': {
+        // Un «¿seguro?»: olvidar no tiene vuelta atrás.
+        const o = this.olvido!;
+        const viejo = DATOS.movimientos[equipo[o.indice]!.movimientos[o.hueco!]!.id]!;
+        this.titulo.textContent = `¿Seguro que olvida ${viejo.nombre} para aprender ${DATOS.movimientos[o.pendientes[0]!]!.nombre}?`;
+        this.opciones = [
+          { texto: `Sí, olvidar ${viejo.nombre}`, detalle: 'No tiene vuelta atrás.', activa: true, elegir: () => this.acabarOlvido(o.hueco!) },
+          { texto: 'No', activa: true, elegir: () => this.abrir('olvidar') },
+        ];
+        break;
+      }
       case 'compra': {
         const o = DATOS.objetos[this.objeto!];
         const precio = o.precio!;
@@ -777,6 +818,8 @@ export class Menu implements Subsistema {
     // si no, a la primera que se pueda. Al mover, se empieza en la de al lado.
     const antes = p === 'mover' ? (this.elegida + 1) % this.opciones.length : this.vuelta[p];
     this.eleccion = antes !== undefined && this.opciones[antes]?.activa ? antes : Math.max(0, this.opciones.findIndex((o) => o.activa));
+    // Al volver del «¿seguro?», en el ataque que se iba a olvidar.
+    if (p === 'olvidar' && this.olvido?.hueco !== undefined) this.eleccion = this.olvido.hueco;
     this.pintar();
   }
 
@@ -788,25 +831,60 @@ export class Menu implements Subsistema {
     this.partida.mochila[id] = Math.max(0, (this.partida.mochila[id] ?? 0) - 1);
     const subeNivel = DATOS.objetos[id].tipo === 'nivel';
     this.ctx.eventos.emit('sonido:tocar', { nombre: subeNivel ? 'nivel' : 'curar' });
-    // El almendrado: si ya puede evolucionar, evoluciona en el acto, fuera de combate (autor,
-    // 2026-11-20). Si se para, lo intentará al subir de nivel en un combate.
     if (subeNivel) this.partida.subidasFuera.add(c.uid);
-    if (subeNivel && evolucionesPosibles(equipo[i], DATOS).length) {
-      this.cerrar();
-      this.ctx.eventos.emit('evolucion:fuera', {});
-      return;
+    const notas = [
+      subeNivel
+        ? `${nombreDe(c, DATOS)} sube al nivel ${equipo[i].nivel}.`
+        : `${nombreDe(c, DATOS)} usa ${DATOS.objetos[id].nombre}: vida ${equipo[i].vida} / ${vidaMaxima(c, DATOS)}.`,
+    ];
+    // Al subir, aprende lo de su nivel nuevo, como en combate (antes el almendrado no enseñaba nada).
+    let pendientes: string[] = [];
+    if (subeNivel) {
+      const r = repartirMovimientos(equipo[i], movimientosDelNivel(equipo[i], DATOS), DATOS);
+      equipo[i] = r.criatura;
+      pendientes = r.pendientes;
+      notas.push(...r.aprendidos.map((m) => `¡Aprende ${DATOS.movimientos[m]?.nombre ?? m}!`));
     }
-    const nota = subeNivel
-      ? `${nombreDe(c, DATOS)} sube al nivel ${equipo[i].nivel}.`
-      : `${nombreDe(c, DATOS)} usa ${DATOS.objetos[id].nombre}: vida ${equipo[i].vida} / ${vidaMaxima(c, DATOS)}.`;
-    // Desde Equipo → Objeto se vuelve al equipo; desde la mochila, a la mochila.
-    if (this.usarEn !== null) {
-      this.usarEn = null;
-      this.irEquipo(i, nota);
-    } else {
-      this.abrir('mochila');
-      this.nota.textContent = nota;
+    const seguir = (nota: string) => {
+      // El almendrado: si ya puede evolucionar, evoluciona en el acto, fuera de combate (autor,
+      // 2026-11-20). Si se para, lo intentará al subir de nivel en un combate.
+      if (subeNivel && evolucionesPosibles(equipo[i], DATOS).length) {
+        this.usarEn = null;
+        this.cerrar();
+        this.ctx.eventos.emit('evolucion:fuera', {});
+        return;
+      }
+      // Desde Equipo → Objeto se vuelve al equipo; desde la mochila, a la mochila.
+      if (this.usarEn !== null) {
+        this.usarEn = null;
+        this.irEquipo(i, nota);
+      } else {
+        this.abrir('mochila');
+        this.nota.textContent = nota;
+      }
+    };
+    if (pendientes.length) {
+      this.olvido = { indice: i, pendientes, notas, seguir };
+      this.abrir('olvidar');
+    } else seguir(notas.join(' '));
+  }
+
+  /** Olvida el ataque del hueco y aprende el nuevo (con `null`, no lo aprende); luego, el siguiente o sigue. */
+  private acabarOlvido(hueco: number | null): void {
+    const o = this.olvido!;
+    const equipo = this.partida.equipo;
+    const c = equipo[o.indice]!;
+    const nuevo = o.pendientes.shift()!;
+    const nombreNuevo = DATOS.movimientos[nuevo]?.nombre ?? nuevo;
+    if (hueco === null) o.notas.push(`No aprende ${nombreNuevo}.`);
+    else {
+      o.notas.push(`Olvida ${DATOS.movimientos[c.movimientos[hueco]!.id]?.nombre ?? ''} y aprende ${nombreNuevo}.`);
+      equipo[o.indice] = aprenderMovimiento(c, nuevo, hueco, DATOS);
     }
+    delete o.hueco;
+    if (o.pendientes.length) return this.abrir('olvidar');
+    this.olvido = null;
+    o.seguir(o.notas.join(' '));
   }
 
   /** Una nota al pie: en la tienda, que no tiene panel, va bajo las opciones. */
@@ -1191,6 +1269,9 @@ export class Menu implements Subsistema {
         } else this.abrir('principal');
         return;
       }
+      // Al olvidar, X no decide sola: lleva a «No aprender», que se acepta con A.
+      if (this.pantalla === 'olvidar') return this.mover(this.opciones.length - 1);
+      if (this.pantalla === 'olvidar-si') return this.abrir('olvidar');
       const atras = ATRAS[this.pantalla];
       if (this.pantalla === 'datos' && this.muestra) this.volverCaja();
       else if (this.pantalla === 'dev-nivel' && this.muestra) this.abrir('datos');
@@ -1216,6 +1297,18 @@ export class Menu implements Subsistema {
     for (const q of this.quitar) q();
     this.raiz.remove();
   }
+}
+
+/**
+ * Un ataque en una línea: nombre, tipo, categoría, cifras y PP (los que le quedan, si se dan), y lo
+ * que hace. Para elegir cuál olvidar.
+ */
+function textoAtaque(id: string, pp?: number): string {
+  const m = DATOS.movimientos[id]!;
+  const d = describirMovimiento(m);
+  const tipo = `${TIPO.get(m.tipo || 'comun')?.nombre ?? 'Común'} · ${NOMBRE_CATEGORIA[m.categoria] ?? ''}`;
+  const cifras = [tipo, d.cifras, `PP ${pp === undefined ? m.pp : `${pp}/${m.pp}`}`].filter(Boolean).join(' · ');
+  return `${m.nombre}: ${cifras}.${d.efecto ? ` ${d.efecto}` : ''}`;
 }
 
 /**
