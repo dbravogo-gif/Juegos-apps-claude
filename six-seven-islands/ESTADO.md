@@ -8,12 +8,12 @@ Actualizado: 2026-12-04. Solo el presente; el historial está en git. Máximo 40
 la 3 (guagua 111, Radazul con buceo, Abades y Buzanada) y la 4 (Los Cristianos, Los Gigantes y el
 Teide con la puerta del Sello; 2026-12-02). El informe del probador, arreglado entero (2026-12-04).
 
-Gran Canaria (`ISLA-3.md`), hecha entera. Revisión de todo el juego con las skills (`REVISION.md`)
-y el simulador de partida (`npm run equilibrio`, `EQUILIBRIO.md`). Decisiones D1 a D8 y T1 a T3 del
-autor en `RESUMEN-ISLAS.md`. 61 criaturas en el juego, de Meshy. Fondos del autor: 12 de combate
+Gran Canaria (`ISLA-3.md`), hecha entera. Revisión con las skills (`REVISION.md`) y el simulador
+(`npm run equilibrio`). Decisiones del autor en `RESUMEN-ISLAS.md`. 61 criaturas, de Meshy. Fondos del autor: 12 de combate
 (`encaje.ts`) y 17 de evolución. Sonidos por rango (`core/rango.ts`). La línea que se transforma
 (`data/transformables.ts`). Ataques (`PLAN-ATAQUES.md`): cólera, ceguera, rebote, recarga y climas;
-los 151, con pantalla para olvidar uno y qué aprende cada criatura desde su referencia (2026-12-04).
+los 151, con pantalla para olvidar uno y qué aprende cada criatura desde su referencia; corregido
+tras el probador: categoría, iniciales por peldaños, herencia, huecos y con qué salen (2026-12-04).
 La agarrada del terrero y, en combate, sombra suave en vez de discos 3D en todos los fondos (2026-12-04).
 
 ## Hecho

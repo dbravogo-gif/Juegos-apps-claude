@@ -301,6 +301,9 @@ nivel: de nota a regla, y de regla a prueba o hook.
   existía; se recuperó con `git checkout` antes del commit.
   - Barrera: los archivos nuevos se crean con la herramienta Write, que no deja sobrescribir uno que
     no se ha leído. `cat >` solo en el scratchpad.
+  - **Volvió a pasar el mismo día** (sin daño: `tests/movimientos-iniciales.test.ts` era nuevo), así
+    que la barrera sube a hook: `herramientas/no-sobrescribir.mjs` (PreToolUse de Bash, en
+    `.claude/settings.json`) bloquea toda redirección `>` sobre un archivo que ya existe en el repo.
 - **2026-12-04 · Quité un elemento visual solo donde molestaba y lo dejé en el resto** (Six-seven
   islands, combate). Las plataformas de jable 3D se quitaron de los fondos de Fuerteventura y Gran
   Canaria en noviembre («platos de plástico», probador) y se dejaron en Lanzarote; el autor lo vio
@@ -308,3 +311,13 @@ nivel: de nota a regla, y de regla a prueba o hook.
   tapaba que la cámara de siempre no casaba con ese fondo.
   - Barrera: si un elemento se quita por cómo se ve, se quita en todos los sitios donde sale, o se
     apunta por qué se queda. Tras quitarlo, captura de cada fondo que lo llevaba.
+- **2026-12-04 · Comprobé que el generador cumplía sus reglas, no cómo salían las criaturas a
+  combatir** (Six-seven islands, ataques; lo vio el probador). Las pruebas del paso 4 pasaban, pero
+  los entrenadores sacaban los cuatro últimos ataques aprendidos: Kurokin sin Tierra, Levarok sin
+  Agua, Koloi sin Agarrón. Y la categoría solo se miraba dentro de un escalón: si el único de ese
+  escalón era mágico, una criatura de Fuerza 135 lo aprendía.
+  - Barrera: `tests/movimientos-iniciales.test.ts` (con qué sale cada criatura a cada nivel) y las
+    reglas nuevas en `tests/aprendizaje.test.ts`. Un cambio de ataques no está hecho hasta pasar
+    `npm run equilibrio` y mirar los jefes: así se vio que adelantar ataques para tapar huecos (idea
+    mía, nadie la pidió) dejaba al comandante en 0 %, y se quitó.
+

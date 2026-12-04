@@ -86,6 +86,55 @@ describe('qué aprende cada criatura', () => {
     }
   });
 
+  // Las reglas para que se jueguen bien (probador, 2026-12-04).
+  it('nada flojo tarde: desde el 25, ninguno de daño del escalón I, y desde el 35, ni del II (salvo los rápidos)', () => {
+    for (const e of especies) {
+      for (const a of e.aprende) {
+        if (!deDanio(a.movimiento) || (DATOS.movimientos[a.movimiento]!.prioridad ?? 0) > 0) continue;
+        if (a.nivel >= 25) expect(escalon(a.movimiento), `${e.id}: ${a.movimiento} al ${a.nivel}`).not.toBe('I');
+        if (a.nivel >= 35) expect(escalon(a.movimiento), `${e.id}: ${a.movimiento} al ${a.nivel}`).not.toBe('II');
+      }
+    }
+  });
+
+  it('evolucionar no hace perder ataques: la evolucionada aprende los de daño de su tipo que la anterior aprendía después', () => {
+    for (const [id, { de, nivel }] of anterior) {
+      const e = DATOS.especies[id]!;
+      const suyos = new Set(e.aprende.map((a) => a.movimiento));
+      for (const a of de.aprende) {
+        if (a.nivel > nivel && deDanio(a.movimiento) && e.tipos.includes(DATOS.movimientos[a.movimiento]!.tipo)) {
+          expect(suyos.has(a.movimiento), `${id}: le falta ${a.movimiento}`).toBe(true);
+        }
+      }
+    }
+  });
+
+  it('cegar y la cólera, no antes del nivel 12; el clima, solo el de su tipo', () => {
+    for (const e of especies) {
+      for (const a of e.aprende) {
+        const m = DATOS.movimientos[a.movimiento]!;
+        if (m.categoria !== 'estado') continue;
+        const efectos = m.efectos ?? [];
+        if (efectos.some((f) => f.tipo === 'cegar' || (f.tipo === 'estado' && f.estado === 'colera'))) {
+          expect(a.nivel, `${e.id}: ${a.movimiento}`).toBeGreaterThanOrEqual(12);
+        }
+        if (efectos.some((f) => f.tipo === 'clima')) expect(e.tipos, `${e.id}: ${a.movimiento}`).toContain(m.tipo);
+      }
+    }
+  });
+
+  it('las iniciales suben de escalón en su tipo: del II o más a los 18, el IV a los 28 y la final, el V a los 47', () => {
+    const orden = ['I', 'II', 'III', 'IV', 'V'];
+    const mejorA = (e: Especie, nivel: number) =>
+      Math.max(-1, ...e.aprende.filter((a) => a.nivel <= nivel && deDanio(a.movimiento) && e.tipos.includes(DATOS.movimientos[a.movimiento]!.tipo)).map((a) => orden.indexOf(escalon(a.movimiento)!)));
+    for (const p of primeras.filter((e) => e.id.startsWith('inicial-'))) {
+      const final = linea(p).at(-1)!;
+      expect(mejorA(final, 18), `${final.id} al 18`).toBeGreaterThanOrEqual(orden.indexOf('II'));
+      expect(mejorA(final, 28), `${final.id} al 28`).toBeGreaterThanOrEqual(orden.indexOf('IV'));
+      expect(mejorA(final, 47), `${final.id} al 47`).toBe(orden.indexOf('V'));
+    }
+  });
+
   it('entre 8 y 14 ataques distintos por línea', () => {
     for (const p of primeras) {
       const distintos = new Set(linea(p).flatMap((e) => e.aprende.map((a) => a.movimiento)));

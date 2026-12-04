@@ -281,15 +281,18 @@ Lo genera `herramientas/criaturas/aprendizaje.py` (`PLAN-ATAQUES.md`, fase 2); n
   formas finales de quintil 4 o 5).
   - **Las formas de una línea:** un mismo ataque de la referencia da el mismo nuestro. Así la
     evolucionada aprende más tarde lo que la anterior no llegó a aprender. Además hereda lo que la
-    anterior aprendía hasta su evolución.
+    anterior aprendía hasta su evolución, y los de daño de su tipo que aprendía después.
+  - **La categoría, el escalón y los huecos:** las reglas del punto 4 y del 7 de `PLAN-ATAQUES.md`
+    (fase 2), con sus constantes al principio de `aprendizaje.py`.
   - **Reglas encima:** ver `tests/aprendizaje.test.ts`.
 - **Al juego:** `juego.py` lo escribe en `src/data/criaturas.ts`. Las iniciales no tienen referencia:
   hasta el 13 no se toca (D1), y del 14 en adelante sigue la curva media de las tres líneas iniciales
-  de Platino (`src/data/aprendizaje-iniciales.ts`, con `--iniciales`). Su ataque del escalón V, solo
-  la tercera forma.
+  de Platino (`src/data/aprendizaje-iniciales.ts`, con `--iniciales`), salvo los de su tipo, que van
+  por peldaños (`ESCALERA_INICIAL`). Su ataque del escalón V, solo la tercera forma.
 - **El escalón de cada ataque**, para las pruebas: `ESCALON_ATAQUE` en `src/data/ataques.ts`.
-- **Entrenadores y salvajes** llevan los cuatro últimos que aprendieron hasta su nivel
-  (`movimientosIniciales`), también de estado.
+- **Entrenadores y salvajes** salen con los tres de daño que más valen de lo aprendido (no más de
+  dos del mismo tipo), el último de estado y siempre uno de su tipo si lo saben
+  (`movimientosIniciales`). Las salvajes eligen al azar, pero no uno de estado que ya no hace nada.
 - **Recarga en la interfaz:** si la tuya tiene que recuperarse, el combate no pregunta (`debeRecargar`).
 
 ## Evolución

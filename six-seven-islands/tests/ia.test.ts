@@ -40,3 +40,16 @@ describe('la IA no malgasta turnos', () => {
     expect(elegidos(e)).not.toContain('caparazon');
   });
 });
+
+describe('las salvajes', () => {
+  it('eligen al azar, pero no un ataque de estado que ya no hace nada (Tiniebla a quien ya está cegado)', () => {
+    const cr = (especie: string, s: string) => crearCriatura(DATOS, especie, 15, crearRng(s));
+    const suya = { ...cr('inicial-planta', 'b'), movimientos: [{ id: 'tiniebla', pp: 15 }, { id: 'topetazo', pp: 35 }] };
+    const e = iniciarCombate({ equipos: [[cr('inicial-agua', 'a')], [suya]], formato: 1, salvaje: true, control: ['jugador', 'ia'], rng: crearRng('salvaje'), experiencia: false }, DATOS).estado;
+    const tiradas = () => Array.from({ length: 40 }, () => suya.movimientos[(elegirAccionIA(e, { lado: 1, hueco: 0 }, DATOS) as { indice: number }).indice]!.id);
+    // Sin cegar todavía, a veces la usa.
+    expect(tiradas()).toContain('tiniebla');
+    e.lados[0].volatil[0]!.ceguera = 3;
+    expect(tiradas()).not.toContain('tiniebla');
+  });
+});
