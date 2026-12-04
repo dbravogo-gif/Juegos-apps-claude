@@ -1,7 +1,7 @@
 // Subsistema «combate»: el combate por turnos, visto como en los juegos del género: en diagonal,
 // tu criatura delante a la izquierda, de espaldas, y la rival al fondo a la derecha, mirándote
-// (autor, 2026-11-10). Es una arena aparte, lejos de la isla, con un fondo pintado detrás, dos
-// plataformas y las criaturas de Meshy. Las reglas son las del núcleo (src/core/combate.ts); los
+// (autor, 2026-11-10). Es una arena aparte, lejos de la isla, con un fondo pintado detrás y las
+// criaturas de Meshy, cada una con su sombra suave. Las reglas son las del núcleo (src/core/combate.ts); los
 // datos son provisionales (src/data/combate-prueba.ts). Lo lanzan los encuentros en la hierba y el
 // primer entrenador. Lucha el equipo de «partida», y al acabar se le devuelve con su vida y su
 // experiencia. Con teclado: flechas para elegir, E, Enter o Espacio para confirmar y Esc para volver.
@@ -14,7 +14,6 @@ import {
   CircleGeometry,
   Color,
   DoubleSide,
-  CylinderGeometry,
   Float32BufferAttribute,
   Group,
   LineBasicNodeMaterial,
@@ -60,7 +59,7 @@ import type { Entrada } from '../entrada/entrada';
 import type { Partida } from '../partida/partida';
 import type { Render } from '../render/render';
 import { sonidoDe, type NombreEfecto } from '../sonido/sonido';
-import { ENCAJES, RADIO_LOSA, disponer, sitioEvolucion, sitiosDobles, type Encaje, type Sitio } from './encaje';
+import { ENCAJES, disponer, sitioEvolucion, sitiosDobles, type Encaje, type Sitio } from './encaje';
 
 const DATOS = DATOS_COMBATE_PRUEBA;
 const mayuscula = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -282,9 +281,13 @@ export class Combate implements Subsistema {
   private dispEvolucion: { camara: Vector3; mira: Vector3; sitio: Vector3; escala: number } | null = null;
   /** El grupo de la evolución en curso, para recolocarlo si cambia el tamaño de la ventana. */
   private grupoEvolucion: Group | null = null;
-  /** Las sombras suaves bajo las criaturas, en los fondos sin plataforma de jable. */
+  /**
+   * Las sombras suaves bajo las criaturas, en todos los fondos. Las plataformas de jable 3D se
+   * quitaron (autor, 2026-12-04: «si a un fondo le cascas el pedazo círculo ese para cada pokemon
+   * pierde mucho»).
+   */
   private sombras: Mesh[] = [];
-  /** Lo que la evolución apaga de la arena (las plataformas): se vuelve a encender al abrirla otra vez. */
+  /** Lo que la evolución apaga de la arena (las sombras): se vuelve a encender al abrirla otra vez. */
   private apagadasEvolucion: Object3D[] = [];
   /** Lo que queda de cada evolución hasta que se cierra la arena: su grupo y lo que hay que soltar. */
   private restosEvolucion: { grupo: Group; nuevos: { dispose(): void }[] }[] = [];
@@ -306,7 +309,6 @@ export class Combate implements Subsistema {
   /** En el dos contra dos, desde qué índice del equipo rival las criaturas son del segundo rival. */
   private corteRival = Infinity;
   private movElegido = 0;
-  private plataformas: Mesh[] = [];
 
   // Interfaz.
   private raiz!: HTMLDivElement;
@@ -389,7 +391,7 @@ export class Combate implements Subsistema {
     );
   }
 
-  /** La arena: dos plataformas de jable con su canto, una para cada criatura. */
+  /** La arena: los materiales de las criaturas y una sombra suave por posición. */
   private montarArena(): void {
     this.materialCubo = new MaterialDiorama({ bordes: [-0.1, 0.45], especular: 0.25, dureza: 30, rebote: 0.15 }, attribute('color', 'vec3'));
     this.materialDestello = new MeshBasicNodeMaterial({ color: '#fffbe8', transparent: true, depthWrite: false, blending: AdditiveBlending });
@@ -397,23 +399,6 @@ export class Combate implements Subsistema {
     this.materiales.push(this.materialCubo, this.materialDestello);
     this.arena.position.copy(ARENA);
     this.arena.visible = false;
-    const arriba = new MaterialDiorama({ color: '#E9D6A8', bordes: [-0.05, 0.4], rebote: 0.15 });
-    const canto = new MaterialDiorama({ color: '#B9976A', bordes: [-0.05, 0.4] });
-    this.materiales.push(arriba, canto);
-    // Las del 1 contra 1 y, aparte, las cuatro del dos contra dos (más pequeñas): se ven las de su formato.
-    const losas: [Vector3, number, 1 | 2][] = [
-      ...SITIO.map((s, i): [Vector3, number, 1 | 2] => [s, i === 0 ? 1.15 : 1.0, 1]),
-      ...SITIO2.map((s, i): [Vector3, number, 1 | 2] => [s, i < 2 ? 0.88 : 0.8, 2]),
-    ];
-    for (const [s, r, formato] of losas) {
-      const losa = new Mesh(new CylinderGeometry(r, r * 1.04, 0.14, 40), [canto, arriba, canto]);
-      losa.position.set(s.x, -0.07, s.z);
-      losa.receiveShadow = true;
-      losa.userData.formato = formato;
-      losa.visible = formato === 1;
-      this.arena.add(losa);
-      this.plataformas.push(losa);
-    }
     // Una sombra suave por posición, oscura en el centro y que se desvanece hacia el borde.
     const matSombra = new MeshBasicNodeMaterial({ color: '#1d1410', transparent: true, depthWrite: false });
     matSombra.opacityNode = float(0.42).mul(float(1).sub(smoothstep(0.12, 0.5, uv().sub(0.5).length())));
@@ -512,7 +497,6 @@ export class Combate implements Subsistema {
     this.nombresRival = op.nombresRival ?? [];
     this.nombreAliado = op.nombreAliado ?? '';
     this.corteRival = op.activosRival?.[1] ?? Infinity;
-    for (const pl of this.plataformas) pl.visible = pl.userData.formato === this.formato;
     const conAliado = aliado.length
       ? { aliadoDesde: propias.length, activosIniciales: [[propias.findIndex((c) => c.vida > 0), propias.length + Math.max(0, aliado.findIndex((c) => c.vida > 0))], op.activosRival ?? [0, 1]] as [number[], number[]] }
       : {};
@@ -587,7 +571,6 @@ export class Combate implements Subsistema {
     if (!evoluciones.length) return;
     this.formato = 1;
     this.nPropias = this.partida.equipo.length;
-    for (const pl of this.plataformas) pl.visible = pl.userData.formato === 1;
     this.fase = 'entrando';
     this.entrenador = null;
     this.ctx.eventos.emit('combate:rival', { entrenador: null, soloEvolucion: true });
@@ -747,9 +730,8 @@ export class Combate implements Subsistema {
   }
 
   /**
-   * Con un fondo con encaje (encaje.ts): la cámara, los sitios y las escalas para esta pantalla, y las
-   * plataformas de jable en su sitio (o, si el fondo trae la suya, sombras suaves). Sin encaje, todo
-   * como siempre.
+   * Con un fondo con encaje (encaje.ts): la cámara, los sitios y las escalas para esta pantalla. Sin
+   * encaje, la cámara y los sitios de siempre.
    */
   private disponerArena(imagen: number): void {
     if (this.escenaEvolucion && this.encajeEvolucion) {
@@ -763,15 +745,8 @@ export class Combate implements Subsistema {
     }
     this.dispEvolucion = null;
     const e = this.encaje;
-    const losas = this.plataformas.filter((pl) => pl.userData.formato === this.formato);
-    for (const pl of this.plataformas) pl.visible = pl.userData.formato === this.formato && (e?.losas ?? true);
     if (!e) {
       this.disp = null;
-      losas.forEach((pl, i) => {
-        const s = this.sitio(this.formato === 2 ? i : i * 2);
-        pl.position.set(s.x, -0.07, s.z);
-        pl.scale.set(1, 1, 1);
-      });
       return;
     }
     const lista = this.formato === 2 ? (e.dos ?? sitiosDobles(e.uno)) : e.uno;
@@ -782,13 +757,6 @@ export class Combate implements Subsistema {
       sitios: d.sitios.map((p) => new Vector3(p.x, 0, p.z)),
       escalas: d.sitios.map((p) => p.escala),
     };
-    losas.forEach((pl, i) => {
-      const p = d.sitios[i]!;
-      const radio = (pl.geometry as CylinderGeometry).parameters.radiusTop;
-      const k = (p.escala * RADIO_LOSA) / radio;
-      pl.position.set(p.x, -0.07, p.z);
-      pl.scale.set(k, 1, k);
-    });
   }
 
   private colocarCamara(): void {
@@ -2279,8 +2247,8 @@ export class Combate implements Subsistema {
       const k = l.escala * this.escalaSitio(p);
       l.raiz.scale.set(k, k * respira, k);
     }
-    // Las sombras, solo donde no hay plataforma de jable y mientras se ve la criatura.
-    const conSombra = !!this.disp && !this.escenaEvolucion && !this.encaje?.losas;
+    // Las sombras, mientras se ve la criatura (en la evolución, no).
+    const conSombra = !this.escenaEvolucion;
     this.sombras.forEach((sombra, p) => {
       const l = this.luchadores[p];
       sombra.visible = conSombra && !!l && l.raiz.visible;
