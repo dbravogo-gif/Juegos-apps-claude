@@ -13,9 +13,8 @@ y el simulador de partida (`npm run equilibrio`, `EQUILIBRIO.md`). Decisiones D1
 autor en `RESUMEN-ISLAS.md`; quedan por pasos D7 tamaños, D5 gimnasio de Aire, D8 miniaturas y D4
 tiendas. 61 criaturas en el juego, pasadas a 3D con la API de Meshy. Fondos pintados del autor: los
 12 de combate, encajados (`encaje.ts`), y los 17 de evolución. Sonidos por rango (`core/rango.ts`).
-La línea que se transforma, avión ↔ robot (`data/transformables.ts`), con su despiece animado.
-Ataques (`PLAN-ATAQUES.md`): en el núcleo, cólera, ceguera, rebote, recarga y climas (el gimnasio de
-Roca, con desprendimiento); sigue pasar la lista al juego. Pendiente: la agarrada.
+La línea que se transforma, avión ↔ robot (`data/transformables.ts`). Ataques (`PLAN-ATAQUES.md`):
+en el núcleo, cólera, ceguera, rebote, recarga y climas (Roca: desprendimiento).
 
 ## Hecho
 
@@ -24,8 +23,7 @@ Roca, con desprendimiento); sigue pasar la lista al juego. Pendiente: la agarrad
 
 ## Siguiente
 
-1. Los ataques: pasar la lista al juego y el aprendizaje (`PLAN-ATAQUES.md`, pasos 3 y 4); luego la
-   agarrada del terrero.
+1. Ataques: la lista al juego y el aprendizaje (`PLAN-ATAQUES.md`, 3 y 4); luego, la agarrada.
 2. Criaturas: reglas en `CRIATURAS.md`, plan de las 203 en `PLAN-CRIATURAS.md`, al juego con
    `herramientas/criaturas/juego.py`. Las Eléctricas, cuando el autor las haga en Meshy.
 3. Música grabada lista: falta que el autor suba las pistas (`src/assets/musica/LEEME.md`).
