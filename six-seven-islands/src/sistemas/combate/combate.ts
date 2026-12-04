@@ -31,11 +31,11 @@ import {
   type Material,
   type Texture,
 } from 'three/webgpu';
-import { describirMovimiento } from '../../core/describir';
-import { delAliado, esperaTransformacion, iniciarCombate, objetivoDe, objetoUtilEnCombate, reemplazar, resolverTurno, type Accion, type EstadoCombate, type Evento, type FichaCombate, type Ref, type Resultado } from '../../core/combate';
+import { CLIMAS, describirMovimiento } from '../../core/describir';
+import { climaActual, delAliado, esperaTransformacion, iniciarCombate, objetivoDe, objetoUtilEnCombate, reemplazar, resolverTurno, type Accion, type EstadoCombate, type Evento, type FichaCombate, type Ref, type Resultado } from '../../core/combate';
 import { separar, soltarPiezas, trocear } from '../../arte/despiece';
 import { nombreDe } from '../../core/criatura';
-import type { Criatura } from '../../core/modelo';
+import type { Clima, Criatura } from '../../core/modelo';
 import { CALIDAD_ZONA, MEDIA_BLANCA, MEDIA_VERDE, zonaBarra } from '../../core/captura';
 import { crearRng } from '../../core/rng';
 import { evolucionar, evolucionesPosibles, evolucionesTrasCombate, type SubidaNivel } from '../../core/progreso';
@@ -63,6 +63,7 @@ import { sonidoDe, type NombreEfecto } from '../sonido/sonido';
 import { ENCAJES, RADIO_LOSA, disponer, sitioEvolucion, sitiosDobles, type Encaje, type Sitio } from './encaje';
 
 const DATOS = DATOS_COMBATE_PRUEBA;
+const mayuscula = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 /** La arena, lejos de la isla y de los interiores. */
 const ARENA = new Vector3(600, 0, 600);
 /** Dónde va cada criatura, respecto a la arena: la tuya delante a la izquierda, la rival al fondo. */
@@ -446,6 +447,8 @@ export class Combate implements Subsistema {
     for (let i = 0; i < 36; i++) {
       const mota = document.createElement('i');
       mota.style.top = `${4 + ((i * 29) % 92)}%`;
+      // Para lo que cae (piedras, lluvia, granizo), dónde cae: repartido a lo ancho.
+      mota.style.setProperty('--x', `${2 + ((i * 37) % 96)}%`);
       mota.style.setProperty('--d', `${4 + ((i * 3) % 5)}s`);
       mota.style.animationDelay = `${-((i * 1.7) % 6)}s`;
       mota.style.transform = `scale(${0.7 + ((i * 3) % 5) * 0.15})`;
@@ -660,6 +663,18 @@ export class Combate implements Subsistema {
     return t;
   }
 
+  /**
+   * Lo que se ve del clima detrás de las fichas: la arena, ocre; las piedras del desprendimiento,
+   * la lluvia y el granizo, cayendo; el sol, un tono cálido. Sin clima, el viento del campo si lo hay.
+   */
+  private pintarClima(clima: Clima | undefined): void {
+    const viento = !clima && this.estado?.campo?.vientoAFavor !== undefined;
+    this.clima.hidden = !clima && !viento;
+    for (const c of ['viento', 'piedras', 'lluvia', 'granizo', 'sol']) this.clima.classList.remove(c);
+    if (viento) this.clima.classList.add('viento');
+    else if (clima && clima !== 'arena') this.clima.classList.add(clima === 'desprendimiento' ? 'piedras' : clima);
+  }
+
   private mostrarArena(si: boolean): void {
     const escena = this.ctx.escena;
     this.arena.visible = si;
@@ -670,10 +685,8 @@ export class Combate implements Subsistema {
       this.apagadasEvolucion = [];
       this.guardado = { fondo: escena.background as Color | Texture | null, niebla: escena.fog as Fog | null };
       const enGimnasio = this.partida.estado.dentro?.startsWith('gimnasio') ?? false;
-      // La arena (ocre) o el viento (rachas blancas) del campo, mientras dure el combate.
-      const campo = this.estado?.campo;
-      this.clima.hidden = !(campo?.clima === 'arena' || campo?.vientoAFavor !== undefined);
-      this.clima.classList.toggle('viento', campo?.vientoAFavor !== undefined && campo.clima !== 'arena');
+      // El clima (o el viento) del campo, mientras dure el combate.
+      this.pintarClima(this.estado ? climaActual(this.estado) : undefined);
       const e = this.partida.estado;
       const propio = this.fondoForzado ?? this.partida.datos.fondos?.[e.dentro ?? e.zona];
       escena.background = (propio && this.fondos.get(propio)) || (enGimnasio && this.salaDeGimnasio(e.dentro!)) || this.fondos.get(enGimnasio ? 'combate-gimnasio' : 'combate-exterior') || this.fondoProvisional;
@@ -1064,6 +1077,9 @@ export class Combate implements Subsistema {
             const textos: Partial<Record<typeof ev.causa, string>> = {
               quemadura: 'La quemadura le hace daño.',
               arena: `La tormenta de arena golpea a ${nombre}.`,
+              granizo: `El granizo golpea a ${nombre}.`,
+              desprendimiento: `Le cae una piedra a ${nombre}.`,
+              retroceso: `${nombre} se resiente del golpe.`,
               confusion: 'Se golpea a sí misma.',
             };
             this.encolar({ texto: textos[ev.causa] ?? 'Le hace daño.', duracion: 0.9, saltable: true, empezar: () => this.pintarVida(this.pos(ev.ref), ev.vida, ev.vidaMax) });
@@ -1127,12 +1143,20 @@ export class Combate implements Subsistema {
           this.encolar({ texto: `${ev.nombre} no ve bien… ¡y falla!`, duracion: 1, saltable: true });
           break;
         case 'noSeMueve':
-          this.encolar({ texto: `${ev.nombre} no se puede mover.`, duracion: 1, saltable: true });
+          this.encolar({ texto: ev.motivo === 'recarga' ? `${ev.nombre} tiene que recuperar el aliento.` : `${ev.nombre} no se puede mover.`, duracion: 1, saltable: true });
+          break;
+        // Los climas de los ataques (PLAN-ATAQUES.md): 5 turnos, y luego vuelve el del campo.
+        case 'clima':
+          this.encolar({ texto: `¡${ev.nombre} trae ${CLIMAS[ev.clima].nombre}! ${mayuscula(CLIMAS[ev.clima].hace)}.`, duracion: 1.6, saltable: true, empezar: () => this.pintarClima(ev.clima) });
+          break;
+        case 'climaAcaba':
+          this.encolar({ texto: `Se acaba ${CLIMAS[ev.clima].nombre}.`, duracion: 1, saltable: true, empezar: () => this.pintarClima(ev.vuelve) });
           break;
         // El campo del gimnasio (autor, 2026-11-15), al empezar.
         case 'campo': {
           const c = ev.campo;
-          if (c.clima === 'arena') this.encolar({ texto: '¡Una tormenta de arena azota el gimnasio!', duracion: 1.2, saltable: true });
+          if (c.clima === 'desprendimiento') this.encolar({ texto: '¡Del techo del gimnasio caen piedras! Dañan a quien no sea de Roca, y los ataques de Roca pegan más.', duracion: 1.8, saltable: true });
+          else if (c.clima) this.encolar({ texto: `¡En el gimnasio hay ${CLIMAS[c.clima].nombre}! ${mayuscula(CLIMAS[c.clima].hace)}.`, duracion: 1.6, saltable: true });
           if (c.terreno === 'electrico') this.encolar({ texto: '¡El suelo se llena de electricidad! Los ataques eléctricos pegan más.', duracion: 1.4, saltable: true });
           if (c.vientoAFavor !== undefined) this.encolar({ texto: c.vientoAFavor === 1 ? '¡Sopla un viento a favor del rival! Sus criaturas van más rápido.' : '¡Sopla el viento a tu favor!', duracion: 1.4, saltable: true });
           if (c.agarre) this.encolar({ texto: '¡El luchador te ha hecho un agarre antes de empezar!', duracion: 1.2, saltable: true });

@@ -1,17 +1,31 @@
 // Decisiones de los lados que maneja la máquina. Usa el generador del combate, así que dos
 // jugadores que resuelven el mismo combate obtienen las mismas decisiones de la IA.
 
-import { banquillo, criaturaEn, objetivoDe, refsVivas, type Accion, type EstadoCombate, type IdLado, type Ref, FALLO_CEGADO } from './combate';
+import { banquillo, climaActual, criaturaEn, multEntorno, objetivoDe, refsVivas, type Accion, type EstadoCombate, type IdLado, type Ref, FALLO_CEGADO, INMUNES_CLIMA, POTENCIA_CLIMA } from './combate';
 import { calcularDanio, MULT_VARIOS_OBJETIVOS } from './danio';
 import { vidaMaxima } from './estadisticas';
-import type { DatosJuego, Movimiento } from './modelo';
+import type { Clima, DatosJuego, Movimiento } from './modelo';
 import { elegir, entero } from './rng';
 
-/** Estimación rápida, sin crítico y con la tirada media. */
+/** Estimación rápida, sin crítico y con la tirada media; con el campo y el clima que haya. */
 function danioEstimado(e: EstadoCombate, ref: Ref, obj: Ref, mov: Movimiento, extra: number, datos: DatosJuego): number {
   const at = { criatura: criaturaEn(e, ref)!, etapas: e.lados[ref.lado].etapas[ref.hueco] };
   const def = { criatura: criaturaEn(e, obj)!, etapas: e.lados[obj.lado].etapas[obj.hueco] };
-  return calcularDanio(at, def, mov, datos, false, 92, extra).danio;
+  return calcularDanio(at, def, mov, datos, false, 92, extra * multEntorno(e, obj, mov, datos)).danio;
+}
+
+/**
+ * Si un clima le viene bien a quien lo pondría: sube la potencia de alguno de sus ataques, o daña a
+ * los rivales y a ella no. Y que no lo haya ya.
+ */
+function climaConviene(e: EstadoCombate, ref: Ref, clima: Clima, datos: DatosJuego): boolean {
+  if (climaActual(e) === clima) return false;
+  const c = criaturaEn(e, ref)!;
+  const sube = c.movimientos.some((m) => (POTENCIA_CLIMA[clima][datos.movimientos[m.id]?.tipo ?? ''] ?? 1) > 1);
+  const aguanta: readonly string[] | undefined = (INMUNES_CLIMA as Partial<Record<Clima, readonly string[]>>)[clima];
+  const resiste = (r: Ref) => !!aguanta && datos.especies[criaturaEn(e, r)!.especie].tipos.some((t) => aguanta.includes(t));
+  const dania = !!aguanta && resiste(ref) && refsVivas(e, ref.lado === 0 ? 1 : 0).some((r) => !resiste(r));
+  return sube || dania;
 }
 
 /** Puntuación de usar `mov` contra `obj`: fracción de Vida que quita, más un premio si debilita. */
@@ -25,11 +39,19 @@ function puntuar(e: EstadoCombate, ref: Ref, obj: Ref, mov: Movimiento, datos: D
     const objetivos = destino === 'rivales' ? refsVivas(e, obj.lado) : [obj];
     const extra = objetivos.length > 1 ? MULT_VARIOS_OBJETIVOS : 1;
     let total = 0;
+    let rebote = 0;
+    let debilita = false;
     for (const o of objetivos) {
       const d = criaturaEn(e, o)!;
       const danio = danioEstimado(e, ref, o, mov, extra, datos);
       total += Math.min(danio, d.vida) / vidaMaxima(d, datos) + (danio >= d.vida ? 0.5 : 0);
+      debilita ||= danio >= d.vida;
+      for (const f of mov.efectos ?? []) if (f.tipo === 'rebote') rebote += Math.min(danio, d.vida) * f.fraccion;
     }
+    // El rebote cuesta la Vida propia que se pierde (a medias: duele menos que la del rival), y la
+    // recarga, el turno siguiente: si no debilita, el rival pega gratis.
+    total -= (Math.min(rebote, c.vida) / vidaMaxima(c, datos)) * 0.5;
+    if ((mov.efectos ?? []).some((f) => f.tipo === 'recarga')) total *= debilita ? 0.85 : 0.6;
     return total * precision;
   }
   const d = criaturaEn(e, obj)!;
@@ -46,6 +68,7 @@ function puntuar(e: EstadoCombate, ref: Ref, obj: Ref, mov: Movimiento, datos: D
     }
     if (f.tipo === 'curar') p += c.vida < vidaMaxima(c, datos) / 2 ? 0.6 : 0;
     if (f.tipo === 'proteger') p += 0.1;
+    if (f.tipo === 'clima' && climaConviene(e, ref, f.clima, datos)) p += 0.3;
   }
   return p * precision;
 }

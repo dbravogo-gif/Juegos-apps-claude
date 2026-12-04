@@ -1,11 +1,13 @@
-// El campo de los gimnasios (autor, 2026-11-15): tormenta de arena (Roca), viento a favor (Aire),
-// campo eléctrico (Eléctrico) y el agarre que confunde (Lucha), en el núcleo del combate.
+// El campo de los gimnasios (autor, 2026-11-15): un clima (Roca: desprendimiento; antes, tormenta de
+// arena), viento a favor (Aire), campo eléctrico (Eléctrico) y el agarre que confunde (Lucha), en el
+// núcleo del combate.
 import { describe, expect, it } from 'vitest';
 import { iniciarCombate, resolverTurno, type Campo, type Evento } from '../src/core/combate';
 import { crearCriatura } from '../src/core/criatura';
 import { crearRng } from '../src/core/rng';
 import type { Criatura, DatosJuego } from '../src/core/modelo';
 import { DATOS_COMBATE_PRUEBA } from '../src/data/combate-prueba';
+import { ISLAS } from '../src/data/islas';
 
 // Un ataque eléctrico de prueba, que los datos de relleno no tienen.
 const DATOS: DatosJuego = {
@@ -74,5 +76,9 @@ describe('el campo de los gimnasios', () => {
       }
     }
     expect(heridas).toBeGreaterThan(0);
+  });
+
+  it('el gimnasio de Roca tiene desprendimiento, no arena (la arena hace fuerte a Tierra; autor, 2026-11-30)', () => {
+    expect(ISLAS[1]!.campos?.['gimnasio']?.clima).toBe('desprendimiento');
   });
 });

@@ -90,8 +90,9 @@ export const LANZAROTE: DatosIsla = {
   refugio: SALA_INICIAL,
   llegada: { zona: 'capital', x: 24, y: 13 },
   salaInicial: SALA_INICIAL,
-  // El gimnasio de Roca, con tormenta de arena permanente.
-  campos: { gimnasio: { clima: 'arena' } },
+  // El gimnasio de Roca, con desprendimiento permanente: caen piedras (autor, 2026-11-30: la
+  // tormenta de arena, que hace aguantar más a los de Tierra, queda para los ataques de clima).
+  campos: { gimnasio: { clima: 'desprendimiento' } },
   recados: RECADOS_ISLA1,
 };
 
