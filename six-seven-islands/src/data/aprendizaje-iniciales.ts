@@ -1,0 +1,21 @@
+// GENERADO por herramientas/criaturas/aprendizaje.py (PLAN-ATAQUES.md, paso 4): no se edita a mano.
+// Lo que aprenden las iniciales desde el nivel 14, con la curva media de las tres líneas
+// iniciales de Platino. Lo de antes está en combate-prueba.ts y no se toca (D1).
+
+/** Las tres formas. */
+export const APRENDE_INICIALES_DESPUES: Readonly<Record<string, readonly (readonly [number, string])[]>> = {
+  agua: [[17, 'trastada'], [18, 'marejada'], [25, 'emboscada'], [29, 'remanso'], [30, 'noche-cerrada'], [36, 'colmillo-sombrio'], [41, 'resaca']],
+  planta: [[17, 'ensueno'], [18, 'varazo'], [25, 'alarido'], [29, 'respiro'], [30, 'tarantela'], [36, 'ofuscacion'], [41, 'monteverde']],
+  infernal: [[17, 'tanido'], [18, 'rescoldo'], [25, 'tajo'], [29, 'respiro'], [30, 'naife'], [36, 'fragua'], [41, 'hoguera']],
+  tierra: [[17, 'estela-fantasma'], [18, 'polvareda'], [25, 'lamento'], [29, 'respiro'], [30, 'alma-en-pena'], [36, 'aparecido'], [41, 'temblor']],
+  roca: [[17, 'savia-toxica'], [18, 'lapillo'], [25, 'espina-de-tunera'], [29, 'respiro'], [30, 'ponzona'], [36, 'colmillo-venenoso'], [41, 'columna-de-basalto']],
+};
+
+/** Solo la forma final: su ataque del escalón V. */
+export const APRENDE_INICIALES_FINAL: Readonly<Record<string, readonly (readonly [number, string])[]>> = {
+  agua: [[47, 'mar-de-fondo']],
+  planta: [[47, 'laurisilva']],
+  infernal: [[47, 'lluvia-de-lava']],
+  tierra: [[47, 'socavon']],
+  roca: [[47, 'caida-de-roque']],
+};

@@ -15,8 +15,9 @@ const REF = { lado: 0 as const, hueco: 0 };
 function combate(): EstadoCombate {
   const rng = crearRng(30);
   const avion = crearCriatura(D, 'cx1-2', 25, rng);
-  // Una rival que aguanta: el combate no se acaba en las primeras rondas.
-  const rival = crearCriatura(D, 'c043-2', 40, rng);
+  // Una rival que aguanta y no pega (solo un ataque de estado): el combate no se acaba en las
+  // primeras rondas, aprenda lo que aprenda (PLAN-ATAQUES, paso 4).
+  const rival = { ...crearCriatura(D, 'c043-2', 40, rng), movimientos: [{ id: 'mirada-fija', pp: 30 }] };
   return iniciarCombate({ equipos: [[avion], [rival]], formato: 1, salvaje: true, control: ['jugador', 'jugador'], rng: crearRng(7), experiencia: false }, D).estado;
 }
 

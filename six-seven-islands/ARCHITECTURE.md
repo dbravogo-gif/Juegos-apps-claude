@@ -268,6 +268,30 @@ y `?semilla=n`. Mientras exista la vitrina de F04: `?vista=combate|todas|explora
 - **Prueba en el juego:** `window.__JUEGO__.ensenar(especie, nivel, ataque)` hace que una especie
   enseñe un ataque a un nivel.
 
+## Qué aprende cada criatura (2026-12-04)
+
+Lo genera `herramientas/criaturas/aprendizaje.py` (`PLAN-ATAQUES.md`, fase 2); no se escribe a mano.
+
+- **Las referencias:** `referencias.py` saca de los CSV de PokeAPI (`CREDITS.md`) qué aprende cada
+  referencia por nivel y lo guarda en `referencias.json`: solo números (nivel, potencia, clase, tipo,
+  prioridad) y lo que hace cada uno de estado, nunca nombres.
+- **El método:** cada ataque de la referencia se cambia por uno de los 151 nuestros del mismo
+  escalón y del tipo que le toca. Los niveles se encogen o estiran entre evoluciones. El escalón baja
+  si el nivel aún no lo permite: el III desde el 18, el IV desde el 28 y el V desde el 40 (solo las
+  formas finales de quintil 4 o 5).
+  - **Las formas de una línea:** un mismo ataque de la referencia da el mismo nuestro. Así la
+    evolucionada aprende más tarde lo que la anterior no llegó a aprender. Además hereda lo que la
+    anterior aprendía hasta su evolución.
+  - **Reglas encima:** ver `tests/aprendizaje.test.ts`.
+- **Al juego:** `juego.py` lo escribe en `src/data/criaturas.ts`. Las iniciales no tienen referencia:
+  hasta el 13 no se toca (D1), y del 14 en adelante sigue la curva media de las tres líneas iniciales
+  de Platino (`src/data/aprendizaje-iniciales.ts`, con `--iniciales`). Su ataque del escalón V, solo
+  la tercera forma.
+- **El escalón de cada ataque**, para las pruebas: `ESCALON_ATAQUE` en `src/data/ataques.ts`.
+- **Entrenadores y salvajes** llevan los cuatro últimos que aprendieron hasta su nivel
+  (`movimientosIniciales`), también de estado.
+- **Recarga en la interfaz:** si la tuya tiene que recuperarse, el combate no pregunta (`debeRecargar`).
+
 ## Evolución
 
 - **Cuándo:** al ganar un combate, la que ha subido de nivel en él y ya tiene el de su evolución

@@ -9,6 +9,7 @@ import { ESPECIES_TRANSFORMABLES, MODELO_TRANSFORMABLE } from './transformables'
 import { TEMPERAMENTOS } from './temperamentos';
 import { TABLA_TIPOS } from './tipos';
 import { ATAQUES } from './ataques';
+import { APRENDE_INICIALES_DESPUES, APRENDE_INICIALES_FINAL } from './aprendizaje-iniciales';
 
 const base = (vida: number, fuerza: number, escudo: number, magia: number, resMagica: number, celeridad: number): Estadisticas => ({
   vida,
@@ -60,7 +61,7 @@ const especies: Especie[] = [
   // Las iniciales: estadísticas con el carácter que pidió el autor (FORMAS_INICIALES, abajo).
   // Empiezan con un ataque común y uno de estado; el de su tipo llega al nivel 7 y el segundo al 13
   // (autor, 2026-11-19). La de fuego aprende al 9 su ataque flojo de Acero, antes del gimnasio de
-  // Roca. Cuatro como mucho: aún no hay pantalla para olvidar uno (tests/ataques.test.ts).
+  // Roca. Hasta el 13 no se toca (D1); lo de después lo genera aprendizaje.py (aprendizaje-iniciales.ts).
   { id: 'inicial-agua', nombre: 'Cronti', tipos: ['agua'], base: base(50, 65, 64, 44, 48, 43), expBase: 60, ratioCaptura: 45, aprende: enNiveles([1, 'topetazo'], [1, 'chapoteo'], [9, 'remojon'], [13, 'ola-de-cresta']), altura: 0.4, descripcion: '' },
   { id: 'inicial-planta', nombre: 'Lisza', tipos: ['planta'], base: base(36, 39, 36, 77, 50, 76), expBase: 60, ratioCaptura: 45, aprende: enNiveles([1, 'topetazo'], [1, 'mirada-fija'], [7, 'latigazo-de-musgo'], [13, 'esporas-de-hoja']), altura: 0.4, descripcion: '' },
   { id: 'inicial-infernal', nombre: 'Nokoribi', tipos: ['infernal'], base: base(59, 33, 59, 65, 62, 36), expBase: 60, ratioCaptura: 45, aprende: enNiveles([1, 'topetazo'], [1, 'barrito'], [8, 'soplo-de-brasas'], [9, 'trompazo-de-hierro']), altura: 0.4, descripcion: '' },
@@ -80,7 +81,7 @@ export const NIVELES_EVOLUCION_INICIAL = [16, 34] as const;
  * - Planta: muy rápida y muy buena atacante especial, con poca vida;
  * - Roca: luchadora tanque, bastante lenta;
  * - Tierra: atacante especial bastante rápida, más tanque y peor atacante que la de Planta.
- * Aprenden lo mismo que la 1.ª forma.
+ * Aprenden lo mismo que la 1.ª forma; la 3.ª, además, su ataque del escalón V.
  */
 const FORMAS_INICIALES: Readonly<
   Record<string, { nombres: [string, string]; tipos: [Especie['tipos'], Especie['tipos']]; alturas: [number, number]; bases: [Estadisticas, Estadisticas] }>
@@ -104,20 +105,24 @@ function formasDeInicial(primera: Especie, tipo: string): Especie[] {
     altura: f.alturas[0],
     evoluciona: [{ a: `${primera.id}-3`, nivel: NIVELES_EVOLUCION_INICIAL[1] }],
   };
-  const tercera: Especie = { ...primera, id: `${primera.id}-3`, nombre: f.nombres[1], tipos: f.tipos[1], base: f.bases[1], expBase: 240, altura: f.alturas[1] };
+  // La final aprende además su ataque del escalón V (PLAN-ATAQUES, paso 4: solo las formas finales).
+  const final = enNiveles(...(APRENDE_INICIALES_FINAL[tipo] ?? []).map(([n, m]): [number, string] => [n, m]));
+  const tercera: Especie = { ...primera, id: `${primera.id}-3`, nombre: f.nombres[1], tipos: f.tipos[1], base: f.bases[1], expBase: 240, altura: f.alturas[1], aprende: [...primera.aprende, ...final] };
   delete tercera.evoluciona;
   return [{ ...primera, evoluciona: [{ a: segunda.id, nivel: NIVELES_EVOLUCION_INICIAL[0] }] }, segunda, tercera];
 }
 
 const conFormas = especies.flatMap((e) => {
   const tipo = Object.keys(FORMAS_INICIALES).find((t) => e.id === `inicial-${t}`);
-  return tipo ? formasDeInicial(e, tipo) : [e];
+  if (!tipo) return [e];
+  const despues = enNiveles(...(APRENDE_INICIALES_DESPUES[tipo] ?? []).map(([n, m]): [number, string] => [n, m]));
+  return formasDeInicial({ ...e, aprende: [...e.aprende, ...despues] }, tipo);
 });
 
 export const DATOS_COMBATE_PRUEBA: DatosJuego = {
   especies: Object.fromEntries([...conFormas, ...ESPECIES_CRIATURAS, ...ESPECIES_TRANSFORMABLES].map((e) => [e.id, e])),
   // La lista nueva (PLAN-ATAQUES.md) y, encima, los de hoy con sus números, que mandan hasta el
-  // equilibrio (paso 5). Los nuevos no los aprende nadie todavía (paso 4).
+  // equilibrio (paso 5).
   movimientos: Object.fromEntries([...ATAQUES, ...movimientos].map((m) => [m.id, m])),
   temperamentos: TEMPERAMENTOS,
   tipos: TABLA_TIPOS,
@@ -132,10 +137,11 @@ export const DATOS_COMBATE_PRUEBA: DatosJuego = {
     // El primer objeto clave (autor, 2026-11-26, D3): te lo da Chano al llegar a Gran Canaria.
     repartidor: { id: 'repartidor', nombre: 'Repartidor de experiencia', descripcion: 'Encendido, las que luchan se llevan la mitad de la experiencia y el resto del equipo se reparte la otra mitad.', tipo: 'clave', precio: 0 },
     'cubo-blanco': { id: 'cubo-blanco', nombre: 'Cubo blanco', descripcion: 'El cubo de captura más sencillo.', tipo: 'captura', bonus: 1, precio: 200 },
-    // Las curas de la cólera y la ceguera (PLAN-ATAQUES.md; nombres provisionales). Sin precio hasta
-    // que lleguen los ataques que las provocan: si no, se venderían sin servir para nada.
-    tila: { id: 'tila', nombre: 'Tila', descripcion: 'Calma a una criatura en cólera.', tipo: 'remedio', estados: ['colera'] },
-    colirio: { id: 'colirio', nombre: 'Colirio', descripcion: 'Quita la ceguera en combate.', tipo: 'remedio', estados: [], ceguera: true },
+    // Las curas de la cólera y la ceguera (PLAN-ATAQUES.md; nombres provisionales). Se venden desde
+    // que las salvajes aprenden los ataques que las provocan (paso 4, 2026-12-04), ya en Lanzarote. El
+    // Colirio, más barato: la ceguera se quita también cambiando de criatura.
+    tila: { id: 'tila', nombre: 'Tila', descripcion: 'Calma a una criatura en cólera.', tipo: 'remedio', estados: ['colera'], precio: 200 },
+    colirio: { id: 'colirio', nombre: 'Colirio', descripcion: 'Quita la ceguera en combate.', tipo: 'remedio', estados: [], ceguera: true, precio: 150 },
   },
 };
 

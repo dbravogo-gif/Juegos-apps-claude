@@ -33,82 +33,17 @@ EVOLUCION = {31: [20], 32: [22], 37: [30], 7: [14, 32], 62: [30], 13: [18, 36], 
              9: [20, 32], 38: [15], 29: [14], 54: [22], 11: [16, 30],
              4: [14, 30], 51: [24], 17: [20, 32], 61: [26], 52: [24], 67: [24], 41: [20]}
 
-# Ataques por forma: (nivel, ataque), con los que ya existen en combate-prueba.ts. La 1.ª forma
-# empieza solo con ataques comunes y aprende los de su tipo a los pocos niveles; cuatro como mucho,
-# porque aún no hay pantalla para olvidar uno (autor, 2026-11-19; tests/ataques.test.ts).
-# Las evolucionadas los tienen todos al nivel 1: son los que llevan los entrenadores.
-ATAQUES = {
-    31: [[(1, 'topetazo'), (1, 'mirada-fija'), (9, 'barrito')],
-         [(1, 'topetazo'), (1, 'mirada-fija'), (1, 'barrito')]],
-    32: [[(1, 'topetazo'), (1, 'mirada-fija'), (6, 'picado')],
-         [(1, 'topetazo'), (1, 'picado'), (1, 'rafaga'), (1, 'mirada-fija')]],
-    37: [[(1, 'topetazo'), (1, 'mirada-fija'), (5, 'remojon'), (9, 'arenazo')],
-         [(1, 'remojon'), (1, 'ola-de-cresta'), (1, 'arenazo'), (1, 'pisoton')]],
-    7: [[(1, 'topetazo'), (1, 'caparazon'), (6, 'latigazo-de-musgo'), (11, 'esporas-de-hoja')],
-        [(1, 'caparazon'), (1, 'esporas-de-hoja'), (1, 'latigazo-de-musgo'), (1, 'topetazo')],
-        [(1, 'caparazon'), (1, 'esporas-de-hoja'), (1, 'latigazo-de-musgo'), (1, 'mirada-fija')]],
-    62: [[(1, 'topetazo'), (1, 'mirada-fija'), (7, 'rodada-de-piedra')],
-         [(1, 'rodada-de-piedra'), (1, 'pisoton'), (1, 'barrito'), (1, 'topetazo')]],
-    13: [[(1, 'topetazo'), (1, 'mirada-fija'), (5, 'soplo-de-brasas'), (10, 'orejazo-ardiente')],
-         [(1, 'soplo-de-brasas'), (1, 'orejazo-ardiente'), (1, 'topetazo'), (1, 'mirada-fija')],
-         [(1, 'orejazo-ardiente'), (1, 'soplo-de-brasas'), (1, 'topetazo'), (1, 'barrito')]],
-    43: [[(1, 'topetazo'), (1, 'mirada-fija'), (5, 'agarron')],
-         [(1, 'agarron'), (1, 'topetazo'), (1, 'mirada-fija'), (1, 'barrito')]],
-    12: [[(1, 'topetazo'), (1, 'caparazon'), (5, 'rodada-de-piedra')],
-         [(1, 'rodada-de-piedra'), (1, 'caparazon'), (1, 'polvo-de-picon'), (1, 'topetazo')],
-         [(1, 'rodada-de-piedra'), (1, 'caparazon'), (1, 'polvo-de-picon'), (1, 'pisoton')]],
-    34: [[(1, 'topetazo'), (1, 'mirada-fija'), (5, 'arenazo'), (9, 'pisoton')],
-         [(1, 'pisoton'), (1, 'arenazo'), (1, 'topetazo'), (1, 'barrito')]],
-    # 2026-11-20: la cigarra, la gaviota, el salmón y el remolino de jable.
-    5: [[(1, 'topetazo'), (1, 'mirada-fija'), (6, 'chirrido-de-elitros'), (12, 'savia-toxica')],
-        [(1, 'chirrido-de-elitros'), (1, 'savia-toxica'), (1, 'tenaza-de-quitina'), (1, 'caparazon')],
-        [(1, 'tenaza-de-quitina'), (1, 'savia-toxica'), (1, 'chirrido-de-elitros'), (1, 'caparazon')]],
-    35: [[(1, 'topetazo'), (1, 'mirada-fija'), (6, 'rafaga'), (12, 'remojon')],
-         [(1, 'rafaga'), (1, 'picado'), (1, 'remojon'), (1, 'ola-de-cresta')]],
-    18: [[(1, 'topetazo'), (1, 'caparazon'), (6, 'remojon'), (14, 'escarcha')],
-         [(1, 'remojon'), (1, 'escarcha'), (1, 'ola-de-cresta'), (1, 'caparazon')],
-         [(1, 'ola-de-cresta'), (1, 'escarcha'), (1, 'remojon'), (1, 'caparazon')]],
-    44: [[(1, 'topetazo'), (1, 'mirada-fija'), (5, 'rafaga'), (10, 'arenazo')],
-         [(1, 'rafaga'), (1, 'arenazo'), (1, 'picado'), (1, 'pisoton')]],
-    # 2026-11-26: la lisa de duna y el conejo de jable, las primeras que pasa Claude con la API de
-    # Meshy (herramientas/criaturas/meshy.py). La 3.ª de la lisa, solo Aire; la 2.ª del conejo,
-    # Común/Oscuridad, aún sin ataques de Oscuridad (no hay ninguno: D2, los ataques los decide el autor).
-    9: [[(1, 'topetazo'), (1, 'mirada-fija'), (7, 'arenazo'), (12, 'pisoton')],
-        [(1, 'arenazo'), (1, 'pisoton'), (1, 'topetazo'), (1, 'mirada-fija')],
-        [(1, 'rafaga'), (1, 'picado'), (1, 'arenazo'), (1, 'pisoton')]],
-    38: [[(1, 'topetazo'), (1, 'mirada-fija'), (6, 'barrito')],
-         [(1, 'topetazo'), (1, 'barrito'), (1, 'mirada-fija'), (1, 'caparazon')]],
-    # 2026-11-26: el cigarrón, el dromedario y el presa canario (Meshy, desde las imágenes del autor).
-    29: [[(1, 'topetazo'), (1, 'mirada-fija'), (7, 'chirrido-de-elitros')],
-         [(1, 'chirrido-de-elitros'), (1, 'tenaza-de-quitina'), (1, 'topetazo'), (1, 'mirada-fija')]],
-    54: [[(1, 'topetazo'), (1, 'mirada-fija'), (8, 'pisoton')],
-         [(1, 'topetazo'), (1, 'pisoton'), (1, 'barrito'), (1, 'mirada-fija')]],
-    11: [[(1, 'topetazo'), (1, 'mirada-fija'), (6, 'barrito')],
-         [(1, 'topetazo'), (1, 'barrito'), (1, 'mirada-fija'), (1, 'pisoton')],
-         [(1, 'topetazo'), (1, 'barrito'), (1, 'pisoton'), (1, 'mirada-fija')]],
-    # 2026-11-27: las que subió el autor a GitHub. Aún no hay ataques Eléctricos, Mentales ni de
-    # Oscuridad (D2: los ataques los decide el autor); usan los que hay.
-    4: [[(1, 'topetazo'), (1, 'mirada-fija'), (6, 'rafaga')],
-        [(1, 'rafaga'), (1, 'picado'), (1, 'topetazo'), (1, 'mirada-fija')],
-        [(1, 'picado'), (1, 'rafaga'), (1, 'topetazo'), (1, 'barrito')]],
-    51: [[(1, 'topetazo'), (1, 'caparazon'), (6, 'remojon')],
-         [(1, 'remojon'), (1, 'ola-de-cresta'), (1, 'caparazon'), (1, 'topetazo')]],
-    17: [[(1, 'topetazo'), (1, 'mirada-fija'), (6, 'savia-toxica')],
-         [(1, 'savia-toxica'), (1, 'rafaga'), (1, 'topetazo'), (1, 'mirada-fija')],
-         [(1, 'savia-toxica'), (1, 'picado'), (1, 'rafaga'), (1, 'mirada-fija')]],
-    61: [[(1, 'topetazo'), (1, 'caparazon'), (6, 'rodada-de-piedra')],
-         [(1, 'rodada-de-piedra'), (1, 'tenaza-de-quitina'), (1, 'polvo-de-picon'), (1, 'caparazon')]],
-    79: [[(1, 'topetazo'), (1, 'mirada-fija'), (5, 'savia-toxica'), (8, 'tenaza-de-quitina')]],
-    52: [[(1, 'topetazo'), (1, 'mirada-fija'), (6, 'savia-toxica')],
-         [(1, 'savia-toxica'), (1, 'remojon'), (1, 'ola-de-cresta'), (1, 'mirada-fija')]],
-    82: [[(1, 'topetazo'), (1, 'caparazon'), (5, 'rodada-de-piedra'), (8, 'polvo-de-picon')]],
-    # Ampert → Plasmon (Eléctrico; aún no hay ataques eléctricos: comunes y, en la 2.ª, de Agua).
-    67: [[(1, 'topetazo'), (1, 'mirada-fija'), (7, 'barrito'), (12, 'caparazon')],
-         [(1, 'remojon'), (1, 'ola-de-cresta'), (1, 'topetazo'), (1, 'barrito')]],
-    # Nageel → Levarok: la anguila apenas sabe nada; el leviatán, de golpe, mucho.
-    41: [[(1, 'topetazo'), (1, 'mirada-fija'), (10, 'chapoteo')],
-         [(1, 'remojon'), (1, 'ola-de-cresta'), (1, 'topetazo'), (1, 'barrito')]],
-}
+# Lo que aprende cada forma lo genera aprendizaje.py (PLAN-ATAQUES.md, paso 4) desde su referencia.
+_APRENDE = {}
+
+
+def aprende(id_forma):
+    if not _APRENDE:
+        import aprendizaje
+        for L in aprendizaje.lineas_del_juego().values():
+            for k, i in enumerate(L.ids):
+                _APRENDE[i] = L.listas[k]
+    return _APRENDE[id_forma]
 
 # Nombres provisionales de las formas que aún no tienen el suyo (el autor los pone).
 PROVISIONAL: dict[str, str] = {}
@@ -139,7 +74,7 @@ def especie_ts(f, siguiente):
     exp, captura = POR_QUINTIL[f['quintil']]
     tipos = ', '.join(f"'{ID_TIPO[t]}'" for t in f['tipos'].split('/'))
     nombre = PROVISIONAL.get(f['archivo'], f['especie'].strip('«»'))
-    ataques = ', '.join(f"{{ nivel: {nv}, movimiento: '{m}' }}" for nv, m in ATAQUES[n][i])
+    ataques = ', '.join(f"{{ nivel: {nv}, movimiento: '{m}' }}" for nv, m in aprende(id_juego(f['archivo'])))
     evo = ''
     if siguiente:
         evo = f", evoluciona: [{{ a: '{id_juego(siguiente)}', nivel: {EVOLUCION[n][i]} }}]"

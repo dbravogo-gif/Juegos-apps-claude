@@ -292,3 +292,12 @@ nivel: de nota a regla, y de regla a prueba o hook.
   - Barrera: `tests/terreno.test.ts` («todas las islas») exige que ninguna casilla que no sea agua
     quede por debajo del mar.
 
+- **2026-12-04 · Los datos de PokeAPI no son los de Platino** (Six-seven islands, ataques). En
+  `moves.csv`, la potencia y el tipo son los de hoy: Chupavidas salía con 80 en vez de 20. Las
+  referencias habrían aprendido ataques más fuertes de lo que eran en la versión elegida.
+  - Barrera: `referencias.py` toma potencia y tipo de la versión con `move_changelog` (`en_version`).
+    Cualquier otro dato de PokeAPI por versión, igual: el historial dice cómo era antes de cada cambio.
+- **2026-12-04 · Sobrescribí una prueba con `cat >`** (Six-seven islands). `tests/ataques.test.ts` ya
+  existía; se recuperó con `git checkout` antes del commit.
+  - Barrera: los archivos nuevos se crean con la herramienta Write, que no deja sobrescribir uno que
+    no se ha leído. `cat >` solo en el scratchpad.

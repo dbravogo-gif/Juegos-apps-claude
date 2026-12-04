@@ -346,12 +346,14 @@ def ts(ruta):
     mt = [a['id'] for a in A if a['mt']]
     texto = ('// La lista de ataques (PLAN-ATAQUES.md, paso 3). La escribe herramientas/criaturas/ataques.py:\n'
              '// no se edita a mano; los nombres se cambian allí (o en la hoja «Ataques» del Excel) y se vuelve a\n'
-             '// escribir. Ninguna criatura la aprende aún (paso 4), y los 23 de hoy mandan con sus números\n'
-             '// (src/data/combate-prueba.ts) hasta el equilibrio (paso 5).\n'
+             '// escribir. Qué aprende cada criatura lo genera aprendizaje.py (paso 4); los 23 de hoy mandan con\n'
+             '// sus números (src/data/combate-prueba.ts) hasta el equilibrio (paso 5).\n'
              "import type { Movimiento } from '../core/modelo';\n\n"
              'export const ATAQUES: readonly Movimiento[] = [\n' + '\n'.join(filas) + '\n];\n\n'
              '/** Los que se podrán comprar como MT (D4: en la tienda especial de Santa Cruz). */\n'
-             'export const ATAQUES_MT: readonly string[] = ' + js(mt) + ';\n')
+             'export const ATAQUES_MT: readonly string[] = ' + js(mt) + ';\n\n'
+             '/** El escalón de cada uno de daño (I a V): desde qué nivel se puede aprender (tests/aprendizaje.test.ts). */\n'
+             'export const ESCALON_ATAQUE: Readonly<Record<string, string>> = ' + js({(a['id'] if a['id'].isidentifier() else f"'{a['id']}'"): a['escalon'] for a in A if a['escalon'] in ESCALONES}) + ';\n')
     with open(ruta, 'w', encoding='utf-8') as f: f.write(texto)
 
 if __name__ == '__main__':
