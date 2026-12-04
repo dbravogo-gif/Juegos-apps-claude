@@ -11,8 +11,9 @@ export function perdidaPorDerrota(dinero: number): number {
 
 /**
  * Lo que vende la tienda en una isla: lo que tiene precio y ya se vende allí. Así un objeto que en
- * una isla es premio (la Superpoción en Fuerteventura) no se compra antes (probador, 2026-11-24).
+ * una isla es premio (la Superpoción en Fuerteventura) no se compra antes (probador, 2026-11-24). Los
+ * objetos clave no se venden nunca: el Repartidor de experiencia salía gratis (probador, 2026-12-04).
  */
 export function enVenta(objetos: Readonly<Record<string, Objeto>>, isla: number): Objeto[] {
-  return Object.values(objetos).filter((o) => o.precio !== undefined && (o.desdeIsla ?? 1) <= isla);
+  return Object.values(objetos).filter((o) => o.precio !== undefined && o.tipo !== 'clave' && (o.desdeIsla ?? 1) <= isla);
 }

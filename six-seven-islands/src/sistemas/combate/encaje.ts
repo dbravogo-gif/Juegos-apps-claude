@@ -31,10 +31,13 @@ export interface Encaje {
 const s = (u: number, v: number, ancho: number): Sitio => ({ u, v, ancho });
 
 /**
- * Los fondos con encaje, por nombre de archivo (src/assets/fondos/). El exterior de Lanzarote no lo
- * necesita: se pintó para la cámara de siempre. Medidos el 2026-11-29 sobre los del autor.
+ * Los fondos con encaje, por nombre de archivo (src/assets/fondos/). Medidos el 2026-11-29 sobre los
+ * del autor; los de Lanzarote, el 2026-12-04.
  */
 export const ENCAJES: Readonly<Record<string, Encaje>> = {
+  // El exterior de Lanzarote se pintó para la cámara de siempre, pero con ella la sombra quedaba
+  // escondida bajo la criatura y la rival parecía pegada a la duna (probador, 2026-12-04).
+  'combate-exterior': { horizonte: 0.365, uno: [s(0.27, 0.72, 0.3), s(0.71, 0.54, 0.19)] },
   // El gimnasio de Roca, casi a la altura de los ojos (las líneas del suelo se cortan a media
   // altura): dentro del círculo pintado. Sin las plataformas de jable flotaban contra la pared
   // (2026-12-04).

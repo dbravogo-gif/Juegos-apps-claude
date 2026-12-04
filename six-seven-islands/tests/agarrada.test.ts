@@ -1,7 +1,8 @@
 // La agarrada de lucha canaria antes de los combates del terrero (ISLA-3.md, C): la barra de la
 // captura decide quién empieza. En el verde se gana siempre; en el blanco, la mitad de las veces; en
 // el gris, nunca. Quien la gana actúa antes en el primer turno, aunque el otro sea más rápido o use un
-// ataque con prioridad; desde el segundo, todo vuelve a ser como siempre.
+// ataque con prioridad; desde el segundo, todo vuelve a ser como siempre. Si la pierdes, tus criaturas
+// quedan confusas: es el agarre del terrero.
 import { describe, expect, it } from 'vitest';
 import { PROB_AGARRADA_BLANCA, agarrada, iniciarCombate, resolverTurno, type EstadoCombate } from '../src/core/combate';
 import { crearCriatura } from '../src/core/criatura';
@@ -28,10 +29,10 @@ const primero = (e: EstadoCombate) => resolverTurno(e, decisiones, D).eventos.fi
 describe('la agarrada del terrero', () => {
   it('en el verde se gana siempre y en el gris no se gana nunca', () => {
     for (let s = 1; s <= 30; s++) {
-      const verde = agarrada(combate(s, 20, 20), 'verde');
+      const verde = agarrada(combate(s, 20, 20), 'verde', D);
       expect(verde.gana).toBe(true);
       expect(verde.estado.iniciativa).toBe(0);
-      const gris = agarrada(combate(s, 20, 20), 'gris');
+      const gris = agarrada(combate(s, 20, 20), 'gris', D);
       expect(gris.gana).toBe(false);
       expect(gris.estado.iniciativa).toBe(1);
     }
@@ -40,7 +41,7 @@ describe('la agarrada del terrero', () => {
   it('en el blanco se gana más o menos la mitad de las veces', () => {
     let ganadas = 0;
     const n = 400;
-    for (let s = 1; s <= n; s++) if (agarrada(combate(s, 20, 20), 'blanca').gana) ganadas++;
+    for (let s = 1; s <= n; s++) if (agarrada(combate(s, 20, 20), 'blanca', D).gana) ganadas++;
     expect(ganadas / n).toBeGreaterThan((PROB_AGARRADA_BLANCA - 10) / 100);
     expect(ganadas / n).toBeLessThan((PROB_AGARRADA_BLANCA + 10) / 100);
   });
@@ -49,15 +50,15 @@ describe('la agarrada del terrero', () => {
     // La rival, mucho más rápida y con un ataque con prioridad: sin agarrada, empieza ella.
     const e = combate(7, 10, 60, 'rapido');
     expect(primero(e)).toBe(1);
-    expect(primero(agarrada(e, 'verde').estado)).toBe(0);
+    expect(primero(agarrada(e, 'verde', D).estado)).toBe(0);
     // Y al revés: la tuya, mucho más rápida, pierde la agarrada y empieza la rival.
     const f = combate(7, 60, 10);
     expect(primero(f)).toBe(0);
-    expect(primero(agarrada(f, 'gris').estado)).toBe(1);
+    expect(primero(agarrada(f, 'gris', D).estado)).toBe(1);
   });
 
   it('desde el segundo turno manda otra vez la celeridad', () => {
-    const e = agarrada(combate(9, 10, 60, 'rapido'), 'verde').estado;
+    const e = agarrada(combate(9, 10, 60, 'rapido'), 'verde', D).estado;
     const tras1 = resolverTurno(e, decisiones, D).estado;
     expect(primero(tras1)).toBe(1);
   });
@@ -65,18 +66,29 @@ describe('la agarrada del terrero', () => {
   it('solo antes del primer turno, y no cambia el estado que recibe', () => {
     const e = combate(3, 20, 20);
     const copia = structuredClone(e);
-    agarrada(e, 'verde');
+    agarrada(e, 'verde', D);
     expect(e).toEqual(copia);
     const tras1 = resolverTurno(e, decisiones, D).estado;
-    expect(() => agarrada(tras1, 'verde')).toThrow();
+    expect(() => agarrada(tras1, 'verde', D)).toThrow();
   });
 
-  it('la llevan los tres luchadores y la líder del terrero, y nadie más', () => {
-    const con = Object.values(ISLAS)
-      .flatMap((isla) => Object.entries(isla.entrenadores))
-      .filter(([, d]) => d.agarrada)
-      .map(([id]) => id)
-      .sort();
-    expect(con).toEqual(['lider-lucha', 'luchador-1', 'luchador-2', 'luchador-3']);
+  it('si la pierdes, tus criaturas quedan confusas (te tumban); si la ganas, no', () => {
+    for (let s = 1; s <= 10; s++) {
+      const gris = agarrada(combate(s, 20, 20), 'gris', D);
+      expect(gris.estado.lados[0].volatil[0]!.confusion).toBeGreaterThan(0);
+      expect(gris.eventos.some((x) => x.tipo === 'confuso' && x.ref.lado === 0)).toBe(true);
+      const verde = agarrada(combate(s, 20, 20), 'verde', D);
+      expect(verde.estado.lados[0].volatil[0]!.confusion ?? 0).toBe(0);
+      expect(verde.eventos).toEqual([]);
+    }
+  });
+
+  it('solo hay agarrada en el terrero de Agaete (su campo); al empezar ya no confunde', () => {
+    const con = Object.values(ISLAS).flatMap((isla) => Object.entries(isla.campos ?? {}).filter(([, c]) => c.agarre).map(([sala]) => sala));
+    expect(con).toEqual(['gimnasio-lucha']);
+    const rng = crearRng(1);
+    const una = () => crearCriatura(D, 'c043-2', 20, rng);
+    const r = iniciarCombate({ equipos: [[una()], [una()]], formato: 1, salvaje: false, control: ['jugador', 'ia'], rng: crearRng(2), experiencia: false, campo: { agarre: true } }, D);
+    expect(r.eventos.some((x) => x.tipo === 'confuso')).toBe(false);
   });
 });

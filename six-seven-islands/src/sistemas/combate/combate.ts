@@ -299,7 +299,7 @@ export class Combate implements Subsistema {
   private barra!: HTMLDivElement;
   private flecha!: HTMLElement;
   private lanzamiento: { objeto: string; t: number } | null = null;
-  /** La agarrada del terrero (`agarrada` en el entrenador): pendiente hasta el primer menú, y su barra. */
+  /** La agarrada del terrero (su campo, `agarre`): pendiente hasta el primer menú, y su barra. */
   private agarradaPendiente = false;
   private agarre: { t: number } | null = null;
   private particulas: { malla: Mesh; vel: Vector3; vida: number }[] = [];
@@ -404,7 +404,8 @@ export class Combate implements Subsistema {
     this.arena.visible = false;
     // Una sombra suave por posición, oscura en el centro y que se desvanece hacia el borde.
     const matSombra = new MeshBasicNodeMaterial({ color: '#1d1410', transparent: true, depthWrite: false });
-    matSombra.opacityNode = float(0.42).mul(float(1).sub(smoothstep(0.12, 0.5, uv().sub(0.5).length())));
+    // Más opaca que al principio (0,42): sobre el suelo oscuro del gimnasio de Roca no se veía.
+    matSombra.opacityNode = float(0.6).mul(float(1).sub(smoothstep(0.1, 0.5, uv().sub(0.5).length())));
     this.materiales.push(matSombra);
     const geoSombra = new CircleGeometry(1, 32);
     for (let p = 0; p < 4; p++) {
@@ -480,7 +481,6 @@ export class Combate implements Subsistema {
     if (this.fase !== 'fuera' || !this.partida.equipo.some((c) => c.vida > 0)) return;
     this.fase = 'entrando';
     this.entrenador = entrenador;
-    this.agarradaPendiente = !!entrenador && !!this.partida.datos.entrenadores[entrenador]?.agarrada;
     this.ctx.eventos.emit('combate:rival', { entrenador });
     this.partida.empezarCombate();
     // Que no asome el texto ni el menú del combate anterior mientras se aclara la arena.
@@ -493,6 +493,7 @@ export class Combate implements Subsistema {
     // Dentro de un gimnasio, su campo (tormenta de arena, viento…) en los combates contra entrenadores.
     const sala = this.partida.estado.dentro;
     const campo = entrenador && sala ? this.partida.datos.campos?.[sala] : undefined;
+    this.agarradaPendiente = !!campo?.agarre;
     // En el dos contra dos, tu equipo y, detrás, el del amigo (aliado): empiezan tu primera y la suya.
     this.formato = op.formato ?? 1;
     const propias = structuredClone(this.partida.equipo);
@@ -895,26 +896,58 @@ export class Combate implements Subsistema {
     this.agarre = { t: 0 };
     this.menu.hidden = true;
     this.barra.hidden = false;
-    this.texto.textContent = '¡Agarrada! Para la flecha con A o Espacio: en el verde lo tumbas y empiezas tú.';
+    this.texto.textContent =
+      this.formato === 2
+        ? '¡Agarrada! Para la flecha con A o Espacio: en el verde los tumbáis y empezáis vosotros.'
+        : '¡Agarrada! Para la flecha con A o Espacio: en el verde lo tumbas y empiezas tú.';
   }
 
   private pararAgarrada(): void {
     const zona = zonaBarra(this.posicionFlecha());
     this.barra.hidden = true;
     this.agarre = null;
-    const r = agarrada(this.estado!, zona);
+    const r = agarrada(this.estado!, zona, DATOS);
     this.estado = r.estado;
-    const nosotros = this.formato === 2 ? 'Empezáis vosotros' : 'Empiezas tú';
-    const ellos = this.formato === 2 ? 'Empiezan ellos' : 'Empieza el rival';
+    const dos = this.formato === 2;
     const texto = r.gana
       ? zona === 'verde'
-        ? `¡En el verde! Lo tumbas limpio. ${nosotros}.`
-        : `En el blanco… ¡y lo tumbas! ${nosotros}.`
+        ? dos
+          ? '¡En el verde! Los tumbáis limpio. Empezáis vosotros.'
+          : '¡En el verde! Lo tumbas limpio. Empiezas tú.'
+        : dos
+          ? 'En el blanco… ¡y los tumbáis! Empezáis vosotros.'
+          : 'En el blanco… ¡y lo tumbas! Empiezas tú.'
       : zona === 'blanca'
-        ? `En el blanco… pero aguanta y te tumba. ${ellos}.`
-        : `En el gris… Te tumba. ${ellos}.`;
+        ? dos
+          ? 'En el blanco… pero aguantan y os tumban. Empiezan ellos.'
+          : 'En el blanco… pero aguanta y te tumba. Empieza el rival.'
+        : dos
+          ? 'En el gris… Os tumban. Empiezan ellos.'
+          : 'En el gris… Te tumba. Empieza el rival.';
     this.fase = 'mensajes';
-    this.encolar({ texto, duracion: 1.6, saltable: true, sonido: r.gana ? 'golpe' : undefined });
+    // Se embisten y el lado que pierde se tambalea, con la cámara (probador: no tenía respuesta).
+    const tuyas = dos ? [0, 1] : [0];
+    const suyas = dos ? [2, 3] : [2];
+    const caen = r.gana ? suyas : tuyas;
+    const centro = this.sitio(0).clone().add(this.sitio(2)).multiplyScalar(0.5);
+    this.encolar({
+      duracion: 0.8,
+      saltable: false,
+      sonido: 'golpe',
+      animar: (t) => {
+        for (const p of [...tuyas, ...suyas]) {
+          const l = this.luchadores[p];
+          if (!l) continue;
+          const hacia = centro.clone().sub(this.sitio(p)).setY(0).normalize();
+          l.extra.copy(hacia.multiplyScalar(Math.sin(Math.min(1, t / 0.6) * Math.PI) * 0.4));
+          if (caen.includes(p) && t > 0.3) l.extra.x += Math.sin(t * 45) * 0.08 * (1 - t);
+        }
+        if (t > 0.3) this.sacudirCamara((1 - t) * 0.7);
+      },
+    });
+    this.encolar({ texto, duracion: 1.6, saltable: true, sonido: r.gana ? 'eficaz' : 'pocoEficaz' });
+    // Si te tumban, tus criaturas quedan confusas.
+    this.mostrarEventos(r.eventos);
   }
 
   /** Dónde está la flecha, de 0 (izquierda) a 1 (derecha): va y viene. */
@@ -1171,7 +1204,7 @@ export class Combate implements Subsistema {
           else if (c.clima) this.encolar({ texto: `¡En el gimnasio hay ${CLIMAS[c.clima].nombre}! ${mayuscula(CLIMAS[c.clima].hace)}.`, duracion: 1.6, saltable: true });
           if (c.terreno === 'electrico') this.encolar({ texto: '¡El suelo se llena de electricidad! Los ataques eléctricos pegan más.', duracion: 1.4, saltable: true });
           if (c.vientoAFavor !== undefined) this.encolar({ texto: c.vientoAFavor === 1 ? '¡Sopla un viento a favor del rival! Sus criaturas van más rápido.' : '¡Sopla el viento a tu favor!', duracion: 1.4, saltable: true });
-          if (c.agarre) this.encolar({ texto: '¡El luchador te ha hecho un agarre antes de empezar!', duracion: 1.2, saltable: true });
+          if (c.agarre) this.encolar({ texto: '¡Estáis en el terrero! Antes de luchar, una agarrada.', duracion: 1.2, saltable: true });
           break;
         }
         case 'confuso':
@@ -2293,7 +2326,7 @@ export class Combate implements Subsistema {
       if (!sombra.visible || !l) return;
       const s = this.sitio(p);
       sombra.position.set(s.x + l.ajuste.x + l.extra.x, 0.012, s.z + l.ajuste.z + l.extra.z);
-      sombra.scale.setScalar(Math.max(0.01, l.alto * 0.55 * l.escala));
+      sombra.scale.setScalar(Math.max(0.01, l.alto * 0.6 * l.escala));
     });
   }
 
