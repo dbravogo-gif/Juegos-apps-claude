@@ -158,6 +158,7 @@ export const GUION_ISLA3: Guion = {
           { quien: 'Luchador', texto: 'Si antes quieres curar a tus criaturas, dime que no y vuelve cuando estés.' },
         ],
         pregunta: { quien: 'Luchador', texto: '¿Luchamos ya?' },
+        siPorDefecto: true, // A sigue adelante; «No» es para ir a curarse (probador, 2026-12-04)
         efecto: { condicion: 'listo:luchador-1' },
         tras: [{ quien: 'Luchador', texto: '¡Eso es! ¡Al centro del terrero!' }],
       },
@@ -173,6 +174,7 @@ export const GUION_ISLA3: Guion = {
           { quien: 'Luchador', texto: 'Si antes quieres curarte, dime que no y vuelve cuando estés.' },
         ],
         pregunta: { quien: 'Luchador', texto: '¿Luchamos ya?' },
+        siPorDefecto: true, // A sigue adelante; «No» es para ir a curarse (probador, 2026-12-04)
         efecto: { condicion: 'listo:luchador-2' },
         tras: [{ quien: 'Luchador', texto: '¡Al centro!' }],
       },
@@ -188,6 +190,7 @@ export const GUION_ISLA3: Guion = {
           { quien: 'Luchador', texto: 'Si antes quieres curarte, dime que no y vuelve cuando estés.' },
         ],
         pregunta: { quien: 'Luchador', texto: '¿Luchamos ya?' },
+        siPorDefecto: true, // A sigue adelante; «No» es para ir a curarse (probador, 2026-12-04)
         efecto: { condicion: 'listo:luchador-3' },
         tras: [{ quien: 'Luchador', texto: '¡Pues adelante!' }],
       },
@@ -215,6 +218,7 @@ export const GUION_ISLA3: Guion = {
           { quien: 'Líder', texto: 'Si antes queréis curaros, decidme que no y volved cuando estéis.' },
         ],
         pregunta: { quien: 'Líder', texto: '¿Empezamos ya?' },
+        siPorDefecto: true,
         efecto: { condicion: 'listo:lider-lucha' },
         tras: [{ quien: 'Líder', texto: '¡Al centro del terrero! ¡Que empiece la luchada!' }],
       },
