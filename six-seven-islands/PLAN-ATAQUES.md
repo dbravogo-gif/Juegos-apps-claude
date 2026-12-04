@@ -278,8 +278,8 @@ Aplicado a los nuestros:
      Alisio, Garabato, Naife, Jején, Leche de tabaiba…).
    - **Lo de los antiguos canarios** (Tabona, Magado, Tagoror) va tratado con respeto.
    - **Ataques de hoy:** la columna «Hoy» dice cómo están ahora y cambian a la plantilla.
-   - **En los datos del juego (2026-12-04):** `src/data/ataques.ts`, generado por `ataques.py`. Nadie
-     la aprende todavía (paso 4) y los 23 de hoy mandan sobre la lista.
+   - **En los datos del juego (2026-12-04):** `src/data/ataques.ts`, generado por `ataques.py`. Los
+     23 de hoy mandan sobre la lista con sus números.
    - **Las tres mecánicas nuevas, hechas en el núcleo (2026-12-04):** rebote, recarga y los cinco
      climas, con la IA, los mensajes, lo que se ve al caer (piedras, lluvia, granizo) y pruebas
      (`ARCHITECTURE.md`, «Rebote, recarga y climas»). El gimnasio de Roca ya tiene desprendimiento.
@@ -292,7 +292,33 @@ Aplicado a los nuestros:
    entrar cada una, con `juego.py`.
    - **Hecho antes (2026-12-04):** la pantalla para olvidar un ataque. Sin ella, ninguna podía
      aprender más de cuatro.
+   - **Hecho (2026-12-04):** `herramientas/criaturas/aprendizaje.py` aplica el método de la fase 2 a
+     cada línea, y `juego.py` lo escribe en el juego (`ARCHITECTURE.md`, «Qué aprende cada criatura»).
+     - **Cuántos:** de 9 a 14 ataques distintos por línea.
+     - **Las iniciales:** hasta el 13 como estaban. Después aprenden 8 ataques del 17 al 47: uno de
+       cobertura, el II de su tipo al 18, una cura al 29, el IV al 41 y el V al 47 (solo la tercera
+       forma).
+     - **Ajustes al método:**
+       - si el nivel aún no permite el escalón, baja de escalón en vez de retrasarse: así no se
+         amontonan ataques al 18, al 28 y al 40;
+       - como mucho dos ataques nuevos por nivel.
+     - **Reglas:** en `tests/aprendizaje.test.ts`.
+     - **El menú** ya se salta el turno de recarga.
+     - **La Tila y el Colirio** ya se venden (200 y 150), porque las salvajes provocan cólera y
+       ceguera.
 5. **Equilibrio** con el simulador, y probador. Coste medio.
+   - **Medido (2026-12-04),** con la inicial por delante:
+     - **Más fácil:**
+       - la líder de Agua: de 18 a 99 % con la de Agua, de 0 a 72 % con la de Tierra y de 75 a 100 %
+         con la de Planta;
+       - la de Aire: de 53 a 100 % con la de Roca y de 0 a 32 % con la de Fuego.
+     - **Más difícil:** el 2 contra 2 de Agaete. Con la de Agua, de 89 a 71 %; con la de Planta, de 48
+       a 25 %; con la de Fuego, de 11 a 5 %. Con la de Tierra, en cambio, sube de 3 a 77 %.
+   - **A la primera** sigues perdiendo casi todos los combates de jefe: 25 de 30 por debajo del
+     20 %, porque llegas con 2 a 4 niveles menos. Eso no es de los ataques: es la decisión D3, que el
+     autor dejó para más adelante.
+   - **No se tocan los entrenadores:** en conjunto el juego queda más fácil, y la dificultad es
+     del autor (D3).
 
 ## Preguntas para el autor (contestadas: ver arriba)
 

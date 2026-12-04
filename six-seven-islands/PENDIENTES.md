@@ -45,8 +45,9 @@ propuesta de Claude y qué frena mientras siga abierto.
 
 11. **Más ataques y la pantalla para olvidar uno** (2026-11-19). **La pantalla, hecha
     (2026-12-04):** al subir de nivel, al evolucionar y con el almendrado se elige cuál olvidar o no
-    aprenderlo (`ARCHITECTURE.md`). Los 151 ataques ya están en los datos; falta qué aprende cada
-    criatura (`PLAN-ATAQUES.md`, paso 4).
+    aprenderlo (`ARCHITECTURE.md`). **Qué aprende cada criatura, hecho (2026-12-04):** las 61 y las
+    iniciales, generado desde su referencia (`PLAN-ATAQUES.md`, paso 4). La Tila y el Colirio ya se
+    venden. Queda la dificultad (D3), con los números nuevos en `EQUILIBRIO.md`.
 
 12. **Las leyendas, fuera de Lanzarote:** aprobado por el autor el 2026-11-20; está en `HISTORIA.md`
     («Las cinco leyendas, escondidas»). Falta hacer sus escondites cuando lleguen esas islas.

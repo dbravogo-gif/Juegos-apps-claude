@@ -22,5 +22,12 @@ Recursos de terceros que usa el juego, con su licencia comprobada (R8).
 | --- | --- | --- | --- |
 | (ninguna todavía) | | | |
 
+- **Datos de PokeAPI (2026-12-04):** para el paso 4 de `PLAN-ATAQUES.md`.
+  - **Qué se usa:** `herramientas/criaturas/referencias.py` lee los CSV públicos de
+    [PokeAPI](https://github.com/PokeAPI/pokeapi). En `referencias.json` guarda solo números: a qué
+    nivel aprende cada referencia cada ataque, su potencia, su clase y su tipo. Ni nombres ni textos
+    (R8), y nada de eso sale en el juego.
+  - **Licencia:** BSD de 3 cláusulas, comprobada en su `LICENSE.md` el 2026-12-04. El aviso que pide
+    conservar: «Copyright (c) © 2013–2023 Paul Hallett and PokéAPI contributors».
 - **Ya no se usa** el *Medieval Hexagon Pack* (montañas y nubes hasta el 2026-11-10): el paisaje
   es todo por código.

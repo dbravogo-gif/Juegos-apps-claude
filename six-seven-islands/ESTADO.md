@@ -10,11 +10,10 @@ Teide con la puerta del Sello; 2026-12-02). El informe del probador, arreglado e
 
 Gran Canaria (`ISLA-3.md`), hecha entera. Revisión de todo el juego con las skills (`REVISION.md`)
 y el simulador de partida (`npm run equilibrio`, `EQUILIBRIO.md`). Decisiones D1 a D8 y T1 a T3 del
-autor en `RESUMEN-ISLAS.md`; quedan por pasos D7 tamaños, D5 gimnasio de Aire, D8 miniaturas y D4
-tiendas. 61 criaturas en el juego, pasadas a 3D con la API de Meshy. Fondos pintados del autor: los
-12 de combate, encajados (`encaje.ts`), y los 17 de evolución. Sonidos por rango (`core/rango.ts`).
-La línea que se transforma, avión ↔ robot (`data/transformables.ts`). Ataques (`PLAN-ATAQUES.md`):
-núcleo con cólera, ceguera, rebote, recarga y climas; los 151 en los datos; pantalla para olvidar uno.
+autor en `RESUMEN-ISLAS.md`. 61 criaturas en el juego, de Meshy. Fondos del autor: 12 de combate
+(`encaje.ts`) y 17 de evolución. Sonidos por rango (`core/rango.ts`). La línea que se transforma
+(`data/transformables.ts`). Ataques (`PLAN-ATAQUES.md`): cólera, ceguera, rebote, recarga y climas;
+los 151, con pantalla para olvidar uno y qué aprende cada criatura desde su referencia (2026-12-04).
 
 ## Hecho
 
@@ -23,7 +22,8 @@ núcleo con cólera, ceguera, rebote, recarga y climas; los 151 en los datos; pa
 
 ## Siguiente
 
-1. Ataques: qué aprende cada criatura y el equilibrio (`PLAN-ATAQUES.md`, 4 y 5); luego, la agarrada.
+1. La agarrada del terrero; después D7, D5, D8 y D4 (tienda de MT). La dificultad (D3) la decide el
+   autor con los números nuevos de `EQUILIBRIO.md`.
 2. Criaturas: reglas en `CRIATURAS.md`, plan de las 203 en `PLAN-CRIATURAS.md`, al juego con
    `herramientas/criaturas/juego.py`. Las Eléctricas, cuando el autor las haga en Meshy.
 3. Música grabada lista: falta que el autor suba las pistas (`src/assets/musica/LEEME.md`).

@@ -32,7 +32,7 @@ import {
   type Texture,
 } from 'three/webgpu';
 import { CLIMAS, describirMovimiento } from '../../core/describir';
-import { climaActual, delAliado, esperaTransformacion, iniciarCombate, objetivoDe, objetoUtilEnCombate, reemplazar, resolverTurno, type Accion, type EstadoCombate, type Evento, type FichaCombate, type Ref, type Resultado } from '../../core/combate';
+import { climaActual, debeRecargar, delAliado, esperaTransformacion, iniciarCombate, objetivoDe, objetoUtilEnCombate, reemplazar, resolverTurno, type Accion, type EstadoCombate, type Evento, type FichaCombate, type Ref, type Resultado } from '../../core/combate';
 import { separar, soltarPiezas, trocear } from '../../arte/despiece';
 import { nombreDe } from '../../core/criatura';
 import type { Clima, Criatura } from '../../core/modelo';
@@ -1424,7 +1424,10 @@ export class Combate implements Subsistema {
       else if (!this.activa(0)) {
         this.texto.textContent = `${this.nombreAliado} sigue luchando...`;
         this.seguir(resolverTurno(this.estado!, { 0: [] }, DATOS));
-      } else this.abrirMenu('raiz');
+      }
+      // Tras un ataque de recarga pierde el turno: no se le pregunta nada (antes se preguntaba y no contaba).
+      else if (debeRecargar(this.estado!, { lado: 0, hueco: 0 })) this.seguir(resolverTurno(this.estado!, { 0: [] }, DATOS));
+      else this.abrirMenu('raiz');
     }
     this.animarLuchadores();
     this.animarParticulas(dt);
