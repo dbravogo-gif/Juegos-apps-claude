@@ -31,7 +31,7 @@ import {
   type Texture,
 } from 'three/webgpu';
 import { CLIMAS, describirMovimiento } from '../../core/describir';
-import { climaActual, debeRecargar, delAliado, esperaTransformacion, iniciarCombate, objetivoDe, objetoUtilEnCombate, reemplazar, resolverTurno, type Accion, type EstadoCombate, type Evento, type FichaCombate, type Ref, type Resultado } from '../../core/combate';
+import { agarrada, climaActual, debeRecargar, delAliado, esperaTransformacion, iniciarCombate, objetivoDe, objetoUtilEnCombate, reemplazar, resolverTurno, type Accion, type EstadoCombate, type Evento, type FichaCombate, type Ref, type Resultado } from '../../core/combate';
 import { separar, soltarPiezas, trocear } from '../../arte/despiece';
 import { nombreDe } from '../../core/criatura';
 import type { Clima, Criatura } from '../../core/modelo';
@@ -299,6 +299,9 @@ export class Combate implements Subsistema {
   private barra!: HTMLDivElement;
   private flecha!: HTMLElement;
   private lanzamiento: { objeto: string; t: number } | null = null;
+  /** La agarrada del terrero (`agarrada` en el entrenador): pendiente hasta el primer menú, y su barra. */
+  private agarradaPendiente = false;
+  private agarre: { t: number } | null = null;
   private particulas: { malla: Mesh; vel: Vector3; vida: number }[] = [];
   private vidaVista = [0, 0, 0, 0];
   /** El dos contra dos: formato, cuántas del lado 0 son tuyas (el resto, del amigo) y quién saca a cada rival. */
@@ -477,6 +480,7 @@ export class Combate implements Subsistema {
     if (this.fase !== 'fuera' || !this.partida.equipo.some((c) => c.vida > 0)) return;
     this.fase = 'entrando';
     this.entrenador = entrenador;
+    this.agarradaPendiente = !!entrenador && !!this.partida.datos.entrenadores[entrenador]?.agarrada;
     this.ctx.eventos.emit('combate:rival', { entrenador });
     this.partida.empezarCombate();
     // Que no asome el texto ni el menú del combate anterior mientras se aclara la arena.
@@ -881,9 +885,41 @@ export class Combate implements Subsistema {
     this.texto.textContent = 'Para la flecha con A o Espacio. En el verde, mucho mejor. (X: volver)';
   }
 
+  /**
+   * La agarrada de lucha canaria (ISLA-3.md, C), antes del primer menú: la misma barra que la captura.
+   * Quien la gana empieza el primer turno. No se puede saltar.
+   */
+  private abrirAgarrada(): void {
+    this.agarradaPendiente = false;
+    this.fase = 'barra';
+    this.agarre = { t: 0 };
+    this.menu.hidden = true;
+    this.barra.hidden = false;
+    this.texto.textContent = '¡Agarrada! Para la flecha con A o Espacio: en el verde lo tumbas y empiezas tú.';
+  }
+
+  private pararAgarrada(): void {
+    const zona = zonaBarra(this.posicionFlecha());
+    this.barra.hidden = true;
+    this.agarre = null;
+    const r = agarrada(this.estado!, zona);
+    this.estado = r.estado;
+    const nosotros = this.formato === 2 ? 'Empezáis vosotros' : 'Empiezas tú';
+    const ellos = this.formato === 2 ? 'Empiezan ellos' : 'Empieza el rival';
+    const texto = r.gana
+      ? zona === 'verde'
+        ? `¡En el verde! Lo tumbas limpio. ${nosotros}.`
+        : `En el blanco… ¡y lo tumbas! ${nosotros}.`
+      : zona === 'blanca'
+        ? `En el blanco… pero aguanta y te tumba. ${ellos}.`
+        : `En el gris… Te tumba. ${ellos}.`;
+    this.fase = 'mensajes';
+    this.encolar({ texto, duracion: 1.6, saltable: true, sonido: r.gana ? 'golpe' : undefined });
+  }
+
   /** Dónde está la flecha, de 0 (izquierda) a 1 (derecha): va y viene. */
   private posicionFlecha(): number {
-    const u = ((this.lanzamiento?.t ?? 0) / BARRIDO) % 2;
+    const u = (((this.lanzamiento ?? this.agarre)?.t ?? 0) / BARRIDO) % 2;
     return u < 1 ? u : 2 - u;
   }
 
@@ -1300,8 +1336,9 @@ export class Combate implements Subsistema {
     const cancelar = this.entrada.consumir('cancelar');
     const numero = this.entrada.consumirNumero();
     if (this.fase === 'barra') {
-      if (confirmar) this.pararBarra(true);
-      else if (cancelar) this.pararBarra(false);
+      if (confirmar) this.agarre ? this.pararAgarrada() : this.pararBarra(true);
+      // La agarrada no se puede rehuir.
+      else if (cancelar && !this.agarre) this.pararBarra(false);
       return;
     }
     // La T abre o cierra la tabla de tipos; con ella abierta, Esc solo la cierra.
@@ -1382,8 +1419,8 @@ export class Combate implements Subsistema {
         for (const l of this.luchadores) if (l && l.escala > 0) l.extra.set(0, 0, 0);
         this.paso = null;
       }
-    } else if (this.fase === 'barra' && this.lanzamiento) {
-      this.lanzamiento.t += dt;
+    } else if (this.fase === 'barra' && (this.lanzamiento || this.agarre)) {
+      (this.lanzamiento ?? this.agarre)!.t += dt;
       this.flecha.style.left = `${this.posicionFlecha() * 100}%`;
     } else if (this.fase === 'mensajes') {
       if (this.estado?.fin) this.terminar();
@@ -1395,6 +1432,7 @@ export class Combate implements Subsistema {
       }
       // Tras un ataque de recarga pierde el turno: no se le pregunta nada (antes se preguntaba y no contaba).
       else if (debeRecargar(this.estado!, { lado: 0, hueco: 0 })) this.seguir(resolverTurno(this.estado!, { 0: [] }, DATOS));
+      else if (this.agarradaPendiente) this.abrirAgarrada();
       else this.abrirMenu('raiz');
     }
     this.animarLuchadores();

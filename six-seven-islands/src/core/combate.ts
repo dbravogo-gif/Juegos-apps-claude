@@ -3,7 +3,7 @@
 // así que dos jugadores con el mismo estado y las mismas decisiones llegan al mismo resultado:
 // por la red solo viajan las decisiones (DISENO.md, «Con amigos»).
 
-import { intentarCaptura } from './captura';
+import { intentarCaptura, type ZonaBarra } from './captura';
 import { nombreDe, objetoUtil, usarObjeto } from './criatura';
 import { MULT_VARIOS_OBJETIVOS, PROB_CRITICO, calcularDanio, type Combatiente } from './danio';
 import { calcularEstadisticas, multiplicadorEtapa, vidaMaxima } from './estadisticas';
@@ -135,6 +135,8 @@ export interface EstadoCombate {
   clima?: { tipo: Clima; turnos: number };
   /** Por uid, el turno en que se transformó por última vez (para la espera entre transformaciones). */
   transformaciones?: Record<string, number>;
+  /** El lado que ganó la agarrada del terrero (`agarrada`): en el primer turno actúa antes. */
+  iniciativa?: IdLado;
 }
 
 export type Accion =
@@ -532,7 +534,11 @@ export function resolverTurno(estado: EstadoCombate, decisiones: Decisiones, dat
       });
     }
   }
-  turnos.sort((a, b) => b.grupo - a.grupo || b.prioridad - a.prioridad || b.celeridad - a.celeridad || b.desempate - a.desempate);
+  // En el primer turno, el que ganó la agarrada va antes que el otro en cada grupo, aunque este
+  // sea más rápido o use un ataque con prioridad: «empiezas tú» se cumple.
+  const ini = e.turno === 1 ? e.iniciativa : undefined;
+  const primero = (t: { ref: Ref }) => (ini !== undefined && t.ref.lado === ini ? 1 : 0);
+  turnos.sort((a, b) => b.grupo - a.grupo || primero(b) - primero(a) || b.prioridad - a.prioridad || b.celeridad - a.celeridad || b.desempate - a.desempate);
 
   for (const t of turnos) {
     if (e.fin) break;
@@ -543,6 +549,22 @@ export function resolverTurno(estado: EstadoCombate, decisiones: Decisiones, dat
   if (!e.fin) finDeTurno(e, datos, ev);
   if (!e.fin) prepararReemplazos(e, datos, ev);
   return { estado: e, eventos: ev };
+}
+
+/** Probabilidad de ganar la agarrada con la flecha en el blanco; en el verde se gana siempre y en el gris, nunca. */
+export const PROB_AGARRADA_BLANCA = 50;
+
+/**
+ * La agarrada de lucha canaria antes de un combate del terrero (`ISLA-3.md`, C): según dónde pare
+ * el jugador (lado 0) la flecha de la barra, la gana o la pierde, y quien la gana empieza el primer
+ * turno (`iniciativa`). Solo antes del primer turno. Devuelve una copia.
+ */
+export function agarrada(estado: EstadoCombate, zona: ZonaBarra): { estado: EstadoCombate; gana: boolean } {
+  if (estado.turno > 0) throw new Error('La agarrada es antes del primer turno');
+  const e: EstadoCombate = structuredClone(estado);
+  const gana = zona === 'verde' || (zona === 'blanca' && probabilidad(e.rng, PROB_AGARRADA_BLANCA));
+  e.iniciativa = gana ? 0 : 1;
+  return { estado: e, gana };
 }
 
 /** Pone una criatura de refresco en un hueco pendiente de un lado controlado por un jugador. */

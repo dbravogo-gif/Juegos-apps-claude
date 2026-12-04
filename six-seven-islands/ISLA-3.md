@@ -58,7 +58,7 @@ fácil y la de Roca, uno difícil, y queda compensado.
 **difícil** contra los dos líderes juntos. Eliges compañero: uno de tus amigos del juego, que no sea
 el rival, o un colega en línea, cuando exista. Es difícil a propósito: con el amigo del juego, o
 vas con más nivel o te cuesta; con un colega de verdad, que juega mejor, sale. El terrero de Lucha es
-un terrero de lucha canaria. Falta decidir si se suma la agarrada (abajo, C).
+un terrero de lucha canaria. Con la agarrada (abajo, C), hecha el 2026-12-04.
 
 Las opciones que se propusieron:
 - **A, recomendado: la pintadera partida.**
@@ -72,7 +72,11 @@ Las opciones que se propusieron:
   final, en el Roque Nublo, a los dos mezclados.
 - **C, se suma a A o a B: la agarrada.** En el terrero de Lucha, antes de cada combate, una
   agarrada rápida de lucha canaria decide quién empieza. Es una barra con punto justo, como la de
-  captura.
+  captura. **Hecha (2026-12-04):** con los tres luchadores y con los dos líderes. En el verde se gana
+  siempre; en el blanco, la mitad de las veces; en el gris, nunca. Quien gana actúa antes en el
+  primer turno, aunque el otro sea más rápido o use un ataque con prioridad (`agarrada` en
+  `core/combate.ts`, `tests/agarrada.test.ts`). No se puede rehuir. El simulador de partida no la
+  juega: cuenta el primer turno como siempre, por celeridad.
 
 Lo de abajo, las opciones de tipo con las que se eligió.
 
@@ -151,7 +155,7 @@ Así la subida a las cumbres tiene sentido y la historia de la isla secreta avan
 - **Queda para las fases siguientes:**
   - conocer al segundo amigo;
   - el comandante en el Roque Nublo;
-  - la agarrada (C): **sin ella por ahora**, se decide al hacer el terrero.
+  - la agarrada (C): hecha el 2026-12-04.
 
 | Fase | Qué | Coste |
 | --- | --- | --- |
