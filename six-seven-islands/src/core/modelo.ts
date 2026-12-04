@@ -14,6 +14,17 @@ export type Categoria = 'fisico' | 'magico' | 'estado';
 /** La cólera (PLAN-ATAQUES.md, de Leyendas): dura hasta que se cura; a veces usa otro ataque. */
 export type EstadoAlterado = 'quemado' | 'dormido' | 'paralizado' | 'envenenado' | 'intoxicado' | 'colera';
 
+/**
+ * Los climas del combate (PLAN-ATAQUES.md, autor, 2026-11-30). Los pone un ataque de clima durante
+ * 5 turnos, o un gimnasio durante todo el combate (`Campo`).
+ * - `lluvia`: Agua ×1,5 e Infernal ×0,5. `sol`: al revés.
+ * - `arena`: al final de cada turno, 1/16 de Vida a quien no sea Tierra, Roca ni Acero; el Escudo
+ *   de los de Tierra cuenta ×1,5.
+ * - `granizo`: 1/16 a quien no sea Hielo.
+ * - `desprendimiento` (el gimnasio de Roca): 1/16 a quien no sea Roca; Roca ×1,3.
+ */
+export type Clima = 'lluvia' | 'sol' | 'arena' | 'granizo' | 'desprendimiento';
+
 export type Efecto =
   /** Provoca un estado alterado al objetivo. `prob` en tanto por ciento. */
   | { tipo: 'estado'; estado: EstadoAlterado; prob: number }
@@ -28,7 +39,13 @@ export type Efecto =
   /** Recupera esa fracción de la Vida máxima propia. */
   | { tipo: 'curar'; fraccion: number }
   /** Se protege de todos los ataques este turno. Usarlo seguido sale cada vez peor. */
-  | { tipo: 'proteger' };
+  | { tipo: 'proteger' }
+  /** Quien lo usa pierde esa fracción del daño que causa: el contrapeso de los más fuertes. */
+  | { tipo: 'rebote'; fraccion: number }
+  /** Si alcanza a alguien, quien lo usa pierde el turno siguiente: se tiene que recuperar. */
+  | { tipo: 'recarga' }
+  /** Pone ese clima durante 5 turnos. Falla si ya está puesto. */
+  | { tipo: 'clima'; clima: Clima };
 
 /**
  * A quién va un movimiento:

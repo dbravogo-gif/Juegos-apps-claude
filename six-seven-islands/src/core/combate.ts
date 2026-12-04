@@ -9,6 +9,7 @@ import { MULT_VARIOS_OBJETIVOS, PROB_CRITICO, calcularDanio, type Combatiente } 
 import { calcularEstadisticas, multiplicadorEtapa, vidaMaxima } from './estadisticas';
 import { elegirAccionIA, elegirReemplazoIA } from './ia';
 import type {
+  Clima,
   Criatura,
   DatosJuego,
   Efecto,
@@ -44,24 +45,45 @@ export interface Volatil {
    * cuenta cada vez que actúa; mientras dure, falla un 30 % más. Se quita al cambiarla.
    */
   ceguera?: number;
+  /** Ha alcanzado con un ataque de recarga: el turno siguiente lo pierde. Se quita al cambiarla. */
+  recarga?: boolean;
 }
 
 /**
  * El campo de un gimnasio (autor, 2026-11-15): lo pone el gimnasio y dura todo el combate.
- * - `clima: 'arena'` (Roca): al final de cada turno, 1/16 de vida a quien no sea Roca, Tierra ni Acero.
+ * - `clima` (`Clima`): el de Roca, el desprendimiento (autor, 2026-11-30: antes, tormenta de arena).
+ *   Un ataque de clima lo tapa mientras dure el suyo.
  * - `terreno: 'electrico'` (Eléctrico): los ataques eléctricos pegan ×1,3.
  * - `vientoAFavor` (Aire): ese lado va el doble de rápido.
  * - `agarre` (Lucha): las criaturas del jugador (lado 0) empiezan confusas, de 2 a 4 turnos.
  */
 export interface Campo {
-  clima?: 'arena';
+  clima?: Clima;
   terreno?: 'electrico';
   vientoAFavor?: IdLado;
   agarre?: boolean;
 }
 
-/** Los tipos a los que no daña la tormenta de arena. */
-export const INMUNES_ARENA: readonly string[] = ['roca', 'tierra', 'acero'];
+/** Turnos que dura el clima que pone un ataque, contando el turno en que se usa. */
+export const TURNOS_CLIMA = 5;
+/** Los climas que dañan al final de cada turno, y los tipos a los que no dañan. */
+export const INMUNES_CLIMA = {
+  arena: ['tierra', 'roca', 'acero'],
+  granizo: ['hielo'],
+  desprendimiento: ['roca'],
+} as const satisfies Partial<Record<Clima, readonly string[]>>;
+type ClimaQueDania = keyof typeof INMUNES_CLIMA;
+const dania = (c: Clima | undefined): c is ClimaQueDania => !!c && c in INMUNES_CLIMA;
+/** Lo que pegan los ataques de cada tipo con cada clima. */
+export const POTENCIA_CLIMA: Readonly<Record<Clima, Readonly<Partial<Record<string, number>>>>> = {
+  lluvia: { agua: 1.5, infernal: 0.5 },
+  sol: { infernal: 1.5, agua: 0.5 },
+  arena: {},
+  granizo: {},
+  desprendimiento: { roca: 1.3 },
+};
+/** En la tormenta de arena, el Escudo de los de Tierra cuenta tanto más. */
+export const ESCUDO_ARENA = 1.5;
 /** El campo eléctrico, sobre los ataques eléctricos. */
 export const MULT_CAMPO_ELECTRICO = 1.3;
 /** En cólera, este tanto por ciento de las veces usa otro de sus ataques (de Leyendas). */
@@ -109,6 +131,8 @@ export interface EstadoCombate {
   rebeldes: string[];
   /** El campo del gimnasio, si lo hay. */
   campo?: Campo;
+  /** El clima que ha puesto un ataque y los turnos que le quedan: manda sobre el del campo. */
+  clima?: { tipo: Clima; turnos: number };
   /** Por uid, el turno en que se transformó por última vez (para la espera entre transformaciones). */
   transformaciones?: Record<string, number>;
 }
@@ -137,13 +161,13 @@ export interface FichaCombate {
   estado: EstadoAlterado | null;
 }
 
-export type CausaDanio = 'golpe' | 'retroceso' | 'quemadura' | 'veneno' | 'arena' | 'confusion';
+export type CausaDanio = 'golpe' | 'retroceso' | 'quemadura' | 'veneno' | 'confusion' | ClimaQueDania;
 
 export type Evento =
   | { tipo: 'entrada'; ref: Ref; ficha: FichaCombate }
   | { tipo: 'retirada'; ref: Ref; nombre: string }
   | { tipo: 'usa'; ref: Ref; nombre: string; movimiento: string }
-  | { tipo: 'noSeMueve'; ref: Ref; nombre: string; motivo: 'dormido' | 'paralizado' | 'retroceso' }
+  | { tipo: 'noSeMueve'; ref: Ref; nombre: string; motivo: 'dormido' | 'paralizado' | 'retroceso' | 'recarga' }
   /** La inicial rebelde no hace caso: usa otro movimiento o se distrae y no hace nada. */
   | { tipo: 'desobedece'; ref: Ref; nombre: string; como: 'otro' | 'distrae' }
   | { tipo: 'despierta'; ref: Ref; nombre: string }
@@ -155,6 +179,10 @@ export type Evento =
   | { tipo: 'danio'; ref: Ref; cantidad: number; vida: number; vidaMax: number; eficacia: number; critico: boolean; causa: CausaDanio }
   /** Al empezar, el campo del gimnasio. */
   | { tipo: 'campo'; campo: Campo }
+  /** Un ataque pone un clima. */
+  | { tipo: 'clima'; ref: Ref; nombre: string; clima: Clima; turnos: number }
+  /** Se acaba el clima de un ataque; `vuelve`, el del campo, si lo hay. */
+  | { tipo: 'climaAcaba'; clima: Clima; vuelve?: Clima }
   /** Cambia a su forma alterna al empezar el turno: `ficha`, ya con la especie nueva. */
   | { tipo: 'transforma'; ref: Ref; nombre: string; de: string; ficha: FichaCombate }
   /** Confusa: al empezar (por el agarre) o al ir a moverse. */
@@ -210,7 +238,7 @@ export interface ParametrosCombate {
 /** Si el índice del equipo es de una criatura del aliado. */
 export const delAliado = (l: LadoCombate, indice: number): boolean => l.aliadoDesde !== undefined && indice >= l.aliadoDesde;
 
-/** Sin PP en ningún movimiento: golpe sin tipo y retroceso de un cuarto del daño. */
+/** Sin PP en ningún movimiento: golpe sin tipo con rebote de un cuarto del daño. */
 export const EMPUJON: Movimiento = {
   id: 'empujon',
   nombre: 'Empujón',
@@ -219,6 +247,7 @@ export const EMPUJON: Movimiento = {
   poder: 50,
   precision: null,
   pp: 1,
+  efectos: [{ tipo: 'rebote', fraccion: 1 / 4 }],
 };
 /** Probabilidad de no moverse estando paralizado. */
 export const PROB_PARALISIS = 25;
@@ -231,6 +260,29 @@ const vivo = (c: Criatura | undefined): c is Criatura => !!c && c.vida > 0;
 const otro = (lado: IdLado): IdLado => (lado === 0 ? 1 : 0);
 
 // ——— Consultas ———
+
+/** El clima que hay: el de un ataque, mientras dure, o si no el del campo. */
+export function climaActual(e: EstadoCombate): Clima | undefined {
+  return e.clima?.tipo ?? e.campo?.clima;
+}
+
+/** Si esa criatura pierde este turno por recuperarse de un ataque de recarga: no elige nada. */
+export function debeRecargar(e: EstadoCombate, ref: Ref): boolean {
+  return !!e.lados[ref.lado].volatil[ref.hueco]?.recarga;
+}
+
+/**
+ * Lo que el sitio suma o quita a un golpe: el campo eléctrico, la potencia que da o quita el clima
+ * y el Escudo de los de Tierra en la arena (que equivale a dividir el daño). Lo usa también la IA.
+ */
+export function multEntorno(e: EstadoCombate, obj: Ref, mov: Movimiento, datos: DatosJuego): number {
+  const clima = climaActual(e);
+  const campo = e.campo?.terreno === 'electrico' && mov.tipo === 'electrico' ? MULT_CAMPO_ELECTRICO : 1;
+  const potencia = (clima && POTENCIA_CLIMA[clima][mov.tipo]) || 1;
+  const def = criaturaEn(e, obj);
+  const escudo = clima === 'arena' && mov.categoria === 'fisico' && def && datos.especies[def.especie].tipos.includes('tierra') ? 1 / ESCUDO_ARENA : 1;
+  return campo * potencia * escudo;
+}
 
 export function criaturaEn(e: EstadoCombate, ref: Ref): Criatura | undefined {
   const lado = e.lados[ref.lado];
@@ -383,6 +435,7 @@ export function validarDecisiones(e: EstadoCombate, lado: IdLado, acciones: (Acc
   const cambios = new Set<number>();
   const curados = new Set<number>();
   for (const ref of refsVivas(e, lado)) {
+    if (debeRecargar(e, ref)) continue; // Pierde el turno: lo que se haya elegido no cuenta.
     const a = acciones[ref.hueco];
     if (!a) throw new Error(`Falta la decisión del hueco ${lado}:${ref.hueco}`);
     validarAccion(e, ref, a, datos);
@@ -454,7 +507,8 @@ export function resolverTurno(estado: EstadoCombate, decisiones: Decisiones, dat
         : (decisiones[lado] ?? []);
     validarDecisiones(e, lado, acciones, datos);
     for (const ref of refsVivas(e, lado)) {
-      const accion = acciones[ref.hueco]!;
+      const recarga = debeRecargar(e, ref);
+      const accion: Accion = recarga ? RECUPERARSE : acciones[ref.hueco]!;
       // La transformación va primero, antes de ordenar: cambia su Celeridad. Si aún no puede, no.
       // (`e.turno` ya es el de este turno: la espera se cuenta desde él.)
       const ultima = e.transformaciones?.[criaturaEn(e, ref)!.uid];
@@ -472,7 +526,7 @@ export function resolverTurno(estado: EstadoCombate, decisiones: Decisiones, dat
         ref,
         accion,
         grupo: GRUPO[accion.tipo],
-        prioridad: mov?.prioridad ?? 0,
+        prioridad: recarga ? 0 : (mov?.prioridad ?? 0),
         celeridad: celeridadEfectiva(e, ref, datos),
         desempate: entero(e.rng, 0, 0xffff),
       });
@@ -502,6 +556,9 @@ export function reemplazar(estado: EstadoCombate, ref: Ref, indice: number, dato
   meter(e, ref, indice, datos, ev);
   return { estado: e, eventos: ev };
 }
+
+/** Lo que «hace» la que se recupera de un ataque de recarga: al ir a moverse, pierde el turno. */
+const RECUPERARSE: Accion = { tipo: 'movimiento', indice: 0 };
 
 function movimientoUsado(c: Criatura, indice: number, datos: DatosJuego): Movimiento {
   return sinPP(c) ? EMPUJON : datos.movimientos[c.movimientos[indice].id];
@@ -596,6 +653,12 @@ function ejecutarMovimiento(
   const vol = e.lados[ref.lado].volatil[ref.hueco];
   vol.actuado = true;
 
+  // Tras un ataque de recarga, se recupera: pierde el turno (antes que nada: no gasta sueño).
+  if (vol.recarga) {
+    delete vol.recarga;
+    ev.push({ tipo: 'noSeMueve', ref, nombre, motivo: 'recarga' });
+    return;
+  }
   if (c.estado?.tipo === 'dormido') {
     c.estado.turnos -= 1;
     if (c.estado.turnos > 0) {
@@ -681,15 +744,31 @@ function ejecutarMovimiento(
       return;
     }
     const extra = objetivos.length > 1 ? MULT_VARIOS_OBJETIVOS : 1;
-    for (const obj of objetivos) alcanza = golpear(e, ref, obj, mov, extra, datos, ev) || alcanza;
+    for (const obj of objetivos) {
+      // Si el rebote del golpe anterior la ha debilitado, ya no pega al siguiente.
+      if (!vivo(c)) break;
+      alcanza = golpear(e, ref, obj, mov, extra, datos, ev) || alcanza;
+    }
   }
   // Lo que el movimiento hace sobre quien lo usa, una sola vez y solo si ha alcanzado a alguien.
   if (vivo(c) && alcanza) {
     for (const f of efectos) {
       if (f.tipo === 'etapa' && f.a === 'propio' && probabilidad(e.rng, f.prob)) cambiarEtapa(e, ref, f.estadistica, f.cambio, datos, ev);
       if (f.tipo === 'curar') curar(e, ref, Math.floor(vidaMaxima(c, datos) * f.fraccion), datos, ev);
+      if (f.tipo === 'clima') ponerClima(e, ref, f.clima, nombre, ev);
+      if (f.tipo === 'recarga') vol.recarga = true;
     }
   }
+}
+
+/** Pone el clima de un ataque durante `TURNOS_CLIMA`; si ya hay ese mismo clima, falla. */
+function ponerClima(e: EstadoCombate, ref: Ref, clima: Clima, nombre: string, ev: Evento[]): void {
+  if (climaActual(e) === clima) {
+    ev.push({ tipo: 'falla', ref, nombre });
+    return;
+  }
+  e.clima = { tipo: clima, turnos: TURNOS_CLIMA };
+  ev.push({ tipo: 'clima', ref, nombre, clima, turnos: TURNOS_CLIMA });
 }
 
 function elegirObjetivos(e: EstadoCombate, ref: Ref, destino: ObjetivoMovimiento, pedido?: Ref): Ref[] {
@@ -722,15 +801,16 @@ function golpear(e: EstadoCombate, ref: Ref, obj: Ref, mov: Movimiento, extra: n
   if (mov.categoria !== 'estado') {
     const critico = probabilidad(e.rng, PROB_CRITICO);
     const tirada = entero(e.rng, 85, 100);
-    const campo = e.campo?.terreno === 'electrico' && mov.tipo === 'electrico' ? MULT_CAMPO_ELECTRICO : 1;
-    const r = calcularDanio(combatiente(e, ref), combatiente(e, obj), mov, datos, critico, tirada, extra * campo);
+    const r = calcularDanio(combatiente(e, ref), combatiente(e, obj), mov, datos, critico, tirada, extra * multEntorno(e, obj, mov, datos));
     if (r.eficacia === 0) {
       ev.push({ tipo: 'sinEfecto', ref: obj, nombre: nombreDef });
       return false;
     }
     const hecho = quitarVida(e, obj, r.danio, datos, ev, 'golpe', r.eficacia, r.critico);
-    for (const f of efectos) if (f.tipo === 'drenar') curar(e, ref, Math.max(1, Math.floor(hecho * f.fraccion)), datos, ev);
-    if (mov === EMPUJON) quitarVida(e, ref, Math.max(1, Math.floor(hecho / 4)), datos, ev, 'retroceso');
+    for (const f of efectos) {
+      if (f.tipo === 'drenar') curar(e, ref, Math.max(1, Math.floor(hecho * f.fraccion)), datos, ev);
+      if (f.tipo === 'rebote') quitarVida(e, ref, Math.max(1, Math.floor(hecho * f.fraccion)), datos, ev, 'retroceso');
+    }
     if (vivo(def)) for (const f of efectos) efectoSecundario(e, obj, f, datos, ev);
     return true;
   }
@@ -867,9 +947,11 @@ function finDeTurno(e: EstadoCombate, datos: DatosJuego, ev: Evento[]): void {
     const c = criaturaEn(e, ref);
     if (!vivo(c) || e.fin) continue;
     const max = vidaMaxima(c, datos);
-    // La tormenta de arena del gimnasio de Roca: a todos menos a Roca, Tierra y Acero.
-    if (e.campo?.clima === 'arena' && !datos.especies[c.especie].tipos.some((t) => INMUNES_ARENA.includes(t))) {
-      quitarVida(e, ref, Math.max(1, Math.floor(max / 16)), datos, ev, 'arena');
+    // Arena, granizo o desprendimiento: 1/16 a quien no sea de los tipos que aguantan ese clima.
+    const clima = climaActual(e);
+    const aguanta: readonly string[] = dania(clima) ? INMUNES_CLIMA[clima] : [];
+    if (dania(clima) && !datos.especies[c.especie].tipos.some((t) => aguanta.includes(t))) {
+      quitarVida(e, ref, Math.max(1, Math.floor(max / 16)), datos, ev, clima);
       comprobarFin(e, ev);
       if (!vivo(c) || e.fin) continue;
     }
@@ -882,6 +964,15 @@ function finDeTurno(e: EstadoCombate, datos: DatosJuego, ev: Evento[]): void {
       quitarVida(e, ref, Math.floor((max * turnos) / 16), datos, ev, 'veneno');
     }
     comprobarFin(e, ev);
+  }
+  // El clima de un ataque se gasta al final de cada turno, el suyo incluido; luego vuelve el del campo.
+  if (e.clima && !e.fin) {
+    e.clima.turnos -= 1;
+    if (e.clima.turnos <= 0) {
+      const clima = e.clima.tipo;
+      delete e.clima;
+      ev.push({ tipo: 'climaAcaba', clima, ...(e.campo?.clima ? { vuelve: e.campo.clima } : {}) });
+    }
   }
   for (const lado of e.lados) {
     for (const v of lado.volatil) {

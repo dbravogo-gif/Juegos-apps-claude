@@ -1,7 +1,7 @@
 // Qué hace cada ataque, en palabras (autor, 2026-11-19: «deberemos poner una forma de ver lo que
 // hacen»). Puro: sale de los datos del movimiento, así que un ataque nuevo se explica solo.
 
-import type { Efecto, EstadisticaCombate, Movimiento } from './modelo';
+import type { Clima, Efecto, EstadisticaCombate, Movimiento } from './modelo';
 
 const ESTADISTICA: Record<EstadisticaCombate, string> = {
   fuerza: 'la Fuerza',
@@ -20,7 +20,17 @@ const PROVOCA: Record<string, string> = {
 };
 
 const conProbabilidad = (texto: string, prob: number) => (prob >= 100 ? `${texto}.` : `${texto} (${prob} %).`);
-const fraccion = (f: number) => (f === 0.5 ? 'la mitad' : f === 0.25 ? 'un cuarto' : `el ${Math.round(f * 100)} %`);
+const fraccion = (f: number) =>
+  f === 0.5 ? 'la mitad' : f === 0.25 ? 'un cuarto' : Math.abs(f - 1 / 3) < 1e-9 ? 'un tercio' : `el ${Math.round(f * 100)} %`;
+
+/** Cada clima, con lo que hace, para explicar los ataques que lo ponen y para los mensajes. */
+export const CLIMAS: Record<Clima, { nombre: string; hace: string }> = {
+  lluvia: { nombre: 'la lluvia', hace: 'el Agua pega más y el Infernal, menos' },
+  sol: { nombre: 'el sol', hace: 'el Infernal pega más y el Agua, menos' },
+  arena: { nombre: 'la tormenta de arena', hace: 'daña a quien no sea Tierra, Roca ni Acero, y Tierra aguanta más los golpes' },
+  granizo: { nombre: 'el granizo', hace: 'daña a quien no sea Hielo' },
+  desprendimiento: { nombre: 'el desprendimiento', hace: 'caen piedras que dañan a quien no sea Roca, y Roca pega más' },
+};
 
 function efecto(e: Efecto): string {
   switch (e.tipo) {
@@ -42,6 +52,14 @@ function efecto(e: Efecto): string {
       return `Recupera ${fraccion(e.fraccion)} de tu Vida.`;
     case 'proteger':
       return 'Te protege de todo este turno; usado seguido, falla cada vez más.';
+    case 'rebote':
+      return `Te devuelve ${fraccion(e.fraccion)} del daño que hace.`;
+    case 'recarga':
+      return 'Si acierta, pierdes el turno siguiente.';
+    case 'clima': {
+      const c = CLIMAS[e.clima];
+      return `Trae ${c.nombre} 5 turnos: ${c.hace}.`;
+    }
   }
 }
 

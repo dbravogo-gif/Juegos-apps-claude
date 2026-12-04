@@ -485,6 +485,62 @@ body {
   background: linear-gradient(90deg, rgb(255 255 255 / 0), rgb(255 255 255 / 0.9));
 }
 
+/* Lo que cae del cielo con los climas del combate (PLAN-ATAQUES.md): las mismas motas, de arriba
+   abajo, cada una a su altura de la pantalla. */
+.calima.combate-clima.piedras,
+.calima.combate-clima.lluvia,
+.calima.combate-clima.granizo {
+  background: rgb(90 90 100 / 0.12);
+}
+
+.calima.combate-clima.piedras i,
+.calima.combate-clima.lluvia i,
+.calima.combate-clima.granizo i {
+  left: var(--x, 50%);
+  animation-name: clima-cae;
+}
+
+.calima.combate-clima.piedras i {
+  width: 15px;
+  height: 12px;
+  border-radius: 3px;
+  background: #6f655c;
+  box-shadow: inset -2px -2px 0 rgb(0 0 0 / 0.25);
+  animation-duration: calc(var(--d, 6s) * 0.45);
+}
+
+.calima.combate-clima.lluvia i {
+  width: 2px;
+  height: 26px;
+  background: linear-gradient(180deg, rgb(170 205 240 / 0), rgb(170 205 240 / 0.9));
+  animation-duration: calc(var(--d, 6s) * 0.16);
+}
+
+.calima.combate-clima.granizo i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgb(245 250 255 / 0.95);
+  animation-duration: calc(var(--d, 6s) * 0.3);
+}
+
+.calima.combate-clima.sol {
+  background: radial-gradient(circle at 85% 0%, rgb(255 214 120 / 0.45), rgb(255 190 90 / 0.12) 60%);
+}
+
+.calima.combate-clima.sol i {
+  display: none;
+}
+
+@keyframes clima-cae {
+  from {
+    top: -4%;
+  }
+  to {
+    top: 104%;
+  }
+}
+
 .calima[hidden] {
   display: none;
 }

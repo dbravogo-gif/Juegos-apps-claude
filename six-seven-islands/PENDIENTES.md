@@ -101,7 +101,7 @@ propuesta de Claude y qué frena mientras siga abierto.
     - Tenerife, Agua; La Gomera, Mental; El Hierro, Fuego/Ancestral, con dragones (autor,
       2026-11-15).
     - **Efectos de campo** (autor, 2026-11-15):
-      - Roca: tormenta de arena permanente.
+      - Roca: desprendimiento permanente (antes, tormenta de arena).
       - Aire: viento a favor.
       - Eléctrico: campo eléctrico.
       - Lucha: confusión por el agarre.

@@ -84,7 +84,7 @@ la zona siguiente**. El fallo **le devuelve al refugio con menos dinero**.
     en línea (los dos ganan las mitades). Se puede seguir a Tenerife sin ellas (`ISLA-3.md`).
   - **Efectos de campo en los gimnasios** (autor, 2026-11-15; hechos en el núcleo, con Roca y Aire
     ya puestos):
-    - Roca: tormenta de arena permanente.
+    - Roca: desprendimiento permanente: caen piedras (autor, 2026-11-30; antes, tormenta de arena).
     - Aire: viento a favor (más velocidad).
     - Eléctrico: campo eléctrico (sus ataques eléctricos pegan más).
     - Lucha: tus criaturas empiezan confusas, por el agarre.

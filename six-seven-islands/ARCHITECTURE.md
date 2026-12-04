@@ -377,13 +377,29 @@ Todo en el núcleo (`core/mundo.ts` y `core/explorar.ts`), igual en zonas e inte
 
 `Campo` (`core/combate.ts`), que lo pone el gimnasio donde se lucha (`campos` de cada isla en
 `data/islas.ts`, por sala) y dura todo el combate:
-- tormenta de arena: 1/16 al final del turno, salvo a Roca, Tierra y Acero;
+- clima (`Clima`, en `core/modelo.ts`): el de Roca, desprendimiento (1/16 al final del turno a
+  quien no sea Roca, y Roca ×1,3);
 - campo eléctrico: ×1,3 a los ataques eléctricos;
 - viento a favor de un lado: velocidad ×2;
 - agarre: las criaturas del lado 0 empiezan confusas, de 2 a 4 turnos. Una criatura confusa se
   golpea a sí misma un 33 % de las veces, y la confusión se quita al cambiarla.
 
 Con pruebas en `tests/campo.test.ts`.
+
+## Combate: rebote, recarga y climas de los ataques
+
+Efectos de `Movimiento` (PLAN-ATAQUES.md, paso 3), con pruebas en `tests/rebote-recarga-clima.test.ts`:
+- `rebote`: quien ataca pierde esa fracción del daño que hace (`retroceso`). El Empujón (sin PP) es
+  un rebote de un cuarto.
+- `recarga`: si alcanza, `Volatil.recarga`; el turno siguiente no elige (`debeRecargar`, la
+  decisión se ignora y puede ser `null`) y pierde el turno (`noSeMueve`, motivo `recarga`).
+- `clima`: `EstadoCombate.clima` durante `TURNOS_CLIMA` (5, contando el suyo); tapa el del campo
+  y al acabar vuelve (`climaAcaba`). `climaActual()` da el que manda. Lluvia y sol cambian la
+  potencia del Agua y del Infernal (`POTENCIA_CLIMA`); arena, granizo y desprendimiento dañan 1/16
+  a quien no los aguanta (`INMUNES_CLIMA`); en la arena, los de Tierra aguantan los golpes físicos
+  ×1,5. `multEntorno()` junta campo y clima para el golpe y para la IA.
+- La IA cuenta el coste del rebote y de la recarga, y pone un clima si le sube algún ataque o si
+  daña a los rivales y a ella no.
 
 ## Combate: tabla de tipos
 
