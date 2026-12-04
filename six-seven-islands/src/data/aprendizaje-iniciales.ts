@@ -4,11 +4,11 @@
 
 /** Las tres formas. */
 export const APRENDE_INICIALES_DESPUES: Readonly<Record<string, readonly (readonly [number, string])[]>> = {
-  agua: [[17, 'trastada'], [18, 'marejada'], [25, 'emboscada'], [29, 'remanso'], [30, 'noche-cerrada'], [36, 'colmillo-sombrio'], [41, 'resaca']],
-  planta: [[17, 'ensueno'], [18, 'varazo'], [25, 'alarido'], [29, 'respiro'], [30, 'tarantela'], [36, 'ofuscacion'], [41, 'monteverde']],
-  infernal: [[17, 'tanido'], [18, 'rescoldo'], [25, 'tajo'], [29, 'respiro'], [30, 'naife'], [36, 'fragua'], [41, 'hoguera']],
-  tierra: [[17, 'estela-fantasma'], [18, 'polvareda'], [25, 'lamento'], [29, 'respiro'], [30, 'alma-en-pena'], [36, 'aparecido'], [41, 'temblor']],
-  roca: [[17, 'savia-toxica'], [18, 'lapillo'], [25, 'espina-de-tunera'], [29, 'respiro'], [30, 'ponzona'], [36, 'colmillo-venenoso'], [41, 'columna-de-basalto']],
+  agua: [[17, 'trastada'], [18, 'golpe-de-mar'], [25, 'emboscada'], [28, 'resaca'], [29, 'remanso'], [30, 'noche-cerrada'], [36, 'colmillo-sombrio']],
+  planta: [[17, 'ensueno'], [18, 'savia-de-drago'], [25, 'alarido'], [28, 'monteverde'], [29, 'respiro'], [30, 'tarantela'], [36, 'ofuscacion']],
+  infernal: [[17, 'tanido'], [18, 'rescoldo'], [25, 'tajo'], [28, 'hoguera'], [29, 'respiro'], [30, 'naife'], [36, 'fragua']],
+  tierra: [[17, 'estela-fantasma'], [18, 'polvareda'], [25, 'lamento'], [28, 'temblor'], [29, 'respiro'], [30, 'alma-en-pena'], [36, 'aparecido']],
+  roca: [[17, 'savia-toxica'], [18, 'cantazo'], [25, 'espina-de-tunera'], [28, 'columna-de-basalto'], [29, 'respiro'], [30, 'ponzona'], [36, 'colmillo-venenoso']],
 };
 
 /** Solo la forma final: su ataque del escalón V. */

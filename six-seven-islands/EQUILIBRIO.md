@@ -32,11 +32,11 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Primer entrenador (El Golfo) | 5 | 5, sola | 0 | 0 | 0 | 99 % | — |
 | Líder de Roca (Lanzarote) | 11/11/12 | 10 / 8 (12) | 11 | 10 | 2130 | 0 % | 0 % |
-| Líder de Aire (Fuerteventura) | 20/21/22 | 16 / 13 (20) | 31 | 26 | 8930 | 0 % | 1 % |
+| Líder de Aire (Fuerteventura) | 20/21/22 | 16 / 13 (20) | 31 | 26 | 8930 | 0 % | 0 % |
 | 3.er aprendiz Eléctrico (llegada a Gran Canaria) | 24/25 | 18 / 14 (23) | 31 | 31 | 12190 | 0 % | 0 % |
-| Comandante (Roque Nublo) | 24/25/26 | 22 / 18 (28) | 44 | 39 | 17250 | 14 % | 99 % |
-| Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 27 / 22 (34) | 53 | 49 | 25470 | 0 % | 73 % |
-| Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 34 / 27 (42) | 62 | 65 | 43870 | 0 % | 99 % |
+| Comandante (Roque Nublo) | 24/25/26 | 22 / 18 (28) | 44 | 39 | 17250 | 21 % | 100 % |
+| Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 27 / 22 (34) | 53 | 49 | 25470 | 0 % | 75 % |
+| Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 34 / 27 (42) | 62 | 65 | 43870 | 0 % | 89 % |
 
 ### Inicial de planta
 
@@ -45,10 +45,10 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | Primer entrenador (El Golfo) | 5 | 5, sola | 0 | 0 | 0 | 49 % | — |
 | Líder de Roca (Lanzarote) | 11/11/12 | 10 / 8 (12) | 11 | 10 | 2130 | 0 % | 0 % |
 | Líder de Aire (Fuerteventura) | 20/21/22 | 16 / 13 (20) | 31 | 26 | 8930 | 0 % | 0 % |
-| 3.er aprendiz Eléctrico (llegada a Gran Canaria) | 24/25 | 18 / 14 (23) | 31 | 31 | 12190 | 0 % | 0 % |
+| 3.er aprendiz Eléctrico (llegada a Gran Canaria) | 24/25 | 18 / 14 (23) | 31 | 31 | 12190 | 0 % | 1 % |
 | Comandante (Roque Nublo) | 24/25/26 | 22 / 18 (28) | 44 | 39 | 17250 | 100 % | 100 % |
-| Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 27 / 21 (34) | 53 | 49 | 25470 | 0 % | 23 % |
-| Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 33 / 26 (42) | 62 | 65 | 43870 | 0 % | 100 % |
+| Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 27 / 21 (34) | 53 | 49 | 25470 | 5 % | 61 % |
+| Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 33 / 26 (42) | 62 | 65 | 43870 | 3 % | 100 % |
 
 ### Inicial de infernal
 
@@ -56,11 +56,11 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Primer entrenador (El Golfo) | 5 | 5, sola | 0 | 0 | 0 | 85 % | — |
 | Líder de Roca (Lanzarote) | 11/11/12 | 10 / 8 (12) | 11 | 10 | 2130 | 0 % | 0 % |
-| Líder de Aire (Fuerteventura) | 20/21/22 | 16 / 13 (20) | 31 | 26 | 8930 | 0 % | 32 % |
+| Líder de Aire (Fuerteventura) | 20/21/22 | 16 / 13 (20) | 31 | 26 | 8930 | 0 % | 16 % |
 | 3.er aprendiz Eléctrico (llegada a Gran Canaria) | 24/25 | 18 / 14 (23) | 31 | 31 | 12190 | 0 % | 0 % |
 | Comandante (Roque Nublo) | 24/25/26 | 22 / 18 (28) | 44 | 39 | 17250 | 100 % | 100 % |
-| Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 27 / 21 (34) | 53 | 49 | 25470 | 5 % | 7 % |
-| Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 33 / 26 (42) | 62 | 65 | 43870 | 0 % | 10 % |
+| Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 27 / 21 (34) | 53 | 49 | 25470 | 13 % | 60 % |
+| Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 33 / 26 (42) | 62 | 65 | 43870 | 0 % | 11 % |
 
 ### Inicial de roca
 
@@ -68,10 +68,10 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Primer entrenador (El Golfo) | 5 | 5, sola | 0 | 0 | 0 | 100 % | — |
 | Líder de Roca (Lanzarote) | 11/11/12 | 10 / 8 (12) | 11 | 10 | 2130 | 0 % | 0 % |
-| Líder de Aire (Fuerteventura) | 20/21/22 | 16 / 13 (20) | 31 | 26 | 8930 | 99 % | 100 % |
+| Líder de Aire (Fuerteventura) | 20/21/22 | 16 / 13 (20) | 31 | 26 | 8930 | 81 % | 100 % |
 | 3.er aprendiz Eléctrico (llegada a Gran Canaria) | 24/25 | 18 / 14 (23) | 31 | 31 | 12190 | 0 % | 0 % |
 | Comandante (Roque Nublo) | 24/25/26 | 22 / 18 (28) | 44 | 39 | 17250 | 100 % | 100 % |
-| Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 27 / 21 (34) | 53 | 49 | 25470 | 0 % | 8 % |
+| Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 27 / 21 (34) | 53 | 49 | 25470 | 4 % | 39 % |
 | Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 33 / 26 (42) | 62 | 65 | 43870 | 0 % | 0 % |
 
 ### Inicial de tierra
@@ -79,12 +79,12 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | Jefe | Su nivel | Tus niveles | Salvajes | Entrenadores | Dinero | Ganas a la primera | Con la inicial por delante |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Primer entrenador (El Golfo) | 5 | 5, sola | 0 | 0 | 0 | 89 % | — |
-| Líder de Roca (Lanzarote) | 11/11/12 | 10 / 8 (12) | 11 | 10 | 2130 | 0 % | 4 % |
+| Líder de Roca (Lanzarote) | 11/11/12 | 10 / 8 (12) | 11 | 10 | 2130 | 0 % | 3 % |
 | Líder de Aire (Fuerteventura) | 20/21/22 | 16 / 13 (20) | 31 | 26 | 8930 | 0 % | 0 % |
 | 3.er aprendiz Eléctrico (llegada a Gran Canaria) | 24/25 | 18 / 14 (23) | 31 | 31 | 12190 | 0 % | 0 % |
-| Comandante (Roque Nublo) | 24/25/26 | 22 / 18 (28) | 44 | 39 | 17250 | 98 % | 100 % |
-| Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 27 / 21 (34) | 53 | 49 | 25470 | 0 % | 89 % |
-| Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 33 / 26 (42) | 62 | 65 | 43870 | 0 % | 72 % |
+| Comandante (Roque Nublo) | 24/25/26 | 22 / 18 (28) | 44 | 39 | 17250 | 77 % | 100 % |
+| Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 27 / 21 (34) | 53 | 49 | 25470 | 16 % | 88 % |
+| Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 33 / 26 (42) | 62 | 65 | 43870 | 0 % | 53 % |
 
 ## Golpes contra cada jefe (skill `rpg`)
 
@@ -96,10 +96,10 @@ Tu inicial al nivel con que llegas (perfil «normal») contra cada criatura del 
 | --- | --- | --- |
 | Líder de Roca (Lanzarote) | Cronti 10 (314) | Kine 11 (237): 3 · 3; Ishiro 11 (350): 3 · 3; Ishiradon 12 (495): 4 · 2 |
 | Líder de Aire (Fuerteventura) | Chicront 16 (405) | Gullit 20 (270): 3 · 3; Aerund 21 (280): 5 · 4; Azurvan 22 (455): 5 · 2 |
-| 3.er aprendiz Eléctrico (llegada a Gran Canaria) | Chicront 18 (405) | Tailsan 24 (480): 3 · 3; Seaglide 25 (440): 14 · 2 |
-| Comandante (Roque Nublo) | Chicront 22 (405) | Kurokin 24 (474): 3 · 4; Kurokin 25 (474): 4 · 4; Kurokin 26 (474): 3 · 4 |
-| Los dos líderes, 2 contra 2 (Agaete) | Chicront 27 (405) | Koloi 29 (525): 5 · 2; Kurokin 28 (474): 3 · 4; Mineps 29 (390): 2 · 2; Tailsan 29 (480): 3 · 3; Seaglide 30 (440): 8 · 3 |
-| Líder de Agua (Puerto de la Cruz) | Krantacor 34 (530) | Polisilla 34 (475): 6 · 6; Seabrune 35 (468): 6 · 4; Sierpajable 35 (468): 5 · 5; Salmastar 36 (410): 5 · 8 |
+| 3.er aprendiz Eléctrico (llegada a Gran Canaria) | Chicront 18 (405) | Tailsan 24 (480): 3 · 2; Seaglide 25 (440): 12 · 2 |
+| Comandante (Roque Nublo) | Chicront 22 (405) | Kurokin 24 (474): 3 · 3; Kurokin 25 (474): 3 · 3; Kurokin 26 (474): 3 · 3 |
+| Los dos líderes, 2 contra 2 (Agaete) | Chicront 27 (405) | Koloi 29 (525): 4 · 2; Kurokin 28 (474): 2 · 3; Mineps 29 (390): 3 · 2; Tailsan 29 (480): 3 · 3; Seaglide 30 (440): 8 · 3 |
+| Líder de Agua (Puerto de la Cruz) | Krantacor 34 (530) | Polisilla 34 (475): 6 · 4; Seabrune 35 (468): 5 · 4; Sierpajable 35 (468): 3 · 5; Salmastar 36 (410): 6 · 6 |
 
 ### Inicial de planta
 
@@ -107,10 +107,10 @@ Tu inicial al nivel con que llegas (perfil «normal») contra cada criatura del 
 | --- | --- | --- |
 | Líder de Roca (Lanzarote) | Lisza 10 (314) | Kine 11 (237): 3 · 3; Ishiro 11 (350): 3 · 1; Ishiradon 12 (495): 4 · 1 |
 | Líder de Aire (Fuerteventura) | Sporecko 16 (405) | Gullit 20 (270): 4 · 2; Aerund 21 (280): 7 · 2; Azurvan 22 (455): 9 · 1 |
-| 3.er aprendiz Eléctrico (llegada a Gran Canaria) | Sporecko 18 (405) | Tailsan 24 (480): 6 · 1; Seaglide 25 (440): 5 · 1 |
-| Comandante (Roque Nublo) | Sporecko 22 (405) | Aculiso 24 (288): 2 · 8; Aculiso 25 (288): 2 · 6; Aculiso 26 (288): 2 · 6 |
-| Los dos líderes, 2 contra 2 (Agaete) | Sporecko 27 (405) | Koloi 29 (525): 3 · 2; Kurokin 28 (474): 3 · 3; Mineps 29 (390): 2 · 2; Tailsan 29 (480): 5 · 2; Seaglide 30 (440): 5 · 1 |
-| Líder de Agua (Puerto de la Cruz) | Sporecko 33 (405) | Polisilla 34 (475): 4 · 2; Seabrune 35 (468): 4 · 2; Sierpajable 35 (468): 2 · 3; Salmastar 36 (410): 4 · 3 |
+| 3.er aprendiz Eléctrico (llegada a Gran Canaria) | Sporecko 18 (405) | Tailsan 24 (480): 5 · 1; Seaglide 25 (440): 4 · 1 |
+| Comandante (Roque Nublo) | Sporecko 22 (405) | Aculiso 24 (288): 1 · 8; Aculiso 25 (288): 2 · 6; Aculiso 26 (288): 1 · 6 |
+| Los dos líderes, 2 contra 2 (Agaete) | Sporecko 27 (405) | Koloi 29 (525): 3 · 1; Kurokin 28 (474): 2 · 3; Mineps 29 (390): 1 · 2; Tailsan 29 (480): 3 · 2; Seaglide 30 (440): 3 · 1 |
+| Líder de Agua (Puerto de la Cruz) | Sporecko 33 (405) | Polisilla 34 (475): 4 · 1; Seabrune 35 (468): 2 · 2; Sierpajable 35 (468): 1 · 4; Salmastar 36 (410): 2 · 3 |
 
 ### Inicial de infernal
 
@@ -118,10 +118,10 @@ Tu inicial al nivel con que llegas (perfil «normal») contra cada criatura del 
 | --- | --- | --- |
 | Líder de Roca (Lanzarote) | Nokoribi 10 (314) | Kine 11 (237): 3 · 2; Ishiro 11 (350): 4 · 2; Ishiradon 12 (495): 8 · 1 |
 | Líder de Aire (Fuerteventura) | Hinozö 16 (405) | Gullit 20 (270): 4 · 4; Aerund 21 (280): 6 · 4; Azurvan 22 (455): 7 · 2 |
-| 3.er aprendiz Eléctrico (llegada a Gran Canaria) | Hinozö 18 (405) | Tailsan 24 (480): 5 · 2; Seaglide 25 (440): 7 · 3 |
+| 3.er aprendiz Eléctrico (llegada a Gran Canaria) | Hinozö 18 (405) | Tailsan 24 (480): 5 · 2; Seaglide 25 (440): 7 · 2 |
 | Comandante (Roque Nublo) | Hinozö 22 (405) | Dragombo 24 (340): 3 · 6; Dragombo 25 (340): 3 · 6; Dragombo 26 (340): 3 · 6 |
-| Los dos líderes, 2 contra 2 (Agaete) | Hinozö 27 (405) | Koloi 29 (525): 5 · 3; Kurokin 28 (474): 5 · 2; Mineps 29 (390): 3 · 1; Tailsan 29 (480): 5 · 2; Seaglide 30 (440): 7 · 3 |
-| Líder de Agua (Puerto de la Cruz) | Hinozö 33 (405) | Polisilla 34 (475): 9 · 2; Seabrune 35 (468): 6 · 2; Sierpajable 35 (468): 11 · 2; Salmastar 36 (410): 10 · 2 |
+| Los dos líderes, 2 contra 2 (Agaete) | Hinozö 27 (405) | Koloi 29 (525): 5 · 2; Kurokin 28 (474): 5 · 2; Mineps 29 (390): 3 · 1; Tailsan 29 (480): 5 · 2; Seaglide 30 (440): 7 · 2 |
+| Líder de Agua (Puerto de la Cruz) | Hinozö 33 (405) | Polisilla 34 (475): 8 · 2; Seabrune 35 (468): 4 · 2; Sierpajable 35 (468): 7 · 2; Salmastar 36 (410): 7 · 2 |
 
 ### Inicial de roca
 
@@ -129,10 +129,10 @@ Tu inicial al nivel con que llegas (perfil «normal») contra cada criatura del 
 | --- | --- | --- |
 | Líder de Roca (Lanzarote) | Armalito 10 (314) | Kine 11 (237): 5 · 2; Ishiro 11 (350): 3 · 3; Ishiradon 12 (495): 5 · 2 |
 | Líder de Aire (Fuerteventura) | Uralito 16 (405) | Gullit 20 (270): 2 · 7; Aerund 21 (280): 2 · 9; Azurvan 22 (455): 3 · 5 |
-| 3.er aprendiz Eléctrico (llegada a Gran Canaria) | Uralito 18 (405) | Tailsan 24 (480): 6 · 1; Seaglide 25 (440): 4 · 4 |
-| Comandante (Roque Nublo) | Uralito 22 (405) | Quillfire 24 (351): 2 · 7; Quillfire 25 (351): 2 · 6; Quillfire 26 (351): 2 · 5 |
-| Los dos líderes, 2 contra 2 (Agaete) | Uralito 27 (405) | Koloi 29 (525): 4 · 3; Kurokin 28 (474): 8 · 3; Mineps 29 (390): 5 · 3; Tailsan 29 (480): 7 · 2; Seaglide 30 (440): 5 · 6 |
-| Líder de Agua (Puerto de la Cruz) | Uralito 33 (405) | Polisilla 34 (475): 8 · 2; Seabrune 35 (468): 5 · 2; Sierpajable 35 (468): 10 · 1; Salmastar 36 (410): 5 · 2 |
+| 3.er aprendiz Eléctrico (llegada a Gran Canaria) | Uralito 18 (405) | Tailsan 24 (480): 5 · 1; Seaglide 25 (440): 3 · 1 |
+| Comandante (Roque Nublo) | Uralito 22 (405) | Quillfire 24 (351): 1 · 7; Quillfire 25 (351): 2 · 5; Quillfire 26 (351): 2 · 5 |
+| Los dos líderes, 2 contra 2 (Agaete) | Uralito 27 (405) | Koloi 29 (525): 4 · 3; Kurokin 28 (474): 7 · 1; Mineps 29 (390): 4 · 3; Tailsan 29 (480): 3 · 2; Seaglide 30 (440): 2 · 2 |
+| Líder de Agua (Puerto de la Cruz) | Uralito 33 (405) | Polisilla 34 (475): 3 · 2; Seabrune 35 (468): 3 · 2; Sierpajable 35 (468): 7 · 1; Salmastar 36 (410): 3 · 2 |
 
 ### Inicial de tierra
 
@@ -140,10 +140,10 @@ Tu inicial al nivel con que llegas (perfil «normal») contra cada criatura del 
 | --- | --- | --- |
 | Líder de Roca (Lanzarote) | Tsubomi 10 (314) | Kine 11 (237): 4 · 3; Ishiro 11 (350): 2 · 4; Ishiradon 12 (495): 3 · 3 |
 | Líder de Aire (Fuerteventura) | Tsuborei 16 (405) | Gullit 20 (270): 9 · 4; Aerund 21 (280): 13 · 5; Azurvan 22 (455): 16 · 2 |
-| 3.er aprendiz Eléctrico (llegada a Gran Canaria) | Tsuborei 18 (405) | Tailsan 24 (480): 8 · 2; Seaglide 25 (440): 6 · 2 |
-| Comandante (Roque Nublo) | Tsuborei 22 (405) | Mineps 24 (390): 2 · 5; Mineps 25 (390): 2 · 5; Mineps 26 (390): 2 · 3 |
-| Los dos líderes, 2 contra 2 (Agaete) | Tsuborei 27 (405) | Koloi 29 (525): 5 · 2; Kurokin 28 (474): 6 · 2; Mineps 29 (390): 2 · 5; Tailsan 29 (480): 5 · 3; Seaglide 30 (440): 5 · 3 |
-| Líder de Agua (Puerto de la Cruz) | Tsuborei 33 (405) | Polisilla 34 (475): 3 · 2; Seabrune 35 (468): 4 · 2; Sierpajable 35 (468): 5 · 2; Salmastar 36 (410): 5 · 2 |
+| 3.er aprendiz Eléctrico (llegada a Gran Canaria) | Tsuborei 18 (405) | Tailsan 24 (480): 8 · 2; Seaglide 25 (440): 6 · 1 |
+| Comandante (Roque Nublo) | Tsuborei 22 (405) | Mineps 24 (390): 2 · 4; Mineps 25 (390): 2 · 4; Mineps 26 (390): 2 · 3 |
+| Los dos líderes, 2 contra 2 (Agaete) | Tsuborei 27 (405) | Koloi 29 (525): 5 · 2; Kurokin 28 (474): 6 · 2; Mineps 29 (390): 2 · 5; Tailsan 29 (480): 5 · 3; Seaglide 30 (440): 5 · 2 |
+| Líder de Agua (Puerto de la Cruz) | Tsuborei 33 (405) | Polisilla 34 (475): 2 · 2; Seabrune 35 (468): 3 · 2; Sierpajable 35 (468): 4 · 2; Salmastar 36 (410): 4 · 2 |
 
 ## Los tres perfiles (inicial de agua)
 

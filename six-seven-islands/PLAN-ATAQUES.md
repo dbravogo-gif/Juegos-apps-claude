@@ -204,12 +204,27 @@ El núcleo no las tiene. Cada una, con lo que aporta y lo que cuesta; el autor e
    - los de estado, con uno de estado.
 3. **Los niveles:** los de la referencia, ajustados a nuestras evoluciones. Si la referencia
    evoluciona a 33 y la nuestra a 24, cada tramo entre evoluciones se encoge o se estira.
-4. **Físico o mágico:** según su Fuerza y su Magia (`estadisticas.py`).
+4. **Físico o mágico:** según su Fuerza y su Magia (`estadisticas.py`). Si una pesa claramente más
+   (la menor no llega al 80 % de la mayor), la categoría manda sobre el escalón: antes uno suyo de un
+   escalón al lado que uno de la otra categoría, y nada de la otra si ya sabe uno suyo de ese tipo
+   igual de bueno (probador, 2026-12-04: Colossoreps, con Fuerza 135, sacaba Arenazo, mágico).
 5. **La fuerza manda (quintil):**
    - Q1 y Q2 no pasan del escalón IV;
    - el V, solo Q4 y Q5, en su forma final;
    - las legendarias, además, un ataque propio.
-6. **Las iniciales** (propias, sin referencia): la curva media de las tres iniciales de Platino.
+6. **Las iniciales** (propias, sin referencia): la curva media de las tres iniciales de Platino para
+   los de otro tipo y los de estado; los de su tipo, por peldaños (2026-12-04): II o III a los 18,
+   IV a los 28 y V a los 47 (la final). Con la curva, la de Agua y la de fuego no aprendían nada de
+   su tipo del 18 al 41.
+7. **Para que se jueguen bien** (probador, 2026-12-04):
+   - evolucionar no hace perder ataques: la evolucionada aprende también los de daño de su tipo que
+     la anterior aprendía después de evolucionar (Dragalis no aprendía nada pasado el 32);
+   - al evolucionar a un tipo nuevo, uno de ese tipo entonces (Seaglide no tenía Agua hasta el 43);
+   - sin más de 14 niveles seguidos sin uno de su tipo, hasta el 50, si queda uno nuevo que darle
+     (Pitohui, del 26 al 51). Adelantar los que ya sabe se probó y se quitó: daba picos de fuerza;
+   - nada flojo tarde: desde el 25, nada del escalón I, y desde el 35, nada del II;
+   - cegar y la cólera, no antes del 12; las subidas, de su categoría (Saludo del terrero a las
+     físicas, Plegaria a las mágicas); el clima, solo el de su tipo.
 
 **Ejemplo real.** Lo que aprende Psyduck, la referencia de Ampert:
 
@@ -241,7 +256,14 @@ Aplicado a los nuestros:
 - cada forma tiene un ataque de su tipo antes del nivel 12, o del nivel al que se captura;
 - nada del escalón III antes del 18, del IV antes del 28 ni del V antes del 40, salvo las legendarias;
 - entre 8 y 14 ataques por línea evolutiva;
-- ni salvajes ni entrenadores con un ataque que todavía no les toca.
+- ni salvajes ni entrenadores con un ataque que todavía no les toca;
+- y las del punto 7, con su prueba cada una.
+
+**Con qué ataques salen** salvajes y entrenadores (`movimientosIniciales`, 2026-12-04): de lo
+aprendido, los tres de daño que más valen (potencia, su tipo y su categoría; no más de dos del mismo
+tipo) y el último de estado, con uno de su tipo siempre que lo sepa. Antes, los cuatro últimos:
+Kurokin salía sin Tierra y Levarok sin Agua. Las salvajes eligen al azar, pero no uno de estado que
+ya no hace nada (`tests/movimientos-iniciales.test.ts`, `tests/ia.test.ts`).
 
 **Salida:**
 

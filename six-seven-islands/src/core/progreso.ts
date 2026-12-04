@@ -17,13 +17,50 @@ export function expGanada(derrotado: Criatura, datos: DatosJuego, deEntrenador: 
   return Math.max(1, Math.floor(base * (deEntrenador ? 1.5 : 1)));
 }
 
-/** Los cuatro últimos movimientos aprendidos hasta ese nivel, como las criaturas salvajes. */
+/** Lo que vale un ataque de daño para quien lo usa: potencia, ×1,5 si es de su tipo y, si es de la
+ * categoría que no es la suya, por lo que pesa su estadística menor frente a la mayor. */
+function valorAtaque(datos: DatosJuego, especie: string, id: string): number {
+  const e = datos.especies[especie];
+  const m = datos.movimientos[id];
+  const { fuerza, magia } = e.base;
+  const suya = fuerza >= magia ? 'fisico' : 'magico';
+  const categoria = m.categoria === suya ? 1 : Math.min(fuerza, magia) / Math.max(fuerza, magia);
+  return (m.poder ?? 0) * (e.tipos.includes(m.tipo) ? 1.5 : 1) * categoria;
+}
+
+/**
+ * Con qué movimientos sale una criatura salvaje o de un entrenador: de lo aprendido hasta ese nivel,
+ * los tres de daño que más valen (no más de dos del mismo tipo) y el último de estado (cuatro de daño
+ * si no sabe ninguno), con uno de daño de su tipo siempre que lo sepa. Antes eran los cuatro últimos, y un entrenador podía
+ * sacar una criatura sin ataques de su tipo o con dos de estado (probador, 2026-12-04).
+ */
 export function movimientosIniciales(datos: DatosJuego, especie: string, nivel: number): string[] {
   const vistos: string[] = [];
   for (const a of datos.especies[especie].aprende) {
     if (a.nivel <= nivel && !vistos.includes(a.movimiento)) vistos.push(a.movimiento);
   }
-  return vistos.slice(-MAX_MOVIMIENTOS);
+  if (vistos.length <= MAX_MOVIMIENTOS) return vistos;
+  const esEstado = (id: string) => datos.movimientos[id].categoria === 'estado';
+  const valor = (id: string) => valorAtaque(datos, especie, id);
+  // De más a menos valor; a igual valor, el aprendido después.
+  const danio = vistos.filter((id) => !esEstado(id)).reverse().sort((a, b) => valor(b) - valor(a));
+  const estados = vistos.filter(esEstado).reverse();
+  const nEstados = Math.max(Math.min(estados.length, 1), MAX_MOVIMIENTOS - danio.length);
+  // Como mucho dos de daño del mismo tipo, para que lleve algo con que cubrirse (si no hay más, vale).
+  const deTipo = (lista: string[], id: string) => lista.filter((x) => datos.movimientos[x].tipo === datos.movimientos[id].tipo).length;
+  const variados: string[] = [];
+  for (const id of danio) if (deTipo(variados, id) < 2) variados.push(id);
+  for (const id of danio) if (!variados.includes(id)) variados.push(id);
+  const elegidos = [...variados.slice(0, MAX_MOVIMIENTOS - nEstados), ...estados.slice(0, nEstados)];
+  const tipos = datos.especies[especie].tipos;
+  const propio = (id: string) => !esEstado(id) && tipos.includes(datos.movimientos[id].tipo);
+  const mejorPropio = danio.find(propio);
+  if (mejorPropio && !elegidos.some(propio)) {
+    // Fuera el de daño que menos vale.
+    const peor = [...elegidos].filter((id) => !esEstado(id)).sort((a, b) => valor(a) - valor(b))[0];
+    elegidos[elegidos.indexOf(peor)] = mejorPropio;
+  }
+  return vistos.filter((id) => elegidos.includes(id));
 }
 
 export interface SubidaNivel {

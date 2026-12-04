@@ -82,9 +82,15 @@ export function elegirAccionIA(e: EstadoCombate, ref: Ref, datos: DatosJuego): A
   const rivales = refsVivas(e, ref.lado === 0 ? 1 : 0);
   const usables = c.movimientos.map((m, indice) => ({ m, indice })).filter((x) => x.m.pp > 0);
   if (usables.length === 0) return { tipo: 'movimiento', indice: 0, objetivo: rivales[0] };
-  // Las salvajes eligen al azar.
+  // Las salvajes eligen al azar, pero no uno de estado que ya no hace nada (cegar a quien ya está
+  // cegado, enfadar a quien ya lo está…): antes repetían Tiniebla sin fin (probador, 2026-12-04).
   if (e.salvaje && ref.lado === 1) {
-    return { tipo: 'movimiento', indice: elegir(e.rng, usables).indice, objetivo: elegir(e.rng, rivales) };
+    const sirve = ({ m }: { m: { id: string } }) => {
+      const mov = datos.movimientos[m.id];
+      return mov.categoria !== 'estado' || rivales.some((r) => puntuar(e, ref, r, mov, datos) > 0);
+    };
+    const utiles = usables.filter(sirve);
+    return { tipo: 'movimiento', indice: elegir(e.rng, utiles.length ? utiles : usables).indice, objetivo: elegir(e.rng, rivales) };
   }
   let mejor: Accion = { tipo: 'movimiento', indice: usables[0].indice, objetivo: rivales[0] };
   let maxPuntos = -Infinity;

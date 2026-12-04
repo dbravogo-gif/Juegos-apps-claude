@@ -7,13 +7,20 @@
 # 2. Cada hueco se cubre con uno nuestro del mismo escalón: los de su tipo, con los tipos de nuestra
 #    criatura; los de otro tipo, con ese tipo; los de estado, con uno nuestro que haga lo mismo.
 # 3. Los niveles, los de la referencia, encogidos o estirados entre evoluciones a las nuestras.
-# 4. Físico o mágico, según su Fuerza y su Magia (las de su referencia, estadisticas.py).
+# 4. Físico o mágico, según su Fuerza y su Magia (las de su referencia, estadisticas.py). Si una
+#    pesa claramente más que la otra (`MARCADA`), la categoría manda sobre el escalón: antes uno
+#    de su categoría un escalón más abajo (o más arriba, si su nivel lo deja) que uno de la otra.
 # 5. La fuerza manda: el escalón V, solo las formas finales de quintil 4 o 5.
 # 6. Las iniciales (sin referencia): la curva media de las tres líneas iniciales de Platino. Lo que
 #    aprenden hasta el nivel 13 no se toca (autor, 2026-11-19 y 2026-11-26, D1): solo se añade después.
 #
 # Las evolucionadas heredan lo de la forma anterior hasta su evolución (así los entrenadores las
-# llevan bien armadas) y, si su referencia trae algo nuevo, lo aprenden al evolucionar.
+# llevan bien armadas) y, si su referencia trae algo nuevo, lo aprenden al evolucionar. También los
+# de daño de su tipo que la anterior aprendía después: evolucionar no hace perder ataques.
+#
+# Y unas reglas para que se jueguen bien (probador, 2026-12-04): nada flojo tarde (`MINIMO_A`), sin
+# huecos largos sin un ataque de su tipo (`HUECO_MAX`), un ataque del tipo nuevo al evolucionar,
+# cegar y cólera no antes del 12 (`DESDE_MOLESTOS`), las subidas de su categoría y el clima de su tipo.
 #
 # Uso, desde six-seven-islands/: python3 herramientas/criaturas/aprendizaje.py (resume y avisa).
 # juego.py lo usa al escribir src/data/criaturas.ts; con «--iniciales <ruta>», escribe lo de las iniciales.
@@ -39,6 +46,16 @@ MAX_A_NIVEL_1 = 4
 MAX_POR_NIVEL = 2
 # Nivel al que se aprende un ataque de daño que no es Común y caía al 1 en una primera forma.
 NIVEL_PRIMER_TIPO = 5
+# Si la menor de Fuerza y Magia no llega a este tanto de la mayor, la categoría manda (paso 4).
+MARCADA = 0.8
+# Nada flojo tarde: desde el 25, al menos el escalón II, y desde el 35, el III (salvo los rápidos).
+MINIMO_A = [(35, 'III'), (25, 'II')]
+# Como mucho estos niveles seguidos sin aprender un ataque de daño de su tipo, hasta el 50.
+HUECO_MAX = 14
+HASTA = 50
+# Los que más molestan al principio (cegar y cólera): no antes de este nivel.
+DESDE_MOLESTOS = 12
+MOLESTOS = ('cegar', 'colera')
 
 
 def escalon(poder):
@@ -98,6 +115,15 @@ def tope_al_nivel(n):
     return max((e for e in ORDEN if DESDE[e] <= n), key=ORDEN.index)
 
 
+def minimo_al_nivel(n):
+    """El escalón más bajo que vale la pena aprender a ese nivel (MINIMO_A)."""
+    return next((e for desde, e in MINIMO_A if n >= desde), 'I')
+
+
+def es_danio(mid):
+    return MOV[mid]['categoria'] != 'estado'
+
+
 class Linea:
     """Lo que aprende una línea evolutiva: una lista por forma.
 
@@ -106,8 +132,10 @@ class Linea:
     género. Ataques distintos de la referencia, a ataques distintos nuestros mientras queden.
     """
 
-    def __init__(self, ids, tipos, cats, finales_fuertes):
+    def __init__(self, ids, tipos, cats, finales_fuertes, proporciones=None):
         self.ids, self.tipos, self.cats = ids, tipos, cats
+        # Por forma: la menor de Fuerza y Magia entre la mayor (1, igualadas).
+        self.proporciones = proporciones or [1] * len(ids)
         self.fuertes = finales_fuertes  # por forma: si puede aprender el escalón V
         self.listas = [[] for _ in ids]
         self.mapa = {}  # clave del ataque de la referencia → el nuestro
@@ -115,6 +143,9 @@ class Linea:
 
     def usados(self):
         return {x[1] for lista in self.listas for x in lista}
+
+    def marcada(self, k):
+        return self.proporciones[k] < MARCADA
 
     def sabe(self, k, mid):
         return any(x[1] == mid for x in self.listas[k])
@@ -140,28 +171,64 @@ class Linea:
         return libre
 
     def danio(self, k, nivel, poder, tipo, prioridad=0, clave=None):
-        # El escalón, el de la potencia, sin pasar del que permite su nivel ni del IV si no es fuerte.
-        esc = min(escalon(poder), tope_al_nivel(nivel), key=ORDEN.index)
+        # El escalón, el de la potencia, sin bajar del que vale la pena a su nivel, sin pasar del que
+        # permite ni del IV si no es fuerte.
+        esc = min(max(escalon(poder), minimo_al_nivel(nivel), key=ORDEN.index), tope_al_nivel(nivel), key=ORDEN.index)
         if esc == 'V' and not self.fuertes[k]:
             esc = 'IV'
         if prioridad > 0 and tipo in ('comun', 'aire'):
             cands = [MOV['arrancada' if tipo == 'comun' else 'aletazo']]
         else:
-            # Si en ese escalón no queda, los de debajo y, si su nivel lo permite, el de encima.
-            i = ORDEN.index(esc)
-            orden = [esc] + ORDEN[:i][::-1] + [e for e in ORDEN[i + 1:i + 2] if DESDE[e] <= nivel and (e != 'V' or self.fuertes[k])]
-            cands = [a for e in orden for a in de_danio(tipo, e, self.cats[k])]
+            # Si en ese escalón no queda, los de debajo que aún valgan y el de encima si su nivel lo
+            # permite. Los flojos para su nivel, nunca: mejor no aprender nada.
+            i, m = ORDEN.index(esc), ORDEN.index(minimo_al_nivel(nivel))
+            debajo = [e for e in ORDEN[:i][::-1] if ORDEN.index(e) >= m]
+            encima = [e for e in ORDEN[i + 1:i + 2] if DESDE[e] <= nivel and (e != 'V' or self.fuertes[k])]
+            cands = [a for e in [esc] + debajo + encima for a in de_danio(tipo, e, self.cats[k])]
+            if self.marcada(k):
+                # La categoría manda: los suyos antes que los de la otra.
+                cands.sort(key=lambda a: a['categoria'] != self.cats[k])
+            # Lo que ya se tradujo antes se repite, salvo que a este nivel ya sea flojo.
+            if clave in self.mapa and ORDEN.index(MOV[self.mapa[clave]]['escalon']) < m:
+                clave = None
         mid = self.elegir(k, clave, cands)
+        if mid and self.marcada(k) and MOV[mid]['categoria'] != self.cats[k] and self.tiene_bueno(k, MOV[mid]['tipo'], esc):
+            return None  # de la otra categoría, y ya sabe uno suyo de ese tipo que vale lo mismo
         return self.poner(k, nivel, mid) if mid else None
+
+    def tiene_bueno(self, k, tipo, esc):
+        """Si sabe uno de daño de ese tipo y de su categoría, de un escalón menos que `esc` o más."""
+        i = ORDEN.index(esc) - 1
+        return any(MOV[x[1]]['tipo'] == tipo and MOV[x[1]]['categoria'] == self.cats[k]
+                   and MOV[x[1]]['escalon'] in ORDEN and ORDEN.index(MOV[x[1]]['escalon']) >= i for x in self.listas[k])
 
     def estado(self, k, nivel, etq, clave=None):
         if not etq:
             return None
-        cands = de_estado(etq, self.tipos[k])
+        if etq in ('sube:fuerza', 'sube:magia', 'sube:varias'):
+            cands = self.subidas(k)
+        else:
+            cands = de_estado(etq, self.tipos[k])
+        if etq.startswith('clima:'):
+            # El clima, solo el de su tipo: un erizo de fuego no levanta una calima (autor, 2026-11-20).
+            cands = [a for a in cands if a['tipo'] in self.tipos[k]]
         mid = self.elegir(k, clave, cands)
         if not mid:
             return None
-        return self.poner(k, max(nivel, DESDE_CLIMA) if MOV[mid]['escalon'] == 'clima' else nivel, mid)
+        if MOV[mid]['escalon'] == 'clima':
+            nivel = max(nivel, DESDE_CLIMA)
+        if ETIQUETA[mid] in MOLESTOS:
+            nivel = max(nivel, DESDE_MOLESTOS)
+        return self.poner(k, nivel, mid)
+
+    def subidas(self, k):
+        """Las que suben varias, con la de su categoría (Fuerza o Magia): una física no aprende a
+        subirse la Magia. La que lo sube todo, solo las de su tipo."""
+        stat = 'fuerza' if self.cats[k] == 'fisico' else 'magia'
+        c = [a for a in ESTADOS if ETIQUETA[a['id']] == 'sube:varias'
+             and any(e.get('estadistica') == stat for e in a['efectos'])
+             and (len(a['efectos']) < 5 or a['tipo'] in self.tipos[k])]
+        return sorted(c, key=lambda a: (a['tipo'] not in self.tipos[k], a['tipo'] != 'comun'))
 
     def poner(self, k, nivel, mid):
         if not self.sabe(k, mid):
@@ -204,9 +271,10 @@ def construir(formas, evoluciones):
     """formas: [{'id', 'ref', 'tipos', 'quintil'}] en orden; evoluciones: nuestros niveles de evolución."""
     refs = [REFS[f['ref']] for f in formas]
     cats = ['fisico' if BASE[f['ref']][1] >= BASE[f['ref']][3] else 'magico' for f in formas]
+    props = [min(BASE[f['ref']][1], BASE[f['ref']][3]) / max(BASE[f['ref']][1], BASE[f['ref']][3]) for f in formas]
     ultima = len(formas) - 1
     fuertes = [k == ultima and f['quintil'] in ('Q4', 'Q5') for k, f in enumerate(formas)]
-    L = Linea([f['id'] for f in formas], [f['tipos'] for f in formas], cats, fuertes)
+    L = Linea([f['id'] for f in formas], [f['tipos'] for f in formas], cats, fuertes, props)
     puntos = [(1, 1)]
     for k, o in enumerate(evoluciones[:ultima]):
         e = refs[k]['evoluciona'] or o
@@ -234,6 +302,12 @@ def construir(formas, evoluciones):
                 L.estado(k, n, e[2], clave)
             else:
                 L.danio(k, n, e[2], tipo_de(e, r['tipos'], f['tipos']), e[6], clave)
+        if k > 0:
+            # Lo de daño de su tipo que la anterior aprendía después de evolucionar, al mismo nivel.
+            o = evoluciones[k - 1]
+            for x in L.listas[k - 1]:
+                if x[0] > o and es_danio(x[1]) and MOV[x[1]]['tipo'] in f['tipos']:
+                    L.poner(k, x[0], x[1])
         reglas_forma(L, k, evoluciones)
     reglas_linea(L, evoluciones)
     return L
@@ -268,6 +342,13 @@ def reglas_forma(L, k, evoluciones):
         else:
             n = evoluciones[k - 1] if k else 9
             L.danio(k, n, PODER[tope_al_nivel(n)], L.tipos[k][1], clave=('segundo', k))
+    # Al evolucionar a un tipo nuevo, uno de daño de ese tipo entonces (o poco después).
+    if k > 0:
+        o = evoluciones[k - 1]
+        for t in L.tipos[k]:
+            if t not in L.tipos[k - 1] and not any(x[0] <= o + 3 and es_danio(x[1]) and MOV[x[1]]['tipo'] == t for x in lista):
+                L.danio(k, o, PODER['II' if o < 25 else 'III'], t, clave=('nuevo', k, t))
+    rellenar_huecos(L, k, evoluciones)
     if k == 0:
         # Las primeras formas empiezan con ataques comunes (y al menos uno que hace daño). Va después
         # de las de tipo, que pueden cambiar uno.
@@ -297,6 +378,30 @@ def reglas_forma(L, k, evoluciones):
                 x[0] = n + 1
                 cambiado = True
     lista.sort(key=lambda x: x[0])
+
+
+def rellenar_huecos(L, k, evoluciones):
+    """Sin más de HUECO_MAX niveles seguidos sin un ataque de daño de su tipo: desde el primero que
+    aprende hasta su evolución (las finales, hasta el 50). En medio del hueco, uno nuevo del tipo suyo
+    del que sabe menos, del escalón que permita su nivel; si no queda ninguno, el hueco se queda."""
+    lista = L.listas[k]
+    hasta = evoluciones[k] if k < len(evoluciones) and k < len(L.listas) - 1 else HASTA
+    imposibles = set()
+    for _ in range(8):
+        propios = sorted((x for x in lista if es_danio(x[1]) and MOV[x[1]]['tipo'] in L.tipos[k]), key=lambda x: x[0])
+        niveles = [x[0] for x in propios if x[0] <= hasta]
+        if not niveles:
+            return
+        hueco = next(((a, b) for a, b in zip(niveles, niveles[1:] + [hasta]) if b - a > HUECO_MAX and (a, b) not in imposibles), None)
+        if not hueco:
+            return
+        n = (hueco[0] + hueco[1]) // 2
+        cuantos = {t: sum(1 for x in lista if es_danio(x[1]) and MOV[x[1]]['tipo'] == t) for t in L.tipos[k]}
+        t = min(L.tipos[k], key=lambda t: cuantos[t])
+        # Si ya sabe todos los de sus tipos, el hueco se queda: adelantar el siguiente daba picos de
+        # fuerza (Kurokin con Terronazo al 18 dejaba al comandante imposible; EQUILIBRIO.md).
+        if not L.danio(k, n, PODER[min(tope_al_nivel(n), 'IV', key=ORDEN.index)], t, clave=('hueco', k, n)):
+            imposibles.add(hueco)
 
 
 def reglas_linea(L, evoluciones):
@@ -334,6 +439,11 @@ COBERTURA_INICIAL = {'agua': 'oscuridad', 'planta': 'mental', 'infernal': 'acero
 EVOLUCION_INICIAL = [16, 34]
 LINEAS_PLATINO = [['Turtwig', 'Grotle', 'Torterra'], ['Chimchar', 'Monferno', 'Infernape'], ['Piplup', 'Prinplup', 'Empoleon']]
 DESDE_INICIAL = 14  # lo de antes, ya está
+# Los de su tipo, escalón a escalón (probador, 2026-12-04: con la curva de Platino, la de Agua y la de
+# fuego no aprendían nada de su tipo del 18 al 41). Sustituyen a los «propio» de la curva media.
+ESCALERA_INICIAL = [(18, 'II'), (25, 'III'), (34, 'IV'), (47, 'V')]
+# Cuántos niveles se puede retrasar un peldaño para subir de escalón.
+RETRASO_MAX = 6
 
 
 def curva_media():
@@ -372,6 +482,26 @@ def curva_media():
     return sorted(curva)
 
 
+def peldano(L, tipo, cat, nivel, esc):
+    """Un ataque de su tipo y de su categoría de ese escalón; si ya lo sabe, del siguiente (no el V),
+    cuando su nivel lo permita sin retrasarlo más de RETRASO_MAX. Si no hay de su categoría, el de la
+    otra, solo si aún no sabe uno suyo de ese escalón o más (el V, siempre)."""
+    propios = [a for a in AT.A if a['tipo'] == tipo and not a['mt'] and a['categoria'] != 'estado']
+    sabe = L.usados()
+    i = ORDEN.index(esc)
+    for e in ORDEN[i:i + 1] + [x for x in ORDEN[i + 1:i + 2] if x != 'V']:
+        n = max(nivel, DESDE[e])
+        libre = next((a for a in propios if a['escalon'] == e and a['categoria'] == cat and a['id'] not in sabe), None)
+        if libre and n <= nivel + RETRASO_MAX:
+            return L.poner(0, n, libre['id'])
+    ya = any(MOV[m]['tipo'] == tipo and MOV[m]['categoria'] == cat and ORDEN.index(MOV[m]['escalon']) >= i
+             for m in sabe if MOV[m]['escalon'] in ORDEN)
+    otro = next((a for a in propios if a['escalon'] == esc and a['id'] not in sabe), None)
+    if otro and (esc == 'V' or not ya):
+        return L.poner(0, nivel, otro['id'])
+    return None
+
+
 def iniciales():
     """Lo que añade cada inicial desde el nivel 14: {tipo: [[nivel, ataque]]}."""
     curva = curva_media()
@@ -380,14 +510,14 @@ def iniciales():
         L = Linea([tipo], [[tipo, COBERTURA_INICIAL[tipo]]], [CATEGORIA_INICIAL[tipo]], [True])
         L.listas[0] = [[1, m] for m in hoy]  # lo de hoy (sus niveles reales están en combate-prueba.ts)
         for nivel, clase, x in curva:
-            if nivel < DESDE_INICIAL:
+            if nivel < DESDE_INICIAL or clase == 'propio':
                 continue
             if clase == 'estado':
                 L.estado(0, nivel, x)
-            elif clase == 'propio' and x == 'I' and nivel >= 25:
-                continue  # uno flojo de su tipo a esas alturas no lo aprendería nadie
             else:
-                L.danio(0, nivel, PODER[x], tipo if clase == 'propio' else COBERTURA_INICIAL[tipo])
+                L.danio(0, nivel, PODER[x], COBERTURA_INICIAL[tipo])
+        for nivel, esc in ESCALERA_INICIAL:
+            peldano(L, tipo, CATEGORIA_INICIAL[tipo], nivel, esc)
         # Que no pasen de 14 en total: sobran antes los de estado del final.
         while len(L.usados()) > MAX_POR_LINEA:
             sobra = next((x for x in reversed(L.listas[0]) if MOV[x[1]]['categoria'] == 'estado'), None) or L.listas[0][-1]

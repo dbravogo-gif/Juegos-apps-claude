@@ -20,6 +20,8 @@ function combate(a: Criatura, b: Criatura, campo?: Campo, semilla = 'campo') {
   return iniciarCombate({ equipos: [[a], [b]], formato: 1, salvaje: false, control: ['jugador', 'ia'], rng: crearRng(semilla), experiencia: false, ...(campo ? { campo } : {}) }, DATOS);
 }
 const criatura = (especie: string, nivel = 20, semilla = 'c') => crearCriatura(DATOS, especie, nivel, crearRng(semilla));
+/** Con un solo golpe flojo, para que el combate dure: sus ataques de verdad cambian con los datos. */
+const floja = (especie: string, nivel = 30) => ({ ...criatura(especie, nivel), movimientos: [{ id: 'topetazo', pp: 99 }] });
 
 describe('el campo de los gimnasios', () => {
   it('la tormenta de arena hace 1/16 al final del turno, salvo a Roca, Tierra y Acero', () => {
@@ -49,14 +51,14 @@ describe('el campo de los gimnasios', () => {
       // A nivel 30: con poco daño, el redondeo puede igualar los dos (con o sin campo).
       const a = criatura('inicial-agua', 30);
       a.movimientos = [{ id: 'chispazo', pp: 30 }];
-      const r = resolverTurno(combate(a, criatura('inicial-planta', 30), campo, 'mismo').estado, ATACA, DATOS);
+      const r = resolverTurno(combate(a, floja('inicial-planta'), campo, 'mismo').estado, ATACA, DATOS);
       return r.eventos.find((e): e is Extract<Evento, { tipo: 'danio' }> => e.tipo === 'danio' && e.ref.lado === 1)!.cantidad;
     };
     expect(danio({ terreno: 'electrico' })).toBeGreaterThan(danio());
   });
 
   it('perder la agarrada deja confusas a tus criaturas; a veces se hieren y al rato se les pasa', () => {
-    const inicio = combate(criatura('inicial-agua', 30), criatura('inicial-roca', 30), { agarre: true });
+    const inicio = combate(floja('inicial-agua'), floja('inicial-roca'), { agarre: true });
     const tumbada = agarrada(inicio.estado, 'gris', DATOS);
     let r = { estado: tumbada.estado, eventos: tumbada.eventos };
     expect(r.eventos.some((e) => e.tipo === 'confuso' && e.inicio && e.ref.lado === 0)).toBe(true);
@@ -71,7 +73,7 @@ describe('el campo de los gimnasios', () => {
     // En muchos combates, alguna vez se hiere sola.
     let heridas = 0;
     for (let s = 0; s < 30; s++) {
-      let q = combate(criatura('inicial-agua', 30), criatura('inicial-roca', 30), { agarre: true }, `agarre-${s}`);
+      let q = combate(floja('inicial-agua'), floja('inicial-roca'), { agarre: true }, `agarre-${s}`);
       q = { ...q, estado: agarrada(q.estado, 'gris', DATOS).estado };
       for (let i = 0; i < 4 && !q.estado.fin; i++) {
         q = resolverTurno(q.estado, ATACA, DATOS);
