@@ -1501,6 +1501,23 @@ body {
   color: #6b5a4f;
 }
 
+/*
+ * Los ataques (nombre y, debajo, tipo y PP): más bajos, para que la caja no crezca por encima de la
+ * del texto y tape las patas de tu criatura (probador, 2026-12-04; la medida está en
+ * tests/encaje.test.ts).
+ */
+.combate-ataque:has(small) {
+  padding: 2px 12px 3px;
+}
+
+.combate-ataque:has(small) b {
+  line-height: 1.2;
+}
+
+.combate-caja:has(.combate-ataque small) {
+  padding-block: 8px;
+}
+
 .combate-ataque small i {
   margin-right: 6px;
   padding: 1px 7px;
@@ -1595,10 +1612,11 @@ body {
   box-shadow: 0 0 0 3px rgb(255 107 107 / 0.25);
 }
 
+/* Arriba, en el cielo: abajo tapaba los pies de tu criatura (probador, 2026-12-04). */
 .combate-barra {
   position: absolute;
   left: 50%;
-  bottom: 172px;
+  top: 132px;
   width: min(520px, 70%);
   height: 26px;
   transform: translateX(-50%);

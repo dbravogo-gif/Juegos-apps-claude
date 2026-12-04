@@ -38,7 +38,7 @@ export interface Volatil {
   usosProteger: number;
   retrocede: boolean;
   actuado: boolean;
-  /** Turnos de confusión que le quedan (el agarre del gimnasio de Lucha); se quita al cambiarla. */
+  /** Turnos de confusión que le quedan (si pierde la agarrada del terrero); se quita al cambiarla. */
   confusion?: number;
   /**
    * Turnos de ceguera que le quedan, contando el que la cura (como la confusión del género): se
@@ -55,7 +55,8 @@ export interface Volatil {
  *   Un ataque de clima lo tapa mientras dure el suyo.
  * - `terreno: 'electrico'` (Eléctrico): los ataques eléctricos pegan ×1,3.
  * - `vientoAFavor` (Aire): ese lado va el doble de rápido.
- * - `agarre` (Lucha): las criaturas del jugador (lado 0) empiezan confusas, de 2 a 4 turnos.
+ * - `agarre` (Lucha, el terrero): antes del primer turno, la agarrada (`agarrada`). Si el jugador la
+ *   pierde, sus criaturas en el campo empiezan confusas, de 2 a 4 turnos.
  */
 export interface Campo {
   clima?: Clima;
@@ -376,16 +377,8 @@ export function iniciarCombate(p: ParametrosCombate, datos: DatosJuego): Resulta
   for (const lado of [1, 0] as IdLado[]) {
     e.lados[lado].activos.forEach((i, hueco) => eventos.push({ tipo: 'entrada', ref: { lado, hueco }, ficha: fichaDe(e.lados[lado].equipo[i], datos) }));
   }
-  if (e.campo) {
-    eventos.push({ tipo: 'campo', campo: e.campo });
-    // El agarre del gimnasio de Lucha: tus criaturas en el campo empiezan confusas.
-    if (e.campo.agarre) {
-      e.lados[0].activos.forEach((i, hueco) => {
-        e.lados[0].volatil[hueco].confusion = entero(e.rng, 2, 4) + 1;
-        eventos.push({ tipo: 'confuso', ref: { lado: 0, hueco }, nombre: nombreDe(e.lados[0].equipo[i], datos), inicio: true });
-      });
-    }
-  }
+  // El agarre del terrero ya no confunde aquí: lo decide la agarrada (`agarrada`).
+  if (e.campo) eventos.push({ tipo: 'campo', campo: e.campo });
   return { estado: e, eventos };
 }
 
@@ -555,16 +548,24 @@ export function resolverTurno(estado: EstadoCombate, decisiones: Decisiones, dat
 export const PROB_AGARRADA_BLANCA = 50;
 
 /**
- * La agarrada de lucha canaria antes de un combate del terrero (`ISLA-3.md`, C): según dónde pare
- * el jugador (lado 0) la flecha de la barra, la gana o la pierde, y quien la gana empieza el primer
- * turno (`iniciativa`). Solo antes del primer turno. Devuelve una copia.
+ * La agarrada de lucha canaria antes de un combate del terrero (`ISLA-3.md`, C; campo `agarre`):
+ * según dónde pare el jugador (lado 0) la flecha de la barra, la gana o la pierde. Quien la gana
+ * empieza el primer turno (`iniciativa`); si la pierde, sus criaturas en el campo quedan confusas de
+ * 2 a 4 turnos (te tumban). Solo antes del primer turno. Devuelve una copia y los eventos.
  */
-export function agarrada(estado: EstadoCombate, zona: ZonaBarra): { estado: EstadoCombate; gana: boolean } {
+export function agarrada(estado: EstadoCombate, zona: ZonaBarra, datos: DatosJuego): { estado: EstadoCombate; gana: boolean; eventos: Evento[] } {
   if (estado.turno > 0) throw new Error('La agarrada es antes del primer turno');
   const e: EstadoCombate = structuredClone(estado);
   const gana = zona === 'verde' || (zona === 'blanca' && probabilidad(e.rng, PROB_AGARRADA_BLANCA));
   e.iniciativa = gana ? 0 : 1;
-  return { estado: e, gana };
+  const eventos: Evento[] = [];
+  if (!gana) {
+    e.lados[0].activos.forEach((i, hueco) => {
+      e.lados[0].volatil[hueco].confusion = entero(e.rng, 2, 4) + 1;
+      eventos.push({ tipo: 'confuso', ref: { lado: 0, hueco }, nombre: nombreDe(e.lados[0].equipo[i], datos), inicio: true });
+    });
+  }
+  return { estado: e, gana, eventos };
 }
 
 /** Pone una criatura de refresco en un hueco pendiente de un lado controlado por un jugador. */

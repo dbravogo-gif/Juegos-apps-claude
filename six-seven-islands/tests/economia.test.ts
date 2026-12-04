@@ -37,4 +37,8 @@ describe('la tienda (probador, 2026-11-24)', () => {
     // Lo que no tiene precio (el almendrado del modo desarrollador) no se vende nunca.
     expect(ids(9)).not.toContain('almendrado');
   });
+
+  it('los objetos clave no se venden en ninguna isla (el Repartidor salía gratis; probador, 2026-12-04)', () => {
+    for (let isla = 1; isla <= 7; isla++) expect(enVenta(DATOS.objetos, isla).filter((o) => o.tipo === 'clave')).toEqual([]);
+  });
 });

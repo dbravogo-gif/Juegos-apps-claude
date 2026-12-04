@@ -52,7 +52,7 @@ fácil y la de Roca, uno difícil, y queda compensado.
 - **Se puede ir a Tenerife sin estas medallas,** para esperar a que tus colegas lleguen y luchar
   juntos. Si luchas con un colega, los dos ganáis las dos mitades.
 - **Efectos de campo:** el de Eléctrico pone un campo eléctrico (sus ataques eléctricos pegan más)
-  y el de Lucha te deja las criaturas confusas, por el agarre del otro luchador.
+  y el de Lucha, si pierdes la agarrada (C), te deja las criaturas confusas: te ha tumbado.
 
 **Lo especial (decidido por el autor, 2026-11-15):** para pasarte el gimnasio, un combate 2 contra 2
 **difícil** contra los dos líderes juntos. Eliges compañero: uno de tus amigos del juego, que no sea
@@ -72,11 +72,13 @@ Las opciones que se propusieron:
   final, en el Roque Nublo, a los dos mezclados.
 - **C, se suma a A o a B: la agarrada.** En el terrero de Lucha, antes de cada combate, una
   agarrada rápida de lucha canaria decide quién empieza. Es una barra con punto justo, como la de
-  captura. **Hecha (2026-12-04):** con los tres luchadores y con los dos líderes. En el verde se gana
-  siempre; en el blanco, la mitad de las veces; en el gris, nunca. Quien gana actúa antes en el
-  primer turno, aunque el otro sea más rápido o use un ataque con prioridad (`agarrada` en
-  `core/combate.ts`, `tests/agarrada.test.ts`). No se puede rehuir. El simulador de partida no la
-  juega: cuenta el primer turno como siempre, por celeridad.
+  captura. **Hecha (2026-12-04):** en todo combate del terrero (su campo `agarre`), con los tres
+  luchadores y con los dos líderes. En el verde se gana siempre; en el blanco, la mitad de las
+  veces; en el gris, nunca. Quien gana actúa antes en el primer turno, aunque el otro sea más rápido
+  o use un ataque con prioridad. Si la pierdes, además, tus criaturas quedan confusas de 2 a 4
+  turnos; al empezar ya no confunde nada más (`agarrada` en `core/combate.ts`,
+  `tests/agarrada.test.ts`). No se puede rehuir. El simulador de partida la juega siempre en el
+  blanco, la media de un jugador normal.
 
 Lo de abajo, las opciones de tipo con las que se eligió.
 
@@ -188,13 +190,13 @@ Así la subida a las cumbres tiene sentido y la historia de la isla secreta avan
   - Tres luchadores salen de uno en uno.
   - Cada uno te pregunta si luchas ya o prefieres curarte (`pregunta` del entrenador): con «No»,
     no hay combate.
-  - Dentro, el agarre confunde.
+  - Dentro, antes de luchar, la agarrada: si la pierdes, te confunde.
 - Las casas cueva, ahora con su sala por dentro, encalada (antes no se podía entrar). Una prueba
   vigila que cada puerta de cada isla lleve a una sala.
 **Fase 3b, hecha (2026-11-23).** Al vencer al tercer luchador entran los dos líderes y tu segundo
 amigo.
 - La de Lucha te pregunta si estáis listos. Con un «Sí», empieza el **dos contra dos**: tú y tu
-  amigo contra los dos líderes a la vez, en el terrero, con el agarre.
+  amigo contra los dos líderes a la vez, en el terrero, con la agarrada.
 - Tu amigo lleva la primera de las iniciales que quedan, ya evolucionada (nivel 29), y un
   Azurvan. La IA juega por él y saca sus criaturas cuando caen. Tú solo mandas y sacas las tuyas.
   Sus criaturas no ganan experiencia.

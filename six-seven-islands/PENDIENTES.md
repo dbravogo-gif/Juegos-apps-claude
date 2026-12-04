@@ -105,7 +105,7 @@ propuesta de Claude y qué frena mientras siga abierto.
       - Roca: desprendimiento permanente (antes, tormenta de arena).
       - Aire: viento a favor.
       - Eléctrico: campo eléctrico.
-      - Lucha: confusión por el agarre.
+      - Lucha: confusión por el agarre (desde 2026-12-04, solo si pierdes la agarrada).
       - **Hechos en el núcleo** (2026-11-15, `Campo` en `core/combate.ts`). Ya los tienen el gimnasio
         de Roca (arena) y el de Aire (viento); los de Eléctrico y Lucha, al hacer Gran Canaria.
       - Falta el efecto visual: arena o viento en pantalla durante el combate.

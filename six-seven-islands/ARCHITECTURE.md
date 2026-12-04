@@ -142,7 +142,7 @@ export class Sistema implements Subsistema {
 | `oscuridad` | `src/sistemas/oscuridad/` | Las salas a oscuras: capa negra con un círculo de luz en el jugador y relámpagos con trueno |
 | `salas` | `src/sistemas/salas/` | Los interiores en 3D, por código: dioramas pequeños lejos de la isla, con la pared de delante baja, paredes y mostradores por tramos, muebles según las letras del mapa y los pedestales del museo con el modelo de cada inicial en piedra. Una malla por sala |
 | `companera` | `src/sistemas/companera/` | La inicial elegida, que va una casilla detrás del jugador por su mismo camino (`rastro.ts`). Lee «partida» y «personaje» |
-| `combate` | `src/sistemas/combate/` | El combate, en una arena aparte: fondo pintado y las criaturas en diagonal, cada una con su sombra suave; antes del primer menú, la agarrada del terrero si el entrenador la lleva (la barra de la captura); fichas de vida, mensajes y menú de ataques con teclado; presenta los eventos del núcleo con sus animaciones. Por posición (lado × 2 + hueco): también el dos contra dos (los líderes del terrero de Agaete), con cuatro fichas, a cuál atacas y tu amigo como aliado del núcleo (`aliadoDesde`: lo maneja la IA y no gana experiencia). Emite `combate:fin` |
+| `combate` | `src/sistemas/combate/` | El combate, en una arena aparte: fondo pintado y las criaturas en diagonal, cada una con su sombra suave; antes del primer menú, la agarrada si la sala tiene el campo `agarre` (el terrero; la barra de la captura); fichas de vida, mensajes y menú de ataques con teclado; presenta los eventos del núcleo con sus animaciones. Por posición (lado × 2 + hueco): también el dos contra dos (los líderes del terrero de Agaete), con cuatro fichas, a cuál atacas y tu amigo como aliado del núcleo (`aliadoDesde`: lo maneja la IA y no gana experiencia). Emite `combate:fin` |
 | `captura` | `src/sistemas/captura/` | El gesto, el vuelo del objeto y el resultado en pantalla |
 | `interfaz` | `src/sistemas/interfaz/` | La interfaz en DOM: el cartel de zona, la caja de diálogo (quién habla, texto letra a letra y sí o no), el fundido al cruzar puertas y la ayuda; después, menús, marcador, tienda y equipo |
 | `partida` | `src/sistemas/partida/` | El estado del núcleo (la isla y sus interiores), los modos (explorar, diálogo, fundido y combate; después menú) y el guardado automático. Avanza a paso fijo con la entrada |
@@ -420,8 +420,10 @@ Todo en el núcleo (`core/mundo.ts` y `core/explorar.ts`), igual en zonas e inte
   quien no sea Roca, y Roca ×1,3);
 - campo eléctrico: ×1,3 a los ataques eléctricos;
 - viento a favor de un lado: velocidad ×2;
-- agarre: las criaturas del lado 0 empiezan confusas, de 2 a 4 turnos. Una criatura confusa se
-  golpea a sí misma un 33 % de las veces, y la confusión se quita al cambiarla.
+- agarre: antes del primer turno hay agarrada (`agarrada`, con la barra de la captura). Quien la
+  gana empieza; si la pierde el lado 0, sus criaturas quedan confusas de 2 a 4 turnos. Una criatura
+  confusa se golpea a sí misma un 33 % de las veces, y la confusión se quita al cambiarla. El
+  simulador la juega en el blanco.
 
 Con pruebas en `tests/campo.test.ts`.
 

@@ -2,7 +2,7 @@
 // arena), viento a favor (Aire), campo eléctrico (Eléctrico) y el agarre que confunde (Lucha), en el
 // núcleo del combate.
 import { describe, expect, it } from 'vitest';
-import { iniciarCombate, resolverTurno, type Campo, type Evento } from '../src/core/combate';
+import { agarrada, iniciarCombate, resolverTurno, type Campo, type Evento } from '../src/core/combate';
 import { crearCriatura } from '../src/core/criatura';
 import { crearRng } from '../src/core/rng';
 import type { Criatura, DatosJuego } from '../src/core/modelo';
@@ -55,8 +55,10 @@ describe('el campo de los gimnasios', () => {
     expect(danio({ terreno: 'electrico' })).toBeGreaterThan(danio());
   });
 
-  it('el agarre deja confusas a tus criaturas al empezar; a veces se hieren y al rato se les pasa', () => {
-    let r = combate(criatura('inicial-agua', 30), criatura('inicial-roca', 30), { agarre: true });
+  it('perder la agarrada deja confusas a tus criaturas; a veces se hieren y al rato se les pasa', () => {
+    const inicio = combate(criatura('inicial-agua', 30), criatura('inicial-roca', 30), { agarre: true });
+    const tumbada = agarrada(inicio.estado, 'gris', DATOS);
+    let r = { estado: tumbada.estado, eventos: tumbada.eventos };
     expect(r.eventos.some((e) => e.tipo === 'confuso' && e.inicio && e.ref.lado === 0)).toBe(true);
     const eventos: Evento[] = [];
     for (let i = 0; i < 8 && !r.estado.fin; i++) {
@@ -70,6 +72,7 @@ describe('el campo de los gimnasios', () => {
     let heridas = 0;
     for (let s = 0; s < 30; s++) {
       let q = combate(criatura('inicial-agua', 30), criatura('inicial-roca', 30), { agarre: true }, `agarre-${s}`);
+      q = { ...q, estado: agarrada(q.estado, 'gris', DATOS).estado };
       for (let i = 0; i < 4 && !q.estado.fin; i++) {
         q = resolverTurno(q.estado, ATACA, DATOS);
         heridas += q.eventos.filter((e) => e.tipo === 'seHiere').length;

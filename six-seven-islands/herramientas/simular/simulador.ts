@@ -13,6 +13,7 @@
 //   del 30 % de vida. No cambia de criatura: los porcentajes son algo pesimistas.
 
 import {
+  agarrada,
   banquillo,
   criaturaEn,
   delAliado,
@@ -233,6 +234,8 @@ function luchar(equipo: Criatura[], rivales: Criatura[], rng: EstadoRng, op: { c
     },
     DATOS,
   );
+  // La agarrada del terrero, como un jugador medio: en el blanco (la gana la mitad de las veces).
+  if (op.campo?.agarre) r = { ...r, estado: agarrada(r.estado, 'blanca', DATOS).estado };
   for (let turno = 0; turno < 300 && !r.estado.fin; turno++) {
     while (r.estado.pendientes.length && !r.estado.fin) {
       const ref = r.estado.pendientes[0]!;

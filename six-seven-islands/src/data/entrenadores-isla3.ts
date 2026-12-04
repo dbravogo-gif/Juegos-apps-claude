@@ -111,14 +111,13 @@ export const ENTRENADORES_ISLA3: Readonly<Record<string, DefEntrenador>> = {
     tras: 'Si cavas en las dunas, a veces sale una criatura dormida. ¡Ojo con despertarla!',
   },
   // El terrero de Agaete (gimnasio-lucha.ts): tres luchadores, de uno en uno, que preguntan antes. Con
-  // ellos y con los líderes, antes de cada combate, una agarrada decide quién empieza.
+  // ellos y con los líderes, antes de cada combate, una agarrada decide quién empieza (su campo, `agarre`).
   // Lucha (Kotono y Koloi, la única línea de Lucha que hay) y, mientras, Tierra y Roca.
   'luchador-1': {
     equipo: [{ especie: 'c043-2', nivel: 25 }, { especie: 'c034-2', nivel: 25 }],
     premio: 800,
     tras: '',
     pregunta: true,
-    agarrada: true,
     alVencer: ['¡Qué agarre! Me has tumbado limpio.', 'Ahora sale el segundo. Ese no suelta nunca.'],
   },
   'luchador-2': {
@@ -126,7 +125,6 @@ export const ENTRENADORES_ISLA3: Readonly<Record<string, DefEntrenador>> = {
     premio: 840,
     tras: '',
     pregunta: true,
-    agarrada: true,
     alVencer: ['¡Me rindo, me rindo! Tienes más maña que fuerza, y eso aquí vale el doble.', 'Queda el último. Es el mejor del terrero después de los líderes.'],
   },
   'luchador-3': {
@@ -134,7 +132,6 @@ export const ENTRENADORES_ISLA3: Readonly<Record<string, DefEntrenador>> = {
     premio: 900,
     tras: '',
     pregunta: true,
-    agarrada: true,
     alVencer: [
       '¡Increíble! Has vencido a los tres luchadores del terrero.',
       'Los líderes ya lo saben. Dicen que vendrán los dos juntos… y que traigas a alguien.',
@@ -150,7 +147,6 @@ export const ENTRENADORES_ISLA3: Readonly<Record<string, DefEntrenador>> = {
     condicion: 'gimnasio3-vencido',
     medalla: 3,
     pregunta: true,
-    agarrada: true,
     // Tu amigo, dos niveles por encima de los líderes: con dos criaturas contra cinco caía enseguida
     // (probador, 2026-11-23).
     pareja: { entrenador: 'lider-electrico', nombres: ['La líder de Lucha', 'El líder Eléctrico'], nivelAliado: 31, extraAliado: [{ especie: 'c032-2', nivel: 30 }] },

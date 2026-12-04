@@ -55,7 +55,8 @@ describe('encaje de las criaturas en los fondos', () => {
 
   it('en 1280 × 800 y 1280 × 720, nadie se sale de la pantalla ni queda bajo el cuadro de texto o una ficha', () => {
     // La interfaz mide píxeles fijos (estilo.css): el cuadro de texto, 880 de ancho centrado y unos
-    // 150 de alto desde abajo (bottom 28); tus fichas, 270 de ancho a 32 de la derecha, la tuya a
+    // 150 de alto desde abajo (120 + bottom 28), también con los ataques abiertos (medido en el juego
+    // el 2026-12-04: antes medía 188 y el menú tapaba las patas, probador); tus fichas, 270 de ancho a 32 de la derecha, la tuya a
     // 196 de abajo y la del amigo a 322, de unos 105 de alto. En 1280 × 720 (un portátil 1080p al
     // 150 %) todo ocupa más: ahí tapaba la plataforma de Las Palmas (probador, 2026-11-29).
     const MEDIO_ANCHO = 0.05; // media criatura, en fracción de pantalla
