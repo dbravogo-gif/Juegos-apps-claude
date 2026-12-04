@@ -2,15 +2,16 @@
 # tipo según la plantilla del plan (escalones I a V), uno o dos de estado por tipo, los de clima y
 # los comunes especiales (rebote, recarga, prioridad, proteger y curar).
 #
-# PROPUESTA: los nombres los cambia el autor en la hoja «Ataques» de plan-criaturas.xlsx. Todavía no
-# está en el juego: al pasarla (paso 4) se escribe en src/data/ y se ajusta con el simulador.
+# PROPUESTA: los nombres los cambia el autor en la hoja «Ataques» de plan-criaturas.xlsx. Se escribe en
+# src/data/ataques.ts (2026-12-04), pero ninguna criatura la aprende todavía (eso es el paso 4) y los
+# 23 de hoy siguen con sus números hasta el equilibrio con el simulador (paso 5).
 #
 # R8: de Pokémon solo se toman los números y las mecánicas (potencia, PP, precisión, probabilidad de
 # cada efecto). Los nombres son propios, con toques canarios donde encajan; los 23 ataques que ya
 # hay conservan su id y su nombre, y se aprovechan nombres del autor de Leyendas de Iberia.
 #
 # Uso, desde six-seven-islands/: python3 herramientas/criaturas/ataques.py  (comprueba y resume);
-# plan.py añade la hoja «Ataques» al Excel.
+# con «src/data/ataques.ts» detrás, además lo escribe. plan.py añade la hoja «Ataques» al Excel.
 import sys
 
 TIPOS = ['comun', 'agua', 'tierra', 'planta', 'aire', 'electrico', 'hielo', 'infernal', 'lucha', 'mental',
@@ -22,8 +23,8 @@ NOMBRE_TIPO = {'comun': 'Común', 'agua': 'Agua', 'tierra': 'Tierra', 'planta': 
 EST = {'fuerza': 'la Fuerza', 'escudo': 'el Escudo', 'magia': 'la Magia', 'resMagica': 'la Resistencia mágica',
        'celeridad': 'la Celeridad'}
 
-# Los efectos, con la forma de `Efecto` de src/core/modelo.ts. Los marcados con «nuevo» aún no los
-# tiene el núcleo: rebote, recarga y clima (elegidos por el autor el 2026-11-30).
+# Los efectos, con la forma de `Efecto` de src/core/modelo.ts. Rebote, recarga y clima (elegidos por el
+# autor el 2026-11-30) están en el núcleo desde el 2026-12-04.
 def estado(e, p): return {'tipo': 'estado', 'estado': e, 'prob': p}
 def cegar(p): return {'tipo': 'cegar', 'prob': p}
 def retro(p): return {'tipo': 'retroceso', 'prob': p}
@@ -32,9 +33,9 @@ def sube(est, p, c=1): return {'tipo': 'etapa', 'a': 'propio', 'estadistica': es
 def drenar(f=0.5): return {'tipo': 'drenar', 'fraccion': f}
 def curar(f=0.5): return {'tipo': 'curar', 'fraccion': f}
 PROTEGER = {'tipo': 'proteger'}
-def rebote(f=1 / 3): return {'tipo': 'rebote', 'fraccion': f, 'nuevo': True}
-RECARGA = {'tipo': 'recarga', 'nuevo': True}
-def clima(c): return {'tipo': 'clima', 'clima': c, 'turnos': 5, 'nuevo': True}
+def rebote(f=1 / 3): return {'tipo': 'rebote', 'fraccion': f}
+RECARGA = {'tipo': 'recarga'}
+def clima(c): return {'tipo': 'clima', 'clima': c}
 
 A = []  # la lista
 
@@ -259,9 +260,9 @@ def texto_efecto(f):
     if t == 'drenar': return 'Recupera la mitad del daño'
     if t == 'curar': return 'Recupera la mitad de tu Vida'
     if t == 'proteger': return 'Te protege este turno'
-    if t == 'rebote': return 'Pierdes un tercio del daño que haces (nuevo)'
-    if t == 'recarga': return 'El turno siguiente descansa (nuevo)'
-    if t == 'clima': return CLIMAS[f['clima']] + ', 5 turnos (nuevo)'
+    if t == 'rebote': return 'Pierdes un tercio del daño que haces'
+    if t == 'recarga': return 'El turno siguiente descansa'
+    if t == 'clima': return CLIMAS[f['clima']] + ', 5 turnos'
     return t
 
 def texto(a):
@@ -323,6 +324,36 @@ def hoja(wb):
     ws.auto_filter.ref = ws.dimensions
     return ws
 
+def js(v):
+    """Un valor de Python escrito como en TypeScript: claves sin comillas y cadenas con comilla simple."""
+    if isinstance(v, dict): return '{ ' + ', '.join(f'{k}: {js(x)}' for k, x in v.items()) + ' }'
+    if isinstance(v, (list, tuple)): return '[' + ', '.join(js(x) for x in v) + ']'
+    if isinstance(v, str): return "'" + v.replace('\\', '\\\\').replace("'", "\\'") + "'"
+    if v is None: return 'null'
+    if isinstance(v, bool): return 'true' if v else 'false'
+    if isinstance(v, float) and abs(v - 1 / 3) < 1e-9: return '1 / 3'
+    return repr(v)
+
+def ts(ruta):
+    """src/data/ataques.ts: la lista con la forma de `Movimiento`, y aparte cuáles son MT."""
+    filas = []
+    for a in A:
+        m = {k: a[k] for k in ('id', 'nombre', 'tipo', 'categoria', 'poder', 'precision', 'pp')}
+        if a['prioridad']: m['prioridad'] = a['prioridad']
+        if a['objetivo']: m['objetivo'] = a['objetivo']
+        if a['efectos']: m['efectos'] = a['efectos']
+        filas.append('  ' + js(m) + ',')
+    mt = [a['id'] for a in A if a['mt']]
+    texto = ('// La lista de ataques (PLAN-ATAQUES.md, paso 3). La escribe herramientas/criaturas/ataques.py:\n'
+             '// no se edita a mano; los nombres se cambian allí (o en la hoja «Ataques» del Excel) y se vuelve a\n'
+             '// escribir. Ninguna criatura la aprende aún (paso 4), y los 23 de hoy mandan con sus números\n'
+             '// (src/data/combate-prueba.ts) hasta el equilibrio (paso 5).\n'
+             "import type { Movimiento } from '../core/modelo';\n\n"
+             'export const ATAQUES: readonly Movimiento[] = [\n' + '\n'.join(filas) + '\n];\n\n'
+             '/** Los que se podrán comprar como MT (D4: en la tienda especial de Santa Cruz). */\n'
+             'export const ATAQUES_MT: readonly string[] = ' + js(mt) + ';\n')
+    with open(ruta, 'w', encoding='utf-8') as f: f.write(texto)
+
 if __name__ == '__main__':
     errores = comprobar()
     por_tipo = {t: sum(1 for a in A if a['tipo'] == t) for t in TIPOS}
@@ -332,3 +363,6 @@ if __name__ == '__main__':
     if errores:
         print('\n'.join(errores))
         sys.exit(1)
+    if len(sys.argv) > 1:
+        ts(sys.argv[1])
+        print('escrito', sys.argv[1])

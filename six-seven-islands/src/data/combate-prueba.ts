@@ -8,6 +8,7 @@ import { ESPECIES_CRIATURAS, MODELO_CRIATURA } from './criaturas';
 import { ESPECIES_TRANSFORMABLES, MODELO_TRANSFORMABLE } from './transformables';
 import { TEMPERAMENTOS } from './temperamentos';
 import { TABLA_TIPOS } from './tipos';
+import { ATAQUES } from './ataques';
 
 const base = (vida: number, fuerza: number, escudo: number, magia: number, resMagica: number, celeridad: number): Estadisticas => ({
   vida,
@@ -115,7 +116,9 @@ const conFormas = especies.flatMap((e) => {
 
 export const DATOS_COMBATE_PRUEBA: DatosJuego = {
   especies: Object.fromEntries([...conFormas, ...ESPECIES_CRIATURAS, ...ESPECIES_TRANSFORMABLES].map((e) => [e.id, e])),
-  movimientos: Object.fromEntries(movimientos.map((m) => [m.id, m])),
+  // La lista nueva (PLAN-ATAQUES.md) y, encima, los de hoy con sus números, que mandan hasta el
+  // equilibrio (paso 5). Los nuevos no los aprende nadie todavía (paso 4).
+  movimientos: Object.fromEntries([...ATAQUES, ...movimientos].map((m) => [m.id, m])),
   temperamentos: TEMPERAMENTOS,
   tipos: TABLA_TIPOS,
   // Pocos y flojos al principio (autor, 2026-11-11).
