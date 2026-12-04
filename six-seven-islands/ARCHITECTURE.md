@@ -254,6 +254,20 @@ y `?semilla=n`. Mientras exista la vitrina de F04: `?vista=combate|todas|explora
   próximo combate), curar y quitar la última del equipo.
 - **La vista roja de los entrenadores** solo se dibuja en este modo.
 
+## Aprender ataques y olvidar uno (2026-12-04)
+
+- **Qué aprende:** al subir de nivel, los ataques que su especie enseña a ese nivel
+  (`movimientosDelNivel`, en `core/progreso.ts`); al evolucionar, los de la forma nueva a ese nivel.
+  `repartirMovimientos` los pone mientras quepan (hasta cuatro) y deja los demás pendientes.
+- **Olvidar uno:** por cada pendiente, el jugador elige cuál de sus cuatro olvida o no lo aprende,
+  con un «¿seguro?» antes de olvidar (`aprenderMovimiento`). X lleva a «No aprender», no decide sola.
+  - **En combate y tras evolucionar:** menú `olvidar` de `sistemas/combate/combate.ts`. Un paso de la
+    cola espera sin límite (`maximo: Infinity`) hasta que se decide, y el mensaje del resultado entra
+    delante de la cola. La que aprende puede no estar luchando (el repartidor).
+  - **Con el almendrado:** pantalla `olvidar` del menú de pausa; después, si toca, evoluciona.
+- **Prueba en el juego:** `window.__JUEGO__.ensenar(especie, nivel, ataque)` hace que una especie
+  enseñe un ataque a un nivel.
+
 ## Evolución
 
 - **Cuándo:** al ganar un combate, la que ha subido de nivel en él y ya tiene el de su evolución

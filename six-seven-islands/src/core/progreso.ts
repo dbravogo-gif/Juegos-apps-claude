@@ -53,19 +53,46 @@ export function aplicarExperiencia(
     r.nivel += 1;
     const maxDespues = vidaMaxima(r, datos);
     if (r.vida > 0) r.vida += maxDespues - maxAntes;
-    const aprendidos: string[] = [];
-    const pendientes: string[] = [];
-    for (const a of datos.especies[r.especie].aprende) {
-      if (a.nivel !== r.nivel || r.movimientos.some((m) => m.id === a.movimiento)) continue;
-      if (r.movimientos.length < MAX_MOVIMIENTOS) {
-        r.movimientos.push({ id: a.movimiento, pp: datos.movimientos[a.movimiento].pp });
-        aprendidos.push(a.movimiento);
-      } else pendientes.push(a.movimiento);
-    }
+    const { criatura, aprendidos, pendientes } = repartirMovimientos(r, movimientosDelNivel(r, datos), datos);
+    r.movimientos = criatura.movimientos;
     subidas.push({ nivel: r.nivel, vida: r.vida, vidaMax: maxDespues, aprendidos, pendientes });
   }
   if (r.nivel >= NIVEL_MAX) r.exp = expParaNivel(NIVEL_MAX);
   return { criatura: r, subidas };
+}
+
+/**
+ * Los movimientos que su especie enseña justo a su nivel y que aún no sabe: al subir de nivel (en
+ * combate o con el almendrado) y al evolucionar, que enseña los de la forma nueva a ese nivel.
+ */
+export function movimientosDelNivel(c: Criatura, datos: DatosJuego): string[] {
+  const r: string[] = [];
+  for (const a of datos.especies[c.especie].aprende) {
+    if (a.nivel === c.nivel && !r.includes(a.movimiento) && !c.movimientos.some((m) => m.id === a.movimiento)) r.push(a.movimiento);
+  }
+  return r;
+}
+
+/**
+ * Aprende los movimientos mientras quepan (hasta cuatro). Los que no caben quedan pendientes: el
+ * jugador elige cuál olvidar o no aprenderlo (`aprenderMovimiento`). Devuelve una copia.
+ */
+export function repartirMovimientos(
+  c: Criatura,
+  movimientos: readonly string[],
+  datos: DatosJuego,
+): { criatura: Criatura; aprendidos: string[]; pendientes: string[] } {
+  const r = structuredClone(c);
+  const aprendidos: string[] = [];
+  const pendientes: string[] = [];
+  for (const id of movimientos) {
+    if (r.movimientos.some((m) => m.id === id) || aprendidos.includes(id) || pendientes.includes(id)) continue;
+    if (r.movimientos.length < MAX_MOVIMIENTOS) {
+      r.movimientos.push({ id, pp: datos.movimientos[id].pp });
+      aprendidos.push(id);
+    } else pendientes.push(id);
+  }
+  return { criatura: r, aprendidos, pendientes };
 }
 
 /**
