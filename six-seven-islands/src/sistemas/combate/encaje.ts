@@ -2,7 +2,7 @@
 // disposición que no es la de siempre; ajusta el ángulo de los pokemons para que cuadren»).
 //
 // Cada fondo dice, en coordenadas de la imagen (0 a 1, desde arriba a la izquierda), dónde está el
-// horizonte y dónde pisa cada criatura, con el ancho que debe ocupar allí su plataforma. Con eso se
+// horizonte y dónde pisa cada criatura, con el ancho que debe ocupar allí. Con eso se
 // calcula la cámara (su inclinación sale del horizonte: así el suelo 3D casa con el pintado) y dónde
 // va cada criatura en 3D: el rayo de la cámara por ese punto de la pantalla hasta el suelo. Como el
 // fondo se recorta para cubrir la pantalla (`cover`), se hace con el tamaño real de la pantalla y la
@@ -12,7 +12,7 @@
 // como la de delante): por eso cada sitio lleva su ancho, y la criatura se escala para llenarlo.
 // Puro: sin Three.js ni DOM, con pruebas (tests/encaje.test.ts).
 
-/** Un sitio en la imagen: dónde pisa la criatura y lo ancha que se ve allí su plataforma. */
+/** Un sitio en la imagen: dónde pisa la criatura y lo ancha que debe verse allí. */
 export interface Sitio {
   u: number;
   v: number;
@@ -26,36 +26,34 @@ export interface Encaje {
   uno: readonly [Sitio, Sitio];
   /** 2 contra 2: la tuya, la del amigo y las dos rivales. Si falta, salen de `uno` (sitiosDobles). */
   dos?: readonly [Sitio, Sitio, Sitio, Sitio];
-  /**
-   * Las plataformas de jable 3D debajo. Ninguno las lleva desde el 2026-11-29: sobre la arena pintada
-   * parecían platos de plástico (probador); en su lugar, una sombra suave. Siguen en Lanzarote.
-   */
-  losas: boolean;
 }
 
 const s = (u: number, v: number, ancho: number): Sitio => ({ u, v, ancho });
 
 /**
- * Los fondos con encaje, por nombre de archivo (src/assets/fondos/). Los de Lanzarote no lo
- * necesitan: se pintaron para la cámara de siempre. Medidos el 2026-11-29 sobre los del autor.
+ * Los fondos con encaje, por nombre de archivo (src/assets/fondos/). El exterior de Lanzarote no lo
+ * necesita: se pintó para la cámara de siempre. Medidos el 2026-11-29 sobre los del autor.
  */
 export const ENCAJES: Readonly<Record<string, Encaje>> = {
-  'fv-costa': { horizonte: 0.37, uno: [s(0.27, 0.72, 0.3), s(0.7, 0.56, 0.19)], losas: false },
-  'fv-dunas': { horizonte: 0.4, uno: [s(0.27, 0.74, 0.3), s(0.7, 0.58, 0.19)], losas: false },
-  'fv-interior': { horizonte: 0.38, uno: [s(0.27, 0.74, 0.3), s(0.68, 0.58, 0.19)], losas: false },
+  // El gimnasio de Roca, casi a la altura de los ojos (las líneas del suelo se cortan a media
+  // altura): dentro del círculo pintado. Sin las plataformas de jable flotaban contra la pared
+  // (2026-12-04).
+  'combate-gimnasio': { horizonte: 0.51, uno: [s(0.3, 0.765, 0.3), s(0.6, 0.69, 0.2)] },
+  'fv-costa': { horizonte: 0.37, uno: [s(0.27, 0.72, 0.3), s(0.7, 0.56, 0.19)] },
+  'fv-dunas': { horizonte: 0.4, uno: [s(0.27, 0.74, 0.3), s(0.7, 0.58, 0.19)] },
+  'fv-interior': { horizonte: 0.38, uno: [s(0.27, 0.74, 0.3), s(0.68, 0.58, 0.19)] },
   // La cueva: en la roca entre las pozas, no dentro del agua.
-  'fv-cueva': { horizonte: 0.38, uno: [s(0.26, 0.67, 0.26), s(0.66, 0.57, 0.18)], losas: false },
+  'fv-cueva': { horizonte: 0.38, uno: [s(0.26, 0.67, 0.26), s(0.66, 0.57, 0.18)] },
   // El gimnasio de Aire se ve casi a la altura de los ojos: el horizonte, a media altura.
-  'fv-gimnasio-aire': { horizonte: 0.52, uno: [s(0.28, 0.765, 0.3), s(0.62, 0.665, 0.19)], losas: false },
-  'gc-ciudad': { horizonte: 0.42, uno: [s(0.27, 0.76, 0.3), s(0.66, 0.64, 0.19)], losas: false },
-  'gc-isleta': { horizonte: 0.31, uno: [s(0.27, 0.75, 0.3), s(0.68, 0.57, 0.19)], losas: false },
+  'fv-gimnasio-aire': { horizonte: 0.52, uno: [s(0.28, 0.765, 0.3), s(0.62, 0.665, 0.19)] },
+  'gc-ciudad': { horizonte: 0.42, uno: [s(0.27, 0.76, 0.3), s(0.66, 0.64, 0.19)] },
+  'gc-isleta': { horizonte: 0.31, uno: [s(0.27, 0.75, 0.3), s(0.68, 0.57, 0.19)] },
   // Con plataformas pintadas: cada criatura, en la suya.
   'gc-gimnasio-electrico': {
     horizonte: 0.24,
     uno: [s(0.19, 0.765, 0.28), s(0.8, 0.51, 0.16)],
     // En el dos contra dos, las rivales en el suelo: su plataforma queda bajo tus fichas.
     dos: [s(0.15, 0.765, 0.2), s(0.3, 0.75, 0.2), s(0.5, 0.53, 0.15), s(0.64, 0.52, 0.15)],
-    losas: false,
   },
   // Guayadeque y Cumbres: la losa de delante está tan abajo que no hay sitio en ella que no tape el
   // cuadro de texto o que no se salga por la izquierda (en 16:9 o en 16:10): tu criatura, justo
@@ -65,15 +63,13 @@ export const ENCAJES: Readonly<Record<string, Encaje>> = {
     horizonte: 0.3,
     uno: [s(0.2, 0.765, 0.28), s(0.79, 0.48, 0.24)],
     dos: [s(0.16, 0.765, 0.24), s(0.34, 0.75, 0.24), s(0.5, 0.5, 0.2), s(0.64, 0.49, 0.2)],
-    losas: false,
   },
   'gc-cumbres': {
     horizonte: 0.27,
     uno: [s(0.2, 0.765, 0.26), s(0.84, 0.42, 0.17)],
     dos: [s(0.16, 0.765, 0.2), s(0.34, 0.75, 0.2), s(0.5, 0.45, 0.17), s(0.64, 0.44, 0.17)],
-    losas: false,
   },
-  'gc-pinar': { horizonte: 0.37, uno: [s(0.32, 0.76, 0.3), s(0.75, 0.535, 0.2)], losas: false },
+  'gc-pinar': { horizonte: 0.37, uno: [s(0.32, 0.76, 0.3), s(0.75, 0.535, 0.2)] },
   // El terrero de Agaete: dentro del círculo. Es el único fondo con dos contra dos (los dos líderes).
   'gc-terrero': {
     horizonte: 0.2,
@@ -81,7 +77,6 @@ export const ENCAJES: Readonly<Record<string, Encaje>> = {
     // Las rivales, a la izquierda de tus fichas, que van a la derecha (si no, las tapan).
     // En diagonal, para que la del amigo no tape a la primera rival (probador, 2026-11-29).
     dos: [s(0.18, 0.76, 0.21), s(0.36, 0.765, 0.21), s(0.52, 0.57, 0.17), s(0.66, 0.59, 0.17)],
-    losas: false,
   },
 };
 
@@ -105,14 +100,14 @@ export function sitiosDobles(uno: readonly [Sitio, Sitio]): [Sitio, Sitio, Sitio
   return [s(t.u - t.ancho * 0.35, Math.min(t.v - 0.01, 0.765), a), s(t.u + t.ancho * 0.35, Math.min(t.v + 0.02, 0.765), a), s(Math.min(r.u - r.ancho * 0.55, derecha - 0.12), r.v - 0.01, b), s(derecha, r.v + 0.005, b)];
 }
 
-/** El radio de la plataforma de referencia: la criatura, a escala 1, cabe en una de este radio. */
+/** El radio de referencia: la criatura, a escala 1, cabe en un círculo de este radio. */
 export const RADIO_LOSA = 1.15;
 
 export interface Disposicion {
   /** La cámara y adónde mira, relativos a la arena. */
   camara: [number, number, number];
   mira: [number, number, number];
-  /** Cada sitio en el suelo (y = 0) y por cuánto se escala la criatura (y su plataforma). */
+  /** Cada sitio en el suelo (y = 0) y por cuánto se escala la criatura. */
   sitios: { x: number; z: number; escala: number }[];
 }
 

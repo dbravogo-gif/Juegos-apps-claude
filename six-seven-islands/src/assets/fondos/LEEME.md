@@ -18,8 +18,9 @@ está en `src/data/islas.ts` (`fondos`). Mientras falte uno, sale el de Lanzarot
 **Cada fondo nuevo necesita su encaje** en `src/sistemas/combate/encaje.ts`: dónde está el horizonte y
 dónde pisa cada criatura en la imagen (1 contra 1 y 2 contra 2), con su ancho. Las pruebas
 (`tests/encaje.test.ts`) comprueban que pisan su sitio pintado y que ni el cuadro de texto ni las
-fichas las tapan, en 1280 × 800 y 1280 × 720. Ninguno lleva las losas de jable 3D (sobre la arena
-pintada parecían platos de plástico): una sombra suave bajo cada criatura.
+fichas las tapan, en 1280 × 800 y 1280 × 720. Ningún fondo lleva ya las losas de jable 3D (sobre el
+suelo pintado parecían platos de plástico; autor, 2026-12-04: «pierde mucho»): una sombra suave bajo
+cada criatura. El exterior de Lanzarote no necesita encaje: se pintó para la cámara de siempre.
 
 ## Faltan: los cuatro de Tenerife (`ISLA-4.md`)
 
