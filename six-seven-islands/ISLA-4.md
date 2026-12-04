@@ -226,6 +226,9 @@ toda la isla, sigue aplazado.
   Gigantes en escalones de 7 a 9, con estratos; una ola de verdad en el gimnasio del Puerto; manchas
   en la arena; sobre un risco con camino al norte, solo piedras bajas (no tapan); los entrenadores
   que no cierran el paso, del color de su oficio y la mitad sin gorro.
-- **Pendiente del informe:** el sanatorio de Abades se lee como muretes (X-01) y la plaza de
-  Tegueste está vacía de fiesta (T-04).
+- **Lo que quedaba (2026-12-04):** el sanatorio de Abades, de muros altos de cal en ruinas con
+  huecos de ventana (`%`) al fondo y a los lados, y el de delante y los tabiques derrumbados hasta la
+  rodilla (`^`), para no tapar a quien entra (X-01). La plaza de Tegueste, de fiesta: guirnaldas de
+  banderitas entre mástiles en las esquinas (`guirnaldas` de la zona) y una pareja que baila la isa
+  (T-04). Con esto, el informe está entero.
 

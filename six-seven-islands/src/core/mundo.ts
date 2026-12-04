@@ -67,6 +67,10 @@ export const LEYENDA = {
   Z: 'parada de guagua',
   '&': 'guagua',
   '-': 'cauce seco de barranco',
+  /** El sanatorio de Abades: muro alto de cal, en ruinas y sin techo (el `=` es un murete bajo). */
+  '%': 'muro en ruinas',
+  /** El mismo, derrumbado hasta la rodilla: por delante y por dentro, para no tapar a quien entra. */
+  '^': 'muro en ruinas derrumbado',
   // Gran Canaria (2026-11-22): el Roque Nublo y el mar de nubes que se ve por debajo de las cumbres.
   // Ninguno se pisa.
   I: 'roque',
@@ -237,6 +241,11 @@ export interface DefZona {
   suelo?: Partial<Record<string, string>>;
   /** El tipo del gimnasio de esta zona, si no es el de la isla (Agaete: Lucha, en Gran Canaria). */
   gimnasio?: string;
+  /**
+   * Guirnaldas de banderitas de una fiesta, colgadas de un punto a otro de la zona (de dos árboles,
+   * por ejemplo): `[x1, y1, x2, y2]`, en casillas de la zona. Solo se ven.
+   */
+  guirnaldas?: readonly (readonly [number, number, number, number])[];
 }
 
 /**
@@ -326,6 +335,11 @@ export function construirMundo(isla: DefIsla): Mundo {
     const w = z.mapa[0]?.length ?? 0;
     if (z.alturas && (z.alturas.length !== z.mapa.length || z.alturas.some((f) => f.length !== w || !/^[0-9]+$/.test(f)))) {
       throw new Error(`Zona «${z.id}»: las alturas no tienen la forma del mapa o no son dígitos`);
+    }
+    for (const [x1, y1, x2, y2] of z.guirnaldas ?? []) {
+      if ([x1, x2].some((x) => x < 0 || x >= w) || [y1, y2].some((y) => y < 0 || y >= z.mapa.length)) {
+        throw new Error(`Zona «${z.id}»: una guirnalda (${x1},${y1})-(${x2},${y2}) se sale de la zona`);
+      }
     }
     z.mapa.forEach((fila, y) => {
       if (fila.length !== w) throw new Error(`Zona «${z.id}», fila ${y}: mide ${fila.length} y debería medir ${w}`);

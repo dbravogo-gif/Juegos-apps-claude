@@ -66,6 +66,8 @@ const DETALLE: Partial<Record<Casilla, Detalle>> = {
   L: Detalle.Colada,
   Q: Detalle.Cono,
   '=': Detalle.Muro,
+  '%': Detalle.Muro,
+  '^': Detalle.Muro,
 };
 
 /** Del mar somero de la orilla al hondo: cuanto más lejos de la costa, más oscuro. */

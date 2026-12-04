@@ -3,7 +3,7 @@
 // y nubes). Cada isla elige sus estilos por zona (casas, árboles y flora) y sus colores. Lee el
 // estado de «partida» para abrir los pasos y quitar los objetos recogidos; no lo cambia.
 
-import { BoxGeometry, CylinderGeometry, InstancedMesh, Matrix4, Mesh, PlaneGeometry, Quaternion, SphereGeometry, Vector3, type BufferGeometry, type Material } from 'three/webgpu';
+import { BoxGeometry, ConeGeometry, CylinderGeometry, InstancedMesh, Matrix4, Mesh, PlaneGeometry, Quaternion, SphereGeometry, Vector3, type BufferGeometry, type Material } from 'three/webgpu';
 import { attribute } from 'three/tsl';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { TRANSITABLES, clave, deClave, edificios, type Casilla, type DefZona, type Mundo as MundoLogico } from '../../core/mundo';
@@ -22,6 +22,11 @@ import { DATOS_COMBATE_PRUEBA } from '../../data/combate-prueba';
 
 const OCULTA = new Matrix4().makeScale(0, 0, 0);
 const TROZO = 12;
+/** A qué altura cuelgan las guirnaldas de sus extremos (entre las copas) y cuánto se comban en medio. */
+const ALTO_GUIRNALDA = 1.9;
+const COMBA_GUIRNALDA = 0.45;
+/** El muro en ruinas derrumbado (`^`) es el mismo tramo, a esta parte de su altura: como un murete. */
+const RUINA_BAJA = 0.4;
 /** Trozo de lo que está lejos y disperso (volcanes de las cumbres y nubes): menos llamadas de dibujo. */
 const TROZO_GRANDE = 48;
 /** Radio de arriba del cono del volcán del kit, sobre 1 de abajo (kit.ts). */
@@ -450,6 +455,12 @@ export class Mundo implements Subsistema {
       } else if (cm.c === '=') {
         const horizontal = m.casillas.get(clave(x - 1, y))?.c === '=' || m.casillas.get(clave(x + 1, y))?.c === '=';
         this.subirTapa(k, colocarKit('muro', r, x, y, suelo, 1, horizontal ? 0 : Math.PI / 2));
+      } else if (cm.c === '%') {
+        const horizontal = m.casillas.get(clave(x - 1, y))?.c === '%' || m.casillas.get(clave(x + 1, y))?.c === '%';
+        this.subirTapa(k, colocarKit('ruina', r, x, y, suelo, 1, horizontal ? 0 : Math.PI / 2));
+      } else if (cm.c === '^') {
+        const horizontal = m.casillas.get(clave(x - 1, y))?.c === '^' || m.casillas.get(clave(x + 1, y))?.c === '^';
+        this.subirTapa(k, colocarKit('ruina', r, x, y, suelo, new Vector3(1, RUINA_BAJA, 1), horizontal ? 0 : Math.PI / 2));
       }
     }
     // Conos volcánicos dentro de las zonas (Q): cada grupo de casillas es un volcán a su medida,
@@ -536,6 +547,7 @@ export class Mundo implements Subsistema {
       if (g) this.anadir(new Mesh(g, this.materialColores));
     }
     if (m.isla.bosque) this.colocarBosque(cumbre, cercaDeZona);
+    this.colocarGuirnaldas();
     // Algunas nubes sobre el mar del norte. Solo allí: con la cámara mirando al norte, una nube
     // a 10 de altura tapa lo que hay unas 8 casillas al norte de ella (tapaban la zona inicial).
     for (let i = 0; i < 8; i++) {
@@ -543,6 +555,60 @@ export class Mundo implements Subsistema {
       colocarKit('nube', r, -12 + (r % (m.ancho + 24)), -6 - ((r >>> 9) % 10), 9 + (r % 4), 2.3 + (r % 3) * 0.4, 0, TROZO_GRANDE);
     }
     for (const g of grupos.values()) this.instanciar(this.pieza(g.nombre), this.materialColores, g.matrices);
+  }
+
+  /**
+   * Las guirnaldas de banderitas de las fiestas (la plaza de Tegueste el día de la romería; probador,
+   * 2026-12-02: «la plaza no parece de fiesta»): un cordel combado de punto a punto, colgado a la
+   * altura de las copas, con banderitas de colores, y un mástil en cada extremo (los laureles de
+   * las esquinas de la plaza son bajos: sin mástil, colgaban del aire). Todo en una malla y sin
+   * tapa: son finas.
+   */
+  private colocarGuirnaldas(): void {
+    const m = this.partida.mundo;
+    const M = new Montaje();
+    const colores = ['#D7263D', '#F4C430', '#2E86DE', '#2EAD5B', '#F7F4EC'];
+    const arriba = new Vector3(0, 1, 0);
+    const q = new Quaternion();
+    let n = 0;
+    const mastiles = new Set<number>();
+    for (const z of m.zonas.values()) {
+      for (const [x1, y1, x2, y2] of z.guirnaldas ?? []) {
+        const extremo = (x: number, y: number) => {
+          const gx = z.origen.x + x;
+          const gy = z.origen.y + y;
+          return new Vector3(gx, alturaSuelo(m.casillas.get(clave(gx, gy))?.h ?? 0) + ALTO_GUIRNALDA, gy);
+        };
+        const a = extremo(x1, y1);
+        const b = extremo(x2, y2);
+        for (const e of [a, b]) {
+          const k = clave(e.x, e.z);
+          if (mastiles.has(k)) continue;
+          mastiles.add(k);
+          const pie = e.y - ALTO_GUIRNALDA;
+          M.pon(new CylinderGeometry(0.035, 0.05, ALTO_GUIRNALDA + 0.1, 6).translate(e.x, pie + (ALTO_GUIRNALDA + 0.1) / 2, e.z), '#F2EEE4');
+          M.pon(new SphereGeometry(0.07, 8, 6).translate(e.x, e.y + 0.14, e.z), '#D7263D');
+        }
+        const largo = a.distanceTo(b);
+        const punto = (t: number) => a.clone().lerp(b, t).setY(a.y + (b.y - a.y) * t - COMBA_GUIRNALDA * 4 * t * (1 - t));
+        const tramos = Math.ceil(largo * 2);
+        for (let i = 0; i < tramos; i++) {
+          const p = punto(i / tramos);
+          const s = punto((i + 1) / tramos);
+          const d = s.clone().sub(p);
+          const g = new CylinderGeometry(0.012, 0.012, d.length(), 3);
+          g.applyQuaternion(q.setFromUnitVectors(arriba, d.normalize()));
+          M.pon(g.translate((p.x + s.x) / 2, (p.y + s.y) / 2, (p.z + s.z) / 2), '#EDE6D6');
+        }
+        const banderas = Math.floor(largo / 0.32);
+        for (let i = 1; i < banderas; i++) {
+          const p = punto(i / banderas);
+          M.pon(new ConeGeometry(0.08, 0.18, 3).rotateX(Math.PI).translate(p.x, p.y - 0.09, p.z), colores[(i + n) % colores.length]!);
+        }
+        n++;
+      }
+    }
+    if (n) this.anadir(new Mesh(M.fusionar(), this.materialColores));
   }
 
   /**

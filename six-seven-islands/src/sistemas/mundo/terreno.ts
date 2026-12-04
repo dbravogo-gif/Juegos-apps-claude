@@ -160,6 +160,8 @@ const COLOR_ARRIBA: Partial<Record<Casilla, string>> = {
   Y: COLORES.hierbaMenta,
   b: COLORES.hierbaMenta,
   '=': COLORES.muro,
+  '%': '#B8AE9C',
+  '^': '#B8AE9C',
   d: COLORES.arenaCaramelo,
   X: COLORES.arenaCaramelo,
   P: COLORES.maderaTostada,
