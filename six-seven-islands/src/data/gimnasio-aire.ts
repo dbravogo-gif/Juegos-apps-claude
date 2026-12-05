@@ -32,6 +32,17 @@ for (let x = 10; x <= 13; x++) corrientes[`${x},10`] = { dir: 'o', alterna: 'e',
 // La salida del rincón de la líder, hacia la nave.
 corrientes['9,11'] = { dir: 's' };
 
+/**
+ * El color de cada molino (probador, 2026-12-05: los dos T solo se reconocían por un punto en el
+ * eje). Sus aspas y su peana van de ese color, y el suelo de las corrientes que gobierna, de ese color
+ * en claro: se ve sin probar qué cambia cada uno.
+ */
+export const MOLINOS: Readonly<Record<string, { color: string; claro: string; molino: string; corrientes: string }>> = {
+  'aire-a': { color: '#2F6BC4', claro: '#B7CDEE', molino: 'azul', corrientes: 'azules' },
+  'aire-b': { color: '#3C8F4A', claro: '#BCDDBF', molino: 'verde', corrientes: 'verdes' },
+  'aire-t': { color: '#C9472E', claro: '#F0C2B4', molino: 'rojo', corrientes: 'rojas' },
+};
+
 export const GIMNASIO_AIRE: DefInterior = {
   id: 'gimnasio-aire',
   nombre: 'Gimnasio de Aire',

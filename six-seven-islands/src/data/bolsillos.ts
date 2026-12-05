@@ -19,7 +19,7 @@ export const BOLSILLOS: readonly DefBolsillo[] = [
   { id: 'botiquin', nombre: 'Botiquín', vacio: 'No llevas nada para curar. En la tienda hay pociones.' },
   { id: 'cubos', nombre: 'Cubos', vacio: 'No te quedan cubos. En la tienda los venden.' },
   { id: 'clave', nombre: 'Objetos clave', vacio: 'Aún no llevas ningún objeto clave.' },
-  { id: 'tecnicas', nombre: 'Técnicas', vacio: 'Aún no tienes ningún disco. Los venden en el centro comercial de Santa Cruz.' },
+  { id: 'tecnicas', nombre: 'Técnicas', vacio: 'Aún no tienes ningún disco de técnica.' },
 ];
 
 /** En qué bolsillo va un objeto. */

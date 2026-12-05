@@ -32,6 +32,8 @@ export interface Efecto {
   guagua?: string;
   /** Un objeto que se recibe (uno). El diálogo dice cuál. */
   objeto?: string;
+  /** Girar las aspas de ese molino, o devolverlas a su sitio: activa o desactiva `aspas:<id>`. */
+  aspas?: string;
 }
 
 export interface Dialogo {

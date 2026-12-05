@@ -496,6 +496,15 @@ export function aspasEn(m: Mundo, k: number): string | undefined {
   return z.aspas?.[`${x - z.origen.x},${y - z.origen.y}`];
 }
 
+/** El molino que gobierna la corriente de la casilla `k`, si la gobierna alguno. */
+export function aspasDeCorriente(m: Mundo, k: number): string | undefined {
+  const cm = m.casillas.get(k);
+  const z = cm?.c === 'W' ? m.zonas.get(cm.zona) : undefined;
+  if (!z) return undefined;
+  const [x, y] = deClave(k);
+  return z.corrientes?.[`${x - z.origen.x},${y - z.origen.y}`]?.aspas;
+}
+
 /** El id de la palanca de la casilla `k`, si la hay. */
 export function palancaEn(m: Mundo, k: number): string | undefined {
   const cm = m.casillas.get(k);

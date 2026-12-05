@@ -85,6 +85,10 @@ nombre viene de ahí, y es la meca del kitesurf.
   - examinar: con T como estaba, la cinta te lanza contra el tercer aprendiz, al pie del pasillo.
   - Lo mínimo, sabiendo la solución: 62 pulsaciones y cuatro giros (antes, 49 y dos). Caer en la
     trampa cuesta 14 más. Los muros de dentro son bajos para que se lean las flechas.
+  - Tras el probador (2026-12-05): cada molino tiene un color (A azul, B verde, los dos T rojos) y
+    el suelo de las corrientes que gobierna lleva ese color en claro. Girar pregunta «¿Las giras?»
+    (empieza en «No») y dice qué corrientes cambian: machacar A ya no las devuelve a su sitio sin
+    querer. El bloque del centro es un arriate de tuneras. Las pistas enseñan los colores.
 - **Tres o cuatro aprendices** colocados en las corrientes: si te empuja contra uno, te ve.
 - **Ceremonia de la pintadera**, como en Lanzarote. La historia no lo cierra.
 

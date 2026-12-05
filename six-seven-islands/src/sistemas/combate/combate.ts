@@ -1341,7 +1341,7 @@ export class Combate implements Subsistema {
               this.formato === 2
                 ? `¡Habéis vencido a los dos líderes! Te dan ${premio} de dinero.`
                 : this.entrenador
-                  ? `¡Has vencido al entrenador! Te da ${premio} de dinero.`
+                  ? `¡Has ganado el combate! Recibes ${premio} de dinero.`
                   : '¡Has ganado!',
             derrota:
               perdidaPorDerrota(this.partida.dinero) > 0
