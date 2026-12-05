@@ -15,5 +15,13 @@ export function perdidaPorDerrota(dinero: number): number {
  * objetos clave no se venden nunca: el Repartidor de experiencia salía gratis (probador, 2026-12-04).
  */
 export function enVenta(objetos: Readonly<Record<string, Objeto>>, isla: number): Objeto[] {
-  return Object.values(objetos).filter((o) => o.precio !== undefined && o.tipo !== 'clave' && (o.desdeIsla ?? 1) <= isla);
+  return Object.values(objetos).filter((o) => o.precio !== undefined && o.tipo !== 'clave' && o.tipo !== 'tecnica' && (o.desdeIsla ?? 1) <= isla);
+}
+
+/**
+ * Lo que vende el mostrador de técnicas del centro comercial (D4, 2026-12-05): los discos con precio,
+ * los que ya tienes también (salen como «ya lo tienes»: no se gastan).
+ */
+export function enVentaEspecial(objetos: Readonly<Record<string, Objeto>>): Objeto[] {
+  return Object.values(objetos).filter((o) => o.precio !== undefined && o.tipo === 'tecnica');
 }

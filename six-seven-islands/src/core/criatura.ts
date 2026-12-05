@@ -66,15 +66,32 @@ export function objetoUtil(c: Criatura, objetoId: string, datos: DatosJuego): bo
       return c.vida === 0;
     case 'nivel':
       return c.nivel < 100;
+    case 'tecnica':
+      return puedeAprenderTecnica(c, objetoId, datos) === 'puede';
     default:
       return false;
   }
+}
+
+/**
+ * Si una criatura puede aprender lo que enseña un disco de técnica: «puede», «ya-sabe» (lo tiene entre
+ * sus cuatro) o «no-puede» (ninguno de sus tipos está entre los del disco). Debilitada también puede.
+ */
+export function puedeAprenderTecnica(c: Criatura, objetoId: string, datos: DatosJuego): 'puede' | 'ya-sabe' | 'no-puede' {
+  const o = datos.objetos[objetoId];
+  if (o?.tipo !== 'tecnica') return 'no-puede';
+  if (c.movimientos.some((m) => m.id === o.movimiento)) return 'ya-sabe';
+  const tipos = datos.especies[c.especie].tipos;
+  return o.tipos === 'todos' || tipos.some((t) => o.tipos.includes(t)) ? 'puede' : 'no-puede';
 }
 
 /** Aplica un objeto de curación, remedio, revivir o nivel. Devuelve una copia; falla si no sirve. */
 export function usarObjeto(c: Criatura, objetoId: string, datos: DatosJuego): Criatura {
   if (!objetoUtil(c, objetoId, datos)) throw new Error(`${objetoId} no sirve ahora sobre ${c.uid}`);
   const o = datos.objetos[objetoId];
+  // El disco no se aplica así: enseña con repartirMovimientos o, si ya sabe cuatro, con
+  // aprenderMovimiento en el hueco que elija el jugador (src/core/progreso.ts).
+  if (o.tipo === 'tecnica') throw new Error('Un disco de técnica se enseña con aprenderMovimiento');
   const r = structuredClone(c);
   const max = vidaMaxima(c, datos);
   if (o.tipo === 'curar') r.vida = o.cantidad === 'toda' ? max : Math.min(max, r.vida + o.cantidad);

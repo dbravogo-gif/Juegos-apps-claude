@@ -9,6 +9,7 @@ import { ESPECIES_TRANSFORMABLES, MODELO_TRANSFORMABLE } from './transformables'
 import { TEMPERAMENTOS } from './temperamentos';
 import { TABLA_TIPOS } from './tipos';
 import { ATAQUES } from './ataques';
+import { objetosDisco } from './tecnicas';
 import { APRENDE_INICIALES_DESPUES, APRENDE_INICIALES_FINAL } from './aprendizaje-iniciales';
 
 const base = (vida: number, fuerza: number, escudo: number, magia: number, resMagica: number, celeridad: number): Estadisticas => ({
@@ -119,11 +120,13 @@ const conFormas = especies.flatMap((e) => {
   return formasDeInicial({ ...e, aprende: [...e.aprende, ...despues] }, tipo);
 });
 
+// La lista nueva (PLAN-ATAQUES.md) y, encima, los de hoy con sus números, que mandan hasta el
+// equilibrio (paso 5).
+const MOVIMIENTOS: Record<string, Movimiento> = Object.fromEntries([...ATAQUES, ...movimientos].map((m) => [m.id, m]));
+
 export const DATOS_COMBATE_PRUEBA: DatosJuego = {
   especies: Object.fromEntries([...conFormas, ...ESPECIES_CRIATURAS, ...ESPECIES_TRANSFORMABLES].map((e) => [e.id, e])),
-  // La lista nueva (PLAN-ATAQUES.md) y, encima, los de hoy con sus números, que mandan hasta el
-  // equilibrio (paso 5).
-  movimientos: Object.fromEntries([...ATAQUES, ...movimientos].map((m) => [m.id, m])),
+  movimientos: MOVIMIENTOS,
   temperamentos: TEMPERAMENTOS,
   tipos: TABLA_TIPOS,
   // Pocos y flojos al principio (autor, 2026-11-11).
@@ -142,6 +145,8 @@ export const DATOS_COMBATE_PRUEBA: DatosJuego = {
     // Colirio, más barato: la ceguera se quita también cambiando de criatura.
     tila: { id: 'tila', nombre: 'Tila', descripcion: 'Calma a una criatura en cólera.', tipo: 'remedio', estados: ['colera'], precio: 200 },
     colirio: { id: 'colirio', nombre: 'Colirio', descripcion: 'Quita la ceguera en combate.', tipo: 'remedio', estados: [], ceguera: true, precio: 150 },
+    // Los discos de técnicas (D4): solo en el centro comercial de Santa Cruz.
+    ...objetosDisco(MOVIMIENTOS),
   },
 };
 

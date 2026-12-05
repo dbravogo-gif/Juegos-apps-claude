@@ -414,6 +414,7 @@ export function validarAccion(e: EstadoCombate, ref: Ref, a: Accion, datos: Dato
         return;
       }
       if (o.tipo === 'clave') throw new Error('Los objetos clave no se usan en combate');
+      if (o.tipo === 'tecnica') throw new Error('Los discos de técnica no se usan en combate');
       const objetivo = lado.equipo[a.objetivo ?? -1];
       if (!objetivo || !objetoUtilEnCombate(e, ref.lado, a.objetivo ?? -1, a.objeto, datos)) throw new Error(`${a.objeto} no sirve sobre esa criatura`);
       return;

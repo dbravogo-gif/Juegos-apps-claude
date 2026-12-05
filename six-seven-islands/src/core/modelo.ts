@@ -148,6 +148,12 @@ export type Objeto = ObjetoBase &
     | { tipo: 'clave' }
     /** Sube un nivel (el almendrado, del modo desarrollador). */
     | { tipo: 'nivel' }
+    /**
+     * Un disco de técnica (MT; D4, 2026-12-05): enseña `movimiento` a una criatura con alguno de
+     * esos tipos (`todos`, a cualquiera). No se gasta: se compra una vez y vale para siempre. Solo
+     * se vende en la tienda especial (`enVentaEspecial`).
+     */
+    | { tipo: 'tecnica'; movimiento: string; tipos: readonly string[] | 'todos' }
   );
 
 export interface DatosJuego {
