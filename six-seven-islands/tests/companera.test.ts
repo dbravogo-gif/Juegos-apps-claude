@@ -1,6 +1,8 @@
 // La compañera va una casilla detrás del jugador, por su mismo camino (src/sistemas/companera).
 
 import { describe, expect, it } from 'vitest';
+import { GUION_ISLA1 } from '../src/data/guion-isla1';
+import { escalaAparicion, poseGesto } from '../src/sistemas/companera/gestos';
 import { Rastro } from '../src/sistemas/companera/rastro';
 
 describe('rastro de la compañera', () => {
@@ -35,5 +37,45 @@ describe('rastro de la compañera', () => {
     const r = new Rastro();
     r.reiniciar({ x: 0, y: 0, z: 1 }, { x: 0, y: 0, z: 0.8 });
     expect(r.atras({ x: 0, y: 0, z: 0.8 }, 1)).toEqual({ x: 0, y: 0, z: 1 });
+  });
+});
+
+// Los gestos al recibirla (D8): se leen como recelo y como cariño, y el guion los pone donde toca.
+describe('gestos de la compañera', () => {
+  it('recelo: se acerca a olfatear, recula más lejos de lo que estaba y se queda mirando a otro lado', () => {
+    const olfatea = poseGesto('recelo', 0.9);
+    const final = poseGesto('recelo', 3);
+    expect(olfatea.lado).toBeLessThan(0.7);
+    expect(olfatea.cabeceo).toBeGreaterThan(0.1);
+    expect(final.lado).toBeGreaterThan(poseGesto('recelo', 0).lado);
+    expect(final.aparta).toBeGreaterThan(0.8);
+    expect(final.cabeceo).toBeCloseTo(0, 5);
+    // La última pose se mantiene mientras sigue el diálogo.
+    expect(poseGesto('recelo', 9)).toEqual(final);
+  });
+
+  it('cariño: se arrima más que al olfatear y sigue frotándose (no se queda quieta)', () => {
+    const a = poseGesto('carino', 3);
+    const b = poseGesto('carino', 3.5);
+    expect(a.lado).toBeLessThan(poseGesto('recelo', 0.9).lado);
+    expect(a.aparta).not.toBeCloseTo(b.aparta, 2);
+    expect(Math.max(...[0.7, 0.75, 0.8, 0.9].map((t) => poseGesto('carino', t).salto))).toBeGreaterThan(0.1);
+  });
+
+  it('aparece de 0 a 1 con un rebote que se pasa un poco', () => {
+    expect(escalaAparicion(0)).toBeCloseTo(0, 5);
+    expect(Math.max(...[0.25, 0.3, 0.35].map(escalaAparicion))).toBeGreaterThan(1);
+    expect(escalaAparicion(0.45)).toBe(1);
+    expect(escalaAparicion(Infinity)).toBe(1);
+  });
+
+  it('el guion: la cría recela al elegirla (antes de que la doctora lo note) y se acurruca con el anciano', () => {
+    const elegir = GUION_ISLA1['estatua-roca']![0]!.dialogo.tras!;
+    const recela = elegir.findIndex((l) => l.gesto === 'recelo');
+    expect(recela).toBeGreaterThan(0);
+    expect(elegir[recela + 1]!.texto).toMatch(/no se fía/);
+    const consejos = GUION_ISLA1.anciano!.filter((v) => v.dialogo.efecto?.condicion === 'anciano');
+    expect(consejos.length).toBeGreaterThanOrEqual(5);
+    for (const v of consejos) expect(v.dialogo.lineas.at(-1)!.gesto).toBe('carino');
   });
 });

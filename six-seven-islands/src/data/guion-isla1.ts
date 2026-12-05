@@ -48,7 +48,9 @@ function estatua(tipo: string): Guion[string] {
     efecto: { condicion: 'inicial-elegida', inicial: tipo },
     tras: [
       { quien: DOCTORA, texto: '¡Buena elección! Su descendiente es todavía una cría, pero tiene el mismo carácter.' },
-      { quien: DOCTORA, texto: 'Vaya… no parece hacerte mucho caso. Al principio les pasa a todas. El anciano del pueblo te ayudará.' },
+      // D8 (2026-12-05): la cría olfatea tu mano y recula; se acurruca después, con el anciano.
+      { texto: 'Le tiendes la mano. La cría la olfatea con cuidado… y da un respingo hacia atrás.', gesto: 'recelo' },
+      { quien: DOCTORA, texto: 'Vaya… todavía no se fía de ti. Al principio les pasa a todas. El anciano del pueblo te ayudará.' },
       { texto: 'Ya puedes salir de Playa Blanca.' },
     ],
   };
@@ -71,7 +73,7 @@ function anciano(tipo: string | undefined): Dialogo {
       { quien: 'Anciano', texto: tipo ? ABUELA[tipo] : 'Las cinco leyendas eran orgullosas. Ninguna obedecía a quien no la conocía.' },
       { quien: 'Anciano', texto: 'Háblale de lo que te importa. Verás como poco a poco te escucha.' },
       { quien: 'Anciano', texto: 'Yo defendí a tu pueblo cuando era joven. Hubo otros elegidos antes que tú… y uno sigue vivo.' },
-      { texto: 'Tu compañera te mira de otra manera. Ahora sí te hace caso.' },
+      { texto: 'Tu compañera se te acerca despacio y se acurruca contra tus piernas. Ahora sí te hace caso.', gesto: 'carino' },
     ],
     efecto: { condicion: 'anciano' },
   };

@@ -23,8 +23,8 @@ discos 3D y el gimnasio de Aire rehecho con aspas trampa (D5; 2026-12-04).
 
 ## Siguiente
 
-1. D8, la escena de recibir la inicial (las miniaturas, hechas), y D4 (MT). La dificultad (D3)
-   la decide el autor con los números nuevos de `EQUILIBRIO.md`.
+1. D4: las MT y su tienda especial en Santa Cruz (D5 y D8, hechas). La dificultad (D3) la
+   decide el autor con los números nuevos de `EQUILIBRIO.md`.
 2. Criaturas: reglas en `CRIATURAS.md`, plan de las 203 en `PLAN-CRIATURAS.md`, al juego con
    `herramientas/criaturas/juego.py`. Las Eléctricas, cuando el autor las haga en Meshy.
 3. Música grabada lista: falta que el autor suba las pistas (`src/assets/musica/LEEME.md`).

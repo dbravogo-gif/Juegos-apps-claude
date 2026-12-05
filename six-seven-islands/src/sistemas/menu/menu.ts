@@ -177,6 +177,9 @@ const NOMBRE_EFECTO: Record<NombreEfecto, string | null> = {
   campana: null,
   transformar: 'Transformarse',
   engranajes: null,
+  cria: 'Recibir la inicial',
+  criaRecela: 'La cría recula',
+  criaCarino: 'La cría se acurruca',
 };
 
 interface Opcion {

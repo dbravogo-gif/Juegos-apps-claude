@@ -121,6 +121,11 @@ export const EFECTOS = {
   // La transformación (autor, 2026-11-30): un zumbido de motor que sube y engranajes que chascan.
   transformar: { onda: 'square', desde: 220, hasta: 880, duracion: 1.25, volumen: 0.05, ataque: 0.15, con: 'engranajes' },
   engranajes: { onda: 'ruido', desde: 3000, hasta: 1800, duracion: 0.03, volumen: 0.1, filtro: 'bandpass', q: 5, granos: 18, separacion: 0.065 },
+  // La inicial al recibirla (D8, 2026-12-05): aparece con un gorjeo; recula con dos notas que bajan,
+  // y al acurrucarse, un trino alegre.
+  cria: { onda: 'triangle', desde: 1047, hasta: 1047, duracion: 0.07, volumen: 0.12, notas: [0, 7, 12], con: 'brillo' },
+  criaRecela: { onda: 'triangle', desde: 880, hasta: 880, duracion: 0.09, volumen: 0.12, notas: [0, -4] },
+  criaCarino: { onda: 'triangle', desde: 988, hasta: 988, duracion: 0.07, volumen: 0.12, notas: [0, 4, 7, 4, 7, 12] },
   // Piezas que solo suenan debajo de otras.
   redoble: { onda: 'ruido', desde: 1000, hasta: 400, duracion: 0.07, volumen: 0.12, filtro: 'bandpass', q: 1.2, granos: 6, separacion: 0.055 },
   llamadaLeyenda: { onda: 'square', desde: 440, hasta: 440, duracion: 0.12, volumen: 0.1, notas: [0, 7, 12, 15, 19, 24], retraso: 0.45 },
