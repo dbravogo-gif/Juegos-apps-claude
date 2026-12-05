@@ -367,7 +367,8 @@ Todo en el núcleo (`core/mundo.ts` y `core/explorar.ts`), igual en zonas e inte
 - **Corrientes de viento** (`W`, `corrientes`): al acabar un paso sobre una, el jugador queda
   empujado en su dirección (`empuje`) hasta que la casilla siguiente no se pueda pisar. Con
   `alterna` y `aspas`, la dirección cambia mientras se cumple `aspas:<id>`.
-- **Aspas de molino** (`H`, `aspas`): no se pisan; usarlas pone o quita `aspas:<id>`.
+- **Aspas de molino** (`H`, `aspas`): no se pisan; usarlas pone o quita `aspas:<id>`. Varias
+  corrientes y varios molinos pueden compartir id (las aspas T del gimnasio de Aire).
 - **Salas a oscuras** (`oscura` del interior; el gimnasio Eléctrico): solo se dibujan así. El
   subsistema «oscuridad» pone una capa negra bajo la interfaz, con un círculo de luz en el jugador
   y relámpagos cada pocos segundos (`ENTRE_RAYOS`). Sus muros bajos de chapa son `=`.

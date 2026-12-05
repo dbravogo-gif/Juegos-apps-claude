@@ -49,12 +49,12 @@ export const ENTRENADORES_ISLA2: Readonly<Record<string, DefEntrenador>> = {
     tras: 'El gimnasio está en Morro Jable. Allí el viento sí que manda.',
   },
   'corredor-sotavento': { equipo: [{ especie: 'c013-1', nivel: 17 }], premio: 460, tras: 'Contra el viento corro más despacio. Contra ti, también he perdido.' },
-  'aprendiz-aire-1': { equipo: [{ especie: 'c044-1', nivel: 17 }], premio: 480, tras: 'La corriente del centro solo sube hacia la líder si alguien gira las aspas de arriba a la derecha.' },
-  'aprendiz-aire-2': { equipo: [{ especie: 'c035-1', nivel: 18 }], premio: 500, tras: 'Gira esas aspas de ahí y la corriente del centro te subirá hasta la líder.' },
+  'aprendiz-aire-1': { equipo: [{ especie: 'c044-1', nivel: 17 }], premio: 480, tras: 'Las aspas mueven el viento desde lejos. Gíralas y mira bien qué flechas cambian, que no siempre es una sola.' },
+  'aprendiz-aire-2': { equipo: [{ especie: 'c035-1', nivel: 18 }], premio: 500, tras: 'Aquí arriba hay aspas que te abren paso… y luego te la lían abajo. Antes de dejarte caer, mira hacia dónde sopla todo.' },
   'aprendiz-aire-3': {
     equipo: [{ especie: 'c032-1', nivel: 17 }, { especie: 'c044-1', nivel: 18 }],
     premio: 520,
-    tras: 'Si el pasillo te devuelve, es que las aspas de arriba siguen sin girar.',
+    tras: 'Este pasillo solo sube hasta la líder cuando su molino está girado. ¿Sabes ya cuál es?',
   },
   'lider-aire': {
     // Tres líneas de Aire; Azurvan, al 22, el nivel al que evoluciona Ravich.

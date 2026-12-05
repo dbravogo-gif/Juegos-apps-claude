@@ -259,6 +259,8 @@ export function geometriaSala(sala: Mundo, id: string): BufferGeometry {
   const electrico = id === 'gimnasio-electrico';
   // El terrero de Agaete (gimnasio-lucha.ts): arena en dos tonos, y gradas de madera.
   const terrero = id === 'gimnasio-lucha';
+  // La nave de molino de Morro Jable (gimnasio-aire.ts): sus muros bajos, pretiles encalados.
+  const molino = id === 'gimnasio-aire';
   // Las casas cueva de Gran Canaria: excavadas en la roca y encaladas por dentro, sin ventanas
   // (solo la puerta da a la calle) y con suelo de barro. Antes eran una casa más, con ventanas
   // (probador, 2026-11-23).
@@ -359,6 +361,10 @@ export function geometriaSala(sala: Mundo, id: string): BufferGeometry {
         // La grada del terrero: un banco de madera, más bajo.
         M.caja(1, 0.42, 1, x, SUELO, y, COLORES.maderaTostada, 0.94 + (n % 3) * 0.04);
         M.caja(1, 0.05, 1, x, SUELO + 0.42, y, COLORES.balcon);
+      } else if (molino) {
+        // Pretil encalado, más bajo que la chapa: deja leer las flechas de detrás.
+        M.caja(1, 0.45, 1, x, SUELO, y, COLORES.cal, 0.94 + (n % 3) * 0.04);
+        M.caja(1, 0.04, 1, x, SUELO + 0.45, y, '#E2D8C6');
       } else {
         M.caja(1, 0.6, 1, x, SUELO, y, '#59606A', 0.94 + (n % 3) * 0.04);
         M.caja(1, 0.05, 1, x, SUELO + 0.6, y, '#E8B90E');
@@ -473,12 +479,11 @@ export class Salas implements Subsistema {
     const lava = new MeshBasicNodeMaterial({ color: COLORES.lava });
     const agua = new MeshBasicNodeMaterial({ color: '#2E7F9A' });
     const viento = new MeshBasicNodeMaterial({ color: '#5BB8DE' });
-    const piedraClara = new MaterialDiorama({ color: COLORES.cal, bordes: [-0.1, 0.4], especular: 0.05, rebote: 0.12 });
     const piedraCompuerta = new MaterialDiorama({ color: COLORES.canteria, bordes: [-0.1, 0.4], especular: 0.05, rebote: 0.12 });
     // En el gimnasio de Agua, la pasarela cerrada es una barrera de madera con un aspa azul.
     const maderaCompuerta = new MaterialDiorama({ color: COLORES.maderaTostada, bordes: [-0.1, 0.4], especular: 0.05, rebote: 0.12 });
     const aspaAgua = new MeshBasicNodeMaterial({ color: '#1F6FA6' });
-    this.materialesExtra.push(piedra, lava, agua, viento, piedraClara, piedraCompuerta, maderaCompuerta, aspaAgua);
+    this.materialesExtra.push(piedra, lava, agua, viento, piedraCompuerta, maderaCompuerta, aspaAgua);
     this.lavaMaterial = lava;
     this.piedraMaterial = piedra;
     const cargas: Promise<void>[] = [];
@@ -556,7 +561,9 @@ export class Salas implements Subsistema {
           const ejeG = new SphereGeometry(0.08, 8, 6);
           const aspas = new Group();
           for (let i = 0; i < 4; i++) {
-            const p = new Mesh(pala, piedraClara);
+            // Palas de madera, como las de los molinos de Fuerteventura: las de cal no se veían contra
+            // la pared del fondo (2026-12-04).
+            const p = new Mesh(pala, maderaCompuerta);
             p.rotation.z = (i * Math.PI) / 2;
             aspas.add(p);
           }

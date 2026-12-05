@@ -141,7 +141,7 @@ Dos ramas desde Santa Cruz, una detrás de otra. El detalle está en `ISLA-4.md`
   - Tiendas de Lanzarote: cubos blancos y pociones, poco más (Arrecife no tiene tienda: se le pone).
   - Gran Canaria: además, cubos verdes y algún cubo especial (por ejemplo, para capturar Bichos).
 - **D5, el gimnasio de Aire:** opción A, aspas trampa y una corriente que te lanza contra un
-  aprendiz.
+  aprendiz. **Hecho** (2026-12-04; `ISLA-2.md`).
 - **D6, los nombres:** opción A, Playa Blanca y Arrecife. **Hecho.**
 - **D7, los tamaños:** un tamaño mínimo para todo, para que se vea bien: la compañera y las
   criaturas pequeñas.

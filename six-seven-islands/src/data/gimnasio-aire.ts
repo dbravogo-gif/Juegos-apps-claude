@@ -1,48 +1,68 @@
-// El gimnasio de Aire de Fuerteventura, en Morro Jable (fase 3; 2026-11-13), hecho a mano: una nave
-// de molino con corrientes de viento en el suelo (`W`) que empujan hasta chocar, y dos aspas de
-// molino (`H`) que, al girarlas, cambian hacia dónde sopla una corriente.
-// - El pasillo de la líder (x 8) sopla hacia abajo: hay que girar las aspas A para que suba.
-// - Las aspas A están en la sala de arriba a la derecha; se llega por la columna de la derecha
-//   (x 15), que sopla hacia abajo hasta girar las aspas B, en la esquina de arriba a la izquierda.
-// - Bajadas de un solo sentido (x 9 y x 11) para no quedarse atrapado arriba.
-// Comprobado con tests/gimnasio-aire.test.ts: tiene solución, hace falta girar las dos aspas y no
-// hay ningún sitio del que no se pueda volver a la puerta. La historia no lo cierra (autor).
+// El gimnasio de Aire de Fuerteventura, en Morro Jable (fase 3; 2026-11-13; rehecho el 2026-12-04,
+// D5: se resolvía en un minuto y sin decidir nada). Una nave de molino con corrientes de viento en
+// el suelo (`W`), que te llevan mientras las pisas, y molinos (`H`) que, al girarlos, cambian hacia
+// dónde sopla cada corriente que gobiernan. Va por tiempos:
+// - Presentar: la columna de la derecha (x 17) baja y te echa. Sus aspas, B, están en la galería
+//   de la izquierda, tras el primer aprendiz: se giran y se ve la columna cambiar.
+// - Desarrollar: la columna sube y te deja delante del segundo aprendiz.
+// - Giro: arriba, una racha (x 14) te echa de la sala de las aspas A, las del pasillo de la líder.
+//   Solo se cruza girando las aspas T… que también cambian la cinta de abajo (y 10): con T girada,
+//   al bajar te echa al este, lejos de la líder. Hay que volver a girar T (su segundo molino, junto
+//   a A) antes de dejarse caer.
+// - Examinar: con T como estaba, la cinta te lanza contra el tercer aprendiz, al pie del pasillo.
+// Bajadas de un solo sentido (x 10 y la salida del rincón, 9,11) para no quedarse atrapado.
+// Los muros de dentro son bajos (`=`), salvo el del pasillo: los altos tapaban la cinta y la fila de
+// arriba de la sala de A, justo lo que hay que leer para no caer en la trampa.
+// Comprobado con tests/gimnasio-aire.test.ts: tiene solución, hacen falta las tres aspas, la trampa
+// tiene vuelta, nadie se queda atrapado y los aprendices no se esquivan.
 
 import type { Corriente, DefInterior } from '../core/mundo';
 
 const corrientes: Record<string, Corriente> = {};
-for (let y = 2; y <= 7; y++) corrientes[`8,${y}`] = { dir: 's', alterna: 'n', aspas: 'aire-a' };
-for (let y = 2; y <= 7; y++) corrientes[`9,${y}`] = { dir: 's' };
-for (let y = 5; y <= 7; y++) corrientes[`11,${y}`] = { dir: 's' };
-for (let y = 5; y <= 9; y++) corrientes[`15,${y}`] = { dir: 's', alterna: 'n', aspas: 'aire-b' };
+// El pasillo de la líder: baja; con las aspas A, sube hasta ella.
+for (let y = 2; y <= 9; y++) corrientes[`9,${y}`] = { dir: 's', alterna: 'n', aspas: 'aire-a' };
+// La bajada, desde la líder y desde la sala de las aspas A: siempre hacia abajo.
+for (let y = 2; y <= 9; y++) corrientes[`10,${y}`] = { dir: 's' };
+// La racha de arriba: te echa de la sala de A (al este); con las aspas T, te mete en ella.
+for (let y = 2; y <= 4; y++) corrientes[`14,${y}`] = { dir: 'e', alterna: 'o', aspas: 'aire-t' };
+// La columna de la derecha: baja; con las aspas B, sube.
+for (let y = 5; y <= 11; y++) corrientes[`17,${y}`] = { dir: 's', alterna: 'n', aspas: 'aire-b' };
+// La cinta de abajo: lleva al pie del pasillo de la líder; con las aspas T, te echa al este.
+for (let x = 10; x <= 13; x++) corrientes[`${x},10`] = { dir: 'o', alterna: 'e', aspas: 'aire-t' };
+// La salida del rincón de la líder, hacia la nave.
+corrientes['9,11'] = { dir: 's' };
 
 export const GIMNASIO_AIRE: DefInterior = {
   id: 'gimnasio-aire',
   nombre: 'Gimnasio de Aire',
   mapa: [
-    '|||||||||||||||||',
-    '|#######m#######|',
-    '|Hmmmmm#WW#mmmmm|',
-    '|mmmmmm#WW#mmmmH|',
-    '|mmmmmm#WW#mmmmm|',
-    '|mmmmmm#WW#W###W|',
-    '|mmmmmm#WW#W###W|',
-    '|mmmmmm#WW#W###W|',
-    '|mmmmmmmmmmmmm#W|',
-    '|mmmmmmmmmmmmm#W|',
-    '|mmmmmmmmmmmmmmm|',
-    '|mmmmmmmmmmmmmmm|',
-    '|mmmmmmmmmmmmmmm|',
-    '||||||||d||||||||',
+    '|||||||||||||||||||',
+    '|###H####m#H#H#H##|',
+    '|mmmmmmm#WWmmmWmmm|',
+    '|mmmmmmm#WWmmmWmmm|',
+    '|mmmmmmm#WWmmmWmmm|',
+    '|mmmmmmm#WW======W|',
+    '|mmmmmmm#WW======W|',
+    '|mmmmmmm#WW======W|',
+    '|mmmmmmm#WW======W|',
+    '|mmmmmmm#WW======W|',
+    '|=m====mmmWWWWm==W|',
+    '|mmmmmm==W====mmmW|',
+    '|mmmmmmmmmmmmmmmmm|',
+    '|mmmmmmmmmmmmmmmmm|',
+    '|mmmmmmmmmmmmmmmmm|',
+    '|||||||||d|||||||||',
   ],
-  entrada: { x: 8, y: 12 },
+  entrada: { x: 9, y: 14 },
   personajes: [
-    { id: 'vigilante-aire', x: 10, y: 12, mira: 'o' },
-    { id: 'aprendiz-aire-1', x: 12, y: 10, mira: 'e', entrenador: { vision: 3, obligatorio: true }, frase: '¿Quieres subir por la columna del viento? No basta con vencerme: alguien tiene que girar las aspas.' },
-    { id: 'aprendiz-aire-2', x: 13, y: 2, mira: 's', entrenador: { vision: 2, obligatorio: true }, frase: '¡Has llegado volando! Pues ahora toca aterrizar… contra mis criaturas.' },
-    { id: 'aprendiz-aire-3', x: 5, y: 8, mira: 'e', entrenador: { vision: 3, obligatorio: true }, frase: 'El pasillo de la líder sopla hacia abajo. A no ser que alguien gire las aspas…' },
-    { id: 'lider-aire', x: 8, y: 1, mira: 's' },
+    { id: 'vigilante-aire', x: 10, y: 14, mira: 'o' },
+    { id: 'aprendiz-aire-1', x: 2, y: 5, mira: 's', entrenador: { vision: 4, obligatorio: true }, frase: '¿Vienes a por las aspas? Antes tendrás que aguantar el viento de mis criaturas.' },
+    { id: 'aprendiz-aire-2', x: 17, y: 2, mira: 's', entrenador: { vision: 2, obligatorio: true }, frase: '¡Has llegado volando! Pues ahora toca aterrizar… contra mis criaturas.' },
+    { id: 'aprendiz-aire-3', x: 7, y: 10, mira: 'e', entrenador: { vision: 2, obligatorio: true }, frase: '¡El viento te ha traído derechito a mí! Aquí no se pasa sin combatir.' },
+    { id: 'lider-aire', x: 9, y: 1, mira: 's' },
   ],
   corrientes,
-  aspas: { '15,3': 'aire-a', '1,2': 'aire-b' },
+  // Las aspas T tienen dos molinos, uno a cada lado de la racha: si no, quien la cruza no podría
+  // volver a dejarlas como estaban.
+  aspas: { '4,1': 'aire-b', '11,1': 'aire-a', '13,1': 'aire-t', '15,1': 'aire-t' },
 };
