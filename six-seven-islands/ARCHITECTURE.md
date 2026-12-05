@@ -222,7 +222,9 @@ y `?semilla=n`. Mientras exista la vitrina de F04: `?vista=combate|todas|explora
 2. `python3 herramientas/criaturas/juego.py` hace el resto:
    - aligera cada modelo con `herramientas/aligerar-glb.py` (de unos 6 MB a menos de 1 MB);
    - lo guarda en `public/modelos/criaturas/<id interno>.glb`, con su imagen reducida al lado;
-   - escribe `src/data/criaturas.ts`.
+   - escribe `src/data/criaturas.ts`;
+   - y hace las miniaturas del Equipo con `herramientas/miniaturas.py` (D8): la imagen sin fondo, en
+     `public/miniaturas/`, con la ruta de su modelo. Una prueba exige la de cada especie.
 3. `combate-prueba.ts` suma esas especies y sus modelos a los datos del juego.
 4. Las formas de las iniciales solo llevan el modelo, en `public/modelos/iniciales/`, porque sus
    estadísticas son propias y las pasará el autor. Las estatuas del museo usan la forma final
