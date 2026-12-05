@@ -1,83 +1,121 @@
-// El gimnasio de Aire (Fuerteventura, 2026-11-13): se resuelve con el núcleo de verdad. Tiene
-// solución, hace falta girar las dos aspas, sin girarlas no se llega, y desde cualquier sitio al
-// que se pueda llegar se vuelve a la puerta (nadie se queda atrapado). Los aprendices no se esquivan.
+// El gimnasio de Aire (Fuerteventura; rehecho el 2026-12-04, D5): se resuelve con el núcleo de
+// verdad, recorriendo todos los estados (casilla y aspas giradas). Tiene solución y hacen falta las
+// tres aspas. Las T son la trampa: hacen falta para entrar en la sala de A, pero si se baja con ellas
+// giradas la cinta te echa lejos de la líder; eso tiene vuelta, y nadie se queda atrapado en ningún
+// sitio. Los aprendices no se esquivan, ni andando ni llevado por el viento.
 import { describe, expect, it } from 'vitest';
 import { avanzar, crearExploracion, interactuar, type EstadoExplorar } from '../src/core/explorar';
-import { alcanzables, clave, construirInterior, vision, type Condicion, type Direccion } from '../src/core/mundo';
+import { clave, construirInterior, vision, type Condicion, type Direccion } from '../src/core/mundo';
 import { GIMNASIO_AIRE } from '../src/data/gimnasio-aire';
 
 const m = construirInterior(GIMNASIO_AIRE, { x: 0, y: 0 });
 const DIRS: Direccion[] = ['n', 's', 'e', 'o'];
-const inicio = (): EstadoExplorar => ({ ...crearExploracion(m), x: 8, y: 12, desdeX: 8, desdeY: 12, zona: 'gimnasio-aire', dentro: null });
+const TODAS = ['aire-a', 'aire-b', 'aire-t'];
+const inicio = (): EstadoExplorar => ({ ...crearExploracion(m), x: 9, y: 14, desdeX: 9, desdeY: 14, zona: 'gimnasio-aire', dentro: null });
 const claveEstado = (e: EstadoExplorar) => `${e.x},${e.y}|${[...e.condiciones].filter((c) => c.startsWith('aspas:')).sort().join(',')}`;
+const girada = (e: EstadoExplorar, id: string) => e.condiciones.includes(`aspas:${id}`);
+const delanteLider = (e: EstadoExplorar) => e.x === 9 && e.y === 2;
+const enSalaA = (e: EstadoExplorar) => e.x >= 11 && e.x <= 13 && e.y >= 2 && e.y <= 4;
 
-/** Un toque de tecla: el paso y lo que empujen las corrientes después, hasta quedarse quieto. */
-function mover(e: EstadoExplorar, d: Direccion): EstadoExplorar {
+/** Un toque de tecla: el paso y lo que empujen las corrientes después, con las casillas pisadas. */
+function mover(e: EstadoExplorar, d: Direccion): { e: EstadoExplorar; pisadas: number[] } {
   const c = structuredClone(e);
+  const pisadas: number[] = [];
   avanzar(m, c, d);
-  for (let i = 0; i < 500 && (c.paso > 0 || c.empuje); i++) avanzar(m, c, null);
-  return c;
+  for (let i = 0; i < 500 && (c.paso > 0 || c.empuje); i++) {
+    const andando = c.paso > 0;
+    avanzar(m, c, null);
+    if (andando && c.paso === 0) pisadas.push(clave(c.x, c.y));
+  }
+  return { e: c, pisadas };
 }
 
-/** Girar las aspas que se tienen delante, mirando hacia ellas: como hace «partida». */
-function girar(e: EstadoExplorar, d: Direccion): EstadoExplorar | null {
+/** Girar las aspas que se tienen delante, mirando hacia ellas, como hace «partida»; solo las permitidas. */
+function girar(e: EstadoExplorar, d: Direccion, permitidas: readonly string[]): EstadoExplorar | null {
   const c = { ...structuredClone(e), mira: d };
   const ev = interactuar(m, c).find((x) => x.tipo === 'aspas');
-  if (!ev || ev.tipo !== 'aspas') return null;
+  if (!ev || ev.tipo !== 'aspas' || !permitidas.includes(ev.id)) return null;
   const cond: Condicion = `aspas:${ev.id}`;
   c.condiciones = ev.activas ? c.condiciones.filter((x) => x !== cond) : [...c.condiciones, cond];
   return c;
 }
 
-function explorar(desde: EstadoExplorar, conAspas = true): Map<string, EstadoExplorar> {
+/** Lo que se puede hacer desde un estado: andar en las cuatro direcciones y girar aspas. */
+function siguientes(e: EstadoExplorar, permitidas: readonly string[], prohibidas?: ReadonlySet<number>): EstadoExplorar[] {
+  const res: EstadoExplorar[] = [];
+  for (const d of DIRS) {
+    const r = mover(e, d);
+    if (!prohibidas || !r.pisadas.some((k) => prohibidas.has(k))) res.push(r.e);
+  }
+  for (const d of DIRS) res.push(girar(e, d, permitidas) ?? e);
+  return res;
+}
+
+/** Todos los estados a los que se llega, y a cuántas pulsaciones del principio está cada uno. */
+function explorar(permitidas: readonly string[] = TODAS, prohibidas?: ReadonlySet<number>) {
+  const desde = inicio();
   const vistos = new Map([[claveEstado(desde), desde]]);
+  const pulsaciones = new Map([[claveEstado(desde), 0]]);
   const cola = [desde];
   while (cola.length) {
     const e = cola.shift()!;
-    const siguientes = DIRS.map((d) => mover(e, d));
-    if (conAspas) for (const d of DIRS) siguientes.push(girar(e, d) ?? e);
-    for (const s of siguientes) {
+    for (const s of siguientes(e, permitidas, prohibidas)) {
       const k = claveEstado(s);
       if (!vistos.has(k)) {
         vistos.set(k, s);
+        pulsaciones.set(k, pulsaciones.get(claveEstado(e))! + 1);
         cola.push(s);
       }
     }
   }
-  return vistos;
+  return { vistos, pulsaciones };
 }
 
-const delanteLider = (e: EstadoExplorar) => e.x === 8 && e.y === 2;
-
 describe('gimnasio de Aire', () => {
-  const todos = explorar(inicio());
+  const { vistos: todos, pulsaciones } = explorar();
 
-  it('tiene solución: se llega delante de la líder', () => {
-    expect([...todos.values()].some(delanteLider)).toBe(true);
+  it('tiene solución, y más larga que la de antes (49 pulsaciones)', () => {
+    const llegadas = [...todos.entries()].filter(([, e]) => delanteLider(e));
+    expect(llegadas.length).toBeGreaterThan(0);
+    // Lo mínimo, sin contar combates ni tropiezos: antes eran 49 y bastaba con girar dos aspas, una vez cada una.
+    expect(Math.min(...llegadas.map(([k]) => pulsaciones.get(k)!))).toBeGreaterThanOrEqual(60);
   });
 
-  it('sin girar las aspas no se llega, y hacen falta las dos', () => {
-    expect([...explorar(inicio(), false).values()].some(delanteLider)).toBe(false);
-    const llega = [...todos.values()].filter(delanteLider);
-    expect(llega.every((e) => e.condiciones.includes('aspas:aire-a'))).toBe(true);
-    // A las aspas A solo se llega con las B giradas: sin B, nadie se pone a su lado.
-    const juntoA = [...todos.values()].filter((e) => Math.abs(e.x - 15) + Math.abs(e.y - 3) === 1);
-    expect(juntoA.length).toBeGreaterThan(0);
-    expect(juntoA.every((e) => e.condiciones.includes('aspas:aire-b'))).toBe(true);
+  it('hacen falta las tres aspas', () => {
+    expect([...explorar([]).vistos.values()].some(delanteLider)).toBe(false);
+    for (const falta of TODAS) {
+      const sin = explorar(TODAS.filter((id) => id !== falta)).vistos;
+      expect([...sin.values()].some(delanteLider), falta).toBe(false);
+    }
+  });
+
+  it('la trampa: las T abren la sala de A, pero hay que volver a dejarlas como estaban', () => {
+    // Sin girar las T no se entra en la sala de las aspas A.
+    expect([...explorar(['aire-a', 'aire-b']).vistos.values()].some(enSalaA)).toBe(false);
+    // Delante de la líder se llega siempre con A girada y con T como estaba.
+    const llegan = [...todos.values()].filter(delanteLider);
+    expect(llegan.every((e) => girada(e, 'aire-a') && !girada(e, 'aire-t'))).toBe(true);
+    // Bajar desde la sala de A: con T girada, la cinta te echa al este; si no, al pie de la líder.
+    const conT = [...todos.values()].find((e) => e.x === 11 && e.y === 3 && girada(e, 'aire-a') && girada(e, 'aire-t'));
+    const sinT = [...todos.values()].find((e) => e.x === 11 && e.y === 3 && girada(e, 'aire-a') && !girada(e, 'aire-t'));
+    expect(conT && sinT).toBeTruthy();
+    const echado = mover(conT!, 'o').e;
+    const bien = mover(sinT!, 'o').e;
+    expect([echado.x, echado.y]).toEqual([14, 10]);
+    expect([bien.x, bien.y]).toEqual([9, 10]);
   });
 
   it('nadie se queda atrapado: desde cualquier sitio se vuelve a la puerta', () => {
     // El grafo entero de una vez y, al revés, quién llega a la puerta.
     const haciaAtras = new Map<string, Set<string>>();
     for (const [k, e] of todos) {
-      const siguientes = [...DIRS.map((d) => mover(e, d)), ...DIRS.map((d) => girar(e, d) ?? e)];
-      for (const t of siguientes) {
+      for (const t of siguientes(e, TODAS)) {
         const kt = claveEstado(t);
         if (!haciaAtras.has(kt)) haciaAtras.set(kt, new Set());
         haciaAtras.get(kt)!.add(k);
       }
     }
-    const vuelven = new Set([...todos.keys()].filter((k) => k.startsWith('8,12|')));
+    const vuelven = new Set([...todos.keys()].filter((k) => k.startsWith('9,14|')));
     const cola = [...vuelven];
     while (cola.length) {
       for (const a of haciaAtras.get(cola.pop()!) ?? []) {
@@ -90,18 +128,12 @@ describe('gimnasio de Aire', () => {
     expect([...todos.keys()].filter((k) => !vuelven.has(k))).toEqual([]);
   });
 
-  it('los tres aprendices no se esquivan camino de la líder', () => {
-    // Sin pisar lo que ve cada uno (y con las aspas giradas, lo más favorable), no se llega.
+  it('los tres aprendices no se esquivan, ni andando ni llevado por el viento', () => {
     for (const id of ['aprendiz-aire-1', 'aprendiz-aire-2', 'aprendiz-aire-3']) {
       const p = GIMNASIO_AIRE.personajes.find((x) => x.id === id)!;
       const ve = new Set(vision(m, 'gimnasio-aire', p));
       expect(ve.size, id).toBeGreaterThan(0);
-      const hasta = [...todos.values()].filter((e) => !ve.has(clave(e.x, e.y)));
-      // Algún estado que llegue a la líder pasa por lo que ve: se comprueba con el camino a pie.
-      const pie = alcanzables(m, [clave(8, 12)], { prohibidas: ve, condiciones: new Set<Condicion>(['aspas:aire-a', 'aspas:aire-b']) });
-      expect(hasta.length).toBeGreaterThan(0);
-      if (id === 'aprendiz-aire-1') expect(pie.has(clave(15, 10))).toBe(false);
-      if (id === 'aprendiz-aire-3') expect(pie.has(clave(8, 8))).toBe(false);
+      expect([...explorar(TODAS, ve).vistos.values()].some(delanteLider), id).toBe(false);
     }
   });
 });

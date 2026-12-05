@@ -133,15 +133,18 @@ propuesta de Claude y qué frena mientras siga abierto.
 
 Aprobado por el autor el 2026-11-29 y pendiente de Claude, en este orden: los ataques (`PLAN-ATAQUES.md`),
 la agarrada de lucha canaria antes de los combates del terrero (hecha el 2026-12-04), Tenerife por
-fases con sus dos ramas (`ISLA-4.md`; la fase 1, hecha el 2026-11-30) y D7, D5, D8 (miniaturas) y D4 (tiendas;
-las MT, solo en una tienda especial de Santa Cruz).
+fases con sus dos ramas (`ISLA-4.md`; la fase 1, hecha el 2026-11-30) y D7, D5 y D8
+(hechas el 2026-12-04 y 05) y D4 (tiendas; las MT, solo en una tienda especial de Santa Cruz).
 
 Lista viva (2026-11-13). Lo de arriba son decisiones; esto es trabajo suyo:
 
 - **Contestado el 2026-11-26:** las decisiones D1 a D8 y T1 a T3 (`RESUMEN-ISLAS.md`). Queda D9
   (lo que parece de prototipo).
-- **Pasar la escena de recibir la inicial** (D8): la abrazas o le acercas la mano para que la
-  huela.
+- **Probar, cuando se publique** (2026-12-05), puntuando de 1 a 5:
+  - el gimnasio de Aire nuevo (D5): cuatro molinos, y uno te echa al sitio equivocado si no lo
+    vuelves a girar;
+  - las miniaturas del Equipo (Z → Equipo), también con una criatura debilitada;
+  - la escena de recibir la inicial (D8), en una partida nueva: en el museo y con el anciano.
 - **D9, lo que parece de prototipo:** elegir de la lista de candidatas (2026-11-30): pasos cerrados de
   bloques lisos; vacíos de Sotavento, Ajuy y Cofete; jardines de Puerto del Rosario y Morro Jable sin
   nada encima; gimnasio de Aire por dentro; edificios provisionales (museo, gimnasios, faro); gente y

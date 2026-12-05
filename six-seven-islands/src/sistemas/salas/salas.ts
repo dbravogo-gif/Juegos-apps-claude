@@ -8,12 +8,14 @@ import { BoxGeometry, BufferGeometry, ConeGeometry, CylinderGeometry, Float32Buf
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { MODELO_FINAL_INICIAL, MODELO_INICIAL, figuraCriatura } from '../../arte/criaturas3d';
 import { attribute } from 'three/tsl';
-import { aspasEn, cierreEn, clave, corrienteEn, deClave, palancaEn, type Condicion, type Direccion, type Mundo } from '../../core/mundo';
+import { aspasDeCorriente, aspasEn, cierreEn, clave, corrienteEn, deClave, palancaEn, type Condicion, type Direccion, type Mundo } from '../../core/mundo';
 import { MaterialDiorama } from '../../arte/material';
 import { COLORES } from '../../arte/paleta';
 import { alturaSuelo } from '../../arte/escala';
 import { Montaje, abollar } from '../../arte/montaje';
 import { COLOR_CRIATURA } from '../../data/tipos';
+import { MOLINOS } from '../../data/gimnasio-aire';
+import { tunera } from '../mundo/kit';
 import type { Ctx, Subsistema } from '../../motor/motor';
 import type { Partida } from '../partida/partida';
 
@@ -259,6 +261,8 @@ export function geometriaSala(sala: Mundo, id: string): BufferGeometry {
   const electrico = id === 'gimnasio-electrico';
   // El terrero de Agaete (gimnasio-lucha.ts): arena en dos tonos, y gradas de madera.
   const terrero = id === 'gimnasio-lucha';
+  // La nave de molino de Morro Jable (gimnasio-aire.ts): sus muros bajos, pretiles encalados.
+  const molino = id === 'gimnasio-aire';
   // Las casas cueva de Gran Canaria: excavadas en la roca y encaladas por dentro, sin ventanas
   // (solo la puerta da a la calle) y con suelo de barro. Antes eran una casa más, con ventanas
   // (probador, 2026-11-23).
@@ -307,6 +311,8 @@ export function geometriaSala(sala: Mundo, id: string): BufferGeometry {
   for (const [k, cm] of sala.casillas) {
     const [x, y] = deClave(k);
     const n = (x * 7 + y * 13) % 5;
+    /** Si las cuatro vecinas son de ese tipo (el centro de un bloque). */
+    const rodeado = (c: string) => [[1, 0], [-1, 0], [0, 1], [0, -1]].every(([dx, dy]) => sala.casillas.get(clave(x + dx, y + dy))?.c === c);
     // 2 mm por encima de la losa: con la misma altura, las dos caras se pelearían por el píxel.
     // En la lava no hay suelo: brilla la colada (la pone `Salas`) con costras negras flotando.
     if (cm.c === 'L') {
@@ -346,11 +352,13 @@ export function geometriaSala(sala: Mundo, id: string): BufferGeometry {
       M.cajaRedonda(0.5, 0.55, 0.42, x, SUELO, y, COLORES.basalto, 0.05);
       M.caja(0.12, 0.02, 0.3, x, SUELO + 0.55, y, COLORES.lavaNegra);
     } else if (cm.c === 'W') {
-      // Corriente de viento (gimnasio de Aire): el suelo, azul claro; la flecha la mueve `Salas`.
-      M.caja(0.92, 0.008, 0.92, x, SUELO + 0.002, y, '#CDE9F5');
+      // Corriente de viento (gimnasio de Aire): el suelo, azul claro; la flecha la mueve `Salas`. Si
+      // la gobierna un molino, del color de ese molino, en claro (probador, 2026-12-05).
+      const de = MOLINOS[aspasDeCorriente(sala, k) ?? ''];
+      M.caja(0.92, 0.008, 0.92, x, SUELO + 0.002, y, de?.claro ?? '#CDE9F5');
     } else if (cm.c === 'H') {
-      // Molino: peana y poste; las aspas, que giran, las pone `Salas`.
-      M.cajaRedonda(0.56, 0.28, 0.56, x, SUELO, y, COLORES.balcon, 0.05);
+      // Molino: peana (del color del molino) y poste; las aspas, que giran, las pone `Salas`.
+      M.cajaRedonda(0.56, 0.28, 0.56, x, SUELO, y, MOLINOS[aspasEn(sala, k) ?? '']?.color ?? COLORES.balcon, 0.05);
       M.pon(new CylinderGeometry(0.06, 0.09, 1.25, 8).translate(x, SUELO + 0.28 + 0.62, y), COLORES.cal);
     } else if (cm.c === '=') {
       // Muro bajo de chapa, con una franja amarilla arriba (el laberinto del gimnasio Eléctrico):
@@ -359,6 +367,18 @@ export function geometriaSala(sala: Mundo, id: string): BufferGeometry {
         // La grada del terrero: un banco de madera, más bajo.
         M.caja(1, 0.42, 1, x, SUELO, y, COLORES.maderaTostada, 0.94 + (n % 3) * 0.04);
         M.caja(1, 0.05, 1, x, SUELO + 0.42, y, COLORES.balcon);
+      } else if (molino && rodeado('=')) {
+        // Por dentro de un bloque de pretiles, un arriate: picón y tuneras, más bajo. El bloque
+        // central era una losa lisa (probador, 2026-12-05).
+        M.caja(1, 0.3, 1, x, SUELO, y, '#8A6248', 0.92 + (n % 3) * 0.05);
+        if ((x * 3 + y * 5) % 3 !== 1) {
+          const g = tunera(x * 7 + y).scale(1.05, 1.05, 1.05).translate(x + ((n % 3) - 1) * 0.15, SUELO + 0.3, y + ((x % 2) - 0.5) * 0.2);
+          M.ponTal(g);
+        }
+      } else if (molino) {
+        // Pretil encalado, más bajo que la chapa: deja leer las flechas de detrás.
+        M.caja(1, 0.45, 1, x, SUELO, y, COLORES.cal, 0.94 + (n % 3) * 0.04);
+        M.caja(1, 0.04, 1, x, SUELO + 0.45, y, '#E2D8C6');
       } else {
         M.caja(1, 0.6, 1, x, SUELO, y, '#59606A', 0.94 + (n % 3) * 0.04);
         M.caja(1, 0.05, 1, x, SUELO + 0.6, y, '#E8B90E');
@@ -473,12 +493,23 @@ export class Salas implements Subsistema {
     const lava = new MeshBasicNodeMaterial({ color: COLORES.lava });
     const agua = new MeshBasicNodeMaterial({ color: '#2E7F9A' });
     const viento = new MeshBasicNodeMaterial({ color: '#5BB8DE' });
-    const piedraClara = new MaterialDiorama({ color: COLORES.cal, bordes: [-0.1, 0.4], especular: 0.05, rebote: 0.12 });
     const piedraCompuerta = new MaterialDiorama({ color: COLORES.canteria, bordes: [-0.1, 0.4], especular: 0.05, rebote: 0.12 });
     // En el gimnasio de Agua, la pasarela cerrada es una barrera de madera con un aspa azul.
     const maderaCompuerta = new MaterialDiorama({ color: COLORES.maderaTostada, bordes: [-0.1, 0.4], especular: 0.05, rebote: 0.12 });
     const aspaAgua = new MeshBasicNodeMaterial({ color: '#1F6FA6' });
-    this.materialesExtra.push(piedra, lava, agua, viento, piedraClara, piedraCompuerta, maderaCompuerta, aspaAgua);
+    this.materialesExtra.push(piedra, lava, agua, viento, piedraCompuerta, maderaCompuerta, aspaAgua);
+    // Las aspas de cada molino, de su color (probador, 2026-12-05).
+    const lona = new Map<string, MaterialDiorama>();
+    const lonaDe = (id: string): MaterialDiorama | null => {
+      const m = MOLINOS[id];
+      if (!m) return null;
+      if (!lona.has(id)) {
+        const mat = new MaterialDiorama({ color: m.color, bordes: [-0.1, 0.4], especular: 0.05, rebote: 0.12 });
+        lona.set(id, mat);
+        this.materialesExtra.push(mat);
+      }
+      return lona.get(id)!;
+    };
     this.lavaMaterial = lava;
     this.piedraMaterial = piedra;
     const cargas: Promise<void>[] = [];
@@ -556,7 +587,9 @@ export class Salas implements Subsistema {
           const ejeG = new SphereGeometry(0.08, 8, 6);
           const aspas = new Group();
           for (let i = 0; i < 4; i++) {
-            const p = new Mesh(pala, piedraClara);
+            // Palas de madera, como las de los molinos de Fuerteventura: las de cal no se veían contra
+            // la pared del fondo (2026-12-04). Con color de molino, de ese color, como lona pintada.
+            const p = new Mesh(pala, lonaDe(id) ?? maderaCompuerta);
             p.rotation.z = (i * Math.PI) / 2;
             aspas.add(p);
           }

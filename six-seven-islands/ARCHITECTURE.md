@@ -141,7 +141,7 @@ export class Sistema implements Subsistema {
 | `personaje` | `src/sistemas/personaje/` | El jugador y los personajes de la isla y de los interiores (KayKit, animados), que se giran hacia el jugador al hablar; la silueta cuando algo tapa al jugador (con las `tapas` de «mundo») y las líneas de visión; más adelante, el generador y la personalización (F12) |
 | `oscuridad` | `src/sistemas/oscuridad/` | Las salas a oscuras: capa negra con un círculo de luz en el jugador y relámpagos con trueno |
 | `salas` | `src/sistemas/salas/` | Los interiores en 3D, por código: dioramas pequeños lejos de la isla, con la pared de delante baja, paredes y mostradores por tramos, muebles según las letras del mapa y los pedestales del museo con el modelo de cada inicial en piedra. Una malla por sala |
-| `companera` | `src/sistemas/companera/` | La inicial elegida, que va una casilla detrás del jugador por su mismo camino (`rastro.ts`). Lee «partida» y «personaje» |
+| `companera` | `src/sistemas/companera/` | La inicial elegida, que va una casilla detrás del jugador por su mismo camino (`rastro.ts`). Al recibirla aparece con un rebote, y las líneas de diálogo con `gesto` la hacen actuar (`gestos.ts`, puro: olfatear y recular, acurrucarse). Lee «partida» y «personaje» |
 | `combate` | `src/sistemas/combate/` | El combate, en una arena aparte: fondo pintado y las criaturas en diagonal, cada una con su sombra suave; antes del primer menú, la agarrada si la sala tiene el campo `agarre` (el terrero; la barra de la captura); fichas de vida, mensajes y menú de ataques con teclado; presenta los eventos del núcleo con sus animaciones. Por posición (lado × 2 + hueco): también el dos contra dos (los líderes del terrero de Agaete), con cuatro fichas, a cuál atacas y tu amigo como aliado del núcleo (`aliadoDesde`: lo maneja la IA y no gana experiencia). Emite `combate:fin` |
 | `captura` | `src/sistemas/captura/` | El gesto, el vuelo del objeto y el resultado en pantalla |
 | `interfaz` | `src/sistemas/interfaz/` | La interfaz en DOM: el cartel de zona, la caja de diálogo (quién habla, texto letra a letra y sí o no), el fundido al cruzar puertas y la ayuda; después, menús, marcador, tienda y equipo |
@@ -222,7 +222,9 @@ y `?semilla=n`. Mientras exista la vitrina de F04: `?vista=combate|todas|explora
 2. `python3 herramientas/criaturas/juego.py` hace el resto:
    - aligera cada modelo con `herramientas/aligerar-glb.py` (de unos 6 MB a menos de 1 MB);
    - lo guarda en `public/modelos/criaturas/<id interno>.glb`, con su imagen reducida al lado;
-   - escribe `src/data/criaturas.ts`.
+   - escribe `src/data/criaturas.ts`;
+   - y hace las miniaturas del Equipo con `herramientas/miniaturas.py` (D8): la imagen sin fondo, en
+     `public/miniaturas/`, con la ruta de su modelo. Una prueba exige la de cada especie.
 3. `combate-prueba.ts` suma esas especies y sus modelos a los datos del juego.
 4. Las formas de las iniciales solo llevan el modelo, en `public/modelos/iniciales/`, porque sus
    estadísticas son propias y las pasará el autor. Las estatuas del museo usan la forma final
@@ -367,7 +369,10 @@ Todo en el núcleo (`core/mundo.ts` y `core/explorar.ts`), igual en zonas e inte
 - **Corrientes de viento** (`W`, `corrientes`): al acabar un paso sobre una, el jugador queda
   empujado en su dirección (`empuje`) hasta que la casilla siguiente no se pueda pisar. Con
   `alterna` y `aspas`, la dirección cambia mientras se cumple `aspas:<id>`.
-- **Aspas de molino** (`H`, `aspas`): no se pisan; usarlas pone o quita `aspas:<id>`.
+- **Aspas de molino** (`H`, `aspas`): no se pisan; usarlas abre una pregunta y, con «Sí», el
+  efecto `aspas` pone o quita `aspas:<id>`. Varias corrientes y varios molinos pueden compartir id
+  (las aspas T del gimnasio de Aire). Su color, el de `MOLINOS` (`gimnasio-aire.ts`), tiñe sus aspas
+  y el suelo de sus corrientes (`aspasDeCorriente`).
 - **Salas a oscuras** (`oscura` del interior; el gimnasio Eléctrico): solo se dibujan así. El
   subsistema «oscuridad» pone una capa negra bajo la interfaz, con un círculo de luz en el jugador
   y relámpagos cada pocos segundos (`ENTRE_RAYOS`). Sus muros bajos de chapa son `=`.

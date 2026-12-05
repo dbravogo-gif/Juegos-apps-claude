@@ -7,10 +7,17 @@
 
 import type { Condicion } from './mundo';
 
+/**
+ * Lo que hace la compañera mientras se lee una línea, y hasta que acaba el diálogo o llega otro
+ * (D8, 2026-12-05): «recelo», olfatea la mano y recula; «carino», se acurruca contra ti.
+ */
+export type Gesto = 'recelo' | 'carino';
+
 export interface Linea {
   /** Quién habla; sin él, es un aviso o lo que lee el jugador. */
   quien?: string;
   texto: string;
+  gesto?: Gesto;
 }
 
 export interface Efecto {
@@ -25,6 +32,8 @@ export interface Efecto {
   guagua?: string;
   /** Un objeto que se recibe (uno). El diálogo dice cuál. */
   objeto?: string;
+  /** Girar las aspas de ese molino, o devolverlas a su sitio: activa o desactiva `aspas:<id>`. */
+  aspas?: string;
 }
 
 export interface Dialogo {

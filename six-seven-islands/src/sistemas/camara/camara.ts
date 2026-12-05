@@ -5,9 +5,11 @@
 //
 // Dentro de un interior encuadra la sala entera, quieta, en vez de seguir al jugador. Al hablar
 // con alguien se acerca y sube a 72°, entre los dos: a 50°, el jugador, que habla desde el sur,
-// tapaba a quien tenía delante (probador, 2026-11-08).
+// tapaba a quien tenía delante (probador, 2026-11-08). Cuando la compañera hace un gesto (D8, al
+// recibirla), se acerca más y baja a 38°, junto al jugador: desde arriba no se lee un cabeceo.
 
 import { Vector3 } from 'three/webgpu';
+import { lineaActual } from '../../core/guion';
 import { deClave } from '../../core/mundo';
 import { alturaSuelo } from '../../arte/escala';
 import type { Ctx, Subsistema } from '../../motor/motor';
@@ -21,6 +23,9 @@ const DISTANCIA = 20;
 /** Al hablar: más alta y más cerca. */
 const ELEVACION_DIALOGO = 72 * GRADO;
 const DISTANCIA_DIALOGO = 14;
+/** Mientras la compañera hace un gesto: más baja y más cerca. */
+const ELEVACION_GESTO = 38 * GRADO;
+const DISTANCIA_GESTO = 8;
 /** Distancia a partir de la cual la cámara corta en vez de seguir al jugador. */
 const SALTO = 12;
 const CAMPO = 30;
@@ -38,6 +43,8 @@ export class Camara implements Subsistema {
   private distancia = DISTANCIA;
   /** Con quién se habla ahora, si tiene figura. */
   private hablante: string | null = null;
+  /** Si la compañera hace un gesto en este diálogo (desde la línea que lo trae hasta que se cierra). */
+  private gesto = false;
   /** Si el fondo puesto es el de las salas (para cambiarlo solo al entrar o salir). */
   private fondoDentro = false;
   /** El centro de cada sala y a qué distancia cabe entera, para encuadrarla. */
@@ -75,7 +82,12 @@ export class Camara implements Subsistema {
     c.updateProjectionMatrix();
     this.quitar.push(
       ctx.eventos.on('dialogo:abrir', ({ guionId }) => (this.hablante = this.personaje.posicionDe(guionId) ? guionId : null)),
-      ctx.eventos.on('dialogo:cerrar', () => (this.hablante = null)),
+      // Desde que se elige la inicial, de cerca: se la ve aparecer, olfatear y recular.
+      ctx.eventos.on('inicial:elegida', () => (this.gesto = true)),
+      ctx.eventos.on('dialogo:cerrar', () => {
+        this.hablante = null;
+        this.gesto = false;
+      }),
     );
     this.apuntar();
     this.mira.copy(this.objetivo);
@@ -84,6 +96,12 @@ export class Camara implements Subsistema {
 
   /** A dónde mira la cámara ahora: los dos que hablan, la sala o el jugador. */
   private apuntar(): void {
+    const d = this.partida.modo === 'dialogo' ? this.partida.dialogo : null;
+    if (d && lineaActual(d).gesto) this.gesto = true;
+    if (this.gesto) {
+      this.objetivo.copy(this.personaje.posicion);
+      return;
+    }
     const quien = this.hablante ? this.personaje.posicionDe(this.hablante) : null;
     const dentro = this.partida.estado.dentro;
     if (quien) this.objetivo.copy(this.personaje.posicion).add(quien).multiplyScalar(0.5);
@@ -112,8 +130,10 @@ export class Camara implements Subsistema {
       this.render.fondo(ctx, this.fondoDentro);
     }
     const lejos = dentro ? (this.distancias.get(dentro) ?? DISTANCIA) : DISTANCIA;
-    this.elevacion += ((hablando ? ELEVACION_DIALOGO : ELEVACION) - this.elevacion) * k;
-    this.distancia += ((hablando ? DISTANCIA_DIALOGO : lejos) - this.distancia) * k;
+    const elevacion = this.gesto ? ELEVACION_GESTO : hablando ? ELEVACION_DIALOGO : ELEVACION;
+    const distancia = this.gesto ? DISTANCIA_GESTO : hablando ? DISTANCIA_DIALOGO : lejos;
+    this.elevacion += (elevacion - this.elevacion) * k;
+    this.distancia += (distancia - this.distancia) * k;
     this.colocar(ctx);
   }
 

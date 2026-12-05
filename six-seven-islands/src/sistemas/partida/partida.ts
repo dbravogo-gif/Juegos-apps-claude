@@ -16,6 +16,7 @@ import { PERSONA_JUGADOR, PERSONAS } from '../../arte/personas';
 import { ISLAS, LANZAROTE, type DatosIsla } from '../../data/islas';
 import { NOMBRE_OBJETO } from '../../data/textos-isla1';
 import { quienEs } from '../../data/entrenadores-isla1';
+import { MOLINOS } from '../../data/gimnasio-aire';
 import { puntoRecado } from '../../core/recados';
 import { AMIGOS, NOMBRE_TIPO_INICIAL, PRESENTACION } from '../../data/textos-isla1';
 import { PUEBLOS, inicialDelRival, inicialesDeAmigos, puebloQueTePersigue, type TipoInicial } from '../../data/pueblos';
@@ -728,13 +729,28 @@ export class Partida implements Subsistema {
         break;
       }
       case 'aspas': {
-        // Las aspas se giran y se vuelven a girar: así nadie se queda sin salida.
-        const cond: Condicion = `aspas:${ev.id}`;
-        if (ev.activas) this.estado.condiciones = this.estado.condiciones.filter((c) => c !== cond);
-        else cumplir(this.estado, cond);
-        this.ctx.eventos.emit('sonido:tocar', { nombre: 'salida' });
-        this.abrir({ lineas: [{ texto: 'Giras las aspas del molino. En algún sitio, el viento cambia de dirección.' }] }, 'aspas');
-        this.guardar();
+        // Las aspas se giran y se vuelven a girar: así nadie se queda sin salida. Con pregunta, que
+        // empieza en «No»: machacar A ya no las devuelve a su sitio sin querer, y se dice cómo
+        // quedan y qué corrientes cambian (probador, 2026-12-05).
+        const m = MOLINOS[ev.id];
+        const del = m ? ` del molino ${m.molino}` : ' del molino';
+        const cuales = m ? `Las corrientes ${m.corrientes}` : 'Sus corrientes';
+        this.abrir(
+          ev.activas
+            ? {
+                lineas: [{ texto: `Las aspas${del} están giradas: ${cuales.toLowerCase()} soplan al revés.` }],
+                pregunta: { texto: '¿Las devuelves a su sitio?' },
+                efecto: { aspas: ev.id },
+                tras: [{ texto: `Devuelves las aspas a su sitio. ${cuales} vuelven a soplar como al principio.` }],
+              }
+            : {
+                lineas: [{ texto: `Las aspas${del} están quietas, en su sitio.` }],
+                pregunta: { texto: '¿Las giras?' },
+                efecto: { aspas: ev.id },
+                tras: [{ texto: `Giras las aspas. ${cuales} cambian de sentido.` }],
+              },
+          'aspas',
+        );
         break;
       }
       case 'letrero':
@@ -912,6 +928,13 @@ export class Partida implements Subsistema {
     if (e.viaje !== undefined && ISLAS[e.viaje]) this.viajePendiente = e.viaje;
     if (e.regata && this.datos.regatas?.[e.regata]) this.regataPendiente = e.regata;
     if (e.guagua && this.datos.paradas?.[e.guagua]) this.guaguaPendiente = e.guagua;
+    if (e.aspas) {
+      const cond: Condicion = `aspas:${e.aspas}`;
+      if (this.estado.condiciones.includes(cond)) this.estado.condiciones = this.estado.condiciones.filter((c) => c !== cond);
+      else cumplir(this.estado, cond);
+      this.ctx.eventos.emit('sonido:tocar', { nombre: 'salida' });
+      this.guardar();
+    }
     if (e.objeto && DATOS.objetos[e.objeto]) {
       this.mochila[e.objeto] = (this.mochila[e.objeto] ?? 0) + 1;
       this.ctx.eventos.emit('sonido:tocar', { nombre: 'nivel' });

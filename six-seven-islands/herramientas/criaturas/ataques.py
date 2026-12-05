@@ -265,6 +265,16 @@ def texto_efecto(f):
     if t == 'clima': return CLIMAS[f['clima']] + ', 5 turnos'
     return t
 
+# Los discos de técnicas (MT; D4, 2026-12-05): unos 20 que casi nadie aprende por nivel, de un tipo
+# cada uno. Quién aprende cada uno y su precio están en src/data/tecnicas.ts; una prueba exige que las
+# dos listas coincidan.
+MT = ['arremetida', 'estruendo', 'aguacero', 'sopor', 'aliento-gelido', 'alud', 'latigazo-electrico', 'tizne',
+      'solajero', 'desafio', 'trance', 'mal-de-ojo', 'penumbra', 'mano-de-bruma', 'tapazo', 'coraza',
+      'desprendimiento', 'petroglifo', 'enjambre', 'marea-toxica']
+for _a in A:
+    _a['mt'] = _a['id'] in MT
+assert len({a['id'] for a in A if a['mt']}) == len(MT), 'Un MT que no está en la lista'
+
 def texto(a):
     partes = [texto_efecto(f) for f in a['efectos']]
     if a['prioridad']: partes.insert(0, 'Ataca primero')

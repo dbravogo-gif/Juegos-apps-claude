@@ -25,6 +25,7 @@ import { aprenderMovimiento, evolucionesPosibles, expParaNivel, movimientosDelNi
 import { describirMovimiento } from '../../core/describir';
 import { svgMochila } from '../../arte/mochila';
 import { svgPintadera } from '../../arte/pintaderas';
+import { rutaMiniatura } from '../../arte/miniaturas';
 import { BOLSILLOS, bolsilloDe } from '../../data/bolsillos';
 import { DATOS_COMBATE_PRUEBA as DATOS } from '../../data/combate-prueba';
 import { ISLAS } from '../../data/islas';
@@ -176,6 +177,9 @@ const NOMBRE_EFECTO: Record<NombreEfecto, string | null> = {
   campana: null,
   transformar: 'Transformarse',
   engranajes: null,
+  cria: 'Recibir la inicial',
+  criaRecela: 'La cría recula',
+  criaCarino: 'La cría se acurruca',
 };
 
 interface Opcion {
@@ -196,6 +200,20 @@ function el<K extends keyof HTMLElementTagNameMap>(etiqueta: K, clase?: string, 
 }
 
 /** Una barra de vida, verde, amarilla o roja según lo que quede. */
+/** La miniatura de una criatura (D8), sobre un disco del color de su tipo; en gris si está debilitada. */
+function miniatura(c: Criatura): HTMLElement {
+  const disco = el('span', 'menu-mini');
+  disco.style.setProperty('--tipo', css(TIPO.get(DATOS.especies[c.especie].tipos[0])?.color ?? 0xa8a29e));
+  disco.classList.toggle('debilitada', c.vida <= 0);
+  const img = document.createElement('img');
+  img.src = rutaMiniatura(c.especie);
+  img.alt = '';
+  img.decoding = 'async';
+  img.onerror = () => img.remove();
+  disco.append(img);
+  return disco;
+}
+
 function barraVida(vida: number, max: number): HTMLElement {
   const p = Math.max(0, Math.min(1, vida / max));
   const barra = el('span', 'menu-vida');
@@ -979,11 +997,8 @@ export class Menu implements Subsistema {
       const c = this.partida.equipo[i];
       const hueco = el('div', c ? 'menu-hueco' : 'menu-hueco vacio');
       if (c) {
-        const tipo = DATOS.especies[c.especie].tipos[0];
-        const punto = el('i', 'menu-punto');
-        punto.style.background = css(TIPO.get(tipo)?.color ?? 0xa8a29e);
         const max = vidaMaxima(c, DATOS);
-        hueco.append(punto, el('b', undefined, nombreDe(c, DATOS)), el('small', undefined, `Nv. ${c.nivel}`), barraVida(c.vida, max));
+        hueco.append(miniatura(c), el('b', undefined, nombreDe(c, DATOS)), el('small', undefined, `Nv. ${c.nivel}`), barraVida(c.vida, max));
       }
       huecos.append(hueco);
     }
@@ -1014,15 +1029,15 @@ export class Menu implements Subsistema {
       t.classList.toggle('apagado', REJILLA.has(this.pantalla) && this.opciones[i] !== undefined && !this.opciones[i].activa && !(this.pantalla === 'mover' && i === this.elegida));
       const max = vidaMaxima(c, DATOS);
       const cabeza = el('div', 'menu-tarjeta-cabeza');
-      const punto = el('i', 'menu-punto');
-      punto.style.background = css(TIPO.get(DATOS.especies[c.especie].tipos[0])?.color ?? 0xa8a29e);
-      cabeza.append(punto, el('b', undefined, nombreDe(c, DATOS)), el('span', 'menu-nivel', `Nv. ${c.nivel}`));
+      cabeza.append(el('b', undefined, nombreDe(c, DATOS)), el('span', 'menu-nivel', `Nv. ${c.nivel}`));
       const pie = el('div', 'menu-tarjeta-pie');
       pie.append(el('small', undefined, c.vida > 0 ? `Vida ${c.vida} / ${max}` : 'Debilitada'));
       if (c.estado) pie.append(el('i', 'menu-estado', NOMBRE_ESTADO[c.estado.tipo] ?? c.estado.tipo));
       // Sale a combatir la primera que está en pie, no la primera de la lista.
       if (i === equipo.findIndex((x) => x.vida > 0)) pie.append(el('i', 'menu-primera', 'Sale primera'));
-      t.append(cabeza, barraVida(c.vida, max), pie);
+      const datos = el('div', 'menu-tarjeta-datos');
+      datos.append(cabeza, barraVida(c.vida, max), pie);
+      t.append(miniatura(c), datos);
       caja.append(t);
     }
     return caja;

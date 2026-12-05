@@ -76,6 +76,19 @@ nombre viene de ahí, y es la meca del kitesurf.
   empujan en su dirección hasta chocar con algo, como el hielo de otros juegos.
 - **Unas aspas de molino que se giran** (como la palanca de Lanzarote) cambian hacia dónde sopla
   una corriente. Hay que elegir bien cuáles girar para llegar a la líder.
+- **Rehecho el 2026-12-04 (D5):** se resolvía en un minuto, sin decidir nada. Ahora va por tiempos:
+  - presentar: la columna de la derecha te echa; sus aspas, B, están en la galería de la izquierda;
+  - desarrollar: la columna sube y te deja delante del segundo aprendiz;
+  - giro: las aspas T abren la sala de las aspas A (las del pasillo de la líder), pero también
+    cambian la cinta de abajo, que con T girada te echa lejos al bajar. Hay que volver a girarlas
+    (tienen un segundo molino junto a A) antes de dejarse caer;
+  - examinar: con T como estaba, la cinta te lanza contra el tercer aprendiz, al pie del pasillo.
+  - Lo mínimo, sabiendo la solución: 62 pulsaciones y cuatro giros (antes, 49 y dos). Caer en la
+    trampa cuesta 14 más. Los muros de dentro son bajos para que se lean las flechas.
+  - Tras el probador (2026-12-05): cada molino tiene un color (A azul, B verde, los dos T rojos) y
+    el suelo de las corrientes que gobierna lleva ese color en claro. Girar pregunta «¿Las giras?»
+    (empieza en «No») y dice qué corrientes cambian: machacar A ya no las devuelve a su sitio sin
+    querer. El bloque del centro es un arriate de tuneras. Las pistas enseñan los colores.
 - **Tres o cuatro aprendices** colocados en las corrientes: si te empuja contra uno, te ve.
 - **Ceremonia de la pintadera**, como en Lanzarote. La historia no lo cierra.
 
@@ -133,10 +146,10 @@ Lo juzga el autor al probarlo.
   (rachas en pantalla) y tres entrenadores: dos de kitesurf y un corredor.
 - **Morro Jable:** refugio, tienda, casas, el faro, el muelle con el barco y el gimnasio.
 - **Gimnasio de Aire** (`data/gimnasio-aire.ts`): corrientes de viento (`W`) que empujan hasta
-  chocar y dos molinos (`H`) que, al girarlos, invierten una corriente cada uno. Hacen falta los
-  dos. Tres aprendices que no se esquivan y la líder (niveles 20 y 21), con su pintadera. Una prueba
-  recorre todos los estados posibles: se puede resolver, hacen falta los dos molinos y no hay
-  ninguna trampa sin salida.
+  chocar y cuatro molinos (`H`) de tres aspas: B, A y las T, que mueven dos corrientes a la vez y
+  tienen un molino a cada lado de la racha. Tres aprendices que no se esquivan y la líder (niveles 20
+  y 21), con su pintadera. Una prueba recorre todos los estados posibles: se puede resolver, hacen
+  falta las tres aspas, la trampa de las T tiene vuelta y no hay ningún sitio sin salida.
 - El barco de Morro Jable a Gran Canaria aún no sale: la isla 3 no existe.
 
 **Fase 4, casi hecha (2026-11-13).**

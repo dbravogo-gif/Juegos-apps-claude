@@ -141,13 +141,18 @@ Dos ramas desde Santa Cruz, una detrás de otra. El detalle está en `ISLA-4.md`
   - Tiendas de Lanzarote: cubos blancos y pociones, poco más (Arrecife no tiene tienda: se le pone).
   - Gran Canaria: además, cubos verdes y algún cubo especial (por ejemplo, para capturar Bichos).
 - **D5, el gimnasio de Aire:** opción A, aspas trampa y una corriente que te lanza contra un
-  aprendiz.
+  aprendiz. **Hecho** (2026-12-04; `ISLA-2.md`).
 - **D6, los nombres:** opción A, Playa Blanca y Arrecife. **Hecho.**
 - **D7, los tamaños:** un tamaño mínimo para todo, para que se vea bien: la compañera y las
   criaturas pequeñas.
 - **D8, los momentos:**
   - la escena de recibir la inicial (la abrazas o le acercas la mano para que la huela): **la
-    diseña Claude** (autor, 2026-11-30), con esas dos ideas;
-  - en el Equipo, una miniatura de cada criatura (las hace Claude).
+    diseña Claude** (autor, 2026-11-30), con esas dos ideas. **Hecho** (2026-12-05): la cría
+    aparece a tu lado con un gorjeo; le tiendes la mano, la olfatea y da un respingo (aún no se
+    fía, como dice la doctora). Tras el consejo del anciano, se te acerca y se acurruca contra ti.
+    La cámara se acerca en los dos momentos. Lo hace ella sola: el modelo del jugador solo sabe
+    andar y correr, así que no hay abrazo con los brazos;
+  - en el Equipo, una miniatura de cada criatura (las hace Claude). **Hecho** (2026-12-04): su
+    ilustración sin fondo, sobre un disco del color de su tipo; en gris si está debilitada.
 - **D9, lo que parece de prototipo:** Claude propone las candidatas y el autor elige (2026-11-30).
   Lista en el mensaje de ese día y en `PENDIENTES.md`.

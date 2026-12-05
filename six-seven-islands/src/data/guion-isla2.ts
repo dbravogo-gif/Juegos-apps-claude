@@ -75,6 +75,7 @@ export const GUION_ISLA2: Guion = {
         lineas: [
           { quien: 'Vigilante', texto: '¡Bienvenido al gimnasio de Aire! Aquí manda el viento: las corrientes del suelo te llevan.' },
           { quien: 'Vigilante', texto: 'Las aspas de los molinos cambian hacia dónde sopla una corriente. Gíralas con A.' },
+          { quien: 'Vigilante', texto: 'Cada molino mueve las corrientes de su color. Si el viento te saca de donde querías, vuelve y gíralo otra vez.' },
           { quien: 'Vigilante', texto: 'Un consejo: a lo de Aire le hacen mucho daño la Roca, el Hielo y lo Eléctrico.' },
         ],
       },

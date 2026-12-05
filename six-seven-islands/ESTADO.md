@@ -9,12 +9,12 @@ la 3 (guagua 111, Radazul con buceo, Abades y Buzanada) y la 4 (Los Cristianos, 
 Teide con la puerta del Sello; 2026-12-02). El informe del probador, arreglado entero (2026-12-04).
 
 Gran Canaria (`ISLA-3.md`), hecha entera. Revisión con las skills (`REVISION.md`) y el simulador
-(`npm run equilibrio`). Decisiones del autor en `RESUMEN-ISLAS.md`. 61 criaturas, de Meshy. Fondos del autor: 12 de combate
-(`encaje.ts`) y 17 de evolución. Sonidos por rango (`core/rango.ts`). La línea que se transforma
-(`data/transformables.ts`). Ataques (`PLAN-ATAQUES.md`): cólera, ceguera, rebote, recarga y climas;
-los 151, con pantalla para olvidar uno y qué aprende cada criatura desde su referencia; corregido
-tras el probador: categoría, iniciales por peldaños, herencia, huecos y con qué salen (2026-12-04).
-La agarrada del terrero y, en combate, sombra suave en vez de discos 3D en todos los fondos (2026-12-04).
+(`npm run equilibrio`). Decisiones del autor en `RESUMEN-ISLAS.md`. 61 criaturas, de Meshy. Fondos:
+12 de combate (`encaje.ts`) y 17 de evolución. Sonidos por rango (`core/rango.ts`). La línea que se
+transforma (`data/transformables.ts`). Ataques (`PLAN-ATAQUES.md`): cólera, ceguera, rebote, recarga
+y climas; los 151, con pantalla para olvidar uno y qué aprende cada criatura desde su referencia;
+corregido tras el probador (2026-12-04). La agarrada del terrero, sombra suave en combate en vez de
+discos 3D y el gimnasio de Aire rehecho con aspas trampa (D5; 2026-12-04).
 
 ## Hecho
 
@@ -23,8 +23,8 @@ La agarrada del terrero y, en combate, sombra suave en vez de discos 3D en todos
 
 ## Siguiente
 
-1. D7, D5, D8 y D4 (tienda de MT). La dificultad (D3) la decide el autor con los números nuevos de
-   `EQUILIBRIO.md`.
+1. D4: las MT y su tienda especial en Santa Cruz (D5 y D8, hechas). La dificultad (D3) la
+   decide el autor con los números nuevos de `EQUILIBRIO.md`.
 2. Criaturas: reglas en `CRIATURAS.md`, plan de las 203 en `PLAN-CRIATURAS.md`, al juego con
    `herramientas/criaturas/juego.py`. Las Eléctricas, cuando el autor las haga en Meshy.
 3. Música grabada lista: falta que el autor suba las pistas (`src/assets/musica/LEEME.md`).
