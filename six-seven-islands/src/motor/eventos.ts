@@ -28,8 +28,8 @@ export interface MapaEventos {
   'entrenador:visto': { id: string };
   /** Se abre el menú de pausa (Esc mientras se explora). */
   'menu:abrir': Record<string, never>;
-  /** Se abre la tienda, al acabar de hablar con el tendero. */
-  'tienda:abrir': Record<string, never>;
+  /** Se abre la tienda, al acabar de hablar con el tendero; `discos`, el mostrador de discos de técnicas. */
+  'tienda:abrir': { discos?: boolean };
   /** Al empezar una partida nueva: el nombre y la persona elegidos. */
   'jugador:elegido': { nombre: string; persona: string };
   /** Se gana la pintadera de una isla (al vencer a su líder): la interfaz la enseña en grande. */

@@ -151,8 +151,11 @@ Lista viva (2026-11-13). Lo de arriba son decisiones; esto es trabajo suyo:
   estatuas de KayKit; criaturas sin animación; golpes sin animación de ataque; chispas y partículas
   de bolitas y píldoras; luz sin contorno.
 - **La línea que se transforma** (avión de papel → hélice → caza, en el juego desde el 2026-11-30):
-  sus **nombres**, sus **tipos** (provisionales: Aire y Eléctrico/Aire), si valen sus estadísticas y
-  **dónde se encuentra** (hoy, solo en la Caja de criaturas del modo desarrollador).
+  sus **nombres**, sus **tipos** (provisionales: Aire y Eléctrico/Aire) y si valen sus estadísticas.
+  **Dónde, decidido (autor, 2026-12-07):** «que te los den en una pelea opcional bastante fuerte que
+  pueda estar en alguna industria o algo del estilo». Falta elegir el sitio.
+- **Edificios emblemáticos en Tenerife** (autor, 2026-12-07): «hacen falta más; podemos hacerlos con
+  imágenes y Meshy». Falta elegir cuáles.
 - **Pasar los nombres de Pok50 a Pok54** cuando los tenga (autor, 2026-11-29: «ya te pasaré el
   nombre»).
 - **Probar Tenerife** (2026-11-30; el autor lo probará todo junto), puntuando de 1 a 5. Con el modo
@@ -180,9 +183,9 @@ Lista viva (2026-11-13). Lo de arriba son decisiones; esto es trabajo suyo:
     pueblo; el pinar entre zonas; el barranco hundido y las viñas en filas de La Matanza; los
     magos de Tegueste y los bueyes; los acantilados de Los Gigantes; la ola en el gimnasio del Puerto;
     el sanatorio en ruinas de Abades; la plaza de Tegueste de fiesta, con guirnaldas y bailadores.
-- **Revisar la lista de ataques** (2026-12-02): hoja «Ataques» de
-  `conceptos/criaturas/plan-criaturas.xlsx`. Cambia los nombres que no te gusten (y los números, si
-  quieres) y súbelo; o dime solo qué cambiar. Son 151, por tipo y por escalón.
+- **Los ataques (olvidar uno, lo que aprende cada una, la Tila y el Colirio, la hoja «Ataques»):** los
+  revisa Claude (autor, 2026-12-07: «revísalo tú, con eso me vale; cuando lo pruebe bien jugable te
+  diré más»).
 - **Pintar los cuatro fondos de Tenerife** (`src/assets/fondos/LEEME.md`): laurisilva, medianías,
   costa y Las Cañadas. Se suben a `six-seven-islands/fondos/` como «Fondos Combate <paisaje>».
 - **Repintar fondos** (autor, 2026-11-29: «ya te haré los fondos de nuevo, recuérdamelo de vez en

@@ -617,6 +617,9 @@ export class Partida implements Subsistema {
         // El tendero, al acabar de hablar, abre la tienda (en el subsistema «menu»).
         this.modo = 'menu';
         this.ctx.eventos.emit('tienda:abrir', {});
+      } else if (this.datos.tiendasDiscos?.has(this.hablando)) {
+        this.modo = 'menu';
+        this.ctx.eventos.emit('tienda:abrir', { discos: true });
       }
     }
   }

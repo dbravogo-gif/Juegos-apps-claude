@@ -15,11 +15,11 @@
 // para no comprar sin querer al venir pulsando E desde el diálogo. Todo con el teclado: flechas
 // para elegir, A (o E, Enter, Espacio) para confirmar y X (o Z, Esc) para volver.
 
-import { crearCriatura, curarDelTodo, nombreDe, objetoUtil, usarObjeto } from '../../core/criatura';
+import { crearCriatura, curarDelTodo, nombreDe, objetoUtil, puedeAprenderTecnica, usarObjeto } from '../../core/criatura';
 import { transformarCriatura } from '../../core/combate';
 import { calcularEstadisticas, vidaMaxima } from '../../core/estadisticas';
 import { exportarCodigo, importarCodigo } from '../../core/guardado';
-import { enVenta } from '../../core/economia';
+import { enVenta, enVentaEspecial } from '../../core/economia';
 import { ESTADISTICAS, type Criatura, type Estadistica } from '../../core/modelo';
 import { aprenderMovimiento, evolucionesPosibles, expParaNivel, movimientosDelNivel, repartirMovimientos } from '../../core/progreso';
 import { describirMovimiento } from '../../core/describir';
@@ -279,6 +279,8 @@ export class Menu implements Subsistema {
   private olvido: { indice: number; pendientes: string[]; hueco?: number; notas: string[]; seguir: (nota: string) => void } | null = null;
   /** El objeto que se va a usar (mientras se elige sobre quién) o a comprar (mientras se confirma). */
   private objeto: string | null = null;
+  /** La tienda abierta es el mostrador de discos de técnicas (D4). */
+  private discos = false;
   /** La opción elegida en las pantallas con vuelta, para volver a ella al regresar. */
   private vuelta: Partial<Record<Pantalla, number>> = {};
   private espera = 0;
@@ -337,7 +339,13 @@ export class Menu implements Subsistema {
       this.espera = p === 'tienda' ? ESPERA_AL_ABRIR : 0;
       this.abrir(p);
     };
-    this.quitar.push(ctx.eventos.on('menu:abrir', abrirDesdeFuera('principal')), ctx.eventos.on('tienda:abrir', abrirDesdeFuera('tienda')));
+    this.quitar.push(
+      ctx.eventos.on('menu:abrir', abrirDesdeFuera('principal')),
+      ctx.eventos.on('tienda:abrir', ({ discos }) => {
+        this.discos = !!discos;
+        abrirDesdeFuera('tienda')();
+      }),
+    );
   }
 
   /** La criatura que enseñan Datos y la vitrina: la de muestra de la caja o una del equipo. */
@@ -522,7 +530,7 @@ export class Menu implements Subsistema {
         const objetos = Object.entries(this.partida.mochila).filter(([id, n]) => n > 0 && DATOS.objetos[id] && bolsilloDe(DATOS.objetos[id]) === b.id);
         this.opciones = objetos.map(([id, n]) => {
           const o = DATOS.objetos[id];
-          const curativo = o.tipo === 'curar' || o.tipo === 'remedio' || o.tipo === 'revivir' || o.tipo === 'nivel';
+          const curativo = o.tipo === 'curar' || o.tipo === 'remedio' || o.tipo === 'revivir' || o.tipo === 'nivel' || o.tipo === 'tecnica';
           // El repartidor se enciende y se apaga aquí (D3).
           if (id === 'repartidor' && !destino) {
             return {
@@ -538,7 +546,7 @@ export class Menu implements Subsistema {
             };
           }
           return {
-            texto: `${o.nombre} ×${n}`,
+            texto: o.tipo === 'tecnica' ? o.nombre : `${o.nombre} ×${n}`,
             activa: curativo && (destino ? objetoUtil(destino, id, DATOS) : equipo.some((c) => objetoUtil(c, id, DATOS))),
             dato: id,
             elegir: () => {
@@ -553,7 +561,7 @@ export class Menu implements Subsistema {
       }
       case 'objetivo': {
         const id = this.objeto!;
-        this.titulo.textContent = `Usar ${DATOS.objetos[id].nombre}`;
+        this.titulo.textContent = `${DATOS.objetos[id].tipo === 'tecnica' ? 'Enseñar' : 'Usar'} ${DATOS.objetos[id].nombre}`;
         this.opciones = equipo.map((c, i) => ({ texto: nombreDe(c, DATOS), activa: objetoUtil(c, id, DATOS), dato: i, elegir: () => this.usar(id, i) }));
         break;
       }
@@ -764,8 +772,28 @@ export class Menu implements Subsistema {
         break;
       case 'tienda': {
         const dinero = this.partida.dinero;
-        this.titulo.textContent = `Tienda · ${dinero} de dinero`;
+        this.titulo.textContent = `${this.discos ? 'Discos de técnicas' : 'Tienda'} · ${dinero} de dinero`;
         this.avisar('Esc: salir');
+        if (this.discos) {
+          // Los discos no se gastan: uno de cada basta. Dice quién de tu equipo puede aprenderlo.
+          this.opciones = [
+            ...enVentaEspecial(DATOS.objetos).map((o) => {
+              const tienes = (this.partida.mochila[o.id] ?? 0) > 0;
+              const pueden = equipo.filter((c) => puedeAprenderTecnica(c, o.id, DATOS) === 'puede').map((c) => nombreDe(c, DATOS));
+              return {
+                texto: `${o.nombre} · ${tienes ? 'ya lo tienes' : o.precio}`,
+                detalle: `${o.descripcion} ${pueden.length ? `En tu equipo puede aprenderlo: ${pueden.join(', ')}.` : 'Nadie de tu equipo puede aprenderlo ahora.'}`,
+                activa: !tienes && dinero >= o.precio!,
+                elegir: () => {
+                  this.objeto = o.id;
+                  this.abrir('compra');
+                },
+              };
+            }),
+            { texto: 'Salir', activa: true, elegir: () => this.cerrar() },
+          ];
+          break;
+        }
         this.opciones = [
           ...enVenta(DATOS.objetos, this.partida.datos.numero)
             .map((o) => ({
@@ -825,7 +853,8 @@ export class Menu implements Subsistema {
         this.titulo.textContent = `Comprar ${o.nombre} · tienes ${this.partida.dinero}`;
         this.opciones = [
           { texto: `×1 · ${precio}`, activa: this.partida.dinero >= precio, elegir: comprar(1) },
-          { texto: `×5 · ${precio * 5}`, activa: this.partida.dinero >= precio * 5, elegir: comprar(5) },
+          // Un disco no se gasta: no se compran cinco.
+          ...(o.tipo === 'tecnica' ? [] : [{ texto: `×5 · ${precio * 5}`, activa: this.partida.dinero >= precio * 5, elegir: comprar(5) }]),
           { texto: 'Nada, gracias', activa: true, elegir: () => this.abrir('tienda') },
         ];
         this.avisar('X: volver a la tienda');
@@ -843,6 +872,8 @@ export class Menu implements Subsistema {
 
   /** Usa un objeto con una criatura del equipo y vuelve a donde toque. */
   private usar(id: string, i: number): void {
+    const o = DATOS.objetos[id];
+    if (o.tipo === 'tecnica') return this.ensenar(o.movimiento, i);
     const equipo = this.partida.equipo;
     const c = equipo[i];
     equipo[i] = usarObjeto(c, id, DATOS);
@@ -883,6 +914,33 @@ export class Menu implements Subsistema {
     };
     if (pendientes.length) {
       this.olvido = { indice: i, pendientes, notas, seguir };
+      this.abrir('olvidar');
+    } else seguir(notas.join(' '));
+  }
+
+  /**
+   * Enseña el ataque de un disco (D4). El disco no se gasta. Si ya sabe cuatro, elige cuál olvidar,
+   * como al subir de nivel; si no olvida ninguno, no lo aprende.
+   */
+  private ensenar(movimiento: string, i: number): void {
+    const equipo = this.partida.equipo;
+    const nombre = nombreDe(equipo[i], DATOS);
+    const r = repartirMovimientos(equipo[i], [movimiento], DATOS);
+    equipo[i] = r.criatura;
+    const notas = r.aprendidos.map((m) => `¡${nombre} aprende ${DATOS.movimientos[m]?.nombre ?? m}!`);
+    const seguir = (nota: string) => {
+      this.ctx.eventos.emit('sonido:tocar', { nombre: equipo[i].movimientos.some((m) => m.id === movimiento) ? 'nivel' : 'atras' });
+      this.partida.guardar();
+      if (this.usarEn !== null) {
+        this.usarEn = null;
+        this.irEquipo(i, nota);
+      } else {
+        this.abrir('mochila');
+        this.nota.textContent = nota;
+      }
+    };
+    if (r.pendientes.length) {
+      this.olvido = { indice: i, pendientes: r.pendientes, notas, seguir };
       this.abrir('olvidar');
     } else seguir(notas.join(' '));
   }
@@ -1035,6 +1093,12 @@ export class Menu implements Subsistema {
       if (c.estado) pie.append(el('i', 'menu-estado', NOMBRE_ESTADO[c.estado.tipo] ?? c.estado.tipo));
       // Sale a combatir la primera que está en pie, no la primera de la lista.
       if (i === equipo.findIndex((x) => x.vida > 0)) pie.append(el('i', 'menu-primera', 'Sale primera'));
+      // Al elegir con quién usar un disco: si puede aprenderlo (D4).
+      const disco = this.pantalla === 'objetivo' && this.objeto ? DATOS.objetos[this.objeto] : undefined;
+      if (disco?.tipo === 'tecnica') {
+        const puede = puedeAprenderTecnica(c, disco.id, DATOS);
+        pie.append(el('i', 'menu-chip', puede === 'puede' ? 'Puede aprenderlo' : puede === 'ya-sabe' ? 'Ya lo sabe' : 'No puede'));
+      }
       const datos = el('div', 'menu-tarjeta-datos');
       datos.append(cabeza, barraVida(c.vida, max), pie);
       t.append(miniatura(c), datos);
