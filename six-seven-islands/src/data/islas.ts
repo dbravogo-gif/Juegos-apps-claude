@@ -49,6 +49,8 @@ export interface DatosIsla {
   curanderos: Readonly<Record<string, string>>;
   /** Quién abre la tienda al acabar de hablarle. */
   tenderos: ReadonlySet<string>;
+  /** Quién abre el mostrador de discos de técnicas (D4: solo en el centro comercial de Santa Cruz). */
+  tiendasDiscos?: ReadonlySet<string>;
   /** El refugio al que se vuelve al perder si aún no te han curado en esta isla. */
   refugio: string;
   /** Dónde se aparece al llegar en barco: zona y casilla (de la zona) junto al muelle. */
@@ -191,6 +193,7 @@ export const TENERIFE: DatosIsla = {
   ],
   curanderos: { 'enfermera-santacruz': 'refugio-santacruz', 'enfermera-laguna': 'refugio-laguna', 'enfermera-puerto': 'refugio-puerto', 'enfermera-radazul': 'refugio-radazul', 'enfermera-buzanada': 'refugio-buzanada', 'enfermera-cristianos': 'refugio-cristianos', 'enfermera-canadas': 'refugio-canadas' },
   tenderos: new Set(['tendero-santacruz', 'tendero-laguna', 'tendero-puerto', 'tendero-radazul', 'tendero-buzanada', 'tendero-cristianos']),
+  tiendasDiscos: new Set(['dependienta-discos']),
   refugio: 'refugio-santacruz',
   llegada: { zona: 'santacruz', x: 29, y: 11 },
   // Sin fondos propios todavía (los pintará el autor: laurisilva, medianías, costa y Las Cañadas):

@@ -348,6 +348,9 @@ ya no hace nada (`tests/movimientos-iniciales.test.ts`, `tests/ia.test.ts`).
 2. **¿Los nombres?** (a) Los propongo yo, en español y con toques canarios donde encajen, y tú los
    cambias en el Excel (recomendado); (b) los pones tú.
 3. **¿Discos para enseñar ataques en las tiendas (MT, decisión D4)?** (a) Sí: unos 20 ataques que
-   no se aprenden por nivel (recomendado); (b) no.
+   no se aprenden por nivel (recomendado); (b) no. **Hecho (2026-12-07):** 20 discos en el
+   mostrador del centro comercial Meridiano (Santa Cruz); al comprar se elige de un uso (1000, 2000 o
+   3000, según la fuerza) o para siempre por el triple (autor). Se enseñan desde la mochila
+   (`src/data/tecnicas.ts`).
 4. **¿Mecánicas nuevas** (daño de rebote, varios golpes, congelación)? (a) No, con lo que hay basta
    (recomendado); (b) sí, alguna; dime cuál.

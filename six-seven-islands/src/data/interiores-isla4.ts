@@ -8,7 +8,12 @@ import { GIMNASIO_AGUA } from './gimnasio-agua';
 
 const SALAS: Record<string, DefSala> = {
   'refugio-santacruz': { nombre: 'Refugio de Santa Cruz', gente: vive('enfermera-santacruz') },
-  'tienda-santacruz': { nombre: 'Tienda de Santa Cruz', gente: vive('tendero-santacruz') },
+  // El centro comercial (D4, 2026-12-05; nombre provisional): la tienda de siempre y, a un lado, el
+  // mostrador de discos de técnicas, el único sitio donde se venden.
+  'tienda-santacruz': {
+    nombre: 'Centro comercial Meridiano',
+    gente: (s) => [...vive('tendero-santacruz')(s), { id: 'dependienta-discos', x: 1, y: 4, mira: 'e' }],
+  },
   'casa-santacruz-1': { nombre: 'Casa de la Rambla', gente: vive('vecino-santacruz-1', 'Los laureles de la Rambla los plantaron hace más de cien años. Dan una sombra que no da ningún toldo.') },
   'casa-santacruz-2': { nombre: 'Casa de la Rambla', gente: vive('vecina-santacruz-2', 'Desde el balcón veo llegar los barcos. El de Agaete siempre entra a la misma hora.') },
   'casa-santacruz-3': { nombre: 'Casa de Santa Cruz', gente: vive('vecino-santacruz-3', 'El museo de aquí al lado guarda huesos de lagartos gigantes. De los de antes, ¿eh?') },

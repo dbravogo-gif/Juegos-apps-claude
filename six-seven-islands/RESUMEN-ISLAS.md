@@ -137,6 +137,9 @@ Dos ramas desde Santa Cruz, una detrás de otra. El detalle está en `ISLA-4.md`
     Blanca cura tu madre. Los caseríos (Ajuy, Cofete, La Isleta y Bandama) no tienen.
 - **D4, las tiendas:** venden más y mejor cuanto más avanzada es la zona.
   - Alguna tienda especial vende cosas más fuertes de lo que toca y MT; dónde, se verá.
+  - Las MT, en el centro comercial **Meridiano** de Santa Cruz (autor, 2026-12-07): un mostrador de
+    20 discos que se compran de un uso o para siempre por el triple (`src/data/tecnicas.ts`).
+    **Hecho (2026-12-07).**
   - El orden de los cubos se queda (2026-11-26): blanco, verde, azul, rojo y morado.
   - Tiendas de Lanzarote: cubos blancos y pociones, poco más (Arrecife no tiene tienda: se le pone).
   - Gran Canaria: además, cubos verdes y algún cubo especial (por ejemplo, para capturar Bichos).

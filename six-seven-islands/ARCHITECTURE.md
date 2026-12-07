@@ -175,7 +175,7 @@ export class Sistema implements Subsistema {
 | `entrenador:visto` | `{ id }` | `partida` |
 | `menu:abrir` | `{}` | `partida` |
 | `jugador:viaja` | `{ isla }` | `partida` (justo antes de recargar en la otra isla) |
-| `tienda:abrir` | `{}` | `partida` |
+| `tienda:abrir` | `{ discos? }` (el mostrador de discos del Meridiano) | `partida` |
 | `jugador:elegido` | `{ nombre, persona }` | `partida` |
 | `sonido:tocar` | `{ nombre }` | `partida`, `combate`, `menu`, `inicio` |
 | `sonido:alternar` | `{}` | `menu` |

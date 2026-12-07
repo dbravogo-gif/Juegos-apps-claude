@@ -144,15 +144,22 @@ Lista viva (2026-11-13). Lo de arriba son decisiones; esto es trabajo suyo:
   - el gimnasio de Aire nuevo (D5): cuatro molinos, y uno te echa al sitio equivocado si no lo
     vuelves a girar;
   - las miniaturas del Equipo (Z → Equipo), también con una criatura debilitada;
-  - la escena de recibir la inicial (D8), en una partida nueva: en el museo y con el anciano.
+  - la escena de recibir la inicial (D8), en una partida nueva: en el museo y con el anciano;
+  - los discos (D4, 2026-12-07): en el centro comercial Meridiano de Santa Cruz, la dependienta de la
+    izquierda; cómpralos de un uso o para siempre y enséñalos desde la mochila (Técnicas).
 - **D9, lo que parece de prototipo:** elegir de la lista de candidatas (2026-11-30): pasos cerrados de
   bloques lisos; vacíos de Sotavento, Ajuy y Cofete; jardines de Puerto del Rosario y Morro Jable sin
   nada encima; gimnasio de Aire por dentro; edificios provisionales (museo, gimnasios, faro); gente y
   estatuas de KayKit; criaturas sin animación; golpes sin animación de ataque; chispas y partículas
   de bolitas y píldoras; luz sin contorno.
-- **La línea que se transforma** (avión de papel → hélice → caza, en el juego desde el 2026-11-30):
-  sus **nombres**, sus **tipos** (provisionales: Aire y Eléctrico/Aire), si valen sus estadísticas y
-  **dónde se encuentra** (hoy, solo en la Caja de criaturas del modo desarrollador).
+- **La línea que se transforma** (Planin → Helivolt → Estratojet; nombres del autor, 2026-12-07, y
+  cada forma de avión y de robot se llama igual): faltan sus **tipos** (provisionales: Aire y
+  Eléctrico/Aire) y si valen sus estadísticas. **Dónde (autor, 2026-12-07):** te la dan en una pelea
+  opcional bastante fuerte, «mejor en uno de los dos aeropuertos»: Claude elige el del sur, cerca de
+  Los Cristianos, que llega al final de la isla y pega con una pelea fuerte.
+- **Edificios con Meshy** (autor, 2026-12-07; `EDIFICIOS.md`): el auditorio, el castillo de San Felipe
+  y la catedral de La Laguna, subidos. **Los gimnasios, igual:** generar las cinco imágenes con los
+  prompts de `EDIFICIOS.md` y pasarlas a 3D. Y algún edificio de otras islas.
 - **Pasar los nombres de Pok50 a Pok54** cuando los tenga (autor, 2026-11-29: «ya te pasaré el
   nombre»).
 - **Probar Tenerife** (2026-11-30; el autor lo probará todo junto), puntuando de 1 a 5. Con el modo
@@ -180,9 +187,9 @@ Lista viva (2026-11-13). Lo de arriba son decisiones; esto es trabajo suyo:
     pueblo; el pinar entre zonas; el barranco hundido y las viñas en filas de La Matanza; los
     magos de Tegueste y los bueyes; los acantilados de Los Gigantes; la ola en el gimnasio del Puerto;
     el sanatorio en ruinas de Abades; la plaza de Tegueste de fiesta, con guirnaldas y bailadores.
-- **Revisar la lista de ataques** (2026-12-02): hoja «Ataques» de
-  `conceptos/criaturas/plan-criaturas.xlsx`. Cambia los nombres que no te gusten (y los números, si
-  quieres) y súbelo; o dime solo qué cambiar. Son 151, por tipo y por escalón.
+- **Los ataques (olvidar uno, lo que aprende cada una, la Tila y el Colirio, la hoja «Ataques»):** los
+  revisa Claude (autor, 2026-12-07: «revísalo tú, con eso me vale; cuando lo pruebe bien jugable te
+  diré más»).
 - **Pintar los cuatro fondos de Tenerife** (`src/assets/fondos/LEEME.md`): laurisilva, medianías,
   costa y Las Cañadas. Se suben a `six-seven-islands/fondos/` como «Fondos Combate <paisaje>».
 - **Repintar fondos** (autor, 2026-11-29: «ya te haré los fondos de nuevo, recuérdamelo de vez en

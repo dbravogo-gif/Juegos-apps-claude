@@ -20,6 +20,17 @@ export const GUION_ISLA4: Guion = {
   'tendero-santacruz': [
     { dialogo: { lineas: [{ quien: 'Tendero', texto: '¡Buenas! Si vas para el monte, llévate pociones: en Anaga la niebla cansa.' }] } },
   ],
+  // El mostrador de discos de técnicas (D4): al acabar de hablar, abre su tienda.
+  'dependienta-discos': [
+    {
+      dialogo: {
+        lineas: [
+          { quien: 'Dependienta', texto: '¡Bienvenido al mostrador de discos! Cada disco enseña un ataque a las criaturas de su tipo.' },
+          { quien: 'Dependienta', texto: 'Los hay de un uso y para siempre, que cuestan el triple pero no se gastan nunca. En todo el archipiélago, solo los vendemos aquí.' },
+        ],
+      },
+    },
+  ],
   'enfermera-laguna': [
     { dialogo: { lineas: [{ quien: 'Enfermera', texto: 'Bienvenido a La Laguna. Antes de subir a Anaga, deja a tu equipo como nuevo.' }] } },
   ],

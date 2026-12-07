@@ -128,6 +128,18 @@ describe('Tenerife (isla 4), fases 1 y 2', () => {
     expect(TENERIFE.interiores.some((d) => d.id === TENERIFE.refugio)).toBe(true);
   });
 
+  it('en el Meridiano, la dependienta de los discos está en el suelo, se llega a ella y abre su mostrador', () => {
+    const def = TENERIFE.interiores.find((d) => d.id === 'tienda-santacruz')!;
+    expect(def.nombre).toBe('Centro comercial Meridiano');
+    const p = def.personajes.find((x) => x.id === 'dependienta-discos')!;
+    expect(def.mapa[p.y][p.x]).toBe('m');
+    const s = construirInterior(def, { x: 0, y: 0 });
+    const llega = alcanzables(s, [clave(def.entrada.x, def.entrada.y)]);
+    expect([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => llega.has(clave(p.x + dx, p.y + dy)))).toBe(true);
+    expect(TENERIFE.tiendasDiscos?.has('dependienta-discos')).toBe(true);
+    expect(GUION_ISLA4['dependienta-discos']).toBeDefined();
+  });
+
   it('el objetivo lleva a Anaga, al Puerto y, tras el gimnasio, a la romería de Tegueste', () => {
     const o = TENERIFE.objetivos;
     expect(objetivoActual(o, [])).toBe(o[0]!.texto);

@@ -5,7 +5,8 @@
 // Las imágenes son del autor y los modelos, de Meshy (conceptos/transformer/). Fuera del plan de
 // 203 (PLAN-CRIATURAS.md): sus números de la lista se pondrán al ordenarla.
 //
-// Nombres, tipos y estadísticas, PROVISIONALES hasta que el autor los decida. Ataques, los de Aire y
+// Nombres del autor (2026-12-07): Planin, Helivolt y Estratojet; la forma de avión y la de robot se
+// llaman igual. Tipos y estadísticas, PROVISIONALES hasta que el autor los decida. Ataques, los de Aire y
 // Comunes que hay hasta que llegue la lista nueva (PLAN-ATAQUES.md).
 
 import type { Especie, Estadisticas } from '../core/modelo';
@@ -29,7 +30,7 @@ const ataques3 = aprende([1, 'picado'], [1, 'rafaga'], [1, 'trompazo-de-hierro']
 export const ESPECIES_TRANSFORMABLES: Especie[] = [
   {
     id: 'cx1-1',
-    nombre: 'Avión de papel',
+    nombre: 'Planin',
     tipos: ['aire'],
     base: base(40, 45, 35, 50, 35, 70),
     expBase: 55,
@@ -42,7 +43,7 @@ export const ESPECIES_TRANSFORMABLES: Especie[] = [
   // 2.ª forma: la misma suma (410) repartida al revés en avión y en robot.
   {
     id: 'cx1-2',
-    nombre: 'Hélice',
+    nombre: 'Helivolt',
     tipos: ['electrico', 'aire'],
     base: base(55, 75, 50, 85, 55, 90),
     expBase: 140,
@@ -55,7 +56,7 @@ export const ESPECIES_TRANSFORMABLES: Especie[] = [
   },
   {
     id: 'cx1-2r',
-    nombre: 'Hélice (robot)',
+    nombre: 'Helivolt',
     tipos: ['electrico', 'aire'],
     base: base(75, 70, 85, 60, 80, 40),
     expBase: 140,
@@ -69,7 +70,7 @@ export const ESPECIES_TRANSFORMABLES: Especie[] = [
   // 3.ª forma: 535.
   {
     id: 'cx1-3',
-    nombre: 'Caza',
+    nombre: 'Estratojet',
     tipos: ['electrico', 'aire'],
     base: base(75, 100, 65, 115, 70, 110),
     expBase: 170,
@@ -81,7 +82,7 @@ export const ESPECIES_TRANSFORMABLES: Especie[] = [
   },
   {
     id: 'cx1-3r',
-    nombre: 'Caza (robot)',
+    nombre: 'Estratojet',
     tipos: ['electrico', 'aire'],
     base: base(100, 95, 115, 80, 100, 45),
     expBase: 170,
