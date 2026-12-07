@@ -18,10 +18,24 @@ export function enVenta(objetos: Readonly<Record<string, Objeto>>, isla: number)
   return Object.values(objetos).filter((o) => o.precio !== undefined && o.tipo !== 'clave' && o.tipo !== 'tecnica' && (o.desdeIsla ?? 1) <= isla);
 }
 
+/** Un disco para siempre cuesta el triple que el de un uso (autor, 2026-12-07). */
+export const VECES_PARA_SIEMPRE = 3;
+
 /**
- * Lo que vende el mostrador de técnicas del centro comercial (D4, 2026-12-05): los discos con precio,
- * los que ya tienes también (salen como «ya lo tienes»: no se gastan).
+ * Lo que vende el mostrador de técnicas del centro comercial Meridiano (D4): un renglón por ataque,
+ * el disco de un uso. El de para siempre se elige al comprar (`discoParaSiempre`).
  */
 export function enVentaEspecial(objetos: Readonly<Record<string, Objeto>>): Objeto[] {
-  return Object.values(objetos).filter((o) => o.precio !== undefined && o.tipo === 'tecnica');
+  return Object.values(objetos).filter((o) => o.precio !== undefined && o.tipo === 'tecnica' && !o.siempre);
+}
+
+/** El disco para siempre del mismo ataque que este. */
+export function discoParaSiempre(objetos: Readonly<Record<string, Objeto>>, disco: Objeto): Objeto | undefined {
+  if (disco.tipo !== 'tecnica') return undefined;
+  return Object.values(objetos).find((o) => o.tipo === 'tecnica' && o.siempre && o.movimiento === disco.movimiento);
+}
+
+/** Si el disco se gasta al enseñar su ataque (los de un uso). */
+export function seGastaAlEnsenar(o: Objeto): boolean {
+  return o.tipo === 'tecnica' && !o.siempre;
 }

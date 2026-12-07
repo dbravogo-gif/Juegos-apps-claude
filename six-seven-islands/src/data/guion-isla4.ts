@@ -26,7 +26,7 @@ export const GUION_ISLA4: Guion = {
       dialogo: {
         lineas: [
           { quien: 'Dependienta', texto: '¡Bienvenido al mostrador de discos! Cada disco enseña un ataque a las criaturas de su tipo.' },
-          { quien: 'Dependienta', texto: 'Y no se gasta: lo usas desde la mochila tantas veces como quieras. En todo el archipiélago, solo los vendemos aquí.' },
+          { quien: 'Dependienta', texto: 'Los hay de un uso y para siempre, que cuestan el triple pero no se gastan nunca. En todo el archipiélago, solo los vendemos aquí.' },
         ],
       },
     },

@@ -19,7 +19,7 @@ import { crearCriatura, curarDelTodo, nombreDe, objetoUtil, puedeAprenderTecnica
 import { transformarCriatura } from '../../core/combate';
 import { calcularEstadisticas, vidaMaxima } from '../../core/estadisticas';
 import { exportarCodigo, importarCodigo } from '../../core/guardado';
-import { enVenta, enVentaEspecial } from '../../core/economia';
+import { discoParaSiempre, enVenta, enVentaEspecial, seGastaAlEnsenar } from '../../core/economia';
 import { ESTADISTICAS, type Criatura, type Estadistica } from '../../core/modelo';
 import { aprenderMovimiento, evolucionesPosibles, expParaNivel, movimientosDelNivel, repartirMovimientos } from '../../core/progreso';
 import { describirMovimiento } from '../../core/describir';
@@ -546,7 +546,7 @@ export class Menu implements Subsistema {
             };
           }
           return {
-            texto: o.tipo === 'tecnica' ? o.nombre : `${o.nombre} ×${n}`,
+            texto: o.tipo === 'tecnica' && o.siempre ? o.nombre : `${o.nombre} ×${n}`,
             activa: curativo && (destino ? objetoUtil(destino, id, DATOS) : equipo.some((c) => objetoUtil(c, id, DATOS))),
             dato: id,
             elegir: () => {
@@ -775,15 +775,19 @@ export class Menu implements Subsistema {
         this.titulo.textContent = `${this.discos ? 'Discos de técnicas' : 'Tienda'} · ${dinero} de dinero`;
         this.avisar('Esc: salir');
         if (this.discos) {
-          // Los discos no se gastan: uno de cada basta. Dice quién de tu equipo puede aprenderlo.
+          // Un renglón por ataque, con el precio de un uso y el de para siempre (se elige al comprar).
+          // Si ya lo tienes para siempre, no hace falta otro. Dice quién de tu equipo puede aprenderlo.
           this.opciones = [
             ...enVentaEspecial(DATOS.objetos).map((o) => {
-              const tienes = (this.partida.mochila[o.id] ?? 0) > 0;
+              const siempre = discoParaSiempre(DATOS.objetos, o)!;
+              const tienesSiempre = (this.partida.mochila[siempre.id] ?? 0) > 0;
+              const deUnUso = this.partida.mochila[o.id] ?? 0;
               const pueden = equipo.filter((c) => puedeAprenderTecnica(c, o.id, DATOS) === 'puede').map((c) => nombreDe(c, DATOS));
               return {
-                texto: `${o.nombre} · ${tienes ? 'ya lo tienes' : o.precio}`,
-                detalle: `${o.descripcion} ${pueden.length ? `En tu equipo puede aprenderlo: ${pueden.join(', ')}.` : 'Nadie de tu equipo puede aprenderlo ahora.'}`,
-                activa: !tienes && dinero >= o.precio!,
+                // Sin «Disco de» delante, para que quepa en un renglón.
+                texto: `${DATOS.movimientos[siempre.tipo === 'tecnica' ? siempre.movimiento : '']?.nombre} · ${tienesSiempre ? 'lo tienes para siempre' : `${o.precio} · para siempre, ${siempre.precio}`}`,
+                detalle: `${siempre.descripcion.replace(' No se gasta.', '')}${deUnUso ? ` Tienes ${deUnUso} de un uso.` : ''} ${pueden.length ? `En tu equipo puede aprenderlo: ${pueden.join(', ')}.` : 'Nadie de tu equipo puede aprenderlo ahora.'}`,
+                activa: !tienesSiempre && dinero >= o.precio!,
                 elegir: () => {
                   this.objeto = o.id;
                   this.abrir('compra');
@@ -843,20 +847,32 @@ export class Menu implements Subsistema {
       case 'compra': {
         const o = DATOS.objetos[this.objeto!];
         const precio = o.precio!;
-        const comprar = (n: number) => () => {
-          this.partida.dinero -= precio * n;
-          this.partida.mochila[o.id] = (this.partida.mochila[o.id] ?? 0) + n;
+        const comprar = (obj: typeof o, n: number) => () => {
+          this.partida.dinero -= obj.precio! * n;
+          this.partida.mochila[obj.id] = (this.partida.mochila[obj.id] ?? 0) + n;
           this.ctx.eventos.emit('sonido:tocar', { nombre: 'comprar' });
           this.abrir('tienda');
-          this.avisar(`Compras ${n === 1 ? o.nombre : `${n} × ${o.nombre}`}. ¡Gracias!`);
+          this.avisar(`Compras ${n === 1 ? obj.nombre : `${n} × ${obj.nombre}`}. ¡Gracias!`);
         };
         this.titulo.textContent = `Comprar ${o.nombre} · tienes ${this.partida.dinero}`;
-        this.opciones = [
-          { texto: `×1 · ${precio}`, activa: this.partida.dinero >= precio, elegir: comprar(1) },
-          // Un disco no se gasta: no se compran cinco.
-          ...(o.tipo === 'tecnica' ? [] : [{ texto: `×5 · ${precio * 5}`, activa: this.partida.dinero >= precio * 5, elegir: comprar(5) }]),
-          { texto: 'Nada, gracias', activa: true, elegir: () => this.abrir('tienda') },
-        ];
+        // Un disco: de un uso, o para siempre por el triple (autor, 2026-12-07).
+        const siempre = discoParaSiempre(DATOS.objetos, o);
+        this.opciones = siempre
+          ? [
+              { texto: `De un uso · ${precio}`, detalle: 'Se gasta al enseñarlo.', activa: this.partida.dinero >= precio, elegir: comprar(o, 1) },
+              {
+                texto: `Para siempre · ${siempre.precio}`,
+                detalle: 'No se gasta: enséñalo a todas las que quieras.',
+                activa: this.partida.dinero >= siempre.precio!,
+                elegir: comprar(siempre, 1),
+              },
+              { texto: 'Nada, gracias', activa: true, elegir: () => this.abrir('tienda') },
+            ]
+          : [
+              { texto: `×1 · ${precio}`, activa: this.partida.dinero >= precio, elegir: comprar(o, 1) },
+              { texto: `×5 · ${precio * 5}`, activa: this.partida.dinero >= precio * 5, elegir: comprar(o, 5) },
+              { texto: 'Nada, gracias', activa: true, elegir: () => this.abrir('tienda') },
+            ];
         this.avisar('X: volver a la tienda');
         break;
       }
@@ -873,7 +889,7 @@ export class Menu implements Subsistema {
   /** Usa un objeto con una criatura del equipo y vuelve a donde toque. */
   private usar(id: string, i: number): void {
     const o = DATOS.objetos[id];
-    if (o.tipo === 'tecnica') return this.ensenar(o.movimiento, i);
+    if (o.tipo === 'tecnica') return this.ensenar(id, o.movimiento, i);
     const equipo = this.partida.equipo;
     const c = equipo[i];
     equipo[i] = usarObjeto(c, id, DATOS);
@@ -919,17 +935,19 @@ export class Menu implements Subsistema {
   }
 
   /**
-   * Enseña el ataque de un disco (D4). El disco no se gasta. Si ya sabe cuatro, elige cuál olvidar,
-   * como al subir de nivel; si no olvida ninguno, no lo aprende.
+   * Enseña el ataque de un disco (D4). Si ya sabe cuatro, elige cuál olvidar, como al subir de nivel;
+   * si no olvida ninguno, no lo aprende. El de un uso se gasta solo si lo aprende.
    */
-  private ensenar(movimiento: string, i: number): void {
+  private ensenar(id: string, movimiento: string, i: number): void {
     const equipo = this.partida.equipo;
     const nombre = nombreDe(equipo[i], DATOS);
     const r = repartirMovimientos(equipo[i], [movimiento], DATOS);
     equipo[i] = r.criatura;
     const notas = r.aprendidos.map((m) => `¡${nombre} aprende ${DATOS.movimientos[m]?.nombre ?? m}!`);
     const seguir = (nota: string) => {
-      this.ctx.eventos.emit('sonido:tocar', { nombre: equipo[i].movimientos.some((m) => m.id === movimiento) ? 'nivel' : 'atras' });
+      const aprendido = equipo[i].movimientos.some((m) => m.id === movimiento);
+      if (aprendido && seGastaAlEnsenar(DATOS.objetos[id])) this.partida.mochila[id] = Math.max(0, (this.partida.mochila[id] ?? 0) - 1);
+      this.ctx.eventos.emit('sonido:tocar', { nombre: aprendido ? 'nivel' : 'atras' });
       this.partida.guardar();
       if (this.usarEn !== null) {
         this.usarEn = null;
@@ -974,7 +992,10 @@ export class Menu implements Subsistema {
     const tienda = ESTILO_TIENDA.has(this.pantalla);
     if (REJILLA.has(this.pantalla)) {
       // Se elige en la rejilla de la izquierda: la columna solo dice qué hacer.
-      const instruccion = { equipo: 'Elige una criatura.', mover: '¿Con quién la cambias de sitio?', objetivo: '¿Con quién lo usas?' }[this.pantalla as 'equipo' | 'mover' | 'objetivo'];
+      const disco = this.objeto ? DATOS.objetos[this.objeto]?.tipo === 'tecnica' : false;
+      const instruccion = { equipo: 'Elige una criatura.', mover: '¿Con quién la cambias de sitio?', objetivo: disco ? '¿A quién se lo enseñas?' : '¿Con quién lo usas?' }[
+        this.pantalla as 'equipo' | 'mover' | 'objetivo'
+      ];
       this.lista.replaceChildren(el('p', 'menu-instruccion', instruccion));
     } else {
       this.lista.replaceChildren(
@@ -1188,7 +1209,19 @@ export class Menu implements Subsistema {
   private textoObjeto(o: Opcion | undefined): HTMLElement[] {
     if (typeof o?.dato !== 'string') return [el('p', 'menu-ayuda', BOLSILLOS[this.bolsillo].vacio)];
     const obj = DATOS.objetos[o.dato];
-    const uso = obj.tipo === 'captura' ? 'Se lanza en combate, contra una criatura salvaje.' : obj.tipo === 'clave' ? 'Un objeto importante: no se gasta.' : o.activa ? 'A: usar.' : 'Ahora no le hace falta a nadie.';
+    const tecnica = obj.tipo === 'tecnica';
+    const uso =
+      obj.tipo === 'captura'
+        ? 'Se lanza en combate, contra una criatura salvaje.'
+        : obj.tipo === 'clave'
+          ? 'Un objeto importante: no se gasta.'
+          : o.activa
+            ? `A: ${tecnica ? 'enseñarlo' : 'usar'}.`
+            : tecnica
+              ? 'Nadie de tu equipo puede aprenderlo ahora.'
+              : 'Ahora no le hace falta a nadie.';
+    // Un disco para siempre no se cuenta: se tiene o no.
+    if (tecnica && obj.siempre) return [el('h2', undefined, obj.nombre), el('p', 'menu-ayuda', obj.descripcion), el('p', 'menu-dato', uso)];
     if (o.dato === 'repartidor') return [el('h2', undefined, obj.nombre), el('p', 'menu-ayuda', obj.descripcion), el('p', 'menu-dato', `Está ${this.partida.repartir ? 'encendido' : 'apagado'}. A: ${this.partida.repartir ? 'apagarlo' : 'encenderlo'}.`)];
     return [el('h2', undefined, obj.nombre), el('p', 'menu-ayuda', obj.descripcion), el('p', 'menu-dato', `Tienes ${this.partida.mochila[o.dato] ?? 0}. ${uso}`)];
   }

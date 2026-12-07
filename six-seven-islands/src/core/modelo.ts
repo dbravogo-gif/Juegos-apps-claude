@@ -153,7 +153,8 @@ export type Objeto = ObjetoBase &
      * esos tipos (`todos`, a cualquiera). No se gasta: se compra una vez y vale para siempre. Solo
      * se vende en la tienda especial (`enVentaEspecial`).
      */
-    | { tipo: 'tecnica'; movimiento: string; tipos: readonly string[] | 'todos' }
+    // Un disco de técnica: de un uso, o para siempre (`siempre`) por el triple (autor, 2026-12-07).
+    | { tipo: 'tecnica'; movimiento: string; tipos: readonly string[] | 'todos'; siempre?: true }
   );
 
 export interface DatosJuego {
