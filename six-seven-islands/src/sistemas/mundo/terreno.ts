@@ -257,7 +257,10 @@ export function colorDeCasilla(m: Mundo, k: number, esCumbre = false, c = new Co
 function colorArriba(cm: CasillaMundo | undefined, esCumbre: boolean, isla: ColoresIsla, zona?: DefZona): string {
   if (esCumbre) return isla?.cumbre ?? COLORES.cumbre;
   if (!cm) return COLORES.tierra;
-  return zona?.suelo?.[cm.c] ?? isla?.suelo?.[cm.c] ?? COLOR_ARRIBA[cm.c] ?? COLORES.arenaCaramelo; // bajo los edificios, como el camino
+  // Bajo los edificios singulares (`M`), el suelo de la zona: los de Meshy no llenan el solar y
+  // asomaba el naranja de debajo de las casas (2026-12-07).
+  const c = cm.c === 'M' ? ':' : cm.c;
+  return zona?.suelo?.[c] ?? isla?.suelo?.[c] ?? COLOR_ARRIBA[c] ?? COLORES.arenaCaramelo; // bajo los edificios, como el camino
 }
 
 function colorLado(cm: CasillaMundo | undefined, esCumbre: boolean, isla: ColoresIsla): string {

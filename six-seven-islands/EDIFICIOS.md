@@ -54,9 +54,13 @@ Parte común de los cinco prompts (va antes de lo de cada uno):
 
 | Edificio | Isla y zona | Dónde va | Estado |
 | --- | --- | --- | --- |
-| Auditorio | Tenerife, Santa Cruz | En el paseo junto al mar | Imagen hecha (2026-12-07) |
-| Catedral | Tenerife, La Laguna | En lugar de la de bloques | Imagen hecha, de frente |
-| Castillo de San Felipe | Tenerife, Puerto de la Cruz | En la costa, junto a la playa negra | Imagen hecha |
+| Auditorio | Tenerife, Santa Cruz | Junto al paseo del mar, solar de 7 × 5 | En el juego (2026-12-07) |
+| Catedral | Tenerife, La Laguna | En lugar de la de bloques, 6 × 6 | En el juego (2026-12-07) |
+| Castillo de San Felipe | Tenerife, Puerto de la Cruz | En la costa, al este, 5 × 5 | En el juego (2026-12-07) |
+
+Cómo se meten: el GLB aligerado con `herramientas/aligerar-glb.py` (de unos 9 MB a 1 MB: textura de
+color a 1K) va a `public/modelos/edificios/`; su solar, un `M` sin puerta en el mapa, y su línea en
+`src/data/edificios-meshy.ts`. El mundo lo escala entero hasta caber en el solar, mirando al sur.
 
 De otras islas («haremos también alguna cosa», autor, 2026-12-07). Propuesta de Claude, uno por
 isla y en zonas ya hechas: el castillo de San Gabriel (Arrecife), la iglesia de Betancuria (hoy, de

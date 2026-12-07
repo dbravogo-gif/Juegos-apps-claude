@@ -3,7 +3,7 @@
 // y nubes). Cada isla elige sus estilos por zona (casas, árboles y flora) y sus colores. Lee el
 // estado de «partida» para abrir los pasos y quitar los objetos recogidos; no lo cambia.
 
-import { BoxGeometry, ConeGeometry, CylinderGeometry, InstancedMesh, Matrix4, Mesh, PlaneGeometry, Quaternion, SphereGeometry, Vector3, type BufferGeometry, type Material } from 'three/webgpu';
+import { Box3, BoxGeometry, ConeGeometry, CylinderGeometry, InstancedMesh, Matrix4, Mesh, PlaneGeometry, Quaternion, SphereGeometry, Vector3, type BufferGeometry, type Material, type Object3D } from 'three/webgpu';
 import { attribute } from 'three/tsl';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { TRANSITABLES, clave, deClave, edificios, type Casilla, type DefZona, type Mundo as MundoLogico } from '../../core/mundo';
@@ -19,6 +19,8 @@ import { bocaCueva } from './kit';
 import { VARIANTES, piezaKit, type PiezaKit } from './kit';
 import { geometriaEspuma, geometriaPiezasMar, planMar } from './mar';
 import { DATOS_COMBATE_PRUEBA } from '../../data/combate-prueba';
+import { EDIFICIOS_MESHY, claveEdificio } from '../../data/edificios-meshy';
+import { aMaterialDelJuego, cargarModelo, rutaModelo } from '../../arte/modelos';
 
 const OCULTA = new Matrix4().makeScale(0, 0, 0);
 const TROZO = 12;
@@ -147,6 +149,9 @@ export class Mundo implements Subsistema {
   private geometrias: BufferGeometry[] = [];
   private materiales: Material[] = [];
   private mallas: Mesh[] = [];
+  /** Los edificios de Meshy, que llegan cargados más tarde (EDIFICIOS.md). */
+  private modelos: Object3D[] = [];
+  private desmontado = false;
   private piezas = new Map<string, BufferGeometry>();
   /** Material de todo lo hecho por código con color por vértice: casas, kit y malpaís. */
   private materialColores!: MaterialDiorama;
@@ -287,6 +292,13 @@ export class Mundo implements Subsistema {
         const sala = e.puertas.length ? this.partida.salaDePuerta(e.puertas[0]) : undefined;
         const uso = e.tipo === 'S' && sala?.startsWith('bar') ? 'bar' : USO_CASA[e.tipo];
         if (e.tipo === 'M' && !e.puertas.length) {
+          // Un edificio de Meshy, si el solar tiene uno (el auditorio, la catedral de La Laguna...).
+          const z = m.zonas.get(zona)!;
+          const meshy = EDIFICIOS_MESHY[claveEdificio(zona, Math.min(...xs) - z.origen.x, Math.min(...ys) - z.origen.y)];
+          if (meshy) {
+            this.colocarMeshy(meshy.modelo, e, cx, cz, base);
+            continue;
+          }
           // Un museo sin puerta es la iglesia del pueblo (Betancuria): no se entra.
           const geometria = iglesia(e.ancho, e.fondo);
           const templo = new Mesh(geometria, this.materialColores);
@@ -683,7 +695,29 @@ export class Mundo implements Subsistema {
     }
   }
 
+  /**
+   * Un edificio de Meshy en su solar: escalado entero, sin deformarlo, hasta caber en él, centrado y
+   * apoyado en el suelo. Llega cuando termina de cargar; hasta entonces el solar queda vacío.
+   */
+  private colocarMeshy(modelo: string, e: { ancho: number; fondo: number; casillas: readonly number[] }, cx: number, cz: number, base: number): void {
+    void cargarModelo(rutaModelo(`edificios/${modelo}.glb`)).then((gltf) => {
+      if (this.desmontado) return;
+      const raiz = gltf.scene.clone(true);
+      this.materiales.push(...aMaterialDelJuego(raiz));
+      const caja = new Box3().setFromObject(raiz);
+      const tam = caja.getSize(new Vector3());
+      const s = Math.min(e.ancho / tam.x, e.fondo / tam.z);
+      raiz.scale.setScalar(s);
+      raiz.position.set(cx - ((caja.min.x + caja.max.x) / 2) * s, base - caja.min.y * s, cz - ((caja.min.z + caja.max.z) / 2) * s);
+      this.ctx.escena.add(raiz);
+      this.modelos.push(raiz);
+      for (const k of e.casillas) this.subirTapa(k, base + tam.y * s);
+    });
+  }
+
   dispose(): void {
+    this.desmontado = true;
+    for (const o of this.modelos) o.removeFromParent();
     for (const m of this.mallas) m.removeFromParent();
     for (const g of this.geometrias) g.dispose();
     for (const m of this.materiales) m.dispose();
