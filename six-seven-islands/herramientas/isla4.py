@@ -66,6 +66,7 @@ z.p(19, 15, 'f')                                                # la fuente del 
 z.edificio(6, 21, 4, 4, 'C', 7, 'casa-santacruz-4')
 z.r(12, 21, 6, 3, '.')                                          # una placita con árboles
 for x, y in ((12, 21), (17, 21), (14, 23)): z.p(x, y, 'T')
+z.r(18, 20, 7, 5, 'M')                                          # el auditorio, junto al mar (Meshy; data/edificios-meshy.ts)
 # La parada de la 111: la marquesina (`Z`) y la guagua aparcada (`&`), junto al conductor (3, 26).
 z.p(1, 26, 'Z'); z.r(1, 23, 1, 3, '&')
 alt = alturas(z, lambda x, y, c: 0 if c == '~' else 1 if x <= 5 and y <= 2 else 0)
@@ -171,7 +172,7 @@ for x, y in ((2, 14), (9, 14), (2, 17), (9, 17)): z.p(x, y, 'T')
 z.edificio(13, 15, 4, 4, 'C', 14, 'casa-puerto-2')
 z.edificio(18, 15, 4, 4, 'C', 19, 'casa-puerto-3')
 z.edificio(2, 21, 4, 3, 'C', 3, 'casa-puerto-4')
-for x, y in ((29, 7), (31, 7), (33, 7), (29, 9), (31, 9), (33, 9)): z.p(x, y, 'b')   # plataneras junto a la calle
+z.r(29, 7, 5, 5, 'M')                                           # el castillo de San Felipe, en la costa (Meshy)
 for y in range(15, 24):                                         # la finca de plataneras, con hierba entre las filas
     z.r(25, y, 10, 1, 'b' if y % 2 == 0 else '"')
 z.r(24, 14, 1, 10, '"'); z.r(24, 14, 11, 1, '"')
@@ -401,6 +402,7 @@ PERSONAJES = {
    "{ id: 'pescador-darsena', x: 27, y: 20, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'En la dársena pican las mejores criaturas de la isla. ¡Mira lo que he sacado hoy!' }",
    "{ id: 'vecina-santacruz', x: 14, y: 13, mira: 's', frase: 'Por la noche, la Rambla huele a flores. Y en carnaval no se puede ni pasar.' }",
    "{ id: 'nino-santacruz', x: 22, y: 18, mira: 'n', frase: '¡En carnaval esta plaza se llena de comparsas! Yo voy de criatura de agua.' }",
+   "{ id: 'paseante-auditorio', x: 21, y: 25, mira: 'n', frase: 'El auditorio parece una ola blanca a punto de romper contra el mar. Dentro dan conciertos.' }",
    # La guagua 111 al sur (fase 3): el conductor espera en la parada.
    "{ id: 'conductor-guagua', x: 3, y: 26, mira: 'n', frase: 'La guagua 111 baja al sur por la autopista, parando en cada pueblo, hasta Los Cristianos.' }",
  ],
