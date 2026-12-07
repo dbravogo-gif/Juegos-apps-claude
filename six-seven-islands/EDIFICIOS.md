@@ -65,3 +65,26 @@ color a 1K) va a `public/modelos/edificios/`; su solar, un `M` sin puerta en el 
 De otras islas («haremos también alguna cosa», autor, 2026-12-07). Propuesta de Claude, uno por
 isla y en zonas ya hechas: el castillo de San Gabriel (Arrecife), la iglesia de Betancuria (hoy, de
 código) y la catedral de Santa Ana (Las Palmas).
+
+## Lo siguiente con Meshy (propuesta de Claude, 2026-12-07)
+
+Por lo que más se nota, con el presupuesto de cada modelo para que vaya bien en portátiles:
+
+| # | Qué | Cuántos | Triángulos | Por qué |
+| --- | --- | --- | --- | --- |
+| 1 | Los gimnasios | 5 | 20.000 | El objetivo de cada isla; en marcha |
+| 2 | Refugio y tienda | 2, para todas las islas | 8.000 | Salen en cada pueblo; un modelo se descarga una vez |
+| 3 | Gente importante: enfermera, tendero, los 5 líderes, el marinero | 8 | 5.000 | Hoy, 5 muñecos genéricos teñidos; Meshy les pone esqueleto y andar gratis |
+| 4 | Las estatuas de las iniciales del museo | 4 | 5.000 | Lo primero que se ve al empezar; salen de las imágenes que ya hay |
+| 5 | El barco entre islas y la guagua 111 | 2 | 8.000 | Hoy de bloques; se ven en cada viaje |
+| 6 | Un emblemático por isla: castillo de San Gabriel, iglesia de Betancuria, catedral de Santa Ana | 3 | 10.000 a 30.000 | Cada isla reconocible |
+| 7 | Animales de ambiente: camellos, cabras y los bueyes de la romería | 3 | 4.000 | Dan vida; Meshy anima gratis los cuadrúpedos |
+| 8 | Entrenadores por oficio (bañista, excursionista, estudiante, pastor...) | 6 a 8 | 5.000 | Se reutilizan en todas las islas |
+
+**Mejor por código, no con Meshy:** las casas normales, los árboles, las rocas, el suelo y el mar, que
+se repiten cientos de veces y por código se dibujan juntos de una vez; y animar las criaturas, porque
+Meshy solo anima humanoides y cuadrúpedos.
+
+**Para que vaya en el PC:** textura a 1K y unos 1 MB por modelo (lo hace Claude al aligerarlo), y
+reutilizar modelos entre islas. Esta máquina no tiene GPU: los FPS se miden en el portátil más flojo
+del autor con `?depurar` (Santa Cruz es de las zonas más cargadas).

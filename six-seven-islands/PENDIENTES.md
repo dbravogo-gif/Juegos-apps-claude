@@ -147,6 +147,8 @@ Lista viva (2026-11-13). Lo de arriba son decisiones; esto es trabajo suyo:
   - la escena de recibir la inicial (D8), en una partida nueva: en el museo y con el anciano;
   - los discos (D4, 2026-12-07): en el centro comercial Meridiano de Santa Cruz, la dependienta de la
     izquierda; cómpralos de un uso o para siempre y enséñalos desde la mochila (Técnicas).
+  - los edificios de Meshy en Tenerife (2026-12-07): el auditorio (Santa Cruz, junto al mar), la
+    catedral de La Laguna y el castillo de San Felipe (Puerto de la Cruz, en la costa).
 - **D9, lo que parece de prototipo:** elegir de la lista de candidatas (2026-11-30): pasos cerrados de
   bloques lisos; vacíos de Sotavento, Ajuy y Cofete; jardines de Puerto del Rosario y Morro Jable sin
   nada encima; gimnasio de Aire por dentro; edificios provisionales (museo, gimnasios, faro); gente y
@@ -158,7 +160,7 @@ Lista viva (2026-11-13). Lo de arriba son decisiones; esto es trabajo suyo:
   opcional bastante fuerte, «mejor en uno de los dos aeropuertos»: Claude elige el del sur, cerca de
   Los Cristianos, que llega al final de la isla y pega con una pelea fuerte.
 - **Edificios con Meshy** (autor, 2026-12-07; `EDIFICIOS.md`): el auditorio, el castillo de San Felipe
-  y la catedral de La Laguna, subidos. **Los gimnasios, igual:** generar las cinco imágenes con los
+  y la catedral de La Laguna, ya en el juego. **Los gimnasios, igual:** generar las cinco imágenes con los
   prompts de `EDIFICIOS.md` y pasarlas a 3D. Y algún edificio de otras islas.
 - **Pasar los nombres de Pok50 a Pok54** cuando los tenga (autor, 2026-11-29: «ya te pasaré el
   nombre»).
