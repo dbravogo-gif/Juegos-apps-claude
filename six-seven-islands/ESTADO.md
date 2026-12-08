@@ -19,8 +19,8 @@ Edificios de Meshy (`EDIFICIOS.md`): tres emblemáticos de Tenerife, las tiendas
 
 ## Siguiente
 
-1. El ornitorrinco Eléctrico/Agua y compensar las iniciales por sus tipos: esperan la decisión del
-   autor (`TAREAS-AUTOR.md`). Después, la pelea opcional que da la línea que se transforma, en el
+1. El ornitorrinco, sexta inicial, y compensar las iniciales: plan en `PLAN-SEXTA-INICIAL.md`,
+   espera el sí del autor. Después, la pelea opcional que da la línea que se transforma, en el
    aeropuerto del sur de Tenerife, y la revisión de ataques.
 2. Criaturas: reglas en `CRIATURAS.md`, plan de las 203 en `PLAN-CRIATURAS.md`, al juego con
    `herramientas/criaturas/juego.py`. Las Eléctricas, cuando el autor las haga en Meshy.
