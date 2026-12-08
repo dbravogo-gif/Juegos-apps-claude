@@ -34,6 +34,9 @@ export const AZOTEA_PLANA: Readonly<Record<string, AzoteaPlana>> = {
   'tienda-teja': { alto: 0.15, x: [-0.43, 0.43], z: [-0.38, 0.25] },
 };
 
+/** El refugio de todas las islas: el centro de salud del autor (2026-12-08). */
+export const REFUGIO_MESHY = 'centro-salud';
+
 /**
  * El gimnasio de cada tipo, provisional: el autor rehará algunos (2026-12-08). El de Lucha (Agaete)
  * sigue de código hasta que llegue el suyo.

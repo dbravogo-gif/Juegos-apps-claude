@@ -15,6 +15,7 @@ export const MODELO_INICIAL: Readonly<Record<string, string>> = {
   infernal: 'iniciales/inicial-infernal-1.glb',
   roca: 'iniciales/inicial-roca-1.glb',
   tierra: 'iniciales/inicial-tierra-1.glb',
+  electrico: 'iniciales/inicial-electrico-1.glb',
 };
 
 /**
@@ -27,6 +28,7 @@ export const MODELO_FINAL_INICIAL: Readonly<Record<string, string>> = {
   infernal: 'iniciales/inicial-infernal-3.glb',
   roca: 'iniciales/inicial-roca-3.glb',
   tierra: 'iniciales/inicial-tierra-3.glb',
+  electrico: 'iniciales/inicial-electrico-3.glb',
 };
 
 export type Acabado = 'color' | 'piedra';

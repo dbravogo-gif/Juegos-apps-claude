@@ -320,4 +320,11 @@ nivel: de nota a regla, y de regla a prueba o hook.
     reglas nuevas en `tests/aprendizaje.test.ts`. Un cambio de ataques no está hecho hasta pasar
     `npm run equilibrio` y mirar los jefes: así se vio que adelantar ataques para tapar huecos (idea
     mía, nadie la pidió) dejaba al comandante en 0 %, y se quitó.
-
+- **2026-12-08 · La prueba del círculo miraba la defensa de la rama, no su ataque** (Six-seven
+  islands, sexta inicial; lo vio el simulador). Los soldados de la Salina (Ampert) evolucionan al 24
+  a Plasmon, Eléctrico/Agua: seguía siendo débil a la Tierra, pero su Agua le pegaba ×2. El
+  comandante del Roque Nublo bajó del 100 al 2 % para la inicial de Tierra, y las pruebas pasaban.
+  Mi primera barrera tampoco lo cazaba: la comprobé quitando el arreglo y seguía en verde.
+  - Barrera: `tests/historia.test.ts` («la rama que te persigue»): en cada combate de rama, sus
+    criaturas son débiles a tu inicial y ninguno de sus tipos te hace ×2. Una barrera nueva se
+    comprueba quitando el arreglo y viéndola fallar.

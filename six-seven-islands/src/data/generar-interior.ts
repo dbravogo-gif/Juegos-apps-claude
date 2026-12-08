@@ -136,11 +136,11 @@ export function generarInterior(op: OpcionesInterior): InteriorGenerado {
       break;
     }
     case 'museo': {
-      // Cinco pedestales repartidos por el fondo (autor, 2026-11-13: se une una quinta inicial).
-      // El del medio queda al final de la alfombra; los demás, fuera de su pasillo.
-      for (let i = 0; i < 5; i++) {
-        let x = Math.round(((i + 1) * (w + 1)) / 6);
-        if (x === cx && i !== 2) x += i < 2 ? -1 : 1;
+      // Seis pedestales repartidos por el fondo (autor, 2026-11-13: una quinta inicial; 2026-12-08:
+      // la sexta), tres a cada lado de la alfombra, fuera de su pasillo.
+      for (let i = 0; i < 6; i++) {
+        let x = Math.round(((i + 1) * (w + 1)) / 7);
+        if (x === cx) x += i < 3 ? -1 : 1;
         res.estatuas.push({ x, y: 2 });
       }
       g[Math.min(4, d - 1)][1] = 'k';

@@ -20,8 +20,38 @@ describe('historia: los pueblos', () => {
       expect(eficacia(TABLA_TIPOS, x, [puebloQueTePersigue(x)]), `${x} contra su perseguidor`).toBe(2);
     }
     // Cada pueblo es atacado por uno solo, y entre todos cierran un círculo.
-    expect(new Set(INICIALES.map((x) => PUEBLOS[x].ataca)).size).toBe(5);
+    expect(new Set(INICIALES.map((x) => PUEBLOS[x].ataca)).size).toBe(6);
+    // Y es un solo círculo, no dos pequeños: desde la Planta se pasa por las seis antes de volver.
+    let p: TipoInicial = 'planta';
+    const vistos: TipoInicial[] = [];
+    do { vistos.push(p); p = PUEBLOS[p].ataca; } while (p !== 'planta');
+    expect(vistos).toEqual(['planta', 'infernal', 'roca', 'agua', 'electrico', 'tierra']);
     expect(PUEBLOS.tierra.comandante).toBe('Kevin');
+  });
+});
+
+describe('historia: la rama que te persigue', () => {
+  it('sus soldados, en cada combate, son débiles (×2) contra tu inicial y ninguno de sus tipos te hace ×2, también ya evolucionados', async () => {
+    // Barrera (R6, 2026-12-08): la de la Salina evolucionaba a Eléctrico/Agua y ganaba a la Tierra.
+    const { ISLAS } = await import('../src/data/islas');
+    const { equipoDeEntrenador } = await import('../src/data/equipos');
+    const { crearRng } = await import('../src/core/rng');
+    const { DATOS_COMBATE_PRUEBA: DATOS } = await import('../src/data/combate-prueba');
+    let combates = 0;
+    for (const isla of Object.values(ISLAS)) {
+      for (const [id, def] of Object.entries(isla.entrenadores)) {
+        if (!def.rama) continue;
+        for (const x of INICIALES) {
+          for (const c of equipoDeEntrenador(id, isla.entrenadores, x, crearRng('t')).rivales) {
+            const tipos = DATOS.especies[c.especie]!.tipos;
+            expect(eficacia(TABLA_TIPOS, x, tipos), `${id}: ${x} contra ${c.especie} (nivel ${c.nivel})`).toBeGreaterThanOrEqual(2);
+            for (const t of tipos) expect(eficacia(TABLA_TIPOS, t, [x]), `${id}: ${c.especie} (${t}) contra ${x}`).toBeLessThanOrEqual(1);
+          }
+          combates++;
+        }
+      }
+    }
+    expect(combates).toBeGreaterThan(0);
   });
 });
 

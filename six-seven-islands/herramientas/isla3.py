@@ -370,7 +370,7 @@ LETREROS = {'palmas': {'21,1': 'Una escultura de hierro con forma de ancla.\nLa 
                        '25,25': 'Ocho perros de bronce, sentados en la plaza.\nDicen que la isla se llama así por unos perros enormes que vieron los primeros navegantes.'},
             'tejeda': {'24,11': 'Mirador del Bentayga. Enfrente, un roque enorme sale del barranco como una torre.\nDicen que los antiguos guardaban allí su grano y sus secretos.'},
             'nublo': {'10,10': 'Un mirador sobre el mar de nubes. Al oeste, por encima de las nubes, asoma el Teide.\nY más allá, muy lejos, una sombra en el horizonte. Al parpadear, ya no está.',
-                      '24,6': 'Grabado en la piedra: «Desde aquí miraban los antiguos». Debajo, trece círculos pequeños.\nOcho pequeños y cinco grandes, como en el grabado de la arqueóloga de las dunas.'}}
+                      '24,6': 'Grabado en la piedra: «Desde aquí miraban los antiguos». Debajo, trece círculos.\nSiete pequeños y seis grandes, como en el grabado de la arqueóloga de las dunas.'}}
 
 def bloque(lista, nombre):
     if not lista: return ''

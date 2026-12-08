@@ -87,11 +87,11 @@ describe('tipos', () => {
     expect([e('acero', 'agua'), e('hielo', 'agua')]).toEqual([1, 1]);
   });
 
-  it('el círculo de los cinco pueblos: cada uno pierde contra el pueblo al que ataca (HISTORIA.md)', () => {
-    // El Fuego ataca a la Roca, la Roca a la Tierra, la Tierra al Agua, el Agua a la Planta y la
-    // Planta al Fuego: el atacado gana al atacante en tipos.
+  it('el círculo de los seis pueblos: cada uno pierde contra el pueblo al que ataca (HISTORIA.md)', () => {
+    // La Planta ataca al Fuego, el Fuego a la Roca, la Roca al Agua, el Agua al Eléctrico, el
+    // Eléctrico a la Tierra y la Tierra a la Planta: el atacado gana al atacante en tipos.
     const e = (a: string, d: string) => eficacia(TABLA_TIPOS, a, [d]);
-    const circulo: [string, string][] = [['infernal', 'roca'], ['roca', 'tierra'], ['tierra', 'agua'], ['agua', 'planta'], ['planta', 'infernal']];
+    const circulo: [string, string][] = [['planta', 'infernal'], ['infernal', 'roca'], ['roca', 'agua'], ['agua', 'electrico'], ['electrico', 'tierra'], ['tierra', 'planta']];
     for (const [atacante, atacado] of circulo) expect(e(atacado, atacante), `${atacado} contra ${atacante}`).toBe(2);
   });
 

@@ -152,8 +152,8 @@ export const GUION_ISLA2: Guion = {
       dialogo: {
         lineas: [
           { quien: 'Arqueóloga', texto: '¡Gracias por echarlos! Querían llevarse la estatua… y no sé para qué.' },
-          { quien: 'Arqueóloga', texto: 'Mira lo que había debajo: un grabado con trece círculos. Ocho pequeños y cinco grandes.' },
-          { quien: 'Arqueóloga', texto: 'Los pequeños tienen la forma de las pintaderas de los gimnasios. Los grandes, de las cinco leyendas.' },
+          { quien: 'Arqueóloga', texto: 'Mira lo que había debajo: un grabado con trece círculos. Siete pequeños y seis grandes.' },
+          { quien: 'Arqueóloga', texto: 'Los pequeños tienen la forma de las pintaderas de los gimnasios. Los grandes, de las seis leyendas.' },
           { quien: 'Arqueóloga', texto: 'Juntos forman un sello. Dicen que abría algo en el Teide. ¡Ojalá supiera qué!' },
         ],
       },
@@ -162,8 +162,8 @@ export const GUION_ISLA2: Guion = {
       dialogo: {
         lineas: [
           { quien: 'Arqueóloga', texto: '¡Cuidado con las cuerdas! Llevo semanas desenterrando esta estatua.' },
-          { quien: 'Arqueóloga', texto: 'Es mucho más antigua que las cinco leyendas. Mira la cabeza: es una criatura ancestral.' },
-          { quien: 'Arqueóloga', texto: 'Dicen que antes de la guerra de las cinco naciones, las ancestrales cuidaban de todas las islas.' },
+          { quien: 'Arqueóloga', texto: 'Es mucho más antigua que las seis leyendas. Mira la cabeza: es una criatura ancestral.' },
+          { quien: 'Arqueóloga', texto: 'Dicen que antes de la guerra de las seis naciones, las ancestrales cuidaban de todas las islas.' },
           { quien: 'Arqueóloga', texto: 'Y que cuando las naciones empezaron a pelear, una isla entera desapareció del mapa.' },
           { quien: 'Arqueóloga', texto: 'Cuentos de viejos, seguramente… Aunque esta estatua mira justo hacia el oeste.' },
         ],

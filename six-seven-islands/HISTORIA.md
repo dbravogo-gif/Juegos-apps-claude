@@ -60,19 +60,19 @@ No salen marcas: el móvil tiene una aplicación de mensajes sin nombre.
 
 ## 1. La premisa
 
-Hace siglos, cinco pueblos peleaban en círculo por las islas, cada uno guiado por una leyenda.
+Hace siglos, seis pueblos peleaban en círculo por las islas, cada uno guiado por una leyenda.
 Para acabar con la guerra, las leyendas y las ancestrales hicieron **el Sello** (nombre
 provisional), un aparato de piedra y metal con la figura del cubo de Metatrón, que tiene trece
 círculos:
-- **ocho círculos** son las ocho piezas de las siete pintaderas, porque la de Gran Canaria está
-  partida en dos;
-- **cinco círculos** son las cinco leyendas, que solo se encienden con un descendiente de cada
-  una y su elegido, juntos y en paz.
+- **siete círculos** son las siete pintaderas; la de Gran Canaria está partida en dos y enciende
+  el suyo al juntarse;
+- **seis círculos** son las seis leyendas, que solo se encienden con un descendiente de cada
+  una y su elegido, juntos y en paz (la sexta, autor 2026-12-08).
 
 Con el Sello completo se abre el corazón del Teide, donde se celebra la Liga y se renueva el pacto.
 
 **La respuesta secreta:**
-- Hace unos cincuenta años, los cinco elegidos de entonces estuvieron a punto de conseguirlo.
+- Hace unos cincuenta años, los seis elegidos de entonces estuvieron a punto de conseguirlo.
 - Uno de ellos los traicionó para quedarse el Sello: Chano.
 - Para protegerlo, las ancestrales escondieron El Hierro, con su pintadera y con el Garoé, tras
   un mar de nubes.
@@ -80,8 +80,8 @@ Con el Sello completo se abre el corazón del Teide, donde se celebra la Liga y 
 - **El señor que te vigila** fue el elegido de tu pueblo en aquella generación (decidido). Nunca
   supo quién los traicionó.
 
-**Las cinco leyendas, escondidas** (aprobado por el autor el 2026-11-20). Tras la traición, las
-ancestrales escondieron también a las cinco leyendas, dormidas por las islas del oeste, para que
+**Las seis leyendas, escondidas** (aprobado por el autor el 2026-11-20). Tras la traición, las
+ancestrales escondieron también a las seis leyendas, dormidas por las islas del oeste, para que
 nadie pudiera reunirlas a la fuerza. Por eso ninguna sale en Lanzarote, aunque los pueblos sean de
 allí, ni antes de la mitad del viaje. Cada una despierta cuando llegas a su escondite:
 
@@ -92,6 +92,7 @@ allí, ni antes de la mitad del viaje. Cada una despierta cuando llegas a su esc
 | verde | el Hoyo | Garajonay (La Gomera) | el jardín de las Hespérides de los antiguos: frutos de oro y savia de drago |
 | de tierra | el Llano | el fondo de La Caldera de Taburiente (La Palma) | duerme donde la isla se hundió en sí misma |
 | de roca | el Risco | el risco de Tibataje (El Hierro) | en la isla que las ancestrales escondieron |
+| eléctrica | la Salina | Los Órganos (La Gomera), que solo se ven desde el mar | columnas de basalto junto al mar, como pilas; la tormenta las enciende (2026-12-08) |
 
 ## 2. Los pueblos y el círculo
 
@@ -99,9 +100,14 @@ allí, ni antes de la mitad del viaje. Cada una despierta cuando llegas a su esc
 | --- | --- | --- | --- |
 | El pueblo del Hoyo | verde (Planta) | los hoyos de picón de La Geria | Fuego |
 | El pueblo de la Colada | infernal (Fuego) | bajo las Montañas del Fuego | Roca |
-| El pueblo del Risco | de roca (Roca) | el risco del norte | Tierra |
-| El pueblo del Llano | de tierra (Tierra) | los pueblos sepultados por el volcán | Agua |
-| El pueblo del Jameo | del agua (Agua) | los jameos, donde entra el mar | Planta |
+| El pueblo del Risco | de roca (Roca) | el risco del norte | Agua |
+| El pueblo del Jameo | del agua (Agua) | los jameos, donde entra el mar | Eléctrico |
+| El pueblo de la Salina | eléctrica (Eléctrico) | las salinas del sur (Janubio) | Tierra |
+| El pueblo del Llano | de tierra (Tierra) | los pueblos sepultados por el volcán | Planta |
+
+El sexto pueblo y el círculo estricto, decididos por el autor el 2026-12-08: su inicial es el
+ornitorrinco (Chispico → Voltorrinco → Umbrayo), Eléctrico y, en la 3.ª forma, Eléctrico/Oscuridad.
+Rama La Corriente, comandante Airam.
 
 En la calle se dice «los del Hoyo», «los de la Colada»…, como se habla en los pueblos.
 
@@ -110,10 +116,10 @@ En la tabla de tipos, cada pueblo pierde contra el pueblo al que ataca. Una prue
 - **Te persigue** la rama del pueblo que ataca al tuyo.
 - **El segundo amigo** lleva otra de las iniciales que quedan. Como mucho hay 2 amigos en el juego (autor, 2026-11-26).
 
-## 3. Las cinco ramas
+## 3. Las seis ramas
 
 Todas llevan el mismo uniforme, con el color y los detalles de su pueblo. En el juego, primero
-será la figura de siempre teñida (la ropa, no la cara); después, con Meshy, cinco versiones.
+será la figura de siempre teñida (la ropa, no la cara); después, con Meshy, seis versiones.
 Sus campamentos tienen banderas y puertas de su color.
 
 | Rama (provisional) | Pueblo | Qué quieren | Uniforme | Comandante |
@@ -123,6 +129,7 @@ Sus campamentos tienen banderas y puertas de su color.
 | El Basalto | Roca | que nada cambie jamás | gris oscuro y hombreras de laja | Candelaria, que tarda una eternidad en decidir |
 | Los Sepultados | Tierra | recuperar lo que el volcán se tragó | ocre, faroles y palas | Kevin, que habla susurrando como un fantasma |
 | La Marea | Agua | que el agua sea solo suya | turquesa con espuma blanca | Guacimara, que no desperdicia ni una gota |
+| La Corriente | Eléctrico | encender la sal: que la tormenta mande | amarillo y negro, rayos bordados | Airam, que nunca se está quieto |
 
 Los comandantes son la cara visible de cada rama. El jefe de la rama que te persigue es Chano.
 
@@ -200,7 +207,7 @@ Los comandantes son la cara visible de cada rama. El jefe de la rama que te pers
      isla los años que estuvo escondida. Decide que eres digno, reabre el gimnasio, cerrado desde
      entonces, y lucha contigo.
 8. **Tenerife, la Liga.**
-   - Con las siete pintaderas (ocho piezas) y las cinco iniciales, el Sello dibuja el cubo de
+   - Con las siete pintaderas y las seis iniciales, el Sello dibuja el cubo de
      Metatrón y la puerta del Teide se abre.
    - Ahí se descubre Chano (decidido): «Gracias por juntarlas todas». Lo vencéis entre todos y
      entráis en el Teide, donde está la Liga.
@@ -227,7 +234,7 @@ rival; `{amigo}`, el nombre que le pones.
 **Museo**
 - **Doctora:** «Cada leyenda escoge a un elegido por generación. / Hoy, alguna os escogerá a
   vosotros.»
-- Las cinco placas (borrador 1) y, debajo: «Ocho piezas y cinco leyendas: / así se abre la
+- Las seis placas (borrador 1) y, debajo: «Siete pintaderas y seis leyendas: / así se abre la
   montaña.»
 - Eliges. Tu amigo se queda mirando las estatuas: «Ve tú delante. Yo… tengo que pensarlo.»
 

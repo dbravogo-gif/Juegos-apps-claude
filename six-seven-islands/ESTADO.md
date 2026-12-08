@@ -14,14 +14,14 @@ transforma (`data/transformables.ts`). Ataques (`PLAN-ATAQUES.md`): cólera, ceg
 y climas; los 151, con pantalla para olvidar uno y qué aprende cada criatura desde su referencia;
 corregido tras el probador. La agarrada del terrero, sombra suave en combate, el gimnasio de Aire
 rehecho (D5), la escena de la inicial (D8) y los discos de técnicas del Meridiano (D4; 2026-12-07).
-Edificios de Meshy (`EDIFICIOS.md`): tres emblemáticos de Tenerife, las tiendas y cuatro gimnasios
-(2026-12-08).
+Edificios de Meshy (`EDIFICIOS.md`): tres emblemáticos de Tenerife, tiendas, refugio y cuatro
+gimnasios. Sexta inicial, el ornitorrinco, con su pueblo y el círculo de seis (2026-12-08).
 
 ## Siguiente
 
-1. El ornitorrinco, sexta inicial, y compensar las iniciales: plan en `PLAN-SEXTA-INICIAL.md`,
-   espera el sí del autor. Después, la pelea opcional que da la línea que se transforma, en el
-   aeropuerto del sur de Tenerife, y la revisión de ataques.
+1. Compensar las iniciales por sus tipos (`PLAN-SEXTA-INICIAL.md`, paso 4). Después, los
+   interiores de los gimnasios (autor: lo que queda por hacer bien), la pelea opcional que da la
+   línea que se transforma (aeropuerto del sur de Tenerife) y la revisión de ataques.
 2. Criaturas: reglas en `CRIATURAS.md`, plan de las 203 en `PLAN-CRIATURAS.md`, al juego con
    `herramientas/criaturas/juego.py`. Las Eléctricas, cuando el autor las haga en Meshy.
 3. Música grabada lista: falta que el autor suba las pistas (`src/assets/musica/LEEME.md`).

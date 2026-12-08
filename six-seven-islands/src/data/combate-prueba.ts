@@ -68,6 +68,8 @@ const especies: Especie[] = [
   { id: 'inicial-infernal', nombre: 'Nokoribi', tipos: ['infernal'], base: base(59, 33, 59, 65, 62, 36), expBase: 60, ratioCaptura: 45, aprende: enNiveles([1, 'topetazo'], [1, 'barrito'], [8, 'soplo-de-brasas'], [9, 'trompazo-de-hierro']), altura: 0.4, descripcion: '' },
   { id: 'inicial-tierra', nombre: 'Tsubomi', tipos: ['tierra'], base: base(48, 36, 48, 63, 57, 62), expBase: 60, ratioCaptura: 45, aprende: enNiveles([1, 'topetazo'], [1, 'mirada-fija'], [8, 'arenazo'], [13, 'pisoton']), altura: 0.4, descripcion: '' },
   { id: 'inicial-roca', nombre: 'Armalito', tipos: ['roca'], base: base(59, 71, 68, 33, 54, 29), expBase: 60, ratioCaptura: 45, aprende: enNiveles([1, 'topetazo'], [1, 'caparazon'], [9, 'rodada-de-piedra'], [13, 'pisoton']), altura: 0.4, descripcion: '' },
+  // El ornitorrinco (autor, 2026-12-08): Eléctrico y, en la 3.ª forma, Eléctrico/Oscuridad; atacante física.
+  { id: 'inicial-electrico', nombre: 'Chispico', tipos: ['electrico'], base: base(50, 66, 48, 38, 46, 66), expBase: 60, ratioCaptura: 45, aprende: enNiveles([1, 'topetazo'], [1, 'mirada-fija'], [9, 'calambrazo'], [13, 'trastada']), altura: 0.4, descripcion: '' },
 ];
 
 /** A qué nivel evolucionan las iniciales: a la 2.ª forma y a la 3.ª. */
@@ -82,6 +84,9 @@ export const NIVELES_EVOLUCION_INICIAL = [16, 34] as const;
  * - Planta: muy rápida y muy buena atacante especial, con poca vida;
  * - Roca: luchadora tanque, bastante lenta;
  * - Tierra: atacante especial bastante rápida, más tanque y peor atacante que la de Planta.
+ * - Eléctrico (el ornitorrinco, 2026-12-08): atacante física y muy rápida, con poco escudo; suma lo
+ *   mismo que las demás porque sus tipos son normales (Eléctrico solo teme a Tierra; de Oscuridad
+ *   en la 3.ª, también a Lucha y Bicho).
  * Aprenden lo mismo que la 1.ª forma; la 3.ª, además, su ataque del escalón V.
  */
 const FORMAS_INICIALES: Readonly<
@@ -92,6 +97,7 @@ const FORMAS_INICIALES: Readonly<
   infernal: { nombres: ['Hinozö', 'Dumbotron'], tipos: [['infernal'], ['infernal']], alturas: [0.9, 1.7], bases: [base(76, 42, 76, 84, 80, 47), base(100, 55, 100, 110, 105, 60)] },
   roca: { nombres: ['Uralito', 'Reactolito'], tipos: [['roca', 'veneno'], ['roca', 'veneno']], alturas: [1.0, 1.8], bases: [base(76, 92, 88, 42, 69, 38), base(100, 120, 115, 55, 90, 50)] },
   tierra: { nombres: ['Tsuborei', 'Sunaiki'], tipos: [['tierra', 'espectral'], ['tierra', 'espectral']], alturas: [0.9, 1.7], bases: [base(61, 46, 61, 80, 73, 84), base(80, 60, 80, 105, 95, 110)] },
+  electrico: { nombres: ['Voltorrinco', 'Umbrayo'], tipos: [['electrico'], ['electrico', 'oscuridad']], alturas: [0.9, 1.6], bases: [base(65, 85, 62, 49, 59, 85), base(85, 110, 80, 64, 76, 115)] },
 };
 
 function formasDeInicial(primera: Especie, tipo: string): Especie[] {
@@ -170,9 +176,10 @@ export const MODELO_DE: Readonly<Record<string, string>> = {
   'inicial-infernal': 'iniciales/inicial-infernal-1.glb',
   'inicial-roca': 'iniciales/inicial-roca-1.glb',
   'inicial-tierra': 'iniciales/inicial-tierra-1.glb',
+  'inicial-electrico': 'iniciales/inicial-electrico-1.glb',
   // Sus formas 2.ª y 3.ª.
   ...Object.fromEntries(
-    ['agua', 'planta', 'infernal', 'roca', 'tierra'].flatMap((t) => [2, 3].map((n) => [`inicial-${t}-${n}`, `iniciales/inicial-${t}-${n}.glb`])),
+    ['agua', 'planta', 'infernal', 'roca', 'tierra', 'electrico'].flatMap((t) => [2, 3].map((n) => [`inicial-${t}-${n}`, `iniciales/inicial-${t}-${n}.glb`])),
   ),
   // Las del autor, con su modelo (criaturas.ts, generado), y la línea que se transforma.
   ...MODELO_CRIATURA,
@@ -189,6 +196,7 @@ export const ESPECIE_INICIAL: Readonly<Record<string, string>> = {
   infernal: 'inicial-infernal',
   roca: 'inicial-roca',
   tierra: 'inicial-tierra',
+  electrico: 'inicial-electrico',
 };
 
 /**
@@ -197,5 +205,5 @@ export const ESPECIE_INICIAL: Readonly<Record<string, string>> = {
  * entrenador; ya no (autor, 2026-12-08: ningún entrenador saca una inicial salvo tu rival). Queda
  * para la prueba del ciclo: al nivel 5 solo hay ataques comunes; el «¡Es muy eficaz!» llega al 7.
  */
-export const RIVAL_DE: Readonly<Record<string, string>> = { agua: 'roca', roca: 'infernal', infernal: 'planta', planta: 'agua', tierra: 'infernal' };
+export const RIVAL_DE: Readonly<Record<string, string>> = { agua: 'roca', roca: 'infernal', infernal: 'planta', planta: 'agua', tierra: 'infernal', electrico: 'agua' };
 

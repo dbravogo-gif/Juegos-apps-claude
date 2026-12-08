@@ -4,7 +4,7 @@
 // su tabla (fotos en conceptos/tipos/) con el ajuste del 2026-11-13: Acero ya no resiste Planta,
 // Aire ni Mental; Bicho ya no es eficaz contra Planta, e Infernal ya no resiste a Acero, y Veneno
 // hace ×2 a Común (solo a ese, autor). El 2026-11-15, «como quede más compensado» (autor): la
-// Tierra hace ×2 a la Roca, para cerrar el círculo de los cinco pueblos, y Espectral y Acero ya no
+// Tierra hace ×2 a la Roca, como en el círculo de los pueblos, y Espectral y Acero ya no
 // resisten a Bicho, que era el tipo más flojo. Después (autor: «ajustar un poco el agua») el Agua,
 // el tipo más fuerte, ya no resiste al Acero ni al Hielo (lo de su foto, ×2 a Ancestral, se queda).
 // Las pruebas de tests/nucleo.test.ts la vigilan.

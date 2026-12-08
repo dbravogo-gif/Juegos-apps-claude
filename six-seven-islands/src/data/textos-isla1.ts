@@ -36,4 +36,4 @@ export const AMIGOS: ReadonlyMap<string, string> = new Map([
 export const PRESENTACION: ReadonlyMap<string, readonly string[]> = new Map([['amigo2-nublo', ['¡Eh! ¡Espera, no te vayas!', '¿No me reconoces? ¡Soy yo!']]]);
 
 /** El nombre del tipo de cada inicial, para los textos («la de Roca»). */
-export const NOMBRE_TIPO_INICIAL: Readonly<Record<string, string>> = { planta: 'Planta', infernal: 'Infernal', roca: 'Roca', tierra: 'Tierra', agua: 'Agua' };
+export const NOMBRE_TIPO_INICIAL: Readonly<Record<string, string>> = { planta: 'Planta', infernal: 'Infernal', roca: 'Roca', tierra: 'Tierra', agua: 'Agua', electrico: 'Eléctrico' };

@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { construirMundo, deClave, edificios } from '../src/core/mundo';
 import { ISLAS } from '../src/data/islas';
-import { EDIFICIOS_MESHY, GIMNASIOS_MESHY, TIENDAS_MESHY, claveEdificio } from '../src/data/edificios-meshy';
+import { EDIFICIOS_MESHY, GIMNASIOS_MESHY, REFUGIO_MESHY, TIENDAS_MESHY, claveEdificio } from '../src/data/edificios-meshy';
 
 // Los modelos que hay, con import.meta.glob de Vite (sin los tipos de Node).
 const MODELOS = new Set(Object.keys(import.meta.glob('../public/modelos/edificios/*.glb')));
@@ -29,7 +29,7 @@ describe('edificios de Meshy', () => {
   });
 
   it('cada modelo existe en public/modelos/edificios/', () => {
-    const todos = [...Object.values(EDIFICIOS_MESHY).map((e) => e.modelo), ...TIENDAS_MESHY, ...Object.values(GIMNASIOS_MESHY)];
+    const todos = [...Object.values(EDIFICIOS_MESHY).map((e) => e.modelo), ...TIENDAS_MESHY, REFUGIO_MESHY, ...Object.values(GIMNASIOS_MESHY)];
     for (const modelo of todos) expect(MODELOS.has(`../public/modelos/edificios/${modelo}.glb`), modelo).toBe(true);
   });
 

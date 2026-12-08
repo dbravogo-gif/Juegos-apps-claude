@@ -29,11 +29,12 @@ export const vive = (id: string, frase?: string) => (s: InteriorGenerado): Perso
 
 const SALAS: Record<string, DefSala> = {
   museo: {
-    nombre: 'Museo de las cinco leyendas',
+    nombre: 'Museo de las seis leyendas',
     gente: (s) => [
-      // Cinco pedestales, uno por inicial, en el orden del círculo de las naciones: cada una
-      // lucha contra la de su derecha y la última contra la primera (autor, 2026-11-13).
-      ...['planta', 'infernal', 'roca', 'tierra', 'agua'].map((t, i) => ({ id: `estatua-${t}`, x: s.estatuas[i].x, y: s.estatuas[i].y, mira: 's' as const })),
+      // Seis pedestales, uno por inicial, en el orden del círculo de las naciones: cada una
+      // lucha contra la de su derecha y la última contra la primera (autor, 2026-11-13; la sexta,
+      // el 2026-12-08).
+      ...['planta', 'infernal', 'roca', 'agua', 'electrico', 'tierra'].map((t, i) => ({ id: `estatua-${t}`, x: s.estatuas[i].x, y: s.estatuas[i].y, mira: 's' as const })),
       { id: 'doctora', x: s.residente.x, y: s.residente.y, mira: 's' },
       { id: 'informatico', x: s.ordenador!.x, y: s.ordenador!.y, mira: 'o' },
     ],
