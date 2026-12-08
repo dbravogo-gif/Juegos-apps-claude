@@ -1,6 +1,6 @@
 # Estado de Six-seven islands
 
-Actualizado: 2026-12-07. Solo el presente; el historial está en git. Máximo 40 líneas.
+Actualizado: 2026-12-08. Solo el presente; el historial está en git. Máximo 40 líneas.
 
 ## Fase actual
 
@@ -14,24 +14,21 @@ transforma (`data/transformables.ts`). Ataques (`PLAN-ATAQUES.md`): cólera, ceg
 y climas; los 151, con pantalla para olvidar uno y qué aprende cada criatura desde su referencia;
 corregido tras el probador. La agarrada del terrero, sombra suave en combate, el gimnasio de Aire
 rehecho (D5), la escena de la inicial (D8) y los discos de técnicas del Meridiano (D4; 2026-12-07).
-
-## Hecho
-
-- Diseño aprobado (2026-11-07). `F01` a `F03`: andamiaje, núcleo (`core/ORIGEN.md`) y combate N
-  contra N.
+Edificios de Meshy (`EDIFICIOS.md`): tres emblemáticos de Tenerife, las tiendas y cuatro gimnasios
+(2026-12-08).
 
 ## Siguiente
 
-1. Edificios con Meshy (`EDIFICIOS.md`): meter el auditorio, el castillo y la catedral del autor
-   (GLB subidos el 2026-12-07); después, los gimnasios. Y la pelea opcional que da la línea que se
-   transforma, en el aeropuerto del sur de Tenerife.
+1. El ornitorrinco Eléctrico/Agua y compensar las iniciales por sus tipos: esperan la decisión del
+   autor (`TAREAS-AUTOR.md`). Después, la pelea opcional que da la línea que se transforma, en el
+   aeropuerto del sur de Tenerife, y la revisión de ataques.
 2. Criaturas: reglas en `CRIATURAS.md`, plan de las 203 en `PLAN-CRIATURAS.md`, al juego con
    `herramientas/criaturas/juego.py`. Las Eléctricas, cuando el autor las haga en Meshy.
 3. Música grabada lista: falta que el autor suba las pistas (`src/assets/musica/LEEME.md`).
 
 ## Pendiente del autor
 
-Probar Tenerife y pintar sus cuatro fondos; lo demás, en `PENDIENTES.md` («Tareas del autor»).
+Todo en `TAREAS-AUTOR.md`, con enlace fijo en cada mensaje.
 
 ## Defectos conocidos
 
