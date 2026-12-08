@@ -9,7 +9,7 @@ import { ENCUENTROS_ISLA1 } from '../src/data/encuentros-isla1';
 import { ENCUENTROS_ISLA2 } from '../src/data/encuentros-isla2';
 import { ENTRENADORES_ISLA1 } from '../src/data/entrenadores-isla1';
 import { ENTRENADORES_ISLA2 } from '../src/data/entrenadores-isla2';
-import { ESPECIE_RAMA } from '../src/data/pueblos';
+import { ESPECIE_RAMA, RAMA_SIN_EVOLUCIONAR, type TipoInicial } from '../src/data/pueblos';
 
 const MODELOS = Object.keys(import.meta.glob('../public/modelos/**/*.glb')).map((r) => r.replace('../public/modelos/', ''));
 const rng = crearRng(7);
@@ -32,7 +32,7 @@ describe('evolución tras el combate', () => {
 
 describe('formas de las iniciales', () => {
   it('cada inicial tiene tres formas con modelo, que crecen y evolucionan a los niveles 16 y 34', () => {
-    for (const t of ['agua', 'planta', 'infernal', 'roca', 'tierra']) {
+    for (const t of ['agua', 'planta', 'infernal', 'roca', 'tierra', 'electrico']) {
       const [f1, f2, f3] = [`inicial-${t}`, `inicial-${t}-2`, `inicial-${t}-3`].map((id) => DATOS.especies[id]!);
       expect(f1!.evoluciona).toEqual([{ a: f2!.id, nivel: NIVELES_EVOLUCION_INICIAL[0] }]);
       expect(f2!.evoluciona).toEqual([{ a: f3!.id, nivel: NIVELES_EVOLUCION_INICIAL[1] }]);
@@ -45,7 +45,7 @@ describe('formas de las iniciales', () => {
 
   it('las cinco suman lo mismo en cada forma (314, 405 y 530): ninguna es mejor que otra en total', () => {
     const suma = (id: string) => Object.values(DATOS.especies[id]!.base).reduce((a, b) => a + b, 0);
-    for (const t of ['agua', 'planta', 'infernal', 'roca', 'tierra']) {
+    for (const t of ['agua', 'planta', 'infernal', 'roca', 'tierra', 'electrico']) {
       expect([suma(`inicial-${t}`), suma(`inicial-${t}-2`), suma(`inicial-${t}-3`)], t).toEqual([314, 405, 530]);
     }
   });
@@ -86,7 +86,8 @@ describe('los equipos por nivel llevan la forma de su nivel (probador, 2026-11-2
   });
 
   it('el comandante del Roque Nublo ya no lleva primeras formas al 26', () => {
-    for (const especie of Object.values(ESPECIE_RAMA)) {
+    for (const [pueblo, especie] of Object.entries(ESPECIE_RAMA)) {
+      if (RAMA_SIN_EVOLUCIONAR.has(pueblo as TipoInicial)) continue;
       const forma = formaAlNivel(DATOS, especie, 26);
       // Todas las ramas evolucionan antes del 26 salvo la de Agua (Aculiso, al 30).
       if ((DATOS.especies[especie]!.evoluciona![0]!.nivel) <= 26) expect(forma, especie).not.toBe(especie);

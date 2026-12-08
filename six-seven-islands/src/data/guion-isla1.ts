@@ -1,7 +1,8 @@
 // Diálogos de la isla 1, Lanzarote, por id de personaje (src/core/guion.ts). Contenido propio.
-// Las cinco leyendas guiaban cinco naciones enfrentadas en círculo (autor, 2026-11-13): el fuego
-// ataca a la roca, la roca avanza sobre la tierra, la tierra lucha con el agua, el agua con la
-// planta y la planta odia al fuego. Textos provisionales hasta la historia del autor
+// Las seis leyendas guiaban seis naciones enfrentadas en círculo (autor, 2026-11-13; la sexta y el
+// círculo estricto, 2026-12-08): la planta odia al fuego, el fuego ataca a la roca, la roca tapa los
+// jameos del agua, el agua lucha con la sal eléctrica, la electricidad con la tierra y la tierra con
+// la planta. Textos provisionales hasta la historia del autor
 // (PROMPT-HISTORIA.md). Los personajes sin diálogo aquí dicen su `frase` del mapa.
 
 import type { Dialogo, Guion, Linea } from '../core/guion';
@@ -18,7 +19,7 @@ const HISTORIA: Record<string, readonly Linea[]> = {
   agua: [
     { texto: 'Una placa dice: «La leyenda del agua dormía en los jameos, las cuevas de lava donde entra el mar».' },
     { texto: '«Traía la humedad del océano a una isla casi sin lluvia, y apagaba las coladas al llegar a la costa».' },
-    { texto: '«Su pueblo luchó contra el de la leyenda verde, que le robaba con sus raíces la poca agua de la isla».' },
+    { texto: '«Su pueblo luchó contra el de la leyenda eléctrica, que encerraba el mar en sus salinas para robarle la sal».' },
   ],
   infernal: [
     { texto: 'Una placa dice: «La leyenda infernal nació bajo las Montañas del Fuego, donde la tierra aún quema».' },
@@ -28,17 +29,23 @@ const HISTORIA: Record<string, readonly Linea[]> = {
   roca: [
     { texto: 'Una placa dice: «La leyenda de roca dormía en el risco del norte, el acantilado más alto de la isla».' },
     { texto: '«Cuando una colada bajaba hacia los pueblos, se ponía delante y la sepultaba bajo su caparazón de piedra».' },
-    { texto: '«Su pueblo avanzaba sin descanso: cada colada enfriada cubría los campos del pueblo de la leyenda de tierra».' },
+    { texto: '«Su pueblo avanzaba sin descanso: cada colada enfriada tapaba los jameos del pueblo de la leyenda del agua».' },
   ],
   // La quinta (autor, 2026-11-13): de tierra, y al evolucionar también espectral.
   tierra: [
     { texto: 'Una placa dice: «La leyenda de tierra vivía bajo los campos y las aldeas que sepultó el volcán».' },
     { texto: '«Cuando la lava enterró los pueblos, se quedó con ellos. Dicen que aún se oyen sus pasos bajo el picón».' },
-    { texto: '«Su pueblo luchó contra el de la leyenda del agua, que con cada tormenta arrastraba su tierra al mar».' },
+    { texto: '«Su pueblo luchó contra el de la leyenda verde, que cavaba sus hoyos de vid en la tierra de los sepultados».' },
+  ],
+  // La sexta (autor, 2026-12-08): el ornitorrinco, eléctrico, y al evolucionar también de oscuridad.
+  electrico: [
+    { texto: 'Una placa dice: «La leyenda eléctrica vivía en las salinas del sur, donde el mar se queda quieto entre muros de piedra».' },
+    { texto: '«En las noches de tormenta llenaba el agua salada de chispas azules, y la sal brillaba hasta el amanecer».' },
+    { texto: '«Su pueblo luchó contra el de la leyenda de tierra, que enterraba sus salinas bajo el picón».' },
   ],
 };
 
-const NOMBRE_TIPO: Record<string, string> = { planta: 'Planta', agua: 'Agua', infernal: 'Infernal', roca: 'Roca', tierra: 'Tierra' };
+const NOMBRE_TIPO: Record<string, string> = { planta: 'Planta', agua: 'Agua', infernal: 'Infernal', roca: 'Roca', tierra: 'Tierra', electrico: 'Eléctrico' };
 
 /** La estatua: su historia y, mientras no se haya elegido, la pregunta para elegirla. */
 function estatua(tipo: string): Guion[string] {
@@ -64,13 +71,14 @@ const ABUELA: Record<string, string> = {
   infernal: 'Su abuela, la leyenda infernal, era orgullosa como el volcán. Solo respetaba a quien no huía cuando la tierra temblaba.',
   roca: 'Su abuela, la leyenda de roca, era terca como el risco. Solo se movía por quien tenía paciencia para esperarla.',
   tierra: 'Su abuela, la leyenda de tierra, era callada como un campo en invierno. Solo se dejaba ver por quien sabía escuchar el suelo.',
+  electrico: 'Su abuela, la leyenda eléctrica, era desconfiada como un bicho de la noche. Solo se acercaba a quien no le tenía miedo a la tormenta.',
 };
 
 function anciano(tipo: string | undefined): Dialogo {
   return {
     lineas: [
       { quien: 'Anciano', texto: 'Esa criatura no te hace caso, ¿verdad? Siéntate, que te cuento su historia.' },
-      { quien: 'Anciano', texto: tipo ? ABUELA[tipo] : 'Las cinco leyendas eran orgullosas. Ninguna obedecía a quien no la conocía.' },
+      { quien: 'Anciano', texto: tipo ? ABUELA[tipo] : 'Las seis leyendas eran orgullosas. Ninguna obedecía a quien no la conocía.' },
       { quien: 'Anciano', texto: 'Háblale de lo que te importa. Verás como poco a poco te escucha.' },
       { quien: 'Anciano', texto: 'Yo defendí a tu pueblo cuando era joven. Hubo otros elegidos antes que tú… y uno sigue vivo.' },
       { texto: 'Tu compañera se te acerca despacio y se acurruca contra tus piernas. Ahora sí te hace caso.', gesto: 'carino' },
@@ -100,10 +108,10 @@ export const GUION_ISLA1: Guion = {
       sin: 'inicial-elegida',
       dialogo: {
         lineas: [
-          { quien: DOCTORA, texto: '¡Por fin llegas! Soy la doctora del museo de las cinco leyendas.' },
-          { quien: DOCTORA, texto: 'Hace siglos, cinco criaturas guiaban a cinco pueblos. Hoy sus descendientes esperan compañía.' },
+          { quien: DOCTORA, texto: '¡Por fin llegas! Soy la doctora del museo de las seis leyendas.' },
+          { quien: DOCTORA, texto: 'Hace siglos, seis criaturas guiaban a seis pueblos. Hoy sus descendientes esperan compañía.' },
           { quien: DOCTORA, texto: 'Dicen que cada leyenda escoge a un elegido por generación. Hoy, alguna te escogerá a ti.' },
-          { quien: DOCTORA, texto: 'Bajo las estatuas hay una inscripción antigua: «Ocho piezas y cinco leyendas: así se abre la montaña».' },
+          { quien: DOCTORA, texto: 'Bajo las estatuas hay una inscripción antigua: «Siete pintaderas y seis leyendas: así se abre la montaña».' },
           { quien: DOCTORA, texto: 'Nadie sabe qué significa. Acércate a las estatuas, lee su historia y elige. Tómate tu tiempo.' },
         ],
       },
@@ -119,6 +127,7 @@ export const GUION_ISLA1: Guion = {
   'estatua-infernal': estatua('infernal'),
   'estatua-roca': estatua('roca'),
   'estatua-tierra': estatua('tierra'),
+  'estatua-electrico': estatua('electrico'),
   informatico: [
     {
       sin: 'inicial-elegida',

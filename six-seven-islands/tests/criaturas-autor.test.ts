@@ -20,7 +20,7 @@ describe('criaturas del autor', () => {
   });
 
   it('las cinco iniciales tienen modelo, y las estatuas del museo, el de su forma final', () => {
-    for (const t of ['agua', 'planta', 'infernal', 'roca', 'tierra']) expect(MODELOS).toContain(MODELO_INICIAL[t]);
+    for (const t of ['agua', 'planta', 'infernal', 'roca', 'tierra', 'electrico']) expect(MODELOS).toContain(MODELO_INICIAL[t]);
     for (const m of Object.values(MODELO_FINAL_INICIAL)) expect(MODELOS).toContain(m);
   });
 

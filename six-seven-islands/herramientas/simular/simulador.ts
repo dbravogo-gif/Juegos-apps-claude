@@ -39,7 +39,7 @@ import { ISLAS } from '../../src/data/islas';
 import type { TipoInicial } from '../../src/data/pueblos';
 import { RECORRIDOS, type Recorrido } from './ruta';
 
-export const INICIALES: readonly TipoInicial[] = ['agua', 'planta', 'infernal', 'roca', 'tierra'];
+export const INICIALES: readonly TipoInicial[] = ['agua', 'planta', 'infernal', 'roca', 'tierra', 'electrico'];
 export const PERFILES = ['directo', 'normal', 'completo'] as const;
 export type Perfil = (typeof PERFILES)[number];
 /** Salvajes que busca cada perfil en una zona con hierba, además de las del camino. */
@@ -51,6 +51,7 @@ const COMPANERAS: Record<TipoInicial, readonly [string, string]> = {
   infernal: ['c032-1', 'c037-1'],
   roca: ['c032-1', 'c037-1'],
   tierra: ['c032-1', 'c013-1'],
+  electrico: ['c032-1', 'c037-1'],
 };
 const NIVEL_INICIAL = 5;
 

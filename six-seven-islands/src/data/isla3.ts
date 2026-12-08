@@ -287,7 +287,7 @@ export const ISLA_3: DefIsla = {
       flora: 'volcan',
       letreros: {
         '10,10': 'Un mirador sobre el mar de nubes. Al oeste, por encima de las nubes, asoma el Teide.\nY más allá, muy lejos, una sombra en el horizonte. Al parpadear, ya no está.',
-        '24,6': 'Grabado en la piedra: «Desde aquí miraban los antiguos». Debajo, trece círculos pequeños.\nOcho pequeños y cinco grandes, como en el grabado de la arqueóloga de las dunas.',
+        '24,6': 'Grabado en la piedra: «Desde aquí miraban los antiguos». Debajo, trece círculos.\nSiete pequeños y seis grandes, como en el grabado de la arqueóloga de las dunas.',
       },
       personajes: [
         { id: 'comandante-nublo', x: 19, y: 8, mira: 'o', entrenador: { vision: 3, obligatorio: true }, uniforme: 'perseguidor', sin: 'vencido:comandante-nublo' },

@@ -8,7 +8,7 @@ import { formaAlNivel } from '../core/progreso';
 import type { EstadoRng } from '../core/rng';
 import { DATOS_COMBATE_PRUEBA as DATOS, ESPECIE_INICIAL } from './combate-prueba';
 import type { DefEntrenador } from './entrenadores-isla1';
-import { ESPECIE_RAMA, inicialDelRival, inicialesDeAmigos, puebloQueTePersigue, type TipoInicial } from './pueblos';
+import { ESPECIE_RAMA, RAMA_SIN_EVOLUCIONAR, inicialDelRival, inicialesDeAmigos, puebloQueTePersigue, type TipoInicial } from './pueblos';
 
 export interface EquipoRival {
   /** Las criaturas del entrenador. */
@@ -27,9 +27,11 @@ export function equipoDeEntrenador(id: string, entrenadores: Readonly<Record<str
   const def = entrenadores[id];
   if (!def) throw new Error(`No hay entrenador «${id}»`);
   const crear = (especie: string, nivel: number) => crearCriatura(DATOS, especie, nivel, rng);
+  const rama = puebloQueTePersigue(inicial);
+  const formaRama = (nivel: number) => (RAMA_SIN_EVOLUCIONAR.has(rama) ? ESPECIE_RAMA[rama] : formaAlNivel(DATOS, ESPECIE_RAMA[rama], nivel));
   const rivales =
     def.rama
-      ? def.rama.niveles.map((nivel) => crear(formaAlNivel(DATOS, ESPECIE_RAMA[puebloQueTePersigue(inicial)], nivel), nivel))
+      ? def.rama.niveles.map((nivel) => crear(formaRama(nivel), nivel))
       : def.rival
         ? [crear(formaAlNivel(DATOS, ESPECIE_INICIAL[inicialDelRival(inicial)]!, def.rival.nivel), def.rival.nivel), ...(def.rival.extra ?? []).map((e) => crear(e.especie, e.nivel))]
         : def.equipo.map((e) => crear(e.especie, e.nivel));

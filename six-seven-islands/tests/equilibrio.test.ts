@@ -14,7 +14,7 @@ declare const process: { env: Record<string, string | undefined> };
 
 describe('los equipos de los entrenadores (data/equipos.ts)', () => {
   it('el primer entrenador saca un Shimari de nivel 4, sea cual sea tu inicial', () => {
-    for (const inicial of ['agua', 'planta', 'infernal', 'roca', 'tierra'] as const) {
+    for (const inicial of ['agua', 'planta', 'infernal', 'roca', 'tierra', 'electrico'] as const) {
       const { rivales } = equipoDeEntrenador('entrenador-barrera', ISLAS[1]!.entrenadores, inicial, crearRng('t'));
       expect(rivales.map((c) => [c.especie, c.nivel]), inicial).toEqual([['c031-1', 4]]);
     }
