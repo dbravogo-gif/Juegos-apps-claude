@@ -59,3 +59,14 @@ Klk: 1. 1 over u 3578 · 2. 67 3202 · 3. Nitos 3142 · 4. Aaroners 2153. Wildca
 Forma desde el 4-nov: Wembanyama 74, Avdija 46, K. George 43, Ajay 33 · flojos: Brooks 22, Spencer 23, Hyland 20, Kolek 18. Barnes (ingle, vuelve 12-nov) y da Silva (gemelo, vuelve 11-nov).
 Hasta 29-nov: sin cambios 2990 · Brooks + Spencer → Dosunmu + Walter Clayton Jr. 3020 (elegida, robusta) · Brooks + da Silva → Jenkins + Jalen Smith 3037 (Jenkins inflado por bajas de DET) · vender a Barnes 3060 (descartado: lesión corta).
 Hacer los cambios mañana (12-nov), después de que juegue Spencer hoy.
+
+## 8-dic (GW8): nuevas posibilidades
+
+Klk: 1. 1 over u 7409 · 2. **Nitos 6938** · 3. 67 6749 · 4. Aaroners 5705. Banco 0.4, 2 fichajes gratis, wildcard 2 disponible hasta el evento 103 (5-feb).
+Modelo: disponibilidad limitada por partidos perdidos en los últimos 15 del equipo (antes, toda la temporada); adj para MIN (vuelven LaMelo 10-dic y Edwards 21-dic).
+Regla de exclusividad: ya hay jugadores repetidos entre equipos → análisis con --ignore-taken.
+Forma: Walter Clayton Jr. hundido (12 y 5 min en sus 2 últimos), Kolek ~10 min, Dosunmu 13-22 FP en los últimos 3.
+GW8-10 desde el 9-dic: sin cambios 2640 · 1 cambio (Dosunmu → Jeremiah Fears) 2796 ·
+**2 cambios (Dosunmu + Clayton → Ausar Thompson + Sidy Cissoko) 2858 (elegida)** · 4 cambios 2994 · 6 cambios 3085 · wildcard 3127 (con Barnes 3073).
+Wildcard ahora: +270 frente a 2 cambios, pero solo ~+40 frente a hacer 2 cambios/semana durante 3 semanas → no compensa gastarla ya.
+Próxima semana: Hyland (pierde minutos con LaMelo) y Kolek/da Silva → candidatos Cam Spencer, Charles Bassey; valorar Barnes → Franz Wagner + subir un BC (Castle).

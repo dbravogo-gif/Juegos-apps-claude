@@ -15,7 +15,7 @@ Uso:
 --from-date: ignora los GameDays anteriores a esa fecha (UTC del primer partido).
 --min-games: solo jugadores con >= N partidos en alguna de las dos temporadas anteriores,
   con >= 4 partidos esta temporada o con fila en proyecciones.csv.
-Excluye siempre a los jugadores de 2026-27/cogidos.txt (otros equipos de la liga).
+Excluye a los jugadores de 2026-27/cogidos.txt (otros equipos de la liga) salvo con --ignore-taken.
 
 Proyección por jugador (puntos por partido esperados):
   prior = FPPG 2025-26 si jugó >= 25 partidos; si no, FPPG 2024-25 (si jugó >= 25).
@@ -26,7 +26,7 @@ Proyección por jugador (puntos por partido esperados):
           temporada (boxscores de 2026-27/boxscores/).
           Después se multiplica por "adj" de proyecciones.csv (rol inflado por lesiones de compañeros que vuelven).
   avail = probabilidad de jugar (proyecciones.csv; por defecto según estado en el juego). Si se ha
-          perdido partidos de su equipo esta temporada, se limita a 0.4 + 0.6·(jugados/equipo).
+          perdido partidos de los últimos 15 de su equipo, se limita a 0.4 + 0.6·(jugados/15).
   back  = fecha de regreso de la noticia del juego ("expected back AAAA-MM-DD"): antes de esa fecha
           no puede jugar ni ser titular; un lesionado ("i") con fecha de regreso se trata como 0.85 al volver.
 """
@@ -45,7 +45,7 @@ FORMATIONS = {"libre": {"BC": 3, "FC": 3}, "2-3": {"BC": 2, "FC": 3}}
 SEASON = Path(__file__).resolve().parents[1] / "2026-27"
 SHRINK_GAMES, REPLACEMENT_FPPG = 30, 12.0
 NEW_TEAM_MULT = 0.85
-PRIOR_GAMES, RECENT_GAMES = 4, 10
+PRIOR_GAMES, RECENT_GAMES, AVAIL_WINDOW = 4, 10, 15
 DEFAULT_AVAIL = {"a": 0.92, "d": 0.85, "i": 0.0, "s": 0.0, "u": 0.0, "n": 0.0}
 BACK_RE = re.compile(r"expected back (\d{4}-\d{2}-\d{2})")
 
@@ -61,25 +61,25 @@ def latest_snapshot():
 
 
 def season_form():
-    """({nombre: (partidos, FPPG últimos RECENT_GAMES)}, {equipo: partidos jugados}) de esta temporada."""
-    games, team_dates = defaultdict(list), defaultdict(set)
+    """{nombre: (partidos, FPPG últimos RECENT_GAMES, (jugados, partidos de su equipo) en la ventana de disponibilidad)}."""
+    games, team_dates, last_team = defaultdict(list), defaultdict(set), {}
     for f in sorted((SEASON / "boxscores").glob("*.csv")):
         for r in csv.DictReader(open(f)):
             games[norm(r["name"])].append((r["date"], float(r["FP"])))
             team_dates[r["team"]].add(r["date"])
+            last_team[norm(r["name"])] = r["team"]
     form = {}
     for k, g in games.items():
         last = [fp for _, fp in sorted(g)[-RECENT_GAMES:]]
-        form[k] = (len(g), sum(last) / len(last))
-    return form, {t: len(d) for t, d in team_dates.items()}
+        window = sorted(team_dates[last_team[k]])[-AVAIL_WINDOW:]
+        played = len({d for d, _ in g} & set(window))
+        form[k] = (len(g), sum(last) / len(last), (played, len(window)))
+    return form
 
 
 def load_players(snap):
     overrides = {r["name"]: r for r in csv.DictReader(open(SEASON / "proyecciones.csv"))}
-    form, team_games = season_form()
-    # ESPN y el juego usan algunas abreviaturas distintas
-    espn = {"GS": "GSW", "NY": "NYK", "NO": "NOP", "SA": "SAS", "UTAH": "UTA", "WSH": "WAS"}
-    team_games = {espn.get(t, t): n for t, n in team_games.items()}
+    form = season_form()
     players = []
     for r in csv.DictReader(open(snap / "players.csv")):
         last_g, prev_g = int(r["last_g"]), int(r["prev_g"])
@@ -92,7 +92,7 @@ def load_players(snap):
         moved = r["last_team"] != r["team"]  # incluye "no jugó en 2025-26" (last_team vacío)
         mult = float(o["mult"]) if o.get("mult") else (NEW_TEAM_MULT if moved else 1.0)
         prior = float(o["fppg"]) if o.get("fppg") else base * mult
-        g26, fppg26 = form.get(norm(r["name"]), (0, 0.0))
+        g26, fppg26, (played, window) = form.get(norm(r["name"]), (0, 0.0, (0, 0)))
         proj = (prior * PRIOR_GAMES + fppg26 * g26) / (PRIOR_GAMES + g26) * float(o.get("adj") or 1)
         m = BACK_RE.search(r["news"])
         back = m.group(1) if m else ""
@@ -102,9 +102,8 @@ def load_players(snap):
             avail = 0.85  # vuelve de una lesión con fecha: disponible tras esa fecha
         else:
             avail = DEFAULT_AVAIL.get(r["status"], 0)
-        tg = team_games.get(r["team"], 0)
-        if not o.get("avail") and tg >= 5:
-            avail = min(avail, 0.4 + 0.6 * min(g26, tg) / tg)
+        if not o.get("avail") and window >= 5:
+            avail = min(avail, 0.4 + 0.6 * played / window)
         players.append({
             "name": r["name"], "team": r["team"], "pos": r["pos"], "price": float(r["price"]),
             "proj": round(proj, 1), "exp": proj * avail, "avail": avail,
@@ -207,9 +206,10 @@ def main():
     ap.add_argument("--max-transfers", type=int)
     ap.add_argument("--min-games", type=int, default=40)
     ap.add_argument("--formation", choices=FORMATIONS, default="libre")
+    ap.add_argument("--ignore-taken", action="store_true", help="no excluir cogidos.txt")
     a = ap.parse_args()
     taken = SEASON / "cogidos.txt"  # jugadores que ya tiene otro equipo de la liga
-    if taken.exists():
+    if taken.exists() and not a.ignore_taken:
         a.exclude += [l.strip() for l in open(taken) if l.strip() and not l.startswith("#")]
 
     snap = latest_snapshot()
