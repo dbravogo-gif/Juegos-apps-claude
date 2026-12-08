@@ -210,7 +210,8 @@ def main():
     a = ap.parse_args()
     taken = SEASON / "cogidos.txt"  # jugadores que ya tiene otro equipo de la liga
     if taken.exists() and not a.ignore_taken:
-        a.exclude += [l.strip() for l in open(taken) if l.strip() and not l.startswith("#")]
+        mine = set(a.current) | set(a.must)  # un rival que copia a uno de los míos no me obliga a venderlo
+        a.exclude += [n for n in (l.strip() for l in open(taken)) if n and not n.startswith("#") and n not in mine]
 
     snap = latest_snapshot()
     players = load_players(snap)

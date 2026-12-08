@@ -70,3 +70,11 @@ GW8-10 desde el 9-dic: sin cambios 2640 · 1 cambio (Dosunmu → Jeremiah Fears)
 **2 cambios (Dosunmu + Clayton → Ausar Thompson + Sidy Cissoko) 2858 (elegida)** · 4 cambios 2994 · 6 cambios 3085 · wildcard 3127 (con Barnes 3073).
 Wildcard ahora: +270 frente a 2 cambios, pero solo ~+40 frente a hacer 2 cambios/semana durante 3 semanas → no compensa gastarla ya.
 Próxima semana: Hyland (pierde minutos con LaMelo) y Kolek/da Silva → candidatos Cam Spencer, Charles Bassey; valorar Barnes → Franz Wagner + subir un BC (Castle).
+
+### 8-dic (corrección): la exclusividad sigue vigente
+Aaroners rompe la regla: tiene 8 jugadores repetidos (Doncic, Davion Mitchell, Lendeborg, Acuff, Fears, Franz Wagner, Cissoko y nuestro Kyshawn George). Solo son suyos Kris Murray y Nurkic.
+Bug arreglado: optimize.py excluía a jugadores de mi plantilla si un rival los copiaba (forzaba vender a Kyshawn). La propuesta anterior Castle + Bassey venía de ese bug.
+Jenkins con adj 0.6: titular solo por la baja de Cade (vuelve 10-dic). Cade (18.0) no compensa ni con disponibilidad 0.88.
+GW8-10 respetando exclusividad: sin cambios 2640 · 1 cambio (Dosunmu → Jrue Holiday, dudoso y suplente) 2768 ·
+**2 cambios (Dosunmu + Ajay Mitchell → Ausar Thompson + Cam Spencer) 2841, queda 1.4 en el banco (elegida)** · Dosunmu + Hyland → Ausar + Conwell 2831 · 4 cambios 2958 · wildcard 3067.
+Wildcard: su ventaja depende sobre todo de vender a Barnes (castigado por partidos perdidos, ahora sano) → no gastarla aún.
