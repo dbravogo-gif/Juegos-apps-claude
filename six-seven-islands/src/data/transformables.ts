@@ -6,8 +6,11 @@
 // 203 (PLAN-CRIATURAS.md): sus números de la lista se pondrán al ordenarla.
 //
 // Nombres del autor (2026-12-07): Planin, Helivolt y Estratojet; la forma de avión y la de robot se
-// llaman igual. Tipos y estadísticas, PROVISIONALES hasta que el autor los decida. Ataques, los de Aire y
-// Comunes que hay hasta que llegue la lista nueva (PLAN-ATAQUES.md).
+// llaman igual. Estadísticas (autor, 2026-12-08: «de criatura fuerte, un 5-10 % menos, con más ataque
+// especial que físico»): la forma final suma 540, un 10 % menos que la línea fuerte de referencia
+// (600), lo mismo que la más fuerte del juego y algo más que las iniciales (530), porque cambiar de
+// forma sin gastar turno ya es una ventaja. En las dos formas, más magia que fuerza. Tipos y
+// ataques, provisionales hasta la lista nueva (PLAN-ATAQUES.md).
 
 import type { Especie, Estadisticas } from '../core/modelo';
 
@@ -32,7 +35,7 @@ export const ESPECIES_TRANSFORMABLES: Especie[] = [
     id: 'cx1-1',
     nombre: 'Planin',
     tipos: ['aire'],
-    base: base(40, 45, 35, 50, 35, 70),
+    base: base(45, 45, 40, 60, 40, 70),
     expBase: 55,
     ratioCaptura: 190,
     aprende: aprende([1, 'topetazo'], [1, 'mirada-fija'], [7, 'rafaga'], [12, 'picado']),
@@ -40,12 +43,12 @@ export const ESPECIES_TRANSFORMABLES: Especie[] = [
     altura: 0.5,
     descripcion: 'Un avión de papel que planea solo. Las corrientes lo llevan; los rayos lo despiertan.',
   },
-  // 2.ª forma: la misma suma (410) repartida al revés en avión y en robot.
+  // 1.ª forma: 300. 2.ª forma: 420, repartida al revés en avión y en robot.
   {
     id: 'cx1-2',
     nombre: 'Helivolt',
     tipos: ['electrico', 'aire'],
-    base: base(55, 75, 50, 85, 55, 90),
+    base: base(55, 65, 50, 90, 55, 105),
     expBase: 140,
     ratioCaptura: 90,
     aprende: ataques2,
@@ -58,7 +61,7 @@ export const ESPECIES_TRANSFORMABLES: Especie[] = [
     id: 'cx1-2r',
     nombre: 'Helivolt',
     tipos: ['electrico', 'aire'],
-    base: base(75, 70, 85, 60, 80, 40),
+    base: base(75, 65, 85, 75, 75, 45),
     expBase: 140,
     ratioCaptura: 90,
     aprende: ataques2,
@@ -67,12 +70,12 @@ export const ESPECIES_TRANSFORMABLES: Especie[] = [
     altura: 1.4,
     descripcion: 'Las alas, a la espalda; la hélice, en el pecho. Más lento, pero aguanta mucho más.',
   },
-  // 3.ª forma: 535.
+  // 3.ª forma: 540.
   {
     id: 'cx1-3',
     nombre: 'Estratojet',
     tipos: ['electrico', 'aire'],
-    base: base(75, 100, 65, 115, 70, 110),
+    base: base(75, 95, 65, 120, 70, 115),
     expBase: 170,
     ratioCaptura: 45,
     aprende: ataques3,
@@ -84,7 +87,7 @@ export const ESPECIES_TRANSFORMABLES: Especie[] = [
     id: 'cx1-3r',
     nombre: 'Estratojet',
     tipos: ['electrico', 'aire'],
-    base: base(100, 95, 115, 80, 100, 45),
+    base: base(100, 90, 110, 100, 95, 45),
     expBase: 170,
     ratioCaptura: 45,
     aprende: ataques3,
