@@ -1,110 +1,88 @@
 # Plan: la sexta inicial (el ornitorrinco) y compensar las iniciales
 
-Estado: **propuesta de Claude, espera el sí del autor** (R1: tarea L). Pedido del autor el 2026-12-08:
-inicial Eléctrico/Agua, ornitorrinco, tres formas, atacante física; y compensar las iniciales con tipos
-muy buenos o muy malos. Elegido por el autor: **sexta inicial** con su sexto pueblo, y **cobertura y
-retoques**.
+Estado: **aprobado por el autor el 2026-12-08, pasos 1 y 2 hechos.** Pedido del autor: inicial
+ornitorrinco, tres formas y atacante física. Hay que compensar las iniciales con tipos muy buenos o
+muy malos. Elegido: sexta inicial con su sexto pueblo, y cobertura y retoques.
 
-## 1. Dónde entra en el círculo (comprobado con `src/data/tipos.ts`)
+## 1. Decisiones del autor (2026-12-08)
 
-Planta → Infernal → Roca → Tierra → Agua → **Eléctrico/Agua** → Planta.
+- **Tipos:** Eléctrico; la 3.ª forma, Eléctrico/Oscuridad (en la imagen, con sombrero y bigote).
+- **Nombres:** Chispico, Voltorrinco y Umbrayo. El pueblo es el de los de la Salina, la rama La
+  Corriente y el comandante Airam. La leyenda se esconde en Los Órganos (La Gomera).
+- **Círculo estricto:** Planta → Infernal → Roca → Agua → Eléctrico → Tierra → Planta.
+  - Al Eléctrico solo le gana la Tierra, así que el círculo aprobado antes (Agua → ornitorrinco →
+    Planta) ya no cumplía «tu rival te gana en tipos».
+  - Cambian tres rivales: Roca pasa de Tierra a Agua, Tierra de Agua a Planta y Agua de Planta al
+    ornitorrinco.
+- **El Sello:** sigue con trece círculos, ahora 7 pintaderas y 6 leyendas. Las dos mitades de Gran
+  Canaria encienden un solo círculo.
+- **Derechos (R8):** el autor dice que no importa porque es para unos amigos. Ojo: el repositorio
+  y GitHub Pages son públicos. La 3.ª forma recuerda a un ornitorrinco agente secreto muy conocido
+  de los dibujos animados.
 
-- El Agua ataca al ornitorrinco y pierde contra él: Eléctrico hace ×2 al Agua, y el Agua le hace ×0,5.
-- El ornitorrinco ataca a la Planta y pierde contra ella: Planta le hace ×2 por su lado de Agua; sus dos
-  tipos le hacen ×0,5 a la Planta.
-- La prueba del círculo tiene que mirar los tipos reales de la inicial, no solo el del pueblo: contra un
-  Eléctrico puro, la Planta solo hace ×1.
+## 2. La criatura, como está en el juego
 
-**Qué cambia para quien ya juega:**
+| Forma | Tipos | Vida | Fuerza | Escudo | Magia | Res. mágica | Celeridad | Total |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Chispico | Eléctrico | 50 | 66 | 48 | 38 | 46 | 66 | 314 |
+| Voltorrinco | Eléctrico | 65 | 85 | 62 | 49 | 59 | 85 | 405 |
+| Umbrayo | Eléctrico/Oscuridad | 85 | 110 | 80 | 64 | 76 | 115 | 530 |
 
-| Si eliges | Tu rival | Te persigue | Segundo amigo |
-| --- | --- | --- | --- |
-| Agua | **el ornitorrinco** (antes, Planta) | la rama de Tierra | **Planta** (antes, Infernal) |
-| Planta | Infernal | **la rama del ornitorrinco** (antes, la de Agua) | Roca |
-| Ornitorrinco | Planta | la rama de Agua | Infernal |
-| Infernal, Roca o Tierra | igual que hoy | igual que hoy | igual que hoy |
-
-Una partida guardada con la de Agua verá al rival con el ornitorrinco desde ese momento.
-
-## 2. La historia: el Sello sigue teniendo trece círculos
-
-Hoy son 8 piezas de pintadera y 5 leyendas. Propuesta, con el cambio mínimo: **7 pintaderas y
-6 leyendas**. Las dos mitades de Gran Canaria encienden un solo círculo al juntarse. Encaja con el
-dibujo que ya hay (1 en medio y 6 alrededor para las pintaderas, y 6 más afuera para las leyendas).
-Cambian unos textos: `guion-isla2.ts` (la arqueóloga: «siete pequeños y seis grandes», «las seis
-naciones»), `HISTORIA.md` y los comentarios que dicen «cinco».
-
-## 3. El sexto pueblo (nombres propuestos; los decide el autor)
-
-| Qué | Propuesta | Por qué |
-| --- | --- | --- |
-| Pueblo | los de la Salina (Salinas de Janubio) | el agua salada conduce la electricidad; la sal quema los cultivos del Hoyo, al que ataca |
-| Rama y comandante | La Corriente, con Airam | como las otras cinco |
-| Soldados de la rama | Ampert (c067), Eléctrico, que evoluciona a Eléctrico/Agua | ya existe, del autor |
-| Leyenda y escondite | Eléctrico/Agua, en Los Órganos (La Gomera), que solo se ven desde el mar | más adelante, con las otras leyendas |
-
-## 4. La criatura
-
-- **Tipos:** Eléctrico/Agua desde la 1.ª forma. Evoluciona a los niveles 16 y 34, como las demás.
-- **Estadísticas:** física y rápida, un 3 % por debajo de las otras porque sus tipos son muy buenos:
-  solo 2 debilidades, 4 resistencias y ×2 contra 6 tipos.
-
-| Forma | Vida | Fuerza | Escudo | Magia | Res. mágica | Celeridad | Total (las otras) |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1.ª | 48 | 68 | 48 | 36 | 44 | 61 | 305 (314) |
-| 2.ª | 62 | 88 | 62 | 46 | 57 | 80 | 395 (405) |
-| 3.ª | 80 | 115 | 80 | 60 | 75 | 105 | 515 (530) |
-
+- **Suma lo mismo que las demás:** con Eléctrico y Oscuridad sus tipos son normales. Ya no es
+  Eléctrico/Agua, que solo tenía 2 debilidades.
 - **Ataques:**
 
   | Nivel | Ataque |
   | --- | --- |
-  | 1 | Topetazo y Chapoteo |
-  | 9 | Calambrazo (Eléctrico, físico, 55) |
-  | 13 | Ola de cresta |
-  | 18 | Golpe de mar |
-  | 28 | Latigazo eléctrico (85) |
-  | 47 | su ataque fuerte, solo la forma final |
+  | 9 | Calambrazo |
+  | 13 | Trastada |
+  | 17 | Emboscada |
+  | 18 | Electrizarse |
+  | 25 | Calambre |
+  | 28 | Latigazo eléctrico |
+  | 36 | Colmillo sombrío |
+  | 47 | Relámpago, solo Umbrayo |
 
-  Los ataques de apoyo, como en las demás.
-- **Arte:** los tres GLB ya están. Faltan las tres imágenes 2D para las miniaturas del Equipo, que
-  sube el autor.
-- **Museo:** sexta estatua y sexta placa.
+- **Soldados de la rama:** Ampert (Eléctrico), que no evoluciona en la rama. Al 24 pasaría a
+  Plasmon (Eléctrico/Agua), y su Agua le gana a la Tierra, a la que persigue: el simulador lo cazó,
+  porque el comandante del Roque Nublo bajaba del 100 al 2 %. Una prueba lo vigila. Cuando la
+  Salina tenga criaturas Eléctricas propias, se cambia.
 
-## 5. Compensar las iniciales por sus tipos
+## 3. Compensar las iniciales por sus tipos (paso 4, pendiente)
 
-Medido con el simulador (`EQUILIBRIO.md`, «con la inicial por delante»):
+Simulador, «con la inicial por delante», tras el paso 1:
 
-- **Líder de Agua:** Roca 0 % e Infernal 11 %. Las otras tres, entre 53 y 100 %. Sus criaturas son de
-  Agua, Agua/Tierra, Agua/Oscuridad y Veneno/Agua.
-- **Los dos líderes de Agaete:** Roca 39 %. Las otras, entre 60 y 88 %.
-- **Líderes de Roca y de Aire:** casi todas al 0 %. Es la dificultad general (D3), no una inicial, y no
-  se toca aquí.
-
-Propuesta:
-
-| Inicial | Problema | Cobertura | Retoque |
+| Inicial | Aire | Agaete (2 contra 2) | Agua |
 | --- | --- | --- | --- |
-| Roca (Roca/Veneno) | ×4 de Tierra; nada contra el Agua | Varazo (Planta, físico, 60) hacia el nivel 30 | hasta +5 % en defensas |
-| Infernal | débil a Agua, Tierra y Roca | Savia de drago (Planta, mágico, 70) hacia el nivel 30 | hasta +5 % |
-| Tierra/Espectral | 5 debilidades, pero 3 inmunidades | ninguna | ninguno |
-| Agua y Planta | equilibradas | ninguna | ninguno |
-| Ornitorrinco | tipos muy buenos | ninguna | −3 % (ya en la tabla de arriba) |
+| Agua | 0 % | 74 % | 89 % |
+| Planta | 0 % | 67 % | 100 % |
+| Infernal | 16 % | 60 % | **11 %** |
+| Roca | 100 % | **39 %** | **0 %** |
+| Tierra | 0 % | 91 % | 53 % |
+| Ornitorrinco | 100 % | **33 %** | 100 % |
 
-**Objetivo**, con el simulador como juez: ninguna inicial a más de 30 puntos de la mediana contra un
-jefe, y ninguna al 0 % donde las demás ganan. Si con la cobertura basta, no se tocan las estadísticas.
+Contra los líderes de Roca y Eléctrico, casi todas están al 0 %: es la dificultad general (D3).
 
-## 6. Pasos (cada uno publicado con las pruebas en verde)
+**Cómo se compensa:**
 
-1. **Datos y círculo:** el tipo de inicial nuevo, las tres formas, los ataques, el pueblo, la rama, la
-   prueba del círculo con los tipos reales y el sexto perfil del simulador. Coste medio.
-2. **Museo, modelos y miniaturas:** la sexta estatua y la placa. Las miniaturas, cuando lleguen las
-   imágenes. Coste medio.
-3. **Historia:** los textos del Sello (7 y 6), la rama nueva y lo que te cuenta el anciano de la
-   sexta, como a las otras cinco. Coste bajo.
-4. **Compensación:** la cobertura de Roca e Infernal, y el simulador hasta cumplir el objetivo. Coste
-   medio.
-5. **La sexta leyenda:** con las demás leyendas, cuando toque su isla. Coste alto, más adelante.
+1. Se mira cada inicial contra cada jefe. Se busca la que queda muy por debajo de las demás:
+   a más de 30 puntos de la mediana, o al 0 % donde las otras ganan.
+2. Se le da un **ataque de cobertura** del tipo que le gana a ese jefe, unos niveles antes de
+   llegar a él:
+   - Roca: Varazo (Planta, físico) hacia el 30, contra el Líder de Agua.
+   - Infernal: Savia de drago (Planta, mágico) hacia el 30, contra el Líder de Agua.
+   - Ornitorrinco: Pisotón (Tierra, físico) hacia el 25, contra el líder Eléctrico de Agaete.
+3. Se vuelve a pasar el simulador. Si aún no llega, **hasta un +5 % de estadísticas**, en lo que
+   le falla: por ejemplo, defensas para la Roca/Veneno, que recibe ×4 de la Tierra.
+4. La que tiene tipos muy buenos no recibe nada. Si el simulador la da muy por encima en todo, se
+   le baja un poco.
 
-**Riesgo (R3):** con 2 debilidades y buen tipo contra 3 de los 5 líderes, puede ser la elección
-obvia. Por eso va un 3 % por debajo. Si el simulador la da muy por encima, se baja más.
+## 4. Pasos
+
+1. **Hecho:** datos, círculo de seis, rama, placas del museo, anciano, Sello y sexto perfil del
+   simulador.
+2. **Hecho:** museo con seis estatuas, modelos y miniaturas.
+3. **Hecho solo:** la rama de la Salina sale con el uniforme teñido del color del Eléctrico, como
+   las demás.
+4. **Falta:** la compensación (sección 3). Coste medio.
+5. **Más adelante:** la sexta leyenda, en Los Órganos, cuando toque La Gomera. Coste alto.

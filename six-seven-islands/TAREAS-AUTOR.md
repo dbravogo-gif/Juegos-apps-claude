@@ -8,21 +8,15 @@ Actualizado: 2026-12-08.
 
 ## 1. Decidir
 
-- **Aprobar [`PLAN-SEXTA-INICIAL.md`](PLAN-SEXTA-INICIAL.md)** (el ornitorrinco como sexta inicial
-  y la compensación de las iniciales, como elegiste el 2026-12-08). Hay que decir sí o qué cambiar:
-  - dónde entra en el círculo: entre el Agua y la Planta;
-  - el Sello, con 7 pintaderas y 6 leyendas: los trece círculos se mantienen;
-  - sus estadísticas, un 3 % por debajo de las demás porque sus tipos son muy buenos;
-  - cobertura de Planta para Roca e Infernal hacia el nivel 30.
-- **Los transformables:** tipos (provisionales: Aire, y Eléctrico/Aire desde la 2.ª forma) y si
-  valen las estadísticas (300, 420 y 540, con más magia que fuerza).
+- **Público o privado (2026-12-08):** dijiste que el juego no será público, pero el repositorio y
+  la web de GitHub Pages lo son: cualquiera con el enlace lo ve. Si quieres que no, dímelo y te
+  explico las opciones (alguna es de pago).
 - **D3, la dificultad:** se verá más adelante.
 - **D9, lo que parece de prototipo:** elegir de la lista:
   - pasos cerrados de bloques lisos;
   - vacíos de Sotavento, Ajuy y Cofete;
   - jardines de Puerto del Rosario y Morro Jable sin nada encima;
-  - gimnasio de Aire por dentro;
-  - edificios provisionales: museo y faro (los gimnasios y las tiendas ya son de Meshy);
+  - edificios provisionales: museo y faro (gimnasios, tiendas y refugio ya son de Meshy);
   - gente y estatuas de KayKit;
   - criaturas y golpes sin animación;
   - chispas y partículas de bolitas;
@@ -30,9 +24,6 @@ Actualizado: 2026-12-08.
 - **Fondos casi fotográficos de Gran Canaria:** si pasan a dibujo como los demás (pinar, gimnasio
   Eléctrico, terrero y los tres que se cambian).
 - **Nombres:**
-  - las tres formas del ornitorrinco;
-  - el sexto pueblo, su rama, su comandante y el escondite de su leyenda (propuestas: los de la
-    Salina, La Corriente, Airam y Los Órganos de La Gomera);
   - Pok50 a Pok54 (la lisa de duna y el conejo de jable);
   - las que van con apodo («Guirre», «Basalto»…);
   - si valen los de los pueblos, las ramas y el aparato (`HISTORIA.md`).
@@ -44,9 +35,7 @@ Cada cosa, a su enlace de subida, con el nombre que se indica.
 
 | Qué | Dónde | Nombre |
 | --- | --- | --- |
-| Centro de salud (el refugio): imagen y GLB. **No llegó** el 2026-12-08 | [fondos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/fondos) | «Centro de salud» |
 | Gimnasio de Lucha (Agaete): imagen y GLB, con el prompt de `EDIFICIOS.md` | [fondos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/fondos) | «Gimnasio agaete» |
-| Ornitorrinco: las tres imágenes 2D (los GLB ya están) | [criaturas/meshy](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/criaturas/meshy) | «Pok X. Inicial ornitorrinco 1», 2 y 3 |
 | Criaturas Eléctricas de Gran Canaria: Pok107-108 Voltéro y Raigón, Pok82-83 Chispa de cable y Pok86 Farito | [criaturas/meshy](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/criaturas/meshy) | «PokN. Nombre» |
 | Los modelos de la sección 4 | [fondos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/fondos) | El de la tabla |
 | Sonido de referencia (sección 3) | [sonidos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/sonidos) | El que tenga |
@@ -126,16 +115,20 @@ Se ven todos en la hoja del 2026-12-08 (un combate en cada fondo).
 
 En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a otra isla»).
 
-**Nuevo (2026-12-08):**
+**Nuevo (2026-12-08), todo en una partida nueva:**
 
-- el primer entrenador de El Golfo, que ya no saca una inicial (en partida nueva);
-- las miniaturas del Equipo (Z → Equipo), ahora sobre blanco con el aro del tipo;
-- las tiendas y los gimnasios de Meshy, en cada pueblo de las cuatro islas.
+1. Guarda la tuya: Z → Opciones → Exportar partida, y copia el código.
+2. Z → Opciones → Nueva partida.
+3. De casa al bar (tu amigo) y al museo: **seis estatuas** ahora. Elige el **ornitorrinco** (la
+   estatua amarilla, la 5.ª).
+4. **La escena de recibir la inicial (D8):** la cría te huele la mano y da un respingo. Luego, el
+   anciano de la plaza te cuenta su historia y la cría se acurruca contra ti.
+5. El **centro de salud** de Meshy, el refugio de cada pueblo.
+6. Con el ornitorrinco, tu rival lleva la de Tierra. Para volver a tu partida: Opciones → Importar
+   partida.
 
 **De antes, sin puntuar:**
 
-- **La escena de recibir la inicial (D8):** en una partida nueva. En el museo, la cría te olfatea la
-  mano y da un respingo; con el anciano, se te acerca y se acurruca contra ti.
 - **Los discos:** en el centro comercial Meridiano de Santa Cruz, la dependienta de la izquierda.
   Cómpralos de un uso o para siempre, y enséñalos desde la mochila (Técnicas).
 - **Los edificios de Tenerife:** el auditorio, la catedral de La Laguna y el castillo de San Felipe.
