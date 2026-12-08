@@ -88,3 +88,13 @@ describe('transformarse', () => {
     expect(evolucionar(avion, 'cx1-3', D).especie).toBe('cx1-3');
   });
 });
+
+describe('estadísticas de la línea (autor, 2026-12-08)', () => {
+  const suma = (id: string) => Object.values(ESPECIES_TRANSFORMABLES.find((e) => e.id === id)!.base).reduce((a, b) => a + b, 0);
+  it('suma 300, 420 y 540, igual en avión y en robot', () => {
+    expect([suma('cx1-1'), suma('cx1-2'), suma('cx1-2r'), suma('cx1-3'), suma('cx1-3r')]).toEqual([300, 420, 420, 540, 540]);
+  });
+  it('más magia que fuerza en todas las formas: atacante especial', () => {
+    for (const e of ESPECIES_TRANSFORMABLES) expect(e.base.magia, e.id).toBeGreaterThan(e.base.fuerza);
+  });
+});

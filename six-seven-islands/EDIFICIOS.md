@@ -58,10 +58,46 @@ Parte común de los cinco prompts (va antes de lo de cada uno):
 | Catedral | Tenerife, La Laguna | En lugar de la de bloques, 6 × 6 | En el juego (2026-12-07) |
 | Castillo de San Felipe | Tenerife, Puerto de la Cruz | En la costa, al este, 5 × 5 | En el juego (2026-12-07) |
 
-Cómo se meten: el GLB aligerado con `herramientas/aligerar-glb.py` (de unos 9 MB a 1 MB: textura de
-color a 1K) va a `public/modelos/edificios/`; su solar, un `M` sin puerta en el mapa, y su línea en
-`src/data/edificios-meshy.ts`. El mundo lo escala entero hasta caber en el solar, mirando al sur.
+Cómo se meten: el GLB aligerado con `python3 -I herramientas/aligerar-glb.py --edificio` (de unos
+9 MB a 1 MB: textura de color a 1K; `--edificio` gira hacia arriba las capas de azotea que Meshy deja
+del revés, que se veían negras) va a `public/modelos/edificios/`; su solar, un `M` sin puerta en el
+mapa, y su línea en `src/data/edificios-meshy.ts`. El mundo lo escala entero hasta caber en el solar,
+mirando al sur.
+
+**Tiendas y gimnasios** (2026-12-08), en `src/data/edificios-meshy.ts`:
+
+- Las tres tiendas del autor (`tienda-verde`, `tienda-teja`, `tienda-roja`) salen al azar, siempre la
+  misma en cada sitio. Estaban hechas a partir de supermercados reales: `herramientas/tiendas-sin-marca.py`
+  cambia la mascota del medallón por una bolsa y el árbol del logotipo de verde a azul (R8).
+- Gimnasios de Lanzarote, Fuerteventura, Las Palmas y Puerto de la Cruz, **provisionales**: el autor
+  rehará algunos. Falta el de Lucha (Agaete), que sigue de código.
+- Con puerta, el modelo se apoya en la fachada del solar y se corre hacia la puerta (las tiendas de
+  4 casillas la tienen en la segunda).
+- Falta el centro de salud (el refugio): no ha llegado el archivo.
 
 De otras islas («haremos también alguna cosa», autor, 2026-12-07). Propuesta de Claude, uno por
 isla y en zonas ya hechas: el castillo de San Gabriel (Arrecife), la iglesia de Betancuria (hoy, de
 código) y la catedral de Santa Ana (Las Palmas).
+
+## Lo siguiente con Meshy (propuesta de Claude, 2026-12-07)
+
+Por lo que más se nota, con el presupuesto de cada modelo para que vaya bien en portátiles:
+
+| # | Qué | Cuántos | Triángulos | Por qué |
+| --- | --- | --- | --- | --- |
+| 1 | Los gimnasios | 5 | 20.000 | El objetivo de cada isla; 4 en el juego, falta Lucha |
+| 2 | Refugio (centro de salud) y tienda | 2, para todas las islas | 8.000 | Tiendas en el juego; falta el centro de salud |
+| 3 | Gente importante: enfermera, tendero, los 5 líderes, el marinero | 8 | 5.000 | Hoy, 5 muñecos genéricos teñidos; Meshy les pone esqueleto y andar gratis |
+| 4 | Las estatuas de las iniciales del museo | 4 | 5.000 | Lo primero que se ve al empezar; salen de las imágenes que ya hay |
+| 5 | El barco entre islas y la guagua 111 | 2 | 8.000 | Hoy de bloques; se ven en cada viaje |
+| 6 | Un emblemático por isla: castillo de San Gabriel, iglesia de Betancuria, catedral de Santa Ana | 3 | 10.000 a 30.000 | Cada isla reconocible |
+| 7 | Animales de ambiente: camellos, cabras y los bueyes de la romería | 3 | 4.000 | Dan vida; Meshy anima gratis los cuadrúpedos |
+| 8 | Entrenadores por oficio (bañista, excursionista, estudiante, pastor...) | 6 a 8 | 5.000 | Se reutilizan en todas las islas |
+
+**Mejor por código, no con Meshy:** las casas normales, los árboles, las rocas, el suelo y el mar, que
+se repiten cientos de veces y por código se dibujan juntos de una vez; y animar las criaturas, porque
+Meshy solo anima humanoides y cuadrúpedos.
+
+**Para que vaya en el PC:** textura a 1K y unos 1 MB por modelo (lo hace Claude al aligerarlo), y
+reutilizar modelos entre islas. Esta máquina no tiene GPU: los FPS se miden en el portátil más flojo
+del autor con `?depurar` (Santa Cruz es de las zonas más cargadas).

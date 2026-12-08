@@ -1,5 +1,6 @@
 // Los equipos de los entrenadores de la isla 1. Los niveles suben con el recorrido; los premios, en
-// dinero, también. El primer entrenador saca la inicial que pierde contra la tuya (`RIVAL_DE`).
+// dinero, también. El primer entrenador saca una criatura común de El Golfo, neutra contra todas las
+// iniciales: ningún entrenador saca una inicial salvo tu rival (autor, 2026-12-08).
 
 import type { Condicion } from '../core/mundo';
 
@@ -100,7 +101,7 @@ export function quienEs(id: string): string | undefined {
 }
 
 export const ENTRENADORES_ISLA1: Readonly<Record<string, DefEntrenador>> = {
-  'entrenador-barrera': { equipo: [], premio: 100, tras: 'Vale, vale: puedes subir. ¡Pero que conste que la ladera es mía!' },
+  'entrenador-barrera': { equipo: [{ especie: 'c031-1', nivel: 4 }], premio: 100, tras: 'Vale, vale: puedes subir. ¡Pero que conste que la ladera es mía!' },
   'entrenador-llano': { equipo: [{ especie: 'c031-1', nivel: 5 }, { especie: 'c037-1', nivel: 4 }], premio: 120, tras: 'En la hierba seca hay más criaturas de las que se ven.' },
   excursionista: { equipo: [{ especie: 'c013-1', nivel: 7 }], premio: 160, tras: 'Desde aquí arriba se ve medio Timanfaya. Merece la pena, ¿eh?' },
   'entrenador-centro': { equipo: [{ especie: 'c043-1', nivel: 7 }, { especie: 'c013-1', nivel: 6 }], premio: 180, tras: 'Tendré que entrenar con más calor todavía.' },
