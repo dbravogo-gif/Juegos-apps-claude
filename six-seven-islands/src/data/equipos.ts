@@ -6,7 +6,7 @@ import { crearCriatura } from '../core/criatura';
 import type { Criatura } from '../core/modelo';
 import { formaAlNivel } from '../core/progreso';
 import type { EstadoRng } from '../core/rng';
-import { DATOS_COMBATE_PRUEBA as DATOS, ENTRENADOR_PRUEBA, ESPECIE_INICIAL, RIVAL_DE } from './combate-prueba';
+import { DATOS_COMBATE_PRUEBA as DATOS, ESPECIE_INICIAL } from './combate-prueba';
 import type { DefEntrenador } from './entrenadores-isla1';
 import { ESPECIE_RAMA, inicialDelRival, inicialesDeAmigos, puebloQueTePersigue, type TipoInicial } from './pueblos';
 
@@ -19,7 +19,6 @@ export interface EquipoRival {
 
 /**
  * El equipo de un entrenador contra quien eligió esta inicial:
- * - el primer entrenador saca la inicial que pierde contra la tuya;
  * - los soldados de la rama, la especie del pueblo que te persigue, en la forma de su nivel;
  * - tu rival (el amigo), la inicial del pueblo al que ataca el tuyo (HISTORIA.md);
  * - el resto, su equipo fijo.
@@ -29,13 +28,11 @@ export function equipoDeEntrenador(id: string, entrenadores: Readonly<Record<str
   if (!def) throw new Error(`No hay entrenador «${id}»`);
   const crear = (especie: string, nivel: number) => crearCriatura(DATOS, especie, nivel, rng);
   const rivales =
-    id === ENTRENADOR_PRUEBA
-      ? [crear(ESPECIE_INICIAL[RIVAL_DE[inicial] ?? 'roca']!, 5)]
-      : def.rama
-        ? def.rama.niveles.map((nivel) => crear(formaAlNivel(DATOS, ESPECIE_RAMA[puebloQueTePersigue(inicial)], nivel), nivel))
-        : def.rival
-          ? [crear(formaAlNivel(DATOS, ESPECIE_INICIAL[inicialDelRival(inicial)]!, def.rival.nivel), def.rival.nivel), ...(def.rival.extra ?? []).map((e) => crear(e.especie, e.nivel))]
-          : def.equipo.map((e) => crear(e.especie, e.nivel));
+    def.rama
+      ? def.rama.niveles.map((nivel) => crear(formaAlNivel(DATOS, ESPECIE_RAMA[puebloQueTePersigue(inicial)], nivel), nivel))
+      : def.rival
+        ? [crear(formaAlNivel(DATOS, ESPECIE_INICIAL[inicialDelRival(inicial)]!, def.rival.nivel), def.rival.nivel), ...(def.rival.extra ?? []).map((e) => crear(e.especie, e.nivel))]
+        : def.equipo.map((e) => crear(e.especie, e.nivel));
   if (!def.pareja) return { rivales };
   const delOtro = (entrenadores[def.pareja.entrenador]?.equipo ?? []).map((e) => crear(e.especie, e.nivel));
   const tipo = inicialesDeAmigos(inicial)[0]!;

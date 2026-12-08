@@ -192,11 +192,10 @@ export const ESPECIE_INICIAL: Readonly<Record<string, string>> = {
 };
 
 /**
- * La inicial del primer entrenador: la que pierde contra la tuya en el ciclo del autor (el agua
- * desgasta la roca, la roca sepulta el fuego, el fuego quema lo verde y lo verde bebe el agua).
- * Al nivel 5 las dos solo tienen ataques comunes; el «¡Es muy eficaz!» llega con el de tipo, al 7.
+ * La inicial que pierde contra la tuya en el ciclo del autor (el agua desgasta la roca, la roca
+ * sepulta el fuego, el fuego quema lo verde y lo verde bebe el agua). Antes la sacaba el primer
+ * entrenador; ya no (autor, 2026-12-08: ningún entrenador saca una inicial salvo tu rival). Queda
+ * para la prueba del ciclo: al nivel 5 solo hay ataques comunes; el «¡Es muy eficaz!» llega al 7.
  */
 export const RIVAL_DE: Readonly<Record<string, string>> = { agua: 'roca', roca: 'infernal', infernal: 'planta', planta: 'agua', tierra: 'infernal' };
 
-/** Quién lanza el combate de prueba: el primer entrenador de El Golfo, el de la barrera. */
-export const ENTRENADOR_PRUEBA = 'entrenador-barrera';

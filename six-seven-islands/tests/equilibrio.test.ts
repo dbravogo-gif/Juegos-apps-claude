@@ -3,7 +3,6 @@
 // además juega todas las islas y escribe el informe EQUILIBRIO.md.
 import { describe, expect, it } from 'vitest';
 import { crearRng } from '../src/core/rng';
-import { ESPECIE_INICIAL, RIVAL_DE } from '../src/data/combate-prueba';
 import { equipoDeEntrenador } from '../src/data/equipos';
 import { ISLAS } from '../src/data/islas';
 import { informe } from '../herramientas/simular/informe';
@@ -14,9 +13,21 @@ import { encuentrosHasta, probabilidadDeGanar, progresion } from '../herramienta
 declare const process: { env: Record<string, string | undefined> };
 
 describe('los equipos de los entrenadores (data/equipos.ts)', () => {
-  it('el primer entrenador saca la inicial que pierde contra la tuya, a nivel 5', () => {
-    const { rivales } = equipoDeEntrenador('entrenador-barrera', ISLAS[1]!.entrenadores, 'agua', crearRng('t'));
-    expect(rivales.map((c) => [c.especie, c.nivel])).toEqual([[ESPECIE_INICIAL[RIVAL_DE.agua!], 5]]);
+  it('el primer entrenador saca un Shimari de nivel 4, sea cual sea tu inicial', () => {
+    for (const inicial of ['agua', 'planta', 'infernal', 'roca', 'tierra'] as const) {
+      const { rivales } = equipoDeEntrenador('entrenador-barrera', ISLAS[1]!.entrenadores, inicial, crearRng('t'));
+      expect(rivales.map((c) => [c.especie, c.nivel]), inicial).toEqual([['c031-1', 4]]);
+    }
+  });
+
+  it('ningún entrenador saca una inicial salvo tu rival (autor, 2026-12-08)', () => {
+    for (const isla of Object.values(ISLAS)) {
+      for (const [id, def] of Object.entries(isla.entrenadores)) {
+        if (def.rival) continue;
+        const { rivales } = equipoDeEntrenador(id, isla.entrenadores, 'agua', crearRng('t'));
+        for (const c of rivales) expect(c.especie.startsWith('inicial-'), `${id}: ${c.especie}`).toBe(false);
+      }
+    }
   });
 
   it('los dos líderes de Agaete traen al otro líder y a tu aliado', () => {
