@@ -44,8 +44,10 @@ y el porqué.
 - **2026-11-22 · Generaciones caras, las justas** (autor). Fondos de combate, uno por paisaje y no
   por zona (`src/assets/fondos/LEEME.md`); nada de pantallas de final de isla.
 - **2026-11-13 · En cada mensaje, la lista de lo que le toca al autor** (autor). Al final de cada
-  respuesta, aunque sea corta. La lista viva está en `PENDIENTES.md`, «Tareas del autor». Cuando
-  el autor no puede revisar, se sigue adelantando y revisando para que luego lo vea todo seguido.
+  respuesta, aunque sea corta. Desde el 2026-12-08, todo vive en `TAREAS-AUTOR.md` y cada mensaje
+  lleva su enlace fijo (https://github.com/dbravogo-gif/Juegos-apps-claude/blob/main/six-seven-islands/TAREAS-AUTOR.md);
+  se quita lo hecho y se añade lo nuevo. Cuando el autor no puede revisar, se sigue adelantando y
+  revisando para que luego lo vea todo seguido.
 - **2026-11-11 · Publicar cada paso jugable en cuanto esté** (autor). El autor prueba según
   llega. Si el uso diario o semanal puede acabarse antes de terminar, se publica antes lo que
   ya funcione, con las pruebas en verde.
