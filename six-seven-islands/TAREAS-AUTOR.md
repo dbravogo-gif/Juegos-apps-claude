@@ -8,13 +8,12 @@ Actualizado: 2026-12-08.
 
 ## 1. Decidir
 
-- **El ornitorrinco Eléctrico/Agua (2026-12-08):** dónde encaja. Las cinco iniciales son los cinco
-  pueblos de la historia, en círculo (cada uno ataca a otro; de ahí salen tu rival, la rama que te
-  persigue y los amigos). Opciones, en el mensaje del 2026-12-08: criatura especial fuera del círculo
-  (recomendada), sexta inicial con un sexto pueblo, o sustituir a la de Agua.
-- **Compensar las iniciales según sus tipos (2026-12-08):** propuesta de Claude en el mensaje de ese
-  día: ataques de cobertura antes del gimnasio que les va mal y retoques pequeños de estadísticas,
-  medido con el simulador.
+- **Aprobar [`PLAN-SEXTA-INICIAL.md`](PLAN-SEXTA-INICIAL.md)** (el ornitorrinco como sexta inicial
+  y la compensación de las iniciales, como elegiste el 2026-12-08). Hay que decir sí o qué cambiar:
+  - dónde entra en el círculo: entre el Agua y la Planta;
+  - el Sello, con 7 pintaderas y 6 leyendas: los trece círculos se mantienen;
+  - sus estadísticas, un 3 % por debajo de las demás porque sus tipos son muy buenos;
+  - cobertura de Planta para Roca e Infernal hacia el nivel 30.
 - **Los transformables:** tipos (provisionales: Aire, y Eléctrico/Aire desde la 2.ª forma) y si
   valen las estadísticas (300, 420 y 540, con más magia que fuerza).
 - **D3, la dificultad:** se verá más adelante.
@@ -32,6 +31,8 @@ Actualizado: 2026-12-08.
   Eléctrico, terrero y los tres que se cambian).
 - **Nombres:**
   - las tres formas del ornitorrinco;
+  - el sexto pueblo, su rama, su comandante y el escondite de su leyenda (propuestas: los de la
+    Salina, La Corriente, Airam y Los Órganos de La Gomera);
   - Pok50 a Pok54 (la lisa de duna y el conejo de jable);
   - las que van con apodo («Guirre», «Basalto»…);
   - si valen los de los pueblos, las ramas y el aparato (`HISTORIA.md`).
