@@ -19,7 +19,7 @@ import { bocaCueva } from './kit';
 import { VARIANTES, piezaKit, type PiezaKit } from './kit';
 import { geometriaEspuma, geometriaPiezasMar, planMar } from './mar';
 import { DATOS_COMBATE_PRUEBA } from '../../data/combate-prueba';
-import { AZOTEA_PLANA, EDIFICIOS_MESHY, GIMNASIOS_MESHY, TIENDAS_MESHY, claveEdificio } from '../../data/edificios-meshy';
+import { AZOTEA_PLANA, EDIFICIOS_MESHY, GIMNASIOS_MESHY, REFUGIO_MESHY, TIENDAS_MESHY, claveEdificio } from '../../data/edificios-meshy';
 import { aMaterialDelJuego, cargarModelo, rutaModelo } from '../../arte/modelos';
 
 const OCULTA = new Matrix4().makeScale(0, 0, 0);
@@ -312,13 +312,16 @@ export class Mundo implements Subsistema {
           const xsPuerta = e.puertas.map((k) => deClave(k)[0]);
           const puerta = xsPuerta.length ? (Math.min(...xsPuerta) + Math.max(...xsPuerta)) / 2 - cx : 0;
           const huecosPuerta = xsPuerta.length ? Math.max(...xsPuerta) - Math.min(...xsPuerta) + 1 : 1;
-          // Tiendas y gimnasios de Meshy (EDIFICIOS.md), con la puerta pintada en el centro de la fachada.
+          // Tiendas, refugios y gimnasios de Meshy (EDIFICIOS.md), con la puerta pintada en el centro
+          // de la fachada.
           const modelo =
             uso === 'tienda'
               ? TIENDAS_MESHY[pseudo(e.casillas[0]) % TIENDAS_MESHY.length]
-              : uso === 'gimnasio'
-                ? GIMNASIOS_MESHY[m.zonas.get(zona)!.gimnasio ?? m.isla.gimnasio ?? '']
-                : undefined;
+              : uso === 'refugio'
+                ? REFUGIO_MESHY
+                : uso === 'gimnasio'
+                  ? GIMNASIOS_MESHY[m.zonas.get(zona)!.gimnasio ?? m.isla.gimnasio ?? '']
+                  : undefined;
           if (modelo) {
             this.colocarMeshy(modelo, e, cx, cz, base, puerta);
             continue;

@@ -73,7 +73,7 @@ mirando al sur.
   rehará algunos. Falta el de Lucha (Agaete), que sigue de código.
 - Con puerta, el modelo se apoya en la fachada del solar y se corre hacia la puerta (las tiendas de
   4 casillas la tienen en la segunda).
-- Falta el centro de salud (el refugio): no ha llegado el archivo.
+- El centro de salud (`centro-salud`, 2026-12-08) es el refugio de todas las islas.
 
 De otras islas («haremos también alguna cosa», autor, 2026-12-07). Propuesta de Claude, uno por
 isla y en zonas ya hechas: el castillo de San Gabriel (Arrecife), la iglesia de Betancuria (hoy, de
@@ -86,7 +86,7 @@ Por lo que más se nota, con el presupuesto de cada modelo para que vaya bien en
 | # | Qué | Cuántos | Triángulos | Por qué |
 | --- | --- | --- | --- | --- |
 | 1 | Los gimnasios | 5 | 20.000 | El objetivo de cada isla; 4 en el juego, falta Lucha |
-| 2 | Refugio (centro de salud) y tienda | 2, para todas las islas | 8.000 | Tiendas en el juego; falta el centro de salud |
+| 2 | Refugio (centro de salud) y tienda | 2, para todas las islas | 8.000 | Hechos: en el juego |
 | 3 | Gente importante: enfermera, tendero, los 5 líderes, el marinero | 8 | 5.000 | Hoy, 5 muñecos genéricos teñidos; Meshy les pone esqueleto y andar gratis |
 | 4 | Las estatuas de las iniciales del museo | 4 | 5.000 | Lo primero que se ve al empezar; salen de las imágenes que ya hay |
 | 5 | El barco entre islas y la guagua 111 | 2 | 8.000 | Hoy de bloques; se ven en cada viaje |
