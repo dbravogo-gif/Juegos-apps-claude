@@ -199,8 +199,7 @@ function el<K extends keyof HTMLElementTagNameMap>(etiqueta: K, clase?: string, 
   return e;
 }
 
-/** Una barra de vida, verde, amarilla o roja según lo que quede. */
-/** La miniatura de una criatura (D8), sobre un disco del color de su tipo; en gris si está debilitada. */
+/** La miniatura de una criatura (D8), sobre un disco blanco con el aro del color de su tipo; en gris si está debilitada. */
 function miniatura(c: Criatura): HTMLElement {
   const disco = el('span', 'menu-mini');
   disco.style.setProperty('--tipo', css(TIPO.get(DATOS.especies[c.especie].tipos[0])?.color ?? 0xa8a29e));
@@ -214,6 +213,7 @@ function miniatura(c: Criatura): HTMLElement {
   return disco;
 }
 
+/** Una barra de vida, verde, amarilla o roja según lo que quede. */
 function barraVida(vida: number, max: number): HTMLElement {
   const p = Math.max(0, Math.min(1, vida / max));
   const barra = el('span', 'menu-vida');

@@ -772,22 +772,26 @@ body {
   height: 40px;
 }
 
-/* La miniatura de cada criatura (D8): su ilustración sobre un disco del color de su tipo. */
+/* La miniatura de cada criatura (D8): su ilustración sobre un disco blanco, con un aro fino del color
+   de su tipo. Blanco y no del color del tipo (autor, 2026-12-08): las criaturas suelen ser del color
+   de su tipo y sobre él no se distinguían. */
 .menu-mini {
   flex: none;
   display: grid;
   place-items: center;
+  box-sizing: border-box;
   width: 60px;
   height: 60px;
+  padding: 4px;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 58%, color-mix(in srgb, var(--tipo) 42%, transparent) 0 64%, transparent 66%);
+  background: #fff;
+  border: 3px solid var(--tipo);
 }
 
 .menu-mini img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.4));
 }
 
 .menu-mini.debilitada img {
