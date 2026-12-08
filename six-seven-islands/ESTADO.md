@@ -17,11 +17,6 @@ rehecho (D5), la escena de la inicial (D8) y los discos de técnicas del Meridia
 Edificios de Meshy (`EDIFICIOS.md`): tres emblemáticos de Tenerife, las tiendas y cuatro gimnasios
 (2026-12-08).
 
-## Hecho
-
-- Diseño aprobado (2026-11-07). `F01` a `F03`: andamiaje, núcleo (`core/ORIGEN.md`) y combate N
-  contra N.
-
 ## Siguiente
 
 1. El ornitorrinco Eléctrico/Agua y compensar las iniciales por sus tipos: esperan la decisión del
