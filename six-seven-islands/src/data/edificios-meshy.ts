@@ -12,6 +12,39 @@ export interface EdificioMeshy {
 
 export const claveEdificio = (zona: string, x: number, y: number): string => `${zona}:${x},${y}`;
 
+/**
+ * Las tiendas (autor, 2026-12-08: «ponlas indistintamente, aleatoriamente»): cada tienda saca una de
+ * las tres, siempre la misma, según su solar. Hechas a partir de supermercados de Canarias y sin sus
+ * marcas (R8; herramientas/tiendas-sin-marca.py). El bar sigue siendo de código.
+ */
+export const TIENDAS_MESHY: readonly string[] = ['tienda-verde', 'tienda-teja', 'tienda-roja'];
+
+/**
+ * Una azotea plana y gris encima de la de Meshy, que salió mal en dos tiendas (autor, 2026-12-08: «un
+ * elemento gris plano en la parte superior»). En coordenadas del modelo tal como sale de Meshy: la
+ * altura, entre la azotea (0,11 a 0,13) y el pretil (0,17), y lo que ocupa por dentro del pretil.
+ */
+export interface AzoteaPlana {
+  alto: number;
+  x: readonly [number, number];
+  z: readonly [number, number];
+}
+export const AZOTEA_PLANA: Readonly<Record<string, AzoteaPlana>> = {
+  'tienda-verde': { alto: 0.15, x: [-0.43, 0.43], z: [-0.38, 0.25] },
+  'tienda-teja': { alto: 0.15, x: [-0.43, 0.43], z: [-0.38, 0.25] },
+};
+
+/**
+ * El gimnasio de cada tipo, provisional: el autor rehará algunos (2026-12-08). El de Lucha (Agaete)
+ * sigue de código hasta que llegue el suyo.
+ */
+export const GIMNASIOS_MESHY: Readonly<Record<string, string>> = {
+  roca: 'gimnasio-lanzarote',
+  aire: 'gimnasio-fuerteventura',
+  electrico: 'gimnasio-las-palmas',
+  agua: 'gimnasio-tenerife',
+};
+
 export const EDIFICIOS_MESHY: Readonly<Record<string, EdificioMeshy>> = {
   [claveEdificio('santacruz', 18, 20)]: { modelo: 'auditorio', nombre: 'Auditorio de Tenerife' },
   [claveEdificio('laguna', 10, 2)]: { modelo: 'catedral-la-laguna', nombre: 'Catedral de La Laguna' },

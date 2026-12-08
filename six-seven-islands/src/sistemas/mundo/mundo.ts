@@ -19,7 +19,7 @@ import { bocaCueva } from './kit';
 import { VARIANTES, piezaKit, type PiezaKit } from './kit';
 import { geometriaEspuma, geometriaPiezasMar, planMar } from './mar';
 import { DATOS_COMBATE_PRUEBA } from '../../data/combate-prueba';
-import { EDIFICIOS_MESHY, claveEdificio } from '../../data/edificios-meshy';
+import { AZOTEA_PLANA, EDIFICIOS_MESHY, GIMNASIOS_MESHY, TIENDAS_MESHY, claveEdificio } from '../../data/edificios-meshy';
 import { aMaterialDelJuego, cargarModelo, rutaModelo } from '../../arte/modelos';
 
 const OCULTA = new Matrix4().makeScale(0, 0, 0);
@@ -312,6 +312,17 @@ export class Mundo implements Subsistema {
           const xsPuerta = e.puertas.map((k) => deClave(k)[0]);
           const puerta = xsPuerta.length ? (Math.min(...xsPuerta) + Math.max(...xsPuerta)) / 2 - cx : 0;
           const huecosPuerta = xsPuerta.length ? Math.max(...xsPuerta) - Math.min(...xsPuerta) + 1 : 1;
+          // Tiendas y gimnasios de Meshy (EDIFICIOS.md), con la puerta pintada en el centro de la fachada.
+          const modelo =
+            uso === 'tienda'
+              ? TIENDAS_MESHY[pseudo(e.casillas[0]) % TIENDAS_MESHY.length]
+              : uso === 'gimnasio'
+                ? GIMNASIOS_MESHY[m.zonas.get(zona)!.gimnasio ?? m.isla.gimnasio ?? '']
+                : undefined;
+          if (modelo) {
+            this.colocarMeshy(modelo, e, cx, cz, base, puerta);
+            continue;
+          }
           const deZona = estiloDe(m.zonas.get(zona)!);
           // El museo, de una planta: de dos tapaba al jugador al empezar (probador, 2026-11-08).
           // El gimnasio, con azotea: más bajo, para no tapar tanto el camino de detrás, y con el
@@ -699,16 +710,36 @@ export class Mundo implements Subsistema {
    * Un edificio de Meshy en su solar: escalado entero, sin deformarlo, hasta caber en él, centrado y
    * apoyado en el suelo. Llega cuando termina de cargar; hasta entonces el solar queda vacío.
    */
-  private colocarMeshy(modelo: string, e: { ancho: number; fondo: number; casillas: readonly number[] }, cx: number, cz: number, base: number): void {
+  /**
+   * Un edificio de Meshy (EDIFICIOS.md), entero y sin deformar, en su solar y mirando al sur. Con
+   * `puerta` (lo que se aparta del centro la de la casilla), además, apoyado en la fachada del solar
+   * y corrido hacia ella la mitad, con el ancho que quede dentro: así su puerta pintada cae a un
+   * cuarto de casilla de la de verdad (las tiendas de 4 la tienen en la segunda) sin salirse.
+   */
+  private colocarMeshy(modelo: string, e: { ancho: number; fondo: number; casillas: readonly number[] }, cx: number, cz: number, base: number, puerta?: number): void {
     void cargarModelo(rutaModelo(`edificios/${modelo}.glb`)).then((gltf) => {
       if (this.desmontado) return;
       const raiz = gltf.scene.clone(true);
       this.materiales.push(...aMaterialDelJuego(raiz));
       const caja = new Box3().setFromObject(raiz);
+      // La azotea plana de las tiendas que la tienen mal (data/edificios-meshy.ts): va dentro del
+      // modelo, y se escala y se coloca con él. No cuenta para medirlo: se mide antes.
+      const plana = AZOTEA_PLANA[modelo];
+      if (plana) {
+        const geometria = new BoxGeometry(plana.x[1] - plana.x[0], 0.02, plana.z[1] - plana.z[0]);
+        this.geometrias.push(geometria);
+        const losa = new Mesh(geometria, this.liso(COLORES.azotea));
+        losa.position.set((plana.x[0] + plana.x[1]) / 2, plana.alto, (plana.z[0] + plana.z[1]) / 2);
+        losa.castShadow = true;
+        losa.receiveShadow = true;
+        raiz.add(losa);
+      }
       const tam = caja.getSize(new Vector3());
-      const s = Math.min(e.ancho / tam.x, e.fondo / tam.z);
+      const corrido = puerta === undefined ? 0 : puerta / 2;
+      const s = Math.min((e.ancho - 2 * Math.abs(corrido)) / tam.x, e.fondo / tam.z);
       raiz.scale.setScalar(s);
-      raiz.position.set(cx - ((caja.min.x + caja.max.x) / 2) * s, base - caja.min.y * s, cz - ((caja.min.z + caja.max.z) / 2) * s);
+      const z = puerta === undefined ? cz - ((caja.min.z + caja.max.z) / 2) * s : cz + e.fondo / 2 - caja.max.z * s;
+      raiz.position.set(cx + corrido - ((caja.min.x + caja.max.x) / 2) * s, base - caja.min.y * s, z);
       this.ctx.escena.add(raiz);
       this.modelos.push(raiz);
       for (const k of e.casillas) this.subirTapa(k, base + tam.y * s);
