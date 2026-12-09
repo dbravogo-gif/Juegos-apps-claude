@@ -128,6 +128,9 @@ En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a ot
 4. **La estatua de Agua** ya apoya los pies en el pedestal al elegirla.
 5. **Hinozö y Dumbotron son Infernal/Acero** (desde la 2.ª forma): reciben ×4 de Tierra y ×2 de
    Lucha, y aguantan algo más por la compensación.
+6. **Animales y vehículos de Meshy:** dos camellos comiendo en el mirador de las Montañas del Fuego
+   (junto al excursionista), el barco nuevo en cada muelle, la guagua en las paradas de Tenerife y
+   dos bueyes delante de cada carreta de Tegueste. ¿Tamaños bien?
 
 **Nuevo (2026-12-09, tarde):**
 
