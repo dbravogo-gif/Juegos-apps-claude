@@ -60,15 +60,18 @@ z.edificio(16, 9, 4, 3, 'C', 17, 'casa-santacruz-1')
 z.edificio(21, 9, 4, 3, 'C', 22, 'casa-santacruz-2')
 z.edificio(6, 15, 4, 4, 'C', 7, 'casa-santacruz-3')
 # El centro comercial Meridiano, la única tienda grande del juego (autor, 2026-12-09): los grandes
-# almacenes de Meshy, en el solar más grande de la calle, con dos puertas.
-z.edificio(11, 14, 6, 4, 'S', 13, 'tienda-santacruz'); z.p(14, 18, 'd'); z.puertas.append((14, 18, 'tienda-santacruz'))
+# almacenes de Meshy, con dos puertas, en un solar de 7 × 5 para que sea mayor que las casas (autor,
+# 2026-12-09: «debe ser mayor. Las casas son más grandes»).
+z.edificio(11, 13, 7, 5, 'S', 13, 'tienda-santacruz'); z.p(14, 18, 'd'); z.puertas.append((14, 18, 'tienda-santacruz'))
 z.r(18, 13, 8, 6, '.'); z.r(20, 15, 4, 2, '~')                  # la plaza de España, con su lago
 for x, y in ((18, 13), (25, 13), (18, 18), (25, 18)): z.p(x, y, 'T')
 z.p(19, 15, 'f')                                                # la fuente del lago
 z.edificio(6, 21, 4, 4, 'C', 7, 'casa-santacruz-4')
 z.r(12, 21, 6, 3, '.')                                          # una placita con árboles
 for x, y in ((12, 21), (17, 21), (14, 23)): z.p(x, y, 'T')
-z.r(18, 20, 7, 5, 'M')                                          # el auditorio, junto al mar (Meshy; data/edificios-meshy.ts)
+# El auditorio, junto al mar (Meshy; data/edificios-meshy.ts), sobre el final de la calle del puerto:
+# de 8 × 6, para que sea mayor que las casas (autor, 2026-12-09).
+z.r(18, 20, 8, 6, 'M')
 # La parada de la 111: la marquesina (`Z`) y la guagua aparcada (`&`), junto al conductor (3, 26).
 z.p(1, 26, 'Z'); z.r(1, 23, 1, 3, '&')
 alt = alturas(z, lambda x, y, c: 0 if c == '~' else 1 if x <= 5 and y <= 2 else 0)
@@ -402,9 +405,9 @@ PERSONAJES = {
    "{ id: 'guia-santacruz', x: 24, y: 5, mira: 's', frase: 'Para subir a La Laguna, coge la carretera de la izquierda, la que sale junto al parque.' }",
    "{ id: 'paseante-rambla', x: 12, y: 5, mira: 's', entrenador: { vision: 2, obligatorio: false }, frase: 'Paseo por la Rambla todas las tardes, a la sombra de los laureles. ¿Me acompañas con un combate?' }",
    "{ id: 'pescador-darsena', x: 27, y: 20, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'En la dársena pican las mejores criaturas de la isla. ¡Mira lo que he sacado hoy!' }",
-   "{ id: 'vecina-santacruz', x: 14, y: 13, mira: 's', frase: 'Por la noche, la Rambla huele a flores. Y en carnaval no se puede ni pasar.' }",
+   "{ id: 'vecina-santacruz', x: 16, y: 18, mira: 's', frase: 'Por la noche, la Rambla huele a flores. Y en carnaval no se puede ni pasar.' }",
    "{ id: 'nino-santacruz', x: 22, y: 18, mira: 'n', frase: '¡En carnaval esta plaza se llena de comparsas! Yo voy de criatura de agua.' }",
-   "{ id: 'paseante-auditorio', x: 21, y: 25, mira: 'n', frase: 'El auditorio parece una ola blanca a punto de romper contra el mar. Dentro dan conciertos.' }",
+   "{ id: 'paseante-auditorio', x: 17, y: 25, mira: 'e', frase: 'El auditorio parece una ola blanca a punto de romper contra el mar. Dentro dan conciertos.' }",
    # La guagua 111 al sur (fase 3): el conductor espera en la parada.
    "{ id: 'conductor-guagua', x: 3, y: 26, mira: 'n', frase: 'La guagua 111 baja al sur por la autopista, parando en cada pueblo, hasta Los Cristianos.' }",
  ],

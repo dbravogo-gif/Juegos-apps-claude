@@ -14,17 +14,17 @@ import {
   SRGBColorSpace,
   Sprite,
   SpriteNodeMaterial,
-  CapsuleGeometry,
   GreaterDepth,
   Group,
   InstancedMesh,
+  LatheGeometry,
   LoopRepeat,
   Matrix4,
   Mesh,
   MeshBasicNodeMaterial,
   PlaneGeometry,
   RingGeometry,
-  SphereGeometry,
+  Vector2,
   Vector3,
   type AnimationAction,
   type BufferGeometry,
@@ -231,17 +231,23 @@ export class Personaje implements Subsistema {
     const silueta = new MeshBasicNodeMaterial({ color: COLORES.acentoCoral, transparent: true, opacity: 0, depthWrite: false });
     silueta.depthFunc = GreaterDepth;
     this.silueta = silueta;
-    const cuerpo = new CapsuleGeometry(0.3, 0.45, 4, 10).translate(0, 0.52, 0);
-    const cabeza = new SphereGeometry(0.33, 14, 10).translate(0, 1.0, 0);
-    this.geometrias.push(cuerpo, cabeza);
+    // Una sola pieza, de revolución y con forma de persona, que envuelve la figura entera: donde algo
+    // de ella asoma o hay una cara por dentro, la silueta queda detrás y se pinta encima. Eran una
+    // cápsula y una esfera con las medidas de los muñecos KayKit, y con las personas de Meshy (ALTO)
+    // la cápsula quedaba dentro de la cabeza: cara y pies coral aunque se vieran enteras (probador,
+    // 2026-12-09). Medida en el juego, la figura ocupa 0,22 a los lados y 0,2 por delante.
+    const perfil = [
+      [0, 0], [0.3, 0.02], [0.34, 0.14], [0.34, 0.86], [0.29, 0.98], [0.23, 1.04],
+      [0.25, 1.13], [0.25, 1.22], [0.2, 1.32], [0.1, 1.37], [0, 1.38],
+    ].map(([r, y]) => new Vector2(r, (y * ALTO) / 1.25));
+    const cuerpo = new LatheGeometry(perfil, 16);
+    this.geometrias.push(cuerpo);
     this.materiales.push(silueta);
-    for (const g of [cuerpo, cabeza]) {
-      const malla = new Mesh(g, silueta);
-      malla.renderOrder = 10;
-      malla.visible = false;
-      this.jugador.raiz.add(malla);
-      this.mallasSilueta.push(malla);
-    }
+    const malla = new Mesh(cuerpo, silueta);
+    malla.renderOrder = 10;
+    malla.visible = false;
+    this.jugador.raiz.add(malla);
+    this.mallasSilueta.push(malla);
     ctx.escena.add(this.jugador.raiz);
     this.objetos.push(this.jugador.raiz);
     const anillo = new RingGeometry(0.34, 0.42, 28).rotateX(-Math.PI / 2);

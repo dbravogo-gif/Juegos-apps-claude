@@ -21,7 +21,7 @@ import { bocaCueva } from './kit';
 import { VARIANTES, piezaKit, type PiezaKit } from './kit';
 import { geometriaEspuma, geometriaPiezasMar, planMar } from './mar';
 import { DATOS_COMBATE_PRUEBA } from '../../data/combate-prueba';
-import { AZOTEA_PLANA, EDIFICIOS_MESHY, GIMNASIOS_MESHY, REFUGIO_MESHY, TIENDAS_MESHY, TIENDAS_PROPIAS, claveEdificio } from '../../data/edificios-meshy';
+import { AZOTEA_PLANA, EDIFICIOS_MESHY, ESTIRAR, GIMNASIOS_MESHY, REFUGIO_MESHY, TIENDAS_MESHY, TIENDAS_PROPIAS, claveEdificio } from '../../data/edificios-meshy';
 import { aMaterialDelJuego, cargarModelo, rutaModelo } from '../../arte/modelos';
 
 const OCULTA = new Matrix4().makeScale(0, 0, 0);
@@ -745,11 +745,8 @@ export class Mundo implements Subsistema {
   }
 
   /**
-   * Un edificio de Meshy en su solar: escalado entero, sin deformarlo, hasta caber en él, centrado y
-   * apoyado en el suelo. Llega cuando termina de cargar; hasta entonces el solar queda vacío.
-   */
-  /**
-   * Un edificio de Meshy (EDIFICIOS.md), entero y sin deformar, en su solar y mirando al sur. Con
+   * Un edificio de Meshy (EDIFICIOS.md), entero y sin deformar (salvo lo poco de ESTIRAR), en su
+   * solar, apoyado en el suelo y mirando al sur; hasta que carga, el solar queda vacío. Con
    * `puerta` (lo que se aparta del centro la de la casilla), además, apoyado en la fachada del solar
    * y corrido hacia ella la mitad, con el ancho que quede dentro: así su puerta pintada cae a un
    * cuarto de casilla de la de verdad (las tiendas de 4 la tienen en la segunda) sin salirse.
@@ -774,13 +771,15 @@ export class Mundo implements Subsistema {
       }
       const tam = caja.getSize(new Vector3());
       const corrido = puerta === undefined ? 0 : puerta / 2;
-      const s = Math.min((e.ancho - 2 * Math.abs(corrido)) / tam.x, e.fondo / tam.z);
-      raiz.scale.setScalar(s);
+      // Los dos grandes de Santa Cruz se estiran algo en ancho y en alto (data/edificios-meshy.ts).
+      const [ex, ey] = ESTIRAR[modelo] ?? [1, 1];
+      const s = Math.min((e.ancho - 2 * Math.abs(corrido)) / (tam.x * ex), e.fondo / tam.z);
+      raiz.scale.set(s * ex, s * ey, s);
       const z = puerta === undefined ? cz - ((caja.min.z + caja.max.z) / 2) * s : cz + e.fondo / 2 - caja.max.z * s;
-      raiz.position.set(cx + corrido - ((caja.min.x + caja.max.x) / 2) * s, base - caja.min.y * s, z);
+      raiz.position.set(cx + corrido - ((caja.min.x + caja.max.x) / 2) * s * ex, base - caja.min.y * s * ey, z);
       this.ctx.escena.add(raiz);
       this.modelos.push(raiz);
-      for (const k of e.casillas) this.subirTapa(k, base + tam.y * s);
+      for (const k of e.casillas) this.subirTapa(k, base + tam.y * s * ey);
     });
   }
 

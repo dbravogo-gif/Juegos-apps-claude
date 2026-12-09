@@ -2,7 +2,8 @@
 // 3D, y el modelo, aligerado con herramientas/aligerar-glb.py, va en public/modelos/edificios/.
 // Cada uno ocupa en el mapa un solar sin puerta (`M`), que sin él sería una iglesia hecha por código,
 // y se busca por su zona y la esquina de arriba a la izquierda del solar, en casillas de la zona. El
-// modelo se escala entero, sin deformarlo, hasta caber en el solar, y mira al sur, hacia la cámara.
+// modelo se escala entero, sin deformarlo (salvo lo poco de ESTIRAR), hasta caber en el solar, y mira
+// al sur, hacia la cámara.
 
 export interface EdificioMeshy {
   /** El archivo, sin extensión, en public/modelos/edificios/. */
@@ -24,6 +25,17 @@ export const TIENDAS_MESHY: readonly string[] = ['tienda-verde', 'tienda-teja', 
  * tienda grande (autor, 2026-12-09: «con una gran tienda nos vale»), son unos grandes almacenes.
  */
 export const TIENDAS_PROPIAS: Readonly<Record<string, string>> = { 'tienda-santacruz': 'grandes-almacenes' };
+
+/**
+ * Lo que se estira cada modelo en ancho y en alto sobre lo que da escalarlo entero. Los dos edificios
+ * grandes de Santa Cruz, aun con solares mayores, no pasaban de la altura de las casas de balcones
+ * (autor, 2026-12-09: «debe ser mayor. Las casas son más grandes»). Poco, para que no se note: son
+ * cajas con ventanas, no caras. El ancho no se sale nunca del solar.
+ */
+export const ESTIRAR: Readonly<Record<string, readonly [ancho: number, alto: number]>> = {
+  'grandes-almacenes': [1.2, 1.3],
+  auditorio: [1, 1.2],
+};
 
 /**
  * Una azotea plana y gris encima de la de Meshy, que salió mal en dos tiendas (autor, 2026-12-08: «un
