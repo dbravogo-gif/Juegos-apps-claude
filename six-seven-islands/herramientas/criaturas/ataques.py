@@ -246,6 +246,9 @@ at('veneno', 'III', 'lixiviacion', 'Lixiviación', 'fisico', 75, 100, 20, [drena
 # El ornitorrinco (2026-12-09): es físico y el Eléctrico no tenía de su categoría entre el 55 y el
 # disco. El espolón venenoso de los machos de verdad.
 at('electrico', 'III', 'espolon-voltaico', 'Espolón voltaico', 'fisico', 70, 100, 20, [estado('envenenado', 30)], exclusiva='electrico')
+# El V físico del ornitorrinco: no hay otro eléctrico físico de ese escalón (autor, 2026-12-09: que no
+# necesite los mágicos). Se lanza al agua cargado, como el ornitorrinco caza: le rebota un tercio.
+at('electrico', 'V', 'zambullida-electrica', 'Zambullida eléctrica', 'fisico', 120, 100, 5, [rebote()], exclusiva='electrico')
 
 # ── La plantilla: el escalón decide la potencia, el PP y desde qué nivel se aprende ──────────────
 ESCALONES = {'I': (40, 40, 35), 'II': (55, 60, 25), 'III': (70, 75, 20), 'IV': (85, 90, 15), 'V': (110, 120, 5)}

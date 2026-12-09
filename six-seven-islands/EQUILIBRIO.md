@@ -60,8 +60,8 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | Líder de Aire (Fuerteventura) | 20/21/22 | 16 / 13 (20) | 31 | 26 | 8930 | 0 % | 16 % |
 | 3.er aprendiz Eléctrico (llegada a Gran Canaria) | 24/25 | 18 / 14 (23) | 31 | 31 | 12190 | 0 % | 0 % |
 | Comandante (Roque Nublo) | 24/25/26 | 22 / 18 (28) | 44 | 39 | 17250 | 100 % | 100 % |
-| Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 27 / 21 (34) | 53 | 49 | 25470 | 13 % | 61 % |
-| Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 33 / 26 (42) | 62 | 65 | 43870 | 0 % | 11 % |
+| Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 27 / 21 (34) | 53 | 49 | 25470 | 13 % | 46 % |
+| Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 33 / 26 (42) | 62 | 65 | 43870 | 0 % | 14 % |
 
 ### Inicial de roca
 

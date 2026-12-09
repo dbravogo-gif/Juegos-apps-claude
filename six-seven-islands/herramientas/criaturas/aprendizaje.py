@@ -448,8 +448,13 @@ ESCALERA_INICIAL = [(18, 'II'), (25, 'III'), (34, 'IV'), (47, 'V')]
 # sería mágico, y es físico).
 FIRMA_INICIAL = {
     'roca': [(21, 'escudo-de-plomo'), (24, 'caja-radiactiva'), (32, 'lixiviacion')],
-    'electrico': [(22, 'espolon-voltaico'), (28, 'latigazo-electrico')],
+    'electrico': [(22, 'espolon-voltaico'), (28, 'latigazo-electrico'), (47, 'zambullida-electrica')],
 }
+# Sin ataques de daño de la otra categoría: el ornitorrinco (autor, 2026-12-09: «debe tener suficientes
+# ataques físicos buenos para no tener que tener esos mágicos»). Las demás, no: marcadas todas, a la de
+# Roca y a la de fuego les entraba Respiro en sus cuatro últimos y perdían en Agaete (53 → 38 % y
+# 61 → 47 % en el simulador).
+SOLO_SU_CATEGORIA = {'electrico'}
 # Cuántos niveles se puede retrasar un peldaño para subir de escalón.
 RETRASO_MAX = 6
 
@@ -505,7 +510,7 @@ def peldano(L, tipo, cat, nivel, esc):
     ya = any(MOV[m]['tipo'] == tipo and MOV[m]['categoria'] == cat and ORDEN.index(MOV[m]['escalon']) >= i
              for m in sabe if MOV[m]['escalon'] in ORDEN)
     otro = next((a for a in propios if a['escalon'] == esc and a['id'] not in sabe), None)
-    if otro and (esc == 'V' or not ya):
+    if otro and not ya:  # el V de la otra categoría, solo si no tiene uno suyo (su exclusivo)
         return L.poner(0, nivel, otro['id'])
     return None
 
@@ -515,7 +520,10 @@ def iniciales():
     curva = curva_media()
     salida = {}
     for tipo, hoy in INICIALES_HOY.items():
-        L = Linea([tipo], [[tipo, COBERTURA_INICIAL[tipo]]], [CATEGORIA_INICIAL[tipo]], [True])
+        # Las de SOLO_SU_CATEGORIA, marcadas (proporción 0): su categoría manda, y uno de la otra no
+        # entra si ya saben uno suyo de ese tipo que valga lo mismo.
+        marca = [0] if tipo in SOLO_SU_CATEGORIA else None
+        L = Linea([tipo], [[tipo, COBERTURA_INICIAL[tipo]]], [CATEGORIA_INICIAL[tipo]], [True], marca)
         L.listas[0] = [[1, m] for m in hoy]  # lo de hoy (sus niveles reales están en combate-prueba.ts)
         firma = FIRMA_INICIAL.get(tipo, [])
         for nivel, m in firma:

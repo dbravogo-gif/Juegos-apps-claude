@@ -70,7 +70,7 @@ lo que cuenta es el uso general, y una debilidad ×4 se compensa con estadístic
 | Inicial (forma final) | Debilidades | Recibe de media | Total de sus formas |
 | --- | --- | --- | --- |
 | Agua | Planta y Eléctrico | ×1,06 | 314 / 405 / 530 |
-| Infernal | Agua, Tierra y Roca (**ningún ×4**) | ×1,06 | 314 / 405 / 530 |
+| Infernal/Acero (autor, 2026-12-09) | **×4 de Tierra**, Agua, Lucha y Ancestral | ×1,13 | 314 / 405 / **540** |
 | Tierra/Espectral | cinco ×2, pero tres inmunidades | ×1,04 | 314 / 405 / 530 |
 | Eléctrico/Oscuridad | Tierra, Lucha y Bicho | ×0,97 | 314 / 405 / 530 |
 | Roca/Veneno | **×4 de Tierra**, Agua, Mental y Acero | ×1,19 | **324 / 419 / 548** |
