@@ -125,11 +125,14 @@ En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a ot
 1. **Cabras y gallotias** (Fuerteventura, Betancuria): las cabras comen, cada una a su ritmo; las
    gallotias toman el sol encima de algunos muros y al pie de algunos riscos. ¿Se ven bien, o más
    grandes?
-2. **Guayadeque y el pinar** repintados, y tu criatura más abajo en la cueva de Ajuy y en Cumbres
+2. **El visor de las estatuas** (Nueva partida, en el museo): pulsa A ante una estatua y, mientras
+   lees su placa, la cámara va y viene despacio a su alrededor con la sala girando detrás. ¿Lo
+   quieres más rápido, más cerca o con ← → para girarla tú?
+3. **Guayadeque y el pinar** repintados, y tu criatura más abajo en la cueva de Ajuy y en Cumbres
    (en Cumbres, ahora en el camino).
-3. **Dumbotron es Infernal/Acero:** recibe ×4 de Tierra y ×2 de Lucha, y aguanta algo más por la
+4. **Dumbotron es Infernal/Acero:** recibe ×4 de Tierra y ×2 de Lucha, y aguanta algo más por la
    compensación.
-4. **El ornitorrinco ya no aprende ataques mágicos:** al 47, su forma final aprende **Zambullida
+5. **El ornitorrinco ya no aprende ataques mágicos:** al 47, su forma final aprende **Zambullida
    eléctrica**, físico y solo suyo.
 
 **Nuevo (2026-12-09, mañana):**

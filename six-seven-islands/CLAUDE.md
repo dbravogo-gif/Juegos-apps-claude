@@ -56,6 +56,7 @@ y el porqué.
   primero» de la raíz:
   - pantalla apaisada;
   - nada de diseño táctil ni vertical;
-  - **ninguna función necesita el ratón**, y la cámara no gira;
+  - **ninguna función necesita el ratón**, y la cámara no gira (salvo sola, en el visor de las
+    estatuas del museo; autor, 2026-12-09);
   - capturas con `--dispositivo escritorio` y pasos con `tecla:`.
   - Sigue sin hacer falta un mando.
