@@ -2,7 +2,7 @@
 // los niveles de la isla (26 a 40; ISLA-4.md), hasta que lleguen las de la isla
 // (PLAN-CRIATURAS.md). Ninguna sale evolucionada antes de tiempo.
 
-import type { TablaEncuentros } from '../core/encuentros';
+import type { EntradaEncuentro, TablaEncuentros } from '../core/encuentros';
 
 export const ENCUENTROS_ISLA4: TablaEncuentros = {
   // La vega de La Laguna, fuera del camino: criaturas de campo.
@@ -85,3 +85,12 @@ export const ENCUENTROS_ISLA4: TablaEncuentros = {
     { especie: 'c082', nivel: [38, 40], peso: 25 },
   ],
 };
+
+// Pesca: Salmastar 30, Levarok 25, Seabrune 20, Sierpajable 15 y Bolterion 10.
+export const PESCA_ISLA4: readonly EntradaEncuentro[] = [
+  { especie: 'c018-2', nivel: [32, 35], peso: 30 },
+  { especie: 'c041-2', nivel: [30, 34], peso: 25 },
+  { especie: 'c051-2', nivel: [30, 34], peso: 20 },
+  { especie: 'c037-2', nivel: [30, 34], peso: 15 },
+  { especie: 'c057-2', nivel: [32, 35], peso: 10 },
+];

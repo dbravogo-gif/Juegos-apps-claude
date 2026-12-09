@@ -20,9 +20,15 @@ export const RECADOS_ISLA1: Readonly<Record<string, DefRecado>> = {
     id: 'red-famara',
     pide: { vencidos: ['pescador-famara', 'pulpero-famara'] },
     da: { objeto: 'cubo-blanco', cantidad: 3 },
+    // La caña (PLAN-INTERIORES.md, paso 3): tenerla es haber cumplido este recado (core/pesca.ts).
+    clave: 'la caña',
     quien: 'Redera',
     pedir: ['Esos dos se llevaron mi red para pescar y no me la devuelven.', 'Si les ganas a los dos, a lo mejor te hacen caso.'],
-    cumplido: ['¡Mi red! Les ganaste a los dos, ¿eh? Así aprenden.', 'Toma estos cubos, que a mí no me hacen falta.'],
-    hecho: ['Con la red arreglada, esta semana cenamos viejas.'],
+    cumplido: [
+      '¡Mi red! Les ganaste a los dos, ¿eh? Así aprenden.',
+      'Toma la caña de mi padre, que yo ya pesco con red. Y estos cubos, que a mí no me hacen falta.',
+      'Mirando al agua, A para echarla. Cuando pique, A otra vez, ¡pero rápido!',
+    ],
+    hecho: ['Con la red arreglada, esta semana cenamos viejas.', '¿Qué tal la caña? Mirando al agua, A para echarla; cuando pique, A otra vez y rápido.'],
   },
 };

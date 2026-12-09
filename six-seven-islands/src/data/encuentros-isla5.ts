@@ -2,7 +2,7 @@
 // los niveles de la isla (38 a 45; ISLA-5.md), hasta que lleguen las suyas (PLAN-CRIATURAS.md).
 // Ninguna sale evolucionada antes de tiempo. San Sebastián no tiene hierba.
 
-import type { TablaEncuentros } from '../core/encuentros';
+import type { EntradaEncuentro, TablaEncuentros } from '../core/encuentros';
 
 export const ENCUENTROS_ISLA5: TablaEncuentros = {
   // Las plataneras y los bancales de Hermigua: lo del valle húmedo.
@@ -21,3 +21,12 @@ export const ENCUENTROS_ISLA5: TablaEncuentros = {
     { especie: 'c038-2', nivel: [40, 41], peso: 20 },
   ],
 };
+
+// Pesca: Levarok 30, Salmastar 30, Seabrune 20, Bolterion 15 y Koralsalm 5, la rara.
+export const PESCA_ISLA5: readonly EntradaEncuentro[] = [
+  { especie: 'c041-2', nivel: [38, 41], peso: 30 },
+  { especie: 'c018-2', nivel: [38, 41], peso: 30 },
+  { especie: 'c051-2', nivel: [38, 41], peso: 20 },
+  { especie: 'c057-2', nivel: [38, 41], peso: 15 },
+  { especie: 'c018-3', nivel: [42, 43], peso: 5 },
+];

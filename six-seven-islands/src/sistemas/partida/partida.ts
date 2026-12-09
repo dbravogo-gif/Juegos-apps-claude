@@ -23,6 +23,7 @@ import { PUEBLOS, deRama, inicialDelRival, inicialesDeAmigos, puebloQueTePersigu
 import { crearCriatura, curarDelTodo } from '../../core/criatura';
 import { expParaNivel } from '../../core/progreso';
 import { sortearEncuentro } from '../../core/encuentros';
+import { lanzar, pasoPesca, terminada, textoPesca, type EstadoPesca } from '../../core/pesca';
 import { perdidaPorDerrota } from '../../core/economia';
 import { crearRng } from '../../core/rng';
 import { claveGuardado, esCodigoDesarrollador } from '../../core/desarrollador';
@@ -35,7 +36,7 @@ import type { Entrada } from '../entrada/entrada';
 /** El id del diálogo con el que un amigo se presenta antes de ponerle nombre. */
 const PRESENTARSE = 'presentarse';
 
-export type Modo = 'titulo' | 'explorar' | 'dialogo' | 'fundido' | 'combate' | 'menu' | 'viaje' | 'nombrar' | 'regata';
+export type Modo = 'titulo' | 'explorar' | 'dialogo' | 'fundido' | 'combate' | 'menu' | 'viaje' | 'nombrar' | 'regata' | 'pesca';
 
 /** Pasos fijos de cada mitad del fundido al cruzar una puerta: 0,2 s a negro y 0,2 s de vuelta. */
 export const PASOS_FUNDIDO = 12;
@@ -122,6 +123,8 @@ export class Partida implements Subsistema {
   private regataPendiente: string | null = null;
   /** El servicio de la casa que se abre al acabar el diálogo (motes o recordar ataques). */
   private servicioPendiente: 'motes' | 'recordar' | null = null;
+  /** La caña echada (core/pesca.ts), mientras se pesca; la interfaz pinta su texto. */
+  pesca: EstadoPesca | null = null;
   /** El juez que dio la salida: al perder, habla él (y la cámara se le acerca). */
   private juezRegata = '';
   /** La parada a la que lleva la guagua al acabar el diálogo del conductor (Tenerife). */
@@ -502,6 +505,7 @@ export class Partida implements Subsistema {
     if (this.modo === 'viaje') return this.pasoViaje();
     if (this.modo === 'fundido') return this.pasoFundido();
     if (this.modo === 'dialogo') return this.pasoDialogo();
+    if (this.modo === 'pesca') return this.pasoPesca();
     if (this.espera > 0) {
       this.espera--;
       this.entrada.consumir('confirmar');
@@ -570,6 +574,30 @@ export class Partida implements Subsistema {
     const quien = quienEs(id);
     this.trasCombate = def.alVencer?.length ? { lineas: [...def.alVencer], quien, medalla: def.medalla, luego: def.luego } : { lineas: [def.tras], quien, luego: def.luego };
     return { premio: def.premio };
+  }
+
+  /** Un paso fijo con la caña echada: A tira; X la recoge. Al acabar, el combate o un aviso. */
+  private pasoPesca(): void {
+    const p = this.pesca!;
+    if (this.entrada.consumir('cancelar') && p.fase === 'espera') {
+      this.pesca = null;
+      this.modo = 'explorar';
+      this.ctx.eventos.emit('pesca:fin', {});
+      return this.abrir({ lineas: [{ texto: 'Recoges la caña.' }] }, 'pesca');
+    }
+    this.entrada.consumir('menu');
+    const fase = pasoPesca(p, this.entrada.consumir('confirmar'));
+    if (fase === 'pica' && p.tics === 0) {
+      this.ctx.eventos.emit('pesca:pica', {});
+      this.ctx.eventos.emit('sonido:tocar', { nombre: 'exclamacion' });
+    }
+    if (!terminada(p)) return;
+    this.pesca = null;
+    this.modo = 'explorar';
+    this.ctx.eventos.emit('pesca:fin', {});
+    if (fase === 'pescado' && p.presa) {
+      this.ctx.eventos.emit('encuentro:inicio', { salvajes: [crearCriatura(DATOS, p.presa.especie, p.presa.nivel, this.ctx.rng)], visible: false });
+    } else this.abrir({ lineas: [{ texto: textoPesca(p) }] }, 'pesca');
   }
 
   private pasoDialogo(): void {
@@ -719,6 +747,7 @@ export class Partida implements Subsistema {
             const { objeto, cantidad } = recado.da;
             this.mochila[objeto] = (this.mochila[objeto] ?? 0) + cantidad;
             cumplir(this.estado, `recado:${recado.id}`);
+            if (recado.clave) lineas.push({ texto: `Recibes ${recado.clave}.` });
             lineas.push({ texto: `Recibes ${cantidad > 1 ? `${cantidad} × ` : ''}${DATOS.objetos[objeto]?.nombre ?? objeto}.` });
             this.ctx.eventos.emit('sonido:tocar', { nombre: 'nivel' });
             this.guardar();
@@ -778,6 +807,18 @@ export class Partida implements Subsistema {
           this.abrir({ lineas: [{ texto: 'Bajas la palanca. Al fondo, la última compuerta de basalto se hunde en la lava.' }] }, 'palanca');
           this.guardar();
         }
+        break;
+      case 'pescar':
+        // Sin una criatura en pie no se lucha: mejor no sacar nada del agua.
+        if (!this.equipo.some((c) => c.vida > 0)) {
+          this.abrir({ lineas: [{ texto: 'Sin una criatura en pie, mejor no pescar: lo que pique querrá pelea.' }] }, 'pesca');
+          break;
+        }
+        this.pesca = lanzar(this.datos.pesca ?? [], this.ctx.rng);
+        this.modo = 'pesca';
+        this.entrada.olvidar();
+        this.ctx.eventos.emit('pesca:lanzar', {});
+        this.ctx.eventos.emit('sonido:tocar', { nombre: 'agua' });
         break;
       case 'hierba': {
         // Cada terreno suena a lo suyo: hierba alta, malpaís o arena de duna (autor, 2026-11-19).

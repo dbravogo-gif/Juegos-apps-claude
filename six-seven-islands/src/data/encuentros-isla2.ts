@@ -8,7 +8,7 @@
 // desiertos, sale algo en toda la arena: cuatro especies, una rara (ISLA-2.md). Ninguna hierba saca
 // una inicial, y ninguna sale evolucionada antes de tiempo.
 
-import type { TablaEncuentros } from '../core/encuentros';
+import type { EntradaEncuentro, TablaEncuentros } from '../core/encuentros';
 
 export const ENCUENTROS_ISLA2: TablaEncuentros = {
   dunas: [
@@ -54,3 +54,11 @@ export const ENCUENTROS_ISLA2: TablaEncuentros = {
     { especie: 'c079', nivel: [18, 19], peso: 15 },
   ],
 };
+
+// Pesca: Seacumber 35, la de la isla; Nageel 30, Salmite 25 y Aculiso 10.
+export const PESCA_ISLA2: readonly EntradaEncuentro[] = [
+  { especie: 'c051-1', nivel: [12, 16], peso: 35 },
+  { especie: 'c041-1', nivel: [10, 14], peso: 30 },
+  { especie: 'c018-1', nivel: [12, 16], peso: 25 },
+  { especie: 'c037-1', nivel: [12, 15], peso: 10 },
+];

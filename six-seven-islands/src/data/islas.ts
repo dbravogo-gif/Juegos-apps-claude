@@ -8,32 +8,32 @@ import { RECADOS_ISLA1 } from './recados-isla1';
 import type { DefRecado } from '../core/recados';
 import type { Condicion, DefInterior, DefIsla, Direccion } from '../core/mundo';
 import type { Guion } from '../core/guion';
-import type { TablaEncuentros } from '../core/encuentros';
+import type { EntradaEncuentro, TablaEncuentros } from '../core/encuentros';
 import type { DefEntrenador } from './entrenadores-isla1';
 import { ISLA_1, PUERTAS_ISLA1 } from './isla1';
 import { INTERIORES_ISLA1, SALA_INICIAL } from './interiores-isla1';
-import { ENCUENTROS_ISLA1 } from './encuentros-isla1';
+import { ENCUENTROS_ISLA1, PESCA_ISLA1 } from './encuentros-isla1';
 import { ENTRENADORES_ISLA1 } from './entrenadores-isla1';
 import { GUION_ISLA1 } from './guion-isla1';
 import { OBJETIVOS } from './textos-isla1';
 import { ISLA_2, PUERTAS_ISLA2 } from './isla2';
 import { INTERIORES_ISLA2 } from './interiores-isla2';
-import { ENCUENTROS_ISLA2 } from './encuentros-isla2';
+import { ENCUENTROS_ISLA2, PESCA_ISLA2 } from './encuentros-isla2';
 import { ENTRENADORES_ISLA2 } from './entrenadores-isla2';
 import { GUION_ISLA2 } from './guion-isla2';
 import { ISLA_3, PUERTAS_ISLA3 } from './isla3';
 import { INTERIORES_ISLA3 } from './interiores-isla3';
-import { ENCUENTROS_ISLA3 } from './encuentros-isla3';
+import { ENCUENTROS_ISLA3, PESCA_ISLA3 } from './encuentros-isla3';
 import { ENTRENADORES_ISLA3 } from './entrenadores-isla3';
 import { GUION_ISLA3 } from './guion-isla3';
 import { ISLA_4, PUERTAS_ISLA4 } from './isla4';
 import { INTERIORES_ISLA4 } from './interiores-isla4';
-import { ENCUENTROS_ISLA4 } from './encuentros-isla4';
+import { ENCUENTROS_ISLA4, PESCA_ISLA4 } from './encuentros-isla4';
 import { ENTRENADORES_ISLA4 } from './entrenadores-isla4';
 import { GUION_ISLA4 } from './guion-isla4';
 import { ISLA_5, PUERTAS_ISLA5 } from './isla5';
 import { INTERIORES_ISLA5 } from './interiores-isla5';
-import { ENCUENTROS_ISLA5 } from './encuentros-isla5';
+import { ENCUENTROS_ISLA5, PESCA_ISLA5 } from './encuentros-isla5';
 import { ENTRENADORES_ISLA5 } from './entrenadores-isla5';
 import { GUION_ISLA5 } from './guion-isla5';
 import { REGATAS_AGUA } from './gimnasio-agua';
@@ -46,6 +46,8 @@ export interface DatosIsla {
   puertas: Readonly<Record<string, Readonly<Record<string, string>>>>;
   interiores: readonly DefInterior[];
   encuentros: TablaEncuentros;
+  /** Lo que pica con la caña en el agua de la isla (core/pesca.ts). */
+  pesca?: readonly EntradaEncuentro[];
   entrenadores: Readonly<Record<string, DefEntrenador>>;
   guion: Guion;
   /** El objetivo que se enseña en pantalla: el primero cuya condición no se ha cumplido. */
@@ -89,6 +91,7 @@ export const LANZAROTE: DatosIsla = {
   puertas: PUERTAS_ISLA1,
   interiores: INTERIORES_ISLA1,
   encuentros: ENCUENTROS_ISLA1,
+  pesca: PESCA_ISLA1,
   entrenadores: ENTRENADORES_ISLA1,
   guion: GUION_ISLA1,
   objetivos: OBJETIVOS,
@@ -111,6 +114,7 @@ export const FUERTEVENTURA: DatosIsla = {
   puertas: PUERTAS_ISLA2,
   interiores: INTERIORES_ISLA2,
   encuentros: ENCUENTROS_ISLA2,
+  pesca: PESCA_ISLA2,
   entrenadores: ENTRENADORES_ISLA2,
   guion: GUION_ISLA2,
   objetivos: [
@@ -150,6 +154,7 @@ export const GRAN_CANARIA: DatosIsla = {
   puertas: PUERTAS_ISLA3,
   interiores: INTERIORES_ISLA3,
   encuentros: ENCUENTROS_ISLA3,
+  pesca: PESCA_ISLA3,
   entrenadores: ENTRENADORES_ISLA3,
   guion: GUION_ISLA3,
   objetivos: [
@@ -183,6 +188,7 @@ export const TENERIFE: DatosIsla = {
   puertas: PUERTAS_ISLA4,
   interiores: INTERIORES_ISLA4,
   encuentros: ENCUENTROS_ISLA4,
+  pesca: PESCA_ISLA4,
   entrenadores: ENTRENADORES_ISLA4,
   guion: GUION_ISLA4,
   objetivos: [
@@ -226,6 +232,7 @@ export const LA_GOMERA: DatosIsla = {
   puertas: PUERTAS_ISLA5,
   interiores: INTERIORES_ISLA5,
   encuentros: ENCUENTROS_ISLA5,
+  pesca: PESCA_ISLA5,
   entrenadores: ENTRENADORES_ISLA5,
   guion: GUION_ISLA5,
   objetivos: [

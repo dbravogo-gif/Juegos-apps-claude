@@ -10,6 +10,8 @@ export interface DefRecado {
   /** Lo que pide: llevar en el equipo una criatura de esa especie, o haber vencido a esos entrenadores. */
   pide: { especie?: string; vencidos?: readonly string[] };
   da: { objeto: string; cantidad: number };
+  /** Un objeto clave que se da además, con su artículo («la caña»): lo tiene quien cumplió el recado. */
+  clave?: string;
   quien: string;
   /** Lo que dice mientras no está hecho, al cumplirlo y después. */
   pedir: readonly string[];

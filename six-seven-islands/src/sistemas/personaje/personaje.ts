@@ -10,6 +10,11 @@ import {
   AnimationMixer,
   AnimationUtils,
   Box3,
+  BufferAttribute,
+  BufferGeometry,
+  CylinderGeometry,
+  Line,
+  LineBasicNodeMaterial,
   CanvasTexture,
   SRGBColorSpace,
   Sprite,
@@ -27,7 +32,6 @@ import {
   Vector2,
   Vector3,
   type AnimationAction,
-  type BufferGeometry,
   type Material,
   type Object3D,
   type Texture,
@@ -41,7 +45,7 @@ import { TIPOS } from '../../data/tipos';
 import { colorUniforme, inicialesDeAmigos, puebloQueTePersigue, type TipoInicial } from '../../data/pueblos';
 import { AMIGOS } from '../../data/textos-isla1';
 import { COLORES } from '../../arte/paleta';
-import { alturaSuelo } from '../../arte/escala';
+import { NIVEL_MAR, alturaSuelo } from '../../arte/escala';
 import { aMaterialDelJuego, cargarModelo, rutaModelo } from '../../arte/modelos';
 import { materialColor } from '../../arte/criaturas3d';
 import { PERSONAS, PERSONA_JUGADOR, personaDe, type DefPersona, type NombrePersona } from '../../arte/personas';
@@ -210,6 +214,14 @@ export class Personaje implements Subsistema {
   /** Los vencidos ya aplicados a la malla de visiones (los vencidos no ven: sus casillas se ocultan). */
   private firmaVencidos: string | null = null;
   private tExclamacion = -1;
+  /** El corcho de la caña (core/pesca.ts): flota delante del jugador mientras pesca; al picar, se hunde. */
+  private corcho!: Group;
+  private tCorcho = -1;
+  private picaCorcho = false;
+  /** La caña en la mano (sigue al jugador) y el sedal, de la punta al corcho. */
+  private cana!: Group;
+  private sedal!: Line;
+  private readonly puntaCana = new Vector3(0.22, 1.95, 0.95);
 
   async init(ctx: Ctx): Promise<void> {
     this.partida = ctx.get<Partida>('partida');
@@ -352,6 +364,41 @@ export class Personaje implements Subsistema {
         this.tExclamacion = 0;
       }),
     );
+    // La pesca: el corcho cae en la casilla de agua de delante; al picar, «!» sobre el jugador.
+    this.corcho = this.crearCorcho();
+    this.cana = this.crearCana();
+    const puntos = new BufferGeometry();
+    puntos.setAttribute('position', new BufferAttribute(new Float32Array(6), 3));
+    const hilo = new LineBasicNodeMaterial({ color: 0x2b2b2b });
+    this.geometrias.push(puntos);
+    this.materiales.push(hilo);
+    this.sedal = new Line(puntos, hilo);
+    this.sedal.frustumCulled = false;
+    this.sedal.visible = false;
+    ctx.escena.add(this.corcho, this.cana, this.sedal);
+    this.objetos.push(this.corcho, this.cana, this.sedal);
+    const DELANTE: Record<Direccion, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0], o: [-1, 0] };
+    this.quitar.push(
+      ctx.eventos.on('pesca:lanzar', () => {
+        const e = this.partida.estado;
+        const [dx, dy] = DELANTE[e.mira];
+        // Dos casillas más allá si también es agua: lejos del muro de la orilla, y se ve el sedal.
+        const lejos = this.partida.activo().casillas.get(clave(e.x + 2 * dx, e.y + 2 * dy))?.c === '~' ? 2 : 1;
+        this.corcho.position.set(e.x + lejos * dx, NIVEL_MAR, e.y + lejos * dy);
+        this.corcho.visible = this.cana.visible = this.sedal.visible = true;
+        this.tCorcho = 0;
+        this.picaCorcho = false;
+      }),
+      ctx.eventos.on('pesca:pica', () => {
+        this.picaCorcho = true;
+        this.exclamacion.position.copy(this.posicion).add(new Vector3(0, ALTO + 0.5, 0));
+        this.tExclamacion = 0;
+      }),
+      ctx.eventos.on('pesca:fin', () => {
+        this.corcho.visible = this.cana.visible = this.sedal.visible = false;
+        this.tCorcho = -1;
+      }),
+    );
     // Quien habla con el jugador se gira hacia él, y al acabar vuelve a mirar donde miraba.
     this.quitar.push(
       ctx.eventos.on('dialogo:abrir', ({ guionId }) => {
@@ -380,6 +427,38 @@ export class Personaje implements Subsistema {
       this.visiones = { malla: im, matrices: visiones, deQuien };
     }
     this.colocar(0, 0);
+  }
+
+  /** Un corcho de pesca: media bola roja abajo, blanca arriba, y un palito. */
+  private crearCorcho(): Group {
+    const g = new Group();
+    const abajo = new LatheGeometry([new Vector2(0, -0.12), new Vector2(0.08, -0.1), new Vector2(0.12, -0.03), new Vector2(0.12, 0)], 14);
+    const arriba = new LatheGeometry([new Vector2(0.12, 0), new Vector2(0.105, 0.05), new Vector2(0.05, 0.1), new Vector2(0.016, 0.115), new Vector2(0.016, 0.24), new Vector2(0, 0.24)], 14);
+    const rojo = new MeshBasicNodeMaterial({ color: COLORES.acentoCoral });
+    const blanco = new MeshBasicNodeMaterial({ color: 0xf6f2e8 });
+    this.geometrias.push(abajo, arriba);
+    this.materiales.push(rojo, blanco);
+    g.add(new Mesh(abajo, rojo), new Mesh(arriba, blanco));
+    g.scale.setScalar(1.5);
+    g.visible = false;
+    return g;
+  }
+
+  /** Una caña de madera: de la mano, hacia delante y arriba, hasta `puntaCana` (en local). */
+  private crearCana(): Group {
+    const g = new Group();
+    const mano = new Vector3(0.22, 0.75, 0.15);
+    const largo = mano.distanceTo(this.puntaCana);
+    const vara = new CylinderGeometry(0.014, 0.03, largo, 6).translate(0, largo / 2, 0);
+    const madera = new MeshBasicNodeMaterial({ color: 0x7a5232 });
+    this.geometrias.push(vara);
+    this.materiales.push(madera);
+    const m = new Mesh(vara, madera);
+    m.position.copy(mano);
+    m.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), this.puntaCana.clone().sub(mano).normalize());
+    g.add(m);
+    g.visible = false;
+    return g;
   }
 
   private materialExclamacion(): SpriteNodeMaterial {
@@ -666,6 +745,21 @@ export class Personaje implements Subsistema {
       this.exclamacion.visible = t < 0.85;
       this.exclamacion.scale.setScalar(0.62 * Math.min(1, t * 9) * (1 + 0.15 * Math.sin(Math.min(1, t * 3) * Math.PI)));
       if (t >= 0.85) this.tExclamacion = -1;
+    }
+    if (this.tCorcho >= 0) {
+      // Flota meciéndose; al picar, se hunde a medias y tiembla.
+      this.tCorcho += dt;
+      const t = this.tCorcho;
+      this.corcho.position.y = this.picaCorcho ? NIVEL_MAR - 0.08 + 0.04 * Math.sin(t * 40) : NIVEL_MAR + 0.04 + 0.03 * Math.sin(t * 3);
+      // La caña va con el jugador; el sedal, de su punta al palito del corcho.
+      this.cana.position.copy(this.posicion);
+      this.cana.rotation.y = this.giro;
+      this.cana.updateMatrixWorld();
+      const a = this.cana.localToWorld(this.puntaCana.clone());
+      const pos = this.sedal.geometry.getAttribute('position') as BufferAttribute;
+      pos.setXYZ(0, a.x, a.y, a.z);
+      pos.setXYZ(1, this.corcho.position.x, this.corcho.position.y + 0.3, this.corcho.position.z);
+      pos.needsUpdate = true;
     }
     for (const f of this.figuras) {
       f.mezclador.update(dt);

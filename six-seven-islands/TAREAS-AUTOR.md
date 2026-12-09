@@ -139,6 +139,10 @@ En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a ot
 6. **Recordador de ataques:** en Las Palmas, «La casa del recordador». Por 500 de dinero cada uno,
    una criatura recupera un ataque que pudo aprender a su nivel; si ya sabe cuatro, eliges cuál
    olvida. ¿Te parece bien el precio?
+7. **Caña y pesca:** la redera de Famara te da la caña al devolverle la red (gana al pescador y al
+   pulpero de Famara; si ya lo hiciste, ya la tienes). Mirando al mar, A echa la caña; cuando salga
+   «¡Ha picado algo!» y el «!», A otra vez, rápido. Cada isla pesca lo suyo. ¿La ventana para tirar
+   (0,6 s) es justa, fácil o difícil? ¿Se ve bien el corcho?
 
 **Nuevo (2026-12-09, más tarde): La Gomera, fase 1.** Viajar a otra isla → La Gomera, o, en tu
 partida, el marinero de Los Cristianos tras ver la puerta del Teide.

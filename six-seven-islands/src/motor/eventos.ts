@@ -26,6 +26,10 @@ export interface MapaEventos {
   'inicial:elegida': { tipo: string };
   /** Un entrenador ha visto al jugador: sale la exclamación y luego habla (F16). */
   'entrenador:visto': { id: string };
+  /** La pesca (core/pesca.ts): se echa la caña, pica algo y se acaba (con o sin presa). */
+  'pesca:lanzar': Record<string, never>;
+  'pesca:pica': Record<string, never>;
+  'pesca:fin': Record<string, never>;
   /** Se abre el menú de pausa (Esc mientras se explora). */
   'menu:abrir': Record<string, never>;
   /** Se abre la tienda, al acabar de hablar con el tendero; `discos`, el mostrador de discos de técnicas. */
