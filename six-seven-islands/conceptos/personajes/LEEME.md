@@ -35,3 +35,11 @@ Un archivo por animación, con el nombre del personaje delante. La imagen, con c
   - Agua: el saludo militar del capitán.
 - **Tendero, enfermera y marinero:** solo quieto. Si sobra tiempo, la enfermera con una
   inclinación al curar, pero no hace falta.
+
+## Las iniciales oliendo la mano (2026-12-09)
+
+Para la escena de recibir la inicial: Dani se arrodilla y ofrece la mano (`Acariciar_perro`, ya en
+el juego), y la cría se acerca y la huele. Una por inicial, la forma 1, con el nombre «Inicial
+<tipo> oler.glb» (agua, infernal, planta, roca, tierra, electrico). Que acabe parada delante, mirando
+hacia arriba: el juego la junta con la animación de Dani.
+
