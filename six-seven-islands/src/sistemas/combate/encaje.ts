@@ -45,8 +45,9 @@ export const ENCAJES: Readonly<Record<string, Encaje>> = {
   'fv-costa': { horizonte: 0.37, uno: [s(0.27, 0.72, 0.3), s(0.7, 0.56, 0.19)] },
   'fv-dunas': { horizonte: 0.4, uno: [s(0.27, 0.74, 0.3), s(0.7, 0.58, 0.19)] },
   'fv-interior': { horizonte: 0.38, uno: [s(0.27, 0.74, 0.3), s(0.68, 0.58, 0.19)] },
-  // La cueva: en la roca entre las pozas, no dentro del agua.
-  'fv-cueva': { horizonte: 0.38, uno: [s(0.26, 0.67, 0.26), s(0.66, 0.57, 0.18)] },
+  // La cueva: en la roca entre las pozas, no dentro del agua (repintada el 2026-12-09: la poza de la
+  // izquierda baja hasta el 0,64; tu criatura, en la roca de debajo).
+  'fv-cueva': { horizonte: 0.36, uno: [s(0.22, 0.74, 0.26), s(0.66, 0.56, 0.18)] },
   // El gimnasio de Aire se ve casi a la altura de los ojos: el horizonte, a media altura.
   'fv-gimnasio-aire': { horizonte: 0.52, uno: [s(0.28, 0.765, 0.3), s(0.62, 0.665, 0.19)] },
   'gc-ciudad': { horizonte: 0.42, uno: [s(0.27, 0.76, 0.3), s(0.66, 0.64, 0.19)] },
