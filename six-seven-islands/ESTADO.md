@@ -8,16 +8,12 @@ Actualizado: 2026-12-09. Solo el presente; el historial está en git. Máximo 40
 al Teide con la puerta del Sello. El informe del probador, arreglado entero (2026-12-04).
 
 Gran Canaria (`ISLA-3.md`), hecha entera. Revisión con las skills (`REVISION.md`) y el simulador
-(`npm run equilibrio`). Decisiones del autor en `RESUMEN-ISLAS.md`. 66 criaturas, de Meshy. Fondos:
-12 de combate (`encaje.ts`) y 17 de evolución. Sonidos por rango (`core/rango.ts`). La línea que se
-transforma (`data/transformables.ts`). Ataques (`PLAN-ATAQUES.md`): cólera, ceguera, rebote, recarga
-y climas; los 151, con pantalla para olvidar uno y qué aprende cada criatura desde su referencia;
-corregido tras el probador. La agarrada del terrero, sombra suave en combate, el gimnasio de Aire
-rehecho (D5), la escena de la inicial (D8) y los discos de técnicas del Meridiano (D4; 2026-12-07).
-Edificios de Meshy (`EDIFICIOS.md`): tres emblemáticos de Tenerife, tiendas, refugio y los cinco
-gimnasios. Sexta inicial, el ornitorrinco, con su pueblo y el círculo de seis (2026-12-08). Iniciales
-compensadas por sus tipos y la de Roca con ataques de desgaste; el ornitorrinco, solo físico, y
-Dumbotron, Infernal/Acero; los pueblos con los nombres del autor (2026-12-09).
+(`npm run equilibrio`); decisiones del autor en `RESUMEN-ISLAS.md`. 66 criaturas de Meshy; 12 fondos
+de combate y 17 de evolución; los 151 ataques (`PLAN-ATAQUES.md`). Escena de la inicial (D8), discos
+de técnicas (D4), edificios de Meshy (`EDIFICIOS.md`) y sexta inicial, el ornitorrinco, con el
+círculo de seis. Pueblos con los nombres del autor; Dumbotron, Infernal/Acero. Gente de Meshy del
+autor (los cuatro amigos jugables, oficios, entrenadores y líderes), animales (cabras, gallotias,
+camellos y bueyes), barco, guagua y música propia por gimnasio (`src/arte/`; 2026-12-09).
 
 ## Siguiente
 
@@ -26,7 +22,8 @@ Dumbotron, Infernal/Acero; los pueblos con los nombres del autor (2026-12-09).
    gimnasios y la pelea opcional del aeropuerto del sur de Tenerife.
 2. Criaturas: `CRIATURAS.md` y `PLAN-CRIATURAS.md`, al juego con `herramientas/criaturas/juego.py`
    (los datos son generados: una prueba lo exige). Personajes del autor en `conceptos/personajes/`.
-3. Música grabada lista: falta que el autor suba las pistas (`src/assets/musica/LEEME.md`).
+3. Lo que el autor suba (`TAREAS-AUTOR.md`): sonidos de Kenney, música de los gimnasios, las tres
+   estatuas que faltan y los grandes almacenes, cuando diga dónde.
 
 ## Pendiente del autor
 
@@ -36,5 +33,6 @@ Todo en `TAREAS-AUTOR.md`, con enlace fijo en cada mensaje.
 
 - Solo ordenador desde 2026-11-08: falta medir los FPS en los PC del autor y sus amigos.
 - En la caldera del Fuego, `mundo` gasta más llamadas de dibujo de su reparto (`ARCHITECTURE.md`).
-- Las estatuas del museo y los personajes de KayKit son provisionales.
+- Las estatuas del museo son provisionales hasta tener las seis de Meshy; queda gente de KayKit en
+  algunos pueblos.
 - La vitrina de la ficha: textura a 2K solo en las 31 criaturas de antes del 2026-11-25 (`detalle.py`).
