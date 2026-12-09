@@ -7,6 +7,7 @@
 # Aligera solo los modelos que aún no están en public/; con --forzar, todos otra vez. Con
 # --solo-datos, solo reescribe src/data/criaturas.ts, sin tocar los modelos.
 import os
+import re
 import subprocess
 import sys
 
@@ -31,7 +32,8 @@ POR_QUINTIL = {'Q1': (55, 200), 'Q2': (75, 150), 'Q3': (140, 90), 'Q4': (170, 60
 # Nivel al que evoluciona cada forma a la siguiente, por línea (número de la lista de referencia).
 EVOLUCION = {31: [20], 32: [22], 37: [30], 7: [14, 32], 62: [30], 13: [18, 36], 43: [20], 12: [16, 34], 34: [24], 5: [22, 30], 35: [25], 18: [32, 44], 44: [24],
              9: [20, 32], 38: [15], 29: [14], 54: [22], 11: [16, 30],
-             4: [14, 30], 51: [24], 17: [20, 32], 61: [26], 52: [24], 67: [24], 41: [20]}
+             4: [14, 30], 51: [24], 17: [20, 32], 61: [26], 52: [24], 67: [24], 41: [20],
+             36: [24], 57: [24]}
 
 # Lo que aprende cada forma lo genera aprendizaje.py (PLAN-ATAQUES.md, paso 4) desde su referencia.
 _APRENDE = {}
@@ -67,11 +69,23 @@ def importar_modelo(fila, origen, carpeta=SALIDA_MODELOS):
         im.save(os.path.join(carpeta, f"{fila['archivo']}.webp"), 'WEBP', quality=85)
 
 
+# Estadísticas, experiencia y captura propias, fuera de su referencia (decisión del autor).
+PROPIAS = {
+    # Quantum (2026-12-09): «fuerza similar a la de un zeraora (600), rápido y de ataque especial
+    # potente». Rara de La Isleta: difícil de capturar, sin ser legendaria.
+    '080': dict(base=(85, 70, 75, 130, 90, 150), exp=250, captura=25),
+}
+
+
 def especie_ts(f, siguiente):
     n = f['n']
     i = ['1.ª', '2.ª', '3.ª'].index(f['forma']) if f['forma'] != 'única' else 0
     vida, fuerza, escudo, magia, res, cel = BASE[f['ref']]
     exp, captura = POR_QUINTIL[f['quintil']]
+    propia = PROPIAS.get(f['archivo'])
+    if propia:
+        vida, fuerza, escudo, magia, res, cel = propia['base']
+        exp, captura = propia['exp'], propia['captura']
     tipos = ', '.join(f"'{ID_TIPO[t]}'" for t in f['tipos'].split('/'))
     nombre = PROVISIONAL.get(f['archivo'], f['especie'].strip('«»'))
     ataques = ', '.join(f"{{ nivel: {nv}, movimiento: '{m}' }}" for nv, m in aprende(id_juego(f['archivo'])))
@@ -94,11 +108,15 @@ def main():
     por_archivo = {f['archivo']: f for f in filas}
     origenes = {}
     for nombre in os.listdir(plan.CARPETA_AUTOR):
-        if nombre.lower().endswith('.glb') and nombre.startswith('Pok'):
-            origenes[int(nombre[3:].split('.')[0])] = os.path.join(plan.CARPETA_AUTOR, nombre)
+        # Solo «PokN. Nombre.glb»: las del ornitorrinco («Pok X. …») se importaron a mano.
+        numero = re.match(r'Pok(\d+)\.', nombre)
+        if nombre.lower().endswith('.glb') and numero:
+            origenes[int(numero.group(1))] = os.path.join(plan.CARPETA_AUTOR, nombre)
     # Las formas de las iniciales: solo el modelo, en public/modelos/iniciales (sus estadísticas son
     # propias y las pasará el autor). Las que ya están no se tocan.
-    solo_datos = '--solo-datos' in sys.argv
+    # «--salida <ruta>»: solo escribe los datos ahí (tests/generados.test.ts compara con el del juego).
+    salida = sys.argv[sys.argv.index('--salida') + 1] if '--salida' in sys.argv else None
+    solo_datos = '--solo-datos' in sys.argv or salida is not None
     for f in filas:
         if solo_datos:
             break
@@ -124,7 +142,7 @@ def main():
           "export const ESPECIES_CRIATURAS: readonly Especie[] = [\n" + '\n'.join(entradas) + "\n];\n\n"
           "/** El modelo de cada una, en public/modelos/. */\n"
           "export const MODELO_CRIATURA: Readonly<Record<string, string>> = {\n" + '\n'.join(modelos) + "\n};\n")
-    with open(SALIDA_DATOS, 'w', encoding='utf-8') as fh:
+    with open(salida or SALIDA_DATOS, 'w', encoding='utf-8') as fh:
         fh.write(ts)
     print(f'{len(listas)} criaturas en el juego: ' + ', '.join(PROVISIONAL.get(f["archivo"], f["especie"]) for f in listas))
     # Y sus miniaturas del Equipo (D8), desde la imagen que se acaba de dejar junto a cada modelo.
