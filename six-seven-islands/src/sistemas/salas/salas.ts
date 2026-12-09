@@ -25,7 +25,7 @@ const ALTO_COMPUERTA = 1.5;
 const SUELO = alturaSuelo(0);
 const ALTO_PARED = 2.3;
 /** El alto de las estatuas de las formas finales, en el museo. */
-const ALTO_ESTATUA = 1.15;
+export const ALTO_ESTATUA = 1.15;
 const ALTO_LADO = 1.9;
 const ALTO_DELANTE = 0.35;
 
@@ -146,7 +146,7 @@ function mueble(M: Montaje, c: string, x: number, z: number, n: number): void {
 }
 
 /** Alto del pedestal de las estatuas del museo. */
-const PEDESTAL = 0.55;
+export const PEDESTAL = 0.55;
 
 /**
  * Estatua de una inicial: pedestal de cantería con una placa de su color. Encima va su modelo en
