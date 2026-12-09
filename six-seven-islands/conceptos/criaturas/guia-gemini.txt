@@ -2,7 +2,7 @@ INSTRUCCIONES PARA GEMINI
 
 Vamos a generar las criaturas de mi juego de una en una, con el mismo estilo de imagen que ya
 usamos en esta conversación. Abajo tienes la lista completa, numerada. Es mi plan: 203 criaturas,
-de las que 76 ya están hechas.
+de las que 81 ya están hechas.
 
 CÓMO VAMOS
 - Al empezar, y cada vez que te diga «siguiente», dime cuál toca, con este formato:
@@ -133,15 +133,15 @@ Pok48. Aerund, 1.ª forma de 2 · YA HECHA
 
 Pok49. Tailsan, 2.ª forma de 2 · YA HECHA
 
-Pok50. Lisa de duna, 1.ª forma de 3 · YA HECHA
+Pok50. Lisarena, 1.ª forma de 3 · YA HECHA
 
-Pok51. Lisa de duna, 2.ª forma de 3 · YA HECHA
+Pok51. Espinduna, 2.ª forma de 3 · YA HECHA
 
-Pok52. Lisa de duna, 3.ª forma de 3 · YA HECHA
+Pok52. Calimor, 3.ª forma de 3 · YA HECHA
 
-Pok53. Conejo de jable, 1.ª forma de 2 · YA HECHA
+Pok53. Jablín, 1.ª forma de 2 · YA HECHA
 
-Pok54. Conejo de jable, 2.ª forma de 2 · YA HECHA
+Pok54. Rabijable, 2.ª forma de 2 · YA HECHA
 
 Pok55. Chestil, 1.ª forma de 2 · YA HECHA
 
@@ -209,19 +209,9 @@ Pok80. Nageel, 1.ª forma de 2 · YA HECHA
 
 Pok81. Levarok, 2.ª forma de 2 · YA HECHA
 
-Pok82. Chispa de cable, 1.ª forma de 2
-   Tipo: Eléctrico/Agua (la línea: Eléctrico/Agua → Eléctrico/Agua)
-   Fuerza: quintil 2 de 5, floja. Papel: atacante especial.
-   Estadísticas como: Joltik (la línea: Joltik → Galvantula). Solo de referencia: que no se parezca.
-   Zona: La Isleta, Gran Canaria (niveles 18-20)
-   Idea: 
+Pok82. Boltif, 1.ª forma de 2 · YA HECHA
 
-Pok83. Chispa de cable, 2.ª forma de 2
-   Tipo: Eléctrico/Agua (la línea: Eléctrico/Agua → Eléctrico/Agua)
-   Fuerza: quintil 3 de 5, media. Papel: atacante especial.
-   Estadísticas como: Galvantula (la línea: Joltik → Galvantula). Solo de referencia: que no se parezca.
-   Zona: La Isleta, Gran Canaria (niveles 18-20)
-   Idea: 
+Pok83. Bolterion, 2.ª forma de 2 · YA HECHA
 
 Pok84. Enredo, 1.ª forma de 2
    Tipo: Acero (la línea: Acero → Acero)
@@ -237,12 +227,7 @@ Pok85. Enredo, 2.ª forma de 2
    Zona: La Isleta, Gran Canaria (niveles 18-20)
    Idea: Enredo: bola de redes de pesca viejas y plástico; la 2.ª, gran mole de redes. Sustituye a Basún, descartado.
 
-Pok86. Farito, sin evolución
-   Tipo: Eléctrico/Espectral
-   Fuerza: quintil 3 de 5, media. Papel: atacante especial.
-   Estadísticas como: Plusle. Solo de referencia: que no se parezca.
-   Zona: La Isleta (rara), Gran Canaria (niveles 18-20)
-   Idea: Electrón, energía difusa, que parece que no ocupa espacio.
+Pok86. Quantum, sin evolución · YA HECHA
 
 Pok87. Galvallo, sin evolución
    Tipo: Eléctrico/Lucha
@@ -384,19 +369,9 @@ Pok106. Alisior, 3.ª forma de 3
    Zona: Roque Nublo, Gran Canaria (niveles 22-24)
    Idea: lámina del autor: pídemela y dibuja esta forma sola, fiel a ella.
 
-Pok107. Voltéro, 1.ª forma de 2
-   Tipo: Eléctrico (la línea: Eléctrico → Eléctrico)
-   Fuerza: quintil 1 de 5, de las más flojas. Papel: atacante especial.
-   Estadísticas como: Electrike (la línea: Electrike → Manectric). Solo de referencia: que no se parezca.
-   Zona: Tejeda y Artenara, Gran Canaria (niveles 22-25)
-   Idea: lámina del autor: pídemela y dibújala sola, fiel a ella.
+Pok107. Voltecko, 1.ª forma de 2 · YA HECHA
 
-Pok108. Raigón, 2.ª forma de 2
-   Tipo: Eléctrico (la línea: Eléctrico → Eléctrico)
-   Fuerza: quintil 3 de 5, media. Papel: atacante especial.
-   Estadísticas como: Manectric (la línea: Electrike → Manectric). Solo de referencia: que no se parezca.
-   Zona: Tejeda y Artenara, Gran Canaria (niveles 22-25)
-   Idea: lámina del autor: pídemela y dibuja esta forma sola, fiel a ella.
+Pok108. Ampertan, 2.ª forma de 2 · YA HECHA
 
 Pok109. Bailador de isa, sin evolución
    Tipo: Lucha

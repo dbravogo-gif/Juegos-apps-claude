@@ -37,45 +37,61 @@ muy malos. Elegido: sexta inicial con su sexto pueblo, y cobertura y retoques.
   | 9 | Calambrazo |
   | 13 | Trastada |
   | 17 | Emboscada |
-  | 18 | Electrizarse |
-  | 25 | Calambre |
-  | 28 | Latigazo eléctrico |
-  | 36 | Colmillo sombrío |
+  | 22 | **Espolón voltaico** (exclusivo: físico, envenena; el espolón de los ornitorrincos macho) |
+  | 25 | Noche cerrada |
+  | 28 | Latigazo eléctrico (el disco, el único eléctrico físico del IV) |
+  | 29 | Respiro |
+  | 30 | Colmillo sombrío |
   | 47 | Relámpago, solo Umbrayo |
+
+  Los genera `aprendizaje.py` (`FIRMA_INICIAL`), como los de las demás: el 2026-12-08 se pusieron a
+  mano y una prueba lo impide ya (`tests/generados.test.ts`).
 
 - **Soldados de la rama:** Ampert (Eléctrico), que no evoluciona en la rama. Al 24 pasaría a
   Plasmon (Eléctrico/Agua), y su Agua le gana a la Tierra, a la que persigue: el simulador lo cazó,
   porque el comandante del Roque Nublo bajaba del 100 al 2 %. Una prueba lo vigila. Cuando la
   Salina tenga criaturas Eléctricas propias, se cambia.
 
-## 3. Compensar las iniciales por sus tipos (paso 4, pendiente)
+## 3. Compensar las iniciales por sus tipos (hecho, 2026-12-09)
 
-Simulador, «con la inicial por delante», tras el paso 1:
+El autor descartó los ataques de cobertura («a nivel 25 ya debería haber criaturas de tipos útiles»):
+lo que cuenta es el uso general, y una debilidad ×4 se compensa con estadísticas.
 
-| Inicial | Aire | Agaete (2 contra 2) | Agua |
+**La regla** (`conAguante` en `src/data/combate-prueba.ts`, `recibidoMedio` en el núcleo):
+
+- Se mide lo expuesta que dejan sus tipos a cada forma: lo que recibe de media de un ataque de un
+  tipo cualquiera (un ×4 cuenta como cuatro neutros; una inmunidad, como ninguno).
+- La referencia es la de Agua: ×1,06.
+- Cada forma por encima sube Vida, Escudo y Resistencia mágica por la raíz de la diferencia. Así,
+  Vida × Escudo crece justo lo que recibe de más, y un golpe medio le quita la misma parte de su vida
+  que a las demás.
+- A ninguna se le quita. Si cambian sus tipos o la tabla, se recalcula sola.
+
+| Inicial (forma final) | Debilidades | Recibe de media | Total de sus formas |
 | --- | --- | --- | --- |
-| Agua | 0 % | 74 % | 89 % |
-| Planta | 0 % | 67 % | 100 % |
-| Infernal | 16 % | 60 % | **11 %** |
-| Roca | 100 % | **39 %** | **0 %** |
-| Tierra | 0 % | 91 % | 53 % |
-| Ornitorrinco | 100 % | **33 %** | 100 % |
+| Agua | Planta y Eléctrico | ×1,06 | 314 / 405 / 530 |
+| Infernal | Agua, Tierra y Roca (**ningún ×4**) | ×1,06 | 314 / 405 / 530 |
+| Tierra/Espectral | cinco ×2, pero tres inmunidades | ×1,04 | 314 / 405 / 530 |
+| Eléctrico/Oscuridad | Tierra, Lucha y Bicho | ×0,97 | 314 / 405 / 530 |
+| Roca/Veneno | **×4 de Tierra**, Agua, Mental y Acero | ×1,19 | **324 / 419 / 548** |
+| Planta/Mental | siete ×2 | ×1,24 | **317 / 409 / 547** |
 
-Contra los líderes de Roca y Eléctrico, casi todas están al 0 %: es la dificultad general (D3).
+Simulador, antes → después de este paso (con sus ataques nuevos): Roca, Agaete 39 → 53 % con la
+inicial por delante y Aire 81 → 87 % a la primera; Planta, Agaete 67 → 71 % y Agua 61 → 76 % a la
+primera; el ornitorrinco, Agaete 33 → 47 %. Las demás, igual. Contra el líder de Agua, la Roca y la
+Infernal siguen perdiendo con la inicial por delante (el Agua les pega ×2): es lo esperable, y para
+eso está el equipo; la dificultad general se verá en D3.
 
-**Cómo se compensa:**
+**La de Roca, además, de desgaste y con química** (autor, 2026-12-09), con tres ataques exclusivos
+que nadie más aprende (una prueba lo exige):
 
-1. Se mira cada inicial contra cada jefe. Se busca la que queda muy por debajo de las demás:
-   a más de 30 puntos de la mediana, o al 0 % donde las otras ganan.
-2. Se le da un **ataque de cobertura** del tipo que le gana a ese jefe, unos niveles antes de
-   llegar a él:
-   - Roca: Varazo (Planta, físico) hacia el 30, contra el Líder de Agua.
-   - Infernal: Savia de drago (Planta, mágico) hacia el 30, contra el Líder de Agua.
-   - Ornitorrinco: Pisotón (Tierra, físico) hacia el 25, contra el líder Eléctrico de Agaete.
-3. Se vuelve a pasar el simulador. Si aún no llega, **hasta un +5 % de estadísticas**, en lo que
-   le falla: por ejemplo, defensas para la Roca/Veneno, que recibe ×4 de la Tierra.
-4. La que tiene tipos muy buenos no recibe nada. Si el simulador la da muy por encima en todo, se
-   le baja un poco.
+| Nivel | Ataque | Qué hace |
+| --- | --- | --- |
+| 21 | Escudo de plomo | Sube su Escudo y su Resistencia mágica |
+| 24 | Caja radiactiva | Intoxica, sin fallar nunca |
+| 32 | Lixiviación | Veneno físico de 75; recupera la mitad del daño que hace |
+
+Respiro sale de su lista por el tope de 14 ataques por línea: la Lixiviación cura pegando.
 
 ## 4. Pasos
 
@@ -84,5 +100,5 @@ Contra los líderes de Roca y Eléctrico, casi todas están al 0 %: es la dificu
 2. **Hecho:** museo con seis estatuas, modelos y miniaturas.
 3. **Hecho solo:** la rama de la Salina sale con el uniforme teñido del color del Eléctrico, como
    las demás.
-4. **Falta:** la compensación (sección 3). Coste medio.
+4. **Hecho:** la compensación por tipos y los ataques de desgaste de la Roca (sección 3).
 5. **Más adelante:** la sexta leyenda, en Los Órganos, cuando toque La Gomera. Coste alto.

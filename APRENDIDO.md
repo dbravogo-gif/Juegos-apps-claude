@@ -261,6 +261,13 @@ nivel: de nota a regla, y de regla a prueba o hook.
   - Se puso en `src/data/isla1.ts`, que genera `herramientas/isla1.py`, y desapareció al regenerar
   para cambiar los nombres de Lanzarote. Se vio en el diff antes de subir.
   - Barrera: `tests/generados.test.ts` regenera las tres islas y falla si no coinciden con el juego.
+  - **Volvió a pasar (2026-12-09), con los datos de criaturas:** el aprendizaje del ornitorrinco se
+    puso a mano en `aprendizaje-iniciales.ts` (generado), y `criaturas.ts` llevaba desfasado desde
+    los discos (2026-12-05): nadie lo regeneró al cambiar `ataques.py`. La barrera solo cubría las
+    islas. Ahora la misma prueba regenera también `criaturas.ts`, `ataques.ts` y
+    `aprendizaje-iniciales.ts` (comprobado: falla si se toca uno a mano). Todo archivo de datos
+    con «GENERADO» en la cabecera entra en esa prueba; `modelos-detalle.ts` no, porque
+    `detalle.py` procesa los modelos (lento y con PIL).
 - **2026-11-29 · Las fichas del dos contra dos volvían a tapar a una rival** (Six-seven islands, el
   terrero con su fondo pintado). Ya pasó el 2026-11-23 y se arregló a ojo moviendo los sitios.
   - Con los fondos pintados, cada fondo tiene sus sitios (`encaje.ts`) y la segunda rival cayó
