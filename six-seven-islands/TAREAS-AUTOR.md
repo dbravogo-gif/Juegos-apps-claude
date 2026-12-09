@@ -136,6 +136,10 @@ En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a ot
 6. **Animales y vehículos de Meshy:** dos camellos comiendo en el mirador de las Montañas del Fuego
    (junto al excursionista), el barco nuevo en cada muelle, la guagua en las paradas de Tenerife y
    dos bueyes delante de cada carreta de Tegueste. ¿Tamaños bien?
+7. **El Meridiano y el auditorio, más grandes** (Santa Cruz): solares mayores y algo más altos que
+   las casas de balcones. ¿Basta o los quieres aún mayores?
+8. **La silueta coral** (cuando una casa te tapa): ya no pinta la cabeza de tu personaje cuando se
+   ve entero; tapado, sale una sola figura.
 
 **Nuevo (2026-12-09, tarde):**
 
