@@ -3,7 +3,7 @@
 // y nubes). Cada isla elige sus estilos por zona (casas, árboles y flora) y sus colores. Lee el
 // estado de «partida» para abrir los pasos y quitar los objetos recogidos; no lo cambia.
 
-import { SUELTOS, type Suelto } from '../../arte/sueltos';
+import { SUELTOS, sitioBarco, type Suelto } from '../../arte/sueltos';
 import { AnimationMixer, Box3, BoxGeometry, ConeGeometry, CylinderGeometry, InstancedMesh, LoopRepeat, Matrix4, Mesh, PlaneGeometry, Quaternion, SphereGeometry, Vector3, type BufferGeometry, type Material, type Object3D } from 'three/webgpu';
 import { attribute } from 'three/tsl';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -469,8 +469,9 @@ export class Mundo implements Subsistema {
         if (cm.c === 'r') this.subirTapa(k, colocarKit('carreta', r, x, y, suelo, 1.3, 0));
         else {
           // La yunta: dos bueyes de Meshy lado a lado, mirando a +x, con la lanza de la carreta detrás.
-          for (const lado of [-0.26, 0.26]) sueltos.push({ animal: 'buey', x, z: y + lado, y: suelo, giro: 0, r });
-          this.subirTapa(k, suelo + 0.7);
+          // Adelantados, para que la grupa no se meta en la caja de la carreta (probador, 2026-12-09).
+          for (const lado of [-0.34, 0.34]) sueltos.push({ animal: 'buey', x: x + 0.4, z: y + lado, y: suelo, giro: 0, r });
+          this.subirTapa(k, suelo + 0.9);
         }
       } else if (cm.c === 'K') {
         // Las crestas de las dunas: un lomo redondo por casilla, de altura algo distinta, estirado
@@ -525,15 +526,10 @@ export class Mundo implements Subsistema {
     // Conos volcánicos dentro de las zonas (Q): cada grupo de casillas es un volcán a su medida,
     // para que las Montañas del Fuego tengan montañas que se ven desde el camino (probador,
     // 2026-11-10). Más alto cuanto más grande; la silueta del jugador sabe hasta dónde tapa.
-    // El barco de línea en cada grupo de `B` (junto al muelle), flotando y a lo largo del grupo.
+    // El barco de línea en cada grupo de `B`, flotando, paralelo al muelle y sin pisarlo (sitioBarco).
     for (const grupo of gruposDe(m, 'B')) {
-      const xs = grupo.map((k) => deClave(k)[0]);
-      const ys = grupo.map((k) => deClave(k)[1]);
-      const ancho = Math.max(...xs) - Math.min(...xs) + 1;
-      const fondo = Math.max(...ys) - Math.min(...ys) + 1;
-      const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
-      const cz = (Math.min(...ys) + Math.max(...ys)) / 2;
-      sueltos.push({ animal: 'barco', x: cx, z: cz, y: NIVEL_MAR - 0.12, giro: fondo > ancho ? Math.PI / 2 : 0, r: pseudo(grupo[0]) });
+      const b = sitioBarco(grupo.map(deClave), (x, y) => m.casillas.get(clave(x, y))?.c === 'P');
+      sueltos.push({ animal: 'barco', x: b.x, z: b.z, y: NIVEL_MAR - 0.12, giro: b.aLoLargoDeZ ? Math.PI / 2 : 0, r: pseudo(grupo[0]) });
     }
     // La guagua aparcada en cada grupo de `&` (junto a la parada), a lo largo del grupo, con el
     // morro hacia el este o hacia el sur.
@@ -545,7 +541,7 @@ export class Mundo implements Subsistema {
       const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
       const cz = (Math.min(...ys) + Math.max(...ys)) / 2;
       const suelo = alturaSuelo(m.casillas.get(grupo[0])!.h);
-      for (const k of grupo) this.subirTapa(k, suelo + 1.1);
+      for (const k of grupo) this.subirTapa(k, suelo + 1.35);
       sueltos.push({ animal: 'guagua', x: cx, z: cz, y: suelo, giro: fondo > ancho ? -Math.PI / 2 : 0, r: pseudo(grupo[0]) });
     }
     this.colocarSueltos(sueltos);
@@ -816,12 +812,7 @@ export class Mundo implements Subsistema {
           if (clip) raiz.traverse((o) => (o.frustumCulled = false));
           this.ctx.escena.add(raiz);
           this.modelos.push(raiz);
-          if (clip && def.quieto) {
-            // Parado en su primer fotograma: se coloca una vez y no hace falta moverlo cada fotograma.
-            const mezclador = new AnimationMixer(raiz);
-            mezclador.clipAction(clip).play();
-            mezclador.setTime(0);
-          } else if (clip) {
+          if (clip) {
             const mezclador = new AnimationMixer(raiz);
             const accion = mezclador.clipAction(clip).setLoop(LoopRepeat, Infinity);
             accion.timeScale = 0.85 + ((a.r >>> 3) % 7) * 0.05;
