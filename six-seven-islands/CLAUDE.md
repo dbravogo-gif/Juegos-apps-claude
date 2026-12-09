@@ -30,7 +30,8 @@ Vitest.
 - `python3 herramientas/miniaturas.py`: rehace las miniaturas del Equipo desde las imágenes de las
   criaturas (lo llama `herramientas/criaturas/juego.py`; una prueba exige la de cada especie).
 - `python3 herramientas/isla1.py src/data/isla1.ts`: regenera el mapa de Lanzarote desde sus
-  rectángulos y caminos. Igual `isla2.py` (Fuerteventura), `isla3.py` (Gran Canaria) e `isla4.py` (Tenerife).
+  rectángulos y caminos. Igual `isla2.py` (Fuerteventura), `isla3.py` (Gran Canaria), `isla4.py` (Tenerife) e
+  `isla5.py` (La Gomera).
 
 ## Reglas propias
 

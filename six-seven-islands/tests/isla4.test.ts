@@ -276,11 +276,13 @@ describe('Tenerife, fase 3: la guagua 111 al sur', () => {
     expect(a[0]!.dialogo.efecto?.guagua).not.toBe('buzanada');
     expect(a.some((e) => e.dialogo.efecto?.guagua === 'buzanada')).toBe(true);
     expect(GUION_ISLA4['conductor-buzanada']!.some((e) => e.dialogo.efecto?.guagua === 'abades')).toBe(true);
-    // A Los Cristianos, solo tras el pastor; el barco a La Gomera aún no zarpa.
+    // A Los Cristianos, solo tras el pastor; el barco a La Gomera, solo tras ver la puerta del Sello.
     const b = GUION_ISLA4['conductor-buzanada']!;
     expect(b[0]!.sin).toBe('vencido:pastor-buzanada');
     expect(b.some((e) => e.dialogo.efecto?.guagua === 'cristianos')).toBe(true);
-    expect(GUION_ISLA4['marinero-cristianos']!.some((e) => e.dialogo.efecto?.viaje !== undefined)).toBe(false);
+    const barco = GUION_ISLA4['marinero-cristianos']!;
+    expect(barco[0]!.sin).toBe('sello-visto');
+    expect(barco[0]!.dialogo.efecto?.viaje).toBeUndefined();
   });
 
   it('cada parada se pisa y te deja mirando a su conductor, para volver a hablarle', () => {
@@ -331,8 +333,8 @@ describe('Tenerife, fase 4: el Teide y la puerta del Sello', () => {
     expect(GUION_ISLA4['silueta-teide']![0]!.dialogo.efecto?.condicion).toBe('sello-visto');
     const lider = z.personajes.find((p) => p.id === 'lider-agua-teide')!;
     expect(vecinas(enIsla('canadas', lider.x, lider.y))).toContain(delante);
-    // Y el barco a La Gomera no zarpa: la isla 5 aún no existe.
-    expect(GUION_ISLA4['marinero-cristianos']!.some((e) => e.dialogo.efecto?.viaje !== undefined)).toBe(false);
+    // Y desde entonces zarpa el barco a La Gomera, y lleva a la isla 5.
+    expect(GUION_ISLA4['marinero-cristianos']!.some((e) => e.dialogo.efecto?.viaje === 5 && e.dialogo.efecto.condicion === 'isla4-completada')).toBe(true);
   });
 
   it('el Teide se ve enorme: su cumbre está mucho más alta que la caldera', () => {

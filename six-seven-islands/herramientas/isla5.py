@@ -1,0 +1,208 @@
+# Generador de la isla 5, La Gomera (2026-12-09; ISLA-5.md): dibuja cada zona con rectángulos y
+# caminos y escribe src/data/isla5.ts con el mapa, los personajes y a qué sala lleva cada puerta.
+# Fase 1: San Sebastián (la llegada en barco desde Los Cristianos), Hermigua y Agulo, y Garajonay.
+# Uso, desde six-seven-islands/: python3 herramientas/isla5.py src/data/isla5.ts
+import sys
+
+class Z:
+    def __init__(s, w, h, relleno='.'):
+        s.w, s.h = w, h; s.g = [[relleno]*w for _ in range(h)]; s.puertas = []
+    def r(s, x, y, w, h, c):
+        for j in range(y, y+h):
+            for i in range(x, x+w): s.g[j][i] = c
+    def p(s, x, y, c): s.g[y][x] = c
+    def borde(s, c='#'):
+        s.r(0,0,s.w,1,c); s.r(0,s.h-1,s.w,1,c); s.r(0,0,1,s.h,c); s.r(s.w-1,0,1,s.h,c)
+    def camino(s, pts, c=',', ancho=1):
+        for (x0,y0),(x1,y1) in zip(pts, pts[1:]):
+            if x0==x1:
+                for y in range(min(y0,y1), max(y0,y1)+1):
+                    for k in range(ancho): s.g[y][x0+k] = c
+            else:
+                for x in range(min(x0,x1), max(x0,x1)+1):
+                    for k in range(ancho): s.g[y0+k][x] = c
+    def edificio(s, x, y, w, h, letra, puerta_x, sala):
+        s.r(x, y, w, h, letra); s.p(puerta_x, y+h, 'd'); s.puertas.append((puerta_x, y+h, sala))
+    def filas(s): return [''.join(f) for f in s.g]
+
+def alturas(z, f):
+    """Una fila de dígitos por fila del mapa: f(x, y, letra) da la altura de cada casilla."""
+    return [''.join(str(f(x, y, z.g[y][x])) for x in range(z.w)) for y in range(z.h)]
+
+zonas = {}
+
+# 1. San Sebastián (30 × 24): donde atraca el barco de Los Cristianos, al este, como el de verdad. El
+# puerto y el paseo junto al mar, la playa al sur del muelle, casas bajas, la iglesia y el parque de
+# la torre del Conde, entre palmeras. La carretera del norte (x 6..8) sube a Hermigua. Sin hierba.
+z = Z(30, 24, ':'); z.borde('#')
+z.r(6, 0, 3, 1, ',')                                            # la carretera de Hermigua, al norte
+z.r(24, 0, 6, 24, '~')                                          # el mar, al este
+z.camino([(6,0),(6,22)], ancho=3)                               # la carretera, de norte a sur
+z.camino([(2,6),(23,6)], ancho=2)                               # la calle Real
+z.camino([(2,13),(21,13)])                                      # la calle de la iglesia
+z.camino([(2,19),(21,19)])                                      # la calle de abajo
+z.camino([(22,2),(22,12)], ancho=2)                             # el paseo del mar
+z.r(24, 9, 2, 1, 'P'); z.r(26, 8, 2, 2, 'B')                    # el muelle y el barco de Los Cristianos
+z.r(19, 14, 5, 9, 'a')                                          # la playa de San Sebastián
+z.edificio(10, 2, 4, 3, 'R', 11, 'refugio-sansebastian')
+z.edificio(15, 2, 4, 3, 'S', 16, 'tienda-sansebastian')
+z.edificio(10, 9, 4, 3, 'C', 11, 'casa-sansebastian-1')
+z.edificio(15, 9, 4, 3, 'C', 16, 'casa-sansebastian-2')
+z.r(2, 9, 3, 3, 'M')                                            # la iglesia de la Asunción (sin puerta)
+z.edificio(1, 15, 4, 3, 'C', 2, 'casa-colon')                   # la casa donde paraban los barcos de Indias
+z.r(10, 15, 8, 3, '.')                                          # el parque de la torre del Conde
+for x, y in ((10, 15), (17, 15), (10, 17), (17, 17), (12, 21), (16, 21), (20, 2), (20, 4)): z.p(x, y, 'T')
+z.p(13, 16, 'f')                                                # la torre del Conde
+alt = alturas(z, lambda x, y, c: 0 if c in '~aPB' else 1)
+zonas['sansebastian'] = dict(nombre='San Sebastián', origen=(0, 0), z=z, alturas=alt, casas='balcones', arboles='palmera',
+                             suelo="{ ':': '#CFC6B4', ',': '#AFA697' }")
+
+# 2. Hermigua y Agulo (34 × 26): la carretera del norte sube por el valle de Hermigua, de plataneras,
+# hasta el mar; los roques de San Pedro salen del agua. Agulo, arriba a la izquierda, sobre el
+# acantilado: casas apiñadas, refugio y tienda. Por Agulo se sube al monte de Garajonay (al oeste).
+z = Z(34, 26, ':'); z.borde('#')
+z.r(0, 0, 34, 3, '~')                                           # el mar, al norte
+z.r(18, 3, 10, 1, 'a')                                          # la playa de Hermigua
+for x, y in ((21, 1), (24, 0)): z.p(x, y, 'I')                  # los roques de San Pedro
+z.camino([(30,25),(30,12)], ancho=3)                            # la carretera de San Sebastián
+z.camino([(8,12),(32,12)], ancho=2)                             # la calle de Hermigua
+z.camino([(8,7),(8,13)], ancho=2)                               # la subida a Agulo
+z.camino([(0,7),(16,7)], ancho=2)                               # la calle de Agulo, que sale al monte
+z.camino([(24,4),(24,11)])                                      # la bajada a la playa
+z.edificio(2, 3, 4, 3, 'R', 3, 'refugio-agulo')
+z.edificio(11, 3, 4, 3, 'S', 12, 'tienda-agulo')
+z.edificio(11, 9, 4, 3, 'C', 12, 'casa-agulo')
+z.edificio(18, 8, 4, 3, 'C', 19, 'casa-hermigua-1')
+z.edificio(26, 8, 3, 3, 'C', 27, 'casa-hermigua-2')
+# La finca de plataneras: filas de plataneras con hierba alta entre ellas.
+for y in range(15, 23): z.r(12, y, 16, 1, 'b' if y % 2 else '"')
+# Los bancales de la ladera oeste, con sus muros y la hierba alta.
+z.r(1, 15, 9, 8, '"')
+for y in (17, 20): z.r(1, y, 9, 1, '='); z.p(3 if y == 17 else 7, y, '"')
+for x, y in ((6, 4), (8, 4), (31, 5), (20, 13), (14, 23), (25, 23), (2, 24)): z.p(x, y, 'T')
+def h_hermigua(x, y, c):
+    if c == '~' or c == 'I' or y <= 3: return 0
+    return 2 if x <= 16 and y <= 8 else 1
+alt = alturas(z, h_hermigua)
+zonas['hermigua'] = dict(nombre='Hermigua y Agulo', origen=(-24, -26), z=z, alturas=alt, casas='rural', arboles='palmera', flora='humeda')
+
+# 3. Garajonay (36 × 30): el monte de laurisilva, con niebla cerrada. Un laberinto de veredas entre
+# laureles, con hierba alta: no se cruza sin pisarla. En cada cruce, alguien silba hacia dónde seguir
+# (lo enseña sin riesgo, para el gimnasio de Mental). Los ramales equivocados acaban en objetos. Al
+# final, el Alto de Garajonay, donde te espera tu segundo amigo (HISTORIA.md).
+z = Z(36, 30, 'T'); z.borde('#')
+z.camino([(28,4),(35,4)], c='"', ancho=2)                       # la entrada, desde Agulo
+z.camino([(28,1),(28,13)], c='"', ancho=2)                      # cruce 1: al norte, ramal sin salida
+z.camino([(18,12),(29,12)], c='"', ancho=2)
+z.camino([(18,6),(18,25)], c='"', ancho=2)                      # cruce 2: al norte, ramal sin salida
+z.camino([(18,24),(31,24)], c='"', ancho=2)                     # cruce 3: al este, ramal sin salida
+z.camino([(6,24),(19,24)], c='"', ancho=2)
+z.camino([(6,8),(6,25)], c='"', ancho=2)                        # la subida al Alto
+z.r(2, 2, 9, 6, ':')                                            # el Alto de Garajonay, despejado
+z.p(4, 3, 'g')                                                  # la piedra del mirador
+for x, y in ((2, 2), (10, 2), (2, 7)): z.p(x, y, 'T')
+alt = alturas(z, lambda x, y, c: 4 if x <= 10 and y <= 7 else 3)
+zonas['garajonay'] = dict(nombre='Garajonay', origen=(-60, -23), z=z, alturas=alt, hierba=True, arboles='laurel',
+                          flora='laurisilva', clima='niebla')
+
+# Toda la isla, desplazada para que no haya coordenadas negativas. Las fases siguientes crecen al
+# sur y al oeste (Agando, Chipude, Valle Gran Rey).
+DESPLAZAMIENTO = 82
+DESPLAZAMIENTO_Y = 34
+for v in zonas.values(): v['origen'] = (v['origen'][0] + DESPLAZAMIENTO, v['origen'][1] + DESPLAZAMIENTO_Y)
+
+# La costa de La Gomera, solo el trozo construido: el mar de San Sebastián y el del norte de
+# Hermigua quedan fuera. Garajonay, en el centro de la isla, con tierra alrededor: al norte, la costa
+# sube en diagonal hacia Vallehermoso; al oeste y al sur, el resto de la isla (fases 2 y 3). Con la
+# costa pegada al Alto, parecía un monte junto al mar.
+SILUETA = [(-80.5,-33.5),(-45.5,-33.5),(-24.5,-23.5),(9.5,-23.5),(23.5,-9.5),(23.5,23.5),(-80.5,23.5)]
+SILUETA = [(x + DESPLAZAMIENTO, y + DESPLAZAMIENTO_Y) for x, y in SILUETA]
+
+PERSONAJES = {
+ 'sansebastian': [
+   "{ id: 'marinero-sansebastian', x: 23, y: 8, mira: 'e', frase: 'Este barco va y viene de Los Cristianos.' }",
+   "{ id: 'guia-sansebastian', x: 9, y: 4, mira: 's', frase: 'Para ir a Hermigua, coge la carretera del norte. Arriba, en el monte, siempre hay niebla.' }",
+   "{ id: 'pescador-sansebastian', x: 23, y: 11, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'Desde este muelle se ve el Teide, enfrente. ¿Vienes de allí? ¡A ver qué has aprendido!' }",
+   "{ id: 'paseante-torre', x: 14, y: 14, mira: 's', entrenador: { vision: 2, obligatorio: false }, frase: 'Paseo cada tarde alrededor de la torre del Conde. Hoy, con combate incluido.' }",
+   "{ id: 'vecina-sansebastian', x: 4, y: 12, mira: 's', frase: 'En La Gomera la gente se habla silbando de un barranco a otro. Se oye a kilómetros.' }",
+   "{ id: 'nino-sansebastian', x: 21, y: 16, mira: 'o', frase: '¡En la playa a veces salen criaturas del agua! Yo nunca he cogido ninguna.' }",
+ ],
+ 'hermigua': [
+   "{ id: 'platanero-hermigua', x: 13, y: 16, mira: 'e', entrenador: { vision: 3, obligatorio: false }, frase: 'Entre las plataneras se esconden criaturas que no salen en Tenerife. ¡Y yo me escondo con ellas!' }",
+   "{ id: 'senderista-hermigua', x: 29, y: 18, mira: 'e', entrenador: { vision: 2, obligatorio: false }, frase: 'Subo andando desde San Sebastián. Me sobran fuerzas para un combate.' }",
+   "{ id: 'pescadora-hermigua', x: 22, y: 4, mira: 's', entrenador: { vision: 2, obligatorio: false }, frase: 'Desde esta playa se ven los roques de San Pedro. Dicen que son dos hermanos que se quedaron de piedra.' }",
+   # El silbador de Agulo guarda la subida al monte: enseña lo que es el silbo.
+   "{ id: 'silbador-agulo', x: 2, y: 8, mira: 'e', entrenador: { vision: 3, obligatorio: false }, frase: '¡Fiu, fiuuu! Así te he oído venir desde abajo. Si quieres subir al monte, aprende a escuchar.' }",
+   "{ id: 'vecina-hermigua', x: 21, y: 13, mira: 's', frase: 'Todo el valle es de plátanos. Bajan en camiones hasta el muelle y de allí, en barco, a todas partes.' }",
+   "{ id: 'vecino-agulo', x: 9, y: 6, mira: 's', frase: 'Agulo está colgado del acantilado. Desde aquí arriba, los días claros, se ve el Teide flotando sobre las nubes.' }",
+ ],
+ 'garajonay': [
+   "{ id: 'silbador-garajonay-1', x: 29, y: 5, mira: 'o', frase: '¡Fiu-fiuuu, fiu! El silbo dice: «al sur, no al norte». Por el norte solo hay laureles.' }",
+   "{ id: 'silbador-garajonay-2', x: 19, y: 13, mira: 'o', frase: '¡Fiuuu, fi-fiu! El silbo dice: «baja hacia el sur». Por arriba la vereda se acaba.' }",
+   "{ id: 'silbador-garajonay-3', x: 18, y: 25, mira: 'n', frase: '¡Fi-fiuuu! El silbo dice: «al oeste, y luego arriba». Alguien silba desde el Alto: te está buscando.' }",
+   "{ id: 'buscador-garajonay', x: 23, y: 12, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'Busco las criaturas que solo salen con niebla. ¡Contigo ya he encontrado una!' }",
+   "{ id: 'excursionista-garajonay', x: 12, y: 24, mira: 'e', entrenador: { vision: 3, obligatorio: false }, frase: 'Llevo una hora dando vueltas. ¿Tú sabes salir de aquí? Primero, un combate.' }",
+   # El guarda del monte, en la subida al Alto: ocupa media vereda y ve la otra mitad; no se esquiva.
+   "{ id: 'guarda-garajonay', x: 6, y: 13, mira: 'e', entrenador: { vision: 1, obligatorio: false }, frase: 'Soy el guarda del parque. Al Alto solo sube quien respeta el monte. Demuéstramelo.' }",
+   # Tu segundo amigo, en el Alto: se ha perdido en la niebla y os encontráis silbando (HISTORIA.md).
+   "{ id: 'amigo2-garajonay', x: 6, y: 5, mira: 's', uniforme: 'amigo2' }",
+ ],
+}
+OBJETOS = {'sansebastian': ["{ id: 'pocion-playa-gomera', x: 23, y: 21, objeto: 'pocion' }"],
+           'hermigua': ["{ id: 'superpocion-platanera-gomera', x: 27, y: 22, objeto: 'superpocion' }", "{ id: 'cubo-bancal', x: 1, y: 22, objeto: 'cubo-blanco' }"],
+           'garajonay': ["{ id: 'superpocion-garajonay-1', x: 28, y: 1, objeto: 'superpocion' }",
+                         "{ id: 'cubo-garajonay', x: 18, y: 6, objeto: 'cubo-blanco' }",
+                         "{ id: 'superpocion-garajonay-2', x: 31, y: 25, objeto: 'superpocion' }"]}
+LETREROS = {'sansebastian': {'13,16': 'La torre del Conde, de piedra roja, entre palmeras.\nLa levantaron hace más de quinientos años para defender el puerto.'},
+            'garajonay': {'4,3': 'El Alto de Garajonay, el punto más alto de La Gomera.\nCon niebla no se ve nada; sin ella, se ven Tenerife y el Teide, y al oeste La Palma y El Hierro.'}}
+
+def bloque(lista, nombre):
+    if not lista: return ''
+    if len(lista)==1: return f"      {nombre}: [{lista[0]}],\n"
+    return f"      {nombre}: [\n" + ''.join(f"        {e},\n" for e in lista) + "      ],\n"
+
+partes=[]; puertas={}
+for zid, v in zonas.items():
+    z=v['z']; ox,oy=v['origen']
+    t=f"    {{\n      id: '{zid}',\n      nombre: '{v['nombre']}',\n      origen: {{ x: {ox}, y: {oy} }},\n      hierbaObligatoria: {'true' if v.get('hierba') else 'false'},\n"
+    if v.get('casas'): t+=f"      casas: '{v['casas']}',\n"
+    if v.get('flora'): t+=f"      flora: '{v['flora']}',\n"
+    if v.get('clima'): t+=f"      clima: '{v['clima']}',\n"
+    if v.get('suelo'): t+=f"      // {v.get('nota_suelo', 'La ciudad, adoquinada.')}\n      suelo: {v['suelo']},\n"
+    if zid in LETREROS:
+        t+="      letreros: {\n"+''.join(f"        '{k}': '{txt.replace(chr(10), chr(92)+'n')}',\n" for k, txt in LETREROS[zid].items())+"      },\n"
+    t+=bloque(PERSONAJES.get(zid,[]),'personajes') if PERSONAJES.get(zid) else "      personajes: [],\n"
+    t+=bloque(OBJETOS.get(zid,[]),'objetos')
+    if v.get('arboles'): t+=f"      arboles: '{v['arboles']}',\n"
+    if v.get('vid'): t+=f"      vid: '{v['vid']}',\n"
+    if v.get('guirnaldas'): t+="      guirnaldas: ["+", ".join(f"[{', '.join(map(str, g))}]" for g in v['guirnaldas'])+"],\n"
+    if v.get('alturas'): t+="      alturas: [\n"+''.join(f"        '{f}',\n" for f in v['alturas'])+"      ],\n"
+    else: t+=f"      altura: {v['altura']},\n"
+    t+="      mapa: [\n"+''.join(f"        '{f}',\n" for f in z.filas())+"      ],\n    },\n"
+    partes.append(t)
+    if z.puertas: puertas[zid]={f"{x},{y}": sala for (x,y,sala) in z.puertas}
+
+def pu(d):
+    s="{\n"
+    for zid, m in d.items():
+        s+=f"  {zid}: {{ "+", ".join(f"'{k}': '{v}'" for k,v in m.items())+" },\n"
+    return s+"}"
+
+ts=("// Isla 5, inspirada en La Gomera (2026-12-09): el mapa por casillas (ISLA-5.md). Lo genera\n"
+"// herramientas/isla5.py; las pruebas lo vigilan. Fase 1: San Sebastián, Hermigua y Agulo, y Garajonay.\n"
+"// Una letra por casilla, con la leyenda de src/core/mundo.ts. Las coordenadas de personajes y\n"
+"// objetos son de su zona: x hacia el este, y hacia el sur. Los interiores van aparte.\n"
+"import type { DefIsla } from '../core/mundo';\n\n"
+"export const ISLA_5: DefIsla = {\n  id: 'gomera',\n  inicio: { zona: 'sansebastian', x: 24, y: 9 },\n"
+"  // El gimnasio de Mental, en Chipude, llegará en la fase 2 (gimnasio: 'mental').\n"
+"  // La isla verde de los barrancos: cumbres pardas y la hierba alta, verde oscuro, de laurisilva.\n"
+"  colores: {\n    cumbre: '#7E7A5C',\n    ladoCumbre: '#5E5A44',\n    matas: '#46723A',\n  },\n"
+"  bosque: 'pino',\n"
+"  // La costa de La Gomera, solo lo construido (herramientas/isla5.py).\n"
+"  silueta: [\n"+''.join(f"    [{x}, {y}],\n" for x, y in SILUETA)+"  ],\n"
+"  zonas: [\n"+''.join(partes)+"  ],\n};\n\n"
+"/** A qué sala lleva cada puerta, por zona y casilla de la puerta (en coordenadas de la zona). */\n"
+"export const PUERTAS_ISLA5: Readonly<Record<string, Readonly<Record<string, string>>>> = "+pu(puertas)+";\n")
+open(sys.argv[1],'w').write(ts)
+for k,v in zonas.items():
+    print(k, v['origen'], v['z'].w, 'x', v['z'].h); print('\n'.join(f'{i:2} '+f for i,f in enumerate(v['z'].filas()))); print()

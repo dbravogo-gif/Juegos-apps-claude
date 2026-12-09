@@ -1,4 +1,4 @@
-# Isla 5: La Gomera (propuesta de Claude; fase 1 en marcha)
+# Isla 5: La Gomera (propuesta de Claude; fase 1 hecha)
 
 2026-12-09. Ya estaba decidido:
 - el gimnasio, de **Mental**, en Chipude, junto a La Fortaleza, con el líder a nivel 44-45
@@ -92,5 +92,16 @@ como se hizo en Tenerife.
 
 ## Estado
 
-Propuesta del 2026-12-09, pendiente de que el autor la apruebe (`TAREAS-AUTOR.md`). Se empieza por
-la fase 1, que vale con casi cualquier recorrido.
+Propuesta del 2026-12-09, pendiente de que el autor la apruebe (`TAREAS-AUTOR.md`).
+
+**Fase 1, hecha (2026-12-09):** `herramientas/isla5.py` → `src/data/isla5.ts`, con sus datos
+(`*-isla5.ts`) y `tests/isla5.test.ts`.
+- El barco de Los Cristianos zarpa tras ver la puerta del Sello (`isla4-completada`) y deja en el
+  muelle de San Sebastián; el de San Sebastián vuelve a Tenerife.
+- San Sebastián: la torre del Conde es una escultura del kit con su letrero, hasta que haya modelo.
+- Hermigua y Agulo: plataneras con hierba alta entre filas, bancales y los roques de San Pedro. El
+  silbador de Agulo guarda la subida al monte.
+- Garajonay: laberinto de laurisilva con niebla y hierba obligatoria; un silbador en cada cruce
+  dice hacia dónde seguir (la mecánica A del gimnasio, sin riesgo). Los ramales sin salida acaban en
+  objetos. En el Alto, tu segundo amigo: escena del silbo y de la duda (`silbo-garajonay`).
+- Salvajes del 38 al 41 y entrenadores del 39 al 42, con criaturas que ya existen.

@@ -148,8 +148,12 @@ export type Condicion =
   | 'guagua-sur'
   /** Has llegado a la puerta del Sello, en Las Cañadas, y has visto a la silueta (Tenerife). */
   | 'sello-visto'
-  /** Aún no se cumple: llegará con el barco de Los Cristianos a La Gomera (isla 5). */
+  /** Has cogido el barco de Los Cristianos a La Gomera (isla 5). */
   | 'isla4-completada'
+  /** Te has encontrado con tu segundo amigo en el Alto de Garajonay, siguiendo los silbidos (La Gomera). */
+  | 'silbo-garajonay'
+  /** Aún no se cumple: llegará con el resto de La Gomera (fases 2 y 3, ISLA-5.md). */
+  | 'isla5-completada'
   /** Has dicho que sí a luchar ya con un entrenador que lo pregunta (el terrero de Agaete). */
   | `listo:${string}`;
 export const TODAS_LAS_CONDICIONES: ReadonlySet<Condicion> = new Set(['inicial-elegida', 'anciano', 'gimnasio-vencido', 'mensaje-rival', 'soldados-fuego']);
