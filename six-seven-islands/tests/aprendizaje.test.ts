@@ -4,7 +4,7 @@
 // las iniciales está en ataques.test.ts. La línea que se transforma queda fuera: la define el autor.
 import { describe, expect, it } from 'vitest';
 import type { Especie } from '../src/core/modelo';
-import { ESCALON_ATAQUE } from '../src/data/ataques';
+import { ATAQUES_EXCLUSIVOS, ESCALON_ATAQUE } from '../src/data/ataques';
 import { ESPECIES_CRIATURAS } from '../src/data/criaturas';
 import { DATOS_COMBATE_PRUEBA as DATOS } from '../src/data/combate-prueba';
 
@@ -132,6 +132,14 @@ describe('qué aprende cada criatura', () => {
       expect(mejorA(final, 18), `${final.id} al 18`).toBeGreaterThanOrEqual(orden.indexOf('II'));
       expect(mejorA(final, 28), `${final.id} al 28`).toBeGreaterThanOrEqual(orden.indexOf('IV'));
       expect(mejorA(final, 47), `${final.id} al 47`).toBe(orden.indexOf('V'));
+    }
+  });
+
+  it('los exclusivos de una inicial los aprende su línea, toda ella, y nadie más', () => {
+    for (const [id, dueña] of Object.entries(ATAQUES_EXCLUSIVOS)) {
+      const quien = especies.filter((e) => e.aprende.some((a) => a.movimiento === id)).map((e) => e.id);
+      expect(quien.length, id).toBeGreaterThan(0);
+      for (const e of quien) expect(e, `${id} lo aprende ${e}`).toMatch(new RegExp(`^inicial-${dueña}(-|$)`));
     }
   });
 

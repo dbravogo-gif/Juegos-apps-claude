@@ -1,6 +1,6 @@
 # Estado de Six-seven islands
 
-Actualizado: 2026-12-08. Solo el presente; el historial está en git. Máximo 40 líneas.
+Actualizado: 2026-12-09. Solo el presente; el historial está en git. Máximo 40 líneas.
 
 ## Fase actual
 
@@ -8,22 +8,24 @@ Actualizado: 2026-12-08. Solo el presente; el historial está en git. Máximo 40
 al Teide con la puerta del Sello. El informe del probador, arreglado entero (2026-12-04).
 
 Gran Canaria (`ISLA-3.md`), hecha entera. Revisión con las skills (`REVISION.md`) y el simulador
-(`npm run equilibrio`). Decisiones del autor en `RESUMEN-ISLAS.md`. 61 criaturas, de Meshy. Fondos:
+(`npm run equilibrio`). Decisiones del autor en `RESUMEN-ISLAS.md`. 66 criaturas, de Meshy. Fondos:
 12 de combate (`encaje.ts`) y 17 de evolución. Sonidos por rango (`core/rango.ts`). La línea que se
 transforma (`data/transformables.ts`). Ataques (`PLAN-ATAQUES.md`): cólera, ceguera, rebote, recarga
 y climas; los 151, con pantalla para olvidar uno y qué aprende cada criatura desde su referencia;
 corregido tras el probador. La agarrada del terrero, sombra suave en combate, el gimnasio de Aire
 rehecho (D5), la escena de la inicial (D8) y los discos de técnicas del Meridiano (D4; 2026-12-07).
-Edificios de Meshy (`EDIFICIOS.md`): tres emblemáticos de Tenerife, tiendas, refugio y cuatro
-gimnasios. Sexta inicial, el ornitorrinco, con su pueblo y el círculo de seis (2026-12-08).
+Edificios de Meshy (`EDIFICIOS.md`): tres emblemáticos de Tenerife, tiendas, refugio y los cinco
+gimnasios. Sexta inicial, el ornitorrinco, con su pueblo y el círculo de seis (2026-12-08). Iniciales
+compensadas por sus tipos y la de Roca con ataques de desgaste (2026-12-09, `PLAN-SEXTA-INICIAL.md`).
 
 ## Siguiente
 
-1. Compensar las iniciales por sus tipos (`PLAN-SEXTA-INICIAL.md`, paso 4). Después, los
-   interiores de los gimnasios (autor: lo que queda por hacer bien), la pelea opcional que da la
-   línea que se transforma (aeropuerto del sur de Tenerife) y la revisión de ataques.
+1. Los interiores de los gimnasios (autor: lo que queda por hacer bien), la pelea opcional que da
+   la línea que se transforma (aeropuerto del sur de Tenerife) y la revisión de ataques (el
+   ornitorrinco, físico, aprende ataques mágicos de Oscuridad y su V es mágico).
 2. Criaturas: reglas en `CRIATURAS.md`, plan de las 203 en `PLAN-CRIATURAS.md`, al juego con
-   `herramientas/criaturas/juego.py`. Las Eléctricas, cuando el autor las haga en Meshy.
+   `herramientas/criaturas/juego.py` (criaturas.ts, ataques.ts y el aprendizaje de las iniciales son
+   generados: una prueba lo exige). El autor seguirá con los personajes (líderes, enfermera…).
 3. Música grabada lista: falta que el autor suba las pistas (`src/assets/musica/LEEME.md`).
 
 ## Pendiente del autor
@@ -35,3 +37,4 @@ Todo en `TAREAS-AUTOR.md`, con enlace fijo en cada mensaje.
 - Solo ordenador desde 2026-11-08: falta medir los FPS en los PC del autor y sus amigos.
 - En la caldera del Fuego, `mundo` gasta más llamadas de dibujo de su reparto (`ARCHITECTURE.md`).
 - Las estatuas del museo y los personajes de KayKit son provisionales.
+- La vitrina de la ficha: textura a 2K solo en las 31 criaturas de antes del 2026-11-25 (`detalle.py`).

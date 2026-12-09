@@ -85,7 +85,7 @@ def etiqueta(a):
     return ('sube:' if e['cambio'] > 0 else 'baja:') + e['estadistica']
 
 
-ESTADOS = [a for a in AT.A if a['escalon'] in ('estado', 'clima')]
+ESTADOS = [a for a in AT.A if a['escalon'] in ('estado', 'clima') and not a['exclusiva']]
 ETIQUETA = {a['id']: etiqueta(a) for a in ESTADOS}
 # Si no hay uno nuestro que haga justo eso, el más parecido.
 PARECIDO = {'baja:magia': 'baja:fuerza', 'baja:resMagica': 'baja:escudo', 'baja:celeridad': 'baja:celeridad',
@@ -94,7 +94,7 @@ PARECIDO = {'baja:magia': 'baja:fuerza', 'baja:resMagica': 'baja:escudo', 'baja:
 
 def de_danio(tipo, esc, cat):
     """Los nuestros de ese tipo y escalón (sin las MT), con los de su categoría primero."""
-    c = [a for a in AT.A if a['tipo'] == tipo and a['escalon'] == esc and not a['mt'] and a['categoria'] != 'estado']
+    c = [a for a in AT.A if a['tipo'] == tipo and a['escalon'] == esc and not a['mt'] and not a['exclusiva'] and a['categoria'] != 'estado']
     return sorted(c, key=lambda a: a['categoria'] != cat)
 
 
@@ -431,17 +431,25 @@ INICIALES_HOY = {
     'infernal': ['topetazo', 'barrito', 'soplo-de-brasas', 'trompazo-de-hierro'],
     'tierra': ['topetazo', 'mirada-fija', 'arenazo', 'pisoton'],
     'roca': ['topetazo', 'caparazon', 'rodada-de-piedra', 'pisoton'],
+    'electrico': ['topetazo', 'mirada-fija', 'calambrazo', 'trastada'],  # el ornitorrinco (2026-12-08)
 }
 # Su carácter (combate-prueba.ts, FORMAS_INICIALES) y el tipo de sus ataques de otro tipo: el
 # segundo tipo de sus formas, o uno que les pega (la de Agua, mordiscos; la de fuego, su Acero).
-CATEGORIA_INICIAL = {'agua': 'fisico', 'planta': 'magico', 'infernal': 'magico', 'tierra': 'magico', 'roca': 'fisico'}
-COBERTURA_INICIAL = {'agua': 'oscuridad', 'planta': 'mental', 'infernal': 'acero', 'tierra': 'espectral', 'roca': 'veneno'}
+CATEGORIA_INICIAL = {'agua': 'fisico', 'planta': 'magico', 'infernal': 'magico', 'tierra': 'magico', 'roca': 'fisico', 'electrico': 'fisico'}
+COBERTURA_INICIAL = {'agua': 'oscuridad', 'planta': 'mental', 'infernal': 'acero', 'tierra': 'espectral', 'roca': 'veneno', 'electrico': 'oscuridad'}
 EVOLUCION_INICIAL = [16, 34]
 LINEAS_PLATINO = [['Turtwig', 'Grotle', 'Torterra'], ['Chimchar', 'Monferno', 'Infernape'], ['Piplup', 'Prinplup', 'Empoleon']]
 DESDE_INICIAL = 14  # lo de antes, ya está
 # Los de su tipo, escalón a escalón (probador, 2026-12-04: con la curva de Platino, la de Agua y la de
 # fuego no aprendían nada de su tipo del 18 al 41). Sustituyen a los «propio» de la curva media.
 ESCALERA_INICIAL = [(18, 'II'), (25, 'III'), (34, 'IV'), (47, 'V')]
+# Los suyos, a mano y antes que la curva (no se recortan): los exclusivos (ataques.py) y, al
+# ornitorrinco, el disco Latigazo eléctrico, el único eléctrico físico del IV (sin él, su IV a los 28
+# sería mágico, y es físico).
+FIRMA_INICIAL = {
+    'roca': [(21, 'escudo-de-plomo'), (24, 'caja-radiactiva'), (32, 'lixiviacion')],
+    'electrico': [(22, 'espolon-voltaico'), (28, 'latigazo-electrico')],
+}
 # Cuántos niveles se puede retrasar un peldaño para subir de escalón.
 RETRASO_MAX = 6
 
@@ -486,7 +494,7 @@ def peldano(L, tipo, cat, nivel, esc):
     """Un ataque de su tipo y de su categoría de ese escalón; si ya lo sabe, del siguiente (no el V),
     cuando su nivel lo permita sin retrasarlo más de RETRASO_MAX. Si no hay de su categoría, el de la
     otra, solo si aún no sabe uno suyo de ese escalón o más (el V, siempre)."""
-    propios = [a for a in AT.A if a['tipo'] == tipo and not a['mt'] and a['categoria'] != 'estado']
+    propios = [a for a in AT.A if a['tipo'] == tipo and not a['mt'] and not a['exclusiva'] and a['categoria'] != 'estado']
     sabe = L.usados()
     i = ORDEN.index(esc)
     for e in ORDEN[i:i + 1] + [x for x in ORDEN[i + 1:i + 2] if x != 'V']:
@@ -509,6 +517,9 @@ def iniciales():
     for tipo, hoy in INICIALES_HOY.items():
         L = Linea([tipo], [[tipo, COBERTURA_INICIAL[tipo]]], [CATEGORIA_INICIAL[tipo]], [True])
         L.listas[0] = [[1, m] for m in hoy]  # lo de hoy (sus niveles reales están en combate-prueba.ts)
+        firma = FIRMA_INICIAL.get(tipo, [])
+        for nivel, m in firma:
+            L.poner(0, nivel, m)
         for nivel, clase, x in curva:
             if nivel < DESDE_INICIAL or clase == 'propio':
                 continue
@@ -520,7 +531,9 @@ def iniciales():
             peldano(L, tipo, CATEGORIA_INICIAL[tipo], nivel, esc)
         # Que no pasen de 14 en total: sobran antes los de estado del final.
         while len(L.usados()) > MAX_POR_LINEA:
-            sobra = next((x for x in reversed(L.listas[0]) if MOV[x[1]]['categoria'] == 'estado'), None) or L.listas[0][-1]
+            suyos = {m for _, m in firma}
+            sobra = (next((x for x in reversed(L.listas[0]) if MOV[x[1]]['categoria'] == 'estado' and x[1] not in suyos), None)
+                     or next(x for x in reversed(L.listas[0]) if x[1] not in suyos))
             L.listas[0].remove(sobra)
         salida[tipo] = sorted(x for x in L.listas[0] if x[1] not in hoy)
     return salida

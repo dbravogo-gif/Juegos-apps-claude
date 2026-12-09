@@ -17,6 +17,15 @@ export function eficacia(def: DefTablaTipos, tipoAtaque: string, tiposDefensor: 
   return tiposDefensor.reduce((acc, t) => acc * multiplicadorTipo(def, tipoAtaque, t), 1);
 }
 
+/**
+ * Lo que recibe de media una criatura de estos tipos de un ataque de un tipo cualquiera (1 = neutro):
+ * la media de su eficacia contra cada tipo de la tabla. Mide lo expuesta que la dejan sus tipos (un ×4
+ * pesa como cuatro neutros; una inmunidad, como ninguno).
+ */
+export function recibidoMedio(def: DefTablaTipos, tiposDefensor: readonly string[]): number {
+  return def.tipos.reduce((acc, t) => acc + eficacia(def, t.id, tiposDefensor), 0) / def.tipos.length;
+}
+
 /** Los tipos atacantes agrupados por lo que le hacen a una criatura: para la ayuda del combate. */
 export interface GruposEficacia {
   /** ×2 o ×4. */

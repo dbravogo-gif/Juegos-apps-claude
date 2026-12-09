@@ -6,6 +6,12 @@
 # la sesión): confianza alta, pero por comprobar con una fuente. Se usan los valores actuales (de la
 # 7.ª generación en adelante; p. ej., Swellow con At. Esp. 75).
 BASE = {
+    # Gran Canaria, las Eléctricas (2026-12-09).
+    'Electrike': (40, 45, 40, 65, 40, 65),
+    'Manectric': (70, 75, 60, 105, 60, 105),
+    'Joltik': (50, 47, 50, 57, 50, 65),
+    'Galvantula': (70, 77, 60, 97, 60, 108),
+    'Plusle': (60, 50, 40, 85, 75, 95),
     'Zigzagoon': (38, 30, 41, 30, 41, 60),
     'Linoone': (78, 70, 61, 50, 61, 100),
     'Taillow': (40, 55, 30, 30, 30, 85),

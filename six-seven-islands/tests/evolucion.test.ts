@@ -4,12 +4,14 @@ import { describe, expect, it } from 'vitest';
 import { crearCriatura } from '../src/core/criatura';
 import { evolucionesTrasCombate, formaAlNivel } from '../src/core/progreso';
 import { crearRng } from '../src/core/rng';
+import { recibidoMedio } from '../src/core/tipos';
 import { DATOS_COMBATE_PRUEBA as DATOS, MODELO_DE, NIVELES_EVOLUCION_INICIAL } from '../src/data/combate-prueba';
 import { ENCUENTROS_ISLA1 } from '../src/data/encuentros-isla1';
 import { ENCUENTROS_ISLA2 } from '../src/data/encuentros-isla2';
 import { ENTRENADORES_ISLA1 } from '../src/data/entrenadores-isla1';
 import { ENTRENADORES_ISLA2 } from '../src/data/entrenadores-isla2';
 import { ESPECIE_RAMA, RAMA_SIN_EVOLUCIONAR, type TipoInicial } from '../src/data/pueblos';
+import { TABLA_TIPOS } from '../src/data/tipos';
 
 const MODELOS = Object.keys(import.meta.glob('../public/modelos/**/*.glb')).map((r) => r.replace('../public/modelos/', ''));
 const rng = crearRng(7);
@@ -43,11 +45,24 @@ describe('formas de las iniciales', () => {
     }
   });
 
-  it('las cinco suman lo mismo en cada forma (314, 405 y 530): ninguna es mejor que otra en total', () => {
-    const suma = (id: string) => Object.values(DATOS.especies[id]!.base).reduce((a, b) => a + b, 0);
+  it('suman 314, 405 y 530 en cada forma, más el aguante que compensa sus tipos (autor, 2026-12-09)', () => {
+    const ref = recibidoMedio(TABLA_TIPOS, ['agua']);
     for (const t of ['agua', 'planta', 'infernal', 'roca', 'tierra', 'electrico']) {
-      expect([suma(`inicial-${t}`), suma(`inicial-${t}-2`), suma(`inicial-${t}-3`)], t).toEqual([314, 405, 530]);
+      [`inicial-${t}`, `inicial-${t}-2`, `inicial-${t}-3`].forEach((id, i) => {
+        const e = DATOS.especies[id]!;
+        const b = e.base;
+        const exp = recibidoMedio(TABLA_TIPOS, e.tipos);
+        const k = Math.sqrt(Math.max(1, exp / ref));
+        const total = Object.values(b).reduce((a, x) => a + x, 0);
+        // Sin la compensación (que solo sube Vida, Escudo y Resistencia mágica), lo de siempre.
+        const sinCompensar = b.fuerza + b.magia + b.celeridad + (b.vida + b.escudo + b.resMagica) / k;
+        expect(Math.abs(sinCompensar - [314, 405, 530][i]!), id).toBeLessThanOrEqual(2);
+        if (exp <= ref) expect(total, `${id}: sus tipos no la exponen más que la de Agua`).toBe([314, 405, 530][i]);
+        else expect(total, `${id}: más expuesta (×${exp.toFixed(2)}), más aguante`).toBeGreaterThan([314, 405, 530][i]!);
+      });
     }
+    // La de Roca, con su ×4 de Tierra, es la que más gana.
+    expect(recibidoMedio(TABLA_TIPOS, DATOS.especies['inicial-roca-3']!.tipos)).toBeGreaterThan(ref);
   });
 });
 

@@ -39,9 +39,12 @@ def clima(c): return {'tipo': 'clima', 'clima': c}
 
 A = []  # la lista
 
-def at(tipo, esc, id_, nombre, cat, poder, prec, pp, efectos=(), origen='nuevo', mt=False, prioridad=0, objetivo=None, hoy=None):
+def at(tipo, esc, id_, nombre, cat, poder, prec, pp, efectos=(), origen='nuevo', mt=False, prioridad=0, objetivo=None, hoy=None,
+       exclusiva=None):
+    # exclusiva: la línea inicial que lo aprende (su clave en combate-prueba.ts); nadie más (aprendizaje.py).
     A.append(dict(tipo=tipo, escalon=esc, id=id_, nombre=nombre, categoria=cat, poder=poder, precision=prec, pp=pp,
-                  efectos=list(efectos), origen=origen, mt=mt, prioridad=prioridad, objetivo=objetivo, hoy=hoy))
+                  efectos=list(efectos), origen=origen, mt=mt, prioridad=prioridad, objetivo=objetivo, hoy=hoy,
+                  exclusiva=exclusiva))
 
 EX = 'existente'   # ya está en el juego: conserva id y nombre
 LY = 'Leyendas'    # nombre del autor en Leyendas de Iberia
@@ -234,6 +237,16 @@ at('veneno', 'IV', 'cienaga-toxica', 'Ciénaga tóxica', 'magico', 90, 100, 15)
 at('veneno', 'V', 'marea-toxica', 'Marea tóxica', 'magico', 120, 80, 5)
 at('veneno', 'estado', 'toxina', 'Toxina', 'estado', 0, 90, 10, [estado('intoxicado', 100)])
 
+# ── Exclusivos de las iniciales ──────────────────────────────────────────────────────────────
+# La de Roca, de desgaste y con química (autor, 2026-12-09: «ataques de stalleo… algo relacionado
+# con la química, como una caja radiactiva»): intoxicar sin fallar, blindarse y curarse pegando.
+at('veneno', 'estado', 'caja-radiactiva', 'Caja radiactiva', 'estado', 0, None, 10, [estado('intoxicado', 100)], exclusiva='roca')
+at('roca', 'estado', 'escudo-de-plomo', 'Escudo de plomo', 'estado', 0, None, 15, [sube('escudo', 100), sube('resMagica', 100)], exclusiva='roca')
+at('veneno', 'III', 'lixiviacion', 'Lixiviación', 'fisico', 75, 100, 20, [drenar()], exclusiva='roca')
+# El ornitorrinco (2026-12-09): es físico y el Eléctrico no tenía de su categoría entre el 55 y el
+# disco. El espolón venenoso de los machos de verdad.
+at('electrico', 'III', 'espolon-voltaico', 'Espolón voltaico', 'fisico', 70, 100, 20, [estado('envenenado', 30)], exclusiva='electrico')
+
 # ── La plantilla: el escalón decide la potencia, el PP y desde qué nivel se aprende ──────────────
 ESCALONES = {'I': (40, 40, 35), 'II': (55, 60, 25), 'III': (70, 75, 20), 'IV': (85, 90, 15), 'V': (110, 120, 5)}
 DESDE_NIVEL = {'I': 1, 'II': 9, 'III': 18, 'IV': 28, 'V': 40, 'esp': 1, 'estado': 1, 'clima': 18}
@@ -362,6 +375,8 @@ def ts(ruta):
              'export const ATAQUES: readonly Movimiento[] = [\n' + '\n'.join(filas) + '\n];\n\n'
              '/** Los que se podrán comprar como MT (D4: en la tienda especial de Santa Cruz). */\n'
              'export const ATAQUES_MT: readonly string[] = ' + js(mt) + ';\n\n'
+             '/** Los exclusivos de una línea inicial (su clave): nadie más los aprende (tests/aprendizaje.test.ts). */\n'
+             'export const ATAQUES_EXCLUSIVOS: Readonly<Record<string, string>> = ' + js({(a['id'] if a['id'].isidentifier() else f"'{a['id']}'"): a['exclusiva'] for a in A if a['exclusiva']}) + ';\n\n'
              '/** El escalón de cada uno de daño (I a V): desde qué nivel se puede aprender (tests/aprendizaje.test.ts). */\n'
              'export const ESCALON_ATAQUE: Readonly<Record<string, string>> = ' + js({(a['id'] if a['id'].isidentifier() else f"'{a['id']}'"): a['escalon'] for a in A if a['escalon'] in ESCALONES}) + ';\n')
     with open(ruta, 'w', encoding='utf-8') as f: f.write(texto)

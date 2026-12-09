@@ -21,8 +21,8 @@ modelo se llaman «PokN. Nombre» (autor, 2026-11-17): N es su número en esta l
 nunca, y el nombre es el suyo o su apodo. Se suben a `conceptos/criaturas/meshy/`. Para que Gemini te las vaya
 diciendo de una en una: `conceptos/criaturas/guia-gemini.txt`, que lleva sus instrucciones arriba.
 
-**Coste.** Faltan 127 criaturas (hay 76 hechas). A 15 créditos cada una
-(Smart Topology y textura, precio comprobado el 2026-11-07), son unos 1.905 créditos sin
+**Coste.** Faltan 122 criaturas (hay 81 hechas). A 15 créditos cada una
+(Smart Topology y textura, precio comprobado el 2026-11-07), son unos 1.830 créditos sin
 contar repeticiones. Por isla, en la tabla de abajo.
 
 ## Las cuentas
@@ -57,13 +57,13 @@ Todas cuadran: si no, el script no genera nada.
 | Isla | Especies nuevas | Criaturas | Por generar | Créditos |
 | --- | --- | --- | --- | --- |
 | Lanzarote | 42 | 42 | 0 | 0 |
-| Fuerteventura | 27 | 30 | 2 | 30 |
-| Gran Canaria | 27 | 37 | 33 | 495 |
+| Fuerteventura | 30 | 30 | 2 | 30 |
+| Gran Canaria | 28 | 37 | 28 | 420 |
 | Tenerife | 25 | 40 | 38 | 570 |
 | La Gomera | 14 | 23 | 23 | 345 |
 | La Palma | 11 | 17 | 17 | 255 |
 | El Hierro | 12 | 14 | 14 | 210 |
-| **Total** | | **203** | **127** | **1.905** |
+| **Total** | | **203** | **122** | **1.830** |
 
 Lanzarote incluye las 15 iniciales. Las leyendas, desde la mitad del viaje (autor, 2026-11-20).
 
@@ -92,15 +92,15 @@ Gimnasio de **Aire**, en Morro Jable, líder 20-21.
 
 | Zona | Niveles | Especies |
 | --- | --- | --- |
-| Las Dunas | 10-13 | **«Remolino de jable»** · **«Lisa de duna»** · **«Conejo de jable»** · **Chestil → Winstal** (rara) |
-| Betancuria | 12-14 | «Conejo de jable» · Chestil → Winstal · **Marach → Camwee** · **Perstin → Presin → Presarox** · **«Guirre»** |
+| Las Dunas | 10-13 | **«Remolino de jable»** · **Lisarena → Espinduna → Calimor** · **Jablín → Rabijable** · **Chestil → Winstal** (rara) |
+| Betancuria | 12-14 | Jablín → Rabijable · Chestil → Winstal · **Marach → Camwee** · **Perstin → Presin → Presarox** · **«Guirre»** |
 | Ajuy | 13-15 | Aerund → Marwen · Chestil → Winstal · Perstin → Presin → Presarox · **Seacumber → Seabrune** |
 | Cueva de Ajuy | 13-15 | **Pioto → Pitohui → Pitox** · **Geods → Beetlex** · «Escolopendra» (rara) |
 | Tindaya (opcional) | 14-16 | Marach → Camwee · Perstin → Presin → Presarox · «Guirre» · **«Piedra de Tindaya»** (rara) |
-| Sotavento | 15-17 | Aerund → Marwen · «Remolino de jable» · «Lisa de duna» · Seacumber → Seabrune · **Fisilla → Polisilla** |
-| Cofete (opcional) | 17-19 | «Lisa de duna» · Seacumber → Seabrune · **«Escolopendra»** · **Euphi → Euphoraz** |
+| Sotavento | 15-17 | Aerund → Marwen · «Remolino de jable» · Lisarena → Espinduna → Calimor · Seacumber → Seabrune · **Fisilla → Polisilla** |
+| Cofete (opcional) | 17-19 | Lisarena → Espinduna → Calimor · Seacumber → Seabrune · **«Escolopendra»** · **Euphi → Euphoraz** |
 
-Para el gimnasio, de Aire: «Guirre», «Lisa de duna», Pioto → Pitohui → Pitox, Ravich → Azurvan, Aerund → Marwen, «Remolino de jable».
+Para el gimnasio, de Aire: «Guirre», Lisarena → Espinduna → Calimor, Pioto → Pitohui → Pitox, Ravich → Azurvan, Aerund → Marwen, «Remolino de jable».
 
 ### Gran Canaria
 
@@ -108,17 +108,17 @@ Gimnasio de **Eléctrico y Lucha**, Eléctrico en Las Palmas y Lucha en Agaete; 
 
 | Zona | Niveles | Especies |
 | --- | --- | --- |
-| La Isleta | 18-20 | **Ampert → Plasmon** · **Nageel → Levarok** · **«Chispa de cable»** · **«Enredo»** · **«Farito»** (rara) |
-| Bandama (opcional) | 19-21 | «Conejo de jable» · «Perdiz» · «Almendrita» · **«Bomba volcánica»** (rara) |
+| La Isleta | 18-20 | **Ampert → Plasmon** · **Nageel → Levarok** · **Boltif → Bolterion** · **«Enredo»** · **Quantum** (rara) |
+| Bandama (opcional) | 19-21 | Jablín → Rabijable · «Perdiz» · «Almendrita» · **«Bomba volcánica»** (rara) |
 | Guayadeque | 20-22 | Pioto → Pitohui → Pitox · **«Tabona»** · **«Cantero»** · **Tibicán** (rara) |
 | Las cumbres | 21-23 | **«Perdiz»** · **«Almendrita»** · «Cantero» · **«Burro»** · Briso → Alisor → Alisior |
-| Roque Nublo | 22-24 | «Perdiz» · **Caprún → Roquén → Terracorn** · **Briso → Alisor → Alisior** · Voltéro → Raigón |
-| Tejeda y Artenara | 22-25 | «Almendrita» · «Burro» · **Voltéro → Raigón** · **«Bailador de isa»** · **«Saltador de garrote»** |
-| Maspalomas (opcional) | 22-26 | «Lisa de duna» · Fisilla → Polisilla · **Galvallo** (rara) · **«Lisa de la charca»** |
+| Roque Nublo | 22-24 | «Perdiz» · **Caprún → Roquén → Terracorn** · **Briso → Alisor → Alisior** · Voltecko → Ampertan |
+| Tejeda y Artenara | 22-25 | «Almendrita» · «Burro» · **Voltecko → Ampertan** · **«Bailador de isa»** · **«Saltador de garrote»** |
+| Maspalomas (opcional) | 22-26 | Lisarena → Espinduna → Calimor · Fisilla → Polisilla · **Galvallo** (rara) · **«Lisa de la charca»** |
 | Tamadaba | 24-27 | Tibicán (rara) · «Burro» · Caprún → Roquén → Terracorn · **«Piña luchadora»** |
 | Agaete | 25-27 | Seacumber → Seabrune · Ampert → Plasmon · Nageel → Levarok · «Bailador de isa» · «Saltador de garrote» |
 
-Para el gimnasio, de Eléctrico: Briso → Alisor → Alisior, Voltéro → Raigón, «Chispa de cable», Ampert → Plasmon, «Farito», Galvallo.
+Para el gimnasio, de Eléctrico: Briso → Alisor → Alisior, Voltecko → Ampertan, Boltif → Bolterion, Ampert → Plasmon, Quantum, Galvallo.
 
 Para el gimnasio, de Lucha: «Burro», «Piña luchadora», Kotono → Koloi, «Bailador de isa», «Saltador de garrote», Galvallo.
 
@@ -129,11 +129,11 @@ Gimnasio de **Agua**, en el Puerto de la Cruz, líder 36-38; la Liga, en el Teid
 | Zona | Niveles | Especies |
 | --- | --- | --- |
 | Anaga | 26-29 | Ravich → Azurvan · **«Mariposa de laurisilva»** · **«Gato del monte»** · **«Hurón»** |
-| La Laguna | 27-29 | «Conejo de jable» · «Gato del monte» · **«Farol»** · **«Aldaba»** (rara) |
-| Valle de La Orotava | 28-31 | «Conejo de jable» · «Perdiz» · «Gato del monte» · «Hurón» |
+| La Laguna | 27-29 | Jablín → Rabijable · «Gato del monte» · **«Farol»** · **«Aldaba»** (rara) |
+| Valle de La Orotava | 28-31 | Jablín → Rabijable · «Perdiz» · «Gato del monte» · «Hurón» |
 | Puerto de la Cruz | 29-32 | Seacumber → Seabrune · Ampert → Plasmon · **«Tortuga boba»** · **«Vieja»** |
 | Cueva del Viento | 30-33 | Pioto → Pitohui → Pitox · **«Tortuga gigante»** · **Ishiro → Ishiradon** · **«Ánima de lava»** (rara) |
-| Teno y Masca | 31-34 | «Guirre» · Caprún → Roquén → Terracorn · Voltéro → Raigón · **«Guincho»** |
+| Teno y Masca | 31-34 | «Guirre» · Caprún → Roquén → Terracorn · Voltecko → Ampertan · **«Guincho»** |
 | Los Gigantes (costa) | 32-35 | «Tortuga boba» · **«Delfín»** · **«Morena»** · **«Calamar gigante»** (rara) |
 | Las Cañadas | 33-36 | **Magmín → Lavtún → Teidrón** · **«Neverita»** · **«Escarcha»** · **«Tajinaste»** |
 | El Teide, la cima (leyenda) | tras la Liga | **«Guardián del Sello»** |
@@ -141,7 +141,7 @@ Gimnasio de **Agua**, en el Puerto de la Cruz, líder 36-38; la Liga, en el Teid
 | Cueva del Viento, lo más hondo (leyenda) | tras la Liga | **«Leyenda del agua»** |
 | Cueva del Hielo del Teide (leyenda) | tras la Liga | **«Guardián del hielo»** |
 
-Para el gimnasio, de Agua: «Tortuga boba», Salmito → Salmarín → Salmástil, Aerund → Marwen, Aculiso → Sierpajable, Nageel → Levarok, «Lisa de la charca», «Morena», Seacumber → Seabrune, Fisilla → Polisilla, «Chispa de cable», «Delfín», Ampert → Plasmon, «Vieja», «Calamar gigante».
+Para el gimnasio, de Agua: «Tortuga boba», Salmito → Salmarín → Salmástil, Aerund → Marwen, Aculiso → Sierpajable, Nageel → Levarok, «Lisa de la charca», «Morena», Seacumber → Seabrune, Fisilla → Polisilla, Boltif → Bolterion, «Delfín», Ampert → Plasmon, «Vieja», «Calamar gigante».
 
 ### La Gomera
 
@@ -257,11 +257,11 @@ nombre lo pone el autor. La idea va en la primera forma de cada especie.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Pok48. Aerund | 044-1 (hecha) | 1.ª | Aire | Cottonee (Q1, TF) | 0,4 m | Las Dunas | Remolino de jable: bolita de arena y semillas que rueda con el viento; la 2.ª, torbellino de arena con cara. Sustituye al remolino provisional del gimnasio de Aire. |
 | Pok49. Tailsan | 044-2 (hecha) | 2.ª | Aire/Tierra | Whimsicott (Q4, TF) | 1,2 m |  |  |
-| Pok50. Lisa de duna | 009-1 (hecha) | 1.ª | Tierra | Trapinch (Q1, AF) | 0,5 m | Las Dunas | Lisa de duna: lagartija que nada bajo la arena; la 2.ª, con cresta de púas; la 3.ª, con velas que planean sobre las dunas. |
-| Pok51. Lisa de duna | 009-2 (hecha) | 2.ª | Tierra | Vibrava (Q2, EN) | 1,1 m |  |  |
-| Pok52. Lisa de duna | 009-3 (hecha) | 3.ª | Aire | Flygon (Q4, EN) | 2,0 m |  |  |
-| Pok53. Conejo de jable | 038-1 (hecha) | 1.ª | Común | Bidoof (Q1, EN) | 0,4 m | Las Dunas | Conejo de jable, bajito, orejudo y enfadado; la 2.ª, conejo salvaje y rabioso, de garras largas. |
-| Pok54. Conejo de jable | 038-2 (hecha) | 2.ª | Común/Oscuridad | Bibarel (Q3, AF) | 0,9 m |  |  |
+| Pok50. Lisarena | 009-1 (hecha) | 1.ª | Tierra | Trapinch (Q1, AF) | 0,5 m | Las Dunas | Lisa de duna: lagartija que nada bajo la arena; la 2.ª, con cresta de púas; la 3.ª, con velas que planean sobre las dunas. |
+| Pok51. Espinduna | 009-2 (hecha) | 2.ª | Tierra | Vibrava (Q2, EN) | 1,1 m |  |  |
+| Pok52. Calimor | 009-3 (hecha) | 3.ª | Aire | Flygon (Q4, EN) | 2,0 m |  |  |
+| Pok53. Jablín | 038-1 (hecha) | 1.ª | Común | Bidoof (Q1, EN) | 0,4 m | Las Dunas | Conejo de jable, bajito, orejudo y enfadado; la 2.ª, conejo salvaje y rabioso, de garras largas. |
+| Pok54. Rabijable | 038-2 (hecha) | 2.ª | Común/Oscuridad | Bibarel (Q3, AF) | 0,9 m |  |  |
 | Pok55. Chestil | 029-1 (hecha) | 1.ª | Bicho | Kricketot (Q1, TF) | 0,3 m | Las Dunas (rara) | Cigarrón: langosta que llega con el viento de África; la 2.ª, grande, hace sonar las alas. |
 | Pok56. Winstal | 029-2 (hecha) | 2.ª | Bicho | Kricketune (Q2, AF) | 0,8 m |  |  |
 | Pok57. Marach | 054-1 (hecha) | 1.ª | Común | Deerling (Q2, AF) | 1,0 m | Betancuria | Dromedario majorero: cría torpe de patas largas; la 2.ª, dromedario adulto con alforjas. |
@@ -294,11 +294,11 @@ nombre lo pone el autor. La idea va en la primera forma de cada especie.
 | Pok79. Plasmon | 067-2 (hecha) | 2.ª | Eléctrico/Agua | Golduck (Q4, AE) | 1,6 m |  |  |
 | Pok80. Nageel | 041-1 (hecha) | 1.ª | Agua | Magikarp (Q1, TF) | 0,4 m | La Isleta | Anguila abisal; la 2.ª, un leviatán. |
 | Pok81. Levarok | 041-2 (hecha) | 2.ª | Agua | Gyarados (Q4, AF) | 4,0 m |  |  |
-| Pok82. Chispa de cable | 057-1 | 1.ª | Eléctrico/Agua | Joltik (Q2, AE) | 0,1 m | La Isleta |  |
-| Pok83. Chispa de cable | 057-2 | 2.ª | Eléctrico/Agua | Galvantula (Q3, AE) | 0,8 m |  |  |
+| Pok82. Boltif | 057-1 (hecha) | 1.ª | Eléctrico/Agua | Joltik (Q2, AE) | 0,1 m | La Isleta | Pez volador eléctrico (autor, 2026-12-09). |
+| Pok83. Bolterion | 057-2 (hecha) | 2.ª | Eléctrico/Agua | Galvantula (Q3, AE) | 0,8 m |  |  |
 | Pok84. Enredo | 056-1 | 1.ª | Acero | Trubbish (Q2, EN) | 0,6 m | La Isleta | Enredo: bola de redes de pesca viejas y plástico; la 2.ª, gran mole de redes. Sustituye a Basún, descartado. |
 | Pok85. Enredo | 056-2 | 2.ª | Acero | Garbodor (Q3, TF) | 1,9 m |  |  |
-| Pok86. Farito | 080 | única | Eléctrico/Espectral | Plusle (Q3, AE) | 0,4 m | La Isleta (rara) | Electrón, energía difusa, que parece que no ocupa espacio. |
+| Pok86. Quantum | 080 (hecha) | única | Eléctrico/Espectral | Plusle (Q3, AE) | 1,2 m | La Isleta (rara) | Electrón, energía difusa, que parece que no ocupa espacio. Energía cuántica (autor, 2026-12-09). |
 | Pok87. Galvallo | 081 | única | Eléctrico/Lucha | Minun (Q3, AE) | 0,4 m | Maspalomas (opcional) (rara) | Gallo de pelea. |
 | Pok88. Perdiz | 003-1 | 1.ª | Común | Pidove (Q1, AF) | 0,3 m | Las cumbres | Perdiz moruna: polluelo; la 2.ª, perdiz de collar; la 3.ª, gran perdiz de cresta roja. |
 | Pok89. Perdiz | 003-2 | 2.ª | Común/Aire | Tranquill (Q2, AF) | 0,6 m |  |  |
@@ -319,8 +319,8 @@ nombre lo pone el autor. La idea va en la primera forma de cada especie.
 | Pok104. Briso | 020-1 | 1.ª | Eléctrico A | Tynamo (Q1, EN) | 0,4 m | Roque Nublo | Lámina del autor. |
 | Pok105. Alisor | 020-2 | 2.ª | Eléctrico A | Eelektrik (Q3, EN) | 1,5 m |  |  |
 | Pok106. Alisior | 020-3 | 3.ª | Eléctrico A | Eelektross (Q4, EN) | 4,0 m |  |  |
-| Pok107. Voltéro | 036-1 | 1.ª | Eléctrico A | Electrike (Q1, AE) | 0,6 m | Tejeda y Artenara | Lámina del autor. |
-| Pok108. Raigón | 036-2 | 2.ª | Eléctrico A | Manectric (Q3, AE) | 1,5 m |  |  |
+| Pok107. Voltecko | 036-1 (hecha) | 1.ª | Eléctrico A | Electrike (Q1, AE) | 0,6 m | Tejeda y Artenara | Lámina del autor. |
+| Pok108. Ampertan | 036-2 (hecha) | 2.ª | Eléctrico A | Manectric (Q3, AE) | 1,5 m |  |  |
 | Pok109. Bailador de isa | 073 | única | Lucha | Spinda (Q2, EN) | 1,1 m | Tejeda y Artenara | Bailador de isa que da vueltas, se marea y marea al rival. Le va al gimnasio de Lucha, el de la confusión. |
 | Pok110. Saltador de garrote | 077 | única | Lucha | Zangoose (Q3, AF) | 1,3 m | Tejeda y Artenara | Saltador de garrote: criatura ágil que salta riscos con un palo largo, como en el salto del pastor. |
 | Pok111. Piña luchadora | 033-1 | 1.ª | Lucha | Shroomish (Q1, TE) | 0,4 m | Tamadaba | Piña de pino canario que rueda; la 2.ª, luchador de piña que reparte patadas. |

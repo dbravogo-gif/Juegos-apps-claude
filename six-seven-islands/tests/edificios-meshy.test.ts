@@ -33,12 +33,12 @@ describe('edificios de Meshy', () => {
     for (const modelo of todos) expect(MODELOS.has(`../public/modelos/edificios/${modelo}.glb`), modelo).toBe(true);
   });
 
-  it('el gimnasio de cada isla tiene modelo, salvo el de Lucha, que espera el suyo', () => {
+  it('el gimnasio de cada isla tiene modelo (el de Lucha llegó el 2026-12-09)', () => {
     for (const isla of Object.values(ISLAS)) {
       const m = construirMundo(isla.def);
       for (const [, z] of m.zonas) {
         const tipo = z.gimnasio ?? m.isla.gimnasio;
-        if (tipo && tipo !== 'lucha') expect(GIMNASIOS_MESHY[tipo], tipo).toBeDefined();
+        if (tipo) expect(GIMNASIOS_MESHY[tipo], tipo).toBeDefined();
       }
     }
   });

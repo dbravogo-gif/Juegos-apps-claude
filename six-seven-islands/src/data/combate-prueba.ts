@@ -4,6 +4,7 @@
 // prestado el modelo de una inicial y parecía que salían iniciales en hierbas y entrenadores.
 
 import type { DatosJuego, Especie, Estadisticas, Movimiento } from '../core/modelo';
+import { recibidoMedio } from '../core/tipos';
 import { ESPECIES_CRIATURAS, MODELO_CRIATURA } from './criaturas';
 import { ESPECIES_TRANSFORMABLES, MODELO_TRANSFORMABLE } from './transformables';
 import { TEMPERAMENTOS } from './temperamentos';
@@ -100,6 +101,20 @@ const FORMAS_INICIALES: Readonly<
   electrico: { nombres: ['Voltorrinco', 'Umbrayo'], tipos: [['electrico'], ['electrico', 'oscuridad']], alturas: [0.9, 1.6], bases: [base(65, 85, 62, 49, 59, 85), base(85, 110, 80, 64, 76, 115)] },
 };
 
+/**
+ * La compensación por tipos de las iniciales (autor, 2026-12-09: «la posibilidad de que te hagan un ×4
+ * […] debe compensarse con algo de stats»). Cada forma que sus tipos dejan más expuesta que la de
+ * Agua (la de siempre: ×1,06 de media) gana el aguante que le falta: Vida, Escudo y Resistencia mágica
+ * por la raíz de esa diferencia, así que Vida × Escudo (y Vida × Resistencia) crecen justo lo que
+ * recibe de más, y un golpe medio le cuesta la misma parte de su vida que a las demás. A ninguna se le
+ * quita. Hoy: la de Roca (Roca/Veneno, ×4 de Tierra) y la de Planta (Planta/Mental, siete ×2).
+ */
+const EXPOSICION_REFERENCIA = recibidoMedio(TABLA_TIPOS, ['agua']);
+export function conAguante(b: Estadisticas, tipos: readonly string[]): Estadisticas {
+  const k = Math.sqrt(Math.max(1, recibidoMedio(TABLA_TIPOS, tipos) / EXPOSICION_REFERENCIA));
+  return { ...b, vida: Math.round(b.vida * k), escudo: Math.round(b.escudo * k), resMagica: Math.round(b.resMagica * k) };
+}
+
 function formasDeInicial(primera: Especie, tipo: string): Especie[] {
   const f = FORMAS_INICIALES[tipo]!;
   const segunda: Especie = {
@@ -107,16 +122,16 @@ function formasDeInicial(primera: Especie, tipo: string): Especie[] {
     id: `${primera.id}-2`,
     nombre: f.nombres[0],
     tipos: f.tipos[0],
-    base: f.bases[0],
+    base: conAguante(f.bases[0], f.tipos[0]),
     expBase: 140,
     altura: f.alturas[0],
     evoluciona: [{ a: `${primera.id}-3`, nivel: NIVELES_EVOLUCION_INICIAL[1] }],
   };
   // La final aprende además su ataque del escalón V (PLAN-ATAQUES, paso 4: solo las formas finales).
   const final = enNiveles(...(APRENDE_INICIALES_FINAL[tipo] ?? []).map(([n, m]): [number, string] => [n, m]));
-  const tercera: Especie = { ...primera, id: `${primera.id}-3`, nombre: f.nombres[1], tipos: f.tipos[1], base: f.bases[1], expBase: 240, altura: f.alturas[1], aprende: [...primera.aprende, ...final] };
+  const tercera: Especie = { ...primera, id: `${primera.id}-3`, nombre: f.nombres[1], tipos: f.tipos[1], base: conAguante(f.bases[1], f.tipos[1]), expBase: 240, altura: f.alturas[1], aprende: [...primera.aprende, ...final] };
   delete tercera.evoluciona;
-  return [{ ...primera, evoluciona: [{ a: segunda.id, nivel: NIVELES_EVOLUCION_INICIAL[0] }] }, segunda, tercera];
+  return [{ ...primera, base: conAguante(primera.base, primera.tipos), evoluciona: [{ a: segunda.id, nivel: NIVELES_EVOLUCION_INICIAL[0] }] }, segunda, tercera];
 }
 
 const conFormas = especies.flatMap((e) => {

@@ -33,7 +33,10 @@ Mientras no estén, Santa Cruz y La Laguna usan `gc-ciudad`, y Anaga, `gc-pinar`
 
 ## Pendiente de repintar (opcional)
 
-- `gc-barranco` y `gc-cumbres`: la plataforma de delante está tan abajo que el cuadro de texto la
-  tapa (tu criatura va en su borde izquierdo), y la del fondo es tan grande que la rival se escala
-  casi ×3. Mejor: la de delante al 75 % de alto y la del fondo hacia el 55 %, más pequeña.
+- Repintados el 2026-12-09, en dibujo: `fv-cueva`, `gc-cumbres` y `gc-gimnasio-electrico`.
+- `gc-barranco` (Guayadeque): el autor lo cambia, pero la subida no llegó. La plataforma de delante
+  está tan abajo que el cuadro de texto la tapa (tu criatura va en su borde izquierdo), y la del fondo
+  es tan grande que la rival se escala casi ×3. Mejor: la de delante al 75 % de alto y la del fondo
+  hacia el 55 %, más pequeña.
+- `gc-pinar`: pasarlo a dibujo como los demás (autor, 2026-12-09: «queda por hacer»).
 - `gc-terrero`: carteles con nombres y escudos reales y texto (la regla era sin texto).

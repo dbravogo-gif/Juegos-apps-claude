@@ -8,8 +8,8 @@ export const APRENDE_INICIALES_DESPUES: Readonly<Record<string, readonly (readon
   planta: [[17, 'ensueno'], [18, 'savia-de-drago'], [25, 'alarido'], [28, 'monteverde'], [29, 'respiro'], [30, 'tarantela'], [36, 'ofuscacion']],
   infernal: [[17, 'tanido'], [18, 'rescoldo'], [25, 'tajo'], [28, 'hoguera'], [29, 'respiro'], [30, 'naife'], [36, 'fragua']],
   tierra: [[17, 'estela-fantasma'], [18, 'polvareda'], [25, 'lamento'], [28, 'temblor'], [29, 'respiro'], [30, 'alma-en-pena'], [36, 'aparecido']],
-  roca: [[17, 'savia-toxica'], [18, 'cantazo'], [25, 'espina-de-tunera'], [28, 'columna-de-basalto'], [29, 'respiro'], [30, 'ponzona'], [36, 'colmillo-venenoso']],
-  electrico: [[17, 'emboscada'], [18, 'electrizarse'], [25, 'calambre'], [28, 'latigazo-electrico'], [29, 'respiro'], [30, 'chinchar'], [36, 'colmillo-sombrio']],
+  roca: [[17, 'savia-toxica'], [18, 'cantazo'], [21, 'escudo-de-plomo'], [24, 'caja-radiactiva'], [25, 'espina-de-tunera'], [28, 'columna-de-basalto'], [30, 'ponzona'], [32, 'lixiviacion'], [36, 'colmillo-venenoso']],
+  electrico: [[17, 'emboscada'], [22, 'espolon-voltaico'], [25, 'noche-cerrada'], [28, 'latigazo-electrico'], [29, 'respiro'], [30, 'colmillo-sombrio']],
 };
 
 /** Solo la forma final: su ataque del escalón V. */

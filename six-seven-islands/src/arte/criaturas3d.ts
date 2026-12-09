@@ -46,6 +46,8 @@ export type Acabado = 'color' | 'piedra';
  */
 export const RETOQUE: Readonly<Record<string, { luz?: number; giro?: number }>> = {
   'iniciales/inicial-infernal-1.glb': { luz: 0.7 },
+  // Quantum (2026-12-09): su dibujo es un espíritu que brilla y el modelo salió apagado.
+  'criaturas/080.glb': { luz: 0.7 },
   // La línea que se transforma (autor, 2026-11-30): los aviones salen de Meshy con el morro hacia −x
   // (de perfil); un cuarto de vuelta y miran al frente. Los robots, un poco de lado, para que no se
   // vean tan de espaldas en tu lado del combate.

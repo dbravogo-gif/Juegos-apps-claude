@@ -4,29 +4,23 @@ Lo único que hay que mirar: todo lo que le falta al autor está aquí, y Claude
 añade al surgir. Enlace fijo, que va en cada mensaje:
 https://github.com/dbravogo-gif/Juegos-apps-claude/blob/main/six-seven-islands/TAREAS-AUTOR.md
 
-Actualizado: 2026-12-08.
+Actualizado: 2026-12-09.
 
 ## 1. Decidir
 
-- **Público o privado (2026-12-08):** dijiste que el juego no será público, pero el repositorio y
-  la web de GitHub Pages lo son: cualquiera con el enlace lo ve. Si quieres que no, dímelo y te
-  explico las opciones (alguna es de pago).
 - **D3, la dificultad:** se verá más adelante.
-- **D9, lo que parece de prototipo:** elegir de la lista:
-  - pasos cerrados de bloques lisos;
-  - vacíos de Sotavento, Ajuy y Cofete;
-  - jardines de Puerto del Rosario y Morro Jable sin nada encima;
-  - edificios provisionales: museo y faro (gimnasios, tiendas y refugio ya son de Meshy);
-  - gente y estatuas de KayKit;
-  - criaturas y golpes sin animación;
-  - chispas y partículas de bolitas;
-  - luz sin contorno.
-- **Fondos casi fotográficos de Gran Canaria:** si pasan a dibujo como los demás (pinar, gimnasio
-  Eléctrico, terrero y los tres que se cambian).
-- **Nombres:**
-  - Pok50 a Pok54 (la lisa de duna y el conejo de jable);
-  - las que van con apodo («Guirre», «Basalto»…);
-  - si valen los de los pueblos, las ramas y el aparato (`HISTORIA.md`).
+- **D9, qué arreglo primero de lo que aún parece de prototipo.** No tienes que hacer nada más que
+  ordenar esta lista (o decirme «el que recomiendas»). Mi orden: 1, 2 y 3.
+  1. criaturas y golpes sin animación (se ve en cada combate);
+  2. pasos cerrados de bloques lisos;
+  3. vacíos de Sotavento, Ajuy y Cofete, y jardines de Puerto del Rosario y Morro Jable sin nada;
+  4. edificios provisionales: museo y faro;
+  5. chispas y partículas de bolitas;
+  6. luz sin contorno.
+
+  La gente y las estatuas de KayKit no entran: las vas a rehacer tú (sección 4).
+- **Nombres:** las criaturas que van con apodo («Guirre», «Basalto»…), y si te valen los de los
+  pueblos, las ramas y el aparato (te los expliqué el 2026-12-09; están en `HISTORIA.md`).
 - **Lanzarote:** qué entrenadores y zonas de captura hay que mejorar.
 
 ## 2. Subir
@@ -35,9 +29,7 @@ Cada cosa, a su enlace de subida, con el nombre que se indica.
 
 | Qué | Dónde | Nombre |
 | --- | --- | --- |
-| Gimnasio de Lucha (Agaete): imagen y GLB, con el prompt de `EDIFICIOS.md` | [fondos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/fondos) | «Gimnasio agaete» |
-| Criaturas Eléctricas de Gran Canaria: Pok107-108 Voltéro y Raigón, Pok82-83 Chispa de cable y Pok86 Farito | [criaturas/meshy](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/criaturas/meshy) | «PokN. Nombre» |
-| Los modelos de la sección 4 | [fondos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/fondos) | El de la tabla |
+| Los modelos de la sección 4 (lo siguiente que harás: los personajes, filas 1 a 8) | [fondos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/fondos) | El de la tabla |
 | Sonido de referencia (sección 3) | [sonidos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/sonidos) | El que tenga |
 | Fondos de combate (sección 5) | [fondos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/fondos) | «Fondos Combate <paisaje>» |
 | Música de Pixabay, tal cual se descarga: combates normales, importantes y ciudades | `src/assets/musica/LEEME.md` | La carpeta de cada una |
@@ -99,9 +91,10 @@ portátiles.
 
 ## 5. Fondos de combate
 
-Se ven todos en la hoja del 2026-12-08 (un combate en cada fondo).
-
-- **Cambiar (autor, 2026-12-08):** fv-cueva (Cueva de Ajuy), gc-cumbres y gc-barranco (Guayadeque).
+- **Ya en el juego (2026-12-09):** la cueva de Ajuy, las cumbres y el gimnasio Eléctrico.
+- **Guayadeque (gc-barranco): la subida no llegó.** En GitHub sigue el del 2026-11-29. Súbelo otra
+  vez como «Fondos Combate Guayadeque».
+- **El pinar (gc-pinar):** pasarlo a dibujo como los demás.
 - **Repintar por R8, con letreros o marcas reales:**
   - el terrero (gc-terrero), con «Federación de Lucha», «Gimnasio Municipal» y patrocinadores;
   - la evolución de Lucha, con carteles y escudos;
@@ -115,7 +108,17 @@ Se ven todos en la hoja del 2026-12-08 (un combate en cada fondo).
 
 En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a otra isla»).
 
-**Nuevo (2026-12-08), todo en una partida nueva:**
+**Nuevo (2026-12-09):**
+
+1. **Las Eléctricas de Gran Canaria** (Viajar a otra isla → Gran Canaria):
+   - en La Isleta, Boltif y, muy rara (3 %), **Quantum**: puntúa de 1 a 5 si está guapo;
+   - en Tejeda y el Nublo, Voltecko (al 24 evoluciona en Ampertan).
+2. **El gimnasio de Lucha de Meshy**, en Agaete.
+3. **Los fondos nuevos:** la cueva de Ajuy (Fuerteventura), las cumbres y el gimnasio Eléctrico.
+4. **Cuando juegues con ellas:** la inicial de Roca aprende Escudo de plomo (21), Caja radiactiva (24)
+   y Lixiviación (32); el ornitorrinco, Espolón voltaico (22).
+
+**Del 2026-12-08, todo en una partida nueva:**
 
 1. Guarda la tuya: Z → Opciones → Exportar partida, y copia el código.
 2. Z → Opciones → Nueva partida.

@@ -158,9 +158,9 @@ ESPECIES = [
     (44, None, ['Aire', 'Aire/Tierra'], 'fv-dunas', ['fv-sotavento'],
      'Remolino de jable: bolita de arena y semillas que rueda con el viento; la 2.ª, torbellino de arena con cara. Sustituye al remolino provisional del gimnasio de Aire.'),
     # Tipos del autor (2026-11-25, con sus imágenes): la 3.ª de la lisa, solo Aire; la 2.ª del conejo, Común/Oscuridad.
-    (9, None, ['Tierra', 'Tierra', 'Aire'], 'fv-dunas', ['fv-sotavento', 'fv-cofete', 'gc-maspalomas'],
+    (9, 'Lisarena → Espinduna → Calimor', ['Tierra', 'Tierra', 'Aire'], 'fv-dunas', ['fv-sotavento', 'fv-cofete', 'gc-maspalomas'],
      'Lisa de duna: lagartija que nada bajo la arena; la 2.ª, con cresta de púas; la 3.ª, con velas que planean sobre las dunas.'),
-    (38, None, ['Común', 'Común/Oscuridad'], 'fv-dunas', ['fv-betancuria', 'gc-bandama', 'tf-laguna', 'tf-orotava'],
+    (38, 'Jablín → Rabijable', ['Común', 'Común/Oscuridad'], 'fv-dunas', ['fv-betancuria', 'gc-bandama', 'tf-laguna', 'tf-orotava'],
      'Conejo de jable, bajito, orejudo y enfadado; la 2.ª, conejo salvaje y rabioso, de garras largas.'),
     (29, 'Chestil → Winstal', ['Bicho', 'Bicho'], 'fv-dunas*', ['fv-betancuria', 'fv-ajuy'],
      'Cigarrón: langosta que llega con el viento de África; la 2.ª, grande, hace sonar las alas.'),
@@ -193,13 +193,13 @@ ESPECIES = [
     (41, 'Nageel → Levarok', ['Agua', 'Agua'], 'gc-isleta', ['gc-agaete'],
      'Anguila abisal; la 2.ª, un leviatán.'),
     # Excel del autor (2026-11-26): Eléctrico/Agua las dos formas; quitó la idea anterior.
-    (57, None, ['Eléctrico/Agua', 'Eléctrico/Agua'], 'gc-isleta', [],
-     ''),
+    (57, 'Boltif → Bolterion', ['Eléctrico/Agua', 'Eléctrico/Agua'], 'gc-isleta', [],
+     'Pez volador eléctrico (autor, 2026-12-09).'),
     (56, None, ['Acero', 'Acero'], 'gc-isleta', [],
      'Enredo: bola de redes de pesca viejas y plástico; la 2.ª, gran mole de redes. Sustituye a Basún, descartado.'),
     # Excel del autor (2026-11-26): «Fantasma» es Espectral en el juego. Las dos, algo más fuertes (NOTA_REF).
-    (80, None, ['Eléctrico/Espectral'], 'gc-isleta*', [],
-     'Electrón, energía difusa, que parece que no ocupa espacio.'),
+    (80, 'Quantum', ['Eléctrico/Espectral'], 'gc-isleta*', [],
+     'Electrón, energía difusa, que parece que no ocupa espacio. Energía cuántica (autor, 2026-12-09).'),
     (81, 'Galvallo', ['Eléctrico/Lucha'], 'gc-maspalomas*', [],
      'Gallo de pelea.'),
     (3, None, ['Común', 'Común/Aire', 'Común/Aire'], 'gc-cumbres', ['gc-bandama', 'gc-nublo', 'tf-orotava', 'lp-garafia'],
@@ -218,7 +218,7 @@ ESPECIES = [
     (10, 'Caprún → Roquén → Terracorn', ['Tierra', 'Tierra', 'Tierra'], 'gc-nublo',
      ['gc-tamadaba', 'tf-teno', 'lg-agando', 'lp-caldera', 'eh-cumbre'], LAMINA),
     (20, 'Briso → Alisor → Alisior', ['Eléctrico', 'Eléctrico', 'Eléctrico'], 'gc-nublo', ['gc-cumbres'], LAMINA),
-    (36, 'Voltéro → Raigón', ['Eléctrico', 'Eléctrico'], 'gc-tejeda', ['gc-nublo', 'tf-teno'], LAMINA),
+    (36, 'Voltecko → Ampertan', ['Eléctrico', 'Eléctrico'], 'gc-tejeda', ['gc-nublo', 'tf-teno'], LAMINA),
     (73, None, ['Lucha'], 'gc-tejeda', ['gc-agaete'],
      'Bailador de isa que da vueltas, se marea y marea al rival. Le va al gimnasio de Lucha, el de la confusión.'),
     (77, None, ['Lucha'], 'gc-tejeda', ['gc-agaete'],
@@ -357,7 +357,7 @@ def miles(x):
 
 
 # Notas del autor a la referencia de estadísticas (Excel, 2026-11-26): se enseñan junto a ella.
-NOTA_REF = {80: 'algo más fuerte, al nivel de Hitmontop', 81: 'algo más fuerte, al nivel de Hitmontop'}
+NOTA_REF = {80: 'mucho más fuerte, al nivel de una singular de 600 (autor, 2026-12-09)', 81: 'algo más fuerte, al nivel de Hitmontop'}
 
 
 # Altura de cada forma, en metros (propuesta, 2026-11-17; las de lámina, de la lámina). El juego
@@ -373,7 +373,7 @@ ALTURA = {
     44: [0.4, 1.2], 9: [0.5, 1.1, 2.0], 38: [0.4, 0.9], 29: [0.3, 0.8], 54: [1.0, 2.2],
     11: [0.4, 0.8, 1.3], 4: [0.3, 0.8, 1.5], 51: [0.3, 0.8], 17: [0.3, 0.8, 1.5], 61: [0.5, 1.4],
     79: [1.8], 52: [0.4, 1.2], 82: [1.0], 50: [0.4, 1.8],
-    67: [0.5, 1.6], 41: [0.4, 4.0], 57: [0.1, 0.8], 56: [0.6, 1.9], 80: [0.4], 81: [0.4],
+    67: [0.5, 1.6], 41: [0.4, 4.0], 57: [0.1, 0.8], 56: [0.6, 1.9], 80: [1.2], 81: [0.4],
     3: [0.3, 0.6, 1.2], 39: [0.4, 0.5], 83: [1.2], 71: [0.5], 68: [0.4, 1.0], 78: [1.6],
     25: [0.8, 1.4, 2.2], 10: [0.5, 1.1, 2.5], 20: [0.4, 1.5, 4.0], 36: [0.6, 1.5], 73: [1.1],
     77: [1.3], 33: [0.4, 1.2], 42: [0.6, 2.5],
