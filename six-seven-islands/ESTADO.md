@@ -24,9 +24,8 @@ Dumbotron, Infernal/Acero; los pueblos con los nombres del autor (2026-12-09).
 1. Lo que parece de prototipo, en el orden del autor (D9): criaturas y golpes sin animación, pasos
    cerrados de bloques lisos y vacíos de Sotavento, Ajuy y Cofete. Después, los interiores de los
    gimnasios y la pelea opcional del aeropuerto del sur de Tenerife.
-2. Criaturas: reglas en `CRIATURAS.md`, plan de las 203 en `PLAN-CRIATURAS.md`, al juego con
-   `herramientas/criaturas/juego.py` (criaturas.ts, ataques.ts y el aprendizaje de las iniciales son
-   generados: una prueba lo exige). El autor seguirá con los personajes (líderes, enfermera…).
+2. Criaturas: `CRIATURAS.md` y `PLAN-CRIATURAS.md`, al juego con `herramientas/criaturas/juego.py`
+   (los datos son generados: una prueba lo exige). Personajes del autor en `conceptos/personajes/`.
 3. Música grabada lista: falta que el autor suba las pistas (`src/assets/musica/LEEME.md`).
 
 ## Pendiente del autor
