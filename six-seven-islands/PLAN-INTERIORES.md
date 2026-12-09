@@ -94,6 +94,10 @@ recordar movimientos… e ideas de Pokémon que aún no se hayan visto». Mecán
   historia, 4 de ellas radios que cambian según lo que has hecho. Los regalos únicos de los vecinos
   pasan al paso 3, con la caña, los huevos y los fósiles, que son los regalos con sentido.
   Pruebas: `tests/cosas-casas.test.ts`.
+- **Paso 2 (2026-12-09):** cambiador de motes en Arrecife («La casa de los motes») y recordador de
+  ataques en Las Palmas («La casa del recordador», 500 por ataque, `PRECIO_RECORDAR` en
+  `core/economia.ts`). Ofrece los ataques de su línea hasta su nivel que no sabe; si sabe cuatro,
+  pasa por la pantalla de olvidar. Pruebas: `tests/servicios.test.ts`.
 
 ## Orden de construcción recomendado (cada paso, publicado y jugable)
 

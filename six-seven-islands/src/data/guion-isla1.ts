@@ -103,6 +103,18 @@ const ESCENA_SOLDADOS = [
 ];
 
 export const GUION_ISLA1: Guion = {
+  // El que pone motes (PLAN-INTERIORES.md, paso 2): en una casa de Arrecife.
+  'vecino-capital-1': [
+    {
+      dialogo: {
+        lineas: [
+          { quien: 'Señor de los motes', texto: '¡Pasa, pasa! Yo me dedico a ponerles nombre a las criaturas. Un buen mote las hace más tuyas.' },
+        ],
+        pregunta: { quien: 'Señor de los motes', texto: '¿Le cambias el nombre a alguna?' },
+        efecto: { servicio: 'motes' },
+      },
+    },
+  ],
   doctora: [
     {
       sin: 'inicial-elegida',

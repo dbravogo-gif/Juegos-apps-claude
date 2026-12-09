@@ -111,6 +111,18 @@ export function movimientosDelNivel(c: Criatura, datos: DatosJuego): string[] {
 }
 
 /**
+ * Los que su especie enseña hasta su nivel y ya no sabe (olvidados o que no le cupieron), en el
+ * orden en que se aprenden: los que vuelve a enseñar el recordador de ataques (PLAN-INTERIORES.md).
+ */
+export function recordables(c: Criatura, datos: DatosJuego): string[] {
+  const r: string[] = [];
+  for (const a of datos.especies[c.especie].aprende) {
+    if (a.nivel <= c.nivel && !r.includes(a.movimiento) && !c.movimientos.some((m) => m.id === a.movimiento) && datos.movimientos[a.movimiento]) r.push(a.movimiento);
+  }
+  return r;
+}
+
+/**
  * Aprende los movimientos mientras quepan (hasta cuatro). Los que no caben quedan pendientes: el
  * jugador elige cuál olvidar o no aprenderlo (`aprenderMovimiento`). Devuelve una copia.
  */
