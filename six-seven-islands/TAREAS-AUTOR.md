@@ -12,7 +12,7 @@ Actualizado: 2026-12-09.
 - **Quién tiene la inicial que la rama que te persigue intenta quitar.** Recomiendo **tu segundo
   amigo**: la rama va a por él, al final se la quita y la usa contra ti, y tú la recuperas. Otra
   opción: un desconocido, por ejemplo un antiguo elegido.
-- **La Gomera** (`ISLA-5.md`; ya la estoy construyendo por la fase 1):
+- **La Gomera** (`ISLA-5.md`; la fase 1 ya se puede jugar):
   - **¿Vale el recorrido?** San Sebastián → Hermigua y Agulo → Garajonay (la escena del silbo) →
     Roque de Agando → Chipude con el gimnasio → Valle Gran Rey → Los Órganos en barca, y el barco a
     La Palma desde Valle Gran Rey.
@@ -120,6 +120,15 @@ portátiles.
 ## 6. Probar y puntuar de 1 a 5
 
 En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a otra isla»).
+
+**Nuevo (2026-12-09, más tarde): La Gomera, fase 1.** Viajar a otra isla → La Gomera, o, en tu
+partida, el marinero de Los Cristianos tras ver la puerta del Teide.
+
+1. **San Sebastián:** el muelle, el paseo, la playa y el parque de la torre del Conde.
+2. **Hermigua y Agulo:** el valle de plataneras, los bancales y Agulo sobre el acantilado.
+3. **Garajonay:** el laberinto de laurisilva con niebla. En cada cruce, alguien silba hacia dónde
+   seguir. ¿Te orientas? ¿Te pierdes demasiado?
+4. **El Alto:** tu segundo amigo y la escena de la duda. ¿Te emociona o hace falta más?
 
 **Nuevo (2026-12-09, noche):**
 

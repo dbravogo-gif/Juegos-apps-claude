@@ -4,10 +4,9 @@ Actualizado: 2026-12-09. Solo el presente; el historial está en git. Máximo 40
 
 ## Fase actual
 
-**Tenerife (`ISLA-4.md`):** las cuatro fases hechas (2026-12-02), del gimnasio de Agua con regatas
-al Teide con la puerta del Sello. El informe del probador, arreglado entero (2026-12-04).
-
-Gran Canaria (`ISLA-3.md`), hecha entera. Revisión con las skills (`REVISION.md`) y el simulador
+**La Gomera (`ISLA-5.md`):** fase 1 hecha (2026-12-09): San Sebastián, Hermigua y Agulo, y
+Garajonay con la escena del silbo. Fase 2 (Agando y el gimnasio de Mental), cuando el autor elija la
+mecánica. Tenerife (`ISLA-4.md`) y Gran Canaria (`ISLA-3.md`), hechas enteras. Revisión con las skills (`REVISION.md`) y el simulador
 (`npm run equilibrio`); decisiones del autor en `RESUMEN-ISLAS.md`. 66 criaturas de Meshy; 12 fondos
 de combate y 17 de evolución; los 151 ataques (`PLAN-ATAQUES.md`). Escena de la inicial (D8), discos
 de técnicas (D4), edificios de Meshy (`EDIFICIOS.md`) y sexta inicial, el ornitorrinco, con el

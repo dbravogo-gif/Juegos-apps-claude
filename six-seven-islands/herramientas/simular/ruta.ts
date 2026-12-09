@@ -92,6 +92,16 @@ export const RECORRIDOS: readonly Recorrido[] = [
     ],
     jefes: ['lider-agua'],
   },
+  // La Gomera (ISLA-5.md), fase 1: San Sebastián, Hermigua y Agulo, y Garajonay.
+  {
+    isla: 5,
+    tramos: [
+      { zona: 'sansebastian', entrenadores: [o('pescador-sansebastian'), o('paseante-torre')] },
+      { zona: 'hermigua', entrenadores: [o('senderista-hermigua'), o('platanero-hermigua'), o('pescadora-hermigua'), o('silbador-agulo')] },
+      { zona: 'garajonay', entrenadores: [o('buscador-garajonay'), o('excursionista-garajonay'), o('guarda-garajonay')] },
+    ],
+    jefes: [],
+  },
 ];
 
 /** Los entrenadores que no se luchan por separado (van con otro en un dos contra dos). */

@@ -31,6 +31,11 @@ import { INTERIORES_ISLA4 } from './interiores-isla4';
 import { ENCUENTROS_ISLA4 } from './encuentros-isla4';
 import { ENTRENADORES_ISLA4 } from './entrenadores-isla4';
 import { GUION_ISLA4 } from './guion-isla4';
+import { ISLA_5, PUERTAS_ISLA5 } from './isla5';
+import { INTERIORES_ISLA5 } from './interiores-isla5';
+import { ENCUENTROS_ISLA5 } from './encuentros-isla5';
+import { ENTRENADORES_ISLA5 } from './entrenadores-isla5';
+import { GUION_ISLA5 } from './guion-isla5';
 import { REGATAS_AGUA } from './gimnasio-agua';
 
 export interface DatosIsla {
@@ -189,13 +194,15 @@ export const TENERIFE: DatosIsla = {
     { hasta: 'vencido:guardesa-abades', texto: 'Coge la guagua a Abades y vence a la guardesa, en la playa' },
     { hasta: 'vencido:pastor-buzanada', texto: 'Sigue en guagua hasta Buzanada, en el interior de Arona' },
     { hasta: 'sello-visto', texto: 'Baja a Los Cristianos y sube al Teide por Los Gigantes y Las Cañadas' },
-    { hasta: 'isla4-completada', texto: 'El barco de Los Cristianos a La Gomera saldrá pronto' },
+    { hasta: 'isla4-completada', texto: 'Toma el barco a La Gomera en el muelle de Los Cristianos' },
   ],
   curanderos: { 'enfermera-santacruz': 'refugio-santacruz', 'enfermera-laguna': 'refugio-laguna', 'enfermera-puerto': 'refugio-puerto', 'enfermera-radazul': 'refugio-radazul', 'enfermera-buzanada': 'refugio-buzanada', 'enfermera-cristianos': 'refugio-cristianos', 'enfermera-canadas': 'refugio-canadas' },
   tenderos: new Set(['tendero-santacruz', 'tendero-laguna', 'tendero-puerto', 'tendero-radazul', 'tendero-buzanada', 'tendero-cristianos']),
   tiendasDiscos: new Set(['dependienta-discos']),
   refugio: 'refugio-santacruz',
   llegada: { zona: 'santacruz', x: 29, y: 11 },
+  // De vuelta de La Gomera, al muelle de Los Cristianos.
+  llegadas: { 5: { zona: 'cristianos', x: 4, y: 14 } },
   // Sin fondos propios todavía (los pintará el autor: laurisilva, medianías, costa y Las Cañadas):
   // mientras, los de Gran Canaria que más se parecen.
   fondos: { santacruz: 'gc-ciudad', laguna: 'gc-ciudad', anaga: 'gc-pinar', puerto: 'gc-isleta', matanza: 'gc-cumbres', tegueste: 'gc-cumbres', 'gimnasio-agua': 'gc-isleta', radazul: 'gc-isleta', abades: 'fv-interior', buzanada: 'fv-interior', cristianos: 'gc-isleta', gigantes: 'gc-isleta', canadas: 'gc-cumbres' },
@@ -211,5 +218,28 @@ export const TENERIFE: DatosIsla = {
   },
 };
 
+/** La Gomera (ISLA-5.md). Fase 1: San Sebastián, Hermigua y Agulo, y Garajonay. */
+export const LA_GOMERA: DatosIsla = {
+  numero: 5,
+  nombre: 'La Gomera',
+  def: ISLA_5,
+  puertas: PUERTAS_ISLA5,
+  interiores: INTERIORES_ISLA5,
+  encuentros: ENCUENTROS_ISLA5,
+  entrenadores: ENTRENADORES_ISLA5,
+  guion: GUION_ISLA5,
+  objetivos: [
+    { hasta: 'vencido:silbador-agulo', texto: 'Sube por el valle de Hermigua hasta Agulo, sobre el acantilado' },
+    { hasta: 'silbo-garajonay', texto: 'Sigue los silbidos por la niebla de Garajonay hasta el Alto' },
+    { hasta: 'isla5-completada', texto: 'El camino al Roque de Agando está cerrado por la niebla: se abrirá pronto' },
+  ],
+  curanderos: { 'enfermera-sansebastian': 'refugio-sansebastian', 'enfermera-agulo': 'refugio-agulo' },
+  tenderos: new Set(['tendero-sansebastian', 'tendero-agulo']),
+  refugio: 'refugio-sansebastian',
+  llegada: { zona: 'sansebastian', x: 24, y: 9 },
+  // Sin fondos propios todavía: los de Gran Canaria que más se parecen.
+  fondos: { sansebastian: 'gc-ciudad', hermigua: 'gc-barranco', garajonay: 'gc-pinar' },
+};
+
 /** Las islas por su número, de este a oeste. */
-export const ISLAS: Readonly<Record<number, DatosIsla>> = { 1: LANZAROTE, 2: FUERTEVENTURA, 3: GRAN_CANARIA, 4: TENERIFE };
+export const ISLAS: Readonly<Record<number, DatosIsla>> = { 1: LANZAROTE, 2: FUERTEVENTURA, 3: GRAN_CANARIA, 4: TENERIFE, 5: LA_GOMERA };

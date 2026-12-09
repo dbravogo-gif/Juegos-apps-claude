@@ -207,11 +207,23 @@ export const GUION_ISLA4: Guion = {
       },
     },
     {
+      sin: 'isla4-completada',
       dialogo: {
         lineas: [
           { quien: 'Marinero', texto: '¿Has visto la puerta del Teide? Dicen que nadie la abre desde hace años.' },
-          { quien: 'Marinero', texto: 'El barco a La Gomera saldrá pronto: el capitán está esperando el buen tiempo.' },
+          { quien: 'Marinero', texto: 'Hace buen tiempo: el barco sale hacia La Gomera cuando tú digas.' },
         ],
+        pregunta: { quien: 'Marinero', texto: '¿Subes al barco?' },
+        efecto: { viaje: 5, condicion: 'isla4-completada' },
+        tras: [{ quien: 'Marinero', texto: '¡Pues arriba! Rumbo a San Sebastián.' }],
+      },
+    },
+    {
+      dialogo: {
+        lineas: [{ quien: 'Marinero', texto: 'El barco a La Gomera sale cuando tú digas.' }],
+        pregunta: { quien: 'Marinero', texto: '¿Vuelves a La Gomera?' },
+        efecto: { viaje: 5 },
+        tras: [{ quien: 'Marinero', texto: '¡Levamos anclas!' }],
       },
     },
   ],
