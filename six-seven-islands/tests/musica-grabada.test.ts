@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { ISLA_1 } from '../src/data/isla1';
 import { ISLA_2 } from '../src/data/isla2';
 import { ISLA_3 } from '../src/data/isla3';
-import { ZONAS_CON_MUSICA, agrupar, elegirPista, esCombateImportante, listaPara, semillaDe } from '../src/sistemas/sonido/musica-grabada';
+import { existsSync } from 'node:fs';
+import { ZONAS_CON_MUSICA, agrupar, elegirPista, esCombateImportante, gimnasioDe, listaPara, porGimnasio, semillaDe } from '../src/sistemas/sonido/musica-grabada';
 
 describe('música grabada', () => {
   it('los líderes, la liga y los jefes tienen la música de los combates importantes', () => {
@@ -49,5 +50,24 @@ describe('música grabada', () => {
       '../../assets/musica/otra/x.mp3': '/x.mp3',
     });
     expect(listas).toEqual({ combate: ['/a.mp3', '/b.mp3'], importante: [], lugares: ['/rap.mp3'] });
+  });
+});
+
+describe('música de cada gimnasio', () => {
+  it('sabe de qué tipo es cada gimnasio, y fuera de ellos no hay', () => {
+    expect(gimnasioDe('gimnasio')).toBe('roca');
+    expect(gimnasioDe('gimnasio-electrico')).toBe('electrico');
+    expect(gimnasioDe('museo')).toBeNull();
+    expect(gimnasioDe(null)).toBeNull();
+  });
+
+  it('reparte las pistas de la carpeta gimnasios por tipo, y no las mezcla con las listas', () => {
+    const rutas = { '../../assets/musica/gimnasios/electrico.mp3': 'u1', '../../assets/musica/lugares/a.mp3': 'u2' };
+    expect(porGimnasio(rutas)).toEqual({ electrico: 'u1' });
+    expect(agrupar(rutas)).toEqual({ combate: [], importante: [], lugares: ['u2'] });
+  });
+
+  it('el gimnasio Eléctrico tiene la pista del autor', () => {
+    expect(existsSync(new URL('../src/assets/musica/gimnasios/electrico.mp3', import.meta.url))).toBe(true);
   });
 });

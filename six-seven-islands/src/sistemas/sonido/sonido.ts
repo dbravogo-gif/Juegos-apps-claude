@@ -9,7 +9,7 @@
 
 import type { Ctx, Subsistema } from '../../motor/motor';
 import type { Partida } from '../partida/partida';
-import { agrupar, elegirPista, listaPara, semillaDe } from './musica-grabada';
+import { agrupar, elegirPista, gimnasioDe, listaPara, porGimnasio, semillaDe } from './musica-grabada';
 import type { Criatura } from '../../core/modelo';
 import { rangoDe, type Rango } from '../../core/rango';
 import { DATOS_COMBATE_PRUEBA } from '../../data/combate-prueba';
@@ -285,6 +285,8 @@ const hz = (semitonos: number) => 220 * 2 ** (semitonos / 12);
 
 /** Las pistas grabadas que haya en src/assets/musica/<lista>/ (musica-grabada.ts). */
 const PISTAS = agrupar(import.meta.glob<string>('../../assets/musica/*/*.{mp3,m4a,ogg,wav}', { eager: true, query: '?url', import: 'default' }));
+/** La música propia de cada gimnasio que la tenga (src/assets/musica/gimnasios/<tipo>.mp3). */
+const PISTAS_GIMNASIO = porGimnasio(import.meta.glob<string>('../../assets/musica/gimnasios/*.{mp3,m4a,ogg,wav}', { eager: true, query: '?url', import: 'default' }));
 /** Volumen de la música grabada, sobre el general. */
 const VOLUMEN_GRABADA = 0.55;
 
@@ -490,6 +492,10 @@ export class Sonido implements Subsistema {
     const e = this.partida.estado;
     const lista = listaPara({ modo: this.partida.modo, entrenador: this.rival.entrenador, soloEvolucion: this.rival.soloEvolucion, zona: e.zona, dentro: e.dentro });
     if (lista === 'igual') return this.cargando ?? this.grabada?.url ?? null;
+    // En un gimnasio con música propia, esa, también en sus combates.
+    const tipo = gimnasioDe(e.dentro);
+    const propia = tipo ? PISTAS_GIMNASIO[tipo] : undefined;
+    if (propia && !this.fallidas.has(propia)) return propia;
     if (!lista) return null;
     const pistas = PISTAS[lista].filter((u) => !this.fallidas.has(u));
     // Cada ciudad, siempre su canción; cada combate, una al azar de su lista.
