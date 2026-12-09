@@ -9,18 +9,13 @@ Actualizado: 2026-12-09.
 ## 1. Decidir
 
 - **D3, la dificultad:** se verá más adelante.
-- **Nombres de los pueblos, hechos** (los Hijos del Sol, de los Volcanes…). Quedan dos cosas:
-  - la rama del Agua se llama «La Marea» y choca con «los Hijos de la Marea». ¿La llamo **«El
-    Oleaje»** (recomendado) o prefieres otro nombre?
-  - **quién tiene la inicial que la rama que te persigue intenta quitar.** Recomiendo **tu segundo
-    amigo**: la rama va a por él, al final se la quita y la usa contra ti, y tú la recuperas. Otra
-    opción: un desconocido, por ejemplo un antiguo elegido.
+- **Quién tiene la inicial que la rama que te persigue intenta quitar.** Recomiendo **tu segundo
+  amigo**: la rama va a por él, al final se la quita y la usa contra ti, y tú la recuperas. Otra
+  opción: un desconocido, por ejemplo un antiguo elegido.
+- **Los grandes almacenes** (el edificio que subiste; en el juego, sin la marca): ¿en **Las Palmas**
+  (recomendado: Santa Cruz ya tiene el centro comercial) o en Santa Cruz de Tenerife? Sería una
+  tienda con más surtido que las de barrio.
 - **Lanzarote:** qué entrenadores y zonas de captura hay que mejorar.
-- **Limpieza de GitHub** (2 minutos; Claude no puede borrar ramas): en
-  [ramas](https://github.com/dbravogo-gif/Juegos-apps-claude/branches), papelera en estas seis, ya
-  fusionadas: `amazing-davinci-mkfusb`, `exciting-johnson-dala9e`, `habit-rpg-building-game-tmidta`,
-  `nuevo-proyecto-53mhyp`, `vibrant-franklin-1woz09` y `wizardly-albattani-tqkgs2`. ¿Y
-  `compassionate-meitner-0h6dlw`, la app Chispa que nunca se fusionó? La dejo si no dices nada.
 
 ## 2. Subir
 
@@ -28,37 +23,50 @@ Cada cosa, a su enlace de subida, con el nombre que se indica.
 
 | Qué | Dónde | Nombre |
 | --- | --- | --- |
-| Personajes: imágenes y GLB de los cuatro protagonistas, tendero, enfermera, marinero y líderes | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Dani quieto», «Lider roca reto»… (`conceptos/personajes/LEEME.md`) |
+| Fotos de Héctor y Jorge, para su tarjeta al elegir personaje (hoy sale su inicial) | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Foto hector», «Foto jorge» |
+| Estatuas que faltan: Planta, Roca y Tierra (llegaron Agua, Eléctrico y Fuego). Hasta tenerlas las seis, el museo sigue con las de piedra, para que no se mezclen estilos | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Estatua planta»… |
+| Buey de la romería quieto y comiendo (solo llegó caminando; no es imprescindible: quieto puedo sacarlo del primer paso) | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Buey romeria quieto», «Buey romeria comiendo» |
 | Iniciales acercándose y oliendo la mano (la escena de recibir la inicial): la cría, forma 1 de cada una | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Inicial agua oler», «Inicial roca oler»… |
 | Packs de sonido de Kenney (sección 3) | [sonidos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/sonidos) | El .zip tal cual |
 | Fondos de combate (sección 5) | [fondos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/fondos) | «Fondos Combate <paisaje>» |
+| Música de cada gimnasio (sección 3) | [gimnasios](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/src/assets/musica/gimnasios) | Tal cual se descarga; Claude la renombra |
 | Música de Pixabay, tal cual se descarga: combates normales, importantes y ciudades | `src/assets/musica/LEEME.md` | La carpeta de cada una |
 
 ## 3. Sonido
 
 Lo que pediste: golpes según la eficacia, inicio de combate, uno para cada gimnasio y la evolución.
+Estos son los que quiero, en concreto. Las pistas de Pixabay no las he podido escuchar (Claude no
+oye): si alguna no te gusta, cámbiala por otra de la misma búsqueda.
 
-- **Golpes, inicio de combate y evolución:** packs de Kenney, gratis y CC0 (libres, sin atribución
-  obligatoria). Su web no deja descargar a Claude, así que bájalos tú. En cada página, «Download» y
-  después «Continue without donating». Sube cada .zip tal cual a
+- **Golpes, inicio de combate y evolución:** tres packs de Kenney, gratis y CC0 (libres, sin
+  atribución). Su web no deja descargar a Claude. En cada página, «Download» y después «Continue
+  without donating»; sube cada .zip tal cual a
   [sonidos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/sonidos):
   - [Impact Sounds](https://kenney.nl/assets/impact-sounds): 130 golpes;
   - [RPG Audio](https://kenney.nl/assets/rpg-audio): golpes, metal y magia;
-  - [Music Jingles](https://kenney.nl/assets/music-jingles): 85 fanfarrias cortas, para el inicio
-    de combate y la evolución.
+  - [Music Jingles](https://kenney.nl/assets/music-jingles): fanfarrias cortas, para el inicio de
+    combate y la evolución.
 
-  Con eso, Claude pone 3 o 4 candidatos de cada cosa en Opciones → Probar sonidos, y tú eliges.
-- **Música de cada gimnasio:** de Pixabay, como el resto de la música. Búsquedas que propongo:
-  Roca «tribal drums», Aire «flute wind», Eléctrico «synth arpeggio» (como tu referencia), Agua
-  «ocean ambient» y Lucha «taiko». Sube cada una con el nombre del tipo («Gimnasio electrico.mp3») a
-  [importante](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/src/assets/musica/importante);
-  Claude la engancha a su gimnasio.
-- **Tu referencia del Eléctrico** (11 s de arpegios de sintetizador): ¿de dónde es? Si es de
-  Pixabay, pásame el enlace o el nombre y la pongo tal cual en el gimnasio Eléctrico.
-- **Sonidos de rango**, de antes: suenan al aparecer una salvaje y al sacar una criatura, y te
-  parecían «demasiado retro». Si alguno de Kenney te gusta para eso, dímelo.
+  Con eso pongo 3 o 4 candidatos de cada cosa en Opciones → Probar sonidos, y tú eliges. Si alguno
+  te sirve para los **sonidos de rango** (salvaje que aparece, criatura que sale), dímelo.
+- **Música de cada gimnasio** (la del Eléctrico ya suena). Sube cada MP3 tal cual a
+  [gimnasios](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/src/assets/musica/gimnasios)
+  y dime de qué gimnasio es:
+  - **Roca** (Lanzarote): [Afro percussion loop 2](https://pixabay.com/sound-effects/musical-afro-percussion-loop-2-98bpm-164717/),
+    tambores en bucle. Otras: [tribal drums](https://pixabay.com/music/search/drum%20loops/).
+  - **Aire** (Fuerteventura): [Missing in wind](https://pixabay.com/music/world-missing-in-wind-japanese-ancient-flute-simulate-wind-sound-166932/),
+    flauta que imita el viento.
+  - **Lucha** (Agaete): [Intense Taiko War Drums](https://pixabay.com/music/adventure-intense-taiko-war-drums-for-epic-action-and-cinematic-trailers-428826/),
+    tambores con mucha fuerza. Otras: [taiko](https://pixabay.com/music/search/taiko/).
+  - **Agua** (Puerto de la Cruz): [Deep Water Adventure](https://pixabay.com/music/ambient-deep-water-adventure-ambient-underwater-music-167787/).
+    Ojo: es tranquila y el gimnasio es de regatas; si la quieres con más ritmo, busca «sea
+    adventure».
+- **El enlace de Pixabay de la del Eléctrico**, para apuntarla en los créditos.
 
 ## 4. Modelos de Meshy que faltan (prompts para Gemini)
+
+Ya llegaron y están en el juego o a punto: los cuatro amigos, oficios, entrenadores, líderes,
+camello, buey, barco, guagua y grandes almacenes. Falta solo esto:
 
 Igual que los edificios (`EDIFICIOS.md`): imagen con Gemini, Meshy *Image to 3D* en triángulos,
 con textura de la misma imagen, y el GLB a la carpeta de subida. Los triángulos, para que vaya bien en
@@ -80,23 +88,11 @@ portátiles.
 
 | # | Qué | Prompt (en inglés, antes del bloque) | Triángulos | Nombre al subir |
 | --- | --- | --- | --- | --- |
-| 1 | Enfermera (cura en los centros de salud) | A friendly nurse in her thirties, short curly dark hair, light coral scrubs with a small white heart badge on the chest, white trainers. | 5.000 | Enfermera |
-| 2 | Tendero | A cheerful shopkeeper in his fifties, round belly, grey moustache, blue apron over a white shirt with rolled-up sleeves, brown trousers. | 5.000 | Tendero |
-| 3 | Marinero del barco | An old sailor, short white beard, navy flat cap, thick navy jumper, dark trousers, yellow rubber boots. | 5.000 | Marinero |
-| 4 | Líder de Roca (Lanzarote, ella) | A tough woman in her forties, short grey hair, warm brown work overalls with dark volcanic-stone patches on the knees, a black lava-stone pendant, sturdy boots. | 5.000 | Lider roca |
-| 5 | Líder de Aire (Fuerteventura, ella) | A young windsurfer woman, sun-bleached hair in a high ponytail, light sky-blue sleeveless top, beige shorts, a long light scarf blown sideways, barefoot. | 5.000 | Lider aire |
-| 6 | Líder Eléctrico (Las Palmas, él) | A young engineer, messy black hair, golden-yellow work jacket over a dark t-shirt, goggles pushed up on the forehead, a tool belt, dark trousers. | 5.000 | Lider electrico |
-| 7 | Líder de Lucha (Agaete, ella) | A strong woman wrestler in the traditional Canarian wrestling outfit: white short-sleeved shirt and white shorts with rolled hems, barefoot, dark hair in a tight bun, a deep crimson sash. | 5.000 | Lider lucha |
-| 8 | Líder de Agua (Puerto de la Cruz, él) | A ship captain in his sixties, white captain jacket with bright blue trim and gold buttons, white beard, blue trousers, a captain's cap. | 5.000 | Lider agua |
-| 9 | Estatuas de las iniciales del museo (una por inicial) | Con la imagen de la inicial adjunta: Turn the attached creature into a weathered pale sandstone statue on a low square stone pedestal, same pose and proportions. | 5.000 | Estatua <inicial> |
-| 10 | El barco entre islas | A small inter-island passenger ferry, toy-like proportions: white hull with a blue stripe, one passenger deck with round windows, a short red funnel. | 8.000 | Barco |
-| 11 | La guagua | A Canarian city bus with toy-like proportions, green and white livery, big windows, rounded front, no route sign. | 8.000 | Guagua |
-| 12 | Castillo de San Gabriel (Arrecife) | A small square coastal fortress of dark volcanic stone on a rocky base, thick sloping walls, a few small cannon openings, a short stone bridge stub on the left side. (Con el bloque de edificios de `EDIFICIOS.md`.) | 10.000 | Castillo san gabriel |
-| 13 | Iglesia de Betancuria | A simple old white Canarian church, dark volcanic-stone corners, a single square bell tower on the left, a dark wooden door in a carved stone frame. (Bloque de edificios.) | 10.000 | Iglesia betancuria |
-| 14 | Catedral de Santa Ana (Las Palmas) | A grand cathedral facade of grey stone with two tall square bell towers topped by small domes, three arched doors, a large round window in the middle. (Bloque de edificios.) | 20.000 | Catedral santa ana |
-| 15 | Camello | A single dromedary camel standing in a neutral pose, sandy brown, a simple red-and-yellow saddle blanket. | 4.000 | Camello |
-| 17 | Buey de la romería | A single brown ox standing in a neutral pose, short horns, a wooden yoke decorated with small flowers. | 4.000 | Buey |
-| 18 | Entrenadores por oficio (uno cada vez) | Bañista: a beach-goer in a striped swimsuit and sandals with a sun hat. Excursionista: a hiker with a backpack, cap and boots. Estudiante: a teenager with a school backpack and trainers. Pastor: an old goatherd with a wide hat, waistcoat and a long wooden staff (staff held at the side). Surfista: a surfer in a short wetsuit. Pescadora: a woman in yellow waterproofs and rubber boots. | 5.000 | El oficio |
+| 1 | Estatuas que faltan: Planta, Roca y Tierra | Con la imagen de la inicial adjunta: Turn the attached creature into a weathered pale sandstone statue on a low square stone pedestal, same pose and proportions. | 5.000 | Estatua <inicial> |
+| 2 | Castillo de San Gabriel (Arrecife) | A small square coastal fortress of dark volcanic stone on a rocky base, thick sloping walls, a few small cannon openings, a short stone bridge stub on the left side. (Con el bloque de edificios de `EDIFICIOS.md`.) | 10.000 | Castillo san gabriel |
+| 3 | Iglesia de Betancuria | A simple old white Canarian church, dark volcanic-stone corners, a single square bell tower on the left, a dark wooden door in a carved stone frame. (Bloque de edificios.) | 10.000 | Iglesia betancuria |
+| 4 | Catedral de Santa Ana (Las Palmas) | A grand cathedral facade of grey stone with two tall square bell towers topped by small domes, three arched doors, a large round window in the middle. (Bloque de edificios.) | 20.000 | Catedral santa ana |
+| 5 | Pescadora (la única entrenadora por oficio que falta; opcional, hoy sale el pescador) | A woman in yellow waterproofs and rubber boots. | 5.000 | Pescadora |
 
 ## 5. Fondos de combate
 
@@ -120,19 +116,27 @@ portátiles.
 
 En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a otra isla»).
 
+**Nuevo (2026-12-09, noche):**
+
+1. **Los cuatro amigos** (Nueva partida): al elegir personaje salen Dani, Héctor, Jorge y Aarón; Héctor
+   y Jorge, con su inicial hasta que subas sus fotos. Juega un rato con cada uno: ¿corren bien?
+2. **La gente de Meshy:** tendero y enfermera (en cualquier tienda y centro de salud), marinero (el
+   barco), entrenadores bañista, excursionista, estudiante, pastor y surfista, y los cinco líderes:
+   el Eléctrico habla por el móvil, la de Lucha hace flexiones y el de Agua mira al horizonte.
+3. **La música del gimnasio Eléctrico** (Las Palmas): tu pista de Pixabay, en bucle mientras estás
+   dentro.
+4. **La estatua de Agua** ya apoya los pies en el pedestal al elegirla.
+5. **Hinozö y Dumbotron son Infernal/Acero** (desde la 2.ª forma): reciben ×4 de Tierra y ×2 de
+   Lucha, y aguantan algo más por la compensación.
+
 **Nuevo (2026-12-09, tarde):**
 
-1. **Cabras y gallotias** (Fuerteventura, Betancuria): las cabras comen, cada una a su ritmo; las
-   gallotias toman el sol encima de algunos muros y al pie de algunos riscos. ¿Se ven bien, o más
-   grandes?
-2. **El visor de las estatuas** (Nueva partida, en el museo): pulsa A ante una estatua y, mientras
+1. **El visor de las estatuas** (Nueva partida, en el museo): pulsa A ante una estatua y, mientras
    lees su placa, la cámara va y viene despacio a su alrededor con la sala girando detrás. ¿Lo
    quieres más rápido, más cerca o con ← → para girarla tú?
-3. **Guayadeque y el pinar** repintados, y tu criatura más abajo en la cueva de Ajuy y en Cumbres
+2. **Guayadeque y el pinar** repintados, y tu criatura más abajo en la cueva de Ajuy y en Cumbres
    (en Cumbres, ahora en el camino).
-4. **Hinozö y Dumbotron son Infernal/Acero** (desde la 2.ª forma): reciben ×4 de Tierra y ×2 de
-   Lucha, y aguantan algo más por la compensación.
-5. **El ornitorrinco ya no aprende ataques mágicos:** al 47, su forma final aprende **Zambullida
+3. **El ornitorrinco ya no aprende ataques mágicos:** al 47, su forma final aprende **Zambullida
    eléctrica**, físico y solo suyo.
 
 **Nuevo (2026-12-09, mañana):**
