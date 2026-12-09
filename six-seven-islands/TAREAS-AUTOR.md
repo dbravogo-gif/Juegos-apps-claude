@@ -29,11 +29,10 @@ Cada cosa, a su enlace de subida, con el nombre que se indica.
 
 | Qué | Dónde | Nombre |
 | --- | --- | --- |
-| Los modelos de la sección 4 (lo siguiente que harás: los personajes, filas 1 a 8) | [fondos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/fondos) | El de la tabla |
+| Personajes: imágenes y GLB de los cuatro protagonistas, tendero, enfermera, marinero y líderes | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Dani quieto», «Lider roca reto»… (`conceptos/personajes/LEEME.md`) |
 | Sonido de referencia (sección 3) | [sonidos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/sonidos) | El que tenga |
 | Fondos de combate (sección 5) | [fondos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/fondos) | «Fondos Combate <paisaje>» |
 | Música de Pixabay, tal cual se descarga: combates normales, importantes y ciudades | `src/assets/musica/LEEME.md` | La carpeta de cada una |
-| Amigos jugables: foto y GLB, y 2 o 3 poses para los retratos | [personas](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/public/modelos/personas) | Su nombre |
 
 ## 3. Sonido de referencia
 
