@@ -1,16 +1,17 @@
-// Los seis pueblos y su círculo (HISTORIA.md, decidido por el autor el 2026-11-15; el sexto, los de
-// la Salina, el 2026-12-08, con el círculo estricto: Planta → Infernal → Roca → Agua → Eléctrico →
+// Los seis pueblos y su círculo (HISTORIA.md, decidido por el autor el 2026-11-15; el sexto, los Hijos
+// del Rayo, el 2026-12-08, con el círculo estricto: Planta → Infernal → Roca → Agua → Eléctrico →
 // Tierra → Planta). Cada pueblo ataca a otro, y en la tabla de tipos pierde contra él (una prueba lo
 // vigila). Para quien elige una
 // inicial: su rival (el amigo) lleva la del pueblo al que ataca el suyo, y le persigue la rama del
-// pueblo que ataca al suyo. Los nombres los propuso Claude; el autor puede cambiarlos.
+// pueblo que ataca al suyo. Los nombres de los pueblos, del autor (2026-12-09); los de las ramas y
+// los comandantes los propuso Claude.
 
 import { TIPOS } from './tipos';
 
 export type TipoInicial = 'planta' | 'infernal' | 'roca' | 'tierra' | 'agua' | 'electrico';
 
 export interface DefPueblo {
-  /** Como se dice en la calle: «los del Hoyo». */
+  /** Su nombre, con el artículo: «los Hijos del Sol» (autor, 2026-12-09). */
   nombre: string;
   /** El pueblo al que ataca. */
   ataca: TipoInicial;
@@ -20,12 +21,12 @@ export interface DefPueblo {
 }
 
 export const PUEBLOS: Readonly<Record<TipoInicial, DefPueblo>> = {
-  planta: { nombre: 'los del Hoyo', ataca: 'infernal', rama: 'La Raíz', comandante: 'Domingo' },
-  infernal: { nombre: 'los de la Colada', ataca: 'roca', rama: 'La Brasa', comandante: 'Yeray' },
-  roca: { nombre: 'los del Risco', ataca: 'agua', rama: 'El Basalto', comandante: 'Candelaria' },
-  tierra: { nombre: 'los del Llano', ataca: 'planta', rama: 'Los Sepultados', comandante: 'Kevin' },
-  agua: { nombre: 'los del Jameo', ataca: 'electrico', rama: 'La Marea', comandante: 'Guacimara' },
-  electrico: { nombre: 'los de la Salina', ataca: 'tierra', rama: 'La Corriente', comandante: 'Airam' },
+  planta: { nombre: 'los Hijos del Sol', ataca: 'infernal', rama: 'La Raíz', comandante: 'Domingo' },
+  infernal: { nombre: 'los Hijos de los Volcanes', ataca: 'roca', rama: 'La Brasa', comandante: 'Yeray' },
+  roca: { nombre: 'los Hijos de los Estratos', ataca: 'agua', rama: 'El Basalto', comandante: 'Candelaria' },
+  tierra: { nombre: 'los Hijos de la Calima', ataca: 'planta', rama: 'Los Sepultados', comandante: 'Kevin' },
+  agua: { nombre: 'los Hijos de la Marea', ataca: 'electrico', rama: 'La Marea', comandante: 'Guacimara' },
+  electrico: { nombre: 'los Hijos del Rayo', ataca: 'tierra', rama: 'La Corriente', comandante: 'Airam' },
 };
 
 /** La inicial de tu rival: la del pueblo al que ataca el tuyo, que te gana en tipos. */
@@ -71,6 +72,6 @@ export const ESPECIE_RAMA: Readonly<Record<TipoInicial, string>> = {
 /**
  * Las ramas cuyos soldados no evolucionan: Ampert pasa al 24 a Plasmon, Eléctrico/Agua, y su Agua
  * le ganaría a la Tierra, a la que persigue (simulador, 2026-12-08: el comandante del Roque Nublo
- * pasaba del 100 al 2 %). Hasta que los de la Salina tengan una especie que siga siendo Eléctrica.
+ * pasaba del 100 al 2 %). Hasta que los Hijos del Rayo tengan una especie que siga siendo Eléctrica.
  */
 export const RAMA_SIN_EVOLUCIONAR: ReadonlySet<TipoInicial> = new Set(['electrico']);

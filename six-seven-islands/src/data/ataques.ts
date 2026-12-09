@@ -160,7 +160,7 @@ export const ATAQUES: readonly Movimiento[] = [
   { id: 'escudo-de-plomo', nombre: 'Escudo de plomo', tipo: 'roca', categoria: 'estado', poder: 0, precision: null, pp: 15, efectos: [{ tipo: 'etapa', a: 'propio', estadistica: 'escudo', cambio: 1, prob: 100 }, { tipo: 'etapa', a: 'propio', estadistica: 'resMagica', cambio: 1, prob: 100 }] },
   { id: 'lixiviacion', nombre: 'Lixiviación', tipo: 'veneno', categoria: 'fisico', poder: 75, precision: 100, pp: 20, efectos: [{ tipo: 'drenar', fraccion: 0.5 }] },
   { id: 'espolon-voltaico', nombre: 'Espolón voltaico', tipo: 'electrico', categoria: 'fisico', poder: 70, precision: 100, pp: 20, efectos: [{ tipo: 'estado', estado: 'envenenado', prob: 30 }] },
-  { id: 'zambullida-electrica', nombre: 'Zambullida eléctrica', tipo: 'electrico', categoria: 'fisico', poder: 120, precision: 100, pp: 5, efectos: [{ tipo: 'rebote', fraccion: 1 / 3 }] },
+  { id: 'zambullida-electrica', nombre: 'Zambullida eléctrica', tipo: 'electrico', categoria: 'fisico', poder: 120, precision: 80, pp: 5 },
 ];
 
 /** Los que se podrán comprar como MT (D4: en la tienda especial de Santa Cruz). */

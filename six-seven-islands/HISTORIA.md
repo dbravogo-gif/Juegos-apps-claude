@@ -56,7 +56,8 @@ No salen marcas: el móvil tiene una aplicación de mensajes sin nombre.
   te cuenta la leyenda del Sello y dice que no sabe si será cierta, aunque él sabe que lo es.
 - **Chano se descubre en la puerta del Teide,** al final.
 - **El gimnasio de Lucha** es un terrero de lucha canaria.
-- **Los nombres de los pueblos** los propone Claude; si alguno no le gusta, lo cambia.
+- **Los nombres de los pueblos** son del autor (2026-12-09): los Hijos del Sol, de los Volcanes, de los
+  Estratos, de la Marea, del Rayo y de la Calima.
 
 ## 1. La premisa
 
@@ -96,20 +97,20 @@ allí, ni antes de la mitad del viaje. Cada una despierta cuando llegas a su esc
 
 ## 2. Los pueblos y el círculo
 
-| Pueblo (propuesto por Claude) | Leyenda | Vivía en | Ataca a |
+| Pueblo (nombres del autor, 2026-12-09) | Leyenda | Vivía en | Ataca a |
 | --- | --- | --- | --- |
-| El pueblo del Hoyo | verde (Planta) | los hoyos de picón de La Geria | Fuego |
-| El pueblo de la Colada | infernal (Fuego) | bajo las Montañas del Fuego | Roca |
-| El pueblo del Risco | de roca (Roca) | el risco del norte | Agua |
-| El pueblo del Jameo | del agua (Agua) | los jameos, donde entra el mar | Eléctrico |
-| El pueblo de la Salina | eléctrica (Eléctrico) | las salinas del sur (Janubio) | Tierra |
-| El pueblo del Llano | de tierra (Tierra) | los pueblos sepultados por el volcán | Planta |
+| Los Hijos del Sol | verde (Planta) | los hoyos de picón de La Geria | Fuego |
+| Los Hijos de los Volcanes | infernal (Fuego) | bajo las Montañas del Fuego | Roca |
+| Los Hijos de los Estratos | de roca (Roca) | el risco del norte | Agua |
+| Los Hijos de la Marea | del agua (Agua) | los jameos, donde entra el mar | Eléctrico |
+| Los Hijos del Rayo | eléctrica (Eléctrico) | las salinas del sur (Janubio) | Tierra |
+| Los Hijos de la Calima | de tierra (Tierra) | los pueblos sepultados por el volcán | Planta |
 
 El sexto pueblo y el círculo estricto, decididos por el autor el 2026-12-08: su inicial es el
 ornitorrinco (Chispico → Voltorrinco → Umbrayo), Eléctrico y, en la 3.ª forma, Eléctrico/Oscuridad.
 Rama La Corriente, comandante Airam.
 
-En la calle se dice «los del Hoyo», «los de la Colada»…, como se habla en los pueblos.
+En el juego: «el elegido de los Hijos del Sol».
 
 En la tabla de tipos, cada pueblo pierde contra el pueblo al que ataca. Una prueba lo vigila.
 - **Tu rival** lleva la inicial del pueblo al que ataca el tuyo, que te gana en tipos.
@@ -132,6 +133,11 @@ Sus campamentos tienen banderas y puertas de su color.
 | La Corriente | Eléctrico | encender la sal: que la tormenta mande | amarillo y negro, rayos bordados | Airam, que nunca se está quieto |
 
 Los comandantes son la cara visible de cada rama. El jefe de la rama que te persigue es Chano.
+
+**La inicial de la rama que te persigue** (autor, 2026-12-09): su pueblo también tiene la suya, pero
+la consigue tarde. En los primeros encuentros la rama intenta quitársela a quien la tiene; más
+adelante lo logra y la usa contra ti. Quién la tiene, por decidir (`TAREAS-AUTOR.md`). Hasta
+entonces, los soldados de la rama no llevan iniciales (`ESPECIE_RAMA`).
 
 ## 4. Los personajes principales
 

@@ -7,7 +7,7 @@ muy malos. Elegido: sexta inicial con su sexto pueblo, y cobertura y retoques.
 ## 1. Decisiones del autor (2026-12-08)
 
 - **Tipos:** Eléctrico; la 3.ª forma, Eléctrico/Oscuridad (en la imagen, con sombrero y bigote).
-- **Nombres:** Chispico, Voltorrinco y Umbrayo. El pueblo es el de los de la Salina, la rama La
+- **Nombres:** Chispico, Voltorrinco y Umbrayo. El pueblo es el de los Hijos del Rayo, la rama La
   Corriente y el comandante Airam. La leyenda se esconde en Los Órganos (La Gomera).
 - **Círculo estricto:** Planta → Infernal → Roca → Agua → Eléctrico → Tierra → Planta.
   - Al Eléctrico solo le gana la Tierra, así que el círculo aprobado antes (Agua → ornitorrinco →

@@ -9,18 +9,12 @@ Actualizado: 2026-12-09.
 ## 1. Decidir
 
 - **D3, la dificultad:** se verá más adelante.
-- **D9, qué arreglo primero de lo que aún parece de prototipo.** No tienes que hacer nada más que
-  ordenar esta lista (o decirme «el que recomiendas»). Mi orden: 1, 2 y 3.
-  1. criaturas y golpes sin animación (se ve en cada combate);
-  2. pasos cerrados de bloques lisos;
-  3. vacíos de Sotavento, Ajuy y Cofete, y jardines de Puerto del Rosario y Morro Jable sin nada;
-  4. edificios provisionales: museo y faro;
-  5. chispas y partículas de bolitas;
-  6. luz sin contorno.
-
-  La gente y las estatuas de KayKit no entran: las vas a rehacer tú (sección 4).
-- **Nombres:** las criaturas que van con apodo («Guirre», «Basalto»…), y si te valen los de los
-  pueblos, las ramas y el aparato (te los expliqué el 2026-12-09; están en `HISTORIA.md`).
+- **Nombres de los pueblos, hechos** (los Hijos del Sol, de los Volcanes…). Quedan dos cosas:
+  - la rama del Agua se llama «La Marea» y choca con «los Hijos de la Marea». ¿La llamo **«El
+    Oleaje»** (recomendado) o prefieres otro nombre?
+  - **quién tiene la inicial que la rama que te persigue intenta quitar.** Recomiendo **tu segundo
+    amigo**: la rama va a por él, al final se la quita y la usa contra ti, y tú la recuperas. Otra
+    opción: un desconocido, por ejemplo un antiguo elegido.
 - **Lanzarote:** qué entrenadores y zonas de captura hay que mejorar.
 
 ## 2. Subir
@@ -84,30 +78,41 @@ portátiles.
 | 13 | Iglesia de Betancuria | A simple old white Canarian church, dark volcanic-stone corners, a single square bell tower on the left, a dark wooden door in a carved stone frame. (Bloque de edificios.) | 10.000 | Iglesia betancuria |
 | 14 | Catedral de Santa Ana (Las Palmas) | A grand cathedral facade of grey stone with two tall square bell towers topped by small domes, three arched doors, a large round window in the middle. (Bloque de edificios.) | 20.000 | Catedral santa ana |
 | 15 | Camello | A single dromedary camel standing in a neutral pose, sandy brown, a simple red-and-yellow saddle blanket. | 4.000 | Camello |
-| 16 | Cabra | A single Canarian goat standing in a neutral pose, dark brown coat, long backward-curving horns. | 4.000 | Cabra |
 | 17 | Buey de la romería | A single brown ox standing in a neutral pose, short horns, a wooden yoke decorated with small flowers. | 4.000 | Buey |
 | 18 | Entrenadores por oficio (uno cada vez) | Bañista: a beach-goer in a striped swimsuit and sandals with a sun hat. Excursionista: a hiker with a backpack, cap and boots. Estudiante: a teenager with a school backpack and trainers. Pastor: an old goatherd with a wide hat, waistcoat and a long wooden staff (staff held at the side). Surfista: a surfer in a short wetsuit. Pescadora: a woman in yellow waterproofs and rubber boots. | 5.000 | El oficio |
 
 ## 5. Fondos de combate
 
-- **Ya en el juego (2026-12-09):** la cueva de Ajuy, las cumbres y el gimnasio Eléctrico.
-- **Guayadeque (gc-barranco): la subida no llegó.** En GitHub sigue el del 2026-11-29. Súbelo otra
-  vez como «Fondos Combate Guayadeque».
-- **El pinar (gc-pinar):** pasarlo a dibujo como los demás.
+- **Ya en el juego (2026-12-09):** Guayadeque y el pinar repintados, además de la cueva de Ajuy, las
+  cumbres y el gimnasio Eléctrico.
 - **Repintar por R8, con letreros o marcas reales:**
   - el terrero (gc-terrero), con «Federación de Lucha», «Gimnasio Municipal» y patrocinadores;
   - la evolución de Lucha, con carteles y escudos;
   - la de Aire, con «Whirlwind» escrito;
   - la de Roca, con rótulos en inglés.
-- **Volver a subir** el de la evolución Infernal.
-- **Pintar los cuatro de Tenerife** (`src/assets/fondos/LEEME.md`): laurisilva, medianías, costa y Las
-  Cañadas.
+- **Los cuatro fondos de combate de Tenerife, que aún no existen** (hoy Tenerife usa los de Gran
+  Canaria). Uno por paisaje, como en las otras islas:
+  - **laurisilva:** el monte de Anaga, bosque de laureles con niebla;
+  - **medianías:** La Laguna, La Matanza y Tegueste, huertas y casas de campo;
+  - **costa:** Puerto de la Cruz, Los Gigantes y Los Cristianos;
+  - **Las Cañadas:** la subida al Teide, lava y piedras de colores.
+
+  Con el llano delante, abajo a la izquierda, y otro más pequeño detrás a la derecha, como Guayadeque.
 
 ## 6. Probar y puntuar de 1 a 5
 
 En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a otra isla»).
 
-**Nuevo (2026-12-09):**
+**Nuevo (2026-12-09, tarde):**
+
+1. **Guayadeque y el pinar** repintados, y tu criatura más abajo en la cueva de Ajuy y en Cumbres
+   (en Cumbres, ahora en el camino).
+2. **Dumbotron es Infernal/Acero:** recibe ×4 de Tierra y ×2 de Lucha, y aguanta algo más por la
+   compensación.
+3. **El ornitorrinco ya no aprende ataques mágicos:** al 47, su forma final aprende **Zambullida
+   eléctrica**, físico y solo suyo.
+
+**Nuevo (2026-12-09, mañana):**
 
 1. **Las Eléctricas de Gran Canaria** (Viajar a otra isla → Gran Canaria):
    - en La Isleta, Boltif y, muy rara (3 %), **Quantum**: puntúa de 1 a 5 si está guapo;
