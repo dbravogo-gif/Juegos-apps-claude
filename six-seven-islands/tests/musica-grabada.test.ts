@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import { ISLA_1 } from '../src/data/isla1';
 import { ISLA_2 } from '../src/data/isla2';
 import { ISLA_3 } from '../src/data/isla3';
-import { existsSync } from 'node:fs';
 import { ZONAS_CON_MUSICA, agrupar, elegirPista, esCombateImportante, gimnasioDe, listaPara, porGimnasio, semillaDe } from '../src/sistemas/sonido/musica-grabada';
 
 describe('música grabada', () => {
@@ -68,6 +67,7 @@ describe('música de cada gimnasio', () => {
   });
 
   it('el gimnasio Eléctrico tiene la pista del autor', () => {
-    expect(existsSync(new URL('../src/assets/musica/gimnasios/electrico.mp3', import.meta.url))).toBe(true);
+    // Con import.meta.glob de Vite, sin los tipos de Node.
+    expect(Object.keys(import.meta.glob('../src/assets/musica/gimnasios/*.mp3'))).toContain('../src/assets/musica/gimnasios/electrico.mp3');
   });
 });
