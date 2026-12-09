@@ -38,13 +38,14 @@ export const AZOTEA_PLANA: Readonly<Record<string, AzoteaPlana>> = {
 export const REFUGIO_MESHY = 'centro-salud';
 
 /**
- * El gimnasio de cada tipo, provisional: el autor rehará algunos (2026-12-08). El de Lucha (Agaete)
- * sigue de código hasta que llegue el suyo.
+ * El gimnasio de cada tipo, de Meshy (autor, 2026-12-08: el modelo vale; lo que falta es el interior).
+ * El de Lucha (Agaete) llegó el 2026-12-09.
  */
 export const GIMNASIOS_MESHY: Readonly<Record<string, string>> = {
   roca: 'gimnasio-lanzarote',
   aire: 'gimnasio-fuerteventura',
   electrico: 'gimnasio-las-palmas',
+  lucha: 'gimnasio-agaete',
   agua: 'gimnasio-tenerife',
 };
 

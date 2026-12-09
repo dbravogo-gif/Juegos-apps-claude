@@ -188,5 +188,30 @@
   "id": "01a22a0e-43c4-71e0-bb95-ac45a17a3975",
   "base": "3. Robot",
   "modo": "dificil"
+ },
+ "107": {
+  "id": "01a2583b-a052-7168-a7e5-929095ae0fae",
+  "base": "Pok107. Voltecko",
+  "modo": "normal"
+ },
+ "108": {
+  "id": "01a2583b-a56a-70ff-8f79-29c70279df86",
+  "base": "Pok108. Ampertan",
+  "modo": "normal"
+ },
+ "82": {
+  "id": "01a2583b-a9eb-712b-b068-4e47b4846e16",
+  "base": "Pok82. Boltif",
+  "modo": "dificil"
+ },
+ "83": {
+  "id": "01a2583b-b189-74a4-974d-b8f798809457",
+  "base": "Pok83. Bolterion",
+  "modo": "dificil"
+ },
+ "86": {
+  "id": "01a2583b-b957-7657-9108-f2dfa286df68",
+  "base": "Pok86. Quantum",
+  "modo": "dificil"
  }
 }
