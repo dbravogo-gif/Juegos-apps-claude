@@ -16,6 +16,11 @@ Actualizado: 2026-12-09.
     amigo**: la rama va a por él, al final se la quita y la usa contra ti, y tú la recuperas. Otra
     opción: un desconocido, por ejemplo un antiguo elegido.
 - **Lanzarote:** qué entrenadores y zonas de captura hay que mejorar.
+- **Limpieza de GitHub** (2 minutos; Claude no puede borrar ramas): en
+  [ramas](https://github.com/dbravogo-gif/Juegos-apps-claude/branches), papelera en estas seis, ya
+  fusionadas: `amazing-davinci-mkfusb`, `exciting-johnson-dala9e`, `habit-rpg-building-game-tmidta`,
+  `nuevo-proyecto-53mhyp`, `vibrant-franklin-1woz09` y `wizardly-albattani-tqkgs2`. ¿Y
+  `compassionate-meitner-0h6dlw`, la app Chispa que nunca se fusionó? La dejo si no dices nada.
 
 ## 2. Subir
 
@@ -24,22 +29,34 @@ Cada cosa, a su enlace de subida, con el nombre que se indica.
 | Qué | Dónde | Nombre |
 | --- | --- | --- |
 | Personajes: imágenes y GLB de los cuatro protagonistas, tendero, enfermera, marinero y líderes | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Dani quieto», «Lider roca reto»… (`conceptos/personajes/LEEME.md`) |
-| Sonido de referencia (sección 3) | [sonidos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/sonidos) | El que tenga |
+| Iniciales acercándose y oliendo la mano (la escena de recibir la inicial): la cría, forma 1 de cada una | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Inicial agua oler», «Inicial roca oler»… |
+| Packs de sonido de Kenney (sección 3) | [sonidos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/sonidos) | El .zip tal cual |
 | Fondos de combate (sección 5) | [fondos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/fondos) | «Fondos Combate <paisaje>» |
 | Música de Pixabay, tal cual se descarga: combates normales, importantes y ciudades | `src/assets/musica/LEEME.md` | La carpeta de cada una |
 
-## 3. Sonido de referencia
+## 3. Sonido
 
-Los **sonidos de rango** suenan al aparecer una salvaje y al sacar una criatura. Son más épicos cuanto
-mejor es la criatura: rangos 1 a 4, y uno para las legendarias. Te parecían «demasiado retro, poco
-currados» (2026-11-28).
+Lo que pediste: golpes según la eficacia, inicio de combate, uno para cada gimnasio y la evolución.
 
-- Pasa uno o dos que te gusten, como referencia del estilo: un archivo o un enlace de Pixabay o de
-  freesound (con licencia CC0).
-- Con eso, Claude los rehace por código en ese estilo, o usa el archivo si su licencia lo permite
-  (se apunta en `CREDITS.md`).
+- **Golpes, inicio de combate y evolución:** packs de Kenney, gratis y CC0 (libres, sin atribución
+  obligatoria). Su web no deja descargar a Claude, así que bájalos tú. En cada página, «Download» y
+  después «Continue without donating». Sube cada .zip tal cual a
+  [sonidos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/sonidos):
+  - [Impact Sounds](https://kenney.nl/assets/impact-sounds): 130 golpes;
+  - [RPG Audio](https://kenney.nl/assets/rpg-audio): golpes, metal y magia;
+  - [Music Jingles](https://kenney.nl/assets/music-jingles): 85 fanfarrias cortas, para el inicio
+    de combate y la evolución.
 
-Se prueban en Opciones → Probar sonidos.
+  Con eso, Claude pone 3 o 4 candidatos de cada cosa en Opciones → Probar sonidos, y tú eliges.
+- **Música de cada gimnasio:** de Pixabay, como el resto de la música. Búsquedas que propongo:
+  Roca «tribal drums», Aire «flute wind», Eléctrico «synth arpeggio» (como tu referencia), Agua
+  «ocean ambient» y Lucha «taiko». Sube cada una con el nombre del tipo («Gimnasio electrico.mp3») a
+  [importante](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/src/assets/musica/importante);
+  Claude la engancha a su gimnasio.
+- **Tu referencia del Eléctrico** (11 s de arpegios de sintetizador): ¿de dónde es? Si es de
+  Pixabay, pásame el enlace o el nombre y la pongo tal cual en el gimnasio Eléctrico.
+- **Sonidos de rango**, de antes: suenan al aparecer una salvaje y al sacar una criatura, y te
+  parecían «demasiado retro». Si alguno de Kenney te gusta para eso, dímelo.
 
 ## 4. Modelos de Meshy que faltan (prompts para Gemini)
 
@@ -105,11 +122,14 @@ En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a ot
 
 **Nuevo (2026-12-09, tarde):**
 
-1. **Guayadeque y el pinar** repintados, y tu criatura más abajo en la cueva de Ajuy y en Cumbres
+1. **Cabras y gallotias** (Fuerteventura, Betancuria): las cabras comen, cada una a su ritmo; las
+   gallotias toman el sol encima de algunos muros y al pie de algunos riscos. ¿Se ven bien, o más
+   grandes?
+2. **Guayadeque y el pinar** repintados, y tu criatura más abajo en la cueva de Ajuy y en Cumbres
    (en Cumbres, ahora en el camino).
-2. **Dumbotron es Infernal/Acero:** recibe ×4 de Tierra y ×2 de Lucha, y aguanta algo más por la
+3. **Dumbotron es Infernal/Acero:** recibe ×4 de Tierra y ×2 de Lucha, y aguanta algo más por la
    compensación.
-3. **El ornitorrinco ya no aprende ataques mágicos:** al 47, su forma final aprende **Zambullida
+4. **El ornitorrinco ya no aprende ataques mágicos:** al 47, su forma final aprende **Zambullida
    eléctrica**, físico y solo suyo.
 
 **Nuevo (2026-12-09, mañana):**
