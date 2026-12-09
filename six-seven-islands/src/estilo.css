@@ -378,6 +378,18 @@ body {
   object-fit: contain;
 }
 
+/* Un amigo sin foto todavía: la inicial de su nombre, del mismo tamaño que la foto. */
+.inicio-sin-foto {
+  display: grid;
+  place-items: center;
+  width: 150px;
+  height: 200px;
+  border-radius: 10px;
+  background: #f3e9df;
+  color: var(--coral);
+  font: 800 72px/1 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
 .inicio-carta figcaption {
   margin-top: 6px;
   font: 800 18px/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif;
