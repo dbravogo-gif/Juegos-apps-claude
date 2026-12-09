@@ -94,6 +94,9 @@ export const LEYENDA = {
   q: 'sofá',
   // Gimnasios (2026-11-13): una palanca que abre una compuerta (no se pisa; se usa con A).
   p: 'palanca',
+  // Interiores con cosas (PLAN-INTERIORES.md, 2026-12-09): se registran con A.
+  '*': 'papelera',
+  '+': 'baúl',
 } as const;
 
 export type Casilla = keyof typeof LEYENDA;
@@ -101,7 +104,7 @@ export type Casilla = keyof typeof LEYENDA;
 /** Se pueden pisar. Las X también, cuando su condición se cumple. */
 export const TRANSITABLES: ReadonlySet<string> = new Set(['.', ',', ':', '_', '"', ';', 'a', 'd', 'P', 'm', 't', 'D', 'W', 'u', 'i']);
 /** Muebles de los interiores: no se pisan y se dibujan como piezas. */
-export const MUEBLES: ReadonlySet<string> = new Set(['o', 'h', 'c', 'k', 'l', 'v', 'e', 'j', 'n', 'q', 'z']);
+export const MUEBLES: ReadonlySet<string> = new Set(['o', 'h', 'c', 'k', 'l', 'v', 'e', 'j', 'n', 'q', 'z', '*', '+']);
 /** Terreno de encuentros: la hierba alta, el malpaís, la arena de las dunas y el agua de buceo. */
 export const DE_ENCUENTROS: ReadonlySet<string> = new Set(['"', ';', 'D', 'i']);
 /** Las letras de los edificios. Cada grupo de casillas iguales y contiguas es un edificio. */
@@ -232,6 +235,8 @@ export interface DefZona {
   aspas?: Readonly<Record<string, string>>;
   /** Lo que se lee al mirar una roca grabada (`g`) o una escultura (`f`), por casilla. */
   letreros?: Readonly<Record<string, string>>;
+  /** Muebles que se registran (`MUEBLES`), por casilla (`"x,y"` de la zona). */
+  muebles?: Readonly<Record<string, DefMueble>>;
   personajes: readonly Personaje[];
   /** Cómo se dibujan sus casas (por defecto, rurales; en la capital, de balcones). */
   casas?: EstiloCasas;
@@ -372,6 +377,10 @@ export function construirMundo(isla: DefIsla): Mundo {
         if ((c === 'g' || c === 'f') && !z.letreros?.[`${x},${y}`]) throw new Error(`Zona «${z.id}»: la roca grabada o escultura de ${x},${y} no tiene texto`);
       }),
     );
+    for (const k of Object.keys(z.muebles ?? {})) {
+      const [x, y] = k.split(',').map(Number);
+      if (!MUEBLES.has(z.mapa[y]?.[x] ?? '')) throw new Error(`Zona «${z.id}»: en ${k} no hay un mueble que registrar`);
+    }
     for (const p of z.personajes) {
       const k = clave(z.origen.x + p.x, z.origen.y + p.y);
       const debajo = casillas.get(k);
@@ -399,6 +408,29 @@ export function construirMundo(isla: DefIsla): Mundo {
 }
 
 /** Un interior: una sala pequeña aparte, con su propio mapa (ISLA-1.md, «Decisiones técnicas»). */
+/** Un texto de un mueble que depende de la historia: el primero que encaja es el que se lee. */
+export interface TextoMueble {
+  con?: Condicion;
+  sin?: Condicion;
+  /** Cada línea, una caja del diálogo (separadas por `\n`). */
+  texto: string;
+}
+
+/**
+ * Un mueble que se registra con A (PLAN-INTERIORES.md): una papelera, un baúl, una estantería, una
+ * radio… Da su objeto una sola vez (`id`, en `recogidos`) y, si no, se lee su texto.
+ */
+export interface DefMueble {
+  /** Único en todo el juego: se guarda en `recogidos` al sacar el objeto. */
+  id: string;
+  /** El objeto (uno), si lo hay. */
+  objeto?: string;
+  /** Dónde está, para el mensaje: «Rebuscas en la papelera…». */
+  lugar: string;
+  /** Lo que se lee (sin objeto, o ya sacado). Si no hay, «No hay nada más.». */
+  textos?: readonly TextoMueble[];
+}
+
 export interface DefInterior {
   id: string;
   nombre: string;
@@ -415,6 +447,7 @@ export interface DefInterior {
   corrientes?: Readonly<Record<string, Corriente>>;
   aspas?: Readonly<Record<string, string>>;
   palancas?: Readonly<Record<string, string>>;
+  muebles?: Readonly<Record<string, DefMueble>>;
   /**
    * A oscuras (el gimnasio Eléctrico): solo se ve alrededor del jugador y, con cada relámpago, todo.
    * Solo se dibuja; las reglas son las de siempre. Sus muros bajos (`=`) dejan ver por encima.
@@ -427,7 +460,7 @@ export interface DefInterior {
  * que sus casillas tienen claves propias y se dibuja aparte sin estorbar.
  */
 export function construirInterior(def: DefInterior, origen: { x: number; y: number }): Mundo {
-  const zona: DefZona = { id: def.id, nombre: def.nombre, origen, mapa: def.mapa, altura: 0, hierbaObligatoria: false, personajes: def.personajes, cierres: def.cierres, palancas: def.palancas, objetos: def.objetos, corrientes: def.corrientes, aspas: def.aspas };
+  const zona: DefZona = { id: def.id, nombre: def.nombre, origen, mapa: def.mapa, altura: 0, hierbaObligatoria: false, personajes: def.personajes, cierres: def.cierres, palancas: def.palancas, objetos: def.objetos, corrientes: def.corrientes, aspas: def.aspas, muebles: def.muebles };
   return construirMundo({ id: def.id, zonas: [zona], inicio: { zona: def.id, ...def.entrada } });
 }
 
@@ -518,6 +551,21 @@ export function palancaEn(m: Mundo, k: number): string | undefined {
   if (!z) return undefined;
   const [x, y] = deClave(k);
   return z.palancas?.[`${x - z.origen.x},${y - z.origen.y}`];
+}
+
+/** El mueble que se registra en la casilla `k`, si lo hay. */
+export function muebleEn(m: Mundo, k: number): DefMueble | undefined {
+  const cm = m.casillas.get(k);
+  const z = cm && MUEBLES.has(cm.c) ? m.zonas.get(cm.zona) : undefined;
+  if (!z?.muebles) return undefined;
+  const [x, y] = deClave(k);
+  return z.muebles[`${x - z.origen.x},${y - z.origen.y}`];
+}
+
+/** El texto de un mueble que toca leer con estas condiciones (el primero que encaja). */
+export function textoMueble(mueble: DefMueble, condiciones: readonly Condicion[]): string {
+  const t = mueble.textos?.find((v) => (!v.con || condiciones.includes(v.con)) && (!v.sin || !condiciones.includes(v.sin)));
+  return t?.texto ?? 'No hay nada más.';
 }
 
 /** Todas las casillas a las que se llega andando desde las de partida. */

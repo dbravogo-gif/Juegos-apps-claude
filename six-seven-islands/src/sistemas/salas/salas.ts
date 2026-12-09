@@ -118,6 +118,17 @@ function mueble(M: Montaje, c: string, x: number, z: number, n: number): void {
       M.caja(0.56, 0.36, 0.02, x, y + 0.18, z + 0.085, COLORES.ojo, 1.3);
       for (const [dx, dz] of [[-0.2, -0.3], [0.2, -0.3], [-0.2, -0.1], [0.2, -0.1]]) M.pon(new CylinderGeometry(0.08, 0.08, 0.02, 12).translate(x + dx, y + 0.86, z + dz), COLORES.ojo, 1.4);
       break;
+    case '*': // papelera de rejilla verde, con su borde
+      M.pon(new CylinderGeometry(0.17, 0.14, 0.42, 12).translate(x, y + 0.21, z), COLORES.carpinteriaVerde, 0.95);
+      M.pon(new CylinderGeometry(0.15, 0.15, 0.02, 12).translate(x, y + 0.01, z), COLORES.carpinteriaVerde, 0.7);
+      M.pon(new CylinderGeometry(0.18, 0.18, 0.03, 12).translate(x, y + 0.42, z), COLORES.carpinteriaVerde, 1.2);
+      break;
+    case '+': // baúl de madera con flejes y la tapa abombada
+      M.cajaRedonda(0.78, 0.38, 0.48, x, y, z, COLORES.balcon, 0.03);
+      M.pon(new CylinderGeometry(0.24, 0.24, 0.78, 12, 1, false, 0, Math.PI).rotateZ(Math.PI / 2).translate(x, y + 0.38, z), COLORES.balcon, 1.1);
+      for (const s of [-0.26, 0.26]) M.caja(0.05, 0.4, 0.5, x + s, y, z, COLORES.ojo, 1.2);
+      M.caja(0.1, 0.1, 0.02, x, y + 0.3, z + 0.25, COLORES.fachadaAmarilla, 1.2);
+      break;
     case 'q': // sofá con brazos y cojín
       M.cajaRedonda(0.86, 0.3, 0.6, x, y, z - 0.05, COLORES.toldoAzul, 0.06);
       M.cajaRedonda(0.86, 0.45, 0.15, x, y + 0.3, z - 0.29, COLORES.toldoAzul, 0.05, 0.92);
