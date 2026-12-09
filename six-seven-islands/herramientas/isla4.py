@@ -55,11 +55,13 @@ z.r(6, 1, 18, 4, '.')                                           # el parque Garc
 for x, y in ((7, 1), (10, 1), (18, 1), (22, 2), (8, 4), (20, 4)): z.p(x, y, 'T')
 z.p(14, 2, 'f')                                                 # el reloj de flores
 z.edificio(6, 9, 4, 3, 'R', 7, 'refugio-santacruz')
-z.edificio(11, 9, 4, 3, 'S', 12, 'tienda-santacruz')
+z.edificio(11, 9, 4, 3, 'C', 12, 'casa-santacruz-5')
 z.edificio(16, 9, 4, 3, 'C', 17, 'casa-santacruz-1')
 z.edificio(21, 9, 4, 3, 'C', 22, 'casa-santacruz-2')
 z.edificio(6, 15, 4, 4, 'C', 7, 'casa-santacruz-3')
-z.r(11, 14, 6, 5, 'M')                                          # el museo de la naturaleza (sin puerta)
+# El centro comercial Meridiano, la única tienda grande del juego (autor, 2026-12-09): los grandes
+# almacenes de Meshy, en el solar más grande de la calle, con dos puertas.
+z.edificio(11, 14, 6, 4, 'S', 13, 'tienda-santacruz'); z.p(14, 18, 'd'); z.puertas.append((14, 18, 'tienda-santacruz'))
 z.r(18, 13, 8, 6, '.'); z.r(20, 15, 4, 2, '~')                  # la plaza de España, con su lago
 for x, y in ((18, 13), (25, 13), (18, 18), (25, 18)): z.p(x, y, 'T')
 z.p(19, 15, 'f')                                                # la fuente del lago
