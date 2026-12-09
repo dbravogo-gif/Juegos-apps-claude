@@ -98,6 +98,12 @@ recordar movimientos… e ideas de Pokémon que aún no se hayan visto». Mecán
   ataques en Las Palmas («La casa del recordador», 500 por ataque, `PRECIO_RECORDAR` en
   `core/economia.ts`). Ofrece los ataques de su línea hasta su nivel que no sabe; si sabe cuatro,
   pasa por la pantalla de olvidar. Pruebas: `tests/servicios.test.ts`.
+- **Paso 3 (2026-12-09), la pesca:** la caña la da la redera de Famara con su recado (tenerla es
+  haberlo cumplido, así que vale para partidas hechas). Mirando al mar, fuera, A echa la caña: de 1 a
+  3 s después pica (3 de cada 4 veces) y hay 0,6 s para tirar; antes o después, se escapa. Corcho,
+  sedal y «!» sobre el jugador. Tabla de pesca por isla con criaturas de agua con modelo, a los
+  niveles de la isla (`PESCA_ISLAn` en `encuentros-islaN.ts`). Núcleo: `core/pesca.ts`; pruebas:
+  `tests/pesca.test.ts`. Los regalos únicos de los vecinos siguen pendientes (con huevos y fósiles).
 
 ## Orden de construcción recomendado (cada paso, publicado y jugable)
 

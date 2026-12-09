@@ -3,7 +3,7 @@
 // En El Golfo, la primera hierba, casi no sale la de Planta y sale floja: con la inicial de Agua
 // era muy difícil empezar (probador, 2026-11-12).
 
-import type { TablaEncuentros } from '../core/encuentros';
+import type { EntradaEncuentro, TablaEncuentros } from '../core/encuentros';
 
 // Con las criaturas del autor que ya tienen modelo (2026-11-19), en sus hierbas de PLAN-CRIATURAS.md;
 // las que aún no tienen modelo no salen, y su parte se reparte entre las demás. Ninguna hierba saca
@@ -38,3 +38,12 @@ export const ENCUENTROS_ISLA1: TablaEncuentros = {
     { especie: 'c012-1', nivel: [7, 8], peso: 10 },
   ],
 };
+
+// Con la caña (la redera de Famara, al final de la isla): Nageel 45, el pez flojo que crece mucho;
+// Salmite 30, Aculiso 20 y Seacumber 5, el raro (de Fuerteventura).
+export const PESCA_ISLA1: readonly EntradaEncuentro[] = [
+  { especie: 'c041-1', nivel: [5, 8], peso: 45 },
+  { especie: 'c018-1', nivel: [7, 9], peso: 30 },
+  { especie: 'c037-1', nivel: [7, 9], peso: 20 },
+  { especie: 'c051-1', nivel: [8, 9], peso: 5 },
+];

@@ -6,6 +6,7 @@
 // Las funciones reciben el mapa activo: la isla o el interior donde está el jugador.
 
 import { DE_ENCUENTROS, EDIFICIOS, aspasEn, cierreEn, clave, corrienteEn, letreroEn, muebleEn, palancaEn, presente, textoMueble, transitable, type Condicion, type Direccion, type Mundo } from './mundo';
+import { CON_CANA } from './pesca';
 
 /** Pasos fijos que se tarda en cruzar una casilla: 11 a 60 Hz, unos 0,18 s. */
 export const PASOS_POR_CASILLA = 11;
@@ -60,6 +61,8 @@ export type EventoExplorar =
   /** Girar las aspas que se tienen delante (`activas`: estaban giradas). */
   | { tipo: 'aspas'; id: string; activas: boolean }
   | { tipo: 'letrero'; texto: string }
+  /** Con la caña y mirando al agua, A la echa (core/pesca.ts). */
+  | { tipo: 'pescar'; zona: string }
   /** Ha terminado un paso sobre terreno de encuentros: quien juega sortea si sale una criatura. */
   | { tipo: 'hierba'; zona: string; terreno: string }
   /** Se intenta andar contra algo que no se cruza: una vez por intento, para que suene el golpe. */
@@ -231,7 +234,12 @@ export function interactuar(m: Mundo, e: EstadoExplorar): EventoExplorar[] {
   }
   const mostrador = m.casillas.get(clave(e.x + dx, e.y + dy))?.c === 'c';
   const p = m.ocupadas.get(mostrador ? clave(e.x + 2 * dx, e.y + 2 * dy) : clave(e.x + dx, e.y + dy));
-  return p && presente(p.personaje, e.condiciones) ? [{ tipo: 'hablar', zona: p.zona, personaje: p.personaje.id }] : [];
+  if (p && presente(p.personaje, e.condiciones)) return [{ tipo: 'hablar', zona: p.zona, personaje: p.personaje.id }];
+  // El agua de fuera (en los gimnasios no se pesca): con la caña se pesca; sin ella, una pista.
+  if (!e.dentro && m.casillas.get(clave(e.x + dx, e.y + dy))?.c === '~') {
+    return e.condiciones.includes(CON_CANA) ? [{ tipo: 'pescar', zona: e.zona }] : [{ tipo: 'letrero', texto: 'Se ven peces cerca de la orilla. Con una caña se podría pescar.' }];
+  }
+  return [];
 }
 
 /** Cumple una condición (elegir la inicial, el anciano, el gimnasio): abre sus pasos. */

@@ -5,6 +5,7 @@
 // «partida» en cada fotograma y no lo cambia.
 
 import { completa, lineaActual } from '../../core/guion';
+import { textoPesca } from '../../core/pesca';
 import { svgPintadera } from '../../arte/pintaderas';
 import { MEDALLAS } from '../../data/medallas';
 import { COLOR_CRIATURA, TIPOS } from '../../data/tipos';
@@ -183,12 +184,27 @@ export class Interfaz implements Subsistema {
     this.calima.classList.toggle('viento', clima === 'viento');
     this.calima.classList.toggle('niebla', clima === 'niebla');
     // La ayuda de las teclas de explorar, tampoco en el menú ni en la tienda (tienen la suya).
-    this.ayuda.hidden = this.partida.dialogo !== null || oculta || modo === 'menu';
+    this.ayuda.hidden = this.partida.dialogo !== null || this.partida.pesca !== null || oculta || modo === 'menu';
     if (oculta || modo === 'menu') this.cartel.classList.remove('visible');
   }
 
   private pintarDialogo(): void {
     const d = this.partida.dialogo;
+    // Con la caña echada, la caja dice cómo va (core/pesca.ts), sin ▼: no se pasa con A.
+    const pesca = this.partida.pesca;
+    if (!d && pesca) {
+      const texto = textoPesca(pesca);
+      const clave = `pesca|${texto}`;
+      if (clave === this.pintado) return;
+      this.pintado = clave;
+      this.caja.hidden = false;
+      this.caja.classList.remove('movil');
+      this.quien.hidden = true;
+      this.texto.textContent = texto;
+      this.opciones.hidden = true;
+      this.seguir.hidden = true;
+      return;
+    }
     if (!d) {
       if (this.pintado) {
         this.caja.hidden = true;

@@ -3,7 +3,7 @@
 // En La Isleta, las eléctricas que ya hay (Boltif y, rara y difícil de capturar, Quantum; 2026-12-09)
 // con gaviotas, peces, bichos y, rara, una brasa. Ninguna sale evolucionada antes de tiempo.
 
-import type { TablaEncuentros } from '../core/encuentros';
+import type { EntradaEncuentro, TablaEncuentros } from '../core/encuentros';
 
 export const ENCUENTROS_ISLA3: TablaEncuentros = {
   isleta: [
@@ -71,3 +71,12 @@ export const ENCUENTROS_ISLA3: TablaEncuentros = {
     { especie: 'c051-2', nivel: [25, 27], peso: 30 },
   ],
 };
+
+// Pesca: Nageel 25, Boltif 25, Salmite 25, Seabrune 15 y Levarok 10, el raro.
+export const PESCA_ISLA3: readonly EntradaEncuentro[] = [
+  { especie: 'c041-1', nivel: [18, 20], peso: 25 },
+  { especie: 'c057-1', nivel: [20, 23], peso: 25 },
+  { especie: 'c018-1', nivel: [20, 24], peso: 25 },
+  { especie: 'c051-2', nivel: [24, 26], peso: 15 },
+  { especie: 'c041-2', nivel: [21, 24], peso: 10 },
+];
