@@ -1,8 +1,8 @@
 /**
  * Los modelos sueltos de Meshy del autor (2026-12-09), en `public/modelos/`: animales y vehículos.
  * - `medida`: el alto o el largo, en casillas; los animales, algo mayores que en la realidad para que
- *   se lean desde la cámara; la guagua, sus tres casillas, y el barco, algo más que su grupo (con
- *   dos casillas se veía menor que las barcas).
+ *   se lean desde la cámara; la guagua, sus tres casillas, y el barco, 6 (unas cuatro barcas: con 3,4
+ *   parecía poco más que una; autor, 2026-12-09). mar.ts le guarda el sitio (huellaBarcos).
  * - `clip`: la animación que repite (la cabra come). Sin clip, la postura de reposo del modelo: el
  *   camello traía la de un zorro olfateando (con una pata en alto) y el buey solo la de andar, que,
  *   parada en su primer fotograma, lo dejaba a media zancada (probador, 2026-12-09).
@@ -15,7 +15,7 @@ export const SUELTOS: Record<Suelto, { ruta: string; medida: number; eje: 'alto'
   camello: { ruta: 'animales/camello.glb', medida: 1.3, eje: 'alto', clip: null },
   // Alto como 3/4 del jugador (1,25): a 0,69 parecían terneros (probador, 2026-12-09).
   buey: { ruta: 'animales/buey.glb', medida: 0.9, eje: 'alto', clip: null, frente: Math.PI / 2 },
-  barco: { ruta: 'vehiculos/barco.glb', medida: 3.4, eje: 'largo', clip: null, frente: Math.PI },
+  barco: { ruta: 'vehiculos/barco.glb', medida: 6, eje: 'largo', clip: null, frente: Math.PI },
   // Más alta que el jugador: a 2,5 de largo se quedaba en 1,1 (probador, 2026-12-09).
   guagua: { ruta: 'vehiculos/guagua.glb', medida: 3, eje: 'largo', clip: null, frente: Math.PI },
 };

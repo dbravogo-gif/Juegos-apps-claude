@@ -5,7 +5,8 @@ import { TRANSITABLES, clave, construirMundo, deClave } from '../src/core/mundo'
 import { ISLA_1 } from '../src/data/isla1';
 import { ISLA_2 } from '../src/data/isla2';
 import { cumbres } from '../src/sistemas/mundo/terreno';
-import { DISTANCIA_BOYAS, DISTANCIA_MINIMA, claveMar, distanciasMar, esMar, geometriaEspuma, geometriaPiezasMar, marAbierto, planMar } from '../src/sistemas/mundo/mar';
+import { DISTANCIA_BOYAS, DISTANCIA_MINIMA, claveMar, distanciasMar, esMar, geometriaEspuma, geometriaPiezasMar, huellaBarcos, marAbierto, planMar } from '../src/sistemas/mundo/mar';
+import { ISLAS } from '../src/data/islas';
 import { piezaKit, type PiezaKit } from '../src/sistemas/mundo/kit';
 import { carasSolapadas } from './utiles/coplanares';
 
@@ -16,6 +17,17 @@ const plan = planMar(m, cumbre);
 describe('el mar de Lanzarote', () => {
   it('es determinista', () => {
     expect(planMar(m, cumbre)).toEqual(plan);
+  });
+
+  it('ni barcas ni rocas bajo el barco de línea de ninguna isla (autor, 2026-12-09)', () => {
+    let barcos = 0;
+    for (const isla of Object.values(ISLAS)) {
+      const mi = construirMundo(isla.def);
+      const huella = huellaBarcos(mi);
+      if (huella.size) barcos++;
+      for (const p of planMar(mi, cumbres(mi)).piezas) expect(huella.has(claveMar(p.x, p.y)), `${isla.def.id} ${p.tipo} ${p.x},${p.y}`).toBe(false);
+    }
+    expect(barcos).toBe(5);
   });
 
   it('las rocas, boyas y barcas están en el mar, nunca en tierra ni junto a donde se camina', () => {

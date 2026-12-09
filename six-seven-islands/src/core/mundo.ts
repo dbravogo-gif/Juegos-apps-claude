@@ -610,6 +610,31 @@ export interface Edificio {
   fondo: number;
 }
 
+/** Grupos de casillas contiguas con la misma letra (por ejemplo, cada cono volcánico). */
+export function gruposDe(m: Mundo, letra: Casilla): number[][] {
+  const vistos = new Set<number>();
+  const res: number[][] = [];
+  for (const [k, cm] of m.casillas) {
+    if (cm.c !== letra || vistos.has(k)) continue;
+    const grupo: number[] = [];
+    const pila = [k];
+    vistos.add(k);
+    while (pila.length) {
+      const a = pila.pop()!;
+      grupo.push(a);
+      const [x, y] = deClave(a);
+      for (const b of [clave(x + 1, y), clave(x - 1, y), clave(x, y + 1), clave(x, y - 1)]) {
+        if (!vistos.has(b) && m.casillas.get(b)?.c === letra) {
+          vistos.add(b);
+          pila.push(b);
+        }
+      }
+    }
+    res.push(grupo);
+  }
+  return res;
+}
+
 /** Los edificios de una zona: grupos de casillas con la misma letra, y sus puertas contiguas. */
 export function edificios(m: Mundo, zona: string): Edificio[] {
   const vistos = new Set<number>();
