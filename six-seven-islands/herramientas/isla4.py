@@ -209,7 +209,8 @@ z.edificio(21, 14, 5, 3, 'C', 23, 'guachinche-matanza-2')
 z.edificio(21, 1, 4, 3, 'C', 22, 'casa-matanza')
 for x, y in ((2, 19), (7, 20), (14, 20), (25, 20), (31, 19), (33, 13), (14, 2), (31, 4)): z.p(x, y, 'T')
 # El cauce, a altura 0: los bancales de los lados (de 1 a 4) hacen de paredes y se lee como hondonada.
-alt = alturas(z, lambda x, y, c: 0 if c == '-' else (1 if y < 5 else 2 if y < 10 else 3 if y < 15 else 4) + (1 if c == '#' and 0 < x < 35 and 0 < y < 21 else 0))
+# Los guachinches (filas 14..16) pisan el muro de la fila 15: van enteros a la altura de su puerta (4).
+alt = alturas(z, lambda x, y, c: 0 if c == '-' else 4 if c == 'C' and y >= 14 else (1 if y < 5 else 2 if y < 10 else 3 if y < 15 else 4) + (1 if c == '#' and 0 < x < 35 and 0 < y < 21 else 0))
 zonas['matanza'] = dict(nombre='La Matanza', origen=(-62, -4), z=z, alturas=alt, hierba=True, casas='rural', arboles='almendro', flora='laurisilva', vid='espaldera',
                         suelo="{ V: '#6E5038' }", nota_suelo='Bajo las viñas en espaldera, tierra parda: el picón negro es de La Geria.')
 
@@ -313,7 +314,7 @@ zonas['buzanada'] = dict(nombre='Buzanada', origen=(-40, 60), z=z, alturas=alt, 
 # refugio y la tienda. La parada, arriba a la izquierda. Desde aquí se sube al Teide (fase 4).
 z = Z(34, 24, ':'); z.borde('#')
 z.r(0, 18, 34, 6, '~'); z.r(12, 15, 20, 3, 'a')                  # el mar del sur y la playa
-z.r(4, 15, 2, 7, 'P'); z.r(6, 19, 2, 2, 'B')                    # el muelle y el barco
+z.r(4, 15, 2, 7, 'P'); z.r(6, 20, 2, 2, 'B')                    # el muelle y el barco
 z.camino([(3,1),(3,14)], ancho=2)                               # la calle de la parada
 z.camino([(1,13),(32,13)], ancho=2)                             # el paseo marítimo
 z.camino([(3,7),(30,7)])                                        # la calle de arriba

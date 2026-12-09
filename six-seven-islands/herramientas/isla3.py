@@ -36,7 +36,7 @@ z = Z(36, 32, ':'); z.borde('#')
 z.r(15, 0, 3, 1, ','); z.r(15, 31, 3, 1, ',')                   # subida a La Isleta y bajada a Guayadeque (fase 2)
 z.r(0, 1, 7, 13, '~'); z.r(7, 1, 3, 13, 'a')                    # Las Canteras: el mar al oeste y la playa
 z.r(28, 1, 8, 30, '~')                                          # el mar del puerto, abierto al este
-z.r(25, 3, 3, 1, 'P'); z.r(25, 4, 1, 4, 'P'); z.r(28, 2, 2, 2, 'B')   # el muelle y el barco, al final
+z.r(25, 3, 3, 1, 'P'); z.r(25, 4, 1, 4, 'P'); z.r(28, 3, 2, 3, 'B')   # el muelle y el barco, al final
 z.camino([(15,0),(15,30)], ancho=3)                             # la avenida, de norte a sur
 z.camino([(10,8),(27,8)])                                       # del paseo de la playa al muelle
 z.camino([(18,4),(24,4)])                                       # hacia el muelle por el parque
@@ -221,7 +221,7 @@ z = Z(34, 24, ':'); z.borde('#')
 z.r(16, 23, 3, 1, ',')
 z.r(0, 0, 34, 5, '~'); z.r(0, 0, 4, 24, '~'); z.r(1, 5, 30, 2, 'a')    # el mar al norte y al oeste, y la playa
 z.r(4, 7, 1, 16, 'a')
-z.r(14, 0, 2, 5, 'P'); z.r(16, 2, 2, 2, 'B')                    # el muelle y el barco
+z.r(14, 0, 2, 5, 'P'); z.r(16, 0, 2, 2, 'B')                    # el muelle y el barco, lejos de la playa
 z.p(2, 9, 'I')                                                  # el roque del dedo, en el agua de la orilla
 z.camino([(17,23),(17,7)], ancho=2); z.camino([(5,10),(32,10)]); z.camino([(5,17),(32,17)])
 z.camino([(14,7),(15,7)])

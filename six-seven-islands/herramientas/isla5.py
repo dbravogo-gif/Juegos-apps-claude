@@ -81,7 +81,8 @@ z.r(1, 15, 9, 8, '"')
 for y in (17, 20): z.r(1, y, 9, 1, '='); z.p(3 if y == 17 else 7, y, '"')
 for x, y in ((6, 4), (8, 4), (31, 5), (20, 13), (14, 23), (25, 23), (2, 24)): z.p(x, y, 'T')
 def h_hermigua(x, y, c):
-    if c == '~' or c == 'I' or y <= 3: return 0
+    # La playa a ras del mar; Agulo, entero en la meseta (el refugio y la tienda empiezan en la fila 3).
+    if c in '~Ia': return 0
     return 2 if x <= 16 and y <= 8 else 1
 alt = alturas(z, h_hermigua)
 zonas['hermigua'] = dict(nombre='Hermigua y Agulo', origen=(-24, -26), z=z, alturas=alt, casas='rural', arboles='palmera', flora='humeda')

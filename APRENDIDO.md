@@ -335,3 +335,9 @@ nivel: de nota a regla, y de regla a prueba o hook.
   - Barrera: `tests/historia.test.ts` («la rama que te persigue»): en cada combate de rama, sus
     criaturas son débiles a tu inicial y ninguno de sus tipos te hace ×2. Una barrera nueva se
     comprueba quitando el arreglo y viéndola fallar.
+- **2026-12-09 · Edificios con el solar en dos alturas, arreglados uno a uno** (Six-seven
+  islands). Una casa de Hermigua ya la había movido a mano; el refugio y la tienda de Agulo
+  salieron enterrados (solo los tejados) y dos guachinches de La Matanza, hundidos un piso. El
+  juego apoya cada edificio en la altura de su primera casilla.
+  - Barrera: `tests/edificios-suelo.test.ts`: todas las casillas de cada edificio, a la misma
+    altura, en todas las islas. Comprobada: fallaba con los cuatro.

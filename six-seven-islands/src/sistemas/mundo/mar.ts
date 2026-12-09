@@ -5,7 +5,8 @@
 
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Matrix4, PlaneGeometry, Quaternion, SphereGeometry, Vector3, type BufferGeometry } from 'three/webgpu';
-import { TRANSITABLES, clave, deClave, type Mundo } from '../../core/mundo';
+import { TRANSITABLES, clave, deClave, gruposDe, type Mundo } from '../../core/mundo';
+import { sitioBarco } from '../../arte/sueltos';
 import { NIVEL_MAR } from '../../arte/escala';
 import { pseudo } from './terreno';
 import { VARIANTES } from './kit';
@@ -149,6 +150,18 @@ export function marAbierto(m: Mundo, dist: ReadonlyMap<number, { d: number }>): 
 /** A partir de esta distancia a la costa, el agua ya es mar abierto. */
 const LEJOS_DE_LA_COSTA = 5;
 
+/** Las casillas del mar (claveMar) bajo cada barco de línea y una más alrededor. */
+export function huellaBarcos(m: Mundo): Set<number> {
+  const res = new Set<number>();
+  for (const grupo of gruposDe(m, 'B')) {
+    const b = sitioBarco(grupo.map(deClave), (x, y) => m.casillas.get(clave(x, y))?.c === 'P');
+    for (let y = Math.round(b.z - b.medioZ) - 1; y <= Math.round(b.z + b.medioZ) + 1; y++) {
+      for (let x = Math.round(b.x - b.medioX) - 1; x <= Math.round(b.x + b.medioX) + 1; x++) res.add(claveMar(x, y));
+    }
+  }
+  return res;
+}
+
 /** Qué hay en el mar y dónde. */
 export function planMar(m: Mundo, cumbre: Map<number, number>): PlanMar {
   const dist = distanciasMar(m, cumbre);
@@ -169,6 +182,9 @@ export function planMar(m: Mundo, cumbre: Map<number, number>): PlanMar {
   // `pseudo` de la clave del mar: la misma casilla da siempre lo mismo.
   const claves = [...dist.keys()].sort((a, b) => a - b);
   const abierto = marAbierto(m, dist);
+  // El barco de línea de cada grupo de `B` (sitioBarco), con una casilla de holgura: ni barcas ni
+  // rocas debajo (con 6 casillas de largo, las barcas del puerto le caían encima; autor, 2026-12-09).
+  for (const k of huellaBarcos(m)) ocupadas.add(k);
 
   for (const k of claves) {
     const { d } = dist.get(k)!;
@@ -197,7 +213,7 @@ export function planMar(m: Mundo, cumbre: Map<number, number>): PlanMar {
   for (const k of claves) {
     const { d, origen } = dist.get(k)!;
     const [x, y] = deClaveMar(k);
-    if (d !== DISTANCIA_BOYAS || !esPlaya(origen) || (((x + y) % 3) + 3) % 3 !== 0 || !abierto.has(k)) continue;
+    if (d !== DISTANCIA_BOYAS || !esPlaya(origen) || (((x + y) % 3) + 3) % 3 !== 0 || !abierto.has(k) || ocupadas.has(k)) continue;
     piezas.push({ tipo: 'boya', x, y, altura: NIVEL_MAR - 0.04, escala: 1, giro: 0, semilla: pseudo(k) });
     ocupadas.add(k);
   }

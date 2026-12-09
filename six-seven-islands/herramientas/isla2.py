@@ -34,7 +34,7 @@ z = Z(26, 20, ':'); z.borde('#')
 z.r(0, 0, 26, 4, '~')                                           # el mar
 z.r(1, 4, 24, 1, 'a'); z.r(1, 5, 8, 1, 'a')                     # la playa del pueblo
 z.r(11, 0, 2, 4, 'P')                                           # el muelle
-z.r(13, 1, 2, 2, 'B')                                           # el barco de Lanzarote
+z.r(13, 0, 2, 1, 'B')                                           # el barco de Lanzarote (sale del mapa por el norte)
 z.camino([(11,4),(11,8)], ancho=3)                              # del muelle a la calle mayor
 z.camino([(1,8),(24,8)])                                        # calle mayor
 z.camino([(2,13),(23,13)])                                      # calle de abajo
@@ -163,7 +163,7 @@ z.edificio(22, 3, 7, 5, 'G', 25, 'gimnasio-aire')
 z.edificio(2, 11, 4, 3, 'C', 3, 'casa-morro-1')
 z.edificio(22, 11, 4, 3, 'C', 23, 'casa-morro-2')
 z.r(29, 18, 2, 2, 'F')                                          # el faro
-z.r(18, 20, 2, 3, 'P'); z.r(20, 21, 2, 2, 'B')                  # el muelle y el barco
+z.r(18, 20, 2, 4, 'P'); z.r(20, 22, 2, 2, 'B')                  # el muelle y el barco, lejos de la playa
 for x, y in ((8, 11), (13, 11), (19, 11), (30, 10)): z.p(x, y, 'T')
 # Más vida entre calles (revisión visual, 2026-11-25): palmeras arriba, dos jardines con tuneras entre
 # la calle de las casas y la de la playa, y una escultura. La vecina (11, 15) sigue en su sitio.

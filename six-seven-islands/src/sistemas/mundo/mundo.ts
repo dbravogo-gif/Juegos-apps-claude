@@ -8,7 +8,7 @@ import { AnimationMixer, Box3, BoxGeometry, ConeGeometry, CylinderGeometry, Inst
 import { attribute } from 'three/tsl';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { clone as clonarConEsqueleto } from 'three/addons/utils/SkeletonUtils.js';
-import { TRANSITABLES, clave, deClave, edificios, type Casilla, type DefZona, type Mundo as MundoLogico } from '../../core/mundo';
+import { TRANSITABLES, clave, deClave, edificios, gruposDe, type Casilla, type DefZona } from '../../core/mundo';
 import { MaterialDiorama, sueloY } from '../../arte/material';
 import { COLORES } from '../../arte/paleta';
 import { NIVEL_MAR, alturaSuelo } from '../../arte/escala';
@@ -41,31 +41,6 @@ const RUINA_BAJA = 0.4;
 const TROZO_GRANDE = 48;
 /** Radio de arriba del cono del volcán del kit, sobre 1 de abajo (kit.ts). */
 const BOCA_VOLCAN = 0.32;
-
-/** Grupos de casillas contiguas con la misma letra (por ejemplo, cada cono volcánico). */
-function gruposDe(m: MundoLogico, letra: Casilla): number[][] {
-  const vistos = new Set<number>();
-  const res: number[][] = [];
-  for (const [k, cm] of m.casillas) {
-    if (cm.c !== letra || vistos.has(k)) continue;
-    const grupo: number[] = [];
-    const pila = [k];
-    vistos.add(k);
-    while (pila.length) {
-      const a = pila.pop()!;
-      grupo.push(a);
-      const [x, y] = deClave(a);
-      for (const b of [clave(x + 1, y), clave(x - 1, y), clave(x, y + 1), clave(x, y - 1)]) {
-        if (!vistos.has(b) && m.casillas.get(b)?.c === letra) {
-          vistos.add(b);
-          pila.push(b);
-        }
-      }
-    }
-    res.push(grupo);
-  }
-  return res;
-}
 
 /** Un frasco de poción con su tapón, para los objetos del suelo. La base está en el origen. */
 function frasco(): BufferGeometry {
