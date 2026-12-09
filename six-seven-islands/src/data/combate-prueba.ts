@@ -81,7 +81,7 @@ export const NIVELES_EVOLUCION_INICIAL = [16, 34] as const;
  * Estadísticas propuestas por Claude con el carácter que pidió el autor (2026-11-19), sumando todas
  * lo mismo en cada forma (314, 405 y 530):
  * - Agua: las de su referencia (Totodile, Croconaw y Feraligatr), atacante física;
- * - Infernal: tanque lenta y atacante especial; la 3.ª, Infernal/Acero (autor, 2026-12-09);
+ * - Infernal: tanque lenta y atacante especial; la 2.ª y la 3.ª, Infernal/Acero (autor, 2026-12-09);
  * - Planta: muy rápida y muy buena atacante especial, con poca vida;
  * - Roca: luchadora tanque, bastante lenta;
  * - Tierra: atacante especial bastante rápida, más tanque y peor atacante que la de Planta.
@@ -95,7 +95,7 @@ const FORMAS_INICIALES: Readonly<
 > = {
   agua: { nombres: ['Chicront', 'Krantacor'], tipos: [['agua'], ['agua']], alturas: [0.9, 1.6], bases: [base(65, 80, 80, 59, 63, 58), base(85, 105, 100, 79, 83, 78)] },
   planta: { nombres: ['Sporecko', 'Transcecko'], tipos: [['planta'], ['planta', 'mental']], alturas: [0.9, 1.7], bases: [base(46, 50, 46, 99, 65, 99), base(60, 65, 60, 130, 85, 130)] },
-  infernal: { nombres: ['Hinozö', 'Dumbotron'], tipos: [['infernal'], ['infernal', 'acero']], alturas: [0.9, 1.7], bases: [base(76, 42, 76, 84, 80, 47), base(100, 55, 100, 110, 105, 60)] },
+  infernal: { nombres: ['Hinozö', 'Dumbotron'], tipos: [['infernal', 'acero'], ['infernal', 'acero']], alturas: [0.9, 1.7], bases: [base(76, 42, 76, 84, 80, 47), base(100, 55, 100, 110, 105, 60)] },
   roca: { nombres: ['Uralito', 'Reactolito'], tipos: [['roca', 'veneno'], ['roca', 'veneno']], alturas: [1.0, 1.8], bases: [base(76, 92, 88, 42, 69, 38), base(100, 120, 115, 55, 90, 50)] },
   tierra: { nombres: ['Tsuborei', 'Sunaiki'], tipos: [['tierra', 'espectral'], ['tierra', 'espectral']], alturas: [0.9, 1.7], bases: [base(61, 46, 61, 80, 73, 84), base(80, 60, 80, 105, 95, 110)] },
   electrico: { nombres: ['Voltorrinco', 'Umbrayo'], tipos: [['electrico'], ['electrico', 'oscuridad']], alturas: [0.9, 1.6], bases: [base(65, 85, 62, 49, 59, 85), base(85, 110, 80, 64, 76, 115)] },

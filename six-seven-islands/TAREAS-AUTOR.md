@@ -130,8 +130,8 @@ En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a ot
    quieres más rápido, más cerca o con ← → para girarla tú?
 3. **Guayadeque y el pinar** repintados, y tu criatura más abajo en la cueva de Ajuy y en Cumbres
    (en Cumbres, ahora en el camino).
-4. **Dumbotron es Infernal/Acero:** recibe ×4 de Tierra y ×2 de Lucha, y aguanta algo más por la
-   compensación.
+4. **Hinozö y Dumbotron son Infernal/Acero** (desde la 2.ª forma): reciben ×4 de Tierra y ×2 de
+   Lucha, y aguantan algo más por la compensación.
 5. **El ornitorrinco ya no aprende ataques mágicos:** al 47, su forma final aprende **Zambullida
    eléctrica**, físico y solo suyo.
 
