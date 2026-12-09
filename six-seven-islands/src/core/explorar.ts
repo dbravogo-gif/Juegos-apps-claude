@@ -5,7 +5,7 @@
 //
 // Las funciones reciben el mapa activo: la isla o el interior donde está el jugador.
 
-import { DE_ENCUENTROS, EDIFICIOS, aspasEn, cierreEn, clave, corrienteEn, letreroEn, palancaEn, presente, transitable, type Condicion, type Direccion, type Mundo } from './mundo';
+import { DE_ENCUENTROS, EDIFICIOS, aspasEn, cierreEn, clave, corrienteEn, letreroEn, muebleEn, palancaEn, presente, textoMueble, transitable, type Condicion, type Direccion, type Mundo } from './mundo';
 
 /** Pasos fijos que se tarda en cruzar una casilla: 11 a 60 Hz, unos 0,18 s. */
 export const PASOS_POR_CASILLA = 11;
@@ -46,7 +46,8 @@ export interface EstadoExplorar {
 export type EventoExplorar =
   | { tipo: 'zona'; zona: string }
   | { tipo: 'aviso'; texto: string }
-  | { tipo: 'objeto'; id: string; objeto: string }
+  /** `lugar`: sacado de un mueble («la papelera»), no del suelo. */
+  | { tipo: 'objeto'; id: string; objeto: string; lugar?: string }
   /** Entrar en el edificio de la puerta x,y (de la isla). */
   | { tipo: 'puerta'; x: number; y: number }
   /** Salir del interior por su puerta. */
@@ -219,6 +220,15 @@ export function interactuar(m: Mundo, e: EstadoExplorar): EventoExplorar[] {
   if (letrero) return [{ tipo: 'letrero', texto: letrero }];
   const palanca = palancaEn(m, clave(e.x + dx, e.y + dy));
   if (palanca) return [{ tipo: 'palanca', id: palanca, ya: e.condiciones.includes(`palanca:${palanca}`) }];
+  // Un mueble que se registra: su objeto la primera vez y, después, lo que se lee en él.
+  const mueble = muebleEn(m, clave(e.x + dx, e.y + dy));
+  if (mueble) {
+    if (mueble.objeto && !e.recogidos.includes(mueble.id)) {
+      e.recogidos.push(mueble.id);
+      return [{ tipo: 'objeto', id: mueble.id, objeto: mueble.objeto, lugar: mueble.lugar }];
+    }
+    return [{ tipo: 'letrero', texto: textoMueble(mueble, e.condiciones) }];
+  }
   const mostrador = m.casillas.get(clave(e.x + dx, e.y + dy))?.c === 'c';
   const p = m.ocupadas.get(mostrador ? clave(e.x + 2 * dx, e.y + 2 * dy) : clave(e.x + dx, e.y + dy));
   return p && presente(p.personaje, e.condiciones) ? [{ tipo: 'hablar', zona: p.zona, personaje: p.personaje.id }] : [];

@@ -9,6 +9,7 @@ import { construirMundo, deClave, edificios, type Casilla, type DefInterior, typ
 import { ISLA_1, PUERTAS_ISLA1 } from './isla1';
 import { generarInterior, type InteriorGenerado, type TipoSala } from './generar-interior';
 import { GIMNASIO_ROCA } from './gimnasio-roca';
+import { mueblesDe } from './cosas-casas';
 
 /** La partida empieza dentro de casa: mamá te manda al museo (probador, 2026-11-08). */
 export const SALA_INICIAL = 'casa-jugador';
@@ -110,8 +111,13 @@ export function generarInteriores(
       if (!def || !tipo) continue;
       const tipoSala = def.tipo ?? tipo;
       const s = generarInterior({ tipo: tipoSala, ancho: e.ancho, fondo: e.fondo, plantas: plantasDe(z, tipoSala), semilla: semillaDe(id), juguetes: def.juguetes });
-      res.push({ id, nombre: def.nombre, mapa: s.mapa, personajes: def.gente(s), entrada: s.entrada });
-      if (s.arriba) res.push({ id: ID_ARRIBA(id), nombre: `${def.nombre}, arriba`, mapa: s.arriba.mapa, personajes: [], entrada: s.arriba.llegada });
+      // Lo que se registra en sus muebles (cosas-casas.ts), abajo y arriba.
+      const muebles = mueblesDe(isla.id, id, s.mapa);
+      res.push({ id, nombre: def.nombre, mapa: s.mapa, personajes: def.gente(s), entrada: s.entrada, ...(muebles ? { muebles } : {}) });
+      if (s.arriba) {
+        const mueblesArriba = mueblesDe(isla.id, ID_ARRIBA(id), s.arriba.mapa);
+        res.push({ id: ID_ARRIBA(id), nombre: `${def.nombre}, arriba`, mapa: s.arriba.mapa, personajes: [], entrada: s.arriba.llegada, ...(mueblesArriba ? { muebles: mueblesArriba } : {}) });
+      }
     }
   }
   return res;

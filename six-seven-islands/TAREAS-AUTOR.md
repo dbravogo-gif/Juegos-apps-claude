@@ -121,6 +121,19 @@ portátiles.
 
 En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a otra isla»).
 
+**Nuevo (2026-12-09, última hora): casas con cosas, barcos y edificios.**
+
+1. **Papeleras y baúles:** en muchas casas, A delante de la papelera, el baúl, la estantería o la
+   maceta. La primera vez sale un objeto; después, lo que hay. Prueba en tu casa (el baúl junto a la
+   cama), en Arrecife, Betancuria o La Laguna. ¿Apetece registrar? ¿Hay demasiado o muy poco?
+2. **Pistas de la historia:** estanterías con libros, fotos y radios (arriba, en las casas de dos
+   plantas de Arrecife, Las Palmas y el Puerto de la Cruz). Las radios cambian con lo que has hecho.
+   ¿Se entienden como pistas o despistan?
+3. **Barcos:** ahora miden unas cuatro barcas (antes, poco más de una). Míralos en San Sebastián,
+   Los Cristianos o Corralejo.
+4. **Edificios de Agulo:** el refugio y la tienda ya no están enterrados; tampoco los dos
+   guachinches de La Matanza.
+
 **Nuevo (2026-12-09, más tarde): La Gomera, fase 1.** Viajar a otra isla → La Gomera, o, en tu
 partida, el marinero de Los Cristianos tras ver la puerta del Teide.
 

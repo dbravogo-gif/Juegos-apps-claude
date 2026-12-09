@@ -86,6 +86,10 @@ export function generarInterior(op: OpcionesInterior): InteriorGenerado {
       if (d >= 5 && cx - 2 >= 2) pon(cx - 2, Math.ceil(d / 2), 'o');
       if (w >= 7 && d >= 5) pon(w, Math.ceil(d / 2) + 1, 'q');
       plantas();
+      // La papelera junto a la puerta y, en una de cada dos, un baúl a los pies de la cama: se
+      // registran con A (PLAN-INTERIORES.md, 2026-12-09).
+      pon(1, d, '*');
+      if (op.semilla % 2 === 0 && d >= 4) pon(1, 2, '+');
       res.residente = { x: espejo ? cx - 1 : cx + 1, y: 2 };
       break;
     }
@@ -131,6 +135,7 @@ export function generarInterior(op: OpcionesInterior): InteriorGenerado {
       const fila = Math.max(3, d - 1);
       pon(1, fila, 'o');
       pon(w, fila, 'o');
+      pon(w, d, '*');
       res.cliente = { x: espejo ? w - 1 : 2, y: fila };
       res.residente = { x: cx, y: 1 };
       break;

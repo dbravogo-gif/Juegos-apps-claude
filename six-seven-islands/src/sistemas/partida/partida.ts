@@ -672,7 +672,9 @@ export class Partida implements Subsistema {
       case 'objeto':
         this.mochila[ev.objeto] = (this.mochila[ev.objeto] ?? 0) + 1;
         this.ctx.eventos.emit('objeto:recogido', { id: ev.id, objeto: ev.objeto });
-        this.abrir({ lineas: [{ texto: `Has encontrado ${NOMBRE_OBJETO[ev.objeto] ?? ev.objeto}.` }] }, 'objeto');
+        // Con artículo los de siempre; los demás (discos, remedios), por su nombre del catálogo.
+        const nombre = NOMBRE_OBJETO[ev.objeto] ?? `: ${DATOS.objetos[ev.objeto]?.nombre ?? ev.objeto}`;
+        this.abrir({ lineas: [{ texto: `${ev.lugar ? `Rebuscas en ${ev.lugar}… ` : ''}Has encontrado${nombre.startsWith(':') ? nombre : ` ${nombre}`}.` }] }, 'objeto');
         break;
       case 'puerta': {
         const destino = this.puertas.get(clave(ev.x, ev.y));
