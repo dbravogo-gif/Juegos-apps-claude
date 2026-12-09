@@ -21,7 +21,7 @@ import { bocaCueva } from './kit';
 import { VARIANTES, piezaKit, type PiezaKit } from './kit';
 import { geometriaEspuma, geometriaPiezasMar, planMar } from './mar';
 import { DATOS_COMBATE_PRUEBA } from '../../data/combate-prueba';
-import { AZOTEA_PLANA, EDIFICIOS_MESHY, GIMNASIOS_MESHY, REFUGIO_MESHY, TIENDAS_MESHY, claveEdificio } from '../../data/edificios-meshy';
+import { AZOTEA_PLANA, EDIFICIOS_MESHY, GIMNASIOS_MESHY, REFUGIO_MESHY, TIENDAS_MESHY, TIENDAS_PROPIAS, claveEdificio } from '../../data/edificios-meshy';
 import { aMaterialDelJuego, cargarModelo, rutaModelo } from '../../arte/modelos';
 
 const OCULTA = new Matrix4().makeScale(0, 0, 0);
@@ -326,7 +326,7 @@ export class Mundo implements Subsistema {
           // de la fachada.
           const modelo =
             uso === 'tienda'
-              ? TIENDAS_MESHY[pseudo(e.casillas[0]) % TIENDAS_MESHY.length]
+              ? ((sala && TIENDAS_PROPIAS[sala]) ?? TIENDAS_MESHY[pseudo(e.casillas[0]) % TIENDAS_MESHY.length])
               : uso === 'refugio'
                 ? REFUGIO_MESHY
                 : uso === 'gimnasio'

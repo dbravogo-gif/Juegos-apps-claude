@@ -20,6 +20,12 @@ export const claveEdificio = (zona: string, x: number, y: number): string => `${
 export const TIENDAS_MESHY: readonly string[] = ['tienda-verde', 'tienda-teja', 'tienda-roja'];
 
 /**
+ * Las tiendas con modelo propio, por su sala: el centro comercial Meridiano de Santa Cruz, la única
+ * tienda grande (autor, 2026-12-09: «con una gran tienda nos vale»), son unos grandes almacenes.
+ */
+export const TIENDAS_PROPIAS: Readonly<Record<string, string>> = { 'tienda-santacruz': 'grandes-almacenes' };
+
+/**
  * Una azotea plana y gris encima de la de Meshy, que salió mal en dos tiendas (autor, 2026-12-08: «un
  * elemento gris plano en la parte superior»). En coordenadas del modelo tal como sale de Meshy: la
  * altura, entre la azotea (0,11 a 0,13) y el pretil (0,17), y lo que ocupa por dentro del pretil.
