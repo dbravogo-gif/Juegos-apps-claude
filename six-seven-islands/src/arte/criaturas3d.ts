@@ -44,8 +44,12 @@ export type Acabado = 'color' | 'piedra';
  * Retoques por modelo: `luz`, la de su textura; `giro`, radianes sobre el eje vertical antes de
  * medirlo, para los que Meshy no hizo mirando al frente (+z).
  */
-export const RETOQUE: Readonly<Record<string, { luz?: number; giro?: number }>> = {
+export const RETOQUE: Readonly<Record<string, { luz?: number; giro?: number; pies?: number }>> = {
   'iniciales/inicial-infernal-1.glb': { luz: 0.7 },
+  // `pies`: la parte del alto que queda por debajo de los pies, y se hunde en el suelo. La 3.ª de Agua
+  // apoya el bastón más abajo que los pies (del 0 al 12 % del alto; los pies, desde el 17 %): sin
+  // esto flotaba sobre el pedestal, sujeta por el bastón (autor, 2026-12-09).
+  'iniciales/inicial-agua-3.glb': { pies: 0.17 },
   // Quantum (2026-12-09): su dibujo es un espíritu que brilla y el modelo salió apagado.
   'criaturas/080.glb': { luz: 0.7 },
   // La línea que se transforma (autor, 2026-11-30): los aviones salen de Meshy con el morro hacia −x
@@ -116,7 +120,8 @@ export async function figuraCriatura(modelo: string, acabado: Acabado, tamano: n
   // una cola larga, el centro de la caja cae fuera de la barriga y se veía mal colocada (autor).
   const centro = centroDeVertices(copia) ?? caja.getCenter(new Vector3());
   copia.scale.setScalar(escala);
-  copia.position.set(-centro.x * escala, -caja.min.y * escala, -centro.z * escala);
+  const pies = caja.min.y + (RETOQUE[modelo]?.pies ?? 0) * tam.y;
+  copia.position.set(-centro.x * escala, -pies * escala, -centro.z * escala);
   const raiz = new Group();
   raiz.add(copia);
   return raiz;

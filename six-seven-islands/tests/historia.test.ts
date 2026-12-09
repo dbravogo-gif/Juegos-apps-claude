@@ -1,7 +1,7 @@
 // La historia en Lanzarote, parte 1 (HISTORIA.md, decidida por el autor el 2026-11-15): los pueblos
 // y su círculo, el bar con tu amigo (al que pones nombre) y su mensaje al salir del museo.
 import { describe, expect, it } from 'vitest';
-import { PUEBLOS, inicialDelRival, puebloQueTePersigue, type TipoInicial } from '../src/data/pueblos';
+import { PUEBLOS, deRama, inicialDelRival, puebloQueTePersigue, type TipoInicial } from '../src/data/pueblos';
 import { eficacia } from '../src/core/tipos';
 import { TABLA_TIPOS } from '../src/data/tipos';
 import { construirInterior, transitable, clave } from '../src/core/mundo';
@@ -27,6 +27,15 @@ describe('historia: los pueblos', () => {
     do { vistos.push(p); p = PUEBLOS[p].ataca; } while (p !== 'planta');
     expect(vistos).toEqual(['planta', 'infernal', 'roca', 'agua', 'electrico', 'tierra']);
     expect(PUEBLOS.tierra.comandante).toBe('Kevin');
+  });
+});
+
+describe('historia: el nombre de las ramas en los textos', () => {
+  it('«Soldado de {rama}» lleva el artículo contraído y en minúscula', () => {
+    expect(deRama('El Basalto')).toBe('del Basalto');
+    expect(deRama('Los de la Sal')).toBe('de los de la Sal');
+    expect(deRama('La Raíz')).toBe('de la Raíz');
+    for (const p of Object.values(PUEBLOS)) expect(deRama(p.rama)).not.toMatch(/de (El|La|Los|Las) /);
   });
 });
 

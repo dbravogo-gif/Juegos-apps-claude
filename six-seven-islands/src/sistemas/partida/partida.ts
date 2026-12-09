@@ -19,7 +19,7 @@ import { quienEs } from '../../data/entrenadores-isla1';
 import { MOLINOS } from '../../data/gimnasio-aire';
 import { puntoRecado } from '../../core/recados';
 import { AMIGOS, NOMBRE_TIPO_INICIAL, PRESENTACION } from '../../data/textos-isla1';
-import { PUEBLOS, inicialDelRival, inicialesDeAmigos, puebloQueTePersigue, type TipoInicial } from '../../data/pueblos';
+import { PUEBLOS, deRama, inicialDelRival, inicialesDeAmigos, puebloQueTePersigue, type TipoInicial } from '../../data/pueblos';
 import { crearCriatura, curarDelTodo } from '../../core/criatura';
 import { expParaNivel } from '../../core/progreso';
 import { sortearEncuentro } from '../../core/encuentros';
@@ -794,6 +794,7 @@ export class Partida implements Subsistema {
         .replaceAll('{amigo2}', this.amigos.amigo2 ?? 'tu amigo')
         .replaceAll('{inicialAmigo2}', tuya ? NOMBRE_TIPO_INICIAL[inicialesDeAmigos(tuya)[0]!] : '')
         .replaceAll('{comandante}', tuya ? PUEBLOS[puebloQueTePersigue(tuya)].comandante : 'el comandante')
+        .replaceAll('de {rama}', tuya ? deRama(PUEBLOS[puebloQueTePersigue(tuya)].rama) : 'de la rama')
         .replaceAll('{rama}', tuya ? PUEBLOS[puebloQueTePersigue(tuya)].rama : 'la rama')
         .replaceAll('{pueblo}', tuya ? PUEBLOS[tuya].nombre : 'tu pueblo');
     const conNombre = (l: Dialogo['lineas'][number]) => ({ ...l, texto: cambiar(l.texto), ...(l.quien ? { quien: cambiar(l.quien) } : {}) });

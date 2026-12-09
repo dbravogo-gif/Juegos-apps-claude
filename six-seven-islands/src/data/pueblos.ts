@@ -25,7 +25,7 @@ export const PUEBLOS: Readonly<Record<TipoInicial, DefPueblo>> = {
   infernal: { nombre: 'los Hijos de los Volcanes', ataca: 'roca', rama: 'La Brasa', comandante: 'Yeray' },
   roca: { nombre: 'los Hijos de los Estratos', ataca: 'agua', rama: 'El Basalto', comandante: 'Candelaria' },
   tierra: { nombre: 'los Hijos de la Calima', ataca: 'planta', rama: 'Los Sepultados', comandante: 'Kevin' },
-  agua: { nombre: 'los Hijos de la Marea', ataca: 'electrico', rama: 'La Marea', comandante: 'Guacimara' },
+  agua: { nombre: 'los Hijos de la Marea', ataca: 'electrico', rama: 'Los de la Sal', comandante: 'Guacimara' },
   electrico: { nombre: 'los Hijos del Rayo', ataca: 'tierra', rama: 'La Corriente', comandante: 'Airam' },
 };
 
@@ -40,6 +40,18 @@ export function inicialDelRival(tuya: TipoInicial): TipoInicial {
  */
 export function inicialesDeAmigos(tuya: TipoInicial): TipoInicial[] {
   return (Object.keys(PUEBLOS) as TipoInicial[]).filter((p) => p !== tuya && p !== inicialDelRival(tuya));
+}
+
+/**
+ * «de» con el nombre de una rama, con su artículo en minúscula y contraído: «del Basalto», «de la
+ * Raíz», «de los de la Sal» (no «de El Basalto»).
+ */
+export function deRama(rama: string): string {
+  const [articulo, ...resto] = rama.split(' ');
+  const a = articulo.toLowerCase();
+  if (a === 'el') return `del ${resto.join(' ')}`;
+  if (['la', 'los', 'las'].includes(a)) return `de ${a} ${resto.join(' ')}`;
+  return `de ${rama}`;
 }
 
 /** El pueblo cuya rama te persigue: el que ataca al tuyo. */
