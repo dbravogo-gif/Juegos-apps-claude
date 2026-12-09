@@ -47,7 +47,8 @@ export const ENCAJES: Readonly<Record<string, Encaje>> = {
   'fv-interior': { horizonte: 0.38, uno: [s(0.27, 0.74, 0.3), s(0.68, 0.58, 0.19)] },
   // La cueva: en la roca entre las pozas, no dentro del agua (repintada el 2026-12-09: la poza de la
   // izquierda baja hasta el 0,64; tu criatura, en la roca de debajo).
-  'fv-cueva': { horizonte: 0.36, uno: [s(0.22, 0.74, 0.26), s(0.66, 0.56, 0.18)] },
+  // Tu criatura, en el borde del suelo de arena (autor, 2026-12-09: un poco alta).
+  'fv-cueva': { horizonte: 0.36, uno: [s(0.24, 0.765, 0.26), s(0.66, 0.56, 0.18)] },
   // El gimnasio de Aire se ve casi a la altura de los ojos: el horizonte, a media altura.
   'fv-gimnasio-aire': { horizonte: 0.52, uno: [s(0.28, 0.765, 0.3), s(0.62, 0.665, 0.19)] },
   'gc-ciudad': { horizonte: 0.42, uno: [s(0.27, 0.76, 0.3), s(0.66, 0.64, 0.19)] },
@@ -59,19 +60,20 @@ export const ENCAJES: Readonly<Record<string, Encaje>> = {
     // En el dos contra dos, las rivales en el suelo: su plataforma queda bajo tus fichas.
     dos: [s(0.15, 0.765, 0.2), s(0.3, 0.75, 0.2), s(0.5, 0.53, 0.15), s(0.64, 0.52, 0.15)],
   },
-  // Guayadeque y Cumbres: la losa de delante está tan abajo que no hay sitio en ella que no tape el
-  // cuadro de texto o que no se salga por la izquierda (en 16:9 o en 16:10): tu criatura, justo
-  // encima. Y la del fondo está pintada tan grande que la rival se escala casi ×3. Para repintar
-  // (src/assets/fondos/LEEME.md).
+  // Guayadeque, repintado el 2026-12-09: el llano de arena delante y el rellano de la derecha detrás.
+  // En el dos contra dos, las rivales a la izquierda del rellano (si no, las tapan tus fichas).
   'gc-barranco': {
-    horizonte: 0.3,
-    uno: [s(0.2, 0.765, 0.28), s(0.79, 0.48, 0.24)],
-    dos: [s(0.16, 0.765, 0.24), s(0.34, 0.75, 0.24), s(0.5, 0.5, 0.2), s(0.64, 0.49, 0.2)],
+    horizonte: 0.32,
+    uno: [s(0.24, 0.765, 0.28), s(0.78, 0.5, 0.18)],
+    dos: [s(0.16, 0.765, 0.24), s(0.34, 0.75, 0.24), s(0.56, 0.52, 0.15), s(0.68, 0.5, 0.15)],
   },
+  // Cumbres: la losa de delante está tan abajo que no hay sitio en ella que no tape el cuadro de texto
+  // o que no se salga por la izquierda. Tu criatura, en el camino de tierra, que sí queda a esa altura
+  // (autor, 2026-12-09: entre los almendros parecía flotar).
   'gc-cumbres': {
     horizonte: 0.27,
-    uno: [s(0.2, 0.765, 0.26), s(0.84, 0.42, 0.17)],
-    dos: [s(0.16, 0.765, 0.2), s(0.34, 0.75, 0.2), s(0.5, 0.45, 0.17), s(0.64, 0.44, 0.17)],
+    uno: [s(0.36, 0.765, 0.26), s(0.84, 0.42, 0.17)],
+    dos: [s(0.28, 0.765, 0.2), s(0.44, 0.75, 0.2), s(0.5, 0.45, 0.17), s(0.64, 0.44, 0.17)],
   },
   'gc-pinar': { horizonte: 0.37, uno: [s(0.32, 0.76, 0.3), s(0.75, 0.535, 0.2)] },
   // El terrero de Agaete: dentro del círculo. Es el único fondo con dos contra dos (los dos líderes).

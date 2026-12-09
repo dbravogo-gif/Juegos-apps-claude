@@ -16,16 +16,16 @@ corregido tras el probador. La agarrada del terrero, sombra suave en combate, el
 rehecho (D5), la escena de la inicial (D8) y los discos de técnicas del Meridiano (D4; 2026-12-07).
 Edificios de Meshy (`EDIFICIOS.md`): tres emblemáticos de Tenerife, tiendas, refugio y los cinco
 gimnasios. Sexta inicial, el ornitorrinco, con su pueblo y el círculo de seis (2026-12-08). Iniciales
-compensadas por sus tipos y la de Roca con ataques de desgaste (2026-12-09, `PLAN-SEXTA-INICIAL.md`).
+compensadas por sus tipos y la de Roca con ataques de desgaste; el ornitorrinco, solo físico, y
+Dumbotron, Infernal/Acero; los pueblos con los nombres del autor (2026-12-09).
 
 ## Siguiente
 
-1. Los interiores de los gimnasios (autor: lo que queda por hacer bien), la pelea opcional que da
-   la línea que se transforma (aeropuerto del sur de Tenerife) y la revisión de ataques (el
-   ornitorrinco, físico, aprende ataques mágicos de Oscuridad y su V es mágico).
-2. Criaturas: reglas en `CRIATURAS.md`, plan de las 203 en `PLAN-CRIATURAS.md`, al juego con
-   `herramientas/criaturas/juego.py` (criaturas.ts, ataques.ts y el aprendizaje de las iniciales son
-   generados: una prueba lo exige). El autor seguirá con los personajes (líderes, enfermera…).
+1. Lo que parece de prototipo, en el orden del autor (D9): criaturas y golpes sin animación, pasos
+   cerrados de bloques lisos y vacíos de Sotavento, Ajuy y Cofete. Después, los interiores de los
+   gimnasios y la pelea opcional del aeropuerto del sur de Tenerife.
+2. Criaturas: `CRIATURAS.md` y `PLAN-CRIATURAS.md`, al juego con `herramientas/criaturas/juego.py`
+   (los datos son generados: una prueba lo exige). Personajes del autor en `conceptos/personajes/`.
 3. Música grabada lista: falta que el autor suba las pistas (`src/assets/musica/LEEME.md`).
 
 ## Pendiente del autor
