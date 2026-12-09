@@ -44,7 +44,7 @@ import { COLORES } from '../../arte/paleta';
 import { alturaSuelo } from '../../arte/escala';
 import { aMaterialDelJuego, cargarModelo, rutaModelo } from '../../arte/modelos';
 import { materialColor } from '../../arte/criaturas3d';
-import { PERSONAS, PERSONA_DE, PERSONA_JUGADOR, type DefPersona, type NombrePersona } from '../../arte/personas';
+import { PERSONAS, PERSONA_JUGADOR, personaDe, type DefPersona, type NombrePersona } from '../../arte/personas';
 import type { Ctx, Subsistema } from '../../motor/motor';
 import type { Partida } from '../partida/partida';
 import type { Mundo } from '../mundo/mundo';
@@ -268,7 +268,8 @@ export class Personaje implements Subsistema {
             this.uniformados.push({ p, mapa, zona: z.id });
             continue;
           }
-          const persona = PERSONA_DE[p.id];
+          // Las siluetas y los quemados, con la figura teñida de siempre: la persona va con su color.
+          const persona = p.silueta || p.quemado ? undefined : personaDe(p.id);
           const nombre = modeloDe(p);
           const tipoLider = esLider(p) ? TIPOS.find((t) => `lider-${t.id}` === p.id) : undefined;
           // Los vecinos, del color de su oficio (eran todos la misma figura de capucha verde: la
@@ -498,7 +499,8 @@ export class Personaje implements Subsistema {
     if (def.parado) {
       const clip = gltf.animations.find((c) => c.name === def.parado!.clip);
       if (clip) {
-        const quieto = AnimationUtils.subclip(clip, `${clip.name}-parado`, def.parado.fotograma, def.parado.fotograma + 1, 30);
+        const f0 = def.parado.fotograma;
+        const quieto = f0 === undefined ? clip : AnimationUtils.subclip(clip, `${clip.name}-parado`, f0, f0 + 1, 30);
         acciones.set('parado', mezclador.clipAction(quieto).setLoop(LoopRepeat, Infinity));
         f.parado = 'parado';
       }

@@ -36,6 +36,26 @@ export function listaPara(s: Situacion): ListaMusica | 'igual' | null {
   return s.zona && ZONAS_CON_MUSICA.has(s.zona) ? 'lugares' : null;
 }
 
+/** El tipo del gimnasio de una sala ('gimnasio' es el de Roca, el primero), o null fuera de ellos. */
+export function gimnasioDe(dentro: string | null | undefined): string | null {
+  if (!dentro?.startsWith('gimnasio')) return null;
+  return dentro === 'gimnasio' ? 'roca' : dentro.slice('gimnasio-'.length);
+}
+
+/**
+ * La música propia de cada gimnasio (autor, 2026-12-09: «alguno especial para cada gimnasio»), en
+ * `src/assets/musica/gimnasios/<tipo>.mp3`: suena dentro del gimnasio y en sus combates, líder
+ * incluido. Sin pista propia, el gimnasio sigue con las listas de siempre.
+ */
+export function porGimnasio(rutas: Record<string, string>): Record<string, string> {
+  const pistas: Record<string, string> = {};
+  for (const [ruta, url] of Object.entries(rutas)) {
+    const tipo = /\/musica\/gimnasios\/([^/.]+)\.[a-z0-9]+$/.exec(ruta)?.[1];
+    if (tipo) pistas[tipo] = url;
+  }
+  return pistas;
+}
+
 /** Una pista de la lista según la semilla, siempre la misma para la misma semilla. */
 export function elegirPista(pistas: readonly string[], semilla: number): string | undefined {
   if (!pistas.length) return undefined;

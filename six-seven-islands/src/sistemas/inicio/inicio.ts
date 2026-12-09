@@ -87,7 +87,10 @@ export class Inicio implements Subsistema {
       const carta = document.createElement('figure');
       carta.className = 'inicio-carta';
       carta.innerHTML = `<img alt="" /><figcaption></figcaption>`;
-      carta.querySelector('img')!.src = rutaModelo(d.jugable!.foto);
+      // Sin foto todavía, la inicial del nombre en su lugar.
+      const img = carta.querySelector('img')!;
+      if (d.jugable!.foto) img.src = rutaModelo(d.jugable!.foto);
+      else img.replaceWith(Object.assign(document.createElement('span'), { className: 'inicio-sin-foto', textContent: d.jugable!.nombre[0] }));
       carta.querySelector('figcaption')!.textContent = d.jugable!.nombre;
       personas.append(carta);
       return carta;

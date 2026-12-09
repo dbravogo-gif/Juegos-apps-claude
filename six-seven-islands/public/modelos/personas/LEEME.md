@@ -7,9 +7,20 @@ su imagen 2D al lado, con el mismo nombre en `.webp`.
 | Archivo | Quién | Esqueleto y animaciones |
 | --- | --- | --- |
 | `dani.glb` | El jugador (el autor) | Sí: `Running`, `Walking` y `Acariciar_perro` (2026-12-09: se arrodilla y ofrece la mano; para la escena de la inicial) |
+| `hector.glb`, `jorge.glb`, `aaron.glb` | Los otros tres amigos, jugables (2026-12-09) | Sí: `Running`, `Walking` y `Acariciar_perro` |
+| `tendero.glb`, `enfermera.glb`, `marinero.glb` | Todos los «tendero-…», «enfermera-…» y «marinero-…» | Sí: `Walking` (parados, su fotograma 0) |
+| `estudiante.glb`, `excursionista.glb` | Los entrenadores de ese oficio | Sí: `Walking` |
+| `banista.glb`, `pastor.glb`, `surfista.glb` | Los entrenadores de ese oficio | No (andando salían mal): respiran |
+| `lider-roca.glb`, `lider-aire.glb` | Líderes de Roca y Aire | Sí: `Walking` |
+| `lider-electrico.glb` | Líder Eléctrico | Sí: espera hablando por el móvil (`Phone_Conversation`) |
+| `lider-agua.glb` | Líder de Agua (también en Las Cañadas) | Sí: espera mirando al horizonte |
+| `lider-lucha.glb` | Líder de Lucha | Sí: espera haciendo flexiones (`push_up`) |
 | `pescador.glb` | Entrenador que pesca en Famara | No: respira por código |
 | `informatico.glb` | El informático del museo | No: respira por código |
 
+- **Quién lleva cada uno:** `PERSONA_DE` (por id) y los oficios (por el principio del id), en
+  `src/arte/personas.ts`. Las siluetas y los quemados siguen con la figura teñida.
+- **Las animaciones que sobran** se quitan al aligerar (`--clips=Running,Walking,Acariciar_perro`).
 - **Aligerados** con `herramientas/aligerar-glb.py`: solo la textura de color, a 1K. Pasan de
   unos 7 MB a entre 0,5 y 1,3 MB. Los originales siguen en el historial de git.
 - **De Meshy:** unos 15.000 triángulos en los personajes que se manejan y unos 8.000 a 11.000 en

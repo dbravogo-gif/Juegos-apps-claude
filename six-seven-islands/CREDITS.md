@@ -20,7 +20,7 @@ Recursos de terceros que usa el juego, con su licencia comprobada (R8).
 
 | Pista | Autor | Lista | Página |
 | --- | --- | --- | --- |
-| (ninguna todavía) | | | |
+| Gimnasio Eléctrico (`gimnasios/electrico.mp3`, 11 s en bucle; el autor, 2026-12-09) | por confirmar | gimnasios | Pixabay, enlace por confirmar |
 
 - **Datos de PokeAPI (2026-12-04):** para el paso 4 de `PLAN-ATAQUES.md`.
   - **Qué se usa:** `herramientas/criaturas/referencias.py` lee los CSV públicos de

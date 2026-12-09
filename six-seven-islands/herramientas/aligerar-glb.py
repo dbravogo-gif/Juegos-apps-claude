@@ -5,12 +5,15 @@
 # 40 % de arriba que miran abajo se giran hacia arriba: la cámara siempre mira desde arriba y Meshy
 # deja capas de azotea del revés, que el juego pintaba negras. Uso: python3 -I herramientas/aligerar-glb.py entrada.glb salida.glb [lado]
 # Con `lado` (2048), la versión detallada de la vitrina de la ficha (herramientas/criaturas/detalle.py).
+# Con --clips=Running,Walking, solo se quedan esas animaciones (Meshy junta en el GLB todas las que se
+# le han pedido al personaje; 2026-12-09).
 import io, json, struct, sys
 import numpy as np
 from PIL import Image
 
 edificio = '--edificio' in sys.argv
-args = [a for a in sys.argv[1:] if a != '--edificio']
+clips = next((a.split('=', 1)[1].split(',') for a in sys.argv if a.startswith('--clips=')), None)
+args = [a for a in sys.argv[1:] if a != '--edificio' and not a.startswith('--clips=')]
 entrada, salida = args[0], args[1]
 lado = int(args[2]) if len(args) > 2 else 1024
 datos = open(entrada, 'rb').read()
@@ -18,6 +21,20 @@ j_len, _ = struct.unpack_from('<II', datos, 12)
 g = json.loads(datos[20:20 + j_len])
 b_len, _ = struct.unpack_from('<II', datos, 20 + j_len)
 binario = datos[28 + j_len: 28 + j_len + b_len]
+
+# Las animaciones que sobran: sus accesores se quedan sin datos (glTF los da por ceros y nadie los lee).
+if clips is not None and g.get('animations'):
+    quedan = [a for a in g['animations'] if a['name'] in clips]
+    usados = {sm[k] for a in quedan for sm in a['samplers'] for k in ('input', 'output')}
+    for a in g['animations']:
+        if a in quedan: continue
+        for sm in a['samplers']:
+            for k in ('input', 'output'):
+                if sm[k] not in usados:
+                    g['accessors'][sm[k]].pop('bufferView', None)
+                    g['accessors'][sm[k]].pop('byteOffset', None)
+    if quedan: g['animations'] = quedan
+    else: del g['animations']
 
 def vista(i):
     bv = g['bufferViews'][i]
