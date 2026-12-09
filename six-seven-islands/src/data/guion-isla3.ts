@@ -1,9 +1,23 @@
 // Diálogos de la isla 3, Gran Canaria (2026-11-22), por id de personaje (src/core/guion.ts). Los
 // personajes sin diálogo aquí dicen su `frase` del mapa.
 
+import { PRECIO_RECORDAR } from '../core/economia';
 import type { Guion } from '../core/guion';
 
 export const GUION_ISLA3: Guion = {
+  // El recordador de ataques (PLAN-INTERIORES.md, paso 2; autor, 2026-12-09: se paga con dinero).
+  'vecino-palmas-3': [
+    {
+      dialogo: {
+        lineas: [
+          { quien: 'Recordador', texto: 'Las criaturas olvidan ataques para aprender otros, pero en el fondo los guardan.' },
+          { quien: 'Recordador', texto: `Yo sé hacérselos recordar. Cada uno, ${PRECIO_RECORDAR} de dinero, y solo si lo aprende.` },
+        ],
+        pregunta: { quien: 'Recordador', texto: '¿Quieres que alguna recuerde un ataque?' },
+        efecto: { servicio: 'recordar' },
+      },
+    },
+  ],
   'marinero-palmas': [
     {
       dialogo: {

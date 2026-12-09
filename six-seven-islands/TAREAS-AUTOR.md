@@ -133,6 +133,12 @@ En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a ot
    Los Cristianos o Corralejo.
 4. **Edificios de Agulo:** el refugio y la tienda ya no están enterrados; tampoco los dos
    guachinches de La Matanza.
+5. **Cambiador de motes:** en Arrecife, «La casa de los motes». Habla con él, di que sí y elige
+   criatura: escribes el mote (hasta 12 letras), Enter para aceptar, Esc para volver. Vacío, le
+   quita el mote.
+6. **Recordador de ataques:** en Las Palmas, «La casa del recordador». Por 500 de dinero cada uno,
+   una criatura recupera un ataque que pudo aprender a su nivel; si ya sabe cuatro, eliges cuál
+   olvida. ¿Te parece bien el precio?
 
 **Nuevo (2026-12-09, más tarde): La Gomera, fase 1.** Viajar a otra isla → La Gomera, o, en tu
 partida, el marinero de Los Cristianos tras ver la puerta del Teide.

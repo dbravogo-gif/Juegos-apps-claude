@@ -120,6 +120,8 @@ export class Partida implements Subsistema {
   private viajePendiente: number | null = null;
   /** La regata que empieza al acabar el diálogo del juez (el gimnasio de Agua). */
   private regataPendiente: string | null = null;
+  /** El servicio de la casa que se abre al acabar el diálogo (motes o recordar ataques). */
+  private servicioPendiente: 'motes' | 'recordar' | null = null;
   /** El juez que dio la salida: al perder, habla él (y la cámara se le acerca). */
   private juezRegata = '';
   /** La parada a la que lleva la guagua al acabar el diálogo del conductor (Tenerife). */
@@ -613,6 +615,12 @@ export class Partida implements Subsistema {
         this.modo = 'fundido';
       } else if (this.viajePendiente !== null) {
         this.viajar(this.viajePendiente);
+      } else if (this.servicioPendiente !== null) {
+        // El de los motes o el recordador: su pantalla, en el subsistema «menu».
+        const tipo = this.servicioPendiente;
+        this.servicioPendiente = null;
+        this.modo = 'menu';
+        this.ctx.eventos.emit('servicio:abrir', { tipo });
       } else if (this.datos.tenderos.has(this.hablando)) {
         // El tendero, al acabar de hablar, abre la tienda (en el subsistema «menu»).
         this.modo = 'menu';
@@ -933,6 +941,7 @@ export class Partida implements Subsistema {
     if (e.condicion) cumplir(this.estado, e.condicion);
     if (e.viaje !== undefined && ISLAS[e.viaje]) this.viajePendiente = e.viaje;
     if (e.regata && this.datos.regatas?.[e.regata]) this.regataPendiente = e.regata;
+    if (e.servicio) this.servicioPendiente = e.servicio;
     if (e.guagua && this.datos.paradas?.[e.guagua]) this.guaguaPendiente = e.guagua;
     if (e.aspas) {
       const cond: Condicion = `aspas:${e.aspas}`;

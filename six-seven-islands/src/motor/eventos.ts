@@ -30,6 +30,8 @@ export interface MapaEventos {
   'menu:abrir': Record<string, never>;
   /** Se abre la tienda, al acabar de hablar con el tendero; `discos`, el mostrador de discos de técnicas. */
   'tienda:abrir': { discos?: boolean };
+  /** Se abre un servicio de una casa al acabar de hablar: poner motes o recordar ataques. */
+  'servicio:abrir': { tipo: 'motes' | 'recordar' };
   /** Al empezar una partida nueva: el nombre y la persona elegidos. */
   'jugador:elegido': { nombre: string; persona: string };
   /** Se gana la pintadera de una isla (al vencer a su líder): la interfaz la enseña en grande. */

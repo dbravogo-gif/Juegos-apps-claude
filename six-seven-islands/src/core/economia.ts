@@ -39,3 +39,6 @@ export function discoParaSiempre(objetos: Readonly<Record<string, Objeto>>, disc
 export function seGastaAlEnsenar(o: Objeto): boolean {
   return o.tipo === 'tecnica' && !o.siempre;
 }
+
+/** Lo que cuesta que el recordador le vuelva a enseñar un ataque (autor, 2026-12-09: con dinero). */
+export const PRECIO_RECORDAR = 500;

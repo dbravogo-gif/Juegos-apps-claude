@@ -19,9 +19,9 @@ import { crearCriatura, curarDelTodo, nombreDe, objetoUtil, puedeAprenderTecnica
 import { transformarCriatura } from '../../core/combate';
 import { calcularEstadisticas, vidaMaxima } from '../../core/estadisticas';
 import { exportarCodigo, importarCodigo } from '../../core/guardado';
-import { discoParaSiempre, enVenta, enVentaEspecial, seGastaAlEnsenar } from '../../core/economia';
+import { PRECIO_RECORDAR, discoParaSiempre, enVenta, enVentaEspecial, seGastaAlEnsenar } from '../../core/economia';
 import { ESTADISTICAS, type Criatura, type Estadistica } from '../../core/modelo';
-import { aprenderMovimiento, evolucionesPosibles, expParaNivel, movimientosDelNivel, repartirMovimientos } from '../../core/progreso';
+import { aprenderMovimiento, evolucionesPosibles, expParaNivel, movimientosDelNivel, recordables, repartirMovimientos } from '../../core/progreso';
 import { describirMovimiento } from '../../core/describir';
 import { svgMochila } from '../../arte/mochila';
 import { svgPintadera } from '../../arte/pintaderas';
@@ -59,6 +59,10 @@ type Pantalla =
   | 'compra'
   | 'olvidar'
   | 'olvidar-si'
+  // Los servicios de las casas (PLAN-INTERIORES.md): elegir criatura, recordar un ataque y el mote.
+  | 'servicio'
+  | 'recordar'
+  | 'mote'
   | 'salir'
   | 'desarrollador'
   | 'dev-zona'
@@ -74,7 +78,12 @@ const REJILLA: ReadonlySet<Pantalla> = new Set(['equipo', 'mover', 'objetivo']);
 /** Las que enseñan la rejilla del equipo a la izquierda. */
 const CON_REJILLA: ReadonlySet<Pantalla> = new Set(['equipo', 'criatura', 'mover', 'objetivo']);
 /** A dónde vuelve Esc desde cada pantalla (las que no salen aquí cierran el menú; la mochila, aparte). */
+/** Lo más largo que puede ser un mote. */
+export const LARGO_MOTE = 12;
+
 const ATRAS: Partial<Record<Pantalla, Pantalla>> = {
+  recordar: 'servicio',
+  mote: 'servicio',
   equipo: 'principal',
   criatura: 'equipo',
   datos: 'equipo',
@@ -281,6 +290,8 @@ export class Menu implements Subsistema {
   private objeto: string | null = null;
   /** La tienda abierta es el mostrador de discos de técnicas (D4). */
   private discos = false;
+  /** El servicio de la casa abierto: poner motes o recordar ataques. */
+  private servicio: 'motes' | 'recordar' = 'motes';
   /** La opción elegida en las pantallas con vuelta, para volver a ella al regresar. */
   private vuelta: Partial<Record<Pantalla, number>> = {};
   private espera = 0;
@@ -318,6 +329,16 @@ export class Menu implements Subsistema {
     // Con el foco en el cuadro del código, la entrada del juego no lee las teclas: aquí Enter
     // copia (exportar) o importa, y Esc vuelve a Opciones.
     this.area.addEventListener('keydown', (ev) => {
+      if (this.pantalla === 'mote') {
+        if (ev.key === 'Enter') {
+          ev.preventDefault();
+          this.ponerMote();
+        } else if (ev.key === 'Escape') {
+          ev.preventDefault();
+          this.abrir('servicio');
+        } else if (ev.key === 'Tab') ev.preventDefault();
+        return;
+      }
       if (this.pantalla !== 'importar' && this.pantalla !== 'exportar') return;
       if (ev.key === 'Tab') {
         // Sin ratón, salir del cuadro con Tab dejaba la pantalla sin teclas (probador).
@@ -344,6 +365,10 @@ export class Menu implements Subsistema {
       ctx.eventos.on('tienda:abrir', ({ discos }) => {
         this.discos = !!discos;
         abrirDesdeFuera('tienda')();
+      }),
+      ctx.eventos.on('servicio:abrir', ({ tipo }) => {
+        this.servicio = tipo;
+        abrirDesdeFuera('servicio')();
       }),
     );
   }
@@ -389,7 +414,7 @@ export class Menu implements Subsistema {
     this.raiz.classList.toggle('estilo-tienda', ESTILO_TIENDA.has(p));
     this.raiz.classList.toggle('estilo-pausa', !ESTILO_TIENDA.has(p));
     this.lienzo.hidden = p !== 'mapa';
-    this.area.hidden = p !== 'exportar' && p !== 'importar';
+    this.area.hidden = p !== 'exportar' && p !== 'importar' && p !== 'mote';
     this.nota.textContent = '';
     // La vitrina 3D (subsistema «estudio»): junto a la ficha de Datos y, con →, a pantalla completa.
     this.raiz.classList.toggle('en-vitrina', p === 'vitrina');
@@ -411,7 +436,7 @@ export class Menu implements Subsistema {
       importar: 'Enter: importar · Esc: volver',
     };
     this.pie.textContent = sinCortes(pies[p] ?? (REJILLA.has(p) ? 'Flechas: elegir · A: aceptar · X: volver' : '↑ ↓ elegir · A: aceptar · X: volver'));
-    if (p !== 'importar') this.area.blur();
+    if (p !== 'importar' && p !== 'mote') this.area.blur();
     const equipo = this.partida.equipo;
     const ganadas = medallasGanadas(this.partida.estado.condiciones).length;
     switch (p) {
@@ -755,6 +780,7 @@ export class Menu implements Subsistema {
         break;
       case 'exportar':
         this.titulo.textContent = 'Exportar partida';
+        this.area.maxLength = -1;
         this.opciones = [];
         this.area.readOnly = true;
         this.area.value = exportarCodigo(this.partida.guardado());
@@ -762,8 +788,60 @@ export class Menu implements Subsistema {
         this.area.select();
         this.nota.textContent = 'Enter: copiar el código. Guárdalo en una nota; con él recuperas la partida en otro navegador. Esc: volver.';
         break;
+      case 'servicio': {
+        const recordar = this.servicio === 'recordar';
+        this.titulo.textContent = recordar ? `Recordar un ataque · ${this.partida.dinero} de dinero` : 'Poner un mote';
+        this.opciones = equipo.map((c, i) => {
+          const n = recordar ? recordables(c, DATOS).length : 0;
+          return {
+            texto: nombreDe(c, DATOS),
+            detalle: recordar
+              ? n
+                ? `Puede recordar ${n === 1 ? 'un ataque' : `${n} ataques`}. Cada uno cuesta ${PRECIO_RECORDAR}.`
+                : 'No ha olvidado ningún ataque de los que aprende por nivel.'
+              : `Ahora se llama ${nombreDe(c, DATOS)}.${c.mote ? ` Su especie: ${DATOS.especies[c.especie].nombre}.` : ''}`,
+            activa: !recordar || n > 0,
+            elegir: () => {
+              this.elegida = i;
+              this.abrir(recordar ? 'recordar' : 'mote');
+            },
+          };
+        });
+        this.pie.textContent = '↑ ↓ elegir · A: aceptar · X: salir';
+        break;
+      }
+      case 'recordar': {
+        const c = equipo[this.elegida];
+        const dinero = this.partida.dinero;
+        this.titulo.textContent = `${nombreDe(c, DATOS)} · ${dinero} de dinero`;
+        this.opciones = recordables(c, DATOS).map((id) => {
+          const m = DATOS.movimientos[id]!;
+          const fuerza = m.categoria === 'estado' ? 'de estado' : `potencia ${m.poder}`;
+          return {
+            texto: `${m.nombre} · ${PRECIO_RECORDAR}`,
+            detalle: `${TIPO.get(m.tipo)?.nombre ?? m.tipo}, ${fuerza}.${dinero < PRECIO_RECORDAR ? ' No te llega el dinero.' : ''}`,
+            activa: dinero >= PRECIO_RECORDAR,
+            elegir: () => this.recordar(id),
+          };
+        });
+        break;
+      }
+      case 'mote': {
+        const c = equipo[this.elegida];
+        this.titulo.textContent = `Un mote para ${nombreDe(c, DATOS)}`;
+        this.opciones = [];
+        this.area.readOnly = false;
+        this.area.maxLength = LARGO_MOTE;
+        this.area.value = c.mote ?? '';
+        this.nota.textContent = `Escribe el mote (hasta ${LARGO_MOTE} letras) y pulsa Enter. Vacío, vuelve a llamarse ${DATOS.especies[c.especie].nombre}. Esc: volver.`;
+        this.pie.textContent = 'Enter: aceptar · Esc: volver';
+        this.area.focus();
+        this.area.select();
+        break;
+      }
       case 'importar':
         this.titulo.textContent = 'Importar partida';
+        this.area.maxLength = -1;
         this.opciones = [];
         this.area.readOnly = false;
         this.area.value = '';
@@ -961,6 +1039,45 @@ export class Menu implements Subsistema {
       this.olvido = { indice: i, pendientes: r.pendientes, notas, seguir };
       this.abrir('olvidar');
     } else seguir(notas.join(' '));
+  }
+
+  /**
+   * El recordador le vuelve a enseñar un ataque. Se paga solo si lo aprende: si no le cabe, se
+   * elige cuál olvidar (como con los discos), y «No aprender» no cuesta nada.
+   */
+  private recordar(movimiento: string): void {
+    const i = this.elegida;
+    const equipo = this.partida.equipo;
+    const nombre = nombreDe(equipo[i], DATOS);
+    const r = repartirMovimientos(equipo[i], [movimiento], DATOS);
+    equipo[i] = r.criatura;
+    const notas = r.aprendidos.map((m) => `¡${nombre} recuerda ${DATOS.movimientos[m]?.nombre ?? m}!`);
+    const seguir = (nota: string) => {
+      const aprendido = equipo[i].movimientos.some((m) => m.id === movimiento);
+      if (aprendido) this.partida.dinero -= PRECIO_RECORDAR;
+      this.ctx.eventos.emit('sonido:tocar', { nombre: aprendido ? 'nivel' : 'atras' });
+      this.partida.guardar();
+      this.abrir(recordables(equipo[i], DATOS).length ? 'recordar' : 'servicio');
+      this.nota.textContent = nota;
+    };
+    if (r.pendientes.length) {
+      this.olvido = { indice: i, pendientes: r.pendientes, notas, seguir };
+      this.abrir('olvidar');
+    } else seguir(notas.join(' '));
+  }
+
+  /** Le pone el mote escrito (o le quita el que tenía, si se deja vacío). */
+  private ponerMote(): void {
+    const i = this.elegida;
+    const c = this.partida.equipo[i];
+    if (!c) return;
+    const mote = this.area.value.replace(/\s+/g, ' ').trim().slice(0, LARGO_MOTE);
+    const { mote: _antes, ...sinMote } = c;
+    this.partida.equipo[i] = mote ? { ...c, mote } : sinMote;
+    this.ctx.eventos.emit('sonido:tocar', { nombre: 'nivel' });
+    this.partida.guardar();
+    this.abrir('servicio');
+    this.nota.textContent = mote ? `Desde ahora se llama ${mote}.` : `Vuelve a llamarse ${DATOS.especies[c.especie].nombre}.`;
   }
 
   /** Olvida el ataque del hueco y aprende el nuevo (con `null`, no lo aprende); luego, el siguiente o sigue. */
@@ -1307,6 +1424,14 @@ export class Menu implements Subsistema {
     if (this.pantalla === 'cerrado') return;
     // En exportar e importar manda el cuadro del código, que tiene el foco. Si lo perdiera, Esc y
     // Enter siguen funcionando desde aquí, y el foco vuelve al cuadro.
+    if (this.pantalla === 'mote') {
+      // Mientras se escribe, las teclas son letras: solo Enter y Esc, desde el cuadro.
+      this.entrada.consumir('confirmar');
+      this.entrada.consumir('cancelar');
+      this.entrada.pulsacion();
+      if (document.activeElement !== this.area) this.area.focus();
+      return;
+    }
     if (this.pantalla === 'importar' || this.pantalla === 'exportar') {
       const enter = this.entrada.consumir('confirmar');
       const esc = this.entrada.consumir('cancelar');

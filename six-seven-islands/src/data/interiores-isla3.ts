@@ -12,7 +12,7 @@ const SALAS: Record<string, DefSala> = {
   'tienda-palmas': { nombre: 'Tienda de Las Palmas', gente: vive('tendero-palmas') },
   'casa-palmas-1': { nombre: 'Casa de Triana', gente: vive('vecino-palmas-1', 'Mi abuela vendía flores en Triana. Ahora vende la tienda de al lado… y también flores.') },
   'casa-palmas-2': { nombre: 'Casa de Vegueta', gente: vive('vecina-palmas-2', 'Vegueta es el barrio más antiguo. Aquí empezó la ciudad, junto al barranco.') },
-  'casa-palmas-3': { nombre: 'Casa de Vegueta', gente: vive('vecino-palmas-3', 'Dicen que Colón paró en esta ciudad camino de América. Yo no lo vi, ¿eh?') },
+  'casa-palmas-3': { nombre: 'La casa del recordador', gente: vive('vecino-palmas-3', 'Dicen que Colón paró en esta ciudad camino de América. Yo no lo vi, ¿eh?') },
   'casa-palmas-4': { nombre: 'Casa junto a la plaza', gente: vive('vecina-palmas-4', 'Desde la azotea se ven las cumbres. Cuando hay nubes, parecen un mar encima de la isla.') },
   'casa-isleta-1': { nombre: 'Casa de La Isleta', gente: vive('vecino-isleta-1', 'Antes de la ciudad, La Isleta era casi una isla de verdad. Por eso se llama así.') },
   'refugio-guayadeque': { nombre: 'Refugio de Guayadeque', gente: vive('enfermera-guayadeque') },
