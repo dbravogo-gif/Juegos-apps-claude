@@ -12,9 +12,14 @@ Actualizado: 2026-12-09.
 - **Quién tiene la inicial que la rama que te persigue intenta quitar.** Recomiendo **tu segundo
   amigo**: la rama va a por él, al final se la quita y la usa contra ti, y tú la recuperas. Otra
   opción: un desconocido, por ejemplo un antiguo elegido.
-- **Los grandes almacenes** (el edificio que subiste; en el juego, sin la marca): ¿en **Las Palmas**
-  (recomendado: Santa Cruz ya tiene el centro comercial) o en Santa Cruz de Tenerife? Sería una
-  tienda con más surtido que las de barrio.
+- **La Gomera** (`ISLA-5.md`; ya la estoy construyendo por la fase 1):
+  - **¿Vale el recorrido?** San Sebastián → Hermigua y Agulo → Garajonay (la escena del silbo) →
+    Roque de Agando → Chipude con el gimnasio → Valle Gran Rey → Los Órganos en barca, y el barco a
+    La Palma desde Valle Gran Rey.
+  - **El gimnasio de Mental, ¿qué mecánica?** A, **el silbo** (recomendado): cada aprendiz silba una
+    secuencia de direcciones y la repites con las flechas para abrir el paso. B, **las ilusiones**:
+    suelo falso que te devuelve al principio y una lente que enseña el de verdad unos segundos. C,
+    **las salas que se repiten**: salidas en el orden que dicen unos grabados que hay que recordar.
 - **Lanzarote:** qué entrenadores y zonas de captura hay que mejorar.
 
 ## 2. Subir
@@ -24,7 +29,7 @@ Cada cosa, a su enlace de subida, con el nombre que se indica.
 | Qué | Dónde | Nombre |
 | --- | --- | --- |
 | Fotos de Héctor y Jorge, para su tarjeta al elegir personaje (hoy sale su inicial) | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Foto hector», «Foto jorge» |
-| Estatuas que faltan: Planta, Roca y Tierra (llegaron Agua, Eléctrico y Fuego). Hasta tenerlas las seis, el museo sigue con las de piedra, para que no se mezclen estilos | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Estatua planta»… |
+| Estatuas de Planta, Roca y Tierra: **no han llegado** (en GitHub solo están Agua, Eléctrico y Fuego). Al subir, espera a que carguen y pulsa el botón verde «Commit changes» de abajo. Hasta tener las seis, el museo sigue con las de piedra | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Estatua planta»… |
 | Buey de la romería quieto y comiendo (solo llegó caminando; no es imprescindible: quieto puedo sacarlo del primer paso) | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Buey romeria quieto», «Buey romeria comiendo» |
 | Iniciales acercándose y oliendo la mano (la escena de recibir la inicial): la cría, forma 1 de cada una | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Inicial agua oler», «Inicial roca oler»… |
 | Packs de sonido de Kenney (sección 3) | [sonidos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/sonidos) | El .zip tal cual |
@@ -66,7 +71,7 @@ oye): si alguna no te gusta, cámbiala por otra de la misma búsqueda.
 ## 4. Modelos de Meshy que faltan (prompts para Gemini)
 
 Ya llegaron y están en el juego o a punto: los cuatro amigos, oficios, entrenadores, líderes,
-camello, buey, barco, guagua y grandes almacenes. Falta solo esto:
+camello, buey, barco, guagua y grandes almacenes (el Meridiano de Santa Cruz). Falta solo esto:
 
 Igual que los edificios (`EDIFICIOS.md`): imagen con Gemini, Meshy *Image to 3D* en triángulos,
 con textura de la misma imagen, y el GLB a la carpeta de subida. Los triángulos, para que vaya bien en
