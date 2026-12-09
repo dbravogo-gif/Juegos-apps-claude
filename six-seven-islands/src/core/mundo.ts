@@ -55,6 +55,8 @@ export const LEYENDA = {
   // El kit majorero (Fuerteventura, 2026-11-22): molinos y cabras. No se pisan.
   N: 'molino majorero',
   A: 'cabra',
+  /** Los camellos del echadero de las Montañas del Fuego (Lanzarote, 2026-12-09). */
+  $: 'camello',
   /** La romería de Tegueste (Tenerife): las carretas adornadas y las yuntas que tiran de ellas. */
   r: 'carreta de romería',
   /** La zona de buceo de Radazul (Tenerife): agua somera que se pisa, con sus salvajes. */

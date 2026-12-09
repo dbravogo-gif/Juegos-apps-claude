@@ -3,6 +3,7 @@
 // y nubes). Cada isla elige sus estilos por zona (casas, árboles y flora) y sus colores. Lee el
 // estado de «partida» para abrir los pasos y quitar los objetos recogidos; no lo cambia.
 
+import { SUELTOS, type Suelto } from '../../arte/sueltos';
 import { AnimationMixer, Box3, BoxGeometry, ConeGeometry, CylinderGeometry, InstancedMesh, LoopRepeat, Matrix4, Mesh, PlaneGeometry, Quaternion, SphereGeometry, Vector3, type BufferGeometry, type Material, type Object3D } from 'three/webgpu';
 import { attribute } from 'three/tsl';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -24,17 +25,6 @@ import { AZOTEA_PLANA, EDIFICIOS_MESHY, GIMNASIOS_MESHY, REFUGIO_MESHY, TIENDAS_
 import { aMaterialDelJuego, cargarModelo, rutaModelo } from '../../arte/modelos';
 
 const OCULTA = new Matrix4().makeScale(0, 0, 0);
-/**
- * Los animales de Meshy del autor (2026-12-09), en `public/modelos/animales/`: la cabra, comiendo
- * (su animación de parada), y la gallotia, quieta (Meshy no anima lagartos). `medida`: el alto de
- * la cabra o el largo de la gallotia, en casillas; algo mayores que en la realidad para que se lean
- * desde la cámara.
- */
-const ANIMALES = {
-  cabra: { medida: 0.75, eje: 'alto', clip: 'fawn_idle01' },
-  gallotia: { medida: 0.62, eje: 'largo', clip: null },
-} as const;
-type Animal = keyof typeof ANIMALES;
 /** Una gallotia en uno de cada tantos muros de piedra seca y de riscos sin plantas. */
 const CADA_MURO = 9;
 const CADA_RISCO = 29;
@@ -169,7 +159,7 @@ export class Mundo implements Subsistema {
   private mallas: Mesh[] = [];
   /** Los edificios de Meshy, que llegan cargados más tarde (EDIFICIOS.md). */
   private modelos: Object3D[] = [];
-  /** Los mezcladores de los animales que se mueven (las cabras). */
+  /** Los mezcladores de los animales que se mueven (cabras y camellos). */
   private mezcladores: AnimationMixer[] = [];
   private desmontado = false;
   private piezas = new Map<string, BufferGeometry>();
@@ -407,7 +397,7 @@ export class Mundo implements Subsistema {
       return altura + g.boundingBox!.max.y * e.y;
     };
 
-    const animales: { animal: Animal; x: number; z: number; y: number; giro: number; r: number }[] = [];
+    const sueltos: { animal: Suelto; x: number; z: number; y: number; giro: number; r: number }[] = [];
     for (const [k, cm] of m.casillas) {
       const [x, y] = deClave(k);
       const r = pseudo(k);
@@ -467,8 +457,8 @@ export class Mundo implements Subsistema {
       } else if (cm.c === 'N') {
         // Los molinos miran al sur, a la cámara, con las aspas de frente.
         this.subirTapa(k, colocarKit('molino', r, x, y, suelo, 1, 0));
-      } else if (cm.c === 'A') {
-        animales.push({ animal: 'cabra', x: x + dx, z: y + dz, y: suelo, giro, r });
+      } else if (cm.c === 'A' || cm.c === '$') {
+        sueltos.push({ animal: cm.c === 'A' ? 'cabra' : 'camello', x: x + dx, z: y + dz, y: suelo, giro, r });
       } else if (cm.c === 's') {
         // La puerta del Sello, de frente a la cámara (sin giro).
         this.subirTapa(k, colocarKit('sello', r, x, y, suelo, 1.2, 0));
@@ -476,7 +466,12 @@ export class Mundo implements Subsistema {
         // La romería: carretas y yuntas en fila hacia el este (+x), sin giro ni desplazamiento al azar:
         // la lanza de cada carreta tiene que llegar a su yunta.
         // Algo más grandes que una casilla: a la altura de la cámara, a tamaño real no se leían.
-        this.subirTapa(k, colocarKit(cm.c === 'r' ? 'carreta' : 'yunta', r, x, y, suelo, 1.3, 0));
+        if (cm.c === 'r') this.subirTapa(k, colocarKit('carreta', r, x, y, suelo, 1.3, 0));
+        else {
+          // La yunta: dos bueyes de Meshy lado a lado, mirando a +x, con la lanza de la carreta detrás.
+          for (const lado of [-0.26, 0.26]) sueltos.push({ animal: 'buey', x, z: y + lado, y: suelo, giro: 0, r });
+          this.subirTapa(k, suelo + 0.7);
+        }
       } else if (cm.c === 'K') {
         // Las crestas de las dunas: un lomo redondo por casilla, de altura algo distinta, estirado
         // hacia las crestas vecinas para que la fila se lea como un lomo seguido y no como bolas.
@@ -500,7 +495,7 @@ export class Mundo implements Subsistema {
               const vecina = m.casillas.get(clave(x + ox, y + oz));
               if (!vecina || !SUELO_GALLOTIA.has(vecina.c)) continue;
               const giroLado = (ox ? 0 : Math.PI / 2) + ((r >>> 5) & 1) * Math.PI;
-              animales.push({ animal: 'gallotia', x: x + ox * 0.62, z: y + oz * 0.62, y: alturaCara(vecina, undefined), giro: giroLado, r });
+              sueltos.push({ animal: 'gallotia', x: x + ox * 0.62, z: y + oz * 0.62, y: alturaCara(vecina, undefined), giro: giroLado, r });
               break;
             }
           }
@@ -518,7 +513,7 @@ export class Mundo implements Subsistema {
         const arriba = colocarKit('muro', r, x, y, suelo, 1, horizontal ? 0 : Math.PI / 2);
         this.subirTapa(k, arriba);
         // Las gallotias viven en los muros de piedra seca: a lo largo del muro, hacia un lado u otro.
-        if ((r >>> 7) % CADA_MURO === 0) animales.push({ animal: 'gallotia', x, z: y, y: arriba, giro: (horizontal ? 0 : Math.PI / 2) + (r & 1) * Math.PI, r });
+        if ((r >>> 7) % CADA_MURO === 0) sueltos.push({ animal: 'gallotia', x, z: y, y: arriba, giro: (horizontal ? 0 : Math.PI / 2) + (r & 1) * Math.PI, r });
       } else if (cm.c === '%') {
         const horizontal = m.casillas.get(clave(x - 1, y))?.c === '%' || m.casillas.get(clave(x + 1, y))?.c === '%';
         this.subirTapa(k, colocarKit('ruina', r, x, y, suelo, 1, horizontal ? 0 : Math.PI / 2));
@@ -527,7 +522,6 @@ export class Mundo implements Subsistema {
         this.subirTapa(k, colocarKit('ruina', r, x, y, suelo, new Vector3(1, RUINA_BAJA, 1), horizontal ? 0 : Math.PI / 2));
       }
     }
-    this.colocarAnimales(animales);
     // Conos volcánicos dentro de las zonas (Q): cada grupo de casillas es un volcán a su medida,
     // para que las Montañas del Fuego tengan montañas que se ven desde el camino (probador,
     // 2026-11-10). Más alto cuanto más grande; la silueta del jugador sabe hasta dónde tapa.
@@ -539,7 +533,7 @@ export class Mundo implements Subsistema {
       const fondo = Math.max(...ys) - Math.min(...ys) + 1;
       const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
       const cz = (Math.min(...ys) + Math.max(...ys)) / 2;
-      colocarKit('barco', pseudo(grupo[0]), cx, cz, NIVEL_MAR - 0.05, 0.85, fondo > ancho ? Math.PI / 2 : 0);
+      sueltos.push({ animal: 'barco', x: cx, z: cz, y: NIVEL_MAR - 0.12, giro: fondo > ancho ? Math.PI / 2 : 0, r: pseudo(grupo[0]) });
     }
     // La guagua aparcada en cada grupo de `&` (junto a la parada), a lo largo del grupo, con el
     // morro hacia el este o hacia el sur.
@@ -552,8 +546,9 @@ export class Mundo implements Subsistema {
       const cz = (Math.min(...ys) + Math.max(...ys)) / 2;
       const suelo = alturaSuelo(m.casillas.get(grupo[0])!.h);
       for (const k of grupo) this.subirTapa(k, suelo + 1.1);
-      colocarKit('guagua', pseudo(grupo[0]), cx, cz, suelo, 1, fondo > ancho ? -Math.PI / 2 : 0);
+      sueltos.push({ animal: 'guagua', x: cx, z: cz, y: suelo, giro: fondo > ancho ? -Math.PI / 2 : 0, r: pseudo(grupo[0]) });
     }
+    this.colocarSueltos(sueltos);
     for (const grupo of gruposDe(m, 'Q')) {
       const xs = grupo.map((k) => deClave(k)[0]);
       const ys = grupo.map((k) => deClave(k)[1]);
@@ -790,15 +785,15 @@ export class Mundo implements Subsistema {
   }
 
   /**
-   * Los animales de Meshy (ANIMALES), cada uno con su modelo cargado una vez: la cabra con su
-   * esqueleto y su animación, desfasada para que no coman a la vez; la gallotia, quieta.
+   * Los modelos sueltos de Meshy (SUELTOS), cada uno cargado una vez: los que comen, con su
+   * esqueleto y su animación, desfasada para que no coman a la vez; los demás, quietos.
    */
-  private colocarAnimales(lista: readonly { animal: Animal; x: number; z: number; y: number; giro: number; r: number }[]): void {
-    for (const animal of Object.keys(ANIMALES) as Animal[]) {
+  private colocarSueltos(lista: readonly { animal: Suelto; x: number; z: number; y: number; giro: number; r: number }[]): void {
+    for (const animal of Object.keys(SUELTOS) as Suelto[]) {
       const suyos = lista.filter((a) => a.animal === animal);
       if (!suyos.length) continue;
-      const def = ANIMALES[animal];
-      void cargarModelo(rutaModelo(`animales/${animal}.glb`)).then((gltf) => {
+      const def = SUELTOS[animal];
+      void cargarModelo(rutaModelo(def.ruta)).then((gltf) => {
         if (this.desmontado) return;
         // El material del juego, una vez en una copia que sirve de molde: las demás lo comparten.
         const molde = clonarConEsqueleto(gltf.scene);
@@ -812,17 +807,22 @@ export class Mundo implements Subsistema {
         for (const a of suyos) {
           const raiz = clonarConEsqueleto(molde);
           raiz.scale.setScalar(escala);
-          raiz.rotation.y = a.giro;
+          raiz.rotation.y = a.giro + (def.frente ?? 0);
           raiz.position.set(a.x, a.y + pies, a.z);
           raiz.traverse((o) => {
             if ((o as Mesh).isMesh) (o as Mesh).castShadow = true;
           });
           // Que no se pierdan por el borde de la pantalla: la caja de un modelo con esqueleto es la
           // de su pose de reposo, y comiendo baja la cabeza fuera de ella.
-          raiz.traverse((o) => (o.frustumCulled = false));
+          if (clip) raiz.traverse((o) => (o.frustumCulled = false));
           this.ctx.escena.add(raiz);
           this.modelos.push(raiz);
-          if (clip) {
+          if (clip && def.quieto) {
+            // Parado en su primer fotograma: se coloca una vez y no hace falta moverlo cada fotograma.
+            const mezclador = new AnimationMixer(raiz);
+            mezclador.clipAction(clip).play();
+            mezclador.setTime(0);
+          } else if (clip) {
             const mezclador = new AnimationMixer(raiz);
             const accion = mezclador.clipAction(clip).setLoop(LoopRepeat, Infinity);
             accion.timeScale = 0.85 + ((a.r >>> 3) % 7) * 0.05;

@@ -221,7 +221,7 @@ function colorTimanfaya(x: number, y: number, c: Color): Color {
  * de alrededor, para que no quede un cuadro de otro color (bajo las cabras de Cofete se veía uno;
  * probador, 2026-11-24).
  */
-const PLANTAS: ReadonlySet<string> = new Set(['T', 'U', 'Y', 'b', 'O', 't', 'A', 'Z', '&']);
+const PLANTAS: ReadonlySet<string> = new Set(['T', 'U', 'Y', 'b', 'O', 't', 'A', '$', 'Z', '&']);
 
 /** El suelo más repetido alrededor de una planta (sin contar plantas ni edificios), si hay. */
 function sueloAlrededor(m: Mundo, x: number, y: number): CasillaMundo | undefined {
