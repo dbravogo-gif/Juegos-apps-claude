@@ -104,6 +104,7 @@ z.r(17, 18, 10, 5, ':'); z.r(21, 18, 1, 5, '_'); z.r(22, 22, 4, 1, '_')   # la c
 z.r(12, 3, 8, 3, ';')                                            # malpaís obligatorio (corta el paso)
 z.r(5, 13, 2, 4, ';'); z.r(29, 11, 3, 2, ';'); z.r(23, 19, 3, 3, ';')   # malpaís rodeable
 z.r(9, 8, 5, 4, ':'); z.camino([(7,10),(9,10)], c='_')            # mirador del oeste
+z.p(12, 8, '$'); z.p(13, 10, '$')                                # sus camellos, como en el echadero
 z.r(26, 5, 6, 4, 'Q')                                            # un cono de escorias
 z.r(38, 1, 7, 6, 'Q'); z.r(9, 15, 7, 5, 'Q')                     # más volcanes, al norte de los caminos
 z.p(37, 21, '_'); z.p(26, 14, '_')

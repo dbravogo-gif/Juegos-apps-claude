@@ -33,13 +33,9 @@ const PRESUPUESTO: Record<PiezaKit, number> = {
   escultura: 400,
   cometa: 300,
   molino: 900,
-  cabra: 300,
   carreta: 900,
-  // Solo tres yuntas en todo el juego (Tegueste): pueden ser más redondas.
-  yunta: 1000,
   parada: 400,
   ruina: 300,
-  guagua: 500,
   // El pinar son cientos de pinos en una malla: muy ligero.
   pinoLejano: 80,
   espaldera: 700,
@@ -47,7 +43,6 @@ const PRESUPUESTO: Record<PiezaKit, number> = {
   almendro: 500,
   roque: 900,
   pino: 500,
-  barco: 600,
 };
 /** Lo que puede salirse de su casilla cada pieza, desde el centro: las copas grandes se salen. */
 const RADIO: Record<PiezaKit, number> = {
@@ -79,13 +74,9 @@ const RADIO: Record<PiezaKit, number> = {
   cometa: 0.8,
   // Las aspas se salen de la casilla, por encima: el molino va siempre fuera del camino.
   molino: 0.95,
-  cabra: 0.45,
-  // La lanza de la carreta llega a la casilla de su yunta.
+  // La lanza de la carreta llega a la casilla de su yunta (los bueyes de Meshy).
   carreta: 0.9,
-  yunta: 0.65,
   parada: 0.75,
-  // La guagua ocupa tres casillas en fila.
-  guagua: 1.45,
   pinoLejano: 0.6,
   ruina: 0.6,
   // Las hojas tocan las de la casilla de al lado: así la fila se ve seguida.
@@ -94,8 +85,6 @@ const RADIO: Record<PiezaKit, number> = {
   almendro: 0.8,
   roque: 1.3,
   pino: 0.7,
-  // El barco ocupa su grupo de casillas `B` (dos de largo).
-  barco: 1.7,
 };
 
 describe('kit canario de naturaleza', () => {
