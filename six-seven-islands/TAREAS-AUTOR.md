@@ -135,7 +135,9 @@ En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a ot
    Lucha, y aguantan algo más por la compensación.
 6. **Animales y vehículos de Meshy:** dos camellos comiendo en el mirador de las Montañas del Fuego
    (junto al excursionista), el barco nuevo en cada muelle, la guagua en las paradas de Tenerife y
-   dos bueyes delante de cada carreta de Tegueste. ¿Tamaños bien?
+   dos bueyes delante de cada carreta de Tegueste. Ya corregidos tras la revisión: el barco atraca
+   junto al muelle sin pisarlo, los bueyes son mayores y no se meten en la carreta, los camellos
+   están de pie y la guagua es más alta que tú. ¿Tamaños bien?
 7. **El Meridiano y el auditorio, más grandes** (Santa Cruz): solares mayores y algo más altos que
    las casas de balcones. ¿Basta o los quieres aún mayores?
 8. **La silueta coral** (cuando una casa te tapa): ya no pinta la cabeza de tu personaje cuando se
