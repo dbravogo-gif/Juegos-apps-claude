@@ -27,4 +27,16 @@ describe('personas de Meshy', () => {
     expect(personaDe('lider-agua-teide')).toBe('lider-agua');
     expect(personaDe('camarero')).toBeUndefined();
   });
+
+  it('los vecinos llevan los cuatro de Meshy, y las vecinas se reparten entre señora y abuela', () => {
+    expect(personaDe('vecino-agulo')).toBe('senor');
+    expect(personaDe('nino-palmas')).toBe('nino');
+    expect(personaDe('nina-tegueste')).toBe('nino');
+    expect(personaDe('anciana-betancuria')).toBe('abuela');
+    expect(personaDe('madre')).toBe('senora');
+    const vecinas = ['vecina-abades', 'vecina-agaete', 'vecina-buzanada', 'vecina-chinamada', 'vecina-corralejo', 'vecina-gigantes', 'vecina-guayadeque', 'vecina-hermigua', 'vecina-matanza'].map(personaDe);
+    expect(new Set(vecinas)).toEqual(new Set(['senora', 'abuela']));
+    // El niño, más bajo que un adulto.
+    expect(PERSONAS.nino.alto).toBeLessThan(0.8);
+  });
 });

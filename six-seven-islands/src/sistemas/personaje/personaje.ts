@@ -560,7 +560,7 @@ export class Personaje implements Subsistema {
     copia.updateWorldMatrix(true, true);
     const caja = new Box3().setFromObject(copia);
     const altoModelo = caja.max.y - caja.min.y || 1;
-    const escala = ALTO / altoModelo;
+    const escala = (ALTO * (def.alto ?? 1)) / altoModelo;
     copia.scale.setScalar(escala);
     copia.position.y = -caja.min.y * escala;
     // El pivote, en los pies: lo que respira se estira desde el suelo.
