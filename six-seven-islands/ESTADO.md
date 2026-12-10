@@ -4,19 +4,13 @@ Actualizado: 2026-12-10. Solo el presente; el historial está en git. Máximo 40
 
 ## Fase actual
 
-**La Gomera (`ISLA-5.md`):** fase 1 hecha (2026-12-09): San Sebastián, Hermigua y Agulo, y Garajonay
-con la escena del silbo. Fase 2 (Agando y el gimnasio de Mental), cuando el autor elija la mecánica.
-Tenerife (`ISLA-4.md`) y Gran Canaria (`ISLA-3.md`), hechas enteras. Revisión con las skills
-(`REVISION.md`) y el simulador (`npm run equilibrio`); decisiones del autor en `RESUMEN-ISLAS.md`.
-66 criaturas de Meshy; 12 fondos de combate y 17 de evolución; los 151 ataques (`PLAN-ATAQUES.md`).
-Escena de la inicial (D8), discos de técnicas (D4), edificios de Meshy (`EDIFICIOS.md`) y sexta
-inicial, el ornitorrinco, con el círculo de seis. Pueblos con los nombres del autor; Dumbotron,
-Infernal/Acero. Gente de Meshy del autor (los cuatro amigos jugables, oficios, entrenadores y
-líderes), animales (cabras, gallotias, camellos y bueyes), barco, guagua y música propia por
-gimnasio (`src/arte/`; 2026-12-09). Unos 40 % de entrenadores obligatorios en cada isla
-(`tests/obligatorios.test.ts`; 2026-12-10). En combate y menús (2026-12-10): velocidad ×1,5 y ×2,
-barra de experiencia animada, subidas y bajadas en chips y con la tecla S, controles configurables y
-desobediencia al 20 %.
+**La Gomera (`ISLA-5.md`):** fase 1 hecha (2026-12-09); la fase 2 (Agando y el gimnasio de Mental),
+cuando el autor elija la mecánica. Tenerife y Gran Canaria, enteras. Revisión en `REVISION.md` y
+`npm run equilibrio`; decisiones del autor en `RESUMEN-ISLAS.md`. 66 criaturas de Meshy, 12 fondos
+de combate y 17 de evolución, los 151 ataques (`PLAN-ATAQUES.md`), seis iniciales, gente, animales,
+barco, guagua y música por gimnasio (`src/arte/`). Unos 40 % de entrenadores obligatorios por isla.
+En combate y menús (2026-12-10): velocidad ×1,5 y ×2, barra de experiencia animada, subidas y bajadas
+en chips y con la tecla S, controles configurables y desobediencia al 20 %.
 
 ## Siguiente
 
