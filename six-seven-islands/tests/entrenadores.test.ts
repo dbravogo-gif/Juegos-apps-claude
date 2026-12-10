@@ -1,7 +1,7 @@
 // Los entrenadores de la isla 1 (F16, 2026-11-12): ven al jugador en su línea de visión, todos
 // tienen equipo y premio, y el vencido ya no ve a nadie.
 import { describe, expect, it } from 'vitest';
-import { construirMundo, deClave, entrenadorQueVe, vision } from '../src/core/mundo';
+import { caminoHastaTi, construirMundo, deClave, entrenadorQueVe, vision } from '../src/core/mundo';
 import { ISLA_1 } from '../src/data/isla1';
 import { ENTRENADORES_ISLA1 } from '../src/data/entrenadores-isla1';
 import { DATOS_COMBATE_PRUEBA } from '../src/data/combate-prueba';
@@ -17,6 +17,24 @@ describe('entrenadores de la isla 1', () => {
           expect(entrenadorQueVe(m, x, y, [])?.personaje, p.id).toBe(p.id);
           expect(entrenadorQueVe(m, x, y, [p.id])?.personaje).not.toBe(p.id);
         }
+      }
+    }
+  });
+
+  it('el que te ve de lejos se acerca hasta tu lado por casillas pisables; el de al lado, no anda', () => {
+    for (const z of ISLA_1.zonas) {
+      for (const p of z.personajes.filter((q) => q.entrenador)) {
+        vision(m, z.id, p).forEach((k, i) => {
+          const [x, y] = deClave(k);
+          const camino = caminoHastaTi(m, z.id, p, x, y);
+          expect(camino.length, p.id).toBe(i);
+          // La última casilla del camino toca la tuya; ninguna es la tuya.
+          if (camino.length) {
+            const [ux, uy] = deClave(camino[camino.length - 1]!);
+            expect(Math.abs(ux - x) + Math.abs(uy - y), p.id).toBe(1);
+            expect(camino).not.toContain(k);
+          }
+        });
       }
     }
   });
