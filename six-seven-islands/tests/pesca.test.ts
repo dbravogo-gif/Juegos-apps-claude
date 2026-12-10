@@ -1,7 +1,7 @@
 // La pesca (PLAN-INTERIORES.md, paso 3; 2026-12-09): la caña de la redera de Famara, tirar a tiempo
 // y una tabla de pesca por isla con criaturas de agua que tienen modelo.
 import { describe, expect, it } from 'vitest';
-import { CON_CANA, ESPERA_PESCA, ESPERA_SIN_PICAR, PROB_PICA, VENTANA_PESCA, lanzar, pasoPesca, terminada, type EstadoPesca } from '../src/core/pesca';
+import { CON_CANA, ESPERA_PESCA, ESPERA_SIN_PICAR, GRACIA_PESCA, PAUSA_PESCADO, PROB_PICA, VENTANA_PESCA, lanzar, pasoPesca, terminada, type EstadoPesca } from '../src/core/pesca';
 import { crearExploracion, interactuar } from '../src/core/explorar';
 import { TODAS_LAS_CONDICIONES, clave, construirMundo, transitable } from '../src/core/mundo';
 import { crearRng } from '../src/core/rng';
@@ -53,6 +53,21 @@ describe('pesca', () => {
     expect(tarde.fase).toBe('tarde');
     // Ya terminada, pulsar no cambia nada.
     expect(pasoPesca(tarde, true)).toBe('tarde');
+  });
+
+  it('la A de «pasar» el texto al lanzar no espanta, y «¡Lo tienes!» se lee antes del combate (probador, 2026-12-10)', () => {
+    expect(GRACIA_PESCA).toBeLessThan(ESPERA_PESCA[0]);
+    const p = conPresa();
+    for (let i = 0; i < GRACIA_PESCA; i++) expect(pasoPesca(p, i % 5 === 0)).toBe('espera');
+    expect(pasoPesca(p, true)).toBe('pronto');
+
+    const bien = conPresa();
+    while (bien.fase !== 'pica') pasoPesca(bien, false);
+    pasoPesca(bien, true);
+    // La partida espera PAUSA_PESCADO pasos con el texto antes del fundido: los tics avanzan.
+    for (let i = 0; i < PAUSA_PESCADO; i++) pasoPesca(bien, true);
+    expect(bien.fase).toBe('pescado');
+    expect(bien.tics).toBe(PAUSA_PESCADO);
   });
 
   it('si no va a picar, al rato se dice que no pica nada', () => {

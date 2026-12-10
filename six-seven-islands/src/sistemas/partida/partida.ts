@@ -24,7 +24,7 @@ import { PUEBLOS, deRama, inicialDelRival, inicialesDeAmigos, puebloQueTePersigu
 import { crearCriatura, curarDelTodo } from '../../core/criatura';
 import { expParaNivel } from '../../core/progreso';
 import { sortearEncuentro } from '../../core/encuentros';
-import { lanzar, pasoPesca, terminada, textoPesca, type EstadoPesca } from '../../core/pesca';
+import { lanzar, PAUSA_PESCADO, pasoPesca, terminada, textoPesca, type EstadoPesca } from '../../core/pesca';
 import { perdidaPorDerrota } from '../../core/economia';
 import { crearRng } from '../../core/rng';
 import { claveGuardado, esCodigoDesarrollador } from '../../core/desarrollador';
@@ -603,6 +603,11 @@ export class Partida implements Subsistema {
     if (fase === 'pica' && p.tics === 0) {
       this.ctx.eventos.emit('pesca:pica', {});
       this.ctx.eventos.emit('sonido:tocar', { nombre: 'exclamacion' });
+    }
+    // Pescado: «¡Lo tienes!» se lee un momento antes del combate (antes iba directo al fundido).
+    if (fase === 'pescado' && p.tics <= PAUSA_PESCADO) {
+      if (p.tics === 0) this.ctx.eventos.emit('sonido:tocar', { nombre: 'captura' });
+      return;
     }
     if (!terminada(p)) return;
     this.pesca = null;

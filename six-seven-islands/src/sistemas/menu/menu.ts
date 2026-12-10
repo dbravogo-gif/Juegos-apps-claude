@@ -299,6 +299,8 @@ export class Menu implements Subsistema {
   private discos = false;
   /** El servicio de la casa abierto: poner motes o recordar ataques. */
   private servicio: 'motes' | 'recordar' = 'motes';
+  /** Si ya se soltó la tecla que abrió el cuadro del mote (sus repeticiones no escriben). */
+  private teclaSoltada = true;
   /** La opción elegida en las pantallas con vuelta, para volver a ella al regresar. */
   private vuelta: Partial<Record<Pantalla, number>> = {};
   private espera = 0;
@@ -335,8 +337,15 @@ export class Menu implements Subsistema {
     this.area = raiz.querySelector('.menu-codigo')!;
     // Con el foco en el cuadro del código, la entrada del juego no lee las teclas: aquí Enter
     // copia (exportar) o importa, y Esc vuelve a Opciones.
+    this.area.addEventListener('keyup', () => (this.teclaSoltada = true));
     this.area.addEventListener('keydown', (ev) => {
       if (this.pantalla === 'mote') {
+        // La A que abrió el cuadro, mantenida, escribía «aaaa» (probador, 2026-12-10): hasta
+        // soltar la tecla, las repeticiones no cuentan.
+        if (ev.repeat && !this.teclaSoltada) {
+          ev.preventDefault();
+          return;
+        }
         if (ev.key === 'Enter') {
           ev.preventDefault();
           this.ponerMote();
@@ -423,6 +432,9 @@ export class Menu implements Subsistema {
     this.raiz.classList.toggle('estilo-pausa', !ESTILO_TIENDA.has(p));
     this.lienzo.hidden = p !== 'mapa';
     this.area.hidden = p !== 'exportar' && p !== 'importar' && p !== 'mote';
+    // El mote, en una línea y con la letra del juego; el código de partida, en monoespaciada.
+    this.area.classList.toggle('es-mote', p === 'mote');
+    this.area.rows = p === 'mote' ? 1 : 2;
     this.nota.textContent = '';
     // La vitrina 3D (subsistema «estudio»): junto a la ficha de Datos y, con →, a pantalla completa.
     this.raiz.classList.toggle('en-vitrina', p === 'vitrina');
@@ -816,7 +828,9 @@ export class Menu implements Subsistema {
         this.opciones = equipo.map((c, i) => {
           const n = recordar ? recordables(c, DATOS).length : 0;
           return {
-            texto: nombreDe(c, DATOS),
+            // Con el nivel: dos de la misma especie salían iguales (probador, 2026-12-10).
+            texto: `${nombreDe(c, DATOS)} · Nv. ${c.nivel}`,
+            dato: i,
             detalle: recordar
               ? n
                 ? `Puede recordar ${n === 1 ? 'un ataque' : `${n} ataques`}. Cada uno cuesta ${PRECIO_RECORDAR}.`
@@ -855,6 +869,7 @@ export class Menu implements Subsistema {
         this.area.readOnly = false;
         this.area.maxLength = LARGO_MOTE;
         this.area.value = c.mote ?? '';
+        this.teclaSoltada = false;
         this.nota.textContent = `Escribe el mote (hasta ${LARGO_MOTE} letras) y pulsa Enter. Vacío, vuelve a llamarse ${DATOS.especies[c.especie].nombre}. Esc: volver.`;
         this.pie.textContent = 'Enter: aceptar · Esc: volver';
         this.area.focus();
@@ -1198,6 +1213,14 @@ export class Menu implements Subsistema {
       case 'mover':
       case 'objetivo':
         break;
+      case 'servicio': {
+        // La criatura elegida, con su miniatura, para no confundir dos de la misma especie.
+        const c = typeof o?.dato === 'number' ? this.partida.equipo[o.dato] : undefined;
+        hijos.push(el('h2', 'menu-encabezado', this.titulo.textContent ?? ''));
+        if (c) hijos.push(miniatura(c));
+        if (o?.detalle) hijos.push(el('p', 'menu-ayuda', o.detalle));
+        break;
+      }
       default:
         hijos.push(el('h2', 'menu-encabezado', this.titulo.textContent ?? ''));
         if (o?.detalle) hijos.push(el('p', 'menu-ayuda', o.detalle));

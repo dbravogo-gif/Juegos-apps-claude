@@ -17,6 +17,13 @@ export const VENTANA_PESCA = 36;
 export const ESPERA_SIN_PICAR = 150;
 /** Tanto por ciento de veces que pica algo. */
 export const PROB_PICA = 75;
+/**
+ * Pasos fijos tras lanzar en que A no cuenta: se pulsaba para «pasar» el texto de la caja y salía
+ * «demasiado pronto» (probador, 2026-12-10). Medio segundo, menos que la espera más corta.
+ */
+export const GRACIA_PESCA = 30;
+/** Pasos fijos que se lee «¡Lo tienes!» antes de que empiece el combate (antes no se veía). */
+export const PAUSA_PESCADO = 45;
 
 /**
  * espera: la caña está echada; pica: hay que tirar ya. Las demás son finales: nada (no ha picado),
@@ -46,12 +53,12 @@ export const terminada = (p: EstadoPesca): boolean => p.fase !== 'espera' && p.f
 /** Un paso fijo; `tira`: se ha pulsado A en este paso. Devuelve la fase en que queda. */
 export function pasoPesca(p: EstadoPesca, tira: boolean): FasePesca {
   if (p.fase === 'espera') {
-    if (tira) return cambiar(p, 'pronto');
+    if (tira && p.tics >= GRACIA_PESCA) return cambiar(p, 'pronto');
     if (++p.tics >= p.espera) return cambiar(p, p.presa ? 'pica' : 'nada');
   } else if (p.fase === 'pica') {
     if (tira) return cambiar(p, 'pescado');
     if (++p.tics >= VENTANA_PESCA) return cambiar(p, 'tarde');
-  }
+  } else if (p.fase === 'pescado') p.tics++;
   return p.fase;
 }
 
@@ -65,7 +72,8 @@ function cambiar(p: EstadoPesca, fase: FasePesca): FasePesca {
 export function textoPesca(p: EstadoPesca): string {
   switch (p.fase) {
     case 'espera':
-      return `Lanzas la caña${'.'.repeat(1 + (Math.floor(p.tics / 30) % 3))}`;
+      // Dice qué hacer: se pulsaba A para «pasar» el texto (probador, 2026-12-10).
+      return `Cuando pique, pulsa A. Esperando${'.'.repeat(1 + (Math.floor(p.tics / 30) % 3))}`;
     case 'pica':
       return '¡Ha picado algo! ¡Tira!';
     case 'nada':
