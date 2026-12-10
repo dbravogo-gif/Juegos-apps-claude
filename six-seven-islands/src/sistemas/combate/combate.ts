@@ -53,7 +53,7 @@ import { CUBOS, RADIO_CUBO, figuraCubo, girarCubo } from '../../arte/cubos';
 import { SALA_INICIAL } from '../../data/interiores-isla1';
 import { attribute, dot, float, mix, normalView, positionViewDirection, pow, smoothstep, uv, vec3 } from 'three/tsl';
 import { avanceBarra, fraccionExp, tramosExp } from './barra-exp';
-import { chipsEtapas, sumarEtapa, type EtapasVistas } from './etapas';
+import { chipsEtapas, filaEtapas, sumarEtapa, type EtapasVistas } from './etapas';
 import { DATOS_COMBATE_PRUEBA, ESPECIE_INICIAL, MODELO_DE } from '../../data/combate-prueba';
 import { equipoDeEntrenador } from '../../data/equipos';
 import { TIPOS } from '../../data/tipos';
@@ -323,7 +323,7 @@ export class Combate implements Subsistema {
   private texto!: HTMLParagraphElement;
   private menu!: HTMLDivElement;
   private botones: HTMLSpanElement[] = [];
-  private fichas: { dueno: HTMLElement; nombre: HTMLElement; nivel: HTMLElement; chips: HTMLElement; relleno: HTMLElement; numeros: HTMLElement | null; exp: HTMLElement | null; expCaja: HTMLElement | null }[] = [];
+  private fichas: { dueno: HTMLElement; nombre: HTMLElement; nivel: HTMLElement; chips: HTMLElement; etapas: HTMLElement; relleno: HTMLElement; numeros: HTMLElement | null; exp: HTMLElement | null; expCaja: HTMLElement | null }[] = [];
   /**
    * La experiencia que enseña la barra de cada criatura tuya (por uid). Va con los mensajes, no con el
    * estado del final del turno, que ya la lleva sumada.
@@ -441,10 +441,10 @@ export class Combate implements Subsistema {
     raiz.hidden = true;
     raiz.innerHTML = `
       <div class="calima combate-clima" hidden aria-hidden="true"></div>
-      <div class="combate-ficha propia"><p class="combate-dueno" hidden></p><p class="combate-nombre"></p><p class="combate-nivel"></p><p class="combate-chips"></p><div class="combate-vida"><div class="combate-relleno"></div></div><p class="combate-numeros"></p><div class="combate-exp" hidden><div class="combate-exp-relleno"></div></div></div>
-      <div class="combate-ficha propia2"><p class="combate-dueno" hidden></p><p class="combate-nombre"></p><p class="combate-nivel"></p><p class="combate-chips"></p><div class="combate-vida"><div class="combate-relleno"></div></div><p class="combate-numeros"></p><div class="combate-exp" hidden><div class="combate-exp-relleno"></div></div></div>
-      <div class="combate-ficha rival"><p class="combate-dueno" hidden></p><p class="combate-nombre"></p><p class="combate-nivel"></p><p class="combate-chips"></p><div class="combate-vida"><div class="combate-relleno"></div></div></div>
-      <div class="combate-ficha rival2"><p class="combate-dueno" hidden></p><p class="combate-nombre"></p><p class="combate-nivel"></p><p class="combate-chips"></p><div class="combate-vida"><div class="combate-relleno"></div></div></div>
+      <div class="combate-ficha propia"><p class="combate-dueno" hidden></p><p class="combate-nombre"></p><p class="combate-nivel"></p><p class="combate-chips"></p><p class="combate-etapas"></p><div class="combate-vida"><div class="combate-relleno"></div></div><p class="combate-numeros"></p><div class="combate-exp" hidden><div class="combate-exp-relleno"></div></div></div>
+      <div class="combate-ficha propia2"><p class="combate-dueno" hidden></p><p class="combate-nombre"></p><p class="combate-nivel"></p><p class="combate-chips"></p><p class="combate-etapas"></p><div class="combate-vida"><div class="combate-relleno"></div></div><p class="combate-numeros"></p><div class="combate-exp" hidden><div class="combate-exp-relleno"></div></div></div>
+      <div class="combate-ficha rival"><p class="combate-dueno" hidden></p><p class="combate-nombre"></p><p class="combate-nivel"></p><p class="combate-chips"></p><p class="combate-etapas"></p><div class="combate-vida"><div class="combate-relleno"></div></div></div>
+      <div class="combate-ficha rival2"><p class="combate-dueno" hidden></p><p class="combate-nombre"></p><p class="combate-nivel"></p><p class="combate-chips"></p><p class="combate-etapas"></p><div class="combate-vida"><div class="combate-relleno"></div></div></div>
       <div class="combate-caja"><p class="combate-texto" aria-live="assertive"></p><div class="combate-menu" hidden></div></div>
       <div class="combate-tipos" hidden></div>
       <div class="combate-barra" hidden><i class="blanca"></i><i class="verde"></i><b class="flecha"></b></div>
@@ -479,6 +479,7 @@ export class Combate implements Subsistema {
         nombre: ficha.querySelector('.combate-nombre')!,
         nivel: ficha.querySelector('.combate-nivel')!,
         chips: ficha.querySelector('.combate-chips')!,
+        etapas: ficha.querySelector('.combate-etapas')!,
         relleno: ficha.querySelector('.combate-relleno')!,
         numeros: ficha.querySelector('.combate-numeros'),
         exp: ficha.querySelector('.combate-exp-relleno'),
@@ -715,6 +716,7 @@ export class Combate implements Subsistema {
       this.render.enfocar(ARENA.x, 0, ARENA.z);
       this.colocarCamara();
       this.etapasVistas = [{}, {}, {}, {}];
+      this.raiz.classList.remove('ver-etapas');
       // Las tuyas (en el dos contra dos, las del amigo no ganan experiencia: sin barra).
       this.expVista = new Map(
         (this.estado?.lados[0].equipo ?? []).filter((_, i) => this.formato !== 2 || i < this.nPropias).map((c) => [c.uid, { exp: c.exp, nivel: c.nivel }]),
@@ -1418,6 +1420,8 @@ export class Combate implements Subsistema {
       else if (cancelar && !this.agarre) this.pararBarra(false);
       return;
     }
+    // La de estadísticas cambia, en todas las fichas, la vida por las subidas y bajadas; otra vez, vuelve.
+    if (this.entrada.consumir('estadisticas')) this.raiz.classList.toggle('ver-etapas');
     // La T abre o cierra la tabla de tipos; con ella abierta, Esc solo la cierra.
     const tabla = this.entrada.consumir('tabla');
     if (this.fase === 'menu' && tabla && !this.olvido) this.alternarTipos();
@@ -1829,6 +1833,7 @@ export class Combate implements Subsistema {
   /** Los chips de una ficha: sus tipos y, detrás, lo que lleva subido o bajado. */
   private pintarChips(p: number, nueva?: EstadisticaCombate): void {
     this.fichas[p]!.chips.innerHTML = this.tiposEn[p] + chipsEtapas(this.etapasVistas[p], nueva);
+    this.fichas[p]!.etapas.innerHTML = filaEtapas(this.etapasVistas[p]);
   }
 
   /** La subida de nivel de la que está en combate, con el nivel y la vida de esa subida (no los del final). */

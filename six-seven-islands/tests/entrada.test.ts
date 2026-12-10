@@ -1,7 +1,7 @@
 // Las teclas, como una consola: A confirma, Z abre el menú y X (o Retroceso) vuelve atrás, como el
 // botón B. Se anda con las flechas. Desde el 2026-12-10 se pueden cambiar en el menú (`controles.ts`).
-import { describe, expect, it } from 'vitest';
-import { CONTROLES, POR_DEFECTO, SEGUNDAS, asignar, nombreTecla, resolver, resumenControles, teclaValida, textoAvisoControles } from '../src/sistemas/entrada/controles';
+import { describe, expect, it, vi } from 'vitest';
+import { CONTROLES, POR_DEFECTO, SEGUNDAS, asignar, leerTeclas, nombreTecla, resolver, resumenControles, teclaValida, textoAvisoControles } from '../src/sistemas/entrada/controles';
 
 describe('teclas por defecto', () => {
   it('A confirma, Z abre el menú, X vuelve y T es la tabla; Intro, Espacio, Esc y Retroceso también valen', () => {
@@ -53,12 +53,29 @@ describe('cambiar las teclas', () => {
 
   it('los nombres en pantalla se leen bien y el resumen dice las de ahora', () => {
     expect(['KeyA', 'ArrowUp', 'Space', 'Escape', 'Semicolon'].map(nombreTecla)).toEqual(['A', '↑', 'Espacio', 'Esc', 'Ñ']);
-    expect(resumenControles(POR_DEFECTO)).toBe('↑ ↓ ← →: andar y elegir · A: hablar y aceptar · Z: menú · X: volver · T: tabla de tipos en combate');
+    expect(resumenControles(POR_DEFECTO)).toBe('↑ ↓ ← →: andar y elegir · A: hablar y aceptar · Z: menú · X: volver · en combate, T: tabla de tipos y S: estadísticas');
     expect(resumenControles(asignar(POR_DEFECTO, 'confirmar', 'KeyK'))).toContain('K: hablar y aceptar');
   });
 
   it('el aviso del principio dice las teclas de ahora y dónde se cambian', () => {
     expect(textoAvisoControles(POR_DEFECTO)).toBe(`${resumenControles(POR_DEFECTO)} · Se cambian en Menú › Opciones › Controles`);
     expect(textoAvisoControles(asignar(POR_DEFECTO, 'menu', 'KeyM'))).toContain('M: menú');
+  });
+
+  it('unas guardadas de antes, sin la tecla de estadísticas, se conservan y toman la S', () => {
+    const guardado: Record<string, string> = {
+      'six-seven-islands:controles': JSON.stringify({ ...POR_DEFECTO, estadisticas: undefined, confirmar: 'KeyK' }),
+    };
+    vi.stubGlobal('localStorage', { getItem: (k: string) => guardado[k] ?? null, setItem: (k: string, v: string) => (guardado[k] = v) });
+    try {
+      const t = leerTeclas();
+      expect(t.confirmar).toBe('KeyK');
+      expect(t.estadisticas).toBe('KeyS');
+      // Si la S ya era de otra cosa, todas las de siempre (no hay tecla libre segura).
+      guardado['six-seven-islands:controles'] = JSON.stringify({ ...POR_DEFECTO, estadisticas: undefined, confirmar: 'KeyS' });
+      expect(leerTeclas()).toEqual(POR_DEFECTO);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

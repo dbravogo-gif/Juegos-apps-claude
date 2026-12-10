@@ -40,3 +40,16 @@ export function chipsEtapas(et: EtapasVistas, nueva?: EstadisticaCombate): strin
     })
     .join('');
 }
+
+/**
+ * El otro modo (autor, 2026-12-10: «pulsando un botón… que se cambie por las stats»): con la tecla de
+ * estadísticas, la ficha cambia la vida por las cinco, cada una con lo que lleva (0 si nada).
+ */
+export function filaEtapas(et: EtapasVistas): string {
+  return ESTADISTICAS_COMBATE.map((s) => {
+    const v = et[s] ?? 0;
+    const clase = v > 0 ? 'sube' : v < 0 ? 'baja' : 'igual';
+    const valor = v > 0 ? `+${v}` : v < 0 ? `−${-v}` : '0';
+    return `<span class="${clase}" title="${LARGA[s]}"><b>${CORTA[s]}</b>${valor}</span>`;
+  }).join('');
+}

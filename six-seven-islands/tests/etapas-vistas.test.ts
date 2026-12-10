@@ -1,6 +1,6 @@
 // Subidas y bajadas de estadísticas en las fichas del combate (autor, 2026-12-10).
 import { describe, expect, it } from 'vitest';
-import { chipsEtapas, sumarEtapa, type EtapasVistas } from '../src/sistemas/combate/etapas';
+import { chipsEtapas, filaEtapas, sumarEtapa, type EtapasVistas } from '../src/sistemas/combate/etapas';
 
 describe('chips de subidas y bajadas', () => {
   it('sin cambios no hay chips; con cambios, en verde o rojo y con su signo', () => {
@@ -22,5 +22,13 @@ describe('chips de subidas y bajadas', () => {
     sumarEtapa(et, 'escudo', -6);
     expect(et.escudo).toBeUndefined();
     expect(chipsEtapas(et)).toBe('');
+  });
+
+  it('con la tecla, las cinco en fila: las que cambian con su signo y color, las demás a 0', () => {
+    const html = filaEtapas({ fuerza: 2, celeridad: -1 });
+    expect(html.match(/<span/g)).toHaveLength(5);
+    expect(html).toContain('<span class="sube" title="Fuerza"><b>Fue</b>+2</span>');
+    expect(html).toContain('<span class="baja" title="Celeridad"><b>Cel</b>−1</span>');
+    expect(html).toContain('<span class="igual" title="Escudo"><b>Esc</b>0</span>');
   });
 });
