@@ -18,7 +18,7 @@ Contesta como quieras, por ejemplo: «Lanzarote: quitar X. Decisión 1: A».
 2. El Golfo: la playa de arena negra con el charco verde y **el primer entrenador**, que es
    obligatorio. Luego la primera hierba alta.
 3. La Geria: pueblo entre viñas, con refugio y tienda. **El anciano** cuenta la historia y tu
-   criatura empieza a obedecerte; antes desobedece la mitad de las veces.
+   criatura empieza a obedecerte; antes desobedece una de cada cuatro veces.
 4. Montañas del Fuego, la zona larga: lava, malpaís y un mirador. **Escena:** los soldados de la
    rama que te persigue, con una silueta misteriosa.
 5. El Jable: arenal con muros de piedra en zigzag. Se cruza a la fuerza, pero sus combates se

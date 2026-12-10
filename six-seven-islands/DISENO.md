@@ -353,8 +353,8 @@ pequeño en el pueblo y la ruta costera se queda fuera (`LA-PALMA.md`).
 - 2026-11-12 · **Portada:** una partida nueva empieza eligiendo persona (las de los amigos, con su
   foto) y escribiendo el nombre, que sale en los diálogos (`{nombre}` en un texto). Con una
   partida guardada se sigue donde se dejó.
-- 2026-11-12 · **Inicial rebelde** (F25): hasta hablar con el anciano, no hace caso el 45 % de
-  sus turnos; la mitad de esas veces usa otro movimiento y la otra mitad se distrae. Lo decide
+- 2026-11-12 · **Inicial rebelde** (F25): hasta hablar con el anciano, no hace caso el 25 % de
+  sus turnos (autor, 2026-12-10; antes, 45 %); la mitad de esas veces usa otro movimiento y la otra mitad se distrae. Lo decide
   el generador del combate.
 - 2026-11-13 · **Tras la revisión del probador:** los entrenadores dan su consejo nada más
   vencerles (antes, solo si se les volvía a hablar) y dicen quién son; cada isla recuerda su
@@ -448,7 +448,7 @@ pequeño en el pueblo y la ruta costera se queda fuera (`LA-PALMA.md`).
   contradicciones y los extremos (5 debilidades o resistencias). Reglas de Ancestral.
 - 2026-11-08 · Isla 1, segunda vuelta con el autor:
   - el malpaís y las dunas también son zona de encuentros, y deben reconocerse como tal;
-  - la inicial desobedece en un 45 % de los turnos hasta el anciano;
+  - la inicial desobedece en un 45 % de los turnos hasta el anciano (25 % desde el 2026-12-10);
   - el gimnasio es de Luz (cambiado el 2026-11-10: la isla 1 es Lanzarote, con gimnasio de Roca);
   - los rivales solo hablan en la isla 1;
   - el 2 contra 2 no va en esta isla; llegará más adelante;
