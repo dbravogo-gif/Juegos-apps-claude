@@ -418,6 +418,8 @@ export class Menu implements Subsistema {
     this.nota.textContent = '';
     // La vitrina 3D (subsistema «estudio»): junto a la ficha de Datos y, con →, a pantalla completa.
     this.raiz.classList.toggle('en-vitrina', p === 'vitrina');
+    // El mapa usa todo el panel de la izquierda: con el ancho máximo del detalle se cortaba (probador, 2026-12-09).
+    this.raiz.classList.toggle('en-mapa', p === 'mapa');
     if (p !== 'datos' && p !== 'vitrina' && p !== 'dev-nivel') this.muestra = null;
     const enEstudio = this.vista();
     if ((p === 'datos' || p === 'vitrina') && enEstudio) this.ctx.eventos.emit('estudio:mostrar', { especie: enEstudio.especie, modo: p === 'datos' ? 'ficha' : 'grande' });
@@ -1369,9 +1371,11 @@ export class Menu implements Subsistema {
   private pintarMapa(): void {
     this.plano ??= planoIsla(this.partida.mundo);
     const p = this.plano;
-    // El mapa ocupa el panel de la izquierda, sin meterse bajo la columna de opciones.
-    const ancho = Math.max(200, window.innerWidth - 340 - 48 - 100);
-    const alto = Math.max(200, window.innerHeight - 120);
+    // El mapa ocupa el panel de la izquierda (sin ancho máximo, `.en-mapa`), sin meterse bajo la
+    // columna de opciones (340) y dentro de su margen (64 a la izquierda); de alto, quitando los
+    // márgenes (80) y el nombre de la isla (unos 60). Antes se salía del panel y se cortaba.
+    const ancho = Math.max(200, window.innerWidth - 340 - 64 - 32);
+    const alto = Math.max(200, window.innerHeight - 80 - 60 - 24);
     // Escala en cuartos de píxel: con números enteros, a 1366×768 bajaba de 3 a 2 y salía diminuto.
     const px = Math.max(2, Math.floor(Math.min(alto / p.alto, ancho / p.ancho) * 4) / 4);
     const dpr = Math.min(2, window.devicePixelRatio || 1);

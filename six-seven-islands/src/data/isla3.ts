@@ -61,7 +61,7 @@ export const ISLA_3: DefIsla = {
         { id: 'marinero-palmas', x: 24, y: 5, mira: 'e', frase: 'Este barco va y viene de Morro Jable.' },
         { id: 'chano-palmas', x: 26, y: 7, mira: 'n', escena: { vision: 3 }, uniforme: 'tuyo' },
         { id: 'surfista-canteras', x: 8, y: 6, mira: 'e', entrenador: { vision: 4, obligatorio: false }, frase: '¡Las Canteras tiene la mejor ola de la ciudad! Y yo, el mejor equipo de la playa.' },
-        { id: 'estudiante-triana', x: 24, y: 13, mira: 'o', entrenador: { vision: 4, obligatorio: false }, frase: 'Estudio la electricidad de las criaturas. ¿Me dejas hacer un experimento contigo?' },
+        { id: 'estudiante-triana', x: 24, y: 13, mira: 'e', entrenador: { vision: 4, obligatorio: false }, frase: 'Estudio la electricidad de las criaturas. ¿Me dejas hacer un experimento contigo?' },
         { id: 'guia-vegueta', x: 18, y: 21, mira: 'e', frase: 'Esta es la catedral de Santa Ana. Tardaron casi cuatrocientos años en terminarla.' },
         { id: 'vecina-palmas', x: 14, y: 13, mira: 's', frase: 'En el gimnasio de Triana hay chispazos todo el día. Dicen que el líder ni aparece.' },
         { id: 'nino-palmas', x: 21, y: 8, mira: 'n', frase: '¡Mira las barcas! Dicen que el barco grande de Agaete va hasta Tenerife.' },
@@ -223,7 +223,7 @@ export const ISLA_3: DefIsla = {
       flora: 'humeda',
       personajes: [
         { id: 'montanera-cumbres', x: 22, y: 9, mira: 'o', entrenador: { vision: 2, obligatorio: false }, frase: 'Desde aquí arriba se ven las nubes por debajo. ¡Y a ti, por encima de mis criaturas no!' },
-        { id: 'corredor-cumbres', x: 9, y: 4, mira: 'o', entrenador: { vision: 2, obligatorio: false }, frase: 'Subo corriendo hasta el Roque todos los días. ¿Me echas una carrera? Mejor un combate.' },
+        { id: 'corredor-cumbres', x: 9, y: 4, mira: 'o', entrenador: { vision: 2, obligatorio: true }, frase: 'Subo corriendo hasta el Roque todos los días. ¿Me echas una carrera? Mejor un combate.' },
         { id: 'vecino-cumbres', x: 18, y: 15, mira: 's', frase: 'En enero, todos estos almendros se ponen blancos y rosas. Parece que ha nevado.' },
         { id: 'soldado-cumbres-1', x: 1, y: 9, mira: 'e', uniforme: 'perseguidor', sin: 'amigo2-conocido', frase: 'Órdenes del comandante: la carretera de Tejeda está cerrada. Él está arriba, en el Roque.' },
         { id: 'soldado-cumbres-2', x: 1, y: 10, mira: 'e', uniforme: 'perseguidor', sin: 'amigo2-conocido', frase: 'Por aquí no se pasa. Si tienes algo que decir, súbeselo al comandante.' },

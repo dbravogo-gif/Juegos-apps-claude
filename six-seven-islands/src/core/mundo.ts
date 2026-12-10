@@ -134,6 +134,8 @@ export type Condicion =
   | `aspas:${string}`
   /** Un recado cumplido (HISTORIA.md): `recado:<id>`. */
   | `recado:${string}`
+  /** Haber pisado esa zona: `zona:<id>`. Cierra objetivos de «llega a…» sin depender de un combate evitable. */
+  | `zona:${string}`
   /** Has subido al faro con el farero y has visto la isla que no sale en los mapas. */
   | 'faro-visto'
   /** Has defendido la estatua ancestral de las dunas de tu rama enemiga (HISTORIA.md, Fuerteventura). */

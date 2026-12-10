@@ -139,12 +139,12 @@ PERSONAJES = {
  ],
  'garajonay': [
    "{ id: 'silbador-garajonay-1', x: 29, y: 5, mira: 'o', frase: '¡Fiu-fiuuu, fiu! El silbo dice: «al sur, no al norte». Por el norte solo hay laureles.' }",
-   "{ id: 'silbador-garajonay-2', x: 19, y: 13, mira: 'o', frase: '¡Fiuuu, fi-fiu! El silbo dice: «baja hacia el sur». Por arriba la vereda se acaba.' }",
+   "{ id: 'silbador-garajonay-2', x: 18, y: 13, mira: 'o', frase: '¡Fiuuu, fi-fiu! El silbo dice: «baja hacia el sur». Por arriba la vereda se acaba.' }",
    "{ id: 'silbador-garajonay-3', x: 18, y: 25, mira: 'n', frase: '¡Fi-fiuuu! El silbo dice: «al oeste, y luego arriba». Alguien silba desde el Alto: te está buscando.' }",
    "{ id: 'buscador-garajonay', x: 23, y: 12, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'Busco las criaturas que solo salen con niebla. ¡Contigo ya he encontrado una!' }",
    "{ id: 'excursionista-garajonay', x: 12, y: 24, mira: 'e', entrenador: { vision: 3, obligatorio: false }, frase: 'Llevo una hora dando vueltas. ¿Tú sabes salir de aquí? Primero, un combate.' }",
    # El guarda del monte, en la subida al Alto: ocupa media vereda y ve la otra mitad; no se esquiva.
-   "{ id: 'guarda-garajonay', x: 6, y: 13, mira: 'e', entrenador: { vision: 1, obligatorio: false }, frase: 'Soy el guarda del parque. Al Alto solo sube quien respeta el monte. Demuéstramelo.' }",
+   "{ id: 'guarda-garajonay', x: 6, y: 13, mira: 'e', entrenador: { vision: 1, obligatorio: true }, frase: 'Soy el guarda del parque. Al Alto solo sube quien respeta el monte. Demuéstramelo.' }",
    # Tu segundo amigo, en el Alto: se ha perdido en la niebla y os encontráis silbando (HISTORIA.md).
    "{ id: 'amigo2-garajonay', x: 6, y: 5, mira: 's', uniforme: 'amigo2' }",
  ],

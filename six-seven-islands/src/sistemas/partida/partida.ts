@@ -484,7 +484,8 @@ export class Partida implements Subsistema {
 
   /** El objetivo que se enseña en pantalla, o null si no queda ninguno. */
   objetivo(): string | null {
-    return objetivoActual(this.datos.objetivos, this.estado.condiciones);
+    // La zona en la que se está cuenta como pisada (para partidas guardadas antes de `zona:<id>`).
+    return objetivoActual(this.datos.objetivos, [...this.estado.condiciones, `zona:${this.estado.zona}`]);
   }
 
   /** El mapa donde está el jugador: la isla o el interior. */

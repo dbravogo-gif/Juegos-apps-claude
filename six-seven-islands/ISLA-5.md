@@ -46,6 +46,9 @@ El barco de Los Cristianos llega a **San Sebastián**, al este, como el de verda
 
 ## El gimnasio de Mental (lo elige el autor)
 
+**Decidido (autor, 2026-12-10):** la mecánica no hace falta decidirla aún. El interior del
+gimnasio, de momento, solo con el suelo base en toda la sala; el resto se meterá después.
+
 Tiene que ser distinto de los cuatro que hay: palanca y compuertas (Roca), corrientes y aspas
 (Aire), laberinto a oscuras (Eléctrico) y regatas por rumbo (Agua). Opciones:
 
