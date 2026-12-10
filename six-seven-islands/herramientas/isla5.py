@@ -133,7 +133,7 @@ PERSONAJES = {
    "{ id: 'senderista-hermigua', x: 29, y: 18, mira: 'e', entrenador: { vision: 2, obligatorio: false }, frase: 'Subo andando desde San Sebastián. Me sobran fuerzas para un combate.' }",
    "{ id: 'pescadora-hermigua', x: 22, y: 4, mira: 's', entrenador: { vision: 2, obligatorio: false }, frase: 'Desde esta playa se ven los roques de San Pedro. Dicen que son dos hermanos que se quedaron de piedra.' }",
    # El silbador de Agulo guarda la subida al monte: enseña lo que es el silbo.
-   "{ id: 'silbador-agulo', x: 2, y: 8, mira: 'e', entrenador: { vision: 3, obligatorio: false }, frase: '¡Fiu, fiuuu! Así te he oído venir desde abajo. Si quieres subir al monte, aprende a escuchar.' }",
+   "{ id: 'silbador-agulo', x: 1, y: 8, mira: 'n', entrenador: { vision: 1, obligatorio: true }, frase: '¡Fiu, fiuuu! Así te he oído venir desde abajo. Si quieres subir al monte, aprende a escuchar.' }",
    "{ id: 'vecina-hermigua', x: 21, y: 13, mira: 's', frase: 'Todo el valle es de plátanos. Bajan en camiones hasta el muelle y de allí, en barco, a todas partes.' }",
    "{ id: 'vecino-agulo', x: 9, y: 6, mira: 's', frase: 'Agulo está colgado del acantilado. Desde aquí arriba, los días claros, se ve el Teide flotando sobre las nubes.' }",
  ],

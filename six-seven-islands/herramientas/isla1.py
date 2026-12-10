@@ -203,7 +203,7 @@ PERSONAJES = {
  'pueblo': ["{ id: 'anciano', x: 11, y: 13, mira: 's', frase: 'Esa criatura no te hace caso, ¿verdad? Siéntate, que te cuento su historia.' }",
             "{ id: 'guarda-fuego', x: 7, y: 3, mira: 'e', frase: 'En las Montañas del Fuego, quien no va bien acompañado se pierde entre la lava.' }"],
  'fuego': ["{ id: 'entrenador-salida-fuego', x: 37, y: 21, mira: 'o', entrenador: { vision: 3, obligatorio: true }, frase: 'Si quieres llegar a Arrecife, antes tendrás que vencerme.' }",
-           "{ id: 'excursionista', x: 10, y: 10, mira: 'o', entrenador: { vision: 5, obligatorio: false }, frase: 'Aquí la tierra quema: un palmo bajo el suelo, se podría asar pescado.' }",
+           "{ id: 'excursionista', x: 10, y: 10, mira: 'o', entrenador: { vision: 6, obligatorio: true }, frase: 'Aquí la tierra quema: un palmo bajo el suelo, se podría asar pescado.' }",
            "{ id: 'entrenador-centro', x: 26, y: 14, mira: 'n', entrenador: { vision: 2, obligatorio: false }, frase: 'Entreno entre los volcanes. El calor me hace más fuerte.' }",
            "{ id: 'entrenador-caldera', x: 19, y: 20, mira: 'e', entrenador: { vision: 5, obligatorio: false }, frase: 'Esta caldera es mi escondite. ¿Cómo la has encontrado?' }",
            # La primera aparición de la rama que te persigue (HISTORIA.md): dos soldados con su
@@ -211,7 +211,7 @@ PERSONAJES = {
            "{ id: 'soldado-fuego-1', x: 29, y: 11, mira: 'o', escena: { vision: 4 }, con: 'inicial-elegida', sin: 'soldados-fuego', uniforme: 'perseguidor' }",
            "{ id: 'soldado-fuego-2', x: 29, y: 13, mira: 'o', escena: { vision: 4 }, con: 'inicial-elegida', sin: 'soldados-fuego', uniforme: 'perseguidor' }",
            "{ id: 'silueta-fuego', x: 30, y: 12, mira: 'o', escena: { vision: 4 }, con: 'inicial-elegida', sin: 'soldados-fuego', silueta: true }"],
- 'jable': ["{ id: 'entrenador-jable', x: 8, y: 17, mira: 's', entrenador: { vision: 3, obligatorio: false }, frase: 'En el jable, la arena se mueve con el viento: hoy hay un camino y mañana otro.' }",
+ 'jable': ["{ id: 'entrenador-jable', x: 9, y: 19, mira: 'n', entrenador: { vision: 6, obligatorio: true }, frase: 'En el jable, la arena se mueve con el viento: hoy hay un camino y mañana otro.' }",
            "{ id: 'agricultor-jable', x: 13, y: 3, mira: 's', frase: 'Aquí se siembra en la arena: guarda la humedad de la noche. ¡Las batatas salen dulcísimas!' }"],
  'famara': ["{ id: 'pescador-famara', x: 20, y: 6, mira: 'o', entrenador: { vision: 4, obligatorio: false }, frase: 'Aquí pican las viejas. ¿Tú qué buscas, criaturas o pescado?' }",
             "{ id: 'pulpero-famara', x: 2, y: 6, mira: 'e', entrenador: { vision: 4, obligatorio: false }, frase: 'Los pulpos se esconden entre las rocas. Igual que algunas criaturas, ¿eh?' }",

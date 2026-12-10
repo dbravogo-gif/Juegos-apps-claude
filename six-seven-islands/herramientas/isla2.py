@@ -265,9 +265,9 @@ PERSONAJES = {
                # Chano (HISTORIA.md): te saluda al pasar, con ropa de tu color; se va tras la estatua.
                "{ id: 'chano-corralejo', x: 14, y: 15, mira: 'o', escena: { vision: 3 }, uniforme: 'tuyo', sin: 'estatua-defendida' }",
                "{ id: 'surfista-corralejo', x: 8, y: 13, mira: 'e', frase: 'Aquí el viento sopla tan fuerte que las olas vienen peinadas.' }"],
- 'dunas': ["{ id: 'perdido-dunas-1', x: 3, y: 10, mira: 'e', entrenador: { vision: 5, obligatorio: false }, frase: '¡Por fin alguien! Llevo horas dando vueltas. ¿Luchamos mientras me oriento?' }",
+ 'dunas': ["{ id: 'perdido-dunas-1', x: 1, y: 10, mira: 's', entrenador: { vision: 8, obligatorio: true }, frase: '¡Por fin alguien! Llevo horas dando vueltas. ¿Luchamos mientras me oriento?' }",
            "{ id: 'perdido-dunas-2', x: 36, y: 18, mira: 'o', entrenador: { vision: 5, obligatorio: false }, frase: 'Todas las dunas son iguales… ¿Tú también te has perdido? ¡Pues a luchar!' }",
-           "{ id: 'buscador-dunas', x: 14, y: 26, mira: 'e', entrenador: { vision: 5, obligatorio: false }, frase: 'La arena esconde tesoros. Y criaturas. ¡Y entrenadores como yo!' }",
+           "{ id: 'buscador-dunas', x: 13, y: 27, mira: 'n', entrenador: { vision: 5, obligatorio: true }, frase: 'La arena esconde tesoros. Y criaturas. ¡Y entrenadores como yo!' }",
            "{ id: 'arqueologa', x: 7, y: 17, mira: 'o', frase: '¡Cuidado con las cuerdas!' }",
            # La rama que te persigue quiere la estatua: un soldado lucha y otro vigila. Al vencerlo
            # huyen, y entonces llega Chano, «tarde» (HISTORIA.md).
@@ -286,7 +286,7 @@ PERSONAJES = {
  'sotavento': ["{ id: 'kite-sotavento-1', x: 27, y: 8, mira: 'o', entrenador: { vision: 7, obligatorio: false }, frase: '¡Hoy sopla de lujo! Si vas al gimnasio de Aire, prepárate para volar.' }",
                "{ id: 'kite-sotavento-2', x: 28, y: 15, mira: 'o', entrenador: { vision: 8, obligatorio: false }, frase: 'Con este viento, mi cometa y mis criaturas no paran quietas. ¡A luchar!' }",
                "{ id: 'corredor-sotavento', x: 5, y: 16, mira: 'e', entrenador: { vision: 7, obligatorio: false }, frase: 'Corro contra el viento todos los días. ¿Te atreves a luchar contra él?' }"],
- 'tindaya': ["{ id: 'montanera-tindaya', x: 17, y: 7, mira: 's', entrenador: { vision: 3, obligatorio: false }, frase: 'Subo a Tindaya cada semana. Y cada semana entreno aquí abajo. ¡Vamos!' }",
+ 'tindaya': ["{ id: 'montanera-tindaya', x: 16, y: 7, mira: 's', entrenador: { vision: 3, obligatorio: true }, frase: 'Subo a Tindaya cada semana. Y cada semana entreno aquí abajo. ¡Vamos!' }",
              "{ id: 'peregrino-tindaya', x: 11, y: 8, mira: 'n', entrenador: { vision: 1, obligatorio: true }, frase: 'Has subido hasta la cima. Antes de mirar los grabados, demuéstrame que lo mereces.' }",
              "{ id: 'guardiana-tindaya', x: 9, y: 11, mira: 'n', frase: 'Los antiguos subían aquí a mirar al oeste. Decían que algunas mañanas aparecía una isla en el horizonte… y que, al acercarse, desaparecía.' }"],
  'cofete': ["{ id: 'pastor-jandia', x: 22, y: 8, mira: 'o', entrenador: { vision: 1, obligatorio: true }, frase: 'Por este paso no cruza nadie sin luchar. Ni las cabras.' }",

@@ -105,9 +105,9 @@ export const ISLA_2: DefIsla = {
       hierbaObligatoria: true,
       clima: 'calima',
       personajes: [
-        { id: 'perdido-dunas-1', x: 3, y: 10, mira: 'e', entrenador: { vision: 5, obligatorio: false }, frase: '¡Por fin alguien! Llevo horas dando vueltas. ¿Luchamos mientras me oriento?' },
+        { id: 'perdido-dunas-1', x: 1, y: 10, mira: 's', entrenador: { vision: 8, obligatorio: true }, frase: '¡Por fin alguien! Llevo horas dando vueltas. ¿Luchamos mientras me oriento?' },
         { id: 'perdido-dunas-2', x: 36, y: 18, mira: 'o', entrenador: { vision: 5, obligatorio: false }, frase: 'Todas las dunas son iguales… ¿Tú también te has perdido? ¡Pues a luchar!' },
-        { id: 'buscador-dunas', x: 14, y: 26, mira: 'e', entrenador: { vision: 5, obligatorio: false }, frase: 'La arena esconde tesoros. Y criaturas. ¡Y entrenadores como yo!' },
+        { id: 'buscador-dunas', x: 13, y: 27, mira: 'n', entrenador: { vision: 5, obligatorio: true }, frase: 'La arena esconde tesoros. Y criaturas. ¡Y entrenadores como yo!' },
         { id: 'arqueologa', x: 7, y: 17, mira: 'o', frase: '¡Cuidado con las cuerdas!' },
         { id: 'soldado-dunas-1', x: 10, y: 17, mira: 'o', entrenador: { vision: 3, obligatorio: false }, uniforme: 'perseguidor', sin: 'estatua-defendida' },
         { id: 'soldado-dunas-2', x: 10, y: 18, mira: 'o', escena: { vision: 3 }, uniforme: 'perseguidor', sin: 'estatua-defendida' },
@@ -394,7 +394,7 @@ export const ISLA_2: DefIsla = {
         '10,9': 'Más pies grabados. Junto a ellos, el dibujo de una isla con una nube encima.\nAlguien quiso dejar dicho algo que vio.',
       },
       personajes: [
-        { id: 'montanera-tindaya', x: 17, y: 7, mira: 's', entrenador: { vision: 3, obligatorio: false }, frase: 'Subo a Tindaya cada semana. Y cada semana entreno aquí abajo. ¡Vamos!' },
+        { id: 'montanera-tindaya', x: 16, y: 7, mira: 's', entrenador: { vision: 3, obligatorio: true }, frase: 'Subo a Tindaya cada semana. Y cada semana entreno aquí abajo. ¡Vamos!' },
         { id: 'peregrino-tindaya', x: 11, y: 8, mira: 'n', entrenador: { vision: 1, obligatorio: true }, frase: 'Has subido hasta la cima. Antes de mirar los grabados, demuéstrame que lo mereces.' },
         { id: 'guardiana-tindaya', x: 9, y: 11, mira: 'n', frase: 'Los antiguos subían aquí a mirar al oeste. Decían que algunas mañanas aparecía una isla en el horizonte… y que, al acercarse, desaparecía.' },
       ],

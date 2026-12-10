@@ -57,7 +57,7 @@ export const ISLA_4: DefIsla = {
         { id: 'marinero-santacruz', x: 27, y: 10, mira: 'e', frase: 'Este barco va y viene de Agaete.' },
         { id: 'guia-santacruz', x: 24, y: 5, mira: 's', frase: 'Para subir a La Laguna, coge la carretera de la izquierda, la que sale junto al parque.' },
         { id: 'paseante-rambla', x: 12, y: 5, mira: 's', entrenador: { vision: 2, obligatorio: false }, frase: 'Paseo por la Rambla todas las tardes, a la sombra de los laureles. ¿Me acompañas con un combate?' },
-        { id: 'pescador-darsena', x: 27, y: 20, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'En la dársena pican las mejores criaturas de la isla. ¡Mira lo que he sacado hoy!' },
+        { id: 'pescador-darsena', x: 25, y: 19, mira: 'o', entrenador: { vision: 8, obligatorio: true }, frase: 'En la dársena pican las mejores criaturas de la isla. ¡Mira lo que he sacado hoy!' },
         { id: 'vecina-santacruz', x: 16, y: 18, mira: 's', frase: 'Por la noche, la Rambla huele a flores. Y en carnaval no se puede ni pasar.' },
         { id: 'nino-santacruz', x: 22, y: 18, mira: 'n', frase: '¡En carnaval esta plaza se llena de comparsas! Yo voy de criatura de agua.' },
         { id: 'paseante-auditorio', x: 17, y: 25, mira: 'e', frase: 'El auditorio parece una ola blanca a punto de romper contra el mar. Dentro dan conciertos.' },
@@ -193,8 +193,8 @@ export const ISLA_4: DefIsla = {
         '15,5': 'Mirador. Desde aquí se ven las dos costas de Anaga.\nY al sur, por encima de las nubes, el Teide.',
       },
       personajes: [
-        { id: 'excursionista-anaga', x: 12, y: 10, mira: 'o', entrenador: { vision: 2, obligatorio: false }, frase: 'Con esta niebla, el monte parece de otro mundo. Las criaturas de aquí no salen en ningún otro sitio.' },
-        { id: 'buscador-anaga', x: 19, y: 9, mira: 'e', entrenador: { vision: 2, obligatorio: false }, frase: 'Busco las criaturas raras de la laurisilva. ¡Tú tienes cara de haber visto alguna!' },
+        { id: 'excursionista-anaga', x: 11, y: 10, mira: 'n', entrenador: { vision: 4, obligatorio: true }, frase: 'Con esta niebla, el monte parece de otro mundo. Las criaturas de aquí no salen en ningún otro sitio.' },
+        { id: 'buscador-anaga', x: 19, y: 9, mira: 'e', entrenador: { vision: 3, obligatorio: true }, frase: 'Busco las criaturas raras de la laurisilva. ¡Tú tienes cara de haber visto alguna!' },
         { id: 'pastor-anaga', x: 22, y: 19, mira: 's', entrenador: { vision: 2, obligatorio: false }, frase: 'Mis cabras conocen cada vereda de Anaga. Mis criaturas, cada truco.' },
         { id: 'guarda-anaga', x: 29, y: 9, mira: 'o', entrenador: { vision: 1, obligatorio: true }, frase: 'Soy el guarda del monte. A la playa de Benijo solo baja quien sabe respetar la laurisilva.' },
         { id: 'vecina-chinamada', x: 8, y: 23, mira: 's', frase: 'En Chinamada vivimos dentro de la roca, como los antiguos. Solo se llega andando.' },
@@ -357,9 +357,9 @@ export const ISLA_4: DefIsla = {
       // Bajo las viñas en espaldera, tierra parda: el picón negro es de La Geria.
       suelo: { V: '#6E5038' },
       personajes: [
-        { id: 'vendimiadora-matanza', x: 13, y: 9, mira: 'o', entrenador: { vision: 2, obligatorio: false }, frase: 'Llevo desde el alba cortando uvas. ¡Un combate me despeja!' },
+        { id: 'vendimiadora-matanza', x: 13, y: 9, mira: 'o', entrenador: { vision: 2, obligatorio: true }, frase: 'Llevo desde el alba cortando uvas. ¡Un combate me despeja!' },
         { id: 'bodeguero-matanza', x: 16, y: 16, mira: 's', entrenador: { vision: 2, obligatorio: false }, frase: 'Mi vino lo prueban en todos los guachinches de La Matanza. ¿Y mis criaturas? ¡Pruébalas!' },
-        { id: 'cantador-matanza', x: 26, y: 16, mira: 's', entrenador: { vision: 2, obligatorio: false }, frase: 'En el guachinche se canta y se lucha. Hoy toca lo segundo.' },
+        { id: 'cantador-matanza', x: 26, y: 16, mira: 's', entrenador: { vision: 3, obligatorio: true }, frase: 'En el guachinche se canta y se lucha. Hoy toca lo segundo.' },
         { id: 'cazador-matanza', x: 29, y: 12, mira: 'o', entrenador: { vision: 1, obligatorio: false }, frase: 'Mi podenco y yo conocemos cada bancal. Mis criaturas, también.' },
         { id: 'vecina-matanza', x: 9, y: 16, mira: 's', frase: 'Un guachinche es una casa donde se vende el vino de la cosecha, con comida casera. Solo abren unos meses al año.' },
       ],
@@ -425,7 +425,7 @@ export const ISLA_4: DefIsla = {
       personajes: [
         { id: 'mago-tegueste', x: 8, y: 3, mira: 's', entrenador: { vision: 2, obligatorio: false }, frase: 'Aquí, a la gente del campo nos dicen magos. Y este mago organiza la romería: si quieres verla de cerca, gánatelo.' },
         { id: 'romera-tegueste', x: 6, y: 14, mira: 'e', entrenador: { vision: 1, obligatorio: false }, frase: '¡Llevo el traje de maga de mi abuela! Y sus criaturas, que son de las de antes.' },
-        { id: 'tocador-tegueste', x: 9, y: 18, mira: 'o', entrenador: { vision: 1, obligatorio: false }, frase: 'Toco el timple en la carreta de mi barrio. ¿Bailas? Mejor, luchamos.' },
+        { id: 'tocador-tegueste', x: 9, y: 22, mira: 'o', entrenador: { vision: 2, obligatorio: true }, frase: 'Toco el timple en la carreta de mi barrio. ¿Bailas? Mejor, luchamos.' },
         { id: 'vecino-tegueste', x: 12, y: 7, mira: 's', frase: 'En la romería, las carretas van adornadas con flores y frutas, tiradas por bueyes. Y la gente reparte comida a todo el que pasa.' },
         { id: 'nina-tegueste', x: 14, y: 4, mira: 's', frase: '¡Mira la iglesia! Cuando acabe la romería, tiran voladores desde la plaza.' },
         { id: 'maga-tegueste', x: 16, y: 5, mira: 's', frase: 'De la carreta te dan de todo: papas, pescado salado, vino… ¡Coge, coge, que es romería!' },
@@ -810,9 +810,9 @@ export const ISLA_4: DefIsla = {
       },
       personajes: [
         { id: 'conductor-canadas', x: 7, y: 22, mira: 'e', frase: 'Esta guagua baja del Teide a Los Cristianos.' },
-        { id: 'geologa-canadas', x: 26, y: 14, mira: 's', entrenador: { vision: 1, obligatorio: false }, frase: 'Cada color de estas piedras es una erupción distinta. ¡Y cada criatura de aquí, más dura que la anterior!' },
+        { id: 'geologa-canadas', x: 26, y: 13, mira: 'o', entrenador: { vision: 6, obligatorio: true }, frase: 'Cada color de estas piedras es una erupción distinta. ¡Y cada criatura de aquí, más dura que la anterior!' },
         { id: 'astronomo-canadas', x: 12, y: 24, mira: 'n', entrenador: { vision: 2, obligatorio: false }, frase: 'Subo por las noches a mirar las estrellas. Hoy he subido de día… a luchar.' },
-        { id: 'guarda-canadas', x: 24, y: 17, mira: 'o', entrenador: { vision: 2, obligatorio: false }, frase: 'Soy guarda del parque. Para llegar a la puerta del Teide, antes tienes que pasar por mí.' },
+        { id: 'guarda-canadas', x: 20, y: 17, mira: 'n', entrenador: { vision: 4, obligatorio: true }, frase: 'Soy guarda del parque. Para llegar a la puerta del Teide, antes tienes que pasar por mí.' },
         { id: 'lider-agua-teide', x: 19, y: 12, mira: 'e', con: 'gimnasio4-vencido' },
         { id: 'silueta-teide', x: 21, y: 12, mira: 'o', escena: { vision: 1 }, sin: 'sello-visto', silueta: true },
       ],
