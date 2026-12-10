@@ -162,6 +162,7 @@ export interface FichaCombate {
   vida: number;
   vidaMax: number;
   estado: EstadoAlterado | null;
+  brillante?: true;
 }
 
 export type CausaDanio = 'golpe' | 'retroceso' | 'quemadura' | 'veneno' | 'confusion' | ClimaQueDania;
@@ -315,6 +316,7 @@ export function fichaDe(c: Criatura, datos: DatosJuego): FichaCombate {
     vida: c.vida,
     vidaMax: vidaMaxima(c, datos),
     estado: c.estado?.tipo ?? null,
+    ...(c.brillante ? { brillante: true as const } : {}),
   };
 }
 

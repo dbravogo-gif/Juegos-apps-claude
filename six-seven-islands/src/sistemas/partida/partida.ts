@@ -9,6 +9,7 @@
 // Parámetros de prueba: ?abrir=todo abre todos los pasos cerrados; ?nueva empieza sin cargar;
 // ?semilla=N fija el azar de una partida nueva (sin ella, cada partida nueva es distinta).
 
+import { marcarBrillo } from '../../core/brillo';
 import { avanzar, cambiarDePiso, crearExploracion, cumplir, entrar, interactuar, salir, type EstadoExplorar, type EventoExplorar } from '../../core/explorar';
 import { abrirDialogo, elegirDialogo, lineaActual, objetivoActual, pasoDialogo, pulsar, type Dialogo, type Efecto, type EstadoDialogo, type Tecla } from '../../core/guion';
 import { TODAS_LAS_CONDICIONES, clave, construirInterior, construirMundo, deClave, enIsla, entrenadorQueVe, transitable, type Condicion, type Direccion, type Mundo } from '../../core/mundo';
@@ -32,6 +33,9 @@ import type { Criatura } from '../../core/modelo';
 import { DATOS_COMBATE_PRUEBA as DATOS, ESPECIE_INICIAL, ESPECIES_RETIRADAS, MOCHILA_INICIAL } from '../../data/combate-prueba';
 import type { Ctx, Subsistema } from '../../motor/motor';
 import type { Entrada } from '../entrada/entrada';
+
+/** `?brillantes` en la dirección: todas las salvajes salen brillantes, para verlas sin esperar (core/brillo.ts). */
+const SIEMPRE_BRILLANTES = typeof location !== 'undefined' && new URLSearchParams(location.search).has('brillantes');
 
 /** El id del diálogo con el que un amigo se presenta antes de ponerle nombre. */
 const PRESENTARSE = 'presentarse';
@@ -78,8 +82,8 @@ export interface EstadoParcial {
   /** Solo para pruebas: los entrenadores vencidos. */
   vencidos?: string[];
   /** Solo para pruebas: criaturas que se añaden al principio del equipo (especie y nivel). */
-  /** `casiSube`: a un punto de experiencia del nivel siguiente (para probar la evolución). */
-  anadir?: { especie: string; nivel: number; casiSube?: boolean }[];
+  /** `casiSube`: a un punto de experiencia del nivel siguiente (para probar la evolución). `brillante`: con otros colores. */
+  anadir?: { especie: string; nivel: number; casiSube?: boolean; brillante?: boolean }[];
   /** Zona de la isla o id de un interior. */
   zona?: string;
   x?: number;
@@ -597,7 +601,7 @@ export class Partida implements Subsistema {
     this.modo = 'explorar';
     this.ctx.eventos.emit('pesca:fin', {});
     if (fase === 'pescado' && p.presa) {
-      this.ctx.eventos.emit('encuentro:inicio', { salvajes: [crearCriatura(DATOS, p.presa.especie, p.presa.nivel, this.ctx.rng)], visible: false });
+      this.ctx.eventos.emit('encuentro:inicio', { salvajes: [marcarBrillo(crearCriatura(DATOS, p.presa.especie, p.presa.nivel, this.ctx.rng), SIEMPRE_BRILLANTES)], visible: false });
     } else this.abrir({ lineas: [{ texto: textoPesca(p) }] }, 'pesca');
   }
 
@@ -827,7 +831,7 @@ export class Partida implements Subsistema {
         // Sin una criatura en pie no se lucha: la hierba se cruza sin más.
         if (!this.equipo.some((c) => c.vida > 0)) break;
         const s = sortearEncuentro(this.datos.encuentros, ev.zona, this.ctx.rng);
-        if (s) this.ctx.eventos.emit('encuentro:inicio', { salvajes: [crearCriatura(DATOS, s.especie, s.nivel, this.ctx.rng)], visible: false });
+        if (s) this.ctx.eventos.emit('encuentro:inicio', { salvajes: [marcarBrillo(crearCriatura(DATOS, s.especie, s.nivel, this.ctx.rng), SIEMPRE_BRILLANTES)], visible: false });
         break;
       }
     }
@@ -1037,6 +1041,7 @@ export class Partida implements Subsistema {
       if (this.equipo.length >= 6) break;
       const c = crearCriatura(DATOS, a.especie, a.nivel, this.ctx.rng);
       if (a.casiSube) c.exp = expParaNivel(a.nivel + 1) - 1;
+      if (a.brillante) c.brillante = true;
       this.equipo.unshift(c);
     }
     if (p.vida !== undefined) for (const c of this.equipo) c.vida = Math.min(c.vida, p.vida);

@@ -6,6 +6,7 @@
 // primer entrenador. Lucha el equipo de «partida», y al acabar se le devuelve con su vida y su
 // experiencia. Con teclado: flechas para elegir, E, Enter o Espacio para confirmar y Esc para volver.
 
+import { giroBrillo } from '../../core/brillo';
 import {
   AdditiveBlending,
   Box3,
@@ -522,13 +523,13 @@ export class Combate implements Subsistema {
       todas.map(async ([lado, c]) => {
         const alto = TAMANO[lado] * escalaPorAltura(DATOS.especies[c.especie]?.altura);
         this.altos.set(c.uid, alto);
-        this.figuras.set(c.uid, await figuraCriatura(MODELO_DE[c.especie] ?? MODELO_DE['inicial-roca'], 'color', alto));
+        this.figuras.set(c.uid, await figuraCriatura(MODELO_DE[c.especie] ?? MODELO_DE['inicial-roca'], 'color', alto, tono(c)));
         // La otra forma de las tuyas que se transforman, para que el cambio no espere a cargar nada.
         const alterna = DATOS.especies[c.especie]?.formaAlterna;
         if (lado === 0 && alterna && MODELO_DE[alterna]) {
           const altoAlterna = TAMANO[0] * escalaPorAltura(DATOS.especies[alterna]?.altura);
           this.altosAlternos.set(c.uid, altoAlterna);
-          this.figurasAlternas.set(c.uid, await figuraCriatura(MODELO_DE[alterna], 'color', altoAlterna));
+          this.figurasAlternas.set(c.uid, await figuraCriatura(MODELO_DE[alterna], 'color', altoAlterna, tono(c)));
         }
       }),
     );
@@ -545,7 +546,7 @@ export class Combate implements Subsistema {
           // elegida, en «Probar evolución»).
           if (c.nivel + 1 >= ev.nivel) void this.cargarFondo(`evolucion-${this.tipoEvolucion ?? DATOS.especies[ev.a]?.tipos[0] ?? 'comun'}`);
           const alto = TAMANO[0] * escalaPorAltura(DATOS.especies[ev.a]?.altura);
-          this.figurasEvolucion.set(`${c.uid}>${ev.a}`, { figura: await figuraCriatura(modelo, 'color', alto), alto });
+          this.figurasEvolucion.set(`${c.uid}>${ev.a}`, { figura: await figuraCriatura(modelo, 'color', alto, tono(c)), alto });
         }),
       ),
     );
@@ -591,11 +592,11 @@ export class Combate implements Subsistema {
         const c = equipo.find((x) => x.uid === uid)!;
         const alto = TAMANO[0] * escalaPorAltura(DATOS.especies[c.especie]?.altura);
         this.altos.set(uid, alto);
-        this.figuras.set(uid, await figuraCriatura(MODELO_DE[c.especie] ?? MODELO_DE['inicial-roca'], 'color', alto));
+        this.figuras.set(uid, await figuraCriatura(MODELO_DE[c.especie] ?? MODELO_DE['inicial-roca'], 'color', alto, tono(c)));
         const altoNueva = TAMANO[0] * escalaPorAltura(DATOS.especies[a]?.altura);
         // Fuera de combate la escena empieza ya: su fondo de evolución, cargado antes.
         await this.cargarFondo(`evolucion-${DATOS.especies[a]?.tipos[0] ?? 'comun'}`);
-        this.figurasEvolucion.set(`${uid}>${a}`, { figura: await figuraCriatura(MODELO_DE[a] ?? MODELO_DE['inicial-roca'], 'color', altoNueva), alto: altoNueva });
+        this.figurasEvolucion.set(`${uid}>${a}`, { figura: await figuraCriatura(MODELO_DE[a] ?? MODELO_DE['inicial-roca'], 'color', altoNueva, tono(c)), alto: altoNueva });
       }),
     );
     const caja = this.raiz.querySelector<HTMLElement>('.combate-caja')!;
@@ -1035,7 +1036,7 @@ export class Combate implements Subsistema {
           if (lado === 1 && this.estado?.salvaje) {
             // La salvaje ya está ahí: aparece de un salto, sin cubo.
             this.encolar({
-              texto: `¡Un ${ev.ficha.nombre} salvaje te sale al paso!`,
+              texto: ev.ficha.brillante ? `¡Un ${ev.ficha.nombre} salvaje te sale al paso! ✦ ¡Y brilla! ✦` : `¡Un ${ev.ficha.nombre} salvaje te sale al paso!`,
               sonido: sonidoDe('salida', ev.ficha.especie),
               duracion: 1.3,
               saltable: false,
@@ -1768,7 +1769,7 @@ export class Combate implements Subsistema {
     const f = this.fichas[p]!;
     f.nombre.parentElement!.style.display = '';
     this.pintarDueno(p, ficha.uid);
-    f.nombre.textContent = ficha.nombre;
+    f.nombre.textContent = ficha.brillante ? `${ficha.nombre} ✦` : ficha.nombre;
     f.nivel.textContent = `Nv. ${ficha.nivel}`;
     f.chips.innerHTML = chipsTipos(DATOS.especies[ficha.especie].tipos);
     this.pintarVida(p, ficha.vida, ficha.vidaMax, true);
@@ -2565,4 +2566,9 @@ async function fantasmas(nuevos: { dispose(): void }[]): Promise<{ grupo: Group;
     });
   };
   return { grupo, animar };
+}
+
+/** El giro de tono de una brillante (core/brillo.ts), o 0. El mismo para toda su línea evolutiva. */
+function tono(c: Criatura): number {
+  return c.brillante ? giroBrillo(c.especie) : 0;
 }

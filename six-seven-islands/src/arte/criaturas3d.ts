@@ -3,7 +3,7 @@
 // estatua en piedra, esta sí con la luz del juego. Los modelos se descargan una vez y se clonan.
 
 import { Box3, Group, Mesh, MeshBasicNodeMaterial, Vector3, type Material, type Object3D, type Texture } from 'three/webgpu';
-import { pow, texture, vec3 } from 'three/tsl';
+import { float, hue, pow, texture, vec3 } from 'three/tsl';
 import { MaterialDiorama } from './material';
 import { COLORES } from './paleta';
 import { cargarModelo, rutaModelo } from './modelos';
@@ -64,13 +64,19 @@ export const RETOQUE: Readonly<Record<string, { luz?: number; giro?: number; pie
 
 const materiales = new Map<string, Material>();
 
-/** Unlit con su textura: así se ve como en el visor de Meshy, con su luz pintada. También para las personas. */
-export function materialColor(mapa: Texture | null, luz = 1): Material {
-  const clave = `color:${mapa?.uuid ?? ''}:${luz}`;
+/**
+ * Unlit con su textura: así se ve como en el visor de Meshy, con su luz pintada. También para las
+ * personas. `giro`: grados de tono para las brillantes (core/brillo.ts); 0, sus colores de siempre.
+ */
+export function materialColor(mapa: Texture | null, luz = 1, giro = 0): Material {
+  const clave = `color:${mapa?.uuid ?? ''}:${luz}:${giro}`;
   let m = materiales.get(clave);
   if (!m) {
     const b = new MeshBasicNodeMaterial({ map: mapa ?? undefined });
-    if (mapa && luz !== 1) b.colorNode = pow(texture(mapa).rgb, vec3(luz));
+    if (mapa && (luz !== 1 || giro !== 0)) {
+      const base = luz !== 1 ? pow(texture(mapa).rgb, vec3(luz)) : texture(mapa).rgb;
+      b.colorNode = giro !== 0 ? hue(base, float((giro * Math.PI) / 180)) : base;
+    }
     // Sin el mapeo tonal del juego, que apagaba un poco sus colores respecto al visor.
     b.toneMapped = false;
     m = b;
@@ -100,18 +106,18 @@ function materialPiedra(mapa: Texture | null): Material {
  * (hacia la cámara; las de Meshy miran a +z). Se escala a `tamano`: su alto o, si es larga y baja
  * como el lagarto, tres cuartos de su largo, para que todas pesen parecido en pantalla.
  */
-export async function figuraCriatura(modelo: string, acabado: Acabado, tamano: number): Promise<Group> {
+export async function figuraCriatura(modelo: string, acabado: Acabado, tamano: number, giro = 0): Promise<Group> {
   const gltf = await cargarModelo(rutaModelo(modelo));
   const copia = gltf.scene.clone(true);
   copia.traverse((o: Object3D) => {
     const malla = o as Mesh;
     if (!malla.isMesh) return;
     const viejo = (Array.isArray(malla.material) ? malla.material[0] : malla.material) as Material & { map?: Texture | null };
-    malla.material = acabado === 'color' ? materialColor(viejo.map ?? null, RETOQUE[modelo]?.luz) : materialPiedra(viejo.map ?? null);
+    malla.material = acabado === 'color' ? materialColor(viejo.map ?? null, RETOQUE[modelo]?.luz, giro) : materialPiedra(viejo.map ?? null);
     malla.castShadow = true;
     malla.receiveShadow = acabado === 'piedra';
   });
-  copia.rotation.y = RETOQUE[modelo]?.giro ?? 0;
+  copia.rotation.y = RETOQUE[modelo]?.giro ?? 0; // este «giro» es de orientación, no de tono
   copia.updateMatrixWorld(true);
   const caja = new Box3().setFromObject(copia);
   const tam = caja.getSize(new Vector3());
