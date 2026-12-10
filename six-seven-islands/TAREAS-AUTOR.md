@@ -28,11 +28,8 @@ Cada cosa, a su enlace de subida, con el nombre que se indica.
 
 | Qué | Dónde | Nombre |
 | --- | --- | --- |
-| Fotos de Héctor y Jorge, para su tarjeta al elegir personaje (hoy sale su inicial) | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Foto hector», «Foto jorge» |
-| Estatuas de Planta, Roca y Tierra: **no han llegado** (en GitHub solo están Agua, Eléctrico y Fuego). Al subir, espera a que carguen y pulsa el botón verde «Commit changes» de abajo. Hasta tener las seis, el museo sigue con las de piedra | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Estatua planta»… |
 | Buey de la romería quieto y comiendo (solo llegó caminando; no es imprescindible: quieto puedo sacarlo del primer paso) | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Buey romeria quieto», «Buey romeria comiendo» |
 | Iniciales acercándose y oliendo la mano (la escena de recibir la inicial): la cría, forma 1 de cada una | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Inicial agua oler», «Inicial roca oler»… |
-| Vecinos para las casas (sección 4, filas 6 a 9): GLB con su imagen | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Vecina mayor», «Vecina», «Vecino», «Nino» |
 | Packs de sonido de Kenney (sección 3) | [sonidos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/sonidos) | El .zip tal cual |
 | Fondos de combate (sección 5) | [fondos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/fondos) | «Fondos Combate <paisaje>» |
 | Música de cada gimnasio (sección 3) | [gimnasios](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/src/assets/musica/gimnasios) | Tal cual se descarga; Claude la renombra |
@@ -72,7 +69,8 @@ oye): si alguna no te gusta, cámbiala por otra de la misma búsqueda.
 ## 4. Modelos de Meshy que faltan (prompts para Gemini)
 
 Ya llegaron y están en el juego o a punto: los cuatro amigos, oficios, entrenadores, líderes,
-camello, buey, barco, guagua y grandes almacenes (el Meridiano de Santa Cruz). Falta solo esto:
+vecinos (señor, señora, abuela y niño), las seis estatuas, camello, buey, barco, guagua y grandes
+almacenes (el Meridiano de Santa Cruz). Falta solo esto:
 
 Igual que los edificios (`EDIFICIOS.md`): imagen con Gemini, Meshy *Image to 3D* en triángulos,
 con textura de la misma imagen, y el GLB a la carpeta de subida. Los triángulos, para que vaya bien en
@@ -94,18 +92,10 @@ portátiles.
 
 | # | Qué | Prompt (en inglés, antes del bloque) | Triángulos | Nombre al subir |
 | --- | --- | --- | --- | --- |
-| 1 | Estatuas que faltan: Planta, Roca y Tierra | Con la imagen de la inicial adjunta: Turn the attached creature into a weathered pale sandstone statue on a low square stone pedestal, same pose and proportions. | 5.000 | Estatua <inicial> |
 | 2 | Castillo de San Gabriel (Arrecife) | A small square coastal fortress of dark volcanic stone on a rocky base, thick sloping walls, a few small cannon openings, a short stone bridge stub on the left side. (Con el bloque de edificios de `EDIFICIOS.md`.) | 10.000 | Castillo san gabriel |
 | 3 | Iglesia de Betancuria | A simple old white Canarian church, dark volcanic-stone corners, a single square bell tower on the left, a dark wooden door in a carved stone frame. (Bloque de edificios.) | 10.000 | Iglesia betancuria |
 | 4 | Catedral de Santa Ana (Las Palmas) | A grand cathedral facade of grey stone with two tall square bell towers topped by small domes, three arched doors, a large round window in the middle. (Bloque de edificios.) | 20.000 | Catedral santa ana |
 | 5 | Pescadora (la única entrenadora por oficio que falta; opcional, hoy sale el pescador) | A woman in yellow waterproofs and rubber boots. | 5.000 | Pescadora |
-| 6 | Vecina mayor (gente de las casas; la ropa lisa se tiñe de un color por isla) | An elderly woman with grey hair in a bun, a plain light-coloured dress with a cardigan, flat shoes. | 8.000 | Vecina mayor |
-| 7 | Vecina | A woman in her thirties with shoulder-length dark hair, a plain light-coloured blouse, jeans and trainers. | 8.000 | Vecina |
-| 8 | Vecino | A man in his forties with short hair, a plain light-coloured short-sleeved shirt, dark trousers and shoes. | 8.000 | Vecino |
-| 9 | Niño | A boy of about ten with short messy hair, a plain light-coloured T-shirt, shorts and trainers. | 8.000 | Nino |
-
-Los cuatro vecinos (6 a 9), con el bloque de estilo de personas y la imagen de Dani; en Meshy, con
-la animación `Walking`, como el estudiante.
 
 ## 5. Fondos de combate
 
@@ -128,6 +118,18 @@ la animación `Walking`, como el estudiante.
 ## 6. Probar y puntuar de 1 a 5
 
 En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a otra isla»).
+
+**Nuevo (2026-12-10): estatuas, vecinos y fotos.**
+
+1. **Las seis estatuas de Meshy** en el museo (Nueva partida): de piedra clara, cada una con su placa
+   del color de su tipo. Su textura salía marrón oscuro, así que se dibujan como piedra. ¿Te gustan
+   así o las prefieres con su color?
+2. **Los vecinos de Meshy:** el señor (vecinos), la señora (vecinas y tu madre), la abuela (una de
+   cada tres vecinas y la anciana de Betancuria) y el niño, más bajito. Los paseantes, repartidos
+   entre los tres adultos. Mira tu casa, Las Palmas y La Isleta. ¿Se repiten demasiado?
+3. **Las fotos de Héctor y Jorge** en su carta al elegir personaje. A Jorge le quité las marcas
+   (Michelin, adidas, uhlsport, Dekra, Sachs y «Robert Electric Motor») de la foto y de la ropa del
+   3D, que llevaba las mismas: ahora es una sudadera lisa. ¿Se ve bien?
 
 **Nuevo (2026-12-09, última hora): casas con cosas, barcos y edificios.**
 

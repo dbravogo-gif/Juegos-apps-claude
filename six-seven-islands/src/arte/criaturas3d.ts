@@ -31,6 +31,19 @@ export const MODELO_FINAL_INICIAL: Readonly<Record<string, string>> = {
   electrico: 'iniciales/inicial-electrico-3.glb',
 };
 
+/**
+ * Las estatuas de Meshy del museo (autor, 2026-12-10): la forma final de cada inicial en arenisca, con
+ * su pedestal bajo. Sustituyen a la forma final pintada en piedra.
+ */
+export const MODELO_ESTATUA: Readonly<Record<string, string>> = {
+  agua: 'estatuas/agua.glb',
+  electrico: 'estatuas/electrico.glb',
+  infernal: 'estatuas/infernal.glb',
+  planta: 'estatuas/planta.glb',
+  roca: 'estatuas/roca.glb',
+  tierra: 'estatuas/tierra.glb',
+};
+
 export type Acabado = 'color' | 'piedra';
 
 /**

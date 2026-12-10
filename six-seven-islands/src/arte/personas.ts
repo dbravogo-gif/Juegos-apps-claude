@@ -22,6 +22,8 @@ export interface DefPersona {
    * entero en bucle (el líder Eléctrico hablando por el móvil, el de Lucha haciendo flexiones).
    */
   parado?: { clip: string; fotograma?: number };
+  /** Su altura, en partes de la de un adulto (el niño, más bajo). Sin decir, 1. */
+  alto?: number;
 }
 
 export const PERSONAS = {
@@ -29,8 +31,8 @@ export const PERSONAS = {
   // del andar tiene los pies juntos (uno, 7 cm en el aire): hace de «parado» hasta tener uno.
   dani: { archivo: 'personas/dani.glb', jugable: { nombre: 'Dani', foto: 'personas/dani.webp' }, mover: { clip: 'Running', pie: 4.1 }, parado: { clip: 'Walking', fotograma: 0 } },
   // Los otros tres amigos (autor, 2026-12-09), con las mismas animaciones de Meshy que Dani.
-  hector: { archivo: 'personas/hector.glb', jugable: { nombre: 'Héctor' }, mover: { clip: 'Running', pie: 4.1 }, parado: { clip: 'Walking', fotograma: 0 } },
-  jorge: { archivo: 'personas/jorge.glb', jugable: { nombre: 'Jorge' }, mover: { clip: 'Running', pie: 4.1 }, parado: { clip: 'Walking', fotograma: 0 } },
+  hector: { archivo: 'personas/hector.glb', jugable: { nombre: 'Héctor', foto: 'personas/hector.webp' }, mover: { clip: 'Running', pie: 4.1 }, parado: { clip: 'Walking', fotograma: 0 } },
+  jorge: { archivo: 'personas/jorge.glb', jugable: { nombre: 'Jorge', foto: 'personas/jorge.webp' }, mover: { clip: 'Running', pie: 4.1 }, parado: { clip: 'Walking', fotograma: 0 } },
   aaron: { archivo: 'personas/aaron.glb', jugable: { nombre: 'Aarón', foto: 'personas/aaron.webp' }, mover: { clip: 'Running', pie: 4.1 }, parado: { clip: 'Walking', fotograma: 0 } },
   pescador: { archivo: 'personas/pescador.glb' },
   informatico: { archivo: 'personas/informatico.glb' },
@@ -44,6 +46,12 @@ export const PERSONAS = {
   banista: { archivo: 'personas/banista.glb' },
   pastor: { archivo: 'personas/pastor.glb' },
   surfista: { archivo: 'personas/surfista.glb' },
+  // Los vecinos (autor, 2026-12-10: «nos quedamos solo con esas»): la gente de los pueblos y de las
+  // casas. El niño, más bajo; la abuela, algo menos que un adulto.
+  senor: { archivo: 'personas/senor.glb', mover: { clip: 'Walking', pie: 1.4 }, parado: { clip: 'Walking', fotograma: 0 } },
+  senora: { archivo: 'personas/senora.glb', mover: { clip: 'Walking', pie: 1.4 }, parado: { clip: 'Walking', fotograma: 0 } },
+  abuela: { archivo: 'personas/abuela.glb', mover: { clip: 'Walking', pie: 1.4 }, parado: { clip: 'Walking', fotograma: 0 }, alto: 0.92 },
+  nino: { archivo: 'personas/nino.glb', mover: { clip: 'Walking', pie: 1.4 }, parado: { clip: 'Walking', fotograma: 0 }, alto: 0.72 },
   // Los líderes: los que tienen un gesto propio lo hacen mientras esperan.
   'lider-roca': { archivo: 'personas/lider-roca.glb', mover: { clip: 'Walking', pie: 1.4 }, parado: { clip: 'Walking', fotograma: 0 } },
   'lider-aire': { archivo: 'personas/lider-aire.glb', mover: { clip: 'Walking', pie: 1.4 }, parado: { clip: 'Walking', fotograma: 0 } },
@@ -71,6 +79,7 @@ export const PERSONA_DE: Readonly<Record<string, NombrePersona>> = {
   'lider-agua': 'lider-agua',
   'lider-agua-teide': 'lider-agua',
   'lider-lucha': 'lider-lucha',
+  madre: 'senora',
 };
 
 /** Los oficios: todos los «tendero-…», «enfermera-…», «surfista-…», con su persona. */
@@ -83,9 +92,25 @@ const OFICIO: Readonly<Record<string, NombrePersona>> = {
   banista: 'banista',
   pastor: 'pastor',
   surfista: 'surfista',
+  vecino: 'senor',
+  vecina: 'senora',
+  nino: 'nino',
+  nina: 'nino',
+  anciana: 'abuela',
 };
+
+/** Un número fijo por id, para repartir sin azar. */
+function hashId(id: string): number {
+  let h = 0;
+  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+  return h;
+}
 
 /** La persona de Meshy de un personaje, por su id o por su oficio (lo de antes del primer guion). */
 export function personaDe(id: string): NombrePersona | undefined {
-  return PERSONA_DE[id] ?? OFICIO[id.split('-')[0]!];
+  const oficio = id.split('-')[0]!;
+  // Una de cada tres vecinas es abuela, y los paseantes, uno de cada; así no son todas la misma.
+  if (oficio === 'vecina' && hashId(id) % 3 === 0) return 'abuela';
+  if (oficio === 'paseante') return (['senor', 'senora', 'abuela'] as const)[hashId(id) % 3];
+  return PERSONA_DE[id] ?? OFICIO[oficio];
 }

@@ -6,7 +6,7 @@
 
 import { BoxGeometry, BufferGeometry, ConeGeometry, CylinderGeometry, Float32BufferAttribute, Group, Mesh, MeshBasicNodeMaterial, PlaneGeometry, SphereGeometry, type Object3D } from 'three/webgpu';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { MODELO_FINAL_INICIAL, MODELO_INICIAL, figuraCriatura } from '../../arte/criaturas3d';
+import { MODELO_ESTATUA, MODELO_FINAL_INICIAL, MODELO_INICIAL, figuraCriatura } from '../../arte/criaturas3d';
 import { attribute } from 'three/tsl';
 import { aspasDeCorriente, aspasEn, cierreEn, clave, corrienteEn, deClave, palancaEn, type Condicion, type Direccion, type Mundo } from '../../core/mundo';
 import { MaterialDiorama } from '../../arte/material';
@@ -167,6 +167,12 @@ export const PEDESTAL = 0.55;
 function estatua(M: Montaje, tipo: string, x: number, z: number): void {
   const y = SUELO;
   const color = hex(COLOR_CRIATURA[tipo as keyof typeof COLOR_CRIATURA] ?? 0x888888);
+  // La de Meshy trae su pedestal: delante, en el suelo, solo la placa de su color.
+  if (MODELO_ESTATUA[tipo]) {
+    M.cajaRedonda(0.5, 0.08, 0.16, x, y, z + 0.62, COLORES.canteria, 0.03);
+    M.caja(0.42, 0.04, 0.1, x, y + 0.08, z + 0.62, color);
+    return;
+  }
   M.cajaRedonda(0.84, PEDESTAL, 0.84, x, y, z, COLORES.canteria, 0.06);
   M.caja(0.42, 0.16, 0.04, x, y + 0.2, z + 0.43, color);
   if (MODELO_INICIAL[tipo]) return;
@@ -628,12 +634,17 @@ export class Salas implements Subsistema {
       // la primera, más pequeña).
       for (const [k, { personaje }] of sala.ocupadas) {
         const tipo = personaje.id.startsWith('estatua-') ? personaje.id.slice(8) : '';
-        const modelo = MODELO_FINAL_INICIAL[tipo] ?? MODELO_INICIAL[tipo];
+        const meshy = MODELO_ESTATUA[tipo];
+        const modelo = meshy ?? MODELO_FINAL_INICIAL[tipo] ?? MODELO_INICIAL[tipo];
         if (!modelo) continue;
         const [x, y] = deClave(k);
+        // La de Meshy, con su pedestal, desde el suelo y del alto de pedestal y figura juntos.
+        const promesa = meshy
+          ? figuraCriatura(modelo, 'piedra', PEDESTAL + ALTO_ESTATUA) // su textura salió marrón oscuro: de ella, solo el relieve
+          : figuraCriatura(modelo, 'piedra', MODELO_FINAL_INICIAL[tipo] ? ALTO_ESTATUA : 0.8);
         cargas.push(
-          figuraCriatura(modelo, 'piedra', MODELO_FINAL_INICIAL[tipo] ? ALTO_ESTATUA : 0.8).then((f) => {
-            f.position.set(x, SUELO + PEDESTAL, y);
+          promesa.then((f) => {
+            f.position.set(x, SUELO + (meshy ? 0 : PEDESTAL), y);
             grupo.add(f);
             this.estatuas.push(f);
           }),

@@ -126,7 +126,7 @@ PERSONAJES = {
    "{ id: 'pescador-sansebastian', x: 21, y: 9, mira: 'e', entrenador: { vision: 2, obligatorio: true }, frase: 'Desde este muelle se ve el Teide, enfrente. ¿Vienes de allí? ¡A ver qué has aprendido!' }",
    "{ id: 'paseante-torre', x: 14, y: 14, mira: 's', entrenador: { vision: 2, obligatorio: false }, frase: 'Paseo cada tarde alrededor de la torre del Conde. Hoy, con combate incluido.' }",
    "{ id: 'vecina-sansebastian', x: 4, y: 12, mira: 's', frase: 'En La Gomera la gente se habla silbando de un barranco a otro. Se oye a kilómetros.' }",
-   "{ id: 'nino-sansebastian', x: 21, y: 16, mira: 'o', frase: '¡En la playa a veces salen criaturas del agua! Yo nunca he cogido ninguna.' }",
+   "{ id: 'nino-sansebastian', x: 21, y: 16, mira: 'o', frase: 'Dicen que con una caña se pescan criaturas desde el muelle. Yo nunca he cogido ninguna.' }",
  ],
  'hermigua': [
    "{ id: 'platanero-hermigua', x: 13, y: 16, mira: 'e', entrenador: { vision: 3, obligatorio: false }, frase: 'Entre las plataneras se esconden criaturas que no salen en Tenerife. ¡Y yo me escondo con ellas!' }",
