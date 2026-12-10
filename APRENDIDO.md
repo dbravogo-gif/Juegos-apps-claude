@@ -4,6 +4,11 @@ Errores ya pagados y la barrera que evita repetirlos (regla R6). Formato: fecha 
 causa · barrera. Lo más reciente va arriba. Si un error vuelve a pasar, su barrera sube de
 nivel: de nota a regla, y de regla a prueba o hook.
 
+- **2026-12-10 · Una herramienta de búsqueda borrada que hubo que rehacer** (Six-seven islands).
+  - Causa: el buscador de entrenadores que podían ser obligatorios era una prueba temporal
+    (`zz-*.test.ts`) y se borró al cerrar la primera tanda; la segunda tanda lo necesitó otra vez.
+  - Barrera: lo que se va a usar en más de una tanda se guarda como herramienta del proyecto, con
+    su línea en el `CLAUDE.md` del proyecto (`herramientas/obligatorios.ts`).
 - **2026-12-10 · Entrenadores «evitables» que cortaban el paso** (Six-seven islands; lo vio el
   probador en Garajonay y la barrera encontró 6 en tres islas).
   - Causa: `obligatorio: false` era solo un dato. Nadie comprobaba en el mapa que se pudiera

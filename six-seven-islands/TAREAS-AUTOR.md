@@ -151,9 +151,11 @@ En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a ot
    pulpero de Famara; si ya lo hiciste, ya la tienes). Mirando al mar, A echa la caña; cuando salga
    «¡Ha picado algo!» y el «!», A otra vez, rápido. Cada isla pesca lo suyo. ¿La ventana para tirar
    (0,6 s) es justa, fácil o difícil? ¿Se ve bien el corcho?
-8. **Entrenadores obligatorios (40 %):** Lanzarote (4 de 10), Fuerteventura (6 de 15) y Gran
-   Canaria (8 de 19) ya los tienen; Tenerife y La Gomera, a medias. Nadie se ha movido más de 4
-   casillas: unos miran a otro lado y otros ven más lejos. ¿Se nota que hay que pelear para pasar
+8. **Entrenadores obligatorios (40 %):** ya en las cinco islas: Lanzarote 4 de 10, Fuerteventura
+   6 de 15, Gran Canaria 8 de 19, Tenerife 15 de 40 y La Gomera 4 de 9. Unos miran a otro lado,
+   otros ven más lejos (hasta 8) y en Tenerife hay cuatro pasos estrechados con un árbol o una
+   tunera (salida de La Laguna a Anaga, parada de Abades, Los Cristianos, senda de Los Gigantes).
+   En La Gomera, el pescador te reta al bajar del barco. ¿Se nota que hay que pelear para pasar,
    sin que agobie?
 
 **Nuevo (2026-12-09, más tarde): La Gomera, fase 1.** Viajar a otra isla → La Gomera, o, en tu

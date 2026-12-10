@@ -106,6 +106,7 @@ z.edificio(20, 18, 5, 4, 'C', 22, 'casa-laguna-4')
 z.r(1, 23, 10, 2, '"')                                          # la vega, con hierba (por ella se va a La Matanza)
 z.p(26, 3, 'Y')                                                 # un drago en el patio del seminario
 for x, y in ((4, 2), (7, 3), (17, 2), (27, 5), (13, 10), (26, 12), (26, 19), (14, 24)): z.p(x, y, 'T')
+z.p(30, 8, 'T')                                                 # un laurel estrecha la salida a Anaga, que vigila la estudiante
 zonas['laguna'] = dict(nombre='La Laguna', origen=(-26, -26), z=z, altura=1, casas='balcones', arboles='laurel',
                        suelo="{ ':': '#C8B9A0', ',': '#B0A089' }")
 
@@ -287,6 +288,7 @@ z.camino([(17,19),(17,20)])                                     # de la puerta d
 # Tuneras sueltas, del sur seco (las peñas sueltas salían a veces como cubos grises pelados).
 for x, y in ((6, 15), (2, 17), (7, 22), (14, 22), (19, 22), (5, 6), (2, 9)): z.p(x, y, 'U')
 z.p(1, 1, 'Z'); z.r(1, 4, 1, 3, '&')                            # la parada: marquesina y guagua
+z.p(7, 1, 'U')                                                  # una tunera cierra la parada contra el muro: el cofrade vigila la calle
 alt = alturas(z, lambda x, y, c: 0 if c in '~a' or x >= 21 else 1)
 zonas['abades'] = dict(nombre='Abades', origen=(0, 60), z=z, alturas=alt, hierba=False, casas='majorera')
 
@@ -328,6 +330,7 @@ z.r(0, 9, 1, 2, ','); z.camino([(0,9),(3,9)], ancho=2)          # al oeste, el c
 for x in (9, 15, 21, 27): z.p(x, 15, 'T')                       # palmeras en la playa
 for x, y in ((24, 2), (29, 4), (2, 10)): z.p(x, y, 'T')
 z.p(1, 1, 'Z'); z.r(1, 4, 1, 3, '&')                            # la parada: marquesina y guagua
+z.p(19, 12, 'T')                                                # una palmera junto a la casa del este: la surfista vigila la calle
 alt = alturas(z, lambda x, y, c: 0 if c in '~aPB' or y >= 15 else 1)
 zonas['cristianos'] = dict(nombre='Los Cristianos', origen=(-50, 88), z=z, alturas=alt, hierba=False, casas='balcones-blanca')
 
@@ -349,6 +352,7 @@ z.edificio(18, 19, 4, 3, 'C', 19, 'casa-gigantes-3')
 z.r(10, 2, 4, 10, '"'); z.r(16, 2, 6, 8, '"')                   # las laderas con hierba
 z.r(14, 5, 2, 2, '"')                                           # la que corta la subida
 for x, y in ((24, 3), (27, 7), (11, 20), (28, 21)): z.p(x, y, 'U')
+z.p(14, 1, 'U')                                                 # una tunera en la boca de la senda: el montañero la vigila desde abajo
 alt = alturas(z, lambda x, y, c: 0 if c in '~a' else (9 if x <= 6 else 8 if x == 7 else 7) if c == '#' and 3 < x < 10 else 1 if y >= 13 else 2 if y >= 7 else 3)
 zonas['gigantes'] = dict(nombre='Los Gigantes', origen=(-82, 80), z=z, alturas=alt, hierba=True, casas='balcones-blanca')
 
@@ -414,7 +418,7 @@ PERSONAJES = {
  ],
  'laguna': [
    "{ id: 'guia-laguna', x: 16, y: 7, mira: 's', frase: 'Esta es la catedral de La Laguna. La ciudad entera es patrimonio de la humanidad.' }",
-   "{ id: 'estudiante-laguna', x: 22, y: 10, mira: 'e', entrenador: { vision: 2, obligatorio: false }, frase: 'Estudio criaturas en la universidad. ¡Hoy toca práctica de campo contigo!' }",
+   "{ id: 'estudiante-laguna', x: 24, y: 9, mira: 'e', entrenador: { vision: 6, obligatorio: true }, frase: 'Estudio criaturas en la universidad. ¡Hoy toca práctica de campo contigo!' }",
    "{ id: 'paseante-laguna', x: 9, y: 18, mira: 'o', entrenador: { vision: 2, obligatorio: false }, frase: 'Las calles de aquí son rectas: no hay donde esconderse de un combate.' }",
    "{ id: 'tuno-laguna', x: 19, y: 16, mira: 'o', entrenador: { vision: 1, obligatorio: false }, frase: '¡La tuna de la universidad nunca pierde una ronda! Ni un combate.' }",
    "{ id: 'vecino-laguna', x: 6, y: 16, mira: 's', frase: 'Aquí siempre hace más fresco que en Santa Cruz. Llévate chaqueta, que en La Laguna llueve cuando quiere.' }",
@@ -428,7 +432,7 @@ PERSONAJES = {
  'anaga': [
    "{ id: 'excursionista-anaga', x: 11, y: 10, mira: 'n', entrenador: { vision: 4, obligatorio: true }, frase: 'Con esta niebla, el monte parece de otro mundo. Las criaturas de aquí no salen en ningún otro sitio.' }",
    "{ id: 'buscador-anaga', x: 19, y: 9, mira: 'e', entrenador: { vision: 3, obligatorio: true }, frase: 'Busco las criaturas raras de la laurisilva. ¡Tú tienes cara de haber visto alguna!' }",
-   "{ id: 'pastor-anaga', x: 22, y: 19, mira: 's', entrenador: { vision: 2, obligatorio: false }, frase: 'Mis cabras conocen cada vereda de Anaga. Mis criaturas, cada truco.' }",
+   "{ id: 'pastor-anaga', x: 21, y: 18, mira: 's', entrenador: { vision: 7, obligatorio: true }, frase: 'Mis cabras conocen cada vereda de Anaga. Mis criaturas, cada truco.' }",
    "{ id: 'guarda-anaga', x: 29, y: 9, mira: 'o', entrenador: { vision: 1, obligatorio: true }, frase: 'Soy el guarda del monte. A la playa de Benijo solo baja quien sabe respetar la laurisilva.' }",
    "{ id: 'vecina-chinamada', x: 8, y: 23, mira: 's', frase: 'En Chinamada vivimos dentro de la roca, como los antiguos. Solo se llega andando.' }",
    "{ id: 'banista-benijo', x: 25, y: 4, mira: 'n', frase: 'Esos roques del agua son los de Anaga. Al atardecer se ponen rojos.' }",
@@ -448,7 +452,7 @@ PERSONAJES['matanza'] = [
    "{ id: 'vendimiadora-matanza', x: 13, y: 9, mira: 'o', entrenador: { vision: 2, obligatorio: true }, frase: 'Llevo desde el alba cortando uvas. ¡Un combate me despeja!' }",
    "{ id: 'bodeguero-matanza', x: 16, y: 16, mira: 's', entrenador: { vision: 2, obligatorio: false }, frase: 'Mi vino lo prueban en todos los guachinches de La Matanza. ¿Y mis criaturas? ¡Pruébalas!' }",
    "{ id: 'cantador-matanza', x: 26, y: 16, mira: 's', entrenador: { vision: 3, obligatorio: true }, frase: 'En el guachinche se canta y se lucha. Hoy toca lo segundo.' }",
-   "{ id: 'cazador-matanza', x: 29, y: 12, mira: 'o', entrenador: { vision: 1, obligatorio: false }, frase: 'Mi podenco y yo conocemos cada bancal. Mis criaturas, también.' }",
+   "{ id: 'cazador-matanza', x: 28, y: 12, mira: 'n', entrenador: { vision: 1, obligatorio: true }, frase: 'Mi podenco y yo conocemos cada bancal. Mis criaturas, también.' }",
    "{ id: 'vecina-matanza', x: 9, y: 16, mira: 's', frase: 'Un guachinche es una casa donde se vende el vino de la cosecha, con comida casera. Solo abren unos meses al año.' }",
 ]
 PERSONAJES['tegueste'] = [
@@ -477,7 +481,7 @@ PERSONAJES['abades'] = [
    "{ id: 'conductor-abades', x: 2, y: 2, mira: 'e', frase: 'Parada de Abades. Aquí la guagua para poco: a la gente le da respeto.' }",
    "{ id: 'vecina-abades', x: 6, y: 13, mira: 'n', frase: 'El sanatorio se hizo para cuidar a enfermos de lepra, pero nunca llegó a abrir. Hoy quedan las paredes… y las historias que se cuentan de él.' }",
    # Los cofrades vienen a rezar por quienes nunca llegaron; luchan, pero con respeto (ISLA-4.md).
-   "{ id: 'cofrade-abades-1', x: 10, y: 4, mira: 'e', entrenador: { vision: 2, obligatorio: false }, frase: 'Venimos cada año a recordar a quienes iban a cuidarse aquí. Si quieres pasar, lucha con respeto.' }",
+   "{ id: 'cofrade-abades-1', x: 7, y: 3, mira: 'o', entrenador: { vision: 6, obligatorio: true }, frase: 'Venimos cada año a recordar a quienes iban a cuidarse aquí. Si quieres pasar, lucha con respeto.' }",
    "{ id: 'cofrade-abades-2', x: 17, y: 7, mira: 'o', entrenador: { vision: 2, obligatorio: false }, frase: 'Dicen que de noche se oyen pasos en estas salas vacías. Yo solo oigo el viento… y a mis criaturas.' }",
    "{ id: 'estudiosa-abades', x: 7, y: 20, mira: 'e', entrenador: { vision: 3, obligatorio: false }, frase: 'Recojo las leyendas de Abades para que no se pierdan. Esta la escribo contigo: la del combate junto a la iglesia.' }",
    "{ id: 'pescador-abades', x: 21, y: 18, mira: 'n', entrenador: { vision: 2, obligatorio: false }, frase: 'En esta playa se pesca desde siempre. Lo del sanatorio, mejor ni mencionarlo después de que anochezca.' }",
@@ -495,7 +499,7 @@ PERSONAJES['buzanada'] = [
 PERSONAJES['cristianos'] = [
    "{ id: 'conductor-cristianos', x: 2, y: 2, mira: 'e', frase: 'Parada de Los Cristianos, final de la 111.' }",
    "{ id: 'marinero-cristianos', x: 3, y: 16, mira: 'e', frase: 'Este barco va a La Gomera.' }",
-   "{ id: 'surfista-cristianos', x: 18, y: 16, mira: 'n', entrenador: { vision: 3, obligatorio: false }, frase: 'Aquí abajo el sol sale todos los días del año. ¡Y yo salgo a luchar todos los días también!' }",
+   "{ id: 'surfista-cristianos', x: 18, y: 13, mira: 'e', entrenador: { vision: 6, obligatorio: true }, frase: 'Aquí abajo el sol sale todos los días del año. ¡Y yo salgo a luchar todos los días también!' }",
    "{ id: 'turista-cristianos', x: 11, y: 8, mira: 's', entrenador: { vision: 1, obligatorio: false }, frase: 'He venido de vacaciones y me he traído a mis criaturas. ¡Un combate es lo mejor del viaje!' }",
    "{ id: 'pescadora-cristianos', x: 6, y: 16, mira: 'n', entrenador: { vision: 2, obligatorio: false }, frase: 'De este muelle salen los barcos a La Gomera. Y yo, a pescar lo que se cruce.' }",
    "{ id: 'vecino-cristianos', x: 25, y: 12, mira: 's', frase: 'Desde la playa se ve La Gomera, enfrente. Y si miras hacia arriba, el Teide.' }",
@@ -504,7 +508,7 @@ PERSONAJES['gigantes'] = [
    "{ id: 'escaladora-gigantes', x: 11, y: 13, mira: 'e', entrenador: { vision: 2, obligatorio: false }, frase: 'He escalado estos acantilados de abajo arriba. ¡Seiscientos metros! Un combate no me asusta.' }",
    "{ id: 'pescador-gigantes', x: 6, y: 16, mira: 'e', entrenador: { vision: 1, obligatorio: false }, frase: 'Esta playa solo se ve entera con la marea baja. Y a mí, solo me ves si vienes a luchar.' }",
    # El que guarda la subida a Las Cañadas.
-   "{ id: 'montanero-gigantes', x: 16, y: 10, mira: 'o', entrenador: { vision: 2, obligatorio: false }, frase: 'Por aquí se sube al Teide. Arriba hace frío y las criaturas son de piedra. ¿Seguro que estás preparado?' }",
+   "{ id: 'montanero-gigantes', x: 15, y: 9, mira: 'n', entrenador: { vision: 8, obligatorio: true }, frase: 'Por aquí se sube al Teide. Arriba hace frío y las criaturas son de piedra. ¿Seguro que estás preparado?' }",
    "{ id: 'vecina-gigantes', x: 24, y: 18, mira: 'n', frase: 'Los antiguos llamaban a estos acantilados «la muralla del infierno». Desde un barco parecen todavía más altos.' }",
 ]
 PERSONAJES['canadas'] = [

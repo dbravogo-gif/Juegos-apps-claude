@@ -1,6 +1,6 @@
 # Estado de Six-seven islands
 
-Actualizado: 2026-12-09. Solo el presente; el historial está en git. Máximo 40 líneas.
+Actualizado: 2026-12-10. Solo el presente; el historial está en git. Máximo 40 líneas.
 
 ## Fase actual
 
@@ -12,7 +12,8 @@ de combate y 17 de evolución; los 151 ataques (`PLAN-ATAQUES.md`). Escena de la
 de técnicas (D4), edificios de Meshy (`EDIFICIOS.md`) y sexta inicial, el ornitorrinco, con el
 círculo de seis. Pueblos con los nombres del autor; Dumbotron, Infernal/Acero. Gente de Meshy del
 autor (los cuatro amigos jugables, oficios, entrenadores y líderes), animales (cabras, gallotias,
-camellos y bueyes), barco, guagua y música propia por gimnasio (`src/arte/`; 2026-12-09).
+camellos y bueyes), barco, guagua y música propia por gimnasio (`src/arte/`; 2026-12-09). Unos 40 %
+de entrenadores obligatorios en cada isla (`tests/obligatorios.test.ts`; 2026-12-10).
 
 ## Siguiente
 
