@@ -23,6 +23,8 @@ Vitest.
   jefe. Se pasa tras tocar niveles, ataques, experiencia o entrenadores. Un entrenador nuevo va en
   `herramientas/simular/ruta.ts` (una prueba lo exige).
 - `node ../herramientas/capturar.mjs <carpeta o url> --dispositivo escritorio --pasos "..."`
+- `node herramientas/obligatorios.ts [isla] [zona]`: cómo hacer obligatorio a cada entrenador evitable
+  (girarlo, moverlo, más vista o un obstáculo), con el criterio de `tests/obligatorios.test.ts`.
 - `node herramientas/mapa.ts`: dibuja el mapa por casillas de la isla 1 (`isla-1-casillas.svg`)
   para revisar el diseño de nivel; con `la-palma-casillas.svg la-palma`, el de La Palma.
 - `?mapa` (o `?mapa=12`) en el juego: el plano en 2D de la isla 1, el mismo del mapa del juego.

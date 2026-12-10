@@ -9,14 +9,15 @@ import { ISLAS } from '../src/data/islas';
 const LADOS = [[1, 0], [-1, 0], [0, 1], [0, -1]] as const;
 /** Las islas que aún no llegan, con el porqué. Se quitan según se estrechan sus caminos. */
 const PENDIENTES: Readonly<Record<number, string>> = {
-  4: 'Tenerife: faltan pasos estrechos en La Laguna, el Puerto, Radazul, Abades, Buzanada, Los Cristianos y Los Gigantes',
-  5: 'La Gomera: faltan pasos estrechos en San Sebastián y Hermigua',
 };
 
-/** Las entradas de una zona (junto a otra zona), sus puertas y quien no es entrenador (una casilla a su lado). */
-function puntos(m: Mundo, zona: string, pisable: (k: number) => boolean): number[] {
+/**
+ * Las entradas de una zona (junto a otra zona y donde se llega en barco), sus puertas y quien no es
+ * entrenador (una casilla a su lado).
+ */
+function puntos(m: Mundo, zona: string, pisable: (k: number) => boolean, llegadas: readonly number[]): number[] {
   const z = m.zonas.get(zona)!;
-  const res = new Set<number>();
+  const res = new Set<number>(llegadas.filter((k) => m.casillas.get(k)?.zona === zona));
   for (const [k, c] of m.casillas) {
     if (c.zona !== zona || !pisable(k)) continue;
     const x = k % 4096;
@@ -62,6 +63,7 @@ describe('entrenadores obligatorios', () => {
     const condiciones = new Set(TODAS_LAS_CONDICIONES);
     const entrenadores = [...m.zonas.values()].flatMap((z) => z.personajes.filter((p) => p.entrenador).map((p) => ({ zona: z.id, p })));
     const obligatorios = entrenadores.filter((e) => e.p.entrenador!.obligatorio);
+    const llegadas = [isla.llegada, ...Object.values(isla.llegadas ?? {})].map((l) => clave(m.zonas.get(l.zona)!.origen.x + l.x, m.zonas.get(l.zona)!.origen.y + l.y));
 
     it(`${isla.nombre}: unos 40 % son obligatorios`, () => {
       const parte = obligatorios.length / entrenadores.length;
@@ -79,7 +81,7 @@ describe('entrenadores obligatorios', () => {
         const k = clave(m.zonas.get(zona)!.origen.x + p.x, m.zonas.get(zona)!.origen.y + p.y);
         // Sin él en el mapa, para ver qué tapa él solo. Quien se va tras su escena (`sin`) no tapa.
         const pisable = (q: number) => q === k || (transitable(m, q % 4096, Math.floor(q / 4096), { condiciones }) && !(m.ocupadas.has(q) && !m.ocupadas.get(q)!.personaje.sin));
-        const pts = puntos(m, zona, pisable);
+        const pts = puntos(m, zona, pisable, llegadas);
         const base = grupos(m, zona, pisable, new Set(), pts);
         if (grupos(m, zona, pisable, new Set([k, ...vision(m, zona, p)]), pts) <= base) malos.push(`${p.id} se esquiva`);
         // Los que cortan el paso hasta vencerlos y luego se van (el comandante del Nublo) sí pueden taparlo.

@@ -123,14 +123,14 @@ PERSONAJES = {
  'sansebastian': [
    "{ id: 'marinero-sansebastian', x: 23, y: 8, mira: 'e', frase: 'Este barco va y viene de Los Cristianos.' }",
    "{ id: 'guia-sansebastian', x: 9, y: 4, mira: 's', frase: 'Para ir a Hermigua, coge la carretera del norte. Arriba, en el monte, siempre hay niebla.' }",
-   "{ id: 'pescador-sansebastian', x: 23, y: 11, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'Desde este muelle se ve el Teide, enfrente. ¿Vienes de allí? ¡A ver qué has aprendido!' }",
+   "{ id: 'pescador-sansebastian', x: 21, y: 9, mira: 'e', entrenador: { vision: 2, obligatorio: true }, frase: 'Desde este muelle se ve el Teide, enfrente. ¿Vienes de allí? ¡A ver qué has aprendido!' }",
    "{ id: 'paseante-torre', x: 14, y: 14, mira: 's', entrenador: { vision: 2, obligatorio: false }, frase: 'Paseo cada tarde alrededor de la torre del Conde. Hoy, con combate incluido.' }",
    "{ id: 'vecina-sansebastian', x: 4, y: 12, mira: 's', frase: 'En La Gomera la gente se habla silbando de un barranco a otro. Se oye a kilómetros.' }",
    "{ id: 'nino-sansebastian', x: 21, y: 16, mira: 'o', frase: '¡En la playa a veces salen criaturas del agua! Yo nunca he cogido ninguna.' }",
  ],
  'hermigua': [
    "{ id: 'platanero-hermigua', x: 13, y: 16, mira: 'e', entrenador: { vision: 3, obligatorio: false }, frase: 'Entre las plataneras se esconden criaturas que no salen en Tenerife. ¡Y yo me escondo con ellas!' }",
-   "{ id: 'senderista-hermigua', x: 29, y: 18, mira: 'e', entrenador: { vision: 2, obligatorio: false }, frase: 'Subo andando desde San Sebastián. Me sobran fuerzas para un combate.' }",
+   "{ id: 'senderista-hermigua', x: 29, y: 24, mira: 'e', entrenador: { vision: 3, obligatorio: true }, frase: 'Subo andando desde San Sebastián. Me sobran fuerzas para un combate.' }",
    "{ id: 'pescadora-hermigua', x: 22, y: 4, mira: 's', entrenador: { vision: 2, obligatorio: false }, frase: 'Desde esta playa se ven los roques de San Pedro. Dicen que son dos hermanos que se quedaron de piedra.' }",
    # El silbador de Agulo guarda la subida al monte: enseña lo que es el silbo.
    "{ id: 'silbador-agulo', x: 1, y: 8, mira: 'n', entrenador: { vision: 1, obligatorio: true }, frase: '¡Fiu, fiuuu! Así te he oído venir desde abajo. Si quieres subir al monte, aprende a escuchar.' }",
