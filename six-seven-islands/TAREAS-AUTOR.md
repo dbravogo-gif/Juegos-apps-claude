@@ -157,6 +157,11 @@ En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a ot
    tunera (salida de La Laguna a Anaga, parada de Abades, Los Cristianos, senda de Los Gigantes).
    En La Gomera, el pescador te reta al bajar del barco. ¿Se nota que hay que pelear para pasar,
    sin que agobie?
+9. **Criaturas brillantes (shiny):** 1 de cada 400 salvajes sale con otros colores, sin modelos ni
+   imágenes nuevas. Para verlas sin esperar, abre el juego con `?brillantes` al final de la dirección
+   (https://dbravogo-gif.github.io/Juegos-apps-claude/six-seven-islands/?brillantes): todas las
+   salvajes saldrán brillantes, y las que captures se quedan así en esa partida. ¿Te gustan los
+   colores? Puntúa de 1 a 5.
 
 **Nuevo (2026-12-09, más tarde): La Gomera, fase 1.** Viajar a otra isla → La Gomera, o, en tu
 partida, el marinero de Los Cristianos tras ver la puerta del Teide.

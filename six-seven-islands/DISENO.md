@@ -192,6 +192,11 @@ la zona siguiente**. El fallo **le devuelve al refugio con menos dinero**.
   - Cada parche se sortea una vez por visita a la zona: salir y volver a entrar no repite el
     sorteo.
   - Online, cada jugador ve las suyas.
+- **Brillantes** (autor, 2026-12-10: «por código, sin el doble de imágenes ni de Meshys»): 1 de cada
+  400 salvajes (hierba y pesca) sale con otros colores. Mismo modelo y misma imagen con el tono girado
+  (de 60 a 300 grados, igual en toda la línea evolutiva), ✦ junto al nombre y «¡Y brilla!» al
+  aparecer. Se decide por su identificador, sin tiradas (`core/brillo.ts`). `?brillantes` en la
+  dirección las fuerza todas, para probar.
 
 ### Personaje y nombres
 

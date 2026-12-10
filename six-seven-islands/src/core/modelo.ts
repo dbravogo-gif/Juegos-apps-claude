@@ -193,4 +193,6 @@ export interface Criatura {
   vida: number;
   movimientos: MovimientoAprendido[];
   estado: EstadoCriatura | null;
+  /** Una salvaje de cada muchas sale con otros colores (core/brillo.ts). */
+  brillante?: true;
 }

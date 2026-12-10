@@ -815,6 +815,26 @@ body {
   opacity: 0.6;
 }
 
+/* Las brillantes (core/brillo.ts): la misma imagen con el tono girado, y una estrella en el aro. */
+.menu-mini {
+  position: relative;
+}
+
+.menu-mini.brillante:not(.debilitada) img {
+  filter: hue-rotate(var(--giro)) saturate(1.15);
+}
+
+.menu-mini.brillante::after {
+  content: '✦';
+  position: absolute;
+  top: -6px;
+  right: -4px;
+  font-size: 16px;
+  line-height: 1;
+  color: #f2b705;
+  text-shadow: 0 0 2px #fff, 0 0 4px #fff;
+}
+
 .menu-vida {
   display: block;
   height: 6px;

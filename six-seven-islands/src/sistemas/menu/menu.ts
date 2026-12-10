@@ -26,6 +26,7 @@ import { describirMovimiento } from '../../core/describir';
 import { svgMochila } from '../../arte/mochila';
 import { svgPintadera } from '../../arte/pintaderas';
 import { rutaMiniatura } from '../../arte/miniaturas';
+import { giroBrillo } from '../../core/brillo';
 import { BOLSILLOS, bolsilloDe } from '../../data/bolsillos';
 import { DATOS_COMBATE_PRUEBA as DATOS } from '../../data/combate-prueba';
 import { ISLAS } from '../../data/islas';
@@ -213,6 +214,10 @@ function miniatura(c: Criatura): HTMLElement {
   const disco = el('span', 'menu-mini');
   disco.style.setProperty('--tipo', css(TIPO.get(DATOS.especies[c.especie].tipos[0])?.color ?? 0xa8a29e));
   disco.classList.toggle('debilitada', c.vida <= 0);
+  if (c.brillante) {
+    disco.classList.add('brillante');
+    disco.style.setProperty('--giro', `${giroBrillo(c.especie)}deg`);
+  }
   const img = document.createElement('img');
   img.src = rutaMiniatura(c.especie);
   img.alt = '';
@@ -481,7 +486,7 @@ export class Menu implements Subsistema {
         break;
       case 'criatura': {
         const c = equipo[this.elegida];
-        this.titulo.textContent = nombreDe(c, DATOS);
+        this.titulo.textContent = c.brillante ? `${nombreDe(c, DATOS)} ✦ brillante` : nombreDe(c, DATOS);
         this.opciones = [
           { texto: 'Datos', detalle: 'Su ficha: estadísticas, experiencia y movimientos.', activa: true, elegir: () => this.abrir('datos') },
           { texto: 'Mover', detalle: 'Cambiarla de sitio. La primera es la que sale a combatir.', activa: equipo.length > 1, elegir: () => this.abrir('mover') },
