@@ -84,9 +84,9 @@ export class Regata implements Subsistema {
     this.aviso.className = 'regata-aviso';
     const ayuda = document.createElement('div');
     ayuda.className = 'regata-ayuda';
-    // Lo que hace cada cosa del canal, y cómo salir (probador, 2026-12-02: no nombraba boyas ni
-    // remolinos, y no había forma de abandonar).
-    ayuda.textContent = '← → rumbo · rocas: te paran · olas: te empujan · boyas y remolinos: te frenan · Esc: abandonar';
+    // Lo que hace cada cosa del canal (probador, 2026-12-02: no nombraba boyas ni remolinos). Sin
+    // teclas, que se pueden cambiar (autor, 2026-12-10); se abandona con «Volver».
+    ayuda.textContent = 'Izquierda y derecha: rumbo · rocas: te paran · olas: te empujan · boyas y remolinos: te frenan · Volver: abandonar';
     this.capa.append(this.lienzo, this.titulo, this.aviso, ayuda);
     document.body.append(this.capa);
     const fuera = ctx.eventos.on('regata:empezar', ({ tramo }) => this.empezar(tramo));

@@ -1,7 +1,7 @@
 // Subsistema «interfaz»: la interfaz en DOM sobre el lienzo. El cartel con el nombre de la zona
 // o la sala al entrar (y el de la inicial al elegirla), el objetivo actual, la caja de diálogo
 // (quién habla, el texto letra a letra y el sí o no de las preguntas), el fundido a negro al
-// cruzar una puerta y la ayuda de teclas. Todo se maneja con el teclado; lee el estado de
+// cruzar una puerta y el aviso de los controles al empezar. Todo se maneja con el teclado; lee el estado de
 // «partida» en cada fotograma y no lo cambia.
 
 import { completa, lineaActual } from '../../core/guion';
@@ -10,11 +10,13 @@ import { svgPintadera } from '../../arte/pintaderas';
 import { MEDALLAS } from '../../data/medallas';
 import { COLOR_CRIATURA, TIPOS } from '../../data/tipos';
 import type { Ctx, Subsistema } from '../../motor/motor';
+import { SEGUNDOS_AVISO_CONTROLES, avisoControlesVisto, marcarAvisoControles, textoAvisoControles } from '../entrada/controles';
+import type { Entrada } from '../entrada/entrada';
 import type { Partida } from '../partida/partida';
 
 export class Interfaz implements Subsistema {
   static readonly id = 'interfaz';
-  static readonly deps: readonly string[] = ['partida'];
+  static readonly deps: readonly string[] = ['entrada', 'partida'];
 
   private raiz: HTMLElement | null = null;
   private partida!: Partida;
@@ -29,6 +31,9 @@ export class Interfaz implements Subsistema {
   private negro!: HTMLElement;
   private objetivo!: HTMLElement;
   private ayuda!: HTMLElement;
+  private entrada!: Entrada;
+  /** Lo que le queda en pantalla al aviso de los controles (0: no se enseña). */
+  private tAviso = 0;
   /** La última zona de la isla anunciada: al salir de un edificio no se repite el cartel. */
   private ultimaZona = '';
   private quitar: (() => void)[] = [];
@@ -86,10 +91,10 @@ export class Interfaz implements Subsistema {
         <p class="dialogo-opciones" hidden><span class="opcion">Sí</span><span class="opcion">No</span></p>
         <span class="dialogo-seguir" aria-hidden="true">▼</span>
       </div>
-      <label class="nombrar" hidden><span>¿Cómo se llama tu amigo?</span><input maxlength="16" spellcheck="false" autocomplete="off" /><small>Escribe y pulsa Enter · Esc: ahora no</small></label>
+      <label class="nombrar" hidden><span>¿Cómo se llama tu amigo?</span><input maxlength="16" spellcheck="false" autocomplete="off" /><small>Escribe y pulsa Intro; Esc, ahora no</small></label>
       <div class="medalla-ganada" hidden><div class="medalla-dibujo"></div><p></p></div>
       <div class="fundido"></div>
-      <p class="ayuda">Flechas: andar · A: hablar y seguir · Z: menú · X: volver</p>`;
+      <p class="ayuda" hidden></p>`;
     document.body.append(raiz);
     this.raiz = raiz;
     this.cartel = raiz.querySelector('.zona-cartel')!;
@@ -114,9 +119,12 @@ export class Interfaz implements Subsistema {
     this.negro = raiz.querySelector('.fundido')!;
     this.objetivo = raiz.querySelector('.objetivo')!;
     this.ayuda = raiz.querySelector('.ayuda')!;
+    this.entrada = ctx.get<Entrada>('entrada');
+    if (!avisoControlesVisto()) this.tAviso = SEGUNDOS_AVISO_CONTROLES;
 
     this.quitar.push(
       ctx.eventos.on('zona:entrar', ({ zonaId }) => this.anunciar(zonaId)),
+      ctx.eventos.on('jugador:elegido', () => (this.tAviso = SEGUNDOS_AVISO_CONTROLES)),
       ctx.eventos.on('amigo:nombrar', () => this.abrirNombrar()),
       ctx.eventos.on('medalla:ganada', ({ isla }) => {
         const m = MEDALLAS.find((x) => x.isla === isla);
@@ -157,7 +165,7 @@ export class Interfaz implements Subsistema {
     this.temporizador = segundos;
   }
 
-  actualizar(dt: number): void {
+  actualizar(dt: number, ctx: Ctx): void {
     if (this.tMedalla > 0) {
       this.tMedalla -= dt;
       if (this.tMedalla <= 0) this.medalla.hidden = true;
@@ -183,8 +191,16 @@ export class Interfaz implements Subsistema {
     if (this.calima.hidden === visible) this.calima.hidden = !visible;
     this.calima.classList.toggle('viento', clima === 'viento');
     this.calima.classList.toggle('niebla', clima === 'niebla');
-    // La ayuda de las teclas de explorar, tampoco en el menú ni en la tienda (tienen la suya).
-    this.ayuda.hidden = this.partida.dialogo !== null || this.partida.pesca !== null || oculta || modo === 'menu';
+    // El aviso de los controles, solo mientras se explora libre; la cuenta atrás corre solo entonces.
+    const aviso = this.tAviso > 0 && modo === 'explorar' && this.partida.dialogo === null && this.partida.pesca === null;
+    if (aviso) {
+      const texto = textoAvisoControles(this.entrada.teclasActuales());
+      if (this.ayuda.textContent !== texto) this.ayuda.textContent = texto;
+      // En segundos de verdad: a ×2 se lee igual de tiempo.
+      this.tAviso -= dt / ctx.tiempo.escala;
+      if (this.tAviso <= 0) marcarAvisoControles();
+    }
+    if (this.ayuda.hidden === aviso) this.ayuda.hidden = !aviso;
     if (oculta || modo === 'menu') this.cartel.classList.remove('visible');
   }
 

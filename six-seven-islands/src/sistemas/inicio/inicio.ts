@@ -66,7 +66,7 @@ export class Inicio implements Subsistema {
         if (!this.partida.activarDesarrollador(this.campoCodigo.value)) {
           this.ctx.eventos.emit('sonido:tocar', { nombre: 'atras' });
           this.campoCodigo.value = '';
-          this.pista.textContent = 'Código incorrecto. Esc: volver';
+          this.pista.textContent = 'Código incorrecto. Esc, para volver.';
         }
       } else if (ev.key === 'Escape') {
         ev.preventDefault();
@@ -115,11 +115,12 @@ export class Inicio implements Subsistema {
     this.raiz.querySelector<HTMLElement>('.inicio-nombre')!.hidden = p !== 'nombre';
     this.raiz.querySelector<HTMLElement>('.inicio-codigo')!.hidden = p !== 'codigo';
     this.pista.textContent = {
-      portada: 'Flechas para elegir, A o Enter para seguir',
-      codigo: 'Escribe el código y pulsa Enter. Esc: volver',
-      // Con una sola persona jugable no hay nada que elegir (probador, 2026-11-25).
-      persona: JUGABLES.length > 1 ? '¿Quién eres? Flechas para elegir, A o Enter para seguir' : '¿Quién eres? A o Enter para seguir',
-      nombre: 'Escribe tu nombre y pulsa Enter. Esc: volver',
+      // Sin teclas: se pueden cambiar en Opciones (autor, 2026-12-10). Los cuadros de texto sí
+      // dicen Intro y Esc, que son fijos del navegador.
+      portada: '',
+      codigo: 'Escribe el código y pulsa Intro. Esc, para volver.',
+      persona: '¿Quién eres?',
+      nombre: 'Escribe tu nombre y pulsa Intro. Esc, para volver.',
     }[p];
     if (p === 'persona') this.pintar();
     if (p === 'portada') this.pintarPortada();
