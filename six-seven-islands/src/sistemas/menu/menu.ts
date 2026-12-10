@@ -279,6 +279,8 @@ export class Menu implements Subsistema {
    */
   private muestra: Criatura | null = null;
   private cajaIndice = 0;
+  /** La caja enseña las brillantes (autor, 2026-12-10: revisar sus colores); se queda al pasar de una a otra. */
+  private cajaBrillante = false;
   private eleccion = 0;
   /** La criatura con la que se está haciendo algo (Datos, Mover, Objeto), por su sitio en el equipo. */
   private elegida = 0;
@@ -395,6 +397,7 @@ export class Menu implements Subsistema {
     if (!e) return;
     this.cajaIndice = i;
     this.muestra = crearCriatura(DATOS, e.id, 50, this.ctx.rng);
+    if (this.cajaBrillante) this.muestra.brillante = true;
     this.abrir('datos');
   }
 
@@ -427,7 +430,8 @@ export class Menu implements Subsistema {
     this.raiz.classList.toggle('en-mapa', p === 'mapa');
     if (p !== 'datos' && p !== 'vitrina' && p !== 'dev-nivel') this.muestra = null;
     const enEstudio = this.vista();
-    if ((p === 'datos' || p === 'vitrina') && enEstudio) this.ctx.eventos.emit('estudio:mostrar', { especie: enEstudio.especie, modo: p === 'datos' ? 'ficha' : 'grande' });
+    if ((p === 'datos' || p === 'vitrina') && enEstudio)
+      this.ctx.eventos.emit('estudio:mostrar', { especie: enEstudio.especie, modo: p === 'datos' ? 'ficha' : 'grande', giro: enEstudio.brillante ? giroBrillo(enEstudio.especie) : 0 });
     else this.ctx.eventos.emit('estudio:cerrar', {});
     const pies: Partial<Record<Pantalla, string>> = {
       tienda: '',
@@ -522,7 +526,7 @@ export class Menu implements Subsistema {
         break;
       }
       case 'datos':
-        this.titulo.textContent = this.muestra ? `Caja de criaturas (${this.cajaIndice + 1} de ${this.caja().length})` : 'Datos';
+        this.titulo.textContent = this.muestra ? `Caja de criaturas (${this.cajaIndice + 1} de ${this.caja().length})${this.muestra.brillante ? ' ✦ brillante' : ''}` : 'Datos';
         this.opciones = this.muestra
           ? [
               {
@@ -748,6 +752,17 @@ export class Menu implements Subsistema {
             ? [{ texto: 'Siguientes', activa: true, elegir: () => { this.devPagina++; this.abrir('dev-criatura'); } }]
             : []),
           ...(this.devPagina > 0 ? [{ texto: 'Anteriores', activa: true, elegir: () => { this.devPagina--; this.abrir('dev-criatura'); } }] : []),
+          {
+            texto: `✦ Brillantes: ${this.cajaBrillante ? 'sí' : 'no'}`,
+            detalle: 'Cada una con el tono de las brillantes de su línea, en su ficha y en 3D, para revisar los colores.',
+            activa: true,
+            elegir: () => {
+              this.cajaBrillante = !this.cajaBrillante;
+              const aqui = this.eleccion;
+              this.abrir('dev-criatura');
+              this.mover(aqui);
+            },
+          },
           { texto: 'Volver', activa: true, elegir: () => this.abrir('desarrollador') },
         ];
         break;
