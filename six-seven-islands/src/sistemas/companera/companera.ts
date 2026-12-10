@@ -10,8 +10,8 @@ import { type Group } from 'three/webgpu';
 import { figuraCriatura } from '../../arte/criaturas3d';
 import { altoCompanera } from '../../arte/escala-criaturas';
 import { DATOS_COMBATE_PRUEBA, ESPECIE_INICIAL, MODELO_DE } from '../../data/combate-prueba';
+import { ladoPisable, sitioCompanera } from '../../core/companera';
 import { lineaActual, type Gesto } from '../../core/guion';
-import type { Direccion } from '../../core/mundo';
 import type { Ctx, Subsistema } from '../../motor/motor';
 import type { Partida } from '../partida/partida';
 import type { Personaje } from '../personaje/personaje';
@@ -22,7 +22,6 @@ import { Rastro, type Punto } from './rastro';
 const DISTANCIA = 1;
 /** Un salto más largo que esto (entrar en una sala, aparecer) recoloca a la compañera detrás. */
 const SALTO = 2.5;
-const DETRAS: Record<Direccion, [number, number]> = { n: [0, 1], s: [0, -1], e: [-1, 0], o: [1, 0] };
 
 export class Companera implements Subsistema {
   static readonly id = 'companera';
@@ -135,8 +134,9 @@ export class Companera implements Subsistema {
     if (this.rastro.vacio || !u || Math.hypot(actual.x - u.x, actual.z - u.z) > SALTO) {
       // Al aparecer (al cargar, al cruzar una puerta o al llegar en barco), detrás del jugador; si
       // mira a la cámara, detrás queda tapada por él: entonces, a su lado (probador, 2026-11-13).
-      const mira = this.partida.estado.mira;
-      const [dx, dz] = mira === 's' ? [0.8, -0.4] : DETRAS[mira];
+      // Y nunca en el agua ni en un muro: si ahí no se pisa, el siguiente sitio (core/companera.ts).
+      const e = this.partida.estado;
+      const [dx, dz] = sitioCompanera(this.partida.activo(), e.x, e.y, e.mira, new Set(e.condiciones));
       this.rastro.reiniciar({ x: actual.x + dx * DISTANCIA, y: actual.y, z: actual.z + dz * DISTANCIA }, actual);
       this.anterior = null;
     }
@@ -189,7 +189,9 @@ export class Companera implements Subsistema {
   /** El lado del jugador sin nadie: el contrario a quien habla con él (1, derecha; -1, izquierda). */
   private ladoLibre(jugador: Punto): 1 | -1 {
     const otro = this.hablante ? this.personaje.posicionDe(this.hablante) : null;
-    return otro && otro.x > jugador.x + 0.3 ? -1 : 1;
+    const e = this.partida.estado;
+    // Si ese lado es agua o muro, al otro (junto al mar se metía en el agua; autor, 2026-12-10).
+    return ladoPisable(this.partida.activo(), e.x, e.y, otro && otro.x > jugador.x + 0.3 ? -1 : 1, new Set(e.condiciones));
   }
 
   dispose(): void {
