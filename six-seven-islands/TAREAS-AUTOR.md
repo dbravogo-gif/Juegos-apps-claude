@@ -147,6 +147,11 @@ En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a ot
    Tegueste), costa norte (Santa Cruz, Puerto de la Cruz, Radazul y el gimnasio de Agua), costa sur
    (Los Gigantes, Los Cristianos, Abades) y Las Cañadas. La Gomera los usa de momento. ¿Pisan bien
    las criaturas en cada uno?
+6. **Revisar las brillantes, todas seguidas:** modo desarrollador, Z → Desarrollador → Caja de criaturas →
+   «✦ Brillantes: sí» (abajo de la lista). Cada criatura sale con su tono de brillante en la ficha y
+   en 3D (→); con ↑ ↓ pasas a la siguiente. Cada línea evolutiva lleva el mismo tono. Apunta las que
+   se repitan o queden feas y les cambio el tono (no hace falta rehacer nada). Tus brillantes del
+   equipo ya se ven también brillantes en la vitrina 3D.
 
 **Nuevo (2026-12-09, última hora): casas con cosas, barcos y edificios.**
 

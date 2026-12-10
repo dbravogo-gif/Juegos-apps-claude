@@ -44,5 +44,11 @@ export function linea(especie: string): string {
  * para que la evolución de una brillante siga pareciendo de la familia.
  */
 export function giroBrillo(especie: string): number {
-  return 60 + (hash(linea(especie)) % 241);
+  return GIRO_A_MANO[linea(especie)] ?? 60 + (hash(linea(especie)) % 241);
 }
+
+/**
+ * El tono elegido a mano para las líneas cuya brillante quedaba fea o igual que otra, por línea (el id
+ * sin la forma, como «c041»). El autor las revisa en la Caja de criaturas (2026-12-10).
+ */
+export const GIRO_A_MANO: Readonly<Record<string, number>> = {};

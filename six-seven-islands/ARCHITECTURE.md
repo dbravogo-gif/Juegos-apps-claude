@@ -179,7 +179,7 @@ export class Sistema implements Subsistema {
 | `jugador:elegido` | `{ nombre, persona }` | `partida` |
 | `sonido:tocar` | `{ nombre }` | `partida`, `combate`, `menu`, `inicio` |
 | `sonido:alternar` | `{}` | `menu` |
-| `estudio:mostrar` | `{ especie, modo }`, con `modo` `ficha` o `grande` | `menu` |
+| `estudio:mostrar` | `{ especie, modo, giro? }`, con `modo` `ficha` o `grande` y `giro`, el tono de las brillantes | `menu` |
 | `estudio:cerrar` | `{}` | `menu` |
 | `estudio:pose` | `{}` | `menu` (A en la vitrina) |
 | `combate:rival` | `{ entrenador, soloEvolucion? }` | `combate` (al empezar: la música se elige por el rival) |

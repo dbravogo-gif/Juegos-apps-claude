@@ -51,7 +51,8 @@ export interface MapaEventos {
   /** Que suene un efecto de la tabla EFECTOS de «sonido». */
   'sonido:tocar': { nombre: string };
   /** La vitrina 3D de una criatura (subsistema «estudio»): junto a su ficha o a pantalla completa. */
-  'estudio:mostrar': { especie: string; modo: 'ficha' | 'grande' };
+  /** `giro`: el tono de las brillantes, en grados (giroBrillo); sin él, sus colores de siempre. */
+  'estudio:mostrar': { especie: string; modo: 'ficha' | 'grande'; giro?: number };
   'estudio:cerrar': Record<string, never>;
   /** En la vitrina, la criatura hace su pose (A). */
   'estudio:pose': Record<string, never>;
