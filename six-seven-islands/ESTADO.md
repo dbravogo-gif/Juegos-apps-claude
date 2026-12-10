@@ -13,7 +13,9 @@ de técnicas (D4), edificios de Meshy (`EDIFICIOS.md`) y sexta inicial, el ornit
 círculo de seis. Pueblos con los nombres del autor; Dumbotron, Infernal/Acero. Gente de Meshy del
 autor (los cuatro amigos jugables, oficios, entrenadores y líderes), animales (cabras, gallotias,
 camellos y bueyes), barco, guagua y música propia por gimnasio (`src/arte/`; 2026-12-09). Unos 40 %
-de entrenadores obligatorios en cada isla (`tests/obligatorios.test.ts`; 2026-12-10).
+de entrenadores obligatorios en cada isla (`tests/obligatorios.test.ts`; 2026-12-10). En combate y
+menús (2026-12-10): velocidad ×1,5 y ×2, barra de experiencia animada, subidas y bajadas en chips y
+con la tecla S, controles configurables y desobediencia al 20 %.
 
 ## Siguiente
 
