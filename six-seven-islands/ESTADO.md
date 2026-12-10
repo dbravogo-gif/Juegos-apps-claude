@@ -24,6 +24,7 @@ de entrenadores obligatorios en cada isla (`tests/obligatorios.test.ts`; 2026-12
    (los datos son generados: una prueba lo exige). Personajes del autor en `conceptos/personajes/`.
 3. Lo que el autor suba (`TAREAS-AUTOR.md`): sonidos de Kenney, música de los gimnasios, las tres
    estatuas que faltan y los grandes almacenes, cuando diga dónde.
+4. Al final, tras ver el rendimiento a ×1: «Reglas de la partida» (reto, semilla, tope, ×2; autor, 2026-12-10).
 
 ## Pendiente del autor
 
@@ -36,3 +37,4 @@ Todo en `TAREAS-AUTOR.md`, con enlace fijo en cada mensaje.
 - Las estatuas del museo son provisionales hasta tener las seis de Meshy; queda gente de KayKit en
   algunos pueblos.
 - La vitrina de la ficha: textura a 2K solo en las 31 criaturas de antes del 2026-11-25 (`detalle.py`).
+- Compañera en el agua (2026-12-10): ya no reaparece en el agua, pero el caso exacto del autor no se reprodujo.
