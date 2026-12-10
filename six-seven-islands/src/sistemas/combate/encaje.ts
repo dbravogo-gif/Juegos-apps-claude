@@ -76,6 +76,35 @@ export const ENCAJES: Readonly<Record<string, Encaje>> = {
     dos: [s(0.28, 0.765, 0.2), s(0.44, 0.75, 0.2), s(0.5, 0.45, 0.17), s(0.64, 0.44, 0.17)],
   },
   'gc-pinar': { horizonte: 0.37, uno: [s(0.32, 0.76, 0.3), s(0.75, 0.535, 0.2)] },
+  // Tenerife (2026-12-10): todos con el llano delante, abajo a la izquierda, y un rellano detrás a la
+  // derecha, como Guayadeque. En el dos contra dos, las rivales en diagonal en la mitad izquierda del
+  // rellano: más a la derecha las tapan tus fichas en 16:10.
+  'tf-laurisilva': {
+    horizonte: 0.47,
+    uno: [s(0.28, 0.765, 0.3), s(0.73, 0.565, 0.19)],
+    dos: [s(0.18, 0.765, 0.24), s(0.38, 0.75, 0.24), s(0.6, 0.58, 0.14), s(0.68, 0.545, 0.13)],
+  },
+  'tf-medianias': {
+    horizonte: 0.36,
+    uno: [s(0.26, 0.765, 0.3), s(0.75, 0.555, 0.19)],
+    dos: [s(0.16, 0.765, 0.24), s(0.36, 0.75, 0.24), s(0.61, 0.575, 0.14), s(0.68, 0.54, 0.13)],
+  },
+  // Las dos costas: tu criatura en el paseo o la losa de delante; la rival, en la plataforma del fondo.
+  'tf-costa-norte': {
+    horizonte: 0.41,
+    uno: [s(0.3, 0.765, 0.3), s(0.7, 0.6, 0.19)],
+    dos: [s(0.2, 0.765, 0.24), s(0.4, 0.75, 0.24), s(0.62, 0.62, 0.14), s(0.68, 0.585, 0.13)],
+  },
+  'tf-costa-sur': {
+    horizonte: 0.34,
+    uno: [s(0.27, 0.765, 0.3), s(0.76, 0.56, 0.19)],
+    dos: [s(0.17, 0.765, 0.24), s(0.37, 0.75, 0.24), s(0.6, 0.575, 0.14), s(0.68, 0.54, 0.13)],
+  },
+  'tf-canadas': {
+    horizonte: 0.4,
+    uno: [s(0.32, 0.765, 0.3), s(0.78, 0.555, 0.19)],
+    dos: [s(0.22, 0.765, 0.24), s(0.42, 0.75, 0.24), s(0.63, 0.57, 0.14), s(0.685, 0.535, 0.13)],
+  },
   // El terrero de Agaete: dentro del círculo. Es el único fondo con dos contra dos (los dos líderes).
   'gc-terrero': {
     horizonte: 0.2,

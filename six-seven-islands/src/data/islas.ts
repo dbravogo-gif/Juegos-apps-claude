@@ -209,9 +209,9 @@ export const TENERIFE: DatosIsla = {
   llegada: { zona: 'santacruz', x: 29, y: 11 },
   // De vuelta de La Gomera, al muelle de Los Cristianos.
   llegadas: { 5: { zona: 'cristianos', x: 4, y: 14 } },
-  // Sin fondos propios todavía (los pintará el autor: laurisilva, medianías, costa y Las Cañadas):
-  // mientras, los de Gran Canaria que más se parecen.
-  fondos: { santacruz: 'gc-ciudad', laguna: 'gc-ciudad', anaga: 'gc-pinar', puerto: 'gc-isleta', matanza: 'gc-cumbres', tegueste: 'gc-cumbres', 'gimnasio-agua': 'gc-isleta', radazul: 'gc-isleta', abades: 'fv-interior', buzanada: 'fv-interior', cristianos: 'gc-isleta', gigantes: 'gc-isleta', canadas: 'gc-cumbres' },
+  // Los fondos de Tenerife del autor (2026-12-10). Santa Cruz, con la costa norte (ciudad junto al
+  // mar, con el Teide); el gimnasio de Agua, también (sus piscinas); Buzanada, seca, con Fuerteventura.
+  fondos: { santacruz: 'tf-costa-norte', laguna: 'tf-medianias', anaga: 'tf-laurisilva', puerto: 'tf-costa-norte', matanza: 'tf-medianias', tegueste: 'tf-medianias', 'gimnasio-agua': 'tf-costa-norte', radazul: 'tf-costa-norte', abades: 'tf-costa-sur', buzanada: 'fv-interior', cristianos: 'tf-costa-sur', gigantes: 'tf-costa-sur', canadas: 'tf-canadas' },
   regatas: REGATAS_AGUA,
   // La guagua 111 al sur (fase 3): se coge en Santa Cruz y para en cada zona del sur.
   paradas: {
@@ -245,8 +245,9 @@ export const LA_GOMERA: DatosIsla = {
   tenderos: new Set(['tendero-sansebastian', 'tendero-agulo']),
   refugio: 'refugio-sansebastian',
   llegada: { zona: 'sansebastian', x: 24, y: 9 },
-  // Sin fondos propios todavía: los de Gran Canaria que más se parecen.
-  fondos: { sansebastian: 'gc-ciudad', hermigua: 'gc-barranco', garajonay: 'gc-pinar' },
+  // Sin fondos propios todavía: los de Tenerife que más se parecen (2026-12-10). Garajonay es
+  // laurisilva como Anaga; San Sebastián, pueblo con puerto y acantilados como la costa sur.
+  fondos: { sansebastian: 'tf-costa-sur', hermigua: 'tf-medianias', garajonay: 'tf-laurisilva' },
 };
 
 /** Las islas por su número, de este a oeste. */

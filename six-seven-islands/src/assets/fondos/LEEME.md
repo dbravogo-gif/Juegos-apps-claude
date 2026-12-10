@@ -22,14 +22,17 @@ fichas las tapan, en 1280 × 800 y 1280 × 720. Ningún fondo lleva ya las losas
 suelo pintado parecían platos de plástico; autor, 2026-12-04: «pierde mucho»): una sombra suave bajo
 cada criatura. El exterior de Lanzarote no necesita encaje: se pintó para la cámara de siempre.
 
-## Faltan: los cuatro de Tenerife (`ISLA-4.md`)
+## Tenerife (2026-12-10)
 
-Mientras no estén, Santa Cruz y La Laguna usan `gc-ciudad`, y Anaga, `gc-pinar`.
+`tf-laurisilva` (Anaga), `tf-medianias` (La Laguna, La Matanza y Tegueste), `tf-costa-norte` (Santa
+Cruz, Puerto de la Cruz, Radazul y el gimnasio de Agua), `tf-costa-sur` (Los Gigantes, Los Cristianos y
+Abades) y `tf-canadas`. Buzanada sigue con `fv-interior`.
 
-- `tf-laurisilva`: el monte de Anaga, bosque de laureles con niebla.
-- `tf-medianias`: La Laguna, La Matanza y Tegueste (y Santa Cruz mientras no haya otro de ciudad).
-- `tf-costa`: Puerto de la Cruz, Los Gigantes y Los Cristianos.
-- `tf-canadas`: la subida al Teide, lava y piedras de colores.
+## Faltan (opcionales)
+
+- La Gomera usa los de Tenerife: San Sebastián, `tf-costa-sur`; Hermigua, `tf-medianias`; Garajonay,
+  `tf-laurisilva`. Propios, si el autor quiere: `lg-puerto` (San Sebastián) y `lg-valle` (Hermigua).
+- Tenerife: `tf-ciudad` (Santa Cruz) y `tf-gimnasio-agua`.
 
 ## Pendiente de repintar (opcional)
 
