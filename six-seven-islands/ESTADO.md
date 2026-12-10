@@ -36,3 +36,4 @@ Todo en `TAREAS-AUTOR.md`, con enlace fijo en cada mensaje.
 - Las estatuas del museo son provisionales hasta tener las seis de Meshy; queda gente de KayKit en
   algunos pueblos.
 - La vitrina de la ficha: textura a 2K solo en las 31 criaturas de antes del 2026-11-25 (`detalle.py`).
+- Compañera en el agua (2026-12-10): ya no reaparece en el agua, pero el caso exacto del autor no se reprodujo.
