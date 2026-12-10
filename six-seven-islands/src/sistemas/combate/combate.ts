@@ -35,7 +35,7 @@ import { CLIMAS, describirMovimiento } from '../../core/describir';
 import { agarrada, climaActual, debeRecargar, delAliado, esperaTransformacion, iniciarCombate, objetivoDe, objetoUtilEnCombate, reemplazar, resolverTurno, type Accion, type EstadoCombate, type Evento, type FichaCombate, type Ref, type Resultado } from '../../core/combate';
 import { separar, soltarPiezas, trocear } from '../../arte/despiece';
 import { nombreDe } from '../../core/criatura';
-import type { Clima, Criatura } from '../../core/modelo';
+import type { Clima, Criatura, EstadisticaCombate } from '../../core/modelo';
 import { CALIDAD_ZONA, MEDIA_BLANCA, MEDIA_VERDE, zonaBarra } from '../../core/captura';
 import { crearRng } from '../../core/rng';
 import { aprenderMovimiento, evolucionar, evolucionesPosibles, evolucionesTrasCombate, MAX_MOVIMIENTOS, movimientosDelNivel, repartirMovimientos, type SubidaNivel } from '../../core/progreso';
@@ -52,6 +52,7 @@ import { ESCALA_MAXIMA, ESCALA_MAXIMA_TUYA, escalaPorAltura } from '../../arte/e
 import { CUBOS, RADIO_CUBO, figuraCubo, girarCubo } from '../../arte/cubos';
 import { SALA_INICIAL } from '../../data/interiores-isla1';
 import { attribute, dot, float, mix, normalView, positionViewDirection, pow, smoothstep, uv, vec3 } from 'three/tsl';
+import { chipsEtapas, sumarEtapa, type EtapasVistas } from './etapas';
 import { DATOS_COMBATE_PRUEBA, ESPECIE_INICIAL, MODELO_DE } from '../../data/combate-prueba';
 import { equipoDeEntrenador } from '../../data/equipos';
 import { TIPOS } from '../../data/tipos';
@@ -322,6 +323,10 @@ export class Combate implements Subsistema {
   private menu!: HTMLDivElement;
   private botones: HTMLSpanElement[] = [];
   private fichas: { dueno: HTMLElement; nombre: HTMLElement; nivel: HTMLElement; chips: HTMLElement; relleno: HTMLElement; numeros: HTMLElement | null }[] = [];
+  /** Subidas y bajadas de estadísticas de la que está en cada hueco, según los mensajes ya vistos. */
+  private etapasVistas: EtapasVistas[] = [{}, {}, {}, {}];
+  /** Los chips de tipo de cada hueco, para repintarlos junto a los de etapas. */
+  private tiposEn: string[] = ['', '', '', ''];
   /** El último ataque elegido por cada criatura (uid → id del ataque): el cursor vuelve a él (autor, 2026-11-19). */
   private ultimoAtaque = new Map<string, string>();
   private velo!: HTMLDivElement;
@@ -699,6 +704,7 @@ export class Combate implements Subsistema {
       this.ajustarFondo();
       this.render.enfocar(ARENA.x, 0, ARENA.z);
       this.colocarCamara();
+      this.etapasVistas = [{}, {}, {}, {}];
       for (let p = 0; p < 4; p++) this.pintarFicha(p, true);
     } else if (this.guardado) {
       for (const r of this.restosEvolucion) {
@@ -1170,7 +1176,11 @@ export class Combate implements Subsistema {
             texto: `¡${sube ? 'Sube' : 'Baja'} ${ESTADISTICA[ev.estadistica] ?? ev.estadistica} de ${ev.nombre}!`,
             duracion: 1,
             saltable: true,
-            empezar: () => this.chispas(p, sube ? 0xffb347 : 0x6fa8ff, sube ? 1 : -1),
+            empezar: () => {
+              this.chispas(p, sube ? 0xffb347 : 0x6fa8ff, sube ? 1 : -1);
+              sumarEtapa(this.etapasVistas[p], ev.estadistica, ev.cambio);
+              this.pintarChips(p, ev.estadistica);
+            },
           });
           break;
         }
@@ -1745,7 +1755,8 @@ export class Combate implements Subsistema {
     this.pintarDueno(p, c.uid);
     f.nombre.textContent = nombreDe(c, DATOS);
     f.nivel.textContent = `Nv. ${c.nivel}`;
-    f.chips.innerHTML = chipsTipos(DATOS.especies[c.especie].tipos);
+    this.tiposEn[p] = chipsTipos(DATOS.especies[c.especie].tipos);
+    this.pintarChips(p);
     if (deGolpe) this.pintarVida(p, c.vida, vidaMaxima(c, DATOS), true);
   }
 
@@ -1773,8 +1784,16 @@ export class Combate implements Subsistema {
     this.pintarDueno(p, ficha.uid);
     f.nombre.textContent = ficha.brillante ? `${ficha.nombre} ✦` : ficha.nombre;
     f.nivel.textContent = `Nv. ${ficha.nivel}`;
-    f.chips.innerHTML = chipsTipos(DATOS.especies[ficha.especie].tipos);
+    // La que entra llega sin subidas ni bajadas (en el núcleo se ponen a cero al cambiar).
+    this.etapasVistas[p] = {};
+    this.tiposEn[p] = chipsTipos(DATOS.especies[ficha.especie].tipos);
+    this.pintarChips(p);
     this.pintarVida(p, ficha.vida, ficha.vidaMax, true);
+  }
+
+  /** Los chips de una ficha: sus tipos y, detrás, lo que lleva subido o bajado. */
+  private pintarChips(p: number, nueva?: EstadisticaCombate): void {
+    this.fichas[p]!.chips.innerHTML = this.tiposEn[p] + chipsEtapas(this.etapasVistas[p], nueva);
   }
 
   /** La subida de nivel de la que está en combate, con el nivel y la vida de esa subida (no los del final). */
