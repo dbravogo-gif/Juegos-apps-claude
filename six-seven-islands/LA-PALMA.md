@@ -99,7 +99,7 @@ vigilan pruebas automáticas que recorren el mapa:
 
 - **Decidido:** al principio no hace mucho caso en los ataques. Deja de ser rebelde cuando un
   anciano del pueblo te cuenta más de su historia y te ayuda a conectar con ella.
-- **Decidido:** desobedece en un 25 % de los turnos (2026-12-10: el autor lo bajó desde el 45 %,
+- **Decidido:** desobedece en un 20 % de los turnos (2026-12-10: el autor lo bajó desde el 45 %,
   que había pedido del 40 al 50 %, porque había combates enteros sin hacer caso). Dura poco
   y tiene que notarse y molestar.
 - **Decidido:** el paso al bosque se cierra hasta hablar con el anciano.

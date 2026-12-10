@@ -257,9 +257,9 @@ export const EMPUJON: Movimiento = {
 export const PROB_PARALISIS = 25;
 /**
  * La inicial rebelde no hace caso en este tanto por ciento de sus turnos (DISENO.md). Era 45; el
- * autor lo bajó al 25 el 2026-12-10 porque con 45 había combates enteros sin hacer caso.
+ * autor lo bajó al 20 el 2026-12-10 porque con 45 había combates enteros sin hacer caso.
  */
-export const PROB_DESOBEDIENCIA = 25;
+export const PROB_DESOBEDIENCIA = 20;
 
 const etapasCero = (): Etapas => ({ fuerza: 0, escudo: 0, magia: 0, resMagica: 0, celeridad: 0 });
 const volatilCero = (): Volatil => ({ protegido: false, usosProteger: 0, retrocede: false, actuado: false });

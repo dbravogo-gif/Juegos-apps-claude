@@ -107,7 +107,7 @@ al final con la Liga.
 
 ## Lo mismo que La Palma
 
-- Los interiores, los diálogos, el museo con las tres estatuas, la inicial rebelde (25 % de los
+- Los interiores, los diálogos, el museo con las tres estatuas, la inicial rebelde (20 % de los
   turnos) hasta el anciano y la captura con barra: ver «Decisiones técnicas» en `LA-PALMA.md`.
 - Las historias de las tres leyendas se cuentan con paisajes de Lanzarote: la vid en el picón,
   los jameos donde entra el mar y las Montañas del Fuego.

@@ -1,4 +1,4 @@
-// La inicial rebelde (F25): desobedece cerca de PROB_DESOBEDIENCIA (25 %) de sus turnos, nada si no
+// La inicial rebelde (F25): desobedece cerca de PROB_DESOBEDIENCIA (20 %) de sus turnos, nada si no
 // es rebelde, y con la misma semilla pasa lo mismo.
 import { describe, expect, it } from 'vitest';
 import { iniciarCombate, resolverTurno, PROB_DESOBEDIENCIA, type Evento } from '../src/core/combate';
