@@ -4,7 +4,7 @@ Lo único que hay que mirar: todo lo que le falta al autor está aquí, y Claude
 añade al surgir. Enlace fijo, que va en cada mensaje:
 https://github.com/dbravogo-gif/Juegos-apps-claude/blob/main/six-seven-islands/TAREAS-AUTOR.md
 
-Actualizado: 2026-12-09.
+Actualizado: 2026-12-10.
 
 ## 1. Decidir
 
@@ -21,6 +21,9 @@ Actualizado: 2026-12-09.
     suelo falso que te devuelve al principio y una lente que enseña el de verdad unos segundos. C,
     **las salas que se repiten**: salidas en el orden que dicen unos grabados que hay que recordar.
 - **Lanzarote:** qué entrenadores y zonas de captura hay que mejorar.
+- **Galvallo** (Pok87, aún sin generar): ¿**Lucha/Eléctrico** en vez de Eléctrico/Lucha?
+  Recomendado: un gallo de pelea encaja mejor en Lucha, y Eléctrico baja a +1 sobre su objetivo en
+  vez de +2 (sección 7, «Los ratios»). Si no, se queda como está: +2 es asumible.
 
 ## 2. Subir
 
@@ -277,6 +280,47 @@ partida, el marinero de Los Cristianos tras ver la puerta del Teide.
 - **Los FPS:** medirlos con `?depurar` en tu portátil más flojo y en los de tus amigos.
 
 ## 7. Meshy y criaturas
+
+**Las 40 siguientes por generar** (41, para no partir el farol), en el orden del plan: las 2 que
+faltan de Fuerteventura, las 28 de Gran Canaria y las 11 primeras de Tenerife. Imagen 2D y después
+Image to 3D (`prompts-meshy.md`); Gemini te las va diciendo de una en una, en este mismo orden, con
+`conceptos/criaturas/guia-gemini.txt`. Se suben como «PokN. Nombre» (imagen y .glb) a
+[meshy](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/criaturas/meshy).
+Coste: unos 615 créditos (15 cada una, sin repeticiones). Entre comillas, apodo provisional: el
+nombre lo pones tú. La misma lista, con alturas y referencias, en `PLAN-CRIATURAS.md` y en
+`conceptos/criaturas/plan-criaturas.xlsx`.
+
+| Pokédex | Criatura (formas) | Tipos | Dónde | Idea |
+| --- | --- | --- | --- | --- |
+| Pok76–77 | Euphi → Euphoraz | Planta → Planta/Veneno | Cofete | Cardón de Jandía: brote de brazos cortos; gran cardón de candelabro con savia tóxica |
+| Pok84–85 | «Enredo» (2) | Acero | La Isleta | Bola de redes de pesca viejas y plástico; gran mole de redes |
+| Pok87 | Galvallo | Eléctrico/Lucha (ver «Decidir») | Maspalomas, rara | Gallo de pelea |
+| Pok88–90 | «Perdiz» (3) | Común → Común/Aire | Las cumbres | Polluelo; perdiz de collar; gran perdiz de cresta roja |
+| Pok91–92 | «Almendrita» (2) | Planta | Las cumbres | Capullo de almendro cerrado; se abre en flor con el sol |
+| Pok93 | «Bomba volcánica» | Roca/Infernal | Bandama, rara | Roca redonda y agrietada, con lava dentro, que salió volando del cráter |
+| Pok94 | «Tabona» | Oscuridad/Roca | Guayadeque | Duendecillo de obsidiana negra que vive en las casas cueva |
+| Pok95–96 | «Cantero» (2) | Tierra → Tierra/Acero | Guayadeque | Cola de maza de piedra que pica la toba; gran cantero con brazos de pico de hierro |
+| Pok97 | Tibicán | Oscuridad | Guayadeque, rara | Tu lámina (el tibicena) |
+| Pok98–100 | «Burro» (3) | Lucha | Las cumbres | Tumbado todo el día; no para quieto y cocea; enorme burro luchador |
+| Pok101–103 | Caprún → Roquén → Terracorn | Tierra | Roque Nublo | Tu lámina |
+| Pok104–106 | Briso → Alisor → Alisior | Eléctrico | Roque Nublo | Tu lámina |
+| Pok109 | «Bailador de isa» | Lucha | Tejeda y Artenara | Da vueltas, se marea y marea al rival |
+| Pok110 | «Saltador de garrote» | Lucha | Tejeda y Artenara | Salta riscos con un palo largo, como en el salto del pastor |
+| Pok111–112 | «Piña luchadora» (2) | Lucha → Lucha/Planta | Tamadaba | Piña de pino canario que rueda; luchador de piña que reparte patadas |
+| Pok113–114 | «Lisa de la charca» (2) | Agua | Maspalomas | Lisa gris y fea del oasis; gran pez precioso con velos de colores |
+| Pok44 | Magecora | Infernal/Mental | Dentro del Teide (leyenda) | Tu lámina |
+| Pok47 | «Leyenda del agua» | Agua/Oscuridad | Cueva del Viento (leyenda) | Gran criatura blanca y ciega de los tubos de lava |
+| Pok115–117 | «Mariposa de laurisilva» (3) | Bicho → Bicho/Aire | Anaga | Oruga; capullo colgado; gran mariposa blanca y verde |
+| Pok118–119 | «Gato del monte» (2) | Oscuridad | Anaga | Gatito negro asilvestrado; gran gato de ojos amarillos |
+| Pok120–121 | «Hurón» (2) | Veneno | Anaga | Hurón de caza que suelta mal olor; grande y de cola esponjada |
+| Pok122–123 | «Farol» (2) | Acero → Acero/Espectral | La Laguna | Farol de hierro con una llamita; farol grande que alumbra a las ánimas |
+
+**Los ratios** (comprobados el 2026-12-10 con el plan y con los datos del juego): siguen
+cuadrando. Todos los tipos quedan a medio punto de su objetivo menos **Eléctrico**: con la sexta
+inicial y la línea que se transforma pasa de 11 a 13 en la lista (16 con las iniciales: el 7,7 %
+del total, frente al 5,9 % previsto). Aire, +1. Sin segundo tipo, el 67 % (objetivo, 60 %). Lo de
+Eléctrico se corrige a medias con Galvallo (sección 1).
+
 
 - Mirar si el plan de Meshy trae 3.000 o 4.000 créditos al mes y si se acumulan.
 - Repasar `PLAN-CRIATURAS.md`: aspectos, segundos tipos y zonas de las islas que faltan.
