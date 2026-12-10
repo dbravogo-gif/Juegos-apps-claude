@@ -30,6 +30,11 @@ Del autor, 2026-11-10. Es la «lista de reglas» a la que nos referimos al dise�
   - 42 de 2 formas;
   - 20 sin evolución;
   - 12 legendarias.
+- **Fuera de la lista, dos líneas más (209 en total):** la sexta inicial, el ornitorrinco
+  (Eléctrico → Eléctrico → Eléctrico/Oscuridad, 2026-12-08, `PLAN-SEXTA-INICIAL.md`), y la línea que
+  se transforma (Aire → Eléctrico/Aire ×2, 2026-11-30). `PLAN-CRIATURAS.md` aún no las cuenta.
+  Con ellas, Eléctrico pasa de 11 a 13 en la lista (16 con las iniciales) y Aire de 12 a 13; los
+  demás tipos no cambian (comprobado el 2026-12-10).
 - Las 188 de la lista siguen el reparto por tipos de abajo, con las legendarias incluidas. Las
   líneas 21 a 24 del PDF del autor (Torchic, Turtwig, Piplup y Aron) se quitaron: su sitio lo
   ocupan las iniciales (autor, 2026-11-10).
