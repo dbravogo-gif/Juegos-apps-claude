@@ -406,7 +406,7 @@ export class Personaje implements Subsistema {
     this.cana = this.crearCana();
     const puntos = new BufferGeometry();
     puntos.setAttribute('position', new BufferAttribute(new Float32Array(6), 3));
-    const hilo = new LineBasicNodeMaterial({ color: 0x2b2b2b });
+    const hilo = new LineBasicNodeMaterial({ color: 0xf6f2e8 });
     this.geometrias.push(puntos);
     this.materiales.push(hilo);
     this.sedal = new Line(puntos, hilo);
@@ -486,8 +486,9 @@ export class Personaje implements Subsistema {
     const g = new Group();
     const mano = new Vector3(0.22, 0.75, 0.15);
     const largo = mano.distanceTo(this.puntaCana);
-    const vara = new CylinderGeometry(0.014, 0.03, largo, 6).translate(0, largo / 2, 0);
-    const madera = new MeshBasicNodeMaterial({ color: 0x7a5232 });
+    // Gruesa y clara, de caña seca: fina y marrón oscura no se veía (probador, 2026-12-10).
+    const vara = new CylinderGeometry(0.028, 0.055, largo, 8).translate(0, largo / 2, 0);
+    const madera = new MeshBasicNodeMaterial({ color: 0xd9b46a });
     this.geometrias.push(vara);
     this.materiales.push(madera);
     const m = new Mesh(vara, madera);

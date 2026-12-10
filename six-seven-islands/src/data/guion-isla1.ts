@@ -111,6 +111,7 @@ export const GUION_ISLA1: Guion = {
           { quien: 'Señor de los motes', texto: '¡Pasa, pasa! Yo me dedico a ponerles nombre a las criaturas. Un buen mote las hace más tuyas.' },
         ],
         pregunta: { quien: 'Señor de los motes', texto: '¿Le cambias el nombre a alguna?' },
+        siPorDefecto: true,
         efecto: { servicio: 'motes' },
       },
     },

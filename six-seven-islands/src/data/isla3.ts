@@ -65,6 +65,7 @@ export const ISLA_3: DefIsla = {
         { id: 'guia-vegueta', x: 18, y: 21, mira: 'e', frase: 'Esta es la catedral de Santa Ana. Tardaron casi cuatrocientos años en terminarla.' },
         { id: 'vecina-palmas', x: 14, y: 13, mira: 's', frase: 'En el gimnasio de Triana hay chispazos todo el día. Dicen que el líder ni aparece.' },
         { id: 'nino-palmas', x: 21, y: 8, mira: 'n', frase: '¡Mira las barcas! Dicen que el barco grande de Agaete va hasta Tenerife.' },
+        { id: 'vecino-recordador', x: 11, y: 27, mira: 'o', frase: 'En la casa de al lado vive el recordador: les hace recordar a las criaturas los ataques que olvidaron. Cobra, eso sí.' },
       ],
       objetos: [{ id: 'pocion-canteras', x: 8, y: 12, objeto: 'pocion' }],
       altura: 0,

@@ -14,6 +14,7 @@ export const GUION_ISLA3: Guion = {
           { quien: 'Recordador', texto: `Yo sé hacérselos recordar. Cada uno, ${PRECIO_RECORDAR} de dinero, y solo si lo aprende.` },
         ],
         pregunta: { quien: 'Recordador', texto: '¿Quieres que alguna recuerde un ataque?' },
+        siPorDefecto: true,
         efecto: { servicio: 'recordar' },
       },
     },
