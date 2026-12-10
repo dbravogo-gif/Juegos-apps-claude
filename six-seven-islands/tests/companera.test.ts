@@ -4,6 +4,9 @@ import { describe, expect, it } from 'vitest';
 import { GUION_ISLA1 } from '../src/data/guion-isla1';
 import { escalaAparicion, poseGesto } from '../src/sistemas/companera/gestos';
 import { Rastro } from '../src/sistemas/companera/rastro';
+import { ladoPisable, sitioCompanera } from '../src/core/companera';
+import { construirMundo, transitable } from '../src/core/mundo';
+import { ISLAS } from '../src/data/islas';
 
 describe('rastro de la compañera', () => {
   it('en línea recta, va justo una casilla detrás', () => {
@@ -77,5 +80,38 @@ describe('gestos de la compañera', () => {
     const consejos = GUION_ISLA1.anciano!.filter((v) => v.dialogo.efecto?.condicion === 'anciano');
     expect(consejos.length).toBeGreaterThanOrEqual(5);
     for (const v of consejos) expect(v.dialogo.lineas.at(-1)!.gesto).toBe('carino');
+  });
+});
+
+// Al aparecer (barco, cargar, una puerta) iba detrás o al lado sin mirar si era agua: pescando junto
+// al mar se quedaba en él (autor, 2026-12-10). Ahora, el primer sitio que se pisa.
+describe('dónde aparece la compañera', () => {
+  const m = construirMundo(ISLAS[1].def);
+  const capital = m.zonas.get('capital')!;
+  // La orilla de Arrecife: en (25,16) se pisa; al este, (26,16), es mar.
+  const x = capital.origen.x + 25;
+  const y = capital.origen.y + 16;
+
+  it('la orilla de la prueba es la que dice', () => {
+    expect(transitable(m, x, y)).toBe(true);
+    expect(transitable(m, x + 1, y)).toBe(false);
+  });
+
+  it('mirando a la cámara junto al mar, al lado de tierra; mirando al mar, detrás', () => {
+    const [dx] = sitioCompanera(m, x, y, 's');
+    expect(dx).toBeLessThan(0);
+    expect(sitioCompanera(m, x, y, 'e')).toEqual([-1, 0]);
+  });
+
+  it('mire adonde mire, nunca cae al agua si hay tierra alrededor', () => {
+    for (const mira of ['n', 's', 'e', 'o'] as const) {
+      const [dx, dy] = sitioCompanera(m, x, y, mira);
+      expect(transitable(m, x + Math.round(dx), y + Math.round(dy)), mira).toBe(true);
+    }
+  });
+
+  it('en los gestos se pone al lado que se pisa', () => {
+    expect(ladoPisable(m, x, y, 1)).toBe(-1);
+    expect(ladoPisable(m, x, y, -1)).toBe(-1);
   });
 });
