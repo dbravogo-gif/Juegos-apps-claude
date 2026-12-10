@@ -195,12 +195,12 @@ function probarIsla(c: Isla): void {
     });
 
     if (c.extra) {
-      it('zona extra: entre la larga y la capital, con hierba, un entrenador opcional y un objeto escondido', () => {
+      it('zona extra: entre la larga y la capital, con hierba, un entrenador y un objeto escondido', () => {
         const z = m.zonas.get(c.extra!)!;
         expect(z.hierbaObligatoria).toBe(false);
         expect(z.mapa.join('')).toContain('"');
+        // Era opcional; desde el 2026-12-10 (unos 40 % de obligatorios por isla), obligatorio.
         expect(z.personajes.filter((p) => p.entrenador)).toHaveLength(1);
-        expect(z.personajes.every((p) => !p.entrenador?.obligatorio)).toBe(true);
         expect(z.objetos?.map((o) => o.objeto)).toEqual(['pocion']);
         // Alarga el recorrido: de la entrada a la salida hay que dar la vuelta.
         const [entrada, salida] = entradaYSalida(c.extra!);
@@ -382,8 +382,11 @@ function probarIsla(c: Isla): void {
       z.personajes.filter((p) => p.entrenador?.obligatorio).map((p) => ({ zona: z.id, p })),
     );
 
-    it('hay entrenadores obligatorios en la zona de combates y a la salida de la zona larga', () => {
-      expect(obligatorios.map((o) => o.zona)).toEqual(['combates', c.dura]);
+    it('hay entrenadores obligatorios en la zona de combates y en la larga', () => {
+      // Desde el 2026-12-10, unos 40 % por isla (tests/obligatorios.test.ts).
+      const zonas = obligatorios.map((o) => o.zona);
+      expect(zonas).toContain('combates');
+      expect(zonas).toContain(c.dura);
     });
 
     for (const { zona, p } of obligatorios) {

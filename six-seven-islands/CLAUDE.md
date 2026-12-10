@@ -41,7 +41,8 @@ y el porqué.
 - **2026-12-10 · Unos 40 % de entrenadores obligatorios en cada isla, sin contar los gimnasios**
   (autor: «debe haber entrenadores obligatorios en todo el juego»). Obligatorio quiere decir que el
   mapa no deja esquivarlo de camino a lo importante, y evitable, que sí se rodea
-  (`tests/evitables.test.ts`).
+  (`tests/evitables.test.ts`). Cómo (autor, mismo día): estrechando algunos caminos, sin mapas
+  claustrofóbicos, y con entrenadores que ven más lejos (hasta 7 u 8 casillas) en los pasos anchos.
 - **2026-11-22 · Cada gimnasio, una mecánica que no se parezca a ninguna anterior** (autor: los de
   Roca y Aire se parecían). Antes de construir uno, se le proponen opciones y elige. Hechas:
   palanca y compuertas (Roca), corrientes y aspas (Aire), laberinto a oscuras con relámpagos

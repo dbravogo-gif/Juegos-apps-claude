@@ -153,8 +153,8 @@ export const ISLA_3: DefIsla = {
       origen: { x: 72, y: 61 },
       hierbaObligatoria: true,
       personajes: [
-        { id: 'cabrero-guayadeque', x: 16, y: 5, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'Mis cabras suben por estas paredes como si nada. ¿Y tú, subes o luchas?' },
-        { id: 'excursionista-guayadeque', x: 12, y: 15, mira: 'e', entrenador: { vision: 3, obligatorio: false }, frase: 'He bajado a comer a la cueva del restaurante. ¡Y ahora toca bajar la comida luchando!' },
+        { id: 'cabrero-guayadeque', x: 20, y: 5, mira: 's', entrenador: { vision: 4, obligatorio: true }, frase: 'Mis cabras suben por estas paredes como si nada. ¿Y tú, subes o luchas?' },
+        { id: 'excursionista-guayadeque', x: 9, y: 15, mira: 'n', entrenador: { vision: 6, obligatorio: true }, frase: 'He bajado a comer a la cueva del restaurante. ¡Y ahora toca bajar la comida luchando!' },
         { id: 'vecina-guayadeque', x: 7, y: 10, mira: 's', frase: 'Aquí vivimos dentro de la roca: fresquito en verano y calentito en invierno.' },
       ],
       objetos: [{ id: 'pocion-barranco', x: 9, y: 19, objeto: 'pocion' }],
@@ -222,7 +222,7 @@ export const ISLA_3: DefIsla = {
       hierbaObligatoria: true,
       flora: 'humeda',
       personajes: [
-        { id: 'montanera-cumbres', x: 22, y: 9, mira: 'o', entrenador: { vision: 2, obligatorio: false }, frase: 'Desde aquí arriba se ven las nubes por debajo. ¡Y a ti, por encima de mis criaturas no!' },
+        { id: 'montanera-cumbres', x: 22, y: 10, mira: 'o', entrenador: { vision: 2, obligatorio: true }, frase: 'Desde aquí arriba se ven las nubes por debajo. ¡Y a ti, por encima de mis criaturas no!' },
         { id: 'corredor-cumbres', x: 9, y: 4, mira: 'o', entrenador: { vision: 2, obligatorio: true }, frase: 'Subo corriendo hasta el Roque todos los días. ¿Me echas una carrera? Mejor un combate.' },
         { id: 'vecino-cumbres', x: 18, y: 15, mira: 's', frase: 'En enero, todos estos almendros se ponen blancos y rosas. Parece que ha nevado.' },
         { id: 'soldado-cumbres-1', x: 1, y: 9, mira: 'e', uniforme: 'perseguidor', sin: 'amigo2-conocido', frase: 'Órdenes del comandante: la carretera de Tejeda está cerrada. Él está arriba, en el Roque.' },
@@ -400,8 +400,8 @@ export const ISLA_3: DefIsla = {
         '24,11': 'Mirador del Bentayga. Enfrente, un roque enorme sale del barranco como una torre.\nDicen que los antiguos guardaban allí su grano y sus secretos.',
       },
       personajes: [
-        { id: 'paseante-tejeda', x: 22, y: 8, mira: 's', entrenador: { vision: 1, obligatorio: false }, frase: 'Vengo a por dulces de almendra todos los domingos. ¡Y a por un combate!' },
-        { id: 'pastor-tejeda', x: 5, y: 8, mira: 'e', entrenador: { vision: 2, obligatorio: false }, frase: 'El camino del pinar sale de aquí, hacia el norte. Antes, a ver qué tal te defiendes.' },
+        { id: 'paseante-tejeda', x: 26, y: 8, mira: 's', entrenador: { vision: 2, obligatorio: true }, frase: 'Vengo a por dulces de almendra todos los domingos. ¡Y a por un combate!' },
+        { id: 'pastor-tejeda', x: 6, y: 5, mira: 'e', entrenador: { vision: 3, obligatorio: true }, frase: 'El camino del pinar sale de aquí, hacia el norte. Antes, a ver qué tal te defiendes.' },
         { id: 'guia-tejeda', x: 23, y: 11, mira: 'e', frase: 'Ese roque de enfrente es el Bentayga. Los antiguos subían ahí a pedir lluvia.' },
         { id: 'vecina-tejeda', x: 15, y: 16, mira: 's', frase: 'Prueba los bienmesabes: almendra, huevo y azúcar. Aquí se hacen como en ningún sitio.' },
       ],
@@ -580,7 +580,7 @@ export const ISLA_3: DefIsla = {
       hierbaObligatoria: true,
       flora: 'humeda',
       personajes: [
-        { id: 'excursionista-bandama', x: 3, y: 6, mira: 'e', entrenador: { vision: 1, obligatorio: false }, frase: 'Desde el borde de la caldera se ve el mar y las cumbres a la vez. ¡Y a ti!' },
+        { id: 'excursionista-bandama', x: 1, y: 6, mira: 's', entrenador: { vision: 4, obligatorio: true }, frase: 'Desde el borde de la caldera se ve el mar y las cumbres a la vez. ¡Y a ti!' },
         { id: 'agricultor-bandama', x: 14, y: 12, mira: 'n', frase: 'En el fondo de la caldera se cultivan viñas desde hace siglos. Aquí no llega el viento.' },
       ],
       objetos: [{ id: 'superpocion-caldera', x: 16, y: 8, objeto: 'superpocion' }],
