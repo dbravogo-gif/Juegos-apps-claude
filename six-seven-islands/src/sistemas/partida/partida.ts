@@ -12,7 +12,7 @@
 import { marcarBrillo } from '../../core/brillo';
 import { PASOS_POR_CASILLA, avanzar, cambiarDePiso, crearExploracion, cumplir, entrar, interactuar, salir, type EstadoExplorar, type EventoExplorar } from '../../core/explorar';
 import { abrirDialogo, elegirDialogo, lineaActual, objetivoActual, pasoDialogo, pulsar, type Dialogo, type Efecto, type EstadoDialogo, type Tecla } from '../../core/guion';
-import { TODAS_LAS_CONDICIONES, caminoHastaTi, clave, construirInterior, construirMundo, deClave, enIsla, entrenadorQueVe, transitable, type Condicion, type Direccion, type Mundo } from '../../core/mundo';
+import { TODAS_LAS_CONDICIONES, caminoHastaTi, clave, construirInterior, construirMundo, deClave, enIsla, entrenadorQueVe, quienRetaAlCargar, transitable, type Condicion, type Direccion, type Mundo } from '../../core/mundo';
 import { PERSONA_JUGADOR, PERSONAS } from '../../arte/personas';
 import { ISLAS, LANZAROTE, type DatosIsla } from '../../data/islas';
 import { NOMBRE_OBJETO } from '../../data/textos-isla1';
@@ -141,10 +141,7 @@ export class Partida implements Subsistema {
   private hablaLuego: string | null = null;
   /** Un entrenador acaba de ver al jugador: cuando pase la exclamación, habla. */
   private alerta: { zona: string; personaje: string; pasos: number; acercado?: true } | null = null;
-  /**
-   * Si ya se ha mirado, al cargar, si te ve alguien con escena (no un entrenador). Al bajar del barco
-   * no se da ningún paso, y Chano, en el muelle de Las Palmas, se podía perder (2026-11-26).
-   */
+  /** Si ya se ha mirado, al cargar, si te ve alguien (core/mundo.ts, `quienRetaAlCargar`). */
   private vistaAlCargar = false;
   private pasosSinGuardar = 0;
   /** Z o Esc pulsado mientras se anda (o con una flecha apretada): el menú se abre al acabar el paso. */
@@ -518,9 +515,8 @@ export class Partida implements Subsistema {
     if (++this.pasosSinGuardar >= PASOS_GUARDADO) this.guardar();
     if (!this.vistaAlCargar && this.estado.paso === 0) {
       this.vistaAlCargar = true;
-      const quien = entrenadorQueVe(this.activo(), this.estado.x, this.estado.y, this.vencidos, this.estado.condiciones);
-      const conEscena = quien && this.activo().zonas.get(quien.zona)?.personajes.find((p) => p.id === quien.personaje)?.escena;
-      if (quien && conEscena) {
+      const quien = quienRetaAlCargar(this.activo(), this.estado.x, this.estado.y, this.vencidos, this.estado.condiciones, this.equipo.some((c) => c.vida > 0));
+      if (quien) {
         this.alerta = { ...quien, pasos: PASOS_ALERTA };
         this.ctx.eventos.emit('entrenador:visto', { id: quien.personaje });
       }

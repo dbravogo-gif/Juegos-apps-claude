@@ -635,6 +635,19 @@ export function entrenadorQueVe(m: Mundo, x: number, y: number, vencidos: readon
 }
 
 /**
+ * Quién te reta al cargar la partida, cuando aún no has dado ningún paso: las escenas siempre (Chano,
+ * en el muelle de Las Palmas, se perdía al bajar del barco; 2026-11-26) y los entrenadores si tienes
+ * alguna criatura en pie. Antes solo las escenas: al cerrar la pestaña en un combate, se volvía a la
+ * misma casilla y el entrenador ya no te veía (autor, 2026-12-10).
+ */
+export function quienRetaAlCargar(m: Mundo, x: number, y: number, vencidos: readonly string[], condiciones: readonly string[] | undefined, conCriaturasEnPie: boolean): { zona: string; personaje: string } | null {
+  const quien = entrenadorQueVe(m, x, y, vencidos, condiciones);
+  if (!quien) return null;
+  const p = m.zonas.get(quien.zona)?.personajes.find((q) => q.id === quien.personaje);
+  return p?.escena || conCriaturasEnPie ? quien : null;
+}
+
+/**
  * Las casillas por las que anda hacia ti el entrenador que te ve en x, y, hasta quedarse a tu lado,
  * en orden (vacía si ya está al lado o no te ve). Su vista solo cruza casillas pisables, así que el
  * camino también lo es. Antes te retaba desde lejos, fuera de cuadro (probador, 2026-12-10).
