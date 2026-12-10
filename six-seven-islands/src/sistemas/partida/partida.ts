@@ -10,9 +10,9 @@
 // ?semilla=N fija el azar de una partida nueva (sin ella, cada partida nueva es distinta).
 
 import { marcarBrillo } from '../../core/brillo';
-import { avanzar, cambiarDePiso, crearExploracion, cumplir, entrar, interactuar, salir, type EstadoExplorar, type EventoExplorar } from '../../core/explorar';
+import { PASOS_POR_CASILLA, avanzar, cambiarDePiso, crearExploracion, cumplir, entrar, interactuar, salir, type EstadoExplorar, type EventoExplorar } from '../../core/explorar';
 import { abrirDialogo, elegirDialogo, lineaActual, objetivoActual, pasoDialogo, pulsar, type Dialogo, type Efecto, type EstadoDialogo, type Tecla } from '../../core/guion';
-import { TODAS_LAS_CONDICIONES, clave, construirInterior, construirMundo, deClave, enIsla, entrenadorQueVe, transitable, type Condicion, type Direccion, type Mundo } from '../../core/mundo';
+import { TODAS_LAS_CONDICIONES, caminoHastaTi, clave, construirInterior, construirMundo, deClave, enIsla, entrenadorQueVe, transitable, type Condicion, type Direccion, type Mundo } from '../../core/mundo';
 import { PERSONA_JUGADOR, PERSONAS } from '../../arte/personas';
 import { ISLAS, LANZAROTE, type DatosIsla } from '../../data/islas';
 import { NOMBRE_OBJETO } from '../../data/textos-isla1';
@@ -140,7 +140,7 @@ export class Partida implements Subsistema {
   /** Quien habla al acabar lo que dice el vencido (`luego` de su entrenador). */
   private hablaLuego: string | null = null;
   /** Un entrenador acaba de ver al jugador: cuando pase la exclamación, habla. */
-  private alerta: { zona: string; personaje: string; pasos: number } | null = null;
+  private alerta: { zona: string; personaje: string; pasos: number; acercado?: true } | null = null;
   /**
    * Si ya se ha mirado, al cargar, si te ve alguien con escena (no un entrenador). Al bajar del barco
    * no se da ningún paso, y Chano, en el muelle de Las Palmas, se podía perder (2026-11-26).
@@ -531,6 +531,14 @@ export class Partida implements Subsistema {
       if (--this.alerta.pasos > 0) return;
       const a = this.alerta;
       this.alerta = null;
+      // Tras la exclamación, se acerca andando hasta tu lado, y entonces habla.
+      const p = a.acercado ? undefined : this.activo().zonas.get(a.zona)?.personajes.find((q) => q.id === a.personaje);
+      const camino = p ? caminoHastaTi(this.activo(), a.zona, p, this.estado.x, this.estado.y, this.estado.condiciones) : [];
+      if (camino.length) {
+        this.alerta = { ...a, pasos: camino.length * PASOS_POR_CASILLA, acercado: true };
+        this.ctx.eventos.emit('entrenador:acercarse', { id: a.personaje, camino });
+        return;
+      }
       return this.atender({ tipo: 'hablar', zona: a.zona, personaje: a.personaje });
     }
     // Z o Esc: el menú de pausa. Si se está andando, se abre al acabar el paso, antes del siguiente

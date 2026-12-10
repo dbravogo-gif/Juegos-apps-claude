@@ -214,6 +214,10 @@ export class Personaje implements Subsistema {
   /** Los vencidos ya aplicados a la malla de visiones (los vencidos no ven: sus casillas se ocultan). */
   private firmaVencidos: string | null = null;
   private tExclamacion = -1;
+  /** Los entrenadores que andan hacia ti o vuelven a su sitio: los puntos, por dónde van y cómo acaban mirando. */
+  private caminatas = new Map<string, { puntos: Vector3[]; t: number; giroFinal?: number }>();
+  /** El camino de ida de cada entrenador que se te acercó, para deshacerlo tras el combate. */
+  private idas = new Map<string, Vector3[]>();
   /** El corcho de la caña (core/pesca.ts): flota delante del jugador mientras pesca; al picar, se hunde. */
   private corcho!: Group;
   private tCorcho = -1;
@@ -362,6 +366,39 @@ export class Personaje implements Subsistema {
         if (!q) return;
         this.exclamacion.position.copy(q.figura.raiz.position).add(new Vector3(0, ALTO + 0.5, 0));
         this.tExclamacion = 0;
+      }),
+      // Tras la exclamación, anda hasta tu lado (a tu paso: lo que espera «partida»).
+      ctx.eventos.on('entrenador:acercarse', ({ id, camino }) => {
+        const q = this.porId.get(id);
+        if (!q || q.tumbado) return;
+        const m = this.partida.activo();
+        const puntos = [q.figura.raiz.position.clone(), ...camino.map((k) => {
+          const [x, y] = deClave(k);
+          return new Vector3(x, pies(m.casillas.get(k)), y);
+        })];
+        this.idas.set(id, puntos);
+        this.caminatas.set(id, { puntos, t: 0 });
+      }),
+      // Vencido, al acabar lo que dice después vuelve a su sitio. Si pierdes, apareces en el refugio y
+      // él ya está en el suyo.
+      ctx.eventos.on('dialogo:cerrar', () => {
+        for (const [id, puntos] of this.idas) {
+          if (!this.partida.vencidos.includes(id) || this.caminatas.has(id)) continue;
+          this.idas.delete(id);
+          this.caminatas.set(id, { puntos: [...puntos].reverse(), t: 0, giroFinal: this.porId.get(id)?.giro });
+        }
+      }),
+      ctx.eventos.on('combate:fin', ({ resultado }) => {
+        if (resultado === 'victoria') return;
+        for (const [id, puntos] of this.idas) {
+          const q = this.porId.get(id);
+          if (!q) continue;
+          q.figura.raiz.position.copy(puntos[0]!);
+          q.figura.raiz.rotation.y = q.giro;
+          this.animar(q.figura, q.figura.parado);
+          this.caminatas.delete(id);
+        }
+        this.idas.clear();
       }),
     );
     // La pesca: el corcho cae en la casilla de agua de delante; al picar, «!» sobre el jugador.
@@ -761,10 +798,37 @@ export class Personaje implements Subsistema {
       pos.setXYZ(1, this.corcho.position.x, this.corcho.position.y + 0.3, this.corcho.position.z);
       pos.needsUpdate = true;
     }
+    this.andarCaminatas(dt);
     for (const f of this.figuras) {
       f.mezclador.update(dt);
       // Respirar: un 1,2 % de alto, sin tocar los pies (la base está en el origen).
       if (f.respira) f.respira.malla.scale.y = f.respira.escala * (1 + 0.012 * Math.sin(this.reloj * 2.2 + f.respira.fase));
+    }
+  }
+
+  /** Mueve a los entrenadores que van hacia ti o vuelven, casilla a casilla, a tu velocidad. */
+  private andarCaminatas(dt: number): void {
+    for (const [id, c] of this.caminatas) {
+      const q = this.porId.get(id);
+      if (!q) {
+        this.caminatas.delete(id);
+        continue;
+      }
+      const tramos = c.puntos.length - 1;
+      c.t = Math.min(tramos, c.t + dt * VELOCIDAD);
+      const i = Math.min(tramos - 1, Math.floor(c.t));
+      const a = c.puntos[i]!;
+      const b = c.puntos[i + 1]!;
+      q.figura.raiz.position.lerpVectors(a, b, c.t - i);
+      q.figura.raiz.rotation.y = Math.atan2(b.x - a.x, b.z - a.z);
+      // Los que no traen andar (bañista, pastor, surfista) dan saltitos: si no, se deslizaban.
+      if (q.figura.andar) this.animar(q.figura, q.figura.andar);
+      else q.figura.raiz.position.y += 0.08 * Math.abs(Math.sin((c.t - i) * Math.PI));
+      if (c.t >= tramos) {
+        if (c.giroFinal !== undefined) q.figura.raiz.rotation.y = c.giroFinal;
+        this.animar(q.figura, q.figura.parado);
+        this.caminatas.delete(id);
+      }
     }
   }
 

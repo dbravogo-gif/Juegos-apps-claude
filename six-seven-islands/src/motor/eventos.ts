@@ -26,6 +26,8 @@ export interface MapaEventos {
   'inicial:elegida': { tipo: string };
   /** Un entrenador ha visto al jugador: sale la exclamación y luego habla (F16). */
   'entrenador:visto': { id: string };
+  /** Tras la exclamación, el entrenador anda hasta tu lado por estas casillas (claves), y luego habla. */
+  'entrenador:acercarse': { id: string; camino: number[] };
   /** La pesca (core/pesca.ts): se echa la caña, pica algo y se acaba (con o sin presa). */
   'pesca:lanzar': Record<string, never>;
   'pesca:pica': Record<string, never>;

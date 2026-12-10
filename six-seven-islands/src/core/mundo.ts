@@ -634,6 +634,17 @@ export function entrenadorQueVe(m: Mundo, x: number, y: number, vencidos: readon
   return null;
 }
 
+/**
+ * Las casillas por las que anda hacia ti el entrenador que te ve en x, y, hasta quedarse a tu lado,
+ * en orden (vacía si ya está al lado o no te ve). Su vista solo cruza casillas pisables, así que el
+ * camino también lo es. Antes te retaba desde lejos, fuera de cuadro (probador, 2026-12-10).
+ */
+export function caminoHastaTi(m: Mundo, zona: string, p: Personaje, x: number, y: number, condiciones?: ReadonlySet<string> | readonly string[]): number[] {
+  const vistas = vision(m, zona, p, condiciones);
+  const i = vistas.indexOf(clave(x, y));
+  return i > 0 ? vistas.slice(0, i) : [];
+}
+
 /** Casillas pisables de la zona `a` que tocan una casilla pisable de la zona `b`. */
 export function conexiones(m: Mundo, a: string, b: string): number[] {
   const res: number[] = [];

@@ -173,6 +173,7 @@ export class Sistema implements Subsistema {
 | `dialogo:cerrar` | `{ guionId, eleccion? }` | `partida` |
 | `guardado:hecho` | `{}` | `partida` |
 | `entrenador:visto` | `{ id }` | `partida` |
+| `entrenador:acercarse` | `{ id, camino }`: las casillas por las que anda hasta tu lado | `partida` |
 | `menu:abrir` | `{}` | `partida` |
 | `jugador:viaja` | `{ isla }` | `partida` (justo antes de recargar en la otra isla) |
 | `tienda:abrir` | `{ discos? }` (el mostrador de discos del Meridiano) | `partida` |
