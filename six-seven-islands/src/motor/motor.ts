@@ -19,6 +19,11 @@ export interface Tiempo {
   pasos: number;
   /** Fracción del siguiente paso fijo ya transcurrida, de 0 a 1: para interpolar. */
   alfa: number;
+  /**
+   * Velocidad del juego, la opción del jugador (×1, ×1,5 o ×2; autor, 2026-12-10): multiplica el tiempo
+   * de juego. El sonido no va con él. `dt` ya viene multiplicado; el tiempo real es `dt / escala`.
+   */
+  escala: number;
 }
 
 export interface Ctx {
@@ -89,7 +94,7 @@ export class Motor {
       camara,
       config: { calidad: CALIDADES[nivel] },
       eventos: new Eventos(),
-      tiempo: { fotograma: 0, pasos: 0, alfa: 0 },
+      tiempo: { fotograma: 0, pasos: 0, alfa: 0, escala: 1 },
       rng: crearRng(semilla),
       get<T extends Subsistema>(id: string): T {
         const s = porId.get(id);
@@ -112,7 +117,8 @@ export class Motor {
 
   /** Avanza un fotograma: los pasos fijos que tocan y después actualizar(). */
   fotograma(dtSegundos: number): void {
-    const dt = Math.max(0, Math.min(dtSegundos, PASO_FIJO * PASOS_MAX_POR_FOTOGRAMA));
+    // El tope va sobre el tiempo real; la velocidad del juego lo multiplica después.
+    const dt = Math.max(0, Math.min(dtSegundos, PASO_FIJO * PASOS_MAX_POR_FOTOGRAMA)) * this.ctx.tiempo.escala;
     this.acumulado += dt;
     // Margen para que 1/60 s exacto cuente como un paso pese al redondeo binario.
     while (this.acumulado >= PASO_FIJO - 1e-9) {

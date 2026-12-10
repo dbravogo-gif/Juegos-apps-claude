@@ -21,6 +21,7 @@ import { calcularEstadisticas, vidaMaxima } from '../../core/estadisticas';
 import { exportarCodigo, importarCodigo } from '../../core/guardado';
 import { PRECIO_RECORDAR, discoParaSiempre, enVenta, enVentaEspecial, seGastaAlEnsenar } from '../../core/economia';
 import { ESTADISTICAS, type Criatura, type Estadistica } from '../../core/modelo';
+import { guardarVelocidad, leerVelocidad, siguienteVelocidad, textoVelocidad } from './velocidad';
 import { aprenderMovimiento, evolucionesPosibles, expParaNivel, movimientosDelNivel, recordables, repartirMovimientos } from '../../core/progreso';
 import { describirMovimiento } from '../../core/describir';
 import { svgMochila } from '../../arte/mochila';
@@ -309,6 +310,7 @@ export class Menu implements Subsistema {
 
   init(ctx: Ctx): void {
     this.ctx = ctx;
+    ctx.tiempo.escala = leerVelocidad();
     this.entrada = ctx.get<Entrada>('entrada');
     this.partida = ctx.get<Partida>('partida');
     const raiz = document.createElement('div');
@@ -480,7 +482,7 @@ export class Menu implements Subsistema {
           },
           { texto: 'Medallero', detalle: `${ganadas} de ${MEDALLAS.length} pintaderas. Se gana una en el gimnasio de cada isla.`, activa: true, elegir: () => this.abrir('medallero') },
           { texto: 'Mapa', detalle: `${this.partida.datos.nombre}, con tu posición.`, activa: true, elegir: () => this.abrir('mapa') },
-          { texto: 'Opciones', detalle: 'Sonido, exportar o importar la partida y empezar otra.', activa: true, elegir: () => this.abrir('opciones') },
+          { texto: 'Opciones', detalle: 'Sonido, velocidad, exportar o importar la partida y empezar otra.', activa: true, elegir: () => this.abrir('opciones') },
           ...(this.partida.desarrollador
             ? [{ texto: 'Desarrollador', detalle: 'Viajar a una zona, añadir criaturas, almendrados para subir de nivel…', activa: true, elegir: () => this.abrir('desarrollador') }]
             : []),
@@ -632,6 +634,20 @@ export class Menu implements Subsistema {
             activa: true,
             elegir: () => {
               this.ctx.eventos.emit('sonido:alternar', {});
+              const e = this.eleccion;
+              this.abrir('opciones');
+              this.eleccion = e;
+              this.pintar();
+            },
+          },
+          {
+            texto: `Velocidad: ${textoVelocidad(this.ctx.tiempo.escala)}`,
+            detalle: 'A para cambiarla: ×1, ×1,5 o ×2. Andar, animaciones y combates; la música no cambia. Se recuerda en este navegador.',
+            activa: true,
+            elegir: () => {
+              const v = siguienteVelocidad(this.ctx.tiempo.escala);
+              this.ctx.tiempo.escala = v;
+              guardarVelocidad(v);
               const e = this.eleccion;
               this.abrir('opciones');
               this.eleccion = e;

@@ -152,9 +152,10 @@ export class Depuracion implements Subsistema {
     this.texto = texto;
   }
 
-  actualizar(dt: number): void {
+  actualizar(dt: number, ctx: Ctx): void {
     if (!this.texto) return;
-    this.acumulado += dt;
+    // En tiempo real: con el juego a ×2, `dt` viene doblado.
+    this.acumulado += dt / ctx.tiempo.escala;
     this.fotogramas++;
     // El texto se rehace dos veces por segundo, no en cada fotograma.
     if (this.acumulado < 0.5) return;
