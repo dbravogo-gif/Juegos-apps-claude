@@ -106,20 +106,30 @@ portátiles.
   - la evolución de Lucha, con carteles y escudos;
   - la de Aire, con «Whirlwind» escrito;
   - la de Roca, con rótulos en inglés.
-- **Los cuatro fondos de combate de Tenerife, que aún no existen** (hoy Tenerife usa los de Gran
-  Canaria). Uno por paisaje, como en las otras islas:
-  - **laurisilva:** el monte de Anaga, bosque de laureles con niebla;
-  - **medianías:** La Laguna, La Matanza y Tegueste, huertas y casas de campo;
-  - **costa:** Puerto de la Cruz, Los Gigantes y Los Cristianos;
-  - **Las Cañadas:** la subida al Teide, lava y piedras de colores.
+- **Ya en el juego (2026-12-10):** los cinco de Tenerife (laurisilva, medianías, costa norte, costa
+  sur y Las Cañadas). La Gomera usa de momento los de Tenerife: San Sebastián, la costa sur; Hermigua,
+  las medianías; y Garajonay, la laurisilva, que le va perfecta.
+- **Fondos nuevos, opcionales** (subir con «Fondos Combate <nombre>»). Recomiendo los dos de La Gomera
+  primero: es donde más se nota que se repiten. Adjunta «Fondos Combate Tenerife costa sur» como
+  referencia y añade al final el bloque de estilo:
 
-  Con el llano delante, abajo a la izquierda, y otro más pequeño detrás a la derecha, como Guayadeque.
+  > Hand-drawn game battle background in the same style and layout as the attached image, 16:9, at
+  > least 1920 × 1080. Horizon in the upper third. An empty, flat ground area in the lower-left
+  > foreground and a smaller raised flat platform in the middle-right background. No creatures, no
+  > people, no text, no logos, no flags.
+
+  | Nombre | Prompt (antes del bloque) |
+  | --- | --- |
+  | La Gomera puerto | A small harbour town on a steep ravine: white and ochre houses, a short square medieval stone tower in a park with palm trees, a ferry pier and a dark sand beach. |
+  | La Gomera valle | A deep green valley: banana plantations and stone terraces on steep slopes, a few white houses, two tall rock pillars side by side on one side, the sea at the far end. |
+  | Tenerife ciudad | A Canarian city avenue: big shady laurel trees, colourful old buildings with wooden balconies, a modern white concert hall in the distance, sea and mountains behind. |
+  | Tenerife gimnasio agua | A bright sports hall with sea-water pools separated by stone walkways, large windows onto the ocean, blue and white tiles. |
 
 ## 6. Probar y puntuar de 1 a 5
 
 En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a otra isla»).
 
-**Nuevo (2026-12-10): estatuas, vecinos y fotos.**
+**Nuevo (2026-12-10): estatuas, vecinos, fotos, tamaños y fondos de Tenerife.**
 
 1. **Las seis estatuas de Meshy** en el museo (Nueva partida): de piedra clara, cada una con su placa
    del color de su tipo. Su textura salía marrón oscuro, así que se dibujan como piedra. ¿Te gustan
@@ -130,6 +140,13 @@ En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a ot
 3. **Las fotos de Héctor y Jorge** en su carta al elegir personaje. A Jorge le quité las marcas
    (Michelin, adidas, uhlsport, Dekra, Sachs y «Robert Electric Motor») de la foto y de la ropa del
    3D, que llevaba las mismas: ahora es una sudadera lisa. ¿Se ve bien?
+4. **Las grandes, enormes:** Levarok como rival sale ya unas dos veces más alto que tu Nageel (antes,
+   casi igual). Las rivales grandes crecen más que las tuyas, que están delante y la taparían.
+   ¿Alguna otra que se vea de tamaño raro?
+5. **Los cinco fondos de Tenerife** en sus zonas: laurisilva (Anaga), medianías (La Laguna, La Matanza,
+   Tegueste), costa norte (Santa Cruz, Puerto de la Cruz, Radazul y el gimnasio de Agua), costa sur
+   (Los Gigantes, Los Cristianos, Abades) y Las Cañadas. La Gomera los usa de momento. ¿Pisan bien
+   las criaturas en cada uno?
 
 **Nuevo (2026-12-09, última hora): casas con cosas, barcos y edificios.**
 
