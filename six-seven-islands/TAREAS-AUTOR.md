@@ -32,6 +32,7 @@ Cada cosa, a su enlace de subida, con el nombre que se indica.
 | Estatuas de Planta, Roca y Tierra: **no han llegado** (en GitHub solo están Agua, Eléctrico y Fuego). Al subir, espera a que carguen y pulsa el botón verde «Commit changes» de abajo. Hasta tener las seis, el museo sigue con las de piedra | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Estatua planta»… |
 | Buey de la romería quieto y comiendo (solo llegó caminando; no es imprescindible: quieto puedo sacarlo del primer paso) | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Buey romeria quieto», «Buey romeria comiendo» |
 | Iniciales acercándose y oliendo la mano (la escena de recibir la inicial): la cría, forma 1 de cada una | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Inicial agua oler», «Inicial roca oler»… |
+| Vecinos para las casas (sección 4, filas 6 a 9): GLB con su imagen | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Vecina mayor», «Vecina», «Vecino», «Nino» |
 | Packs de sonido de Kenney (sección 3) | [sonidos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/sonidos) | El .zip tal cual |
 | Fondos de combate (sección 5) | [fondos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/fondos) | «Fondos Combate <paisaje>» |
 | Música de cada gimnasio (sección 3) | [gimnasios](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/src/assets/musica/gimnasios) | Tal cual se descarga; Claude la renombra |
@@ -98,6 +99,13 @@ portátiles.
 | 3 | Iglesia de Betancuria | A simple old white Canarian church, dark volcanic-stone corners, a single square bell tower on the left, a dark wooden door in a carved stone frame. (Bloque de edificios.) | 10.000 | Iglesia betancuria |
 | 4 | Catedral de Santa Ana (Las Palmas) | A grand cathedral facade of grey stone with two tall square bell towers topped by small domes, three arched doors, a large round window in the middle. (Bloque de edificios.) | 20.000 | Catedral santa ana |
 | 5 | Pescadora (la única entrenadora por oficio que falta; opcional, hoy sale el pescador) | A woman in yellow waterproofs and rubber boots. | 5.000 | Pescadora |
+| 6 | Vecina mayor (gente de las casas; la ropa lisa se tiñe de un color por isla) | An elderly woman with grey hair in a bun, a plain light-coloured dress with a cardigan, flat shoes. | 8.000 | Vecina mayor |
+| 7 | Vecina | A woman in her thirties with shoulder-length dark hair, a plain light-coloured blouse, jeans and trainers. | 8.000 | Vecina |
+| 8 | Vecino | A man in his forties with short hair, a plain light-coloured short-sleeved shirt, dark trousers and shoes. | 8.000 | Vecino |
+| 9 | Niño | A boy of about ten with short messy hair, a plain light-coloured T-shirt, shorts and trainers. | 8.000 | Nino |
+
+Los cuatro vecinos (6 a 9), con el bloque de estilo de personas y la imagen de Dani; en Meshy, con
+la animación `Walking`, como el estudiante.
 
 ## 5. Fondos de combate
 

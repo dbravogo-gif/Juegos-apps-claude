@@ -4,6 +4,14 @@ Errores ya pagados y la barrera que evita repetirlos (regla R6). Formato: fecha 
 causa · barrera. Lo más reciente va arriba. Si un error vuelve a pasar, su barrera sube de
 nivel: de nota a regla, y de regla a prueba o hook.
 
+- **2026-12-10 · Entrenadores «evitables» que cortaban el paso** (Six-seven islands; lo vio el
+  probador en Garajonay y la barrera encontró 6 en tres islas).
+  - Causa: `obligatorio: false` era solo un dato. Nadie comprobaba en el mapa que se pudiera
+    rodear lo que ve el entrenador: un silbador al lado, un sendero de una casilla o una puerta de
+    tienda delante bastaban para hacerlo obligatorio.
+  - Barrera: `tests/evitables.test.ts`. Sin pisar lo que ve cada evitable, se sigue llegando a toda
+    la gente y a todas las puertas, en todas las islas.
+
 - **2026-11-19 · Al cambiar de criatura, entraba con la vida ya rebajada** (Six-seven islands; lo
   vio el autor con Oreps).
   - Causa: los mensajes del combate se enseñan después de resolver el turno, y la ficha se pintaba

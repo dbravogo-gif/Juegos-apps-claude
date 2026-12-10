@@ -236,7 +236,8 @@ export const LA_GOMERA: DatosIsla = {
   entrenadores: ENTRENADORES_ISLA5,
   guion: GUION_ISLA5,
   objetivos: [
-    { hasta: 'vencido:silbador-agulo', texto: 'Sube por el valle de Hermigua hasta Agulo, sobre el acantilado' },
+    // Se cierra al llegar a Garajonay: el silbador de Agulo se puede esquivar (probador, 2026-12-09).
+    { hasta: 'zona:garajonay', texto: 'Sube por el valle de Hermigua hasta Agulo, sobre el acantilado' },
     { hasta: 'silbo-garajonay', texto: 'Sigue los silbidos por la niebla de Garajonay hasta el Alto' },
     { hasta: 'isla5-completada', texto: 'El camino al Roque de Agando está cerrado por la niebla: se abrirá pronto' },
   ],

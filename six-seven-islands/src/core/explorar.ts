@@ -141,6 +141,7 @@ function llegar(m: Mundo, e: EstadoExplorar, eventos: EventoExplorar[]): void {
   const cm = m.casillas.get(k)!;
   if (cm.zona !== e.zona) {
     e.zona = cm.zona;
+    cumplir(e, `zona:${cm.zona}`);
     eventos.push({ tipo: 'zona', zona: cm.zona });
   }
   const o = m.objetos.get(k);

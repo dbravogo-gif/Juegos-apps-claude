@@ -139,7 +139,7 @@ export const ISLA_4: DefIsla = {
       },
       personajes: [
         { id: 'guia-laguna', x: 16, y: 7, mira: 's', frase: 'Esta es la catedral de La Laguna. La ciudad entera es patrimonio de la humanidad.' },
-        { id: 'estudiante-laguna', x: 22, y: 10, mira: 'n', entrenador: { vision: 2, obligatorio: false }, frase: 'Estudio criaturas en la universidad. ¡Hoy toca práctica de campo contigo!' },
+        { id: 'estudiante-laguna', x: 22, y: 10, mira: 'e', entrenador: { vision: 2, obligatorio: false }, frase: 'Estudio criaturas en la universidad. ¡Hoy toca práctica de campo contigo!' },
         { id: 'paseante-laguna', x: 9, y: 18, mira: 'o', entrenador: { vision: 2, obligatorio: false }, frase: 'Las calles de aquí son rectas: no hay donde esconderse de un combate.' },
         { id: 'tuno-laguna', x: 19, y: 16, mira: 'o', entrenador: { vision: 1, obligatorio: false }, frase: '¡La tuna de la universidad nunca pierde una ronda! Ni un combate.' },
         { id: 'vecino-laguna', x: 6, y: 16, mira: 's', frase: 'Aquí siempre hace más fresco que en Santa Cruz. Llévate chaqueta, que en La Laguna llueve cuando quiere.' },
@@ -196,7 +196,7 @@ export const ISLA_4: DefIsla = {
         { id: 'excursionista-anaga', x: 12, y: 10, mira: 'o', entrenador: { vision: 2, obligatorio: false }, frase: 'Con esta niebla, el monte parece de otro mundo. Las criaturas de aquí no salen en ningún otro sitio.' },
         { id: 'buscador-anaga', x: 19, y: 9, mira: 'e', entrenador: { vision: 2, obligatorio: false }, frase: 'Busco las criaturas raras de la laurisilva. ¡Tú tienes cara de haber visto alguna!' },
         { id: 'pastor-anaga', x: 22, y: 19, mira: 's', entrenador: { vision: 2, obligatorio: false }, frase: 'Mis cabras conocen cada vereda de Anaga. Mis criaturas, cada truco.' },
-        { id: 'guarda-anaga', x: 29, y: 9, mira: 'o', entrenador: { vision: 1, obligatorio: false }, frase: 'Soy el guarda del monte. A la playa de Benijo solo baja quien sabe respetar la laurisilva.' },
+        { id: 'guarda-anaga', x: 29, y: 9, mira: 'o', entrenador: { vision: 1, obligatorio: true }, frase: 'Soy el guarda del monte. A la playa de Benijo solo baja quien sabe respetar la laurisilva.' },
         { id: 'vecina-chinamada', x: 8, y: 23, mira: 's', frase: 'En Chinamada vivimos dentro de la roca, como los antiguos. Solo se llega andando.' },
         { id: 'banista-benijo', x: 25, y: 4, mira: 'n', frase: 'Esos roques del agua son los de Anaga. Al atardecer se ponen rojos.' },
       ],

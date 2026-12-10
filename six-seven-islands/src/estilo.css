@@ -675,6 +675,10 @@ body {
   display: none;
 }
 
+.menu-juego.en-mapa .menu-detalle {
+  max-width: none;
+}
+
 .menu-juego.en-vitrina .menu-detalle {
   justify-content: flex-start;
 }

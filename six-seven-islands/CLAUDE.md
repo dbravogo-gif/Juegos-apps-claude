@@ -38,6 +38,10 @@ Vitest.
 Las que surjan de errores observados (regla R6) o de decisiones del autor, cada una con la fecha
 y el porqué.
 
+- **2026-12-10 · Unos 40 % de entrenadores obligatorios en cada isla, sin contar los gimnasios**
+  (autor: «debe haber entrenadores obligatorios en todo el juego»). Obligatorio quiere decir que el
+  mapa no deja esquivarlo de camino a lo importante, y evitable, que sí se rodea
+  (`tests/evitables.test.ts`).
 - **2026-11-22 · Cada gimnasio, una mecánica que no se parezca a ninguna anterior** (autor: los de
   Roca y Aire se parecían). Antes de construir uno, se le proponen opciones y elige. Hechas:
   palanca y compuertas (Roca), corrientes y aspas (Aire), laberinto a oscuras con relámpagos
