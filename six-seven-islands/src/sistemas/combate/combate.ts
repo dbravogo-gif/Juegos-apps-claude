@@ -906,7 +906,7 @@ export class Combate implements Subsistema {
     this.lanzamiento = { objeto, t: 0 };
     this.menu.hidden = true;
     this.barra.hidden = false;
-    this.texto.textContent = 'Para la flecha con A o Espacio. En el verde, mucho mejor. (X: volver)';
+    this.texto.textContent = '¡Para la flecha! En el verde, mucho mejor.';
   }
 
   /**
@@ -921,8 +921,8 @@ export class Combate implements Subsistema {
     this.barra.hidden = false;
     this.texto.textContent =
       this.formato === 2
-        ? '¡Agarrada! Para la flecha con A o Espacio: en el verde los tumbáis y empezáis vosotros.'
-        : '¡Agarrada! Para la flecha con A o Espacio: en el verde lo tumbas y empiezas tú.';
+        ? '¡Agarrada! Para la flecha: en el verde los tumbáis y empezáis vosotros.'
+        : '¡Agarrada! Para la flecha: en el verde lo tumbas y empiezas tú.';
   }
 
   private pararAgarrada(): void {
@@ -1554,8 +1554,8 @@ export class Combate implements Subsistema {
       case 'ataques': {
         // Sin pistas en los botones (al autor no le gustaron, 2026-11-15): la tabla, con la T.
         texto = this.transformarPendiente
-          ? `${nombre} se transformará. ¿Y después? (X: no transformarse)`
-          : `¿Qué hará ${nombre}? (T: tabla de tipos · X: volver)`;
+          ? `${nombre} se transformará. ¿Y después?`
+          : `¿Qué hará ${nombre}?`;
         this.opciones = c.movimientos.map((m, indice) => {
           const mov = DATOS.movimientos[m.id];
           return {
@@ -1577,7 +1577,7 @@ export class Combate implements Subsistema {
       case 'mochila': {
         // Por bolsillos, como fuera del combate: ← y → cambian entre el botiquín y los cubos.
         const b = BOLSILLOS.find((x) => x.id === BOLSILLOS_COMBATE[this.bolsillo])!;
-        texto = `◀ ${b.nombre} ▶ ¿Qué usas? (X: volver)`;
+        texto = `◀ ${b.nombre} ▶ ¿Qué usas?`;
         const activo = e.lados[0].activos[0];
         this.opciones = this.objetosMochila().map((id) => {
           const n = this.partida.mochila[id];
@@ -1589,11 +1589,11 @@ export class Combate implements Subsistema {
             elegir: () => (captura ? this.abrirBarra(id) : this.enviar({ tipo: 'objeto', objeto: id, objetivo: activo })),
           };
         });
-        if (!this.opciones.length) texto = `◀ ${b.nombre} ▶ ${b.vacio} (X: volver)`;
+        if (!this.opciones.length) texto = `◀ ${b.nombre} ▶ ${b.vacio}`;
         break;
       }
       case 'objetivo': {
-        texto = '¿A cuál atacas? (X: volver)';
+        texto = '¿A cuál atacas?';
         this.opciones = [0, 1].map((h) => {
           const r = this.activaEn(2 + h);
           return {
@@ -1637,7 +1637,7 @@ export class Combate implements Subsistema {
       }
       case 'equipo':
       case 'forzado': {
-        texto = cual === 'forzado' ? '¿A quién sacas?' : '¿A quién sacas? (X: volver)';
+        texto = '¿A quién sacas?';
         const l = e.lados[0];
         // Con un amigo al lado, solo las tuyas (las suyas las saca él).
         const tuyas = l.equipo.map((x, indice) => ({ x, indice })).filter(({ indice }) => this.formato !== 2 || indice < this.nPropias);
@@ -1760,7 +1760,7 @@ export class Combate implements Subsistema {
         // La línea del efecto, siempre (vacía si no hay): sin ella, el título saltaba 12 px.
         this.texto.innerHTML =
           `<span class="combate-titulo-ataque">${iconoCategoria(mov.categoria)}<b>${mov.nombre}</b></span>` +
-          `<small>${cifras}</small><small class="combate-efecto">${d.efecto || '&nbsp;'}</small><small class="combate-pista">T: tabla de tipos · X: volver</small>`;
+          `<small>${cifras}</small><small class="combate-efecto">${d.efecto || '&nbsp;'}</small>`;
       }
     }
     // Al olvidar, lo mismo del ataque marcado (de los suyos o el nuevo), para comparar.
@@ -1770,7 +1770,7 @@ export class Combate implements Subsistema {
       const mov = DATOS.movimientos[m?.id ?? this.olvido.nuevo]!;
       const d = describirMovimiento(mov);
       const cifras = [d.cifras, `PP ${m ? m.pp : mov.pp}/${mov.pp}`].filter(Boolean).join(' · ');
-      const pista = m ? `A: olvidarlo por ${DATOS.movimientos[this.olvido.nuevo]!.nombre} · X: no aprender` : 'Nuevo · A: no aprenderlo';
+      const pista = m ? `Olvidarlo por ${DATOS.movimientos[this.olvido.nuevo]!.nombre}` : 'Nuevo: no aprenderlo';
       this.texto.innerHTML =
         `<span class="combate-titulo-ataque">${iconoCategoria(mov.categoria)}<b>${mov.nombre}</b></span>` +
         `<small>${cifras}</small><small class="combate-efecto">${d.efecto || '&nbsp;'}</small><small class="combate-pista">${pista}</small>`;
@@ -2124,7 +2124,7 @@ export class Combate implements Subsistema {
     // (en la web publicada salía la isla de siempre porque no daba tiempo; autor, 2026-11-29).
     this.encolar({ duracion: 0.05, saltable: false, maximo: 4, listo: () => this.fondos.has(`evolucion-${tipoEscena}`) || !URL_FONDOS.has(`evolucion-${tipoEscena}`) });
     this.encolar({
-      texto: `¡El Sello reacciona a ${nombre}! (X: pararlo)`,
+      texto: `¡El Sello reacciona a ${nombre}! (vuelve atrás para pararlo)`,
       sonido: 'salida',
       duracion: 2.2,
       saltable: false,

@@ -21,6 +21,7 @@ import { calcularEstadisticas, vidaMaxima } from '../../core/estadisticas';
 import { exportarCodigo, importarCodigo } from '../../core/guardado';
 import { PRECIO_RECORDAR, discoParaSiempre, enVenta, enVentaEspecial, seGastaAlEnsenar } from '../../core/economia';
 import { ESTADISTICAS, type Criatura, type Estadistica } from '../../core/modelo';
+import { CONTROLES, POR_DEFECTO, asignar, guardarTeclas, nombreTecla, resumenControles, teclaValida, type Control } from '../entrada/controles';
 import { guardarVelocidad, leerVelocidad, siguienteVelocidad, textoVelocidad } from './velocidad';
 import { aprenderMovimiento, evolucionesPosibles, expParaNivel, movimientosDelNivel, recordables, repartirMovimientos } from '../../core/progreso';
 import { describirMovimiento } from '../../core/describir';
@@ -56,6 +57,8 @@ type Pantalla =
   | 'exportar'
   | 'importar'
   | 'sonidos'
+  // Las teclas de cada control (autor, 2026-12-10).
+  | 'controles'
   | 'nueva'
   | 'tienda'
   | 'compra'
@@ -98,6 +101,7 @@ const ATRAS: Partial<Record<Pantalla, Pantalla>> = {
   exportar: 'opciones',
   importar: 'opciones',
   sonidos: 'opciones',
+  controles: 'opciones',
   nueva: 'opciones',
   compra: 'tienda',
   salir: 'principal',
@@ -307,6 +311,8 @@ export class Menu implements Subsistema {
   private espera = 0;
   private plano: Plano | null = null;
   private quitar: (() => void)[] = [];
+  /** El control cuya tecla nueva se espera en «Controles», o null. */
+  private esperandoTecla: Control | null = null;
 
   init(ctx: Ctx): void {
     this.ctx = ctx;
@@ -447,20 +453,9 @@ export class Menu implements Subsistema {
     if ((p === 'datos' || p === 'vitrina') && enEstudio)
       this.ctx.eventos.emit('estudio:mostrar', { especie: enEstudio.especie, modo: p === 'datos' ? 'ficha' : 'grande', giro: enEstudio.brillante ? giroBrillo(enEstudio.especie) : 0 });
     else this.ctx.eventos.emit('estudio:cerrar', {});
-    const pies: Partial<Record<Pantalla, string>> = {
-      tienda: '',
-      compra: '',
-      olvidar: '↑ ↓ elegir · A: aceptar · X: a «No aprender»',
-      'olvidar-si': '↑ ↓ elegir · A: aceptar · X: volver',
-      mochila: '← → bolsillo · ↑ ↓ objeto · A: usar · X: volver',
-      datos: '↑ ↓ otra criatura · →: verla en 3D · X: volver',
-      vitrina: '← → girar · ↑ ↓ acercar · A: pose · X: volver',
-      medallero: 'Flechas: ver otra isla · X: volver',
-      mapa: 'X: volver',
-      exportar: 'Enter: copiar · Esc: volver',
-      importar: 'Enter: importar · Esc: volver',
-    };
-    this.pie.textContent = sinCortes(pies[p] ?? (REJILLA.has(p) ? 'Flechas: elegir · A: aceptar · X: volver' : '↑ ↓ elegir · A: aceptar · X: volver'));
+    // Sin ayudas de teclas (autor, 2026-12-10: se pueden cambiar en Controles). El pie solo lleva las
+    // notas de la tienda.
+    this.pie.textContent = '';
     if (p !== 'importar' && p !== 'mote') this.area.blur();
     const equipo = this.partida.equipo;
     const ganadas = medallasGanadas(this.partida.estado.condiciones).length;
@@ -482,7 +477,7 @@ export class Menu implements Subsistema {
           },
           { texto: 'Medallero', detalle: `${ganadas} de ${MEDALLAS.length} pintaderas. Se gana una en el gimnasio de cada isla.`, activa: true, elegir: () => this.abrir('medallero') },
           { texto: 'Mapa', detalle: `${this.partida.datos.nombre}, con tu posición.`, activa: true, elegir: () => this.abrir('mapa') },
-          { texto: 'Opciones', detalle: 'Sonido, velocidad, exportar o importar la partida y empezar otra.', activa: true, elegir: () => this.abrir('opciones') },
+          { texto: 'Opciones', detalle: 'Sonido, velocidad, controles, exportar o importar la partida y empezar otra.', activa: true, elegir: () => this.abrir('opciones') },
           ...(this.partida.desarrollador
             ? [{ texto: 'Desarrollador', detalle: 'Viajar a una zona, añadir criaturas, almendrados para subir de nivel…', activa: true, elegir: () => this.abrir('desarrollador') }]
             : []),
@@ -630,7 +625,7 @@ export class Menu implements Subsistema {
         this.opciones = [
           {
             texto: `Sonido: ${sonidoActivo() ? 'activado' : 'silenciado'}`,
-            detalle: 'A para activarlo o silenciarlo. Se recuerda en este navegador.',
+            detalle: 'Actívalo o siléncialo. Se recuerda en este navegador.',
             activa: true,
             elegir: () => {
               this.ctx.eventos.emit('sonido:alternar', {});
@@ -642,7 +637,7 @@ export class Menu implements Subsistema {
           },
           {
             texto: `Velocidad: ${textoVelocidad(this.ctx.tiempo.escala)}`,
-            detalle: 'A para cambiarla: ×1, ×1,5 o ×2. Andar, animaciones y combates; la música no cambia. Se recuerda en este navegador.',
+            detalle: 'Cámbiala: ×1, ×1,5 o ×2. Andar, animaciones y combates; la música no cambia. Se recuerda en este navegador.',
             activa: true,
             elegir: () => {
               const v = siguienteVelocidad(this.ctx.tiempo.escala);
@@ -654,6 +649,7 @@ export class Menu implements Subsistema {
               this.pintar();
             },
           },
+          { texto: 'Controles', detalle: 'Cambia la tecla de cada cosa: andar, aceptar, el menú, volver y la tabla de tipos.', activa: true, elegir: () => this.abrir('controles') },
           { texto: 'Probar sonidos', detalle: 'Escucha cada efecto, uno a uno, para valorarlo.', activa: true, elegir: () => this.abrir('sonidos') },
           { texto: 'Exportar partida', detalle: 'Un código para llevarte la partida a otro navegador.', activa: true, elegir: () => this.abrir('exportar') },
           { texto: 'Importar partida', detalle: 'Pega un código exportado. Sustituye la partida actual.', activa: true, elegir: () => this.abrir('importar') },
@@ -661,6 +657,34 @@ export class Menu implements Subsistema {
           { texto: 'Volver', detalle: 'Al menú.', activa: true, elegir: () => this.abrir('principal') },
         ];
         break;
+      case 'controles': {
+        const t = this.entrada.teclasActuales();
+        const esperando = CONTROLES.find((c) => c.id === this.esperandoTecla);
+        this.titulo.textContent = esperando ? `Pulsa la tecla nueva para «${esperando.nombre}»` : 'Controles';
+        this.opciones = [
+          ...CONTROLES.map((c) => ({
+            texto: `${c.nombre}: ${this.esperandoTecla === c.id ? '…' : nombreTecla(t[c.id])}`,
+            detalle:
+              this.esperandoTecla === c.id
+                ? 'Pulsa la tecla que quieras. Con Esc se queda como estaba.'
+                : 'Elígelo y pulsa la tecla nueva. Si ya era de otra cosa, se intercambian. Se recuerda en este navegador.',
+            activa: true,
+            elegir: () => this.esperarTecla(c.id),
+          })),
+          {
+            texto: 'Volver a las de siempre',
+            detalle: resumenControles(POR_DEFECTO),
+            activa: true,
+            elegir: () => {
+              guardarTeclas(POR_DEFECTO);
+              this.entrada.cambiarTeclas(POR_DEFECTO);
+              this.reabrirControles('Vuelven las de siempre.');
+            },
+          },
+          { texto: 'Volver', detalle: 'A Opciones.', activa: true, elegir: () => this.abrir('opciones') },
+        ];
+        break;
+      }
       case 'salir':
         this.titulo.textContent = '¿Volver a la portada?';
         this.opciones = [
@@ -772,7 +796,7 @@ export class Menu implements Subsistema {
         this.opciones = [
           ...todas.slice(this.devPagina * POR_PAGINA, (this.devPagina + 1) * POR_PAGINA).map((e, i) => ({
             texto: `${this.devPagina * POR_PAGINA + i + 1}. ${e.nombre}`,
-            detalle: `${e.tipos.map((t) => TIPOS.find((x) => x.id === t)?.nombre ?? t).join(' / ')}. A: sus datos y su 3D.`,
+            detalle: `${e.tipos.map((t) => TIPOS.find((x) => x.id === t)?.nombre ?? t).join(' / ')}. Sus datos y su 3D.`,
             activa: true,
             elegir: () => this.verEnCaja(this.devPagina * POR_PAGINA + i),
           })),
@@ -825,7 +849,7 @@ export class Menu implements Subsistema {
         this.opciones = (Object.keys(EFECTOS) as NombreEfecto[]).flatMap((n) => {
           const texto = NOMBRE_EFECTO[n];
           if (texto === null) return [];
-          return [{ texto, detalle: 'A: escuchar.', activa: true, elegir: () => this.ctx.eventos.emit('sonido:tocar', { nombre: n }) }];
+          return [{ texto, detalle: 'Escúchalo.', activa: true, elegir: () => this.ctx.eventos.emit('sonido:tocar', { nombre: n }) }];
         });
         break;
       case 'exportar':
@@ -836,7 +860,7 @@ export class Menu implements Subsistema {
         this.area.value = exportarCodigo(this.partida.guardado());
         this.area.focus();
         this.area.select();
-        this.nota.textContent = 'Enter: copiar el código. Guárdalo en una nota; con él recuperas la partida en otro navegador. Esc: volver.';
+        this.nota.textContent = 'Pulsa Intro para copiar el código y guárdalo en una nota: con él recuperas la partida en otro navegador. Esc, para salir sin copiar.';
         break;
       case 'servicio': {
         const recordar = this.servicio === 'recordar';
@@ -859,7 +883,6 @@ export class Menu implements Subsistema {
             },
           };
         });
-        this.pie.textContent = '↑ ↓ elegir · A: aceptar · X: salir';
         break;
       }
       case 'recordar': {
@@ -886,8 +909,7 @@ export class Menu implements Subsistema {
         this.area.maxLength = LARGO_MOTE;
         this.area.value = c.mote ?? '';
         this.teclaSoltada = false;
-        this.nota.textContent = `Escribe el mote (hasta ${LARGO_MOTE} letras) y pulsa Enter. Vacío, vuelve a llamarse ${DATOS.especies[c.especie].nombre}. Esc: volver.`;
-        this.pie.textContent = 'Enter: aceptar · Esc: volver';
+        this.nota.textContent = `Escribe el mote (hasta ${LARGO_MOTE} letras) y pulsa Intro. Vacío, vuelve a llamarse ${DATOS.especies[c.especie].nombre}.`;
         this.area.focus();
         this.area.select();
         break;
@@ -898,13 +920,12 @@ export class Menu implements Subsistema {
         this.opciones = [];
         this.area.readOnly = false;
         this.area.value = '';
-        this.nota.textContent = 'Pega el código (empieza por SSI1:) y pulsa Enter. Sustituye la partida actual. Esc: volver.';
+        this.nota.textContent = 'Pega el código (empieza por SSI1:) y pulsa Intro. Sustituye la partida actual. Esc, para salir sin importar.';
         this.area.focus();
         break;
       case 'tienda': {
         const dinero = this.partida.dinero;
         this.titulo.textContent = `${this.discos ? 'Discos de técnicas' : 'Tienda'} · ${dinero} de dinero`;
-        this.avisar('Esc: salir');
         if (this.discos) {
           // Un renglón por ataque, con el precio de un uso y el de para siempre (se elige al comprar).
           // Si ya lo tienes para siempre, no hace falta otro. Dice quién de tu equipo puede aprenderlo.
@@ -1004,7 +1025,6 @@ export class Menu implements Subsistema {
               { texto: `×5 · ${precio * 5}`, activa: this.partida.dinero >= precio * 5, elegir: comprar(o, 5) },
               { texto: 'Nada, gracias', activa: true, elegir: () => this.abrir('tienda') },
             ];
-        this.avisar('X: volver a la tienda');
         break;
       }
     }
@@ -1149,6 +1169,39 @@ export class Menu implements Subsistema {
     if (o.pendientes.length) return this.abrir('olvidar');
     this.olvido = null;
     o.seguir(o.notas.join(' '));
+  }
+
+  /**
+   * Espera la tecla nueva de un control: la siguiente pulsación va aquí y no al juego. Esc la deja
+   * como estaba; una que no vale (números, Tab…) se avisa; si ya era de otro control, se intercambian.
+   */
+  private esperarTecla(control: Control): void {
+    this.esperandoTecla = control;
+    this.reabrirControles();
+    this.entrada.capturarTecla((code) => {
+      this.esperandoTecla = null;
+      const antes = this.entrada.teclasActuales();
+      const nombre = CONTROLES.find((c) => c.id === control)!.nombre;
+      if (code === 'Escape') return this.reabrirControles('Sin cambios.');
+      if (!teclaValida(code))
+        return this.reabrirControles(/^(?:Digit|Numpad)\d$/.test(code) ? `${nombreTecla(code)} no se puede usar: los números son atajos del combate.` : `${nombreTecla(code)} no se puede usar.`);
+      const otro = CONTROLES.find((c) => c.id !== control && antes[c.id] === code);
+      const nuevas = asignar(antes, control, code);
+      guardarTeclas(nuevas);
+      this.entrada.cambiarTeclas(nuevas);
+      this.reabrirControles(
+        otro ? `${nombreTecla(code)} era de «${otro.nombre}»: ahora «${otro.nombre}» va con ${nombreTecla(antes[control])}.` : `«${nombre}» va ahora con ${nombreTecla(code)}.`,
+      );
+    });
+  }
+
+  /** Vuelve a pintar Controles sin perder la opción elegida, con una nota si la hay. */
+  private reabrirControles(nota = ''): void {
+    const e = this.eleccion;
+    this.abrir('controles');
+    this.eleccion = e;
+    this.pintar();
+    this.nota.textContent = nota;
   }
 
   /** Una nota al pie: en la tienda, que no tiene panel, va bajo las opciones. */
@@ -1394,7 +1447,7 @@ export class Menu implements Subsistema {
         : obj.tipo === 'clave'
           ? 'Un objeto importante: no se gasta.'
           : o.activa
-            ? `A: ${tecnica ? 'enseñarlo' : 'usar'}.`
+            ? `${tecnica ? 'Se le puede enseñar' : 'Se puede usar'}.`
             : tecnica
               ? 'Nadie de tu equipo puede aprenderlo ahora.'
               : 'Ahora no le hace falta a nadie.';
