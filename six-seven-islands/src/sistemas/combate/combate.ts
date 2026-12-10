@@ -52,6 +52,7 @@ import { ESCALA_MAXIMA, ESCALA_MAXIMA_TUYA, escalaPorAltura } from '../../arte/e
 import { CUBOS, RADIO_CUBO, figuraCubo, girarCubo } from '../../arte/cubos';
 import { SALA_INICIAL } from '../../data/interiores-isla1';
 import { attribute, dot, float, mix, normalView, positionViewDirection, pow, smoothstep, uv, vec3 } from 'three/tsl';
+import { avanceBarra, fraccionExp, tramosExp } from './barra-exp';
 import { chipsEtapas, sumarEtapa, type EtapasVistas } from './etapas';
 import { DATOS_COMBATE_PRUEBA, ESPECIE_INICIAL, MODELO_DE } from '../../data/combate-prueba';
 import { equipoDeEntrenador } from '../../data/equipos';
@@ -322,7 +323,14 @@ export class Combate implements Subsistema {
   private texto!: HTMLParagraphElement;
   private menu!: HTMLDivElement;
   private botones: HTMLSpanElement[] = [];
-  private fichas: { dueno: HTMLElement; nombre: HTMLElement; nivel: HTMLElement; chips: HTMLElement; relleno: HTMLElement; numeros: HTMLElement | null }[] = [];
+  private fichas: { dueno: HTMLElement; nombre: HTMLElement; nivel: HTMLElement; chips: HTMLElement; relleno: HTMLElement; numeros: HTMLElement | null; exp: HTMLElement | null; expCaja: HTMLElement | null }[] = [];
+  /**
+   * La experiencia que enseña la barra de cada criatura tuya (por uid). Va con los mensajes, no con el
+   * estado del final del turno, que ya la lleva sumada.
+   */
+  private expVista = new Map<string, { exp: number; nivel: number }>();
+  /** La criatura de cada hueco, para saber qué barra mover. */
+  private uidEn: (string | null)[] = [null, null, null, null];
   /** Subidas y bajadas de estadísticas de la que está en cada hueco, según los mensajes ya vistos. */
   private etapasVistas: EtapasVistas[] = [{}, {}, {}, {}];
   /** Los chips de tipo de cada hueco, para repintarlos junto a los de etapas. */
@@ -433,8 +441,8 @@ export class Combate implements Subsistema {
     raiz.hidden = true;
     raiz.innerHTML = `
       <div class="calima combate-clima" hidden aria-hidden="true"></div>
-      <div class="combate-ficha propia"><p class="combate-dueno" hidden></p><p class="combate-nombre"></p><p class="combate-nivel"></p><p class="combate-chips"></p><div class="combate-vida"><div class="combate-relleno"></div></div><p class="combate-numeros"></p></div>
-      <div class="combate-ficha propia2"><p class="combate-dueno" hidden></p><p class="combate-nombre"></p><p class="combate-nivel"></p><p class="combate-chips"></p><div class="combate-vida"><div class="combate-relleno"></div></div><p class="combate-numeros"></p></div>
+      <div class="combate-ficha propia"><p class="combate-dueno" hidden></p><p class="combate-nombre"></p><p class="combate-nivel"></p><p class="combate-chips"></p><div class="combate-vida"><div class="combate-relleno"></div></div><p class="combate-numeros"></p><div class="combate-exp" hidden><div class="combate-exp-relleno"></div></div></div>
+      <div class="combate-ficha propia2"><p class="combate-dueno" hidden></p><p class="combate-nombre"></p><p class="combate-nivel"></p><p class="combate-chips"></p><div class="combate-vida"><div class="combate-relleno"></div></div><p class="combate-numeros"></p><div class="combate-exp" hidden><div class="combate-exp-relleno"></div></div></div>
       <div class="combate-ficha rival"><p class="combate-dueno" hidden></p><p class="combate-nombre"></p><p class="combate-nivel"></p><p class="combate-chips"></p><div class="combate-vida"><div class="combate-relleno"></div></div></div>
       <div class="combate-ficha rival2"><p class="combate-dueno" hidden></p><p class="combate-nombre"></p><p class="combate-nivel"></p><p class="combate-chips"></p><div class="combate-vida"><div class="combate-relleno"></div></div></div>
       <div class="combate-caja"><p class="combate-texto" aria-live="assertive"></p><div class="combate-menu" hidden></div></div>
@@ -473,6 +481,8 @@ export class Combate implements Subsistema {
         chips: ficha.querySelector('.combate-chips')!,
         relleno: ficha.querySelector('.combate-relleno')!,
         numeros: ficha.querySelector('.combate-numeros'),
+        exp: ficha.querySelector('.combate-exp-relleno'),
+        expCaja: ficha.querySelector('.combate-exp'),
       });
     }
     // Por posición: 0 la tuya, 1 la del amigo, 2 y 3 las rivales (en el 1 contra 1, solo la 0 y la 2).
@@ -705,6 +715,10 @@ export class Combate implements Subsistema {
       this.render.enfocar(ARENA.x, 0, ARENA.z);
       this.colocarCamara();
       this.etapasVistas = [{}, {}, {}, {}];
+      // Las tuyas (en el dos contra dos, las del amigo no ganan experiencia: sin barra).
+      this.expVista = new Map(
+        (this.estado?.lados[0].equipo ?? []).filter((_, i) => this.formato !== 2 || i < this.nPropias).map((c) => [c.uid, { exp: c.exp, nivel: c.nivel }]),
+      );
       for (let p = 0; p < 4; p++) this.pintarFicha(p, true);
     } else if (this.guardado) {
       for (const r of this.restosEvolucion) {
@@ -1267,12 +1281,29 @@ export class Combate implements Subsistema {
         case 'experiencia': {
           // Las del amigo no ganan experiencia (núcleo); por si acaso, no se cuentan.
           if (this.formato === 2 && ev.indice >= this.nPropias) break;
+          // La barra se llena con el mensaje y, en cada subida, se vacía y sigue (autor, 2026-12-10).
+          const uid = this.estado?.lados[0].equipo[ev.indice]?.uid;
+          const vista = uid ? this.expVista.get(uid) : undefined;
+          const tramos = vista ? tramosExp(vista.exp, vista.nivel, ev.cantidad, ev.subidas.map((s) => s.nivel)) : [];
+          const llenar = (i: number) => (t: number) => {
+            const tr = tramos[i];
+            if (!tr || !vista || !uid) return;
+            vista.nivel = tr.nivel;
+            vista.exp = tr.desde + (tr.hasta - tr.desde) * avanceBarra(t);
+            this.pintarExpDe(uid);
+          };
           // Con el repartidor, lo del resto del equipo en un solo mensaje (luego, sus subidas una a una).
-          if (!ev.repartida) this.encolar({ texto: `${ev.nombre} gana ${ev.cantidad} puntos de experiencia.`, duracion: 1.1, saltable: true });
-          else if (!this.repartoContado) this.encolar({ texto: `El resto del equipo gana ${ev.cantidad} puntos de experiencia cada una.`, duracion: 1.3, saltable: true });
+          if (!ev.repartida) this.encolar({ texto: `${ev.nombre} gana ${ev.cantidad} puntos de experiencia.`, duracion: 1.1, saltable: true, animar: llenar(0) });
+          else if (!this.repartoContado) this.encolar({ texto: `El resto del equipo gana ${ev.cantidad} puntos de experiencia cada una.`, duracion: 1.3, saltable: true, animar: llenar(0) });
+          else if (vista && tramos.length) {
+            // Sin mensaje propio: la barra no está a la vista; se apunta lo ganado.
+            const ultimo = tramos[tramos.length - 1];
+            vista.nivel = ultimo.nivel;
+            vista.exp = ultimo.hasta;
+          }
           this.repartoContado = !!ev.repartida;
-          for (const s of ev.subidas) {
-            this.encolar({ texto: `¡${ev.nombre} sube al nivel ${s.nivel}!`, sonido: 'nivel', duracion: 1.3, saltable: true, empezar: () => this.pintarSubida(ev.indice, s) });
+          for (const [k, s] of ev.subidas.entries()) {
+            this.encolar({ texto: `¡${ev.nombre} sube al nivel ${s.nivel}!`, sonido: 'nivel', duracion: 1.3, saltable: true, empezar: () => this.pintarSubida(ev.indice, s), animar: llenar(k + 1) });
             for (const p of this.pasosAprender(ev.indice, s.aprendidos, s.pendientes)) this.encolar(p);
           }
           break;
@@ -1751,7 +1782,9 @@ export class Combate implements Subsistema {
     const f = this.fichas[p]!;
     // Las fichas sin criatura (las de los huecos del dos contra dos, en el 1 contra 1), fuera.
     f.nombre.parentElement!.style.display = c ? '' : 'none';
+    this.uidEn[p] = c?.uid ?? null;
     if (!c) return;
+    this.pintarExp(p);
     this.pintarDueno(p, c.uid);
     f.nombre.textContent = nombreDe(c, DATOS);
     f.nivel.textContent = `Nv. ${c.nivel}`;
@@ -1781,6 +1814,8 @@ export class Combate implements Subsistema {
   private pintarEntrada(p: number, ficha: FichaCombate): void {
     const f = this.fichas[p]!;
     f.nombre.parentElement!.style.display = '';
+    this.uidEn[p] = ficha.uid;
+    this.pintarExp(p);
     this.pintarDueno(p, ficha.uid);
     f.nombre.textContent = ficha.brillante ? `${ficha.nombre} ✦` : ficha.nombre;
     f.nivel.textContent = `Nv. ${ficha.nivel}`;
@@ -1801,6 +1836,27 @@ export class Combate implements Subsistema {
     if (this.estado?.lados[0].activos[0] !== indice) return;
     this.fichas[0].nivel.textContent = `Nv. ${s.nivel}`;
     this.pintarVida(0, s.vida, s.vidaMax, true);
+    // La barra destella al vaciarse para empezar el nivel nuevo.
+    const caja = this.fichas[0].expCaja;
+    if (caja) {
+      caja.classList.remove('destello');
+      void caja.offsetWidth;
+      caja.classList.add('destello');
+    }
+  }
+
+  /** La barra de experiencia de un hueco: la de la criatura tuya que esté ahí; sin barra si no es tuya. */
+  private pintarExp(p: number): void {
+    const f = this.fichas[p];
+    if (!f?.exp || !f.expCaja) return;
+    const uid = this.uidEn[p];
+    const v = uid ? this.expVista.get(uid) : undefined;
+    f.expCaja.hidden = !v;
+    if (v) f.exp.style.width = `${fraccionExp(v.exp, v.nivel) * 100}%`;
+  }
+
+  private pintarExpDe(uid: string): void {
+    for (let p = 0; p < 2; p++) if (this.uidEn[p] === uid) this.pintarExp(p);
   }
 
   private pintarVida(p: number, vida: number, max: number, deGolpe = false): void {

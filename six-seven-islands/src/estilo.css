@@ -1545,6 +1545,38 @@ body {
   font: 600 14px/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
+/* La barra de experiencia (autor, 2026-12-10): fina, bajo la vida; la mueve el combate con sus mensajes. */
+.combate-exp {
+  height: 5px;
+  margin-top: 6px;
+  border-radius: 3px;
+  background: rgb(91 74 64 / 0.35);
+  overflow: hidden;
+}
+
+.combate-exp[hidden] {
+  display: none;
+}
+
+.combate-exp-relleno {
+  height: 100%;
+  width: 0;
+  border-radius: 3px;
+  background: #3d8fe0;
+}
+
+.combate-exp.destello {
+  animation: exp-destello 0.6s ease-out;
+}
+
+@keyframes exp-destello {
+  0%,
+  30% {
+    background: #ffe27a;
+    box-shadow: 0 0 10px #ffd84a;
+  }
+}
+
 .combate-caja {
   position: absolute;
   left: 50%;
