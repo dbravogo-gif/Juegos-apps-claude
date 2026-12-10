@@ -202,7 +202,9 @@ export const TENERIFE: DatosIsla = {
     { hasta: 'sello-visto', texto: 'Baja a Los Cristianos y sube al Teide por Los Gigantes y Las Cañadas' },
     { hasta: 'isla4-completada', texto: 'Toma el barco a La Gomera en el muelle de Los Cristianos' },
   ],
-  curanderos: { 'enfermera-santacruz': 'refugio-santacruz', 'enfermera-laguna': 'refugio-laguna', 'enfermera-puerto': 'refugio-puerto', 'enfermera-radazul': 'refugio-radazul', 'enfermera-buzanada': 'refugio-buzanada', 'enfermera-cristianos': 'refugio-cristianos', 'enfermera-canadas': 'refugio-canadas' },
+  curanderos: { 'enfermera-santacruz': 'refugio-santacruz', 'enfermera-laguna': 'refugio-laguna', 'enfermera-puerto': 'refugio-puerto', 'enfermera-radazul': 'refugio-radazul', 'enfermera-buzanada': 'refugio-buzanada', 'enfermera-cristianos': 'refugio-cristianos', 'enfermera-canadas': 'refugio-canadas',
+    // La aguadora de Anaga cura a mitad del monte; si después pierdes, vuelves al refugio de La Laguna.
+    'aguadora-anaga': 'refugio-laguna' },
   tenderos: new Set(['tendero-santacruz', 'tendero-laguna', 'tendero-puerto', 'tendero-radazul', 'tendero-buzanada', 'tendero-cristianos']),
   tiendasDiscos: new Set(['dependienta-discos']),
   refugio: 'refugio-santacruz',

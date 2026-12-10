@@ -165,6 +165,9 @@ export const COSAS: Readonly<Record<string, Readonly<Record<string, CosasSala>>>
     },
     'casa-buzanada': { '+': { objeto: 'cubo-blanco', textos: solo('Semillas de papa bonita.') } },
     'casa-cristianos-2': { '+': { textos: solo('Un traje de buzo de juguete y unas aletas.') } },
+    // La surfista del paseo vigila esta puerta (probador, 2026-12-10: era obligatoria por una casa
+    // que no servía de nada); ahora guarda algo.
+    'casa-cristianos-3': { '*': { objeto: 'superpocion', textos: solo('Una tabla de surf partida por la mitad y cera de parafina.') } },
     'casa-gigantes-1': { '+': { objeto: 'superpocion', textos: solo('Prismáticos para ver los acantilados.') } },
     'casa-gigantes-3-arriba': {
       h: { textos: solo('Un cuaderno de avistamientos: delfines, calderones…\n…y, una noche de tormenta, columnas de basalto que brillaban en el mar, hacia La Gomera.') },
