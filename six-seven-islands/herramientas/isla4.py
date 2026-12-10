@@ -106,7 +106,8 @@ z.edificio(20, 18, 5, 4, 'C', 22, 'casa-laguna-4')
 z.r(1, 23, 10, 2, '"')                                          # la vega, con hierba (por ella se va a La Matanza)
 z.p(26, 3, 'Y')                                                 # un drago en el patio del seminario
 for x, y in ((4, 2), (7, 3), (17, 2), (27, 5), (13, 10), (26, 12), (26, 19), (14, 24)): z.p(x, y, 'T')
-z.p(30, 8, 'T')                                                 # un laurel estrecha la salida a Anaga, que vigila la estudiante
+z.p(30, 8, 'f')                                                 # una escultura estrecha la salida a Anaga, que vigila la estudiante
+# (era un laurel en mitad de la calle y se notaba puesto; probador, 2026-12-10)
 zonas['laguna'] = dict(nombre='La Laguna', origen=(-26, -26), z=z, altura=1, casas='balcones', arboles='laurel',
                        suelo="{ ':': '#C8B9A0', ',': '#B0A089' }")
 
@@ -352,7 +353,8 @@ z.edificio(18, 19, 4, 3, 'C', 19, 'casa-gigantes-3')
 z.r(10, 2, 4, 10, '"'); z.r(16, 2, 6, 8, '"')                   # las laderas con hierba
 z.r(14, 5, 2, 2, '"')                                           # la que corta la subida
 for x, y in ((24, 3), (27, 7), (11, 20), (28, 21)): z.p(x, y, 'U')
-z.p(14, 1, 'U')                                                 # una tunera en la boca de la senda: el montañero la vigila desde abajo
+z.p(14, 1, 'I')                                                 # una roca caída en la boca de la senda: el montañero la vigila desde abajo
+# (era una tunera sola en el camino y se notaba puesta; probador, 2026-12-10)
 alt = alturas(z, lambda x, y, c: 0 if c in '~a' else (9 if x <= 6 else 8 if x == 7 else 7) if c == '#' and 3 < x < 10 else 1 if y >= 13 else 2 if y >= 7 else 3)
 zonas['gigantes'] = dict(nombre='Los Gigantes', origen=(-82, 80), z=z, alturas=alt, hierba=True, casas='balcones-blanca')
 
@@ -418,7 +420,8 @@ PERSONAJES = {
  ],
  'laguna': [
    "{ id: 'guia-laguna', x: 16, y: 7, mira: 's', frase: 'Esta es la catedral de La Laguna. La ciudad entera es patrimonio de la humanidad.' }",
-   "{ id: 'estudiante-laguna', x: 24, y: 9, mira: 'e', entrenador: { vision: 6, obligatorio: true }, frase: 'Estudio criaturas en la universidad. ¡Hoy toca práctica de campo contigo!' }",
+   # La estudiante, al este de la casa: detrás de ella la tapaba su tejado (probador, 2026-12-10).
+   "{ id: 'estudiante-laguna', x: 27, y: 9, mira: 'e', entrenador: { vision: 3, obligatorio: true }, frase: 'Estudio criaturas en la universidad. ¡Hoy toca práctica de campo contigo!' }",
    "{ id: 'paseante-laguna', x: 9, y: 18, mira: 'o', entrenador: { vision: 2, obligatorio: false }, frase: 'Las calles de aquí son rectas: no hay donde esconderse de un combate.' }",
    "{ id: 'tuno-laguna', x: 19, y: 16, mira: 'o', entrenador: { vision: 1, obligatorio: false }, frase: '¡La tuna de la universidad nunca pierde una ronda! Ni un combate.' }",
    "{ id: 'vecino-laguna', x: 6, y: 16, mira: 's', frase: 'Aquí siempre hace más fresco que en Santa Cruz. Llévate chaqueta, que en La Laguna llueve cuando quiere.' }",
@@ -436,6 +439,9 @@ PERSONAJES = {
    "{ id: 'guarda-anaga', x: 29, y: 9, mira: 'o', entrenador: { vision: 1, obligatorio: true }, frase: 'Soy el guarda del monte. A la playa de Benijo solo baja quien sabe respetar la laurisilva.' }",
    "{ id: 'vecina-chinamada', x: 8, y: 23, mira: 's', frase: 'En Chinamada vivimos dentro de la roca, como los antiguos. Solo se llega andando.' }",
    "{ id: 'banista-benijo', x: 25, y: 4, mira: 'n', frase: 'Esos roques del agua son los de Anaga. Al atardecer se ponen rojos.' }",
+   # Un respiro entre el pastor y el guarda: eran cinco combates seguidos sin curar (probador,
+   # 2026-12-10). Cura como una enfermera (curanderos, en src/data/islas.ts).
+   "{ id: 'aguadora-anaga', x: 26, y: 22, mira: 'n', frase: 'Bebed de mi fuente, que el monte cansa. El agua de Anaga lo cura todo.' }",
  ],
 }
 PERSONAJES['puerto'] = [
@@ -536,7 +542,8 @@ OBJETOS = {'santacruz': ["{ id: 'superpocion-sanabria', x: 23, y: 1, objeto: 'su
            'canadas': ["{ id: 'superpocion-canadas', x: 3, y: 27, objeto: 'superpocion' }"]}
 LETREROS = {'santacruz': {'14,2': 'Un reloj hecho de flores, en medio del parque.\nY marca la hora de verdad.',
                           '19,15': 'La fuente del lago de la plaza de España.\nCuando el agua está quieta, refleja la ciudad y el cielo.'},
-            'laguna': {'13,18': 'La fuente de la plaza del Adelantado.\nLas calles de La Laguna se trazaron rectas hace más de quinientos años, y así siguen.'},
+            'laguna': {'13,18': 'La fuente de la plaza del Adelantado.\nLas calles de La Laguna se trazaron rectas hace más de quinientos años, y así siguen.',
+                       '30,8': 'La puerta del monte, donde empieza el camino viejo a Anaga.\nLos que suben a la niebla pasan la mano por el aro para volver con bien.'},
             'anaga': {'15,5': 'Mirador. Desde aquí se ven las dos costas de Anaga.\nY al sur, por encima de las nubes, el Teide.'},
             'canadas': {'20,11': 'Una puerta enorme de piedra, al pie del Teide, sellada. En el centro, trece círculos grabados:\nuno en medio, seis alrededor y seis más afuera. Algunos huecos esperan una pieza.'},
             'abades': {'11,19': 'Una placa junto a la iglesia: «Este lugar se levantó para cuidar.\nQue se recuerde con respeto».'},

@@ -123,7 +123,8 @@ describe('Tenerife (isla 4), fases 1 y 2', () => {
       expect([...s.casillas.values()].filter((c) => c.c === salida), def.id).toHaveLength(1);
       if (!def.id.endsWith('-arriba')) expect(def.personajes.length, def.id).toBeGreaterThan(0);
     }
-    const gente = new Set(TENERIFE.interiores.flatMap((d) => d.personajes.map((p) => p.id)));
+    // Quien cura vive en un interior, o al aire libre como la aguadora de Anaga (2026-12-10).
+    const gente = new Set([...TENERIFE.interiores, ...ISLA_4.zonas].flatMap((d) => d.personajes.map((p) => p.id)));
     for (const id of [...Object.keys(TENERIFE.curanderos), ...TENERIFE.tenderos]) expect(gente.has(id), id).toBe(true);
     expect(TENERIFE.interiores.some((d) => d.id === TENERIFE.refugio)).toBe(true);
   });
