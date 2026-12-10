@@ -6,8 +6,11 @@
 
 import type { Direccion } from '../../core/mundo';
 
-/** `menu`: abre el menú al explorar; en lo demás vale como `cancelar`. `tabla`: la de tipos, en combate. */
-export type Accion = 'confirmar' | 'cancelar' | 'menu' | 'tabla';
+/**
+ * `menu`: abre el menú al explorar; en lo demás vale como `cancelar`. `tabla`: la de tipos, en combate.
+ * `estadisticas`: en combate, las fichas cambian la vida por las subidas y bajadas (autor, 2026-12-10).
+ */
+export type Accion = 'confirmar' | 'cancelar' | 'menu' | 'tabla' | 'estadisticas';
 export type Control = 'arriba' | 'abajo' | 'izquierda' | 'derecha' | Accion;
 /** La tecla de cada control, como `KeyboardEvent.code` («KeyA», «ArrowUp»). */
 export type Teclas = Readonly<Record<Control, string>>;
@@ -21,6 +24,7 @@ export const CONTROLES: readonly { id: Control; nombre: string }[] = [
   { id: 'menu', nombre: 'Menú' },
   { id: 'cancelar', nombre: 'Volver' },
   { id: 'tabla', nombre: 'Tabla de tipos (en combate)' },
+  { id: 'estadisticas', nombre: 'Estadísticas (en combate)' },
 ];
 
 export const POR_DEFECTO: Teclas = {
@@ -32,6 +36,7 @@ export const POR_DEFECTO: Teclas = {
   menu: 'KeyZ',
   cancelar: 'KeyX',
   tabla: 'KeyT',
+  estadisticas: 'KeyS',
 };
 
 /** Las de siempre que también valen, si ninguna principal las usa. */
@@ -116,11 +121,15 @@ export function nombreTecla(code: string): string {
 
 const CLAVE = 'six-seven-islands:controles';
 
-/** Las guardadas; si faltan, sobran o se repiten, las de siempre. */
+/**
+ * Las guardadas. Un control que no estaba (uno nuevo del juego) toma la suya de siempre si está libre;
+ * si alguna no vale o se repite, todas las de siempre.
+ */
 export function leerTeclas(): Teclas {
   try {
     const t = JSON.parse(localStorage.getItem(CLAVE) ?? 'null') as Record<string, unknown> | null;
     if (!t) return POR_DEFECTO;
+    for (const c of CONTROLES) if (t[c.id] === undefined) t[c.id] = POR_DEFECTO[c.id];
     const valores = CONTROLES.map((c) => t[c.id]);
     if (!valores.every((v) => typeof v === 'string' && teclaValida(v)) || new Set(valores).size !== valores.length) return POR_DEFECTO;
     return Object.fromEntries(CONTROLES.map((c) => [c.id, t[c.id]])) as unknown as Teclas;
@@ -142,7 +151,7 @@ export function resumenControles(t: Teclas): string {
   const flechas = [t.arriba, t.abajo, t.izquierda, t.derecha].map(nombreTecla).join(' ');
   return (
     `${flechas}: andar y elegir · ${nombreTecla(t.confirmar)}: hablar y aceptar · ${nombreTecla(t.menu)}: menú · ` +
-    `${nombreTecla(t.cancelar)}: volver · ${nombreTecla(t.tabla)}: tabla de tipos en combate`
+    `${nombreTecla(t.cancelar)}: volver · en combate, ${nombreTecla(t.tabla)}: tabla de tipos y ${nombreTecla(t.estadisticas)}: estadísticas`
   );
 }
 
