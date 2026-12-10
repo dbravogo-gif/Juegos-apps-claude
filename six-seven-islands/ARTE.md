@@ -317,11 +317,13 @@ Que un renacuajo no sea del tamaño de un dragón (autor).
 - **No se dimensiona en Meshy.** El juego mide cada modelo y lo escala al cargarlo
   (`figuraCriatura`, en `src/arte/criaturas3d.ts`), así que el tamaño que salga de Meshy da igual.
 - **Hecho (2026-11-17)** en `src/arte/escala-criaturas.ts`, con sus pruebas: una de 0,6 m se ve al
-  tamaño de siempre, y la escala va de 0,85 a 2 veces ese tamaño (el mínimo era 0,6; D7,
-  2026-12-04: las de 0,3 m se veían muy pequeñas). Sin altura, no cambia.
+  tamaño de siempre, y la escala va de 0,85 a 3,2 veces ese tamaño en la rival y a 2,2 en la tuya,
+  que está delante y taparía a la rival (el mínimo era 0,6; D7, 2026-12-04: las de 0,3 m se veían
+  muy pequeñas; el máximo era 2 en las dos, y Levarok, de 4 m, salía como rival casi del alto de tu
+  Nageel de 0,4 m; autor, 2026-12-10). Sin altura, no cambia.
 - **La diferencia se comprime**, para que las dos criaturas de un combate se vean bien:
-  - el tamaño en pantalla va con la raíz cuadrada de la altura: una de 0,3 m frente a una de
-    3 m se ve 1 a 3, en vez de 1 a 10;
+  - el tamaño en pantalla va con la altura elevada a 0,6 (era la raíz cuadrada): una de 0,4 m
+    frente a una de 4 m se ve 1 a 3,7, en vez de 1 a 10;
   - con un mínimo y un máximo, para que la pequeña no desaparezca y la grande quepa en el plano.
 - **Solo te sigue la inicial** (autor, 2026-11-17), con la misma compresión respecto al jugador.
   Así no hay problemas de escala con las criaturas muy grandes. Mide al menos 0,65, algo más de
