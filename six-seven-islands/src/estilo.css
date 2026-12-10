@@ -1486,7 +1486,33 @@ body {
   clear: both;
   margin: 0 0 7px;
   display: flex;
+  flex-wrap: wrap;
   gap: 5px;
+}
+
+/* Subidas y bajadas de estadísticas, detrás de los tipos (autor, 2026-12-10). */
+.combate-chips i.etapa {
+  border: 1px solid rgb(0 0 0 / 0.12);
+  font-variant-numeric: tabular-nums;
+}
+
+.combate-chips i.etapa.sube {
+  background: #2f8f4e;
+}
+
+.combate-chips i.etapa.baja {
+  background: #c2413b;
+}
+
+.combate-chips i.etapa.nueva {
+  animation: etapa-nueva 0.45s ease-out;
+}
+
+@keyframes etapa-nueva {
+  from {
+    transform: scale(1.35);
+    filter: brightness(1.4);
+  }
 }
 
 .combate-chips i {
