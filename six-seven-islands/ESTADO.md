@@ -24,7 +24,7 @@ de entrenadores obligatorios en cada isla (`tests/obligatorios.test.ts`; 2026-12
    (los datos son generados: una prueba lo exige). Personajes del autor en `conceptos/personajes/`.
 3. Lo que el autor suba (`TAREAS-AUTOR.md`): sonidos de Kenney, música de los gimnasios, las tres
    estatuas que faltan y los grandes almacenes, cuando diga dónde.
-4. Al final, tras ver el rendimiento a ×1: «Reglas de la partida» (reto, semilla, tope, ×2; autor, 2026-12-10).
+4. Al final: «Reglas de la partida» (reto, semilla, tope de nivel; autor, 2026-12-10).
 
 ## Pendiente del autor
 
@@ -32,7 +32,7 @@ Todo en `TAREAS-AUTOR.md`, con enlace fijo en cada mensaje.
 
 ## Defectos conocidos
 
-- Solo ordenador desde 2026-11-08: falta medir los FPS en los PC del autor y sus amigos.
+- Solo ordenador desde 2026-11-08: FPS bien en el portátil del autor (2026-12-10); faltan sus amigos.
 - En la caldera del Fuego, `mundo` gasta más llamadas de dibujo de su reparto (`ARCHITECTURE.md`).
 - Las estatuas del museo son provisionales hasta tener las seis de Meshy; queda gente de KayKit en
   algunos pueblos.
