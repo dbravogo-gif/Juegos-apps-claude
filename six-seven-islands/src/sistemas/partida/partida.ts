@@ -104,6 +104,8 @@ export class Partida implements Subsistema {
   modo: Modo = 'explorar';
   /** El equipo (hasta 6) y la mochila (objeto → cuántos). Se llenan al elegir la inicial. */
   equipo: Criatura[] = [];
+  /** La caja del refugio: las que no caben en el equipo (core/caja.ts; autor, 2026-12-11). */
+  caja: Criatura[] = [];
   mochila: Record<string, number> = {};
   /** El repartidor de experiencia, encendido o apagado desde la mochila (D3, 2026-11-26). */
   repartir = false;
@@ -244,6 +246,7 @@ export class Partida implements Subsistema {
       isla: this.datos.numero,
       explorar: structuredClone(this.estado),
       equipo: structuredClone(this.equipo),
+      ...(this.caja.length ? { caja: structuredClone(this.caja) } : {}),
       mochila: { ...this.mochila },
       ultimoRefugio: this.ultimoRefugio,
       refugios: { ...this.refugios },
@@ -471,6 +474,7 @@ export class Partida implements Subsistema {
       this.estado.inicial = e.inicial;
     }
     this.equipo = cambiarRetiradas(g.equipo, ESPECIES_RETIRADAS, DATOS);
+    this.caja = cambiarRetiradas(g.caja ?? [], ESPECIES_RETIRADAS, DATOS);
     this.mochila = g.mochila;
     this.ultimoRefugio = this.interiores.has(g.ultimoRefugio) ? g.ultimoRefugio : this.datos.refugio;
     this.refugios = { ...g.refugios };
@@ -809,6 +813,13 @@ export class Partida implements Subsistema {
         );
         break;
       }
+      case 'caja':
+        // El ordenador del refugio: la caja, en el subsistema «menu».
+        this.modo = 'menu';
+        this.entrada.olvidar();
+        this.ctx.eventos.emit('sonido:tocar', { nombre: 'confirmar' });
+        this.ctx.eventos.emit('caja:abrir', {});
+        break;
       case 'letrero':
         // Cada línea del texto, una caja del diálogo.
         this.abrir({ lineas: ev.texto.split('\n').map((texto) => ({ texto })) }, 'letrero');
@@ -1099,6 +1110,7 @@ export class Partida implements Subsistema {
     inicial: string | null;
     dialogo: string | null;
     equipo: { especie: string; nivel: number; vida: number; exp: number }[];
+    caja: { especie: string; nivel: number }[];
     mochila: Record<string, number>;
     dinero: number;
     vencidos: string[];
@@ -1114,6 +1126,7 @@ export class Partida implements Subsistema {
       inicial: this.estado.inicial,
       dialogo: this.dialogo ? lineaActual(this.dialogo).texto : null,
       equipo: this.equipo.map((c) => ({ especie: c.especie, nivel: c.nivel, vida: c.vida, exp: c.exp })),
+      caja: this.caja.map((c) => ({ especie: c.especie, nivel: c.nivel })),
       mochila: { ...this.mochila },
       dinero: this.dinero,
       vencidos: [...this.vencidos],

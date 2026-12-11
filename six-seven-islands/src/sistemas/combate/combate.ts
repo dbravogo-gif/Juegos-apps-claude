@@ -36,6 +36,7 @@ import { CLIMAS, describirMovimiento } from '../../core/describir';
 import { agarrada, climaActual, debeRecargar, delAliado, esperaTransformacion, iniciarCombate, objetivoDe, objetoUtilEnCombate, reemplazar, resolverTurno, type Accion, type EstadoCombate, type Evento, type FichaCombate, type Ref, type Resultado } from '../../core/combate';
 import { separar, soltarPiezas, trocear } from '../../arte/despiece';
 import { nombreDe } from '../../core/criatura';
+import { guardarCapturada, MAX_EQUIPO } from '../../core/caja';
 import type { Clima, Criatura, EstadisticaCombate } from '../../core/modelo';
 import { CALIDAD_ZONA, MEDIA_BLANCA, MEDIA_VERDE, zonaBarra } from '../../core/captura';
 import { crearRng } from '../../core/rng';
@@ -133,8 +134,6 @@ const SACUDIDA_MAXIMA = 0.12;
 const BOLSILLOS_COMBATE: readonly IdBolsillo[] = ['botiquin', 'cubos'];
 /** Segundos que tarda la flecha de la barra de captura en cruzarla de lado a lado. */
 const BARRIDO = 1.1;
-/** Cuántas criaturas caben en el equipo. */
-const MAX_EQUIPO = 6;
 
 const NOMBRE_TIPO = new Map<string, string>(TIPOS.map((t) => [t.id, t.nombre]));
 const COLOR_TIPO = new Map<string, number>(TIPOS.map((t) => [t.id, t.color]));
@@ -851,7 +850,12 @@ export class Combate implements Subsistema {
         // Sin las del amigo, que van detrás de las tuyas.
         this.partida.equipo = e.lados[0].equipo.slice(0, this.nPropias);
         if (e.fin !== 'derrota') this.partida.subidasFuera.clear();
-        if (e.capturada && this.partida.equipo.length < MAX_EQUIPO) this.partida.equipo.push(e.capturada);
+        // Con el equipo lleno, a la caja del refugio (autor, 2026-12-11; antes se soltaba).
+        if (e.capturada) {
+          const { equipo, caja } = guardarCapturada(this.partida.equipo, this.partida.caja, e.capturada, DATOS);
+          this.partida.equipo = equipo;
+          this.partida.caja = caja;
+        }
         if (e.fin === 'victoria' && this.entrenador) {
           // Con dos líderes, primero el otro: lo que dice al volver es lo del principal.
           const pareja = this.partida.datos.entrenadores[this.entrenador]?.pareja;
@@ -1359,7 +1363,7 @@ export class Combate implements Subsistema {
             const cabe = this.partida.equipo.length < MAX_EQUIPO;
             // El cubo se queda cerrado en la plataforma y suelta unas chispas que suben.
             this.encolar({ texto: `¡Has capturado a ${nombre}!`, sonido: 'captura', duracion: 1.6, saltable: true, empezar: () => this.chispasCubo(0xffe39a, 1) });
-            if (!cabe) this.encolar({ texto: 'Pero tu equipo está lleno: se queda en libertad.', duracion: 1.6, saltable: true });
+            if (!cabe) this.encolar({ texto: 'Tu equipo está lleno: la mandas a la caja. La verás en el ordenador de cualquier refugio.', duracion: 2, saltable: true });
           } else {
             // El cubo se abre y la salvaje sale de un rebote.
             this.encolar({

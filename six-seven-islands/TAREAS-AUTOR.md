@@ -95,6 +95,10 @@ En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a ot
 
 **Nuevo (2026-12-11, última hora):**
 
+0. **Caja de criaturas** en todos los refugios (los 20 de las cinco islas): el ordenador junto al
+   mostrador. Ponte delante y pulsa A: arriba tu equipo y debajo la caja; A pasa la elegida al otro
+   lado (la que dejas se cura). Si capturas con el equipo lleno, va sola a la caja. ¿Te vale así, o
+   prefieres poder abrirla desde cualquier sitio?
 1. **Medidor de alturas** (modo desarrollador: Z → Desarrollador → Alturas). Cada línea sale a tamaño
    real junto a tu silueta (1,70 m), y cada raya es un metro. ← → otra criatura; ↑ ↓ más alta o más baja
    (de 0,1 m en 0,1 m, y desde 2 m, de medio en medio); A la prueba en un combate; Esc sale. Se guarda en

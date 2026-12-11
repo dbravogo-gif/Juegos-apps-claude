@@ -36,6 +36,8 @@ export interface MapaEventos {
   'menu:abrir': Record<string, never>;
   /** Se abre la tienda, al acabar de hablar con el tendero; `discos`, el mostrador de discos de técnicas. */
   'tienda:abrir': { discos?: boolean };
+  /** Se abre la caja de las criaturas, en el ordenador de un refugio. */
+  'caja:abrir': Record<string, never>;
   /** Se abre un servicio de una casa al acabar de hablar: poner motes o recordar ataques. */
   'servicio:abrir': { tipo: 'motes' | 'recordar' };
   /** Al empezar una partida nueva: el nombre y la persona elegidos. */

@@ -100,6 +100,8 @@ export function generarInterior(op: OpcionesInterior): InteriorGenerado {
       for (let x = 1; x <= w; x++) g[2][x] = 'c';
       pon(1, 1, 'h');
       pon(w, 1, 'h');
+      // El ordenador de la caja (autor, 2026-12-11), junto a la pared y delante del mostrador.
+      pon(1, 3, 'k');
       if (d >= 6) pon(1, d - 2, 'l');
       if (op.plantas === 2 && d >= 5) escalera(w, 3);
       plantas();
