@@ -40,7 +40,7 @@ export const TONO_BRILLO: Readonly<Record<string, TonosBrillo>> = {
   'cx1': { tono: 188, objetivo: 295, negro: 55, estilo: 'C' }, // saturación 0.058, luz 0.61
   'inicial-agua': { tono: 224, objetivo: 325, negro: 55, estilo: 'C' }, // saturación 0.052, luz 0.53
   'inicial-electrico': { tono: 229, objetivo: 110, negro: 295, estilo: 'C' }, // saturación 0.056, luz 0.64
-  'inicial-infernal': { tono: 47, objetivo: 235, negro: 325, estilo: 'A' }, // saturación 0.105, luz 0.46
+  'inicial-infernal': { tono: 46, objetivo: 235, negro: 325, estilo: 'A' }, // saturación 0.116, luz 0.59
   'inicial-planta': { tono: 79, objetivo: 265, negro: 355, estilo: 'C' }, // saturación 0.056, luz 0.46
   'inicial-roca': { tono: 326, objetivo: 140, negro: 235, estilo: 'B' }, // saturación 0.102, luz 0.43
   'inicial-tierra': { tono: 25, objetivo: 170, negro: 265, estilo: 'C' }, // saturación 0.075, luz 0.53

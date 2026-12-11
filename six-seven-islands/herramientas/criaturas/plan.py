@@ -115,7 +115,7 @@ LAMINA = 'Lámina del autor.'
 INICIALES = [
     ('agua', 'Cronti → Chicront → Krantacor', ['Agua', 'Agua', 'Agua'], 'Nombres del autor; la 1.ª forma ya está hecha.'),
     ('planta', None, ['Planta', 'Planta', 'Planta/Mental'], 'El lagarto chamán, que acaba en chamán de Planta/Mental; la 1.ª forma ya está hecha.'),
-    ('infernal', None, ['Infernal', 'Infernal/Acero', 'Infernal/Acero'], 'El elefante de orejas de fuego que se blinda al crecer: la 2.ª y la 3.ª, Infernal/Acero (autor, 2026-12-09).'),
+    ('infernal', None, ['Infernal', 'Infernal', 'Infernal/Acero'], 'El mono de fuego que acaba en arquero con armadura: Infernal/Acero solo la 3.ª; estadísticas como Fennekin, Braixen y Delphox (autor, 2026-12-11; antes, un elefante). Nombres provisionales, los del elefante.'),
     ('roca', 'Armalito → Uralito → Reactolito', ['Roca', 'Roca/Veneno', 'Roca/Veneno'], 'Lámina del autor; la 1.ª forma ya está hecha.'),
     ('tierra', None, ['Tierra', 'Tierra/Espectral', 'Tierra/Espectral'],
      'Por diseñar: la inicial del pueblo de los pueblos sepultados por el volcán. Una cría de tierra y ceniza que, al evolucionar, gana un aire espectral. Que no se parezca a las otras cuatro iniciales.'),

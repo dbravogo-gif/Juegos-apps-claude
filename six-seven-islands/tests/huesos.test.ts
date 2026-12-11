@@ -17,7 +17,7 @@ interface Nodo {
 /** Los huesos de un GLB con su posición en las coordenadas del modelo, y su alto. */
 async function huesosDe(archivo: string): Promise<{ nombres: string[]; planos: HuesoPlano[]; alto: number }> {
   const fs = (await import('node:fs' as string)) as { readFileSync(ruta: URL): Uint8Array };
-  const datos = fs.readFileSync(new URL(`../public/modelos/esqueletos/${archivo}`, import.meta.url));
+  const datos = fs.readFileSync(new URL(`../public/modelos/${archivo}`, import.meta.url));
   const vista = new DataView(datos.buffer, datos.byteOffset, datos.byteLength);
   const largo = vista.getUint32(12, true);
   const g = JSON.parse(new TextDecoder().decode(datos.subarray(20, 20 + largo))) as {
@@ -55,7 +55,7 @@ async function roles(archivo: string): Promise<Map<string, Rol>> {
 
 describe('esqueletos: el papel de cada hueso', () => {
   it('la inicial de fuego: dos piernas, tronco hasta los hombros y las colas sueltas', async () => {
-    const r = await roles('inicial-infernal-3.glb');
+    const r = await roles('iniciales/inicial-infernal-3.glb');
     for (const h of ['Bone_005', 'Bone_004', 'Bone_002', 'Bone_009', 'Bone_006']) expect(r.get(h), h).toBe('pierna');
     for (const h of ['Bone_001', 'Bone_011', 'Bone_010']) expect(r.get(h), h).toBe('tronco');
     // Los brazos, la cabeza y las colas (que bajan hasta cerca del suelo, pero salen de la espalda).
@@ -63,21 +63,21 @@ describe('esqueletos: el papel de cada hueso', () => {
   });
 
   it('la inicial de planta: la cola larga que llega al suelo no es una pierna', async () => {
-    const r = await roles('inicial-planta-3.glb');
+    const r = await roles('esqueletos/inicial-planta-3.glb');
     for (const h of ['Bone_025', 'Bone_029']) expect(r.get(h), h).toBe('pierna');
     for (const h of ['Bone_021', 'Bone_013']) expect(r.get(h), h).toBe('suelto');
     expect(r.get('Bone_001')).toBe('tronco');
   });
 
   it('la inicial de roca: la cola tumbada hacia atrás tampoco', async () => {
-    const r = await roles('inicial-roca-3.glb');
+    const r = await roles('esqueletos/inicial-roca-3.glb');
     for (const h of ['Bone_005', 'Bone_008']) expect(r.get(h), h).toBe('pierna');
     for (const h of ['Bone_013', 'Bone_009']) expect(r.get(h), h).toBe('suelto');
     for (const h of ['Bone_014', 'Bone_022']) expect(r.get(h), h).toBe('tronco');
   });
 
   it('Kurokin, a cuatro patas: patas y caderas quietas, cabeza, alas y cola sueltas', async () => {
-    const r = await roles('034-2.glb');
+    const r = await roles('esqueletos/034-2.glb');
     for (const h of ['frontLeg.L_01', 'frontLeg.R_01', 'rearLeg.L_01', 'rearLeg.R_01', 'spine_03', 'spine_04']) expect(r.get(h), h).toBe('pierna');
     expect(r.get('spine_02')).toBe('tronco');
     for (const h of ['head_01', 'wing.L_01', 'wing.R_01', 'tail_01']) expect(r.get(h), h).toBe('suelto');

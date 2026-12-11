@@ -14,13 +14,8 @@ Actualizado: 2026-12-11.
   vuelta corta en barca a Los Órganos, y el barco a La Palma. Unas 3.200 casillas y 14 entrenadores
   (Lanzarote tiene unas 3.900 y 10; Fuerteventura, 5.300 y 15). El gimnasio, más adelante.
 - **Lanzarote:** qué entrenadores y zonas de captura hay que mejorar.
-- **La inicial de fuego nueva (el mono), en lugar del elefante:**
-  - **Nombres:** Nokoribi («brasas») vale para un mono; Hinozö («elefante de fuego») y Dumbotron (de
-    Dumbo) no. ¿Me das los de la 2.ª y la 3.ª, o te propongo tres de cada?
-  - **Tipos:** recomiendo Infernal y, desde la 2.ª, Infernal/Lucha (ninguna inicial es de Lucha). O
-    seguir Infernal/Acero (lleva armadura), o solo Infernal.
-  - **Estadísticas:** recomiendo pasarla a rápida y de golpes físicos, con el mismo total (el
-    elefante era lento, aguantador y de ataques mágicos). O dejar las del elefante.
+- **Los nombres de la inicial de fuego (el mono):** de momento lleva los del elefante (Nokoribi, Hinozö
+  y Dumbotron). Dímelos cuando los tengas.
 
 ## 2. Subir
 
@@ -28,7 +23,7 @@ Cada cosa, a su enlace de subida, con el nombre que se indica.
 
 | Qué | Dónde | Nombre |
 | --- | --- | --- |
-| Inicial de fuego nueva (el mono): imagen y GLB de las formas 1 y 2, e imagen de la 3 (su GLB ya lo tengo). Con esqueleto (Rigging), mejor: así se puede animar | [meshy](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/criaturas/meshy) | «Pok X. Inicial fuego 1» (.webp y .glb), «Pok X. Inicial fuego 2» (.webp y .glb), «Pok X. Inicial fuego 3» (.webp) |
+| Estatua del mono para el museo (opcional; como las otras, en arenisca con su pedestal bajo). Mientras, sale su 3.ª forma en piedra | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Estatua fuego mono» |
 | Buey de la romería quieto y comiendo (solo llegó caminando; no es imprescindible: quieto puedo sacarlo del primer paso) | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Buey romeria quieto», «Buey romeria comiendo» |
 | Iniciales acercándose y oliendo la mano (la escena de recibir la inicial): la cría, forma 1 de cada una | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Inicial agua oler», «Inicial roca oler»… |
 | Packs de sonido de Kenney (sección 3) | [sonidos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/sonidos) | El .zip tal cual |
@@ -120,12 +115,15 @@ En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a ot
 
 **Nuevo (2026-12-11):**
 
-0. **Criaturas animadas con esqueleto (prueba).** En la web publicada, añade `?animaciones` al final
+1. **La inicial de fuego nueva, el mono,** en sus tres formas: elígela al empezar o mírala en la caja de
+   criaturas del modo desarrollador. Infernal, e Infernal/Acero la 3.ª; rápida y de ataques mágicos,
+   como Fennekin. Su brillante sale azul. Puntúa de 1 a 5 cómo se ve en combate.
+2. **Criaturas animadas con esqueleto (prueba).** En la web publicada, añade `?animaciones` al final
    de la dirección del juego. Delante, las cuatro con esqueleto moviendo los huesos; detrás, las
    mismas como se ven ahora. Repiten lo que hacen en combate: atacar, recibir un golpe, debilitarse
    y volver (espacio pausa; L, cámara lenta; 1 a 4 acercan cada una). Puntúa de 1 a 5 y dime si
-   subo con esto el resto de esqueletos o lo dejamos. La de fuego de tu archivo no es Nokoribi.
-1. **Las brillantes, mira cómo han quedado.** Cada línea lleva al azar uno de tres estilos, quitando
+   subo con esto el resto de esqueletos o lo dejamos.
+3. **Las brillantes, mira cómo han quedado.** Cada línea lleva al azar uno de tres estilos, quitando
    los que salen de un solo color (como la B de Ravich) o casi igual que la normal. En
    [esta hoja](conceptos/brillantes/estilos-abc.png) sale cada línea normal y en los tres estilos; el
    recuadro verde ✓ es el que lleva y los ✗ apagados, los descartados:
@@ -136,13 +134,13 @@ En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a ot
 
    Si quieres cambiar alguna, dime su número y su letra, por ejemplo «4A, 30C». Se ven en el juego
    en Z → Desarrollador → Caja de criaturas → «✦ Brillantes: sí». Puntúa de 1 a 5 cómo te gustan.
-2. **Las estatuas del museo,** con su color de roca.
-3. **Los barcos,** de unas seis barcas (San Sebastián, Los Cristianos, Corralejo).
-4. **La selección de personaje:** las cuatro cartas, iguales de tamaño y de fondo.
-5. **Los fondos nuevos** (sección 5), y las rivales un poco más a la derecha en los de Tenerife. ¿Pisan
+4. **Las estatuas del museo,** con su color de roca.
+5. **Los barcos,** de unas seis barcas (San Sebastián, Los Cristianos, Corralejo).
+6. **La selección de personaje:** las cuatro cartas, iguales de tamaño y de fondo.
+7. **Los fondos nuevos** (sección 5), y las rivales un poco más a la derecha en los de Tenerife. ¿Pisan
    bien?
-6. **Papeleras y baúles:** objeto solo en un 15 % y nunca uno clave.
-7. **El recordador** se queda en **500** por ataque. Con el simulador: al llegar a Gran Canaria habrás
+8. **Papeleras y baúles:** objeto solo en un 15 % y nunca uno clave.
+9. **El recordador** se queda en **500** por ataque. Con el simulador: al llegar a Gran Canaria habrás
    ganado unos 12.000, y sus entrenadores pagan 19.500 más. 500 es menos que dos pociones y la mitad
    del disco más barato (1.000). Si lo quieres más caro, dime cuánto.
 

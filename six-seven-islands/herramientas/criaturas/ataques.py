@@ -188,7 +188,7 @@ at('espectral', 'V', 'mas-alla', 'Más allá', 'magico', 120, 80, 5)
 at('espectral', 'estado', 'poseer', 'Poseer', 'estado', 0, 85, 15, [estado('colera', 100)])
 
 # ── Acero: subir el Escudo propio; retroceso ──────────────────────────────────────────────────
-at('acero', 'I', 'trompazo-de-hierro', 'Trompazo de hierro', 'fisico', 40, 100, 35, origen=EX, hoy='35 · 100 · 35')
+at('acero', 'I', 'trompazo-de-hierro', 'Manotazo de hierro', 'fisico', 40, 100, 35, origen=EX, hoy='35 · 100 · 35')
 at('acero', 'II', 'tajo', 'Tajo', 'fisico', 55, 100, 25, [retro(20)], origen=LY)
 at('acero', 'II', 'tanido', 'Tañido', 'magico', 55, 100, 25, [sube('escudo', 10)])
 at('acero', 'III', 'naife', 'Naife', 'fisico', 70, 100, 20, [retro(20)])

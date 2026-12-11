@@ -36,12 +36,12 @@ export const MODELO_FINAL_INICIAL: Readonly<Record<string, string>> = {
 /**
  * Las estatuas de Meshy del museo (autor, 2026-12-10): la forma final de cada inicial en arenisca, con
  * su pedestal bajo, y con el color de su textura (autor, 2026-12-11: «las prefiero del color roca que
- * tenían»). Sustituyen a la forma final pintada en piedra.
+ * tenían»). Sustituyen a la forma final pintada en piedra. La de fuego (el mono, 2026-12-11) aún no
+ * tiene la suya: sale su forma final en piedra.
  */
 export const MODELO_ESTATUA: Readonly<Record<string, string>> = {
   agua: 'estatuas/agua.glb',
   electrico: 'estatuas/electrico.glb',
-  infernal: 'estatuas/infernal.glb',
   planta: 'estatuas/planta.glb',
   roca: 'estatuas/roca.glb',
   tierra: 'estatuas/tierra.glb',
@@ -52,16 +52,13 @@ export type Acabado = 'color' | 'piedra';
 /**
  * Retoques de color por modelo, cuando la textura de Meshy sale más oscura que su dibujo. `luz`
  * aclara las sombras (una curva sobre el color lineal: 1 lo deja igual; menos, aclara más lo oscuro
- * que lo claro). La inicial de fuego salió casi negra (gris 23 sobre 255 en pantalla) cuando su
- * dibujo es gris carbón (unos 65): con 0,7 queda en unos 55 y las llamas, igual de naranjas
- * (autor, 2026-11-13).
+ * que lo claro). Se usó con el elefante, la inicial de fuego de antes (autor, 2026-11-13).
  */
 /**
  * Retoques por modelo: `luz`, la de su textura; `giro`, radianes sobre el eje vertical antes de
  * medirlo, para los que Meshy no hizo mirando al frente (+z).
  */
 export const RETOQUE: Readonly<Record<string, { luz?: number; giro?: number; pies?: number }>> = {
-  'iniciales/inicial-infernal-1.glb': { luz: 0.7 },
   // `pies`: la parte del alto que queda por debajo de los pies, y se hunde en el suelo. La 3.ª de Agua
   // apoya el bastón más abajo que los pies (del 0 al 12 % del alto; los pies, desde el 17 %): sin
   // esto flotaba sobre el pedestal, sujeta por el bastón (autor, 2026-12-09).

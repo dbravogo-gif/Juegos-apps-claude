@@ -36,7 +36,7 @@ for e in especies:
     if e[0][0] not in LINEAS_INICIALES: quintiles[e[0][1]].append(e)
 quintiles[5] += legendarias
 assert sum(len(f) for q in quintiles.values() for f in q) == 188
-INI = [('Inicial Agua (caimán)', 'Agua'), ('Inicial Planta (lagarto chamán)', 'Planta'), ('Inicial Infernal (elefante)', 'Infernal'), ('Inicial Roca (armadillo)', 'Roca')]
+INI = [('Inicial Agua (caimán)', 'Agua'), ('Inicial Planta (lagarto chamán)', 'Planta'), ('Inicial Infernal (mono)', 'Infernal'), ('Inicial Roca (armadillo)', 'Roca')]
 
 wb = Workbook()
 ws = wb.active
