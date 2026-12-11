@@ -20,7 +20,8 @@ repartidos y estilo A, B (a dos tonos) o C al azar, sin los monocromos (2026-12-
    gimnasios y la pelea opcional del aeropuerto del sur de Tenerife.
 2. Criaturas: `CRIATURAS.md` y `PLAN-CRIATURAS.md`, al juego con `herramientas/criaturas/juego.py`
    (los datos son generados: una prueba lo exige). Personajes del autor en `conceptos/personajes/`.
-3. Lo que el autor suba (`TAREAS-AUTOR.md`): sonidos de Kenney y música de los gimnasios. Animar
+3. Lo que elija el autor (`TAREAS-AUTOR.md`): los efectos grabados de Kenney, candidatos en Probar
+   sonidos (`src/assets/efectos/`); la música de los cinco gimnasios ya suena. Animar
    criaturas con los esqueletos de Meshy: prueba en `?animaciones`, a la espera del autor (`DISENO.md`).
 4. Al final: «Reglas de la partida» (reto, semilla, tope de nivel; autor, 2026-12-10).
 

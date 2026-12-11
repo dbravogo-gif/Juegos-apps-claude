@@ -20,41 +20,22 @@ Cada cosa, a su enlace de subida, con el nombre que se indica.
 | Estatua del mono para el museo (opcional; como las otras, en arenisca con su pedestal bajo). Mientras, sale su 3.ª forma en piedra | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Estatua fuego mono» |
 | La imagen de Euphoraz (llegó solo el .glb; mientras, uso una foto sacada del modelo) y el .glb de Guayota (llegó solo la imagen: hasta entonces no sale en el juego) | [meshy](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/criaturas/meshy) | «Pok77. Euphoraz», «Pok44. Guayota» |
 | Iniciales acercándose y oliendo la mano (la escena de recibir la inicial): la cría, forma 1 de cada una | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Inicial agua oler», «Inicial roca oler»… |
-| Packs de sonido de Kenney (sección 3) | [sonidos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/sonidos) | El .zip tal cual |
 | Fondos de combate repintados (sección 5) | [fondos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/fondos) | «Fondos Combate <paisaje>» |
-| Música de cada gimnasio (sección 3) | [gimnasios](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/src/assets/musica/gimnasios) | Tal cual se descarga; Claude la renombra |
 | Música de Pixabay, tal cual se descarga: combates normales, importantes y ciudades | `src/assets/musica/LEEME.md` | La carpeta de cada una |
 
 ## 3. Sonido
 
-Lo que pediste: golpes según la eficacia, inicio de combate, uno para cada gimnasio y la evolución.
-Estos son los que quiero, en concreto. Las pistas de Pixabay no las he podido escuchar (Claude no
-oye): si alguna no te gusta, cámbiala por otra de la misma búsqueda.
-
-- **Golpes, inicio de combate y evolución:** tres packs de Kenney, gratis y CC0 (libres, sin
-  atribución). Su web no deja descargar a Claude. En cada página, «Download» y después «Continue
-  without donating»; sube cada .zip tal cual a
-  [sonidos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/sonidos):
-  - [Impact Sounds](https://kenney.nl/assets/impact-sounds): 130 golpes;
-  - [RPG Audio](https://kenney.nl/assets/rpg-audio): golpes, metal y magia;
-  - [Music Jingles](https://kenney.nl/assets/music-jingles): fanfarrias cortas, para el inicio de
-    combate y la evolución.
-
-  Con eso pongo 3 o 4 candidatos de cada cosa en Opciones → Probar sonidos, y tú eliges. Si alguno
-  te sirve para los **sonidos de rango** (salvaje que aparece, criatura que sale), dímelo.
-- **Música de cada gimnasio** (la del Eléctrico ya suena). Sube cada MP3 tal cual a
-  [gimnasios](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/src/assets/musica/gimnasios)
-  y dime de qué gimnasio es:
-  - **Roca** (Lanzarote): [Afro percussion loop 2](https://pixabay.com/sound-effects/musical-afro-percussion-loop-2-98bpm-164717/),
-    tambores en bucle. Otras: [tribal drums](https://pixabay.com/music/search/drum%20loops/).
-  - **Aire** (Fuerteventura): [Missing in wind](https://pixabay.com/music/world-missing-in-wind-japanese-ancient-flute-simulate-wind-sound-166932/),
-    flauta que imita el viento.
-  - **Lucha** (Agaete): [Intense Taiko War Drums](https://pixabay.com/music/adventure-intense-taiko-war-drums-for-epic-action-and-cinematic-trailers-428826/),
-    tambores con mucha fuerza. Otras: [taiko](https://pixabay.com/music/search/taiko/).
-  - **Agua** (Puerto de la Cruz): [Deep Water Adventure](https://pixabay.com/music/ambient-deep-water-adventure-ambient-underwater-music-167787/).
-    Ojo: es tranquila y el gimnasio es de regatas; si la quieres con más ritmo, busca «sea
-    adventure».
-- **El enlace de Pixabay de la del Eléctrico**, para apuntarla en los créditos.
+- **Elige los golpes, el inicio de combate y la evolución** (de los packs de Kenney que subiste):
+  Z → Opciones → Probar sonidos, al final de la lista. Hay 3 o 4 de cada uno: golpe normal, eficaz y
+  poco eficaz (A a C), empieza un combate y evoluciona (A a D). Dime la letra de cada uno, por
+  ejemplo «normal B, eficaz A, poco eficaz C, combate D, evolución A», y los pongo en el juego. Los
+  elegí sin oírlos (Claude no oye). Si alguno te sirve para los **sonidos de rango** (salvaje que
+  aparece, criatura que sale), dímelo.
+- **La música de los gimnasios ya suena** en los cinco: Roca, Aire (tu «viento»), Eléctrico, Lucha y
+  Agua, dentro del gimnasio y en sus combates.
+- **Para los créditos:** el enlace de Pixabay de la del Eléctrico, y si las otras cuatro son las que
+  te propuse (Afro percussion loop 2, Missing in wind, Intense Taiko War Drums y Deep Water
+  Adventure); si alguna no, su enlace.
 
 ## 4. Modelos de Meshy que faltan (prompts para Gemini)
 

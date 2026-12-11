@@ -40,6 +40,7 @@ import type { Ctx, Subsistema } from '../../motor/motor';
 import type { Entrada } from '../entrada/entrada';
 import type { Partida } from '../partida/partida';
 import { EFECTOS, sonidoActivo, type NombreEfecto } from '../sonido/sonido';
+import { EFECTOS_CANDIDATOS, candidatos } from '../sonido/efectos-grabados';
 
 type Pantalla =
   | 'cerrado'
@@ -136,6 +137,8 @@ const NOMBRE_ESTADO: Record<string, string> = { quemado: 'Quemada', dormido: 'Do
 const NOMBRE_CATEGORIA: Record<string, string> = { fisico: 'Física', magico: 'Mágica', estado: 'Estado' };
 /** Cómo se llama cada efecto de sonido en «Probar sonidos». */
 // null: una pieza que solo suena debajo de otra; no sale en «Probar sonidos».
+/** Los efectos grabados candidatos (src/assets/efectos/<efecto>/<letra>.mp3). */
+const CANDIDATOS = candidatos(import.meta.glob<string>('../../assets/efectos/*/*.{mp3,ogg,wav}', { eager: true, query: '?url', import: 'default' }));
 const NOMBRE_EFECTO: Record<NombreEfecto, string | null> = {
   seleccion: 'Mover el cursor',
   confirmar: 'Aceptar',
@@ -863,6 +866,10 @@ export class Menu implements Subsistema {
           if (texto === null) return [];
           return [{ texto, detalle: 'Escúchalo.', activa: true, elegir: () => this.ctx.eventos.emit('sonido:tocar', { nombre: n }) }];
         });
+        // Los grabados candidatos, para elegir uno de cada (dime, por ejemplo, «golpe eficaz B»).
+        for (const c of CANDIDATOS) {
+          this.opciones.push({ texto: `${EFECTOS_CANDIDATOS[c.efecto]} · ${c.letra}`, detalle: 'Grabado, para elegir. Escúchalo.', activa: true, elegir: () => this.ctx.eventos.emit('sonido:muestra', { url: c.url }) });
+        }
         break;
       case 'exportar':
         this.titulo.textContent = 'Exportar partida';

@@ -52,6 +52,8 @@ export interface MapaEventos {
   'combate:rival': { entrenador: string | null; soloEvolucion?: boolean };
   /** Que suene un efecto de la tabla EFECTOS de «sonido». */
   'sonido:tocar': { nombre: string };
+  /** Que suene un efecto grabado candidato (efectos-grabados.ts), para que el autor elija. */
+  'sonido:muestra': { url: string };
   /** La vitrina 3D de una criatura (subsistema «estudio»): junto a su ficha o a pantalla completa. */
   /** `brillante`: con los colores de brillante de su línea (core/brillo.ts); sin él, los de siempre. */
   'estudio:mostrar': { especie: string; modo: 'ficha' | 'grande'; brillante?: boolean };
