@@ -139,7 +139,9 @@ la zona siguiente**. El fallo **le devuelve al refugio con menos dinero**.
 - **Las iniciales:** 4, todas con líneas de 3 formas (autor, 2026-11-10):
   - Agua, que no acaba en Hielo: un caimán con una burbuja de agua en la cabeza;
   - Planta, que acaba en chamán (Planta/Mental): un lagarto con hojas y musgo;
-  - Infernal: un elefante de orejas de fuego que acaba en mamut acorazado;
+  - Infernal: un mono de fuego que acaba en arquero con armadura, Infernal/Acero solo en la 3.ª y
+    con estadísticas como Fennekin, Braixen y Delphox (autor, 2026-12-11; antes, un elefante). Los
+    nombres, provisionales: los del elefante hasta que el autor dé los suyos;
   - Roca, con Veneno en la segunda y la tercera forma: un armadillo de piedra. Sustituye a
     Planta/Veneno. Su historia se hace con el autor (la del museo es provisional).
   - **Ciclo del autor:** el agua gana a la roca, la roca al fuego, el fuego a la planta y la

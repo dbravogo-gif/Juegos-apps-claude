@@ -116,7 +116,7 @@ export const ATAQUES: readonly Movimiento[] = [
   { id: 'aparecido', nombre: 'Aparecido', tipo: 'espectral', categoria: 'magico', poder: 85, precision: 100, pp: 15, efectos: [{ tipo: 'estado', estado: 'colera', prob: 10 }] },
   { id: 'mas-alla', nombre: 'Más allá', tipo: 'espectral', categoria: 'magico', poder: 120, precision: 80, pp: 5 },
   { id: 'poseer', nombre: 'Poseer', tipo: 'espectral', categoria: 'estado', poder: 0, precision: 85, pp: 15, efectos: [{ tipo: 'estado', estado: 'colera', prob: 100 }] },
-  { id: 'trompazo-de-hierro', nombre: 'Trompazo de hierro', tipo: 'acero', categoria: 'fisico', poder: 40, precision: 100, pp: 35 },
+  { id: 'trompazo-de-hierro', nombre: 'Manotazo de hierro', tipo: 'acero', categoria: 'fisico', poder: 40, precision: 100, pp: 35 },
   { id: 'tajo', nombre: 'Tajo', tipo: 'acero', categoria: 'fisico', poder: 55, precision: 100, pp: 25, efectos: [{ tipo: 'retroceso', prob: 20 }] },
   { id: 'tanido', nombre: 'Tañido', tipo: 'acero', categoria: 'magico', poder: 55, precision: 100, pp: 25, efectos: [{ tipo: 'etapa', a: 'propio', estadistica: 'escudo', cambio: 1, prob: 10 }] },
   { id: 'naife', nombre: 'Naife', tipo: 'acero', categoria: 'fisico', poder: 70, precision: 100, pp: 20, efectos: [{ tipo: 'retroceso', prob: 20 }] },

@@ -15,10 +15,9 @@ import { COLORES } from '../../arte/paleta';
 import type { Ctx, Subsistema } from '../../motor/motor';
 import type { Render } from '../render/render';
 
-/** Las cuatro con esqueleto. «Inicial fuego evolucion 3» (el archivo del autor) no es Nokoribi, la de
- * fuego del juego: es otra criatura, así que se compara consigo misma, igual que las demás. */
+/** Las cuatro con esqueleto; cada una se compara consigo misma sin mover los huesos. */
 const PAREJAS = [
-  { nombre: 'Inicial fuego 3 (tu archivo)', modelo: 'esqueletos/inicial-infernal-3.glb' },
+  { nombre: 'Inicial de fuego (3.ª)', modelo: 'iniciales/inicial-infernal-3.glb' },
   { nombre: 'Inicial de planta (3.ª)', modelo: 'esqueletos/inicial-planta-3.glb' },
   { nombre: 'Inicial de roca (3.ª)', modelo: 'esqueletos/inicial-roca-3.glb' },
   { nombre: 'Kurokin', modelo: 'esqueletos/034-2.glb' },

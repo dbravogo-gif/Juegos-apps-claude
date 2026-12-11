@@ -1,6 +1,6 @@
 # Equilibrio de Six-seven islands
 
-Generado el 2026-12-10 con `npm run equilibrio` (`herramientas/simular/`). No se edita a mano.
+Generado el 2026-12-11 con `npm run equilibrio` (`herramientas/simular/`). No se edita a mano.
 
 **Cómo se calcula** (supuestos, para leer los números con cuidado):
 
@@ -18,7 +18,7 @@ La inicial sola a nivel 5, que aún desobedece (hasta el anciano), con 2 pocione
 | --- | --- |
 | agua | 100 % |
 | planta | 97 % |
-| infernal | 100 % |
+| infernal | 99 % |
 | roca | 100 % |
 | tierra | 99 % |
 | electrico | 100 % |
@@ -55,13 +55,13 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 
 | Jefe | Su nivel | Tus niveles | Salvajes | Entrenadores | Dinero | Ganas a la primera | Con la inicial por delante |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Primer entrenador (El Golfo) | 4 | 5, sola | 0 | 0 | 0 | 100 % | — |
+| Primer entrenador (El Golfo) | 4 | 5, sola | 0 | 0 | 0 | 99 % | — |
 | Líder de Roca (Lanzarote) | 11/11/12 | 10 / 8 (12) | 11 | 10 | 2130 | 0 % | 0 % |
-| Líder de Aire (Fuerteventura) | 20/21/22 | 16 / 13 (20) | 31 | 26 | 8930 | 0 % | 14 % |
+| Líder de Aire (Fuerteventura) | 20/21/22 | 16 / 13 (20) | 31 | 26 | 8930 | 0 % | 1 % |
 | 3.er aprendiz Eléctrico (llegada a Gran Canaria) | 24/25 | 18 / 14 (23) | 31 | 31 | 12190 | 0 % | 0 % |
-| Comandante (Roque Nublo) | 24/25/26 | 22 / 18 (28) | 44 | 39 | 17250 | 100 % | 100 % |
-| Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 27 / 21 (34) | 53 | 49 | 25470 | 3 % | 46 % |
-| Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 33 / 26 (42) | 62 | 65 | 43870 | 0 % | 14 % |
+| Comandante (Roque Nublo) | 24/25/26 | 22 / 18 (28) | 44 | 39 | 17250 | 99 % | 100 % |
+| Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 27 / 21 (34) | 53 | 49 | 25470 | 10 % | 24 % |
+| Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 33 / 26 (42) | 62 | 65 | 43870 | 0 % | 3 % |
 
 ### Inicial de roca
 
@@ -84,7 +84,7 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | Líder de Aire (Fuerteventura) | 20/21/22 | 16 / 13 (20) | 31 | 26 | 8930 | 0 % | 0 % |
 | 3.er aprendiz Eléctrico (llegada a Gran Canaria) | 24/25 | 18 / 14 (23) | 31 | 31 | 12190 | 0 % | 0 % |
 | Comandante (Roque Nublo) | 24/25/26 | 22 / 18 (28) | 44 | 39 | 17250 | 100 % | 100 % |
-| Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 27 / 21 (34) | 53 | 49 | 25470 | 0 % | 86 % |
+| Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 27 / 21 (34) | 53 | 49 | 25470 | 0 % | 87 % |
 | Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 33 / 26 (42) | 62 | 65 | 43870 | 0 % | 53 % |
 
 ### Inicial de electrico
@@ -129,12 +129,12 @@ Tu inicial al nivel con que llegas (perfil «normal») contra cada criatura del 
 
 | Jefe | Tu inicial | Sus criaturas: tus golpes · los suyos |
 | --- | --- | --- |
-| Líder de Roca (Lanzarote) | Nokoribi 10 (314) | Kine 11 (237): 3 · 2; Ishiro 11 (350): 4 · 2; Ishiradon 12 (495): 8 · 1 |
-| Líder de Aire (Fuerteventura) | Hinozö 16 (414) | Gullit 20 (270): 4 · 4; Aerund 21 (280): 6 · 5; Azurvan 22 (455): 7 · 3 |
-| 3.er aprendiz Eléctrico (llegada a Gran Canaria) | Hinozö 18 (414) | Tailsan 24 (480): 5 · 1; Seaglide 25 (440): 5 · 2 |
-| Comandante (Roque Nublo) | Hinozö 22 (414) | Dragombo 24 (340): 3 · 9; Dragombo 25 (340): 3 · 6; Dragombo 26 (340): 3 · 6 |
-| Los dos líderes, 2 contra 2 (Agaete) | Hinozö 27 (414) | Koloi 29 (525): 5 · 1; Kurokin 28 (474): 5 · 1; Mineps 29 (390): 2 · 3; Tailsan 29 (480): 5 · 1; Seaglide 30 (440): 5 · 2 |
-| Líder de Agua (Puerto de la Cruz) | Hinozö 33 (414) | Polisilla 34 (475): 6 · 2; Seabrune 35 (468): 3 · 2; Sierpajable 35 (468): 6 · 2; Salmastar 36 (410): 6 · 2 |
+| Líder de Roca (Lanzarote) | Nokoribi 10 (314) | Kine 11 (237): 3 · 2; Ishiro 11 (350): 4 · 1; Ishiradon 12 (495): 6 · 1 |
+| Líder de Aire (Fuerteventura) | Hinozö 16 (405) | Gullit 20 (270): 4 · 3; Aerund 21 (280): 6 · 4; Azurvan 22 (455): 6 · 2 |
+| 3.er aprendiz Eléctrico (llegada a Gran Canaria) | Hinozö 18 (405) | Tailsan 24 (480): 5 · 2; Seaglide 25 (440): 7 · 1 |
+| Comandante (Roque Nublo) | Hinozö 22 (405) | Dragombo 24 (340): 3 · 5; Dragombo 25 (340): 3 · 4; Dragombo 26 (340): 3 · 5 |
+| Los dos líderes, 2 contra 2 (Agaete) | Hinozö 27 (405) | Koloi 29 (525): 4 · 2; Kurokin 28 (474): 5 · 1; Mineps 29 (390): 2 · 1; Tailsan 29 (480): 5 · 2; Seaglide 30 (440): 7 · 1 |
+| Líder de Agua (Puerto de la Cruz) | Hinozö 33 (405) | Polisilla 34 (475): 7 · 2; Seabrune 35 (468): 4 · 1; Sierpajable 35 (468): 7 · 2; Salmastar 36 (410): 7 · 1 |
 
 ### Inicial de roca
 

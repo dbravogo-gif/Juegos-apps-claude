@@ -121,7 +121,7 @@ se usa otra palabra (R8).
 | Cronti → Chicront → Krantacor | Agua · Agua · Agua | Las de Totodile → Croconaw → Feraligatr (autor, 2026-11-19) | Modelos (Pok1-3) |
 | Armalito → Uralito → Reactolito | Roca · Roca/Veneno · Roca/Veneno | Propias (inicial) | Lámina |
 | Lisza → Sporecko → Transcecko | Planta · Planta · Planta/Mental | Propias (inicial) | Modelos (Pok4-6). Los nombres en «-ecko» se quedan (autor, 2026-11-19) |
-| Nokoribi → Hinozö → Dumbotron | Infernal | Propias (inicial) | Modelos (Pok7-9) |
+| Nokoribi → Hinozö → Dumbotron (nombres provisionales) | Infernal; Infernal/Acero la 3.ª | Fennekin → Braixen → Delphox, con los totales de las iniciales | El mono de fuego (autor, 2026-12-11; antes, un elefante) |
 | Tsubomi → Tsuborei → Sunaiki | Tierra · Tierra/Espectral · Tierra/Espectral | Propias (inicial) | Modelos (Pok13-15) |
 | Inicial de Tierra (sin nombre, 3), de otro amigo | Tierra · Tierra/Espectral · Tierra/Espectral | Propias (inicial), por llegar | Por diseñar |
 | Caprún → Roquén → Terracorn | Tierra | Shinx → Luxio → Luxray (Q1) | Lámina |
