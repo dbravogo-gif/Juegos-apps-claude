@@ -14,6 +14,13 @@ Actualizado: 2026-12-11.
   vuelta corta en barca a Los Órganos, y el barco a La Palma. Unas 3.200 casillas y 14 entrenadores
   (Lanzarote tiene unas 3.900 y 10; Fuerteventura, 5.300 y 15). El gimnasio, más adelante.
 - **Lanzarote:** qué entrenadores y zonas de captura hay que mejorar.
+- **La inicial de fuego nueva (el mono), en lugar del elefante:**
+  - **Nombres:** Nokoribi («brasas») vale para un mono; Hinozö («elefante de fuego») y Dumbotron (de
+    Dumbo) no. ¿Me das los de la 2.ª y la 3.ª, o te propongo tres de cada?
+  - **Tipos:** recomiendo Infernal y, desde la 2.ª, Infernal/Lucha (ninguna inicial es de Lucha). O
+    seguir Infernal/Acero (lleva armadura), o solo Infernal.
+  - **Estadísticas:** recomiendo pasarla a rápida y de golpes físicos, con el mismo total (el
+    elefante era lento, aguantador y de ataques mágicos). O dejar las del elefante.
 
 ## 2. Subir
 
@@ -21,6 +28,7 @@ Cada cosa, a su enlace de subida, con el nombre que se indica.
 
 | Qué | Dónde | Nombre |
 | --- | --- | --- |
+| Inicial de fuego nueva (el mono): imagen y GLB de las formas 1 y 2, e imagen de la 3 (su GLB ya lo tengo). Con esqueleto (Rigging), mejor: así se puede animar | [meshy](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/criaturas/meshy) | «Pok X. Inicial fuego 1» (.webp y .glb), «Pok X. Inicial fuego 2» (.webp y .glb), «Pok X. Inicial fuego 3» (.webp) |
 | Buey de la romería quieto y comiendo (solo llegó caminando; no es imprescindible: quieto puedo sacarlo del primer paso) | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Buey romeria quieto», «Buey romeria comiendo» |
 | Iniciales acercándose y oliendo la mano (la escena de recibir la inicial): la cría, forma 1 de cada una | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Inicial agua oler», «Inicial roca oler»… |
 | Packs de sonido de Kenney (sección 3) | [sonidos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/sonidos) | El .zip tal cual |
