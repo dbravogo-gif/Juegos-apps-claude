@@ -29,11 +29,11 @@ export interface DefPersona {
 export const PERSONAS = {
   // Corre: el jugador va a unas 5,5 casillas por segundo, que es paso de carrera. El fotograma 0
   // del andar tiene los pies juntos (uno, 7 cm en el aire): hace de «parado» hasta tener uno.
-  dani: { archivo: 'personas/dani.glb', jugable: { nombre: 'Dani', foto: 'personas/dani.webp' }, mover: { clip: 'Running', pie: 4.1 }, parado: { clip: 'Walking', fotograma: 0 } },
+  dani: { archivo: 'personas/dani.glb', jugable: { nombre: 'Dani', foto: 'personas/carta-dani.webp' }, mover: { clip: 'Running', pie: 4.1 }, parado: { clip: 'Walking', fotograma: 0 } },
   // Los otros tres amigos (autor, 2026-12-09), con las mismas animaciones de Meshy que Dani.
-  hector: { archivo: 'personas/hector.glb', jugable: { nombre: 'Héctor', foto: 'personas/hector.webp' }, mover: { clip: 'Running', pie: 4.1 }, parado: { clip: 'Walking', fotograma: 0 } },
-  jorge: { archivo: 'personas/jorge.glb', jugable: { nombre: 'Jorge', foto: 'personas/jorge.webp' }, mover: { clip: 'Running', pie: 4.1 }, parado: { clip: 'Walking', fotograma: 0 } },
-  aaron: { archivo: 'personas/aaron.glb', jugable: { nombre: 'Aarón', foto: 'personas/aaron.webp' }, mover: { clip: 'Running', pie: 4.1 }, parado: { clip: 'Walking', fotograma: 0 } },
+  hector: { archivo: 'personas/hector.glb', jugable: { nombre: 'Héctor', foto: 'personas/carta-hector.webp' }, mover: { clip: 'Running', pie: 4.1 }, parado: { clip: 'Walking', fotograma: 0 } },
+  jorge: { archivo: 'personas/jorge.glb', jugable: { nombre: 'Jorge', foto: 'personas/carta-jorge.webp' }, mover: { clip: 'Running', pie: 4.1 }, parado: { clip: 'Walking', fotograma: 0 } },
+  aaron: { archivo: 'personas/aaron.glb', jugable: { nombre: 'Aarón', foto: 'personas/carta-aaron.webp' }, mover: { clip: 'Running', pie: 4.1 }, parado: { clip: 'Walking', fotograma: 0 } },
   pescador: { archivo: 'personas/pescador.glb' },
   informatico: { archivo: 'personas/informatico.glb' },
   // Los oficios y los entrenadores (autor, 2026-12-09). Los que traen esqueleto, parados con el

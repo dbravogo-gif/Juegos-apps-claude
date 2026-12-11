@@ -371,9 +371,10 @@ body {
   box-shadow: 0 6px 18px rgb(59 42 32 / 0.18);
 }
 
+/* Las cartas salen de herramientas/cartas-personas.py: misma altura y fondo blanco (autor, 2026-12-11). */
 .inicio-carta img {
   display: block;
-  width: 150px;
+  width: 180px;
   height: 200px;
   object-fit: contain;
 }
@@ -382,7 +383,7 @@ body {
 .inicio-sin-foto {
   display: grid;
   place-items: center;
-  width: 150px;
+  width: 180px;
   height: 200px;
   border-radius: 10px;
   background: #f3e9df;
