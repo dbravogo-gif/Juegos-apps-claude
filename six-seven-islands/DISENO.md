@@ -510,9 +510,11 @@ pequeño en el pueblo y la ruta costera se queda fuera (`LA-PALMA.md`).
     del de su color, para que lo negro cambie sin quedar de un solo color (autor: «están bien los
     shiny como propones»). La de fuego, siempre A. El autor cambia la que quiera en
     `src/data/brillo.ts`.
-  - **Animar criaturas con esqueletos de Meshy: descartado** (autor: «si para los otros no es útil,
-    para este lo será menos»). Solo Kurokin traía huesos con nombre; con una sola, la prueba no
-    servía para las demás. Las criaturas se animan por código, sin esqueleto (`ARTE.md`).
+  - **Animar criaturas con esqueletos de Meshy: en prueba** (autor, 2026-12-11: «puedes probarlo en
+    las que ya tienes el esqueleto? Si sale bien subo el resto»). Los huesos de Meshy no traen nombre,
+    así que cada uno se reconoce por su sitio (piernas, tronco y lo suelto: `src/arte/huesos.ts`) y se
+    mueve por código: respirar, atacar, recibir un golpe y caer. Se ve en `?animaciones` con las
+    cuatro que hay (tres iniciales y Kurokin). Si al autor le gusta, sube el resto y entra en combate.
 
 ## Decisiones abiertas
 

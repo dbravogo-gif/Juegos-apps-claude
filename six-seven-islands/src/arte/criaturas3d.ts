@@ -2,7 +2,8 @@
 // sin la luz del juego, iguales en cualquier sitio (autor, 2026-11-10). La misma malla sirve de
 // estatua en piedra, esta sí con la luz del juego. Los modelos se descargan una vez y se clonan.
 
-import { Box3, Group, Mesh, MeshBasicNodeMaterial, Vector3, type Material, type Node, type Object3D, type Texture } from 'three/webgpu';
+import { Box3, Group, Mesh, MeshBasicNodeMaterial, Vector3, type Material, type Node, type Object3D, type SkinnedMesh, type Texture } from 'three/webgpu';
+import { clone as clonarConEsqueleto } from 'three/addons/utils/SkeletonUtils.js';
 import { cbrt, clamp, dot, float, hue, length, pow, smoothstep, texture, vec2, vec3 } from 'three/tsl';
 import { TINTE_BRILLO, type Brillo } from '../core/brillo';
 import { MaterialDiorama } from './material';
@@ -171,7 +172,10 @@ function materialPiedra(mapa: Texture | null): Material {
  */
 export async function figuraCriatura(modelo: string, acabado: Acabado, tamano: number, brillo: Brillo | null = null): Promise<Group> {
   const gltf = await cargarModelo(rutaModelo(modelo));
-  const copia = gltf.scene.clone(true);
+  // Con esqueleto (la prueba de animación), la copia necesita sus propios huesos: `clone` los compartiría.
+  let conHuesos = false;
+  gltf.scene.traverse((o) => (conHuesos ||= (o as SkinnedMesh).isSkinnedMesh === true));
+  const copia = conHuesos ? clonarConEsqueleto(gltf.scene) : gltf.scene.clone(true);
   copia.traverse((o: Object3D) => {
     const malla = o as Mesh;
     if (!malla.isMesh) return;

@@ -4,6 +4,7 @@
 import { PerspectiveCamera, Scene } from 'three/webgpu';
 import { nivelInicial, CALIDADES, type NivelCalidad } from './motor/calidad';
 import { Motor, type ClaseSubsistema } from './motor/motor';
+import { Animaciones } from './sistemas/animaciones/animaciones';
 import { Camara } from './sistemas/camara/camara';
 import { Catalogo } from './sistemas/catalogo/catalogo';
 import { Combate } from './sistemas/combate/combate';
@@ -28,10 +29,12 @@ import { mostrarMapa } from './sistemas/mapa/vista';
 import './estilo.css';
 
 // El juego: la isla 1 para explorar. Con ?vitrina, la vitrina de criaturas de la prueba de arte;
-// con ?catalogo, las piezas propias del mundo en fila para revisarlas; con ?mapa, el plano en 2D.
+// con ?catalogo, las piezas propias del mundo en fila para revisarlas; con ?mapa, el plano en 2D;
+// con ?animaciones, la prueba de animar criaturas con esqueleto.
 const JUEGO: ClaseSubsistema[] = [Render, Entrada, Partida, Mundo, Salas, Personaje, Oscuridad, Companera, Camara, Combate, Interfaz, Menu, Estudio, Inicio, Sonido, Regata, Depuracion];
 const VITRINA: ClaseSubsistema[] = [Render, Criaturas, Prueba, Depuracion];
 const CATALOGO: ClaseSubsistema[] = [Render, Catalogo, Depuracion];
+const ANIMACIONES: ClaseSubsistema[] = [Render, Animaciones, Depuracion];
 
 function mostrarFallo(e: unknown): void {
   const aviso = document.createElement('p');
@@ -50,7 +53,7 @@ async function arrancar(): Promise<void> {
 
   const camara = new PerspectiveCamera(30, window.innerWidth / window.innerHeight, 0.5, 200);
   const motor = new Motor(new Scene(), camara, nivel, semilla);
-  await motor.iniciar(parametros.has('vitrina') ? VITRINA : parametros.has('catalogo') ? CATALOGO : JUEGO);
+  await motor.iniciar(parametros.has('vitrina') ? VITRINA : parametros.has('catalogo') ? CATALOGO : parametros.has('animaciones') ? ANIMACIONES : JUEGO);
 
   window.addEventListener('resize', () => motor.redimensionar(window.innerWidth, window.innerHeight));
 

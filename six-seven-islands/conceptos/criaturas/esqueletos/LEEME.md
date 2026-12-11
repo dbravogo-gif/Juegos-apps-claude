@@ -1,8 +1,10 @@
 # Esqueletos de criaturas (prueba de animación)
 
-**Descartado (autor, 2026-12-11):** solo Kurokin («Pokemon papa evolucion 2») trae huesos con nombre;
-los demás, sin nombre y sin animaciones. Con una sola, no servía para las demás. Se guardan por si
-acaso; no hace falta subir más.
+**En prueba (2026-12-11):** las cuatro de aquí se animan por código en `?animaciones`. Solo Kurokin
+(«Pokemon papa evolucion 2») trae huesos con nombre, así que cada hueso se reconoce por su sitio
+(`src/arte/huesos.ts`); para el juego se aligeran a `public/modelos/esqueletos/` con
+`herramientas/aligerar-glb.py`. «Inicial fuego evolucion 3» no es Nokoribi (la de fuego del juego):
+es otra criatura. Si al autor le gusta la prueba, sube el resto aquí.
 
 Aquí sube el autor criaturas de Meshy con esqueleto (Rigging), con o sin animaciones, para probar
 si se pueden animar en combate (2026-12-11).
