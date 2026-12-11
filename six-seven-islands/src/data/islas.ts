@@ -226,7 +226,7 @@ export const TENERIFE: DatosIsla = {
   },
 };
 
-/** La Gomera (ISLA-5.md). Fase 1: San Sebastián, Hermigua y Agulo, y Garajonay. */
+/** La Gomera (ISLA-5.md). Fases 1 y 2: San Sebastián, Hermigua y Agulo, Garajonay, y Agando y Chipude. */
 export const LA_GOMERA: DatosIsla = {
   numero: 5,
   nombre: 'La Gomera',
@@ -241,15 +241,17 @@ export const LA_GOMERA: DatosIsla = {
     // Se cierra al llegar a Garajonay: el silbador de Agulo se puede esquivar (probador, 2026-12-09).
     { hasta: 'zona:garajonay', texto: 'Sube por el valle de Hermigua hasta Agulo, sobre el acantilado' },
     { hasta: 'silbo-garajonay', texto: 'Sigue los silbidos por la niebla de Garajonay hasta el Alto' },
-    { hasta: 'isla5-completada', texto: 'El camino al Roque de Agando está cerrado por la niebla: se abrirá pronto' },
+    { hasta: 'zona:chipude', texto: 'La niebla se ha abierto: baja por el sur hacia el Roque de Agando' },
+    { hasta: 'isla5-completada', texto: 'El gimnasio de Chipude está cerrado: su líder volverá pronto' },
   ],
-  curanderos: { 'enfermera-sansebastian': 'refugio-sansebastian', 'enfermera-agulo': 'refugio-agulo' },
-  tenderos: new Set(['tendero-sansebastian', 'tendero-agulo']),
+  curanderos: { 'enfermera-sansebastian': 'refugio-sansebastian', 'enfermera-agulo': 'refugio-agulo', 'enfermera-chipude': 'refugio-chipude' },
+  tenderos: new Set(['tendero-sansebastian', 'tendero-agulo', 'tendero-chipude']),
   refugio: 'refugio-sansebastian',
   llegada: { zona: 'sansebastian', x: 24, y: 9 },
   // Sin fondos propios todavía: los de Tenerife que más se parecen (2026-12-10). Garajonay es
   // laurisilva como Anaga; San Sebastián, pueblo con puerto y acantilados como la costa sur.
-  fondos: { sansebastian: 'lg-puerto', hermigua: 'lg-valle', garajonay: 'tf-laurisilva' },
+  // Agando y Chipude, cumbre con roques, como las de Gran Canaria.
+  fondos: { sansebastian: 'lg-puerto', hermigua: 'lg-valle', garajonay: 'tf-laurisilva', chipude: 'gc-cumbres' },
 };
 
 /** Las islas por su número, de este a oeste. */

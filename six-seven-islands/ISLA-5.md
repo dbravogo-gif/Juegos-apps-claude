@@ -1,4 +1,4 @@
-# Isla 5: La Gomera (propuesta de Claude; fase 1 hecha)
+# Isla 5: La Gomera (propuesta de Claude; fases 1 y 2 hechas)
 
 2026-12-09. Ya estaba decidido:
 - el gimnasio, en Chipude, junto a La Fortaleza, con el líder a nivel 44-45 (era de **Mental**; su
@@ -21,7 +21,7 @@ Es más pequeña y más verde que Tenerife, y se recorre en una vuelta, de este 
 
 **Tamaño (autor, 2026-12-11): algo más pequeña que Lanzarote y Fuerteventura.** Medido en casillas
 pisables: Lanzarote unas 3.900 (7 zonas, 10 entrenadores) y Fuerteventura 5.300 (9 zonas, 15). La
-fase 1 ya tiene 1.430 en 3 zonas, con 9 entrenadores. Objetivo: **unas 3.200 casillas en 5 zonas y
+fase 1 ya tiene 1.430 en 3 zonas, con 9 entrenadores; Agando y Chipude suman unas 760 pisables y 5 más. Objetivo: **unas 3.200 casillas en 5 zonas y
 unos 14 entrenadores**, con el 40 % obligatorios. Por eso Agando va dentro de la zona de Chipude, y
 Los Órganos es una salida corta en barca desde Valle Gran Rey, no una zona entera.
 
@@ -114,3 +114,16 @@ Propuesta del 2026-12-09; el recorrido, aprobado por el autor el 2026-12-11.
   dice hacia dónde seguir (la mecánica A del gimnasio, sin riesgo). Los ramales sin salida acaban en
   objetos. En el Alto, tu segundo amigo: escena del silbo y de la duda (`silbo-garajonay`).
 - Salvajes del 38 al 41 y entrenadores del 39 al 42, con criaturas que ya existen.
+
+**Fase 2, hecha (2026-12-11):** Agando y Chipude, una zona de 40 × 30 al sur de Garajonay.
+- La niebla cierra la bajada (`X` con `cierre: silbo-garajonay`) hasta la escena del silbo; tu amigo
+  dice entonces que se ha abierto hacia el sur.
+- Bajada: un malpaís con cinco roques (`I`) y el mirador, que no se puede esquivar; el pastor de la
+  entrada y la escaladora de la vereda estrecha son obligatorios (prueba en `tests/isla5.test.ts`).
+- Chipude: bancales de trigo con hierba, la mesa de La Fortaleza al oeste (altura 6, sin entrar) y el
+  pueblo con refugio, tienda, tres casas y el **gimnasio**, de momento solo la sala con una cuidadora
+  que dice que la líder está de viaje. El emblema de la azotea es el genérico hasta elegir el tipo.
+- Salvajes del 41 al 44 y entrenadores del 42 al 43. Ambiente de viento y pocos pájaros. Fondo de
+  combate: las cumbres de Gran Canaria, hasta que haya uno propio.
+- La salida al oeste (Valle Gran Rey, fase 3) queda cerrada; el objetivo dice que el gimnasio está
+  cerrado hasta que vuelva su líder.

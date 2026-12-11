@@ -1,5 +1,5 @@
 // Los entrenadores de la isla 5, La Gomera (PROVISIONAL): justo por encima de los últimos de Tenerife
-// (40 y 41 en Las Cañadas), del 39 al 42 en la fase 1 (ISLA-5.md). Con las criaturas que ya hay hasta
+// (40 y 41 en Las Cañadas), del 39 al 42 en la fase 1 y del 42 al 43 en la 2 (ISLA-5.md). Con las criaturas que ya hay hasta
 // que lleguen las de la isla.
 
 import type { DefEntrenador } from './entrenadores-isla1';
@@ -52,5 +52,31 @@ export const ENTRENADORES_ISLA5: Readonly<Record<string, DefEntrenador>> = {
     equipo: [{ especie: 'c013-3', nivel: 41 }, { especie: 'c012-3', nivel: 42 }],
     premio: 2100,
     tras: 'Respetas el monte. Sube al Alto: hace rato que alguien silba allí arriba, como si buscara a alguien.',
+  },
+  // Agando y Chipude (fase 2): del 42 al 43, lo más duro antes del gimnasio.
+  'pastor-agando': {
+    equipo: [{ especie: 'c010-3', nivel: 42 }, { especie: 'c003-3', nivel: 42 }],
+    premio: 2150,
+    tras: 'Mis cabras se orientan mejor que yo con niebla, pero no pelean mejor. Abajo están los Roques.',
+  },
+  'geologo-agando': {
+    equipo: [{ especie: 'c062-2', nivel: 42 }, { especie: 'c012-3', nivel: 43 }],
+    premio: 2200,
+    tras: 'Lo que la lava tardó miles de años en hacer, tú lo has deshecho en un momento.',
+  },
+  'escaladora-agando': {
+    equipo: [{ especie: 'c003-3', nivel: 43 }, { especie: 'c010-3', nivel: 43 }, { especie: 'c032-2', nivel: 43 }],
+    premio: 2250,
+    tras: 'Baja con cuidado, que la vereda resbala. Abajo, en Chipude, hay refugio.',
+  },
+  'pastora-bancales': {
+    equipo: [{ especie: 'c009-3', nivel: 42 }, { especie: 'c038-2', nivel: 43 }],
+    premio: 2200,
+    tras: 'Este año el trigo viene flojo. Mis criaturas, por lo visto, también.',
+  },
+  'alfarera-chipude': {
+    equipo: [{ especie: 'c063-2', nivel: 43 }, { especie: 'c044-2', nivel: 43 }],
+    premio: 2250,
+    tras: 'Del mejor barro. Se nota en cómo pegan tus criaturas.',
   },
 };

@@ -20,6 +20,14 @@ export const ENCUENTROS_ISLA5: TablaEncuentros = {
     { especie: 'c032-2', nivel: [39, 41], peso: 20 },
     { especie: 'c038-2', nivel: [40, 41], peso: 20 },
   ],
+  // El malpaís de los Roques de Agando y los bancales de Chipude: piedra, tierra y lo que vuela alto.
+  chipude: [
+    { especie: 'c010-3', nivel: [41, 43], peso: 25 },
+    { especie: 'c012-3', nivel: [41, 43], peso: 20 },
+    { especie: 'c062-2', nivel: [41, 43], peso: 20 },
+    { especie: 'c003-3', nivel: [42, 44], peso: 20 },
+    { especie: 'c017-3', nivel: [41, 43], peso: 15 },
+  ],
 };
 
 // Pesca: Levarok 30, Salmastar 30, Seabrune 20, Bolterion 15 y Koralsalm 5, la rara.

@@ -95,6 +95,9 @@ const OFICIO: Readonly<Record<string, string>> = {
   senderista: 'Senderista',
   silbador: 'Silbador',
   soldado: 'Soldado de {rama}',
+  geologo: 'Geólogo',
+  pastora: 'Pastora',
+  alfarera: 'Alfarera',
   // Tu amigo habla con el nombre que le pusiste.
   amigo: '{amigo}',
 };

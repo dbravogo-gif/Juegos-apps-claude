@@ -1,6 +1,7 @@
 # Generador de la isla 5, La Gomera (2026-12-09; ISLA-5.md): dibuja cada zona con rectángulos y
 # caminos y escribe src/data/isla5.ts con el mapa, los personajes y a qué sala lleva cada puerta.
 # Fase 1: San Sebastián (la llegada en barco desde Los Cristianos), Hermigua y Agulo, y Garajonay.
+# Fase 2 (2026-12-11): Agando y Chipude, con el gimnasio (de momento, solo la sala; autor).
 # Uso, desde six-seven-islands/: python3 herramientas/isla5.py src/data/isla5.ts
 import sys
 
@@ -102,9 +103,53 @@ z.camino([(6,8),(6,25)], c='"', ancho=2)                        # la subida al A
 z.r(2, 2, 9, 6, ':')                                            # el Alto de Garajonay, despejado
 z.p(4, 3, 'g')                                                  # la piedra del mirador
 for x, y in ((2, 2), (10, 2), (2, 7)): z.p(x, y, 'T')
+# La bajada a Agando (fase 2), por el sur: la niebla la cierra hasta que encuentras a tu amigo en el Alto.
+z.camino([(6,26),(6,29)], ancho=2)
+z.r(6, 27, 2, 1, 'X')
 alt = alturas(z, lambda x, y, c: 4 if x <= 10 and y <= 7 else 3)
 zonas['garajonay'] = dict(nombre='Garajonay', origen=(-60, -23), z=z, alturas=alt, hierba=True, arboles='laurel',
-                          flora='laurisilva', clima='niebla')
+                          flora='laurisilva', clima='niebla',
+                          cierre=('silbo-garajonay', 'La niebla es tan cerrada que no se ve la vereda. Desde el Alto, alguien silba sin parar.'))
+
+# 4. Agando y Chipude (40 × 30): de la niebla de Garajonay se baja al malpaís de los Roques, los
+# pitones de lava de Agando, Ojila y La Zarcita, con su mirador: lo más duro antes del gimnasio, y no
+# se cruza sin pisarlo. Una vereda estrecha baja al pueblo de Chipude, bajo la mesa de La Fortaleza:
+# refugio, tienda, casas y el gimnasio. Al noroeste, bancales con hierba alta (opcionales). Al oeste
+# seguirá Valle Gran Rey (fase 3).
+z = Z(40, 30, ':'); z.borde('#')
+z.camino([(8,0),(8,4)], ancho=2)                                # desde Garajonay
+z.camino([(8,4),(22,4)], ancho=2)                               # hacia los Roques
+z.r(22, 1, 17, 12, ';')                                         # el malpaís de los Roques
+for x, y in ((26, 3), (30, 2), (33, 6), (28, 8), (35, 3)): z.p(x, y, 'I')   # Agando, Ojila, La Zarcita...
+z.p(37, 10, 'g')                                                # el mirador de los Roques
+z.camino([(34,13),(34,18)])                                     # la vereda estrecha que baja al pueblo
+z.r(33, 13, 1, 5, '#'); z.r(35, 13, 4, 5, '#')                  # entre riscos
+# La cresta que separa lo de arriba del pueblo: solo se baja por la vereda (y por el malpaís).
+z.r(1, 14, 32, 1, '#'); z.r(22, 13, 11, 1, '#')
+# Los bancales del noroeste: hierba alta entre muros, a un lado del camino.
+z.r(2, 7, 17, 7, '"')
+for y in (9, 12): z.r(2, y, 17, 1, '='); z.p(4 if y == 9 else 15, y, '"')
+z.camino([(10,6),(10,7)])                                       # la entrada a los bancales
+# Chipude: la calle de arriba, con refugio, tienda y una casa; la de abajo, con el gimnasio y dos
+# casas; las une un callejón. La mesa de La Fortaleza, al oeste.
+z.camino([(10,18),(35,18)], ancho=2)
+z.camino([(10,25),(36,25)], ancho=2)
+z.camino([(31,19),(31,25)], ancho=2)
+z.edificio(13, 15, 4, 3, 'R', 14, 'refugio-chipude')
+z.edificio(19, 15, 4, 3, 'S', 20, 'tienda-chipude')
+z.edificio(25, 15, 3, 3, 'C', 26, 'casa-chipude-1')
+z.edificio(17, 21, 6, 4, 'G', 20, 'gimnasio-chipude')
+z.edificio(11, 22, 4, 3, 'C', 12, 'casa-chipude-2')
+z.edificio(26, 22, 3, 3, 'C', 27, 'casa-chipude-3')
+z.r(1, 16, 8, 13, '#')                                          # la mesa de La Fortaleza
+z.p(9, 20, 'g')                                                 # su piedra, con la historia
+for x, y in ((12, 20), (24, 20), (34, 21), (36, 27), (14, 27), (19, 5), (3, 5)): z.p(x, y, 'T')
+def h_chipude(x, y, c):
+    # La Fortaleza, una mesa de roca muy por encima del pueblo.
+    return 6 if c == '#' and 1 <= x <= 8 and 16 <= y <= 28 else 3
+alt = alturas(z, h_chipude)
+zonas['chipude'] = dict(nombre='Agando y Chipude', origen=(-62, 7), z=z, alturas=alt, hierba=True, casas='rural', arboles='pino',
+                        flora='volcan')
 
 # Toda la isla, desplazada para que no haya coordenadas negativas. Las fases siguientes crecen al
 # sur y al oeste (Agando, Chipude, Valle Gran Rey).
@@ -116,7 +161,7 @@ for v in zonas.values(): v['origen'] = (v['origen'][0] + DESPLAZAMIENTO, v['orig
 # Hermigua quedan fuera. Garajonay, en el centro de la isla, con tierra alrededor: al norte, la costa
 # sube en diagonal hacia Vallehermoso; al oeste y al sur, el resto de la isla (fases 2 y 3). Con la
 # costa pegada al Alto, parecía un monte junto al mar.
-SILUETA = [(-80.5,-33.5),(-45.5,-33.5),(-24.5,-23.5),(9.5,-23.5),(23.5,-9.5),(23.5,23.5),(-80.5,23.5)]
+SILUETA = [(-80.5,-33.5),(-45.5,-33.5),(-24.5,-23.5),(9.5,-23.5),(23.5,-9.5),(23.5,23.5),(-5.5,31.5),(-18.5,42.5),(-80.5,42.5)]
 SILUETA = [(x + DESPLAZAMIENTO, y + DESPLAZAMIENTO_Y) for x, y in SILUETA]
 
 PERSONAJES = {
@@ -148,13 +193,30 @@ PERSONAJES = {
    # Tu segundo amigo, en el Alto: se ha perdido en la niebla y os encontráis silbando (HISTORIA.md).
    "{ id: 'amigo2-garajonay', x: 6, y: 5, mira: 's', uniforme: 'amigo2' }",
  ],
+ 'chipude': [
+   # Ve las dos casillas de la vereda que sale de la niebla: no se esquiva.
+   "{ id: 'pastor-agando', x: 10, y: 1, mira: 'o', entrenador: { vision: 2, obligatorio: true }, frase: 'Bajas de la niebla como mis cabras: despistado. A ver si peleas mejor de lo que te orientas.' }",
+   "{ id: 'geologo-agando', x: 30, y: 6, mira: 's', entrenador: { vision: 3, obligatorio: false }, frase: 'Estos roques son las chimeneas de volcanes viejos: la lava se enfrió dentro y el resto se lo llevó el tiempo.' }",
+   # En lo alto de la vereda estrecha entre riscos: la ve entera, no se esquiva.
+   "{ id: 'escaladora-agando', x: 36, y: 12, mira: 'o', entrenador: { vision: 2, obligatorio: true }, frase: 'He subido al Roque de Agando con cuerdas. Bajar al pueblo contigo será más fácil... o no.' }",
+   "{ id: 'pastora-bancales', x: 17, y: 13, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'En estos bancales se siembra trigo para el gofio. Y entre el trigo, criaturas.' }",
+   "{ id: 'alfarera-chipude', x: 36, y: 24, mira: 'o', entrenador: { vision: 2, obligatorio: false }, frase: 'Hago loza como mi abuela: sin torno, a mano, con barro de aquí. ¿Y tus criaturas, de qué barro son?' }",
+   "{ id: 'guia-chipude', x: 11, y: 17, mira: 's', frase: 'Esa mesa de roca es La Fortaleza. Arriba se refugiaban los antiguos gomeros cuando llegaban barcos.' }",
+   "{ id: 'vecina-chipude', x: 24, y: 19, mira: 'n', frase: 'El gimnasio está cerrado: la líder anda de viaje. Dicen que vuelve pronto.' }",
+   "{ id: 'nino-chipude', x: 29, y: 26, mira: 'n', frase: '¡Desde el mirador de los Roques se ve el Teide! Yo silbo desde allí y me contesta el eco.' }",
+ ],
 }
 OBJETOS = {'sansebastian': ["{ id: 'pocion-playa-gomera', x: 23, y: 21, objeto: 'pocion' }"],
            'hermigua': ["{ id: 'superpocion-platanera-gomera', x: 27, y: 22, objeto: 'superpocion' }", "{ id: 'cubo-bancal', x: 1, y: 22, objeto: 'cubo-blanco' }"],
            'garajonay': ["{ id: 'superpocion-garajonay-1', x: 28, y: 1, objeto: 'superpocion' }",
                          "{ id: 'cubo-garajonay', x: 18, y: 6, objeto: 'cubo-blanco' }",
-                         "{ id: 'superpocion-garajonay-2', x: 31, y: 25, objeto: 'superpocion' }"]}
+                         "{ id: 'superpocion-garajonay-2', x: 31, y: 25, objeto: 'superpocion' }"],
+           'chipude': ["{ id: 'superpocion-bancales', x: 3, y: 13, objeto: 'superpocion' }",
+                       "{ id: 'cubo-roques', x: 38, y: 1, objeto: 'cubo-blanco' }",
+                       "{ id: 'pocion-chipude', x: 35, y: 26, objeto: 'pocion' }"]}
 LETREROS = {'sansebastian': {'13,16': 'La torre del Conde, de piedra roja, entre palmeras.\nLa levantaron hace más de quinientos años para defender el puerto.'},
+            'chipude': {'37,10': 'Mirador de los Roques: Agando, Ojila, La Zarcita y Carmona, pitones de lava de volcanes muy viejos.\nLos días claros, al fondo, el Teide.',
+                        '9,20': 'La Fortaleza de Chipude, una mesa de roca que se ve desde media isla.\nArriba se refugiaban los antiguos gomeros, y allí guardaban su ganado.'},
             'garajonay': {'4,3': 'El Alto de Garajonay, el punto más alto de La Gomera.\nCon niebla no se ve nada; sin ella, se ven Tenerife y el Teide, y al oeste La Palma y El Hierro.'}}
 
 def bloque(lista, nombre):
@@ -169,6 +231,7 @@ for zid, v in zonas.items():
     if v.get('casas'): t+=f"      casas: '{v['casas']}',\n"
     if v.get('flora'): t+=f"      flora: '{v['flora']}',\n"
     if v.get('clima'): t+=f"      clima: '{v['clima']}',\n"
+    if v.get('cierre'): t+=f"      cierre: {{ condicion: '{v['cierre'][0]}', aviso: '{v['cierre'][1]}' }},\n"
     if v.get('suelo'): t+=f"      // {v.get('nota_suelo', 'La ciudad, adoquinada.')}\n      suelo: {v['suelo']},\n"
     if zid in LETREROS:
         t+="      letreros: {\n"+''.join(f"        '{k}': '{txt.replace(chr(10), chr(92)+'n')}',\n" for k, txt in LETREROS[zid].items())+"      },\n"
@@ -191,11 +254,12 @@ def pu(d):
 
 ts=("// Isla 5, inspirada en La Gomera (2026-12-09): el mapa por casillas (ISLA-5.md). Lo genera\n"
 "// herramientas/isla5.py; las pruebas lo vigilan. Fase 1: San Sebastián, Hermigua y Agulo, y Garajonay.\n"
+"// Fase 2 (2026-12-11): Agando y Chipude, con el gimnasio (solo la sala, hasta que el autor elija).\n"
 "// Una letra por casilla, con la leyenda de src/core/mundo.ts. Las coordenadas de personajes y\n"
 "// objetos son de su zona: x hacia el este, y hacia el sur. Los interiores van aparte.\n"
 "import type { DefIsla } from '../core/mundo';\n\n"
 "export const ISLA_5: DefIsla = {\n  id: 'gomera',\n  inicio: { zona: 'sansebastian', x: 24, y: 9 },\n"
-"  // El gimnasio de Mental, en Chipude, llegará en la fase 2 (gimnasio: 'mental').\n"
+"  // El gimnasio de Chipude: su tipo y su mecánica, los elige el autor con los demás (ISLA-5.md).\n"
 "  // La isla verde de los barrancos: cumbres pardas y la hierba alta, verde oscuro, de laurisilva.\n"
 "  colores: {\n    cumbre: '#7E7A5C',\n    ladoCumbre: '#5E5A44',\n    matas: '#46723A',\n  },\n"
 "  bosque: 'pino',\n"
