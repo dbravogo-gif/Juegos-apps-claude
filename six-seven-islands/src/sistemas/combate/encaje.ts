@@ -81,35 +81,37 @@ export const ENCAJES: Readonly<Record<string, Encaje>> = {
   // rellano: más a la derecha las tapan tus fichas en 16:10.
   'tf-laurisilva': {
     horizonte: 0.47,
-    uno: [s(0.28, 0.765, 0.3), s(0.73, 0.565, 0.19)],
-    dos: [s(0.18, 0.765, 0.24), s(0.38, 0.75, 0.24), s(0.6, 0.58, 0.14), s(0.68, 0.545, 0.13)],
+    uno: [s(0.28, 0.765, 0.3), s(0.76, 0.565, 0.19)],
+    dos: [s(0.18, 0.765, 0.24), s(0.38, 0.75, 0.24), s(0.62, 0.58, 0.14), s(0.69, 0.545, 0.13)],
   },
   'tf-medianias': {
     horizonte: 0.36,
-    uno: [s(0.26, 0.765, 0.3), s(0.75, 0.555, 0.19)],
-    dos: [s(0.16, 0.765, 0.24), s(0.36, 0.75, 0.24), s(0.61, 0.575, 0.14), s(0.68, 0.54, 0.13)],
+    uno: [s(0.26, 0.765, 0.3), s(0.78, 0.555, 0.19)],
+    dos: [s(0.16, 0.765, 0.24), s(0.36, 0.75, 0.24), s(0.63, 0.575, 0.14), s(0.69, 0.54, 0.13)],
   },
   // Las dos costas: tu criatura en el paseo o la losa de delante; la rival, en la plataforma del fondo.
   'tf-costa-norte': {
     horizonte: 0.41,
-    uno: [s(0.3, 0.765, 0.3), s(0.7, 0.6, 0.19)],
-    dos: [s(0.2, 0.765, 0.24), s(0.4, 0.75, 0.24), s(0.62, 0.62, 0.14), s(0.68, 0.585, 0.13)],
+    uno: [s(0.3, 0.765, 0.3), s(0.71, 0.6, 0.19)],
+    dos: [s(0.2, 0.765, 0.24), s(0.4, 0.75, 0.24), s(0.64, 0.62, 0.14), s(0.69, 0.585, 0.13)],
   },
   'tf-costa-sur': {
     horizonte: 0.34,
-    uno: [s(0.27, 0.765, 0.3), s(0.76, 0.56, 0.19)],
-    dos: [s(0.17, 0.765, 0.24), s(0.37, 0.75, 0.24), s(0.6, 0.575, 0.14), s(0.68, 0.54, 0.13)],
+    uno: [s(0.27, 0.765, 0.3), s(0.79, 0.56, 0.19)],
+    dos: [s(0.17, 0.765, 0.24), s(0.37, 0.75, 0.24), s(0.62, 0.575, 0.14), s(0.69, 0.54, 0.13)],
   },
   // Los cuatro de 2026-12-11 se pintaron con la costa sur de referencia: mismas plataformas, mismo
-  // encaje. San Sebastián y Hermigua (La Gomera), Santa Cruz y el gimnasio de Agua (Tenerife).
-  'lg-puerto': { horizonte: 0.34, uno: [s(0.27, 0.765, 0.3), s(0.76, 0.56, 0.19)], dos: [s(0.17, 0.765, 0.24), s(0.37, 0.75, 0.24), s(0.6, 0.575, 0.14), s(0.68, 0.54, 0.13)] },
-  'lg-valle': { horizonte: 0.34, uno: [s(0.27, 0.765, 0.3), s(0.76, 0.56, 0.19)], dos: [s(0.17, 0.765, 0.24), s(0.37, 0.75, 0.24), s(0.6, 0.575, 0.14), s(0.68, 0.54, 0.13)] },
-  'tf-ciudad': { horizonte: 0.34, uno: [s(0.27, 0.765, 0.3), s(0.76, 0.56, 0.19)], dos: [s(0.17, 0.765, 0.24), s(0.37, 0.75, 0.24), s(0.6, 0.575, 0.14), s(0.68, 0.54, 0.13)] },
-  'tf-gimnasio-agua': { horizonte: 0.34, uno: [s(0.27, 0.765, 0.3), s(0.76, 0.56, 0.19)], dos: [s(0.17, 0.765, 0.24), s(0.37, 0.75, 0.24), s(0.6, 0.575, 0.14), s(0.68, 0.54, 0.13)] },
+  // encaje: San Sebastián y Hermigua (La Gomera), Santa Cruz y el gimnasio de Agua (Tenerife). En
+  // estos y en los de Tenerife, la rival va al centro de la plataforma de atrás (autor, 2026-12-11:
+  // «están algo más a la izquierda de lo que deberían»); en el dos contra dos, lo que dejan tus fichas.
+  'lg-puerto': { horizonte: 0.34, uno: [s(0.27, 0.765, 0.3), s(0.79, 0.56, 0.19)], dos: [s(0.17, 0.765, 0.24), s(0.37, 0.75, 0.24), s(0.62, 0.575, 0.14), s(0.69, 0.54, 0.13)] },
+  'lg-valle': { horizonte: 0.34, uno: [s(0.27, 0.765, 0.3), s(0.79, 0.56, 0.19)], dos: [s(0.17, 0.765, 0.24), s(0.37, 0.75, 0.24), s(0.62, 0.575, 0.14), s(0.69, 0.54, 0.13)] },
+  'tf-ciudad': { horizonte: 0.34, uno: [s(0.27, 0.765, 0.3), s(0.79, 0.56, 0.19)], dos: [s(0.17, 0.765, 0.24), s(0.37, 0.75, 0.24), s(0.62, 0.575, 0.14), s(0.69, 0.54, 0.13)] },
+  'tf-gimnasio-agua': { horizonte: 0.34, uno: [s(0.27, 0.765, 0.3), s(0.79, 0.56, 0.19)], dos: [s(0.17, 0.765, 0.24), s(0.37, 0.75, 0.24), s(0.62, 0.575, 0.14), s(0.69, 0.54, 0.13)] },
   'tf-canadas': {
     horizonte: 0.4,
-    uno: [s(0.32, 0.765, 0.3), s(0.78, 0.555, 0.19)],
-    dos: [s(0.22, 0.765, 0.24), s(0.42, 0.75, 0.24), s(0.63, 0.57, 0.14), s(0.685, 0.535, 0.13)],
+    uno: [s(0.32, 0.765, 0.3), s(0.8, 0.555, 0.19)],
+    dos: [s(0.22, 0.765, 0.24), s(0.42, 0.75, 0.24), s(0.64, 0.57, 0.14), s(0.69, 0.535, 0.13)],
   },
   // El terrero de Agaete: dentro del círculo. Es el único fondo con dos contra dos (los dos líderes).
   'gc-terrero': {
