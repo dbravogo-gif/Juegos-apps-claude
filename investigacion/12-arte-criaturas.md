@@ -64,6 +64,48 @@ Se abrió `docs.meshy.ai` en la red de la sesión. Fuentes:
 - **Consecuencia:** con el Pro del autor, Claude no puede generar por su cuenta. Genera el autor
   en la web; Claude prepara los prompts y revisa.
 
+## Meshy frente a OpenArt y Gemini (2026-12-11)
+
+Fuentes: [registro de cambios](https://docs.meshy.ai/en/webapp/changelog),
+[precios](https://docs.meshy.ai/en/webapp/pricing),
+[recursos para juegos](https://docs.meshy.ai/en/webapp/guides/use-cases/game-assets),
+[MCP de Meshy](https://github.com/meshy-dev/meshy-mcp-server) y
+[Meshy Labs en la GDC 2026](https://www.kosmo.com.my/2026/03/09/meshy-unveils-meshy-labs-at-gdc-2026-breakthrough-ai-native-gameplay-and-30m-arr-milestone/).
+
+- **Hecho, novedades de 2026:**
+  - 3D Agent: en junio, y en el plan gratis desde septiembre.
+  - Smart Topology: en julio. Su versión T2.5, desde octubre, llega a 30.000 caras.
+  - Text to Motion: en julio.
+  - Meshy 7.5: en noviembre. Con «Add Low-Poly» da un modelo detallado y otro ligero en la
+    misma generación.
+  - N1: textura para modelos estilizados y ligeros, desde octubre.
+  - Meshy Edit: desde octubre, cambia una parte del modelo con un prompt.
+- **Hecho, precios nuevos** (sustituyen a los de arriba):
+  - Image to 3D: 20 créditos, o 25 en Ultra 2K o 4K. Los planes de pago generan en Ultra 2K
+    por defecto.
+  - Smart Topology: 15 (antes 5).
+  - Textura: 10.
+  - Add Low-Poly: 10 más.
+  - Edit: 20.
+  - Remesh, Rigging y Animate: 0, aunque algunas animaciones piden plan de pago.
+  - Inferencia: una criatura ligera y con textura cuesta 25 créditos, no 15.
+- **Hecho, visto en nuestros modelos:** Meshy anima cuadrúpedos, pero no lagartos. La cabra
+  trae `fawn_idle01`, `cattle_Fwalk` y `dog_walk`. La guía solo habla de esqueleto humanoide, así
+  que se queda corta.
+- **Hecho, sección de desarrolladores:**
+  - Tiene API y servidor MCP oficial, local y remoto.
+  - El MCP incluye texto a imagen con modelos de otros. El README cita Nano Banana (el de
+    Gemini) y GPT Image; no he comprobado que siga igual.
+  - Gasta créditos de la API, que se pagan aparte.
+- **Hecho, sección de juegos:** Meshy Labs es su incubadora de juegos propios. No genera juegos
+  para el usuario; sus guías de juegos combinan Claude con Meshy, que es lo que ya hacemos.
+- **Hecho, visto en el conector de OpenArt (2026-12-11):** solo imagen y vídeo, sin 3D. Ofrece
+  los mismos Nano Banana y GPT Image, además de Seedream, Flux, Kling, Veo y otros.
+- **Conclusión (opinión):**
+  - 3D (modelos, low-poly, esqueleto, animaciones): Meshy, sin rival entre los tres.
+  - Imagen 2D: Gemini u OpenArt. Meshy usa los mismos modelos.
+  - Vídeo: OpenArt o Gemini. El juego no lo necesita.
+
 ## Inferencias
 
 - **Las 200 criaturas con el plan gratis de Meshy** son unas 6 al mes: casi 3 años. Con un
