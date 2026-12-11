@@ -33,7 +33,8 @@ export const MODELO_FINAL_INICIAL: Readonly<Record<string, string>> = {
 
 /**
  * Las estatuas de Meshy del museo (autor, 2026-12-10): la forma final de cada inicial en arenisca, con
- * su pedestal bajo. Sustituyen a la forma final pintada en piedra.
+ * su pedestal bajo, y con el color de su textura (autor, 2026-12-11: «las prefiero del color roca que
+ * tenían»). Sustituyen a la forma final pintada en piedra.
  */
 export const MODELO_ESTATUA: Readonly<Record<string, string>> = {
   agua: 'estatuas/agua.glb',

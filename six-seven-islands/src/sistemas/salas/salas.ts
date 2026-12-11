@@ -630,8 +630,8 @@ export class Salas implements Subsistema {
           this.palancas.push({ mango, condicion, bajada: partida.estado.condiciones.includes(condicion) ? 1 : 0 });
         }
       }
-      // Las estatuas: la forma final de cada inicial, en piedra, sobre su pedestal (si aún no está,
-      // la primera, más pequeña).
+      // Las estatuas: las de Meshy, con su color; si falta alguna, la forma final de la inicial
+      // pintada en piedra sobre su pedestal (si aún no está, la primera, más pequeña).
       for (const [k, { personaje }] of sala.ocupadas) {
         const tipo = personaje.id.startsWith('estatua-') ? personaje.id.slice(8) : '';
         const meshy = MODELO_ESTATUA[tipo];
@@ -640,7 +640,7 @@ export class Salas implements Subsistema {
         const [x, y] = deClave(k);
         // La de Meshy, con su pedestal, desde el suelo y del alto de pedestal y figura juntos.
         const promesa = meshy
-          ? figuraCriatura(modelo, 'piedra', PEDESTAL + ALTO_ESTATUA) // su textura salió marrón oscuro: de ella, solo el relieve
+          ? figuraCriatura(modelo, 'color', PEDESTAL + ALTO_ESTATUA) // con el color de roca de su textura (autor, 2026-12-11)
           : figuraCriatura(modelo, 'piedra', MODELO_FINAL_INICIAL[tipo] ? ALTO_ESTATUA : 0.8);
         cargas.push(
           promesa.then((f) => {

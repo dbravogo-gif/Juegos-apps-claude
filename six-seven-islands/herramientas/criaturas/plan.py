@@ -17,9 +17,11 @@ from lista import bloques, forma  # noqa: E402
 RAIZ = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..'))
 
 # Objetivos por tipo principal de las 188 de la lista (CRIATURAS.md, «Por tipo principal»).
+# Eléctrico 10 y Lucha 10 desde que Galvallo es Lucha/Eléctrico (autor, 2026-12-11): fuera de la
+# lista, la sexta inicial y la línea que se transforma ya suben Eléctrico en el juego.
 OBJETIVO = {
-    'Común': 16, 'Agua': 21, 'Tierra': 10, 'Planta': 17, 'Aire': 12, 'Eléctrico': 11, 'Hielo': 8,
-    'Infernal': 16, 'Lucha': 9, 'Mental': 8, 'Oscuridad': 8, 'Espectral': 7, 'Acero': 8, 'Roca': 10,
+    'Común': 16, 'Agua': 21, 'Tierra': 10, 'Planta': 17, 'Aire': 12, 'Eléctrico': 10, 'Hielo': 8,
+    'Infernal': 16, 'Lucha': 10, 'Mental': 8, 'Oscuridad': 8, 'Espectral': 7, 'Acero': 8, 'Roca': 10,
     'Ancestral': 4, 'Bicho': 13, 'Veneno': 10,
 }
 
@@ -200,7 +202,8 @@ ESPECIES = [
     # Excel del autor (2026-11-26): «Fantasma» es Espectral en el juego. Las dos, algo más fuertes (NOTA_REF).
     (80, 'Quantum', ['Eléctrico/Espectral'], 'gc-isleta*', [],
      'Electrón, energía difusa, que parece que no ocupa espacio. Energía cuántica (autor, 2026-12-09).'),
-    (81, 'Galvallo', ['Eléctrico/Lucha'], 'gc-maspalomas*', [],
+    # Lucha/Eléctrico (autor, 2026-12-11): el gallo de pelea, mejor Lucha; Eléctrico baja de +2 a +1.
+    (81, 'Galvallo', ['Lucha/Eléctrico'], 'gc-maspalomas*', [],
      'Gallo de pelea.'),
     (3, None, ['Común', 'Común/Aire', 'Común/Aire'], 'gc-cumbres', ['gc-bandama', 'gc-nublo', 'tf-orotava', 'lp-garafia'],
      'Perdiz moruna: polluelo; la 2.ª, perdiz de collar; la 3.ª, gran perdiz de cresta roja.'),
@@ -779,6 +782,9 @@ REGLAS
    originales para la especie, que no se parezcan a nombres de Pokémon. Si ya tiene nombre, úsalo.
 7. Nunca escribas texto ni nombres de Pokémon en la imagen.
 8. Las marcadas «YA HECHA» se saltan.
+9. Antes de cada «genera», escríbeme el prompt entero en inglés: la descripción de la criatura y
+   detrás el bloque de estilo de «CÓMO TIENEN QUE SER LAS IMÁGENES», copiado tal cual, sin
+   resumirlo ni cambiarlo. Si te digo «estilo», vuelve a leer esa sección y las reglas.
 
 LOS TIPOS DE MI JUEGO
 Común (normal), Agua, Tierra, Planta, Aire (volador), Eléctrico, Hielo, Infernal (fuego),
@@ -812,10 +818,12 @@ def guia_gemini(filas, amigos=False):
     """El texto para pasárselo a Gemini: instrucciones y la lista, una criatura por entrada."""
     hechas = sum(f['hecha'] for f in filas)
     instr = INSTRUCCIONES_GEMINI.replace('de las que 4 ya están hechas', f'de las que {hechas} ya están hechas')
+    # El bloque de estilo va siempre escrito: con «el estilo de esta conversación», Gemini se iba
+    # desviando en las conversaciones largas (autor, 2026-12-11).
+    instr = instr.replace('con el mismo estilo de imagen que ya\nusamos en esta conversación.',
+                          'con el estilo de imagen de la sección\n«CÓMO TIENEN QUE SER LAS IMÁGENES», más abajo.')
+    instr = instr.replace('LOS TIPOS DE MI JUEGO', ESTILO_GEMINI + '\nLOS TIPOS DE MI JUEGO')
     if amigos:
-        instr = instr.replace('con el mismo estilo de imagen que ya\nusamos en esta conversación.',
-                              'con el estilo de imagen de la sección\n«CÓMO TIENEN QUE SER LAS IMÁGENES», más abajo.')
-        instr = instr.replace('LOS TIPOS DE MI JUEGO', ESTILO_GEMINI + '\nLOS TIPOS DE MI JUEGO')
         instr += ('\nREPARTO ENTRE AMIGOS\nSomos varios generando a la vez. Hazme solo las del tramo que te diga\n'
                   '(por ejemplo, «del Pok63 al Pok92») y guarda cada archivo como «PokN. Nombre».\n')
     o = [instr, 'LA LISTA', '']

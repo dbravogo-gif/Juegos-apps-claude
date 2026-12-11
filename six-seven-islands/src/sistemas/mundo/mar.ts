@@ -6,7 +6,7 @@
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Matrix4, PlaneGeometry, Quaternion, SphereGeometry, Vector3, type BufferGeometry } from 'three/webgpu';
 import { TRANSITABLES, clave, deClave, gruposDe, type Mundo } from '../../core/mundo';
-import { sitioBarco } from '../../arte/sueltos';
+import { AGUA_BARCO, sitioBarco } from '../../arte/sueltos';
 import { NIVEL_MAR } from '../../arte/escala';
 import { pseudo } from './terreno';
 import { VARIANTES } from './kit';
@@ -154,7 +154,7 @@ const LEJOS_DE_LA_COSTA = 5;
 export function huellaBarcos(m: Mundo): Set<number> {
   const res = new Set<number>();
   for (const grupo of gruposDe(m, 'B')) {
-    const b = sitioBarco(grupo.map(deClave), (x, y) => m.casillas.get(clave(x, y))?.c === 'P');
+    const b = sitioBarco(grupo.map(deClave), (x, y) => m.casillas.get(clave(x, y))?.c === 'P', (x, y) => AGUA_BARCO.has(m.casillas.get(clave(x, y))?.c));
     for (let y = Math.round(b.z - b.medioZ) - 1; y <= Math.round(b.z + b.medioZ) + 1; y++) {
       for (let x = Math.round(b.x - b.medioX) - 1; x <= Math.round(b.x + b.medioX) + 1; x++) res.add(claveMar(x, y));
     }
