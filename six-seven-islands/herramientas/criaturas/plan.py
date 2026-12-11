@@ -8,6 +8,7 @@
 #
 # Uso: python3 herramientas/criaturas/plan.py
 import collections
+import json
 import os
 import sys
 
@@ -866,6 +867,80 @@ def guia_gemini(filas, amigos=False):
     return '\n'.join(o) + '\n'
 
 
+# ── La lista de TAREAS-AUTOR.md ───────────────────────────────────────────────────────────────
+# Todas las que faltan por generar, por isla y con el Pokémon del que copian las estadísticas y cómo
+# es por ellas (autor, 2026-12-11: «así sé si deben parecer más rápidos o toscos»). Se escribe entre
+# las dos marcas de TAREAS-AUTOR.md. Las estadísticas base de las referencias, en
+# base-referencia.json (vida, fuerza, escudo, magia, resistencia mágica, celeridad), sacadas de
+# @pkmn/dex (MIT, 2026-12-11); solo referencia interna (R8).
+MARCA_INICIO = '<!-- plan.py: criaturas por generar (no se edita a mano) -->'
+MARCA_FIN = '<!-- plan.py: fin de la lista -->'
+# Dónde está cada línea del autor en sus láminas (conceptos/criaturas/lamina-1.jpg y -2.jpg).
+LAMINAS = {10: (1, 'arriba a la izquierda'), 78: (1, 'abajo en el centro'), 95: (1, 'abajo a la derecha'),
+           16: (1, 'en el centro'), 5: (1, 'en el centro a la derecha'), 35: (1, 'en el centro a la izquierda'),
+           20: (2, 'arriba a la izquierda'), 26: (2, 'arriba en el centro'), 28: (2, 'en el centro'),
+           40: (2, 'abajo a la izquierda'), 66: (2, 'abajo, la tercera')}
+
+
+def como_es(base):
+    """Cómo es por sus estadísticas: celeridad, aguante y si pega con fuerza o con magia."""
+    vida, fuerza, escudo, magia, resistencia, celeridad = base
+    vel = ('muy rápida' if celeridad >= 100 else 'rápida' if celeridad >= 80 else 'de celeridad media'
+           if celeridad >= 60 else 'lenta' if celeridad >= 40 else 'muy lenta')
+    aguante = (vida + escudo + resistencia) / 3
+    duro = 'muy dura' if aguante >= 95 else 'dura' if aguante >= 80 else 'aguante medio' if aguante >= 60 else 'frágil'
+    golpe = 'física' if fuerza >= magia + 20 else 'mágica' if magia >= fuerza + 20 else 'mixta'
+    return f'{vel} ({celeridad}), {duro}, {golpe}'
+
+
+def tareas(filas):
+    """La tabla de las que faltan, por isla, una fila por línea evolutiva."""
+    base = json.load(open(os.path.join(os.path.dirname(__file__), 'base-referencia.json'), encoding='utf-8'))
+    o = []
+    for clave, isla, *_r in ISLAS:
+        lineas = {}
+        for f in filas:
+            if f['isla'] == clave and not f['inicial']:
+                lineas.setdefault(f['n'], []).append(f)
+        faltan = [(n, fs) for n, fs in lineas.items() if any(not f['hecha'] for f in fs)]
+        if not faltan:
+            continue
+        o.append(f'**{isla}** ({sum(not f["hecha"] for _, fs in faltan for f in fs)})\n')
+        o.append('| Pokédex | Criatura (formas) | Tipos | Dónde | Se parece en estadísticas a | Cómo es (la última forma) | Idea |')
+        o.append('| --- | --- | --- | --- | --- | --- | --- |')
+        for n, fs in faltan:
+            quedan = [f for f in fs if not f['hecha']]
+            pok = f"Pok{quedan[0]['orden']}" + (f"–{quedan[-1]['orden']}" if len(quedan) > 1 else '')
+            nombres = [f['especie'] for f in quedan]
+            criatura = nombres[0] if len(set(nombres)) == 1 and len(nombres) == 1 else (
+                f"{nombres[0]} ({len(nombres)})" if len(set(nombres)) == 1 else ' → '.join(nombres))
+            tipos = []
+            for f in quedan:
+                t = f['tipos'].replace(' A', '')
+                if not tipos or tipos[-1] != t:
+                    tipos.append(t)
+            nota = f"; {NOTA_REF[n]}" if n in NOTA_REF else ''
+            refs = ' → '.join(f['ref'] for f in quedan) + f" ({quedan[-1]['quintil']}{nota})"
+            ultima = fs[-1]
+            idea = ultima['idea_linea'] if not fs[0]['idea_linea'] else fs[0]['idea_linea']
+            if n in LAMINAS:
+                h, donde = LAMINAS[n]
+                idea = f'[Tu lámina {h}](conceptos/criaturas/lamina-{h}.jpg), {donde}' + (
+                    '. ' + idea.split(':', 1)[1].strip().capitalize() if idea.startswith('Lámina del autor:') else '')
+            o.append(f"| {pok} | {criatura} | {' → '.join(tipos)} | {quedan[0]['zona']} | {refs} | "
+                     f"{como_es(base[ultima['ref']])} | {idea} |")
+        o.append('')
+    return '\n'.join(o)
+
+
+def escribir_tareas(filas):
+    ruta = os.path.join(RAIZ, 'TAREAS-AUTOR.md')
+    texto = open(ruta, encoding='utf-8').read()
+    i, j = texto.index(MARCA_INICIO), texto.index(MARCA_FIN)
+    with open(ruta, 'w', encoding='utf-8') as fh:
+        fh.write(texto[:i + len(MARCA_INICIO)] + '\n\n' + tareas(filas) + '\n' + texto[j:])
+
+
 if __name__ == '__main__':
     filas = criaturas()
     cuentas = comprobar(filas)
@@ -877,6 +952,7 @@ if __name__ == '__main__':
         fh.write(guia_gemini(filas))
     with open(os.path.join(RAIZ, 'conceptos', 'criaturas', 'guia-gemini-amigos.txt'), 'w', encoding='utf-8') as fh:
         fh.write(guia_gemini(filas, amigos=True))
+    escribir_tareas(filas)
     # Una subida partida en dos dejó la primera mitad en la raíz del repositorio (2026-11-17).
     perdidos = [n for d in (os.path.join(RAIZ, '..'), RAIZ) for n in os.listdir(d) if n.startswith('Pok')]
     if perdidos:
