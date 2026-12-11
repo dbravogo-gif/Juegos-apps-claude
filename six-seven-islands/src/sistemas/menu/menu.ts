@@ -28,7 +28,7 @@ import { describirMovimiento } from '../../core/describir';
 import { svgMochila } from '../../arte/mochila';
 import { svgPintadera } from '../../arte/pintaderas';
 import { rutaMiniatura } from '../../arte/miniaturas';
-import { giroBrillo } from '../../core/brillo';
+import { miniaturaBrillante, miniaturaBrillanteHecha } from '../../arte/brillo';
 import { BOLSILLOS, bolsilloDe } from '../../data/bolsillos';
 import { DATOS_COMBATE_PRUEBA as DATOS } from '../../data/combate-prueba';
 import { ISLAS } from '../../data/islas';
@@ -219,15 +219,27 @@ function miniatura(c: Criatura): HTMLElement {
   const disco = el('span', 'menu-mini');
   disco.style.setProperty('--tipo', css(TIPO.get(DATOS.especies[c.especie].tipos[0])?.color ?? 0xa8a29e));
   disco.classList.toggle('debilitada', c.vida <= 0);
-  if (c.brillante) {
-    disco.classList.add('brillante');
-    disco.style.setProperty('--giro', `${giroBrillo(c.especie)}deg`);
-  }
+  disco.classList.toggle('brillante', Boolean(c.brillante));
   const img = document.createElement('img');
-  img.src = rutaMiniatura(c.especie);
   img.alt = '';
   img.decoding = 'async';
   img.onerror = () => img.remove();
+  if (c.brillante) {
+    // La misma imagen pintada con los colores de su modelo brillante (arte/brillo.ts); la primera
+    // vez tarda un momento, y mientras no se ve, para no enseñar antes la normal.
+    const hecha = miniaturaBrillanteHecha(c.especie);
+    if (hecha) img.src = hecha;
+    else {
+      img.style.visibility = 'hidden';
+      miniaturaBrillante(c.especie).then(
+        (url) => {
+          img.src = url;
+          img.style.visibility = '';
+        },
+        () => img.remove(),
+      );
+    }
+  } else img.src = rutaMiniatura(c.especie);
   disco.append(img);
   return disco;
 }
@@ -451,7 +463,7 @@ export class Menu implements Subsistema {
     if (p !== 'datos' && p !== 'vitrina' && p !== 'dev-nivel') this.muestra = null;
     const enEstudio = this.vista();
     if ((p === 'datos' || p === 'vitrina') && enEstudio)
-      this.ctx.eventos.emit('estudio:mostrar', { especie: enEstudio.especie, modo: p === 'datos' ? 'ficha' : 'grande', giro: enEstudio.brillante ? giroBrillo(enEstudio.especie) : 0 });
+      this.ctx.eventos.emit('estudio:mostrar', { especie: enEstudio.especie, modo: p === 'datos' ? 'ficha' : 'grande', brillante: Boolean(enEstudio.brillante) });
     else this.ctx.eventos.emit('estudio:cerrar', {});
     // Sin ayudas de teclas (autor, 2026-12-10: se pueden cambiar en Controles). El pie solo lleva las
     // notas de la tienda.
