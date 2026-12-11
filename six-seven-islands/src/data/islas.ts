@@ -213,7 +213,7 @@ export const TENERIFE: DatosIsla = {
   llegadas: { 5: { zona: 'cristianos', x: 4, y: 14 } },
   // Los fondos de Tenerife del autor (2026-12-10). Santa Cruz, con la costa norte (ciudad junto al
   // mar, con el Teide); el gimnasio de Agua, también (sus piscinas); Buzanada, seca, con Fuerteventura.
-  fondos: { santacruz: 'tf-costa-norte', laguna: 'tf-medianias', anaga: 'tf-laurisilva', puerto: 'tf-costa-norte', matanza: 'tf-medianias', tegueste: 'tf-medianias', 'gimnasio-agua': 'tf-costa-norte', radazul: 'tf-costa-norte', abades: 'tf-costa-sur', buzanada: 'fv-interior', cristianos: 'tf-costa-sur', gigantes: 'tf-costa-sur', canadas: 'tf-canadas' },
+  fondos: { santacruz: 'tf-ciudad', laguna: 'tf-medianias', anaga: 'tf-laurisilva', puerto: 'tf-costa-norte', matanza: 'tf-medianias', tegueste: 'tf-medianias', 'gimnasio-agua': 'tf-gimnasio-agua', radazul: 'tf-costa-norte', abades: 'tf-costa-sur', buzanada: 'fv-interior', cristianos: 'tf-costa-sur', gigantes: 'tf-costa-sur', canadas: 'tf-canadas' },
   regatas: REGATAS_AGUA,
   // La guagua 111 al sur (fase 3): se coge en Santa Cruz y para en cada zona del sur.
   paradas: {
@@ -249,7 +249,7 @@ export const LA_GOMERA: DatosIsla = {
   llegada: { zona: 'sansebastian', x: 24, y: 9 },
   // Sin fondos propios todavía: los de Tenerife que más se parecen (2026-12-10). Garajonay es
   // laurisilva como Anaga; San Sebastián, pueblo con puerto y acantilados como la costa sur.
-  fondos: { sansebastian: 'tf-costa-sur', hermigua: 'tf-medianias', garajonay: 'tf-laurisilva' },
+  fondos: { sansebastian: 'lg-puerto', hermigua: 'lg-valle', garajonay: 'tf-laurisilva' },
 };
 
 /** Las islas por su número, de este a oeste. */

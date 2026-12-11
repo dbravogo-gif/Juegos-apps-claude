@@ -28,11 +28,11 @@ cada criatura. El exterior de Lanzarote no necesita encaje: se pintó para la c�
 Cruz, Puerto de la Cruz, Radazul y el gimnasio de Agua), `tf-costa-sur` (Los Gigantes, Los Cristianos y
 Abades) y `tf-canadas`. Buzanada sigue con `fv-interior`.
 
-## Faltan (opcionales)
+## La Gomera y los dos últimos de Tenerife (2026-12-11)
 
-- La Gomera usa los de Tenerife: San Sebastián, `tf-costa-sur`; Hermigua, `tf-medianias`; Garajonay,
-  `tf-laurisilva`. Propios, si el autor quiere: `lg-puerto` (San Sebastián) y `lg-valle` (Hermigua).
-- Tenerife: `tf-ciudad` (Santa Cruz) y `tf-gimnasio-agua`.
+`lg-puerto` (San Sebastián), `lg-valle` (Hermigua y Agulo), `tf-ciudad` (Santa Cruz) y
+`tf-gimnasio-agua`. Garajonay usa `tf-laurisilva`, que le va perfecta. Los cuatro se pintaron con la
+costa sur de referencia y comparten su encaje.
 
 ## Pendiente de repintar (opcional)
 
