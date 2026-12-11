@@ -3,7 +3,7 @@
 // y nubes). Cada isla elige sus estilos por zona (casas, árboles y flora) y sus colores. Lee el
 // estado de «partida» para abrir los pasos y quitar los objetos recogidos; no lo cambia.
 
-import { SUELTOS, sitioBarco, type Suelto } from '../../arte/sueltos';
+import { AGUA_BARCO, SUELTOS, sitioBarco, type Suelto } from '../../arte/sueltos';
 import { AnimationMixer, Box3, BoxGeometry, ConeGeometry, CylinderGeometry, InstancedMesh, LoopRepeat, Matrix4, Mesh, PlaneGeometry, Quaternion, SphereGeometry, Vector3, type BufferGeometry, type Material, type Object3D } from 'three/webgpu';
 import { attribute } from 'three/tsl';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -503,7 +503,7 @@ export class Mundo implements Subsistema {
     // 2026-11-10). Más alto cuanto más grande; la silueta del jugador sabe hasta dónde tapa.
     // El barco de línea en cada grupo de `B`, flotando, paralelo al muelle y sin pisarlo (sitioBarco).
     for (const grupo of gruposDe(m, 'B')) {
-      const b = sitioBarco(grupo.map(deClave), (x, y) => m.casillas.get(clave(x, y))?.c === 'P');
+      const b = sitioBarco(grupo.map(deClave), (x, y) => m.casillas.get(clave(x, y))?.c === 'P', (x, y) => AGUA_BARCO.has(m.casillas.get(clave(x, y))?.c));
       sueltos.push({ animal: 'barco', x: b.x, z: b.z, y: NIVEL_MAR - 0.12, giro: b.aLoLargoDeZ ? Math.PI / 2 : 0, r: pseudo(grupo[0]) });
     }
     // La guagua aparcada en cada grupo de `&` (junto a la parada), a lo largo del grupo, con el

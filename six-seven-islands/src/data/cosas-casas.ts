@@ -9,6 +9,9 @@
 // - Por letra del mueble: el primero que haya de ella en la sala (una prueba exige que exista).
 // - Premios modestos y los de cada isla (autor, 2026-11-11): la Superpoción, desde Gran Canaria (en
 //   Fuerteventura, solo en Cofete, que es opcional). Ningún disco: solo en tiendas especiales.
+// - Pocos: un objeto en un 15 % de las papeleras y los baúles, y nunca uno clave (autor, 2026-12-11).
+//   Los textos son adorno: leerlos no cambia nada, así que nada de la historia queda escondido
+//   («es un pokemon, no un dark souls»).
 
 import type { Condicion, DefMueble, TextoMueble } from '../core/mundo';
 
@@ -49,17 +52,17 @@ export const COSAS: Readonly<Record<string, Readonly<Record<string, CosasSala>>>
       },
     },
     'casa-vecina': {
-      '*': { objeto: 'cubo-blanco', textos: solo('Cáscaras de pipas.') },
+      '*': { textos: solo('Cáscaras de pipas.') },
       n: { textos: solo('Huele a potaje. En la nevera, un imán de Fuerteventura con una cabra.') },
     },
-    bar: { '*': { objeto: 'colirio', textos: solo('Servilletas y palillos.') } },
+    bar: { '*': { textos: solo('Servilletas y palillos.') } },
     'casa-geria-1': {
-      '+': { objeto: 'tila', textos: solo('Sacos vacíos de picón.') },
+      '+': { textos: solo('Sacos vacíos de picón.') },
       h: { textos: solo('Un libro viejo: «Los Hijos del Sol cavaban hoyos en el picón para que la vid encontrara el agua.\nSu leyenda era verde, como la parra».') },
     },
     'casa-geria-2': {
       '*': { textos: solo('Pieles de uva secas.') },
-      v: { objeto: 'pocion', textos: solo('Un geranio que alguien riega todos los días.') },
+      v: { textos: solo('Un geranio que alguien riega todos los días.') },
     },
     'casa-capital-4-arriba': {
       h: { textos: solo('Un mapa antiguo de las islas. Al oeste de todo hay una isla dibujada a lápiz…\n…y borrada con cuidado.') },
@@ -74,22 +77,22 @@ export const COSAS: Readonly<Record<string, Readonly<Record<string, CosasSala>>>
         ],
       },
     },
-    'casa-capital-2': { '*': { objeto: 'pocion', textos: solo('Un periódico deportivo de hace una semana.') } },
+    'casa-capital-2': { '*': { textos: solo('Un periódico deportivo de hace una semana.') } },
     'casa-capital-3': { '+': { textos: solo('Juguetes de recambio: un cubo de captura de plástico y una criatura de peluche.') } },
   },
 
   fuerteventura: {
     'casa-corralejo-1': {
-      '*': { objeto: 'cubo-blanco', textos: solo('Anzuelos oxidados.') },
+      '*': { textos: solo('Anzuelos oxidados.') },
       h: { textos: solo('El diario de un pescador: «Hoy, junto a Lobos, una luz bajo el agua.\nMi abuelo decía que eran los Hijos de la Marea, que aún vigilan»') },
     },
-    'casa-corralejo-2': { '+': { objeto: 'colirio', textos: solo('Gafas de sol para la calima. Muchas.') } },
+    'casa-corralejo-2': { '+': { textos: solo('Gafas de sol para la calima. Muchas.') } },
     'casa-puerto-2': { '+': { objeto: 'pocion', textos: solo('Una tabla de kitesurf partida.') } },
     'casa-betancuria': {
-      '+': { objeto: 'tila', textos: solo('Mantas de lana de cabra.') },
+      '+': { textos: solo('Mantas de lana de cabra.') },
       h: { textos: solo('Una crónica de la isla: «Hace unos cincuenta años pasaron por aquí seis jóvenes, cada uno con su criatura, camino del oeste.\nNadie supo cómo acabó su viaje»') },
     },
-    'casa-ajuy': { '*': { objeto: 'pocion', textos: solo('Restos de cal de la cueva.') } },
+    'casa-ajuy': { '*': { textos: solo('Restos de cal de la cueva.') } },
     'casa-morro-1': {
       h: {
         textos: [
@@ -106,7 +109,7 @@ export const COSAS: Readonly<Record<string, Readonly<Record<string, CosasSala>>>
 
   'gran-canaria': {
     'casa-palmas-1': { '+': { objeto: 'superpocion', textos: solo('Cajas de la floristería de la abuela.') } },
-    'casa-palmas-2': { '*': { objeto: 'tila', textos: solo('Entradas usadas de la catedral.') } },
+    'casa-palmas-2': { '*': { textos: solo('Entradas usadas de la catedral.') } },
     'casa-palmas-3-arriba': {
       h: { textos: solo('Un periódico de hace cincuenta años: «Los seis elegidos zarpan hacia el Teide».\nEn la foto, a uno le han recortado la cara.') },
     },
@@ -122,13 +125,13 @@ export const COSAS: Readonly<Record<string, Readonly<Record<string, CosasSala>>>
     },
     'casa-isleta-1': { '+': { objeto: 'cubo-blanco', textos: solo('Redes de pesca dobladas.') } },
     'casa-cueva-1': {
-      '+': { objeto: 'pocion', textos: solo('Herramientas para picar la roca.') },
+      '+': { textos: solo('Herramientas para picar la roca.') },
       h: { textos: solo('Pintaderas de barro en la estantería. Una está partida en dos, como la de la leyenda.') },
     },
     'casa-cueva-tejeda': { '+': { objeto: 'superpocion', textos: solo('Almendras secándose.') } },
     'casa-agaete-2': { '+': { objeto: 'colirio', textos: solo('Sacos de café del valle.') } },
     'casa-bandama': {
-      '+': { objeto: 'superpocion', textos: solo('Botellas de vino de la finca.') },
+      '+': { textos: solo('Botellas de vino de la finca.') },
       h: { textos: solo('Un libro de volcanes: «Las ancestrales duermen donde la tierra se abrió. Por eso nadie las ve»') },
     },
   },
@@ -136,17 +139,17 @@ export const COSAS: Readonly<Record<string, Readonly<Record<string, CosasSala>>>
   tenerife: {
     'casa-santacruz-2': { '+': { objeto: 'superpocion', textos: solo('Horarios viejos del barco de Agaete.') } },
     'casa-santacruz-3-arriba': { h: { textos: solo('El catálogo del Meridiano: «Discos de técnicas: para un uso o para siempre, en la planta de arriba».') } },
-    'casa-santacruz-4': { '+': { objeto: 'cubo-blanco', textos: solo('Uniformes de conductor de guagua, bien planchados.') } },
+    'casa-santacruz-4': { '+': { textos: solo('Uniformes de conductor de guagua, bien planchados.') } },
     'casa-laguna-1': { '+': { objeto: 'superpocion', textos: solo('Telas antiguas que huelen a armario.') } },
     'casa-laguna-1-arriba': {
       h: { textos: solo('Un tratado antiguo: «A Guayota lo encerraron dentro del Teide.\nDesde entonces la montaña retumba y nadie entra»') },
     },
-    'casa-laguna-3': { '+': { objeto: 'tila', textos: solo('Fotos de cuando aquí había una laguna.') } },
+    'casa-laguna-3': { '+': { textos: solo('Fotos de cuando aquí había una laguna.') } },
     'casa-cueva-chinamada-2': {
       '+': { objeto: 'pocion', textos: solo('Cestas de mimbre.') },
       h: { textos: solo('Las notas de un naturalista: «En lo más hondo de la Cueva del Viento vive algo blanco y ciego. No es de este siglo»') },
     },
-    'casa-puerto-2': { '+': { objeto: 'superpocion', textos: solo('Un bañador de competición y medallas de natación.') } },
+    'casa-puerto-2': { '+': { textos: solo('Un bañador de competición y medallas de natación.') } },
     'casa-puerto-4': { '+': { objeto: 'cubo-blanco', textos: solo('Postales del Lago Martiánez.') } },
     'casa-puerto-4-arriba': {
       h: {
@@ -157,17 +160,17 @@ export const COSAS: Readonly<Record<string, Readonly<Record<string, CosasSala>>>
         ],
       },
     },
-    'casa-matanza': { '+': { objeto: 'superpocion', textos: solo('Garrafas de vino del año.') } },
+    'casa-matanza': { '+': { textos: solo('Garrafas de vino del año.') } },
     'casa-tegueste-1': { '+': { objeto: 'colirio', textos: solo('Flores de papel para la carreta.') } },
     'casa-abades-1': {
-      '+': { objeto: 'tila', textos: solo('Planos del sanatorio.') },
+      '+': { textos: solo('Planos del sanatorio.') },
       h: { textos: solo('Fotos del sanatorio en obras. Nunca llegó a abrir.') },
     },
     'casa-buzanada': { '+': { objeto: 'cubo-blanco', textos: solo('Semillas de papa bonita.') } },
     'casa-cristianos-2': { '+': { textos: solo('Un traje de buzo de juguete y unas aletas.') } },
     // La surfista del paseo vigila esta puerta (probador, 2026-12-10: era obligatoria por una casa
     // que no servía de nada); ahora guarda algo.
-    'casa-cristianos-3': { '*': { objeto: 'superpocion', textos: solo('Una tabla de surf partida por la mitad y cera de parafina.') } },
+    'casa-cristianos-3': { '*': { textos: solo('Una tabla de surf partida por la mitad y cera de parafina.') } },
     'casa-gigantes-1': { '+': { objeto: 'superpocion', textos: solo('Prismáticos para ver los acantilados.') } },
     'casa-gigantes-3-arriba': {
       h: { textos: solo('Un cuaderno de avistamientos: delfines, calderones…\n…y, una noche de tormenta, columnas de basalto que brillaban en el mar, hacia La Gomera.') },
@@ -175,17 +178,17 @@ export const COSAS: Readonly<Record<string, Readonly<Record<string, CosasSala>>>
   },
 
   gomera: {
-    'casa-sansebastian-1': { '+': { objeto: 'superpocion', textos: solo('Cuadernos del colegio con dibujos de silbadores.') } },
+    'casa-sansebastian-1': { '+': { textos: solo('Cuadernos del colegio con dibujos de silbadores.') } },
     'casa-sansebastian-1-arriba': {
       h: { textos: solo('Una cartilla de silbo: «Una nota larga y aguda quiere decir “ven”. Dos cortas, “aquí estoy”».') },
     },
     'casa-colon': {
-      '*': { objeto: 'pocion', textos: solo('Cuerdas de barco deshilachadas.') },
+      '*': { textos: solo('Cuerdas de barco deshilachadas.') },
       o: { textos: solo('Un cuaderno de bitácora antiguo: «Al oeste del oeste, una isla que aparece y desaparece entre las nubes»') },
     },
     'casa-hermigua-1': { '+': { objeto: 'superpocion', textos: solo('Racimos de plátanos madurando.') } },
     'casa-agulo': {
-      '+': { objeto: 'colirio', textos: solo('Ropa de abrigo para la niebla del monte.') },
+      '+': { textos: solo('Ropa de abrigo para la niebla del monte.') },
       h: { textos: solo('Un mapa de Garajonay lleno de flechas a lápiz. Alguien ha escrito encima: «sigue el silbo».') },
     },
   },

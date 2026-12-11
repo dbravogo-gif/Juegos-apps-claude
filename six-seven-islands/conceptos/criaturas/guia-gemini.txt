@@ -1,7 +1,7 @@
 INSTRUCCIONES PARA GEMINI
 
-Vamos a generar las criaturas de mi juego de una en una, con el mismo estilo de imagen que ya
-usamos en esta conversación. Abajo tienes la lista completa, numerada. Es mi plan: 203 criaturas,
+Vamos a generar las criaturas de mi juego de una en una, con el estilo de imagen de la sección
+«CÓMO TIENEN QUE SER LAS IMÁGENES», más abajo. Abajo tienes la lista completa, numerada. Es mi plan: 203 criaturas,
 de las que 81 ya están hechas.
 
 CÓMO VAMOS
@@ -32,6 +32,25 @@ REGLAS
    originales para la especie, que no se parezcan a nombres de Pokémon. Si ya tiene nombre, úsalo.
 7. Nunca escribas texto ni nombres de Pokémon en la imagen.
 8. Las marcadas «YA HECHA» se saltan.
+9. Antes de cada «genera», escríbeme el prompt entero en inglés: la descripción de la criatura y
+   detrás el bloque de estilo de «CÓMO TIENEN QUE SER LAS IMÁGENES», copiado tal cual, sin
+   resumirlo ni cambiarlo. Si te digo «estilo», vuelve a leer esa sección y las reglas.
+
+CÓMO TIENEN QUE SER LAS IMÁGENES
+Cada imagen termina con este bloque de estilo, en inglés y tal cual, detrás de la descripción
+de la criatura:
+
+Official-quality 2D character concept art in the clean anime style of modern monster-collecting
+RPGs: crisp clean linework, cel shading with soft highlights, flat saturated colors, moderate
+detail, big expressive eyes, appealing silhouette. Cute animal face with big round eyes and a
+small muzzle, never a human face. Bold simple shapes: a few large leaves, feathers or scales
+instead of many small ones; thick parts with rounded tips, no thin spikes, branches, strands or
+floating particles. Single creature, full body, three-quarter front view, centered, plain white
+background, no shadow, no text.
+
+Por qué así: la imagen se pasa a 3D con Meshy. Con varias criaturas juntas, sombra, fondo o
+texto, el modelo sale roto. Nada de aspecto de «juguete de vinilo». Si sale con demasiado
+detalle, cambia «moderate detail» por «low detail»; si sale pobre, por «rich but clean detail».
 
 LOS TIPOS DE MI JUEGO
 Común (normal), Agua, Tierra, Planta, Aire (volador), Eléctrico, Hielo, Infernal (fuego),
@@ -230,7 +249,7 @@ Pok85. Enredo, 2.ª forma de 2
 Pok86. Quantum, sin evolución · YA HECHA
 
 Pok87. Galvallo, sin evolución
-   Tipo: Eléctrico/Lucha
+   Tipo: Lucha/Eléctrico
    Fuerza: quintil 3 de 5, media. Papel: atacante especial.
    Estadísticas como: Minun. Solo de referencia: que no se parezca.
    Zona: Maspalomas (opcional) (rara), Gran Canaria (niveles 22-26)

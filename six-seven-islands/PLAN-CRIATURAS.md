@@ -36,10 +36,10 @@ Todas cuadran: si no, el script no genera nada.
 | Tierra | 10 | 10 | 7 |
 | Planta | 17 | 17 | 4 |
 | Aire | 12 | 12 | 8 |
-| Eléctrico | 11 | 11 | 0 |
+| Eléctrico | 10 | 10 | 1 |
 | Hielo | 8 | 8 | 1 |
 | Infernal | 16 | 16 | 1 |
-| Lucha | 9 | 9 | 2 |
+| Lucha | 10 | 10 | 1 |
 | Mental | 8 | 8 | 6 |
 | Oscuridad | 8 | 8 | 4 |
 | Espectral | 7 | 7 | 3 |
@@ -299,7 +299,7 @@ nombre lo pone el autor. La idea va en la primera forma de cada especie.
 | Pok84. Enredo | 056-1 | 1.ª | Acero | Trubbish (Q2, EN) | 0,6 m | La Isleta | Enredo: bola de redes de pesca viejas y plástico; la 2.ª, gran mole de redes. Sustituye a Basún, descartado. |
 | Pok85. Enredo | 056-2 | 2.ª | Acero | Garbodor (Q3, TF) | 1,9 m |  |  |
 | Pok86. Quantum | 080 (hecha) | única | Eléctrico/Espectral | Plusle (Q3, AE) | 1,2 m | La Isleta (rara) | Electrón, energía difusa, que parece que no ocupa espacio. Energía cuántica (autor, 2026-12-09). |
-| Pok87. Galvallo | 081 | única | Eléctrico/Lucha | Minun (Q3, AE) | 0,4 m | Maspalomas (opcional) (rara) | Gallo de pelea. |
+| Pok87. Galvallo | 081 | única | Lucha/Eléctrico | Minun (Q3, AE) | 0,4 m | Maspalomas (opcional) (rara) | Gallo de pelea. |
 | Pok88. Perdiz | 003-1 | 1.ª | Común | Pidove (Q1, AF) | 0,3 m | Las cumbres | Perdiz moruna: polluelo; la 2.ª, perdiz de collar; la 3.ª, gran perdiz de cresta roja. |
 | Pok89. Perdiz | 003-2 | 2.ª | Común/Aire | Tranquill (Q2, AF) | 0,6 m |  |  |
 | Pok90. Perdiz | 003-3 | 3.ª | Común/Aire | Unfezant (Q3, AF) | 1,2 m |  |  |

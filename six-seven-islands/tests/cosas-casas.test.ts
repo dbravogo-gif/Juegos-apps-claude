@@ -39,11 +39,13 @@ describe('las cosas de las casas', () => {
     }
   });
 
-  it('los objetos existen, no hay discos y la Superpoción no sale antes de Gran Canaria (salvo en Cofete)', () => {
+  it('los objetos existen, se venden en tiendas (nada clave ni discos) y la Superpoción no sale antes de Gran Canaria (salvo en Cofete)', () => {
     const ids = new Set<string>();
     let objetos = 0;
+    let escondites = 0;
     for (const datos of islas) {
       for (const def of datos.interiores) {
+        for (const fila of def.mapa) for (const l of fila) if (l === '*' || l === '+') escondites++;
         for (const mueble of Object.values(def.muebles ?? {})) {
           expect(ids.has(mueble.id), mueble.id).toBe(false);
           ids.add(mueble.id);
@@ -51,11 +53,15 @@ describe('las cosas de las casas', () => {
           objetos++;
           expect(DATOS.objetos[mueble.objeto], mueble.id).toBeDefined();
           expect(mueble.objeto.startsWith('disco-'), mueble.id).toBe(false);
+          expect(DATOS.objetos[mueble.objeto].precio, `${mueble.id}: solo objetos de tienda`).toBeGreaterThan(0);
           if (mueble.objeto === 'superpocion' && datos.numero < 3) expect(def.id, mueble.id).toBe('casa-cofete');
         }
       }
     }
-    expect(objetos).toBeGreaterThanOrEqual(30);
+    // Solo algunos tienen algo, un 15 % de papeleras y baúles (autor, 2026-12-11: «no deben tener
+    // cosas muchos, al contrario»).
+    expect(objetos / escondites).toBeGreaterThan(0.12);
+    expect(objetos / escondites).toBeLessThan(0.18);
   });
 
   it('el objeto sale una sola vez; después se lee lo que hay', () => {
