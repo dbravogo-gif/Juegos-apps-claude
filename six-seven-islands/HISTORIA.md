@@ -136,8 +136,14 @@ Los comandantes son la cara visible de cada rama. El jefe de la rama que te pers
 
 **La inicial de la rama que te persigue** (autor, 2026-12-09): su pueblo también tiene la suya, pero
 la consigue tarde. En los primeros encuentros la rama intenta quitársela a quien la tiene; más
-adelante lo logra y la usa contra ti: es la que pierde contra la tuya, y la de tu rival, la que te gana (confirmado por el autor el 2026-12-09). A quién se la quitan, por decidir (`TAREAS-AUTOR.md`). Hasta
+adelante lo logra y la usa contra ti: es la que pierde contra la tuya, y la de tu rival, la que te gana (confirmado por el autor el 2026-12-09). Hasta
 entonces, los soldados de la rama no llevan iniciales (`ESPECIE_RAMA`).
+
+**Su dueño** (autor, 2026-12-11): **un anciano, el antiguo elegido de ese pueblo**, de la generación de
+hace cincuenta años. Su propia rama va a por su criatura.
+- En algún momento te contacta para aconsejarte y avisarte de que son peligrosos.
+- Te pide que, si se la quitan, ayudes a su criatura: que la recuperes y te la quedes tú.
+- Cuando la rama lo logra, la usa contra ti; al vencerla, la recuperas y entra en tu equipo.
 
 ## 4. Los personajes principales
 

@@ -1,8 +1,8 @@
 # Isla 5: La Gomera (propuesta de Claude; fase 1 hecha)
 
 2026-12-09. Ya estaba decidido:
-- el gimnasio, de **Mental**, en Chipude, junto a La Fortaleza, con el líder a nivel 44-45
-  (`DISENO.md`, `herramientas/criaturas/plan.py`);
+- el gimnasio, en Chipude, junto a La Fortaleza, con el líder a nivel 44-45 (era de **Mental**; su
+  tipo y su mecánica se deciden más adelante, con los demás gimnasios: autor, 2026-12-11);
 - las zonas y sus especies (`PLAN-CRIATURAS.md`): Hermigua y Agulo, Garajonay, Roque de Agando, Valle
   Gran Rey y la costa de Los Órganos;
 - la historia de la isla (`HISTORIA.md`): en Garajonay os perdéis en la niebla y os encontráis
@@ -19,6 +19,12 @@ La Gomera es la isla redonda de los barrancos: un monte de laurisilva con niebla
 (Garajonay) y valles hondos que bajan al mar como radios. Se habla silbando de un barranco a otro.
 Es más pequeña y más verde que Tenerife, y se recorre en una vuelta, de este a oeste.
 
+**Tamaño (autor, 2026-12-11): algo más pequeña que Lanzarote y Fuerteventura.** Medido en casillas
+pisables: Lanzarote unas 3.900 (7 zonas, 10 entrenadores) y Fuerteventura 5.300 (9 zonas, 15). La
+fase 1 ya tiene 1.430 en 3 zonas, con 9 entrenadores. Objetivo: **unas 3.200 casillas en 5 zonas y
+unos 14 entrenadores**, con el 40 % obligatorios. Por eso Agando va dentro de la zona de Chipude, y
+Los Órganos es una salida corta en barca desde Valle Gran Rey, no una zona entera.
+
 ## El recorrido (propuesta)
 
 El barco de Los Cristianos llega a **San Sebastián**, al este, como el de verdad.
@@ -31,22 +37,22 @@ El barco de Los Cristianos llega a **San Sebastián**, al este, como el de verda
    separa a ti y a tu segundo amigo; os buscáis siguiendo silbidos (cada uno dice hacia dónde ir)
    hasta encontraros en el alto. Allí te cuenta que unos soldados le piden que se una a su rama;
    duda, y al final se queda con vosotros.
-4. **Roque de Agando:** los roques de lava que quedaron de pie en el centro de la isla, con el
-   mirador. Lo más duro antes del gimnasio. Refugio en el cruce de La Laja.
-5. **Chipude y La Fortaleza:** el pueblo alto bajo la mesa de La Fortaleza, con el **gimnasio de
-   Mental**. Refugio y tienda.
-6. **Valle Gran Rey:** el valle de palmeras y bancales que baja a la playa del oeste. Refugio y
-   tienda.
-7. **Los Órganos:** los acantilados de columnas de basalto de la costa norte, que solo se ven desde
-   el mar: se va en la barca de excursiones de Valle Gran Rey. Zona de agua con salvajes de mar.
-8. **El barco a La Palma** sale de Valle Gran Rey (en la realidad, de San Sebastián; así no hay que
+4. **Agando y Chipude** (una sola zona, unas 1.000 casillas): la subida pasa junto a los roques de
+   lava de Agando, con el mirador, lo más duro antes del gimnasio; arriba, el pueblo bajo la mesa de
+   La Fortaleza, con el **gimnasio** (de qué tipo, se decide con los demás; autor, 2026-12-11).
+   Refugio y tienda en Chipude.
+5. **Valle Gran Rey** (unas 800 casillas): el valle de palmeras y bancales que baja a la playa del
+   oeste. Refugio y tienda. Desde la playa, la barca de excursiones da una vuelta corta frente a
+   **Los Órganos**, los acantilados de columnas de basalto, con salvajes de mar.
+6. **El barco a La Palma** sale de Valle Gran Rey (en la realidad, de San Sebastián; así no hay que
    volver).
 
 **Fuera del recorrido:** Vallehermoso y el Roque Cano, Alajeró y la Playa de Santiago.
 
-## El gimnasio de Mental (lo elige el autor)
+## El gimnasio (lo elige el autor)
 
-**Decidido (autor, 2026-12-10):** la mecánica no hace falta decidirla aún. El interior del
+**Decidido (autor, 2026-12-10 y 2026-12-11):** el tipo y la mecánica se deciden más adelante, con
+los demás gimnasios. El interior del
 gimnasio, de momento, solo con el suelo base en toda la sala; el resto se meterá después.
 
 Tiene que ser distinto de los cuatro que hay: palanca y compuertas (Roca), corrientes y aspas
@@ -89,8 +95,8 @@ como se hizo en Tenerife.
 | Fase | Qué | Coste |
 | --- | --- | --- |
 | 1 | El barco desde Los Cristianos, San Sebastián, Hermigua y Agulo, y Garajonay con la escena del silbo | alto |
-| 2 | Roque de Agando y Chipude, con el gimnasio de Mental | alto |
-| 3 | Valle Gran Rey, Los Órganos en barca y el barco a La Palma | alto |
+| 2 | Agando y Chipude, con el gimnasio | alto |
+| 3 | Valle Gran Rey, la vuelta en barca a Los Órganos y el barco a La Palma | medio |
 | 4 | Pulido y revisión del probador | medio |
 
 ## Estado

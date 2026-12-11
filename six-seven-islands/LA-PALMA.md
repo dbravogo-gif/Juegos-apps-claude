@@ -3,6 +3,9 @@
 > **Guardada para la isla 6** (2026-11-10). Fue la isla 1 hasta que el autor decidió recorrer el
 > archipiélago de este a oeste: la isla 1 es ahora Lanzarote (`ISLA-1.md`). El mapa sigue en
 > `src/data/la-palma.ts` y lo vigilan las mismas pruebas; sus puertas, en `PUERTAS_LA_PALMA`.
+>
+> **Tamaño (autor, 2026-12-11): como Lanzarote y Fuerteventura**, unas 4.000-5.300 casillas pisables
+> y 7-9 zonas. El plano de hoy tiene unas 2.200 en 5 zonas: hay que agrandarlo al construirla.
 
 2026-11-08. Sale de la idea del autor. Lo marcado **Decidido** es suyo; lo marcado
 **Propuesta** espera su sí antes de construirse. Mapa: `isla-1-mapa.svg`.

@@ -485,6 +485,25 @@ pequeño en el pueblo y la ruta costera se queda fuera (`LA-PALMA.md`).
   - A pantalla completa usa el modelo detallado (textura a 2K) si su original de Meshy lo tiene
     (`herramientas/criaturas/detalle.py`; 31 modelos, 28,6 MB, que solo se descargan al mirarlas).
   - Subsistema `estudio`.
+- 2026-12-11 · **Respuestas del autor a TAREAS** (lote del día):
+  - La inicial que la rama que te persigue intenta quitar es de **un anciano, el antiguo elegido de
+    ese pueblo**. Te contacta para aconsejarte y avisarte de que son peligrosos, y te pide que, si se
+    la quitan, la recuperes y te la quedes (`HISTORIA.md`, sección 3).
+  - **El 2 contra 2, solo en:** los dos líderes de Lucha y Eléctrico (hecho), unos pocos
+    entrenadores y **un legendario jefe en dos partes**: vencidas las dos, se unen y reviven en uno
+    solo. El gimnasio de Agua no lleva 2 contra 2.
+  - **Tamaño de las islas:** La Gomera, algo más pequeña que Lanzarote y Fuerteventura; La Palma,
+    como ellas; El Hierro, pequeña como La Gomera y con el contenido más concentrado. Medido hoy en
+    casillas pisables: Lanzarote unas 3.900 (7 zonas, 10 entrenadores), Fuerteventura 5.300 (9, 15),
+    Gran Canaria 5.700 (11, 19), Tenerife 6.900 (12, 40). La Gomera se queda en unas 3.200
+    (`ISLA-5.md`).
+  - El gimnasio de La Gomera se decide más adelante, junto con los demás.
+  - Los vecinos de Meshy se quedan así por ahora.
+  - **Nada importante escondido** («es un Pokémon, no un Dark Souls»): objetos en un 15 % de
+    papeleras y baúles, nunca uno clave; los textos de los muebles son adorno.
+  - Galvallo, Lucha/Eléctrico. Estatuas de Meshy con su color de roca. Barcos de unas 6 barcas.
+  - **Brillantes:** cada línea, a uno de 12 tonos repartidos y lejos del suyo; los negros, grises y
+    blancos también se tiñen (`core/brillo.ts`, `herramientas/brillo.py`).
 
 ## Decisiones abiertas
 
