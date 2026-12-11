@@ -90,6 +90,8 @@ export interface Especie {
   evoluciona?: Evolucion[];
   /** Altura en metros: el tamaño con que se ve (ARTE.md, «Escala de las criaturas»). */
   altura?: number;
+  /** El número con que el autor sube su modelo («Pok16. Nombre.glb»): así la nombra él. */
+  pok?: number;
   /** Las legendarias (forma única de quintil 5): tienen sus propios sonidos (core/rango.ts). */
   legendaria?: boolean;
   /**

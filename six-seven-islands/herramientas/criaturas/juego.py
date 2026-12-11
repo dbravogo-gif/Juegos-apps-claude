@@ -103,7 +103,7 @@ def especie_ts(f, siguiente):
     return (f"  // Pok{f['orden']}: {f['ref']} ({f['quintil']}, {f['papel']}).\n"
             f"  {{ id: '{id_juego(f['archivo'])}', nombre: '{nombre}', tipos: [{tipos}], "
             f"base: base({vida}, {fuerza}, {escudo}, {magia}, {res}, {cel}), expBase: {exp}, ratioCaptura: {captura}, "
-            f"aprende: [{ataques}]{evo}, altura: {f['altura']}{leyenda}, descripcion: '' }},")
+            f"aprende: [{ataques}]{evo}, altura: {f['altura']}, pok: {f['orden']}{leyenda}, descripcion: '' }},")
 
 
 def main():

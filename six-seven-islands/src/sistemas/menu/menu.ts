@@ -29,6 +29,8 @@ import { svgMochila } from '../../arte/mochila';
 import { svgPintadera } from '../../arte/pintaderas';
 import { rutaMiniatura } from '../../arte/miniaturas';
 import { miniaturaBrillante, miniaturaBrillanteHecha } from '../../arte/brillo';
+import { alturaDe, borrarCambiosAltura, cambiosAltura, lineaDe, ponerAltura, textoCambios } from '../../arte/alturas';
+import { ESCALA_MAXIMA, ESCALA_MAXIMA_TUYA, escalaPorAltura } from '../../arte/escala-criaturas';
 import { BOLSILLOS, bolsilloDe } from '../../data/bolsillos';
 import { DATOS_COMBATE_PRUEBA as DATOS } from '../../data/combate-prueba';
 import { ISLAS } from '../../data/islas';
@@ -75,7 +77,10 @@ type Pantalla =
   | 'dev-isla'
   | 'dev-criatura'
   | 'dev-evolucion'
-  | 'dev-nivel';
+  | 'dev-nivel'
+  // El medidor de alturas y el texto de sus cambios para el chat (autor, 2026-12-11).
+  | 'dev-alturas'
+  | 'dev-alturas-copiar';
 
 /** Las pantallas con el estilo de la tienda: sin fondo y con las opciones a la izquierda. */
 const ESTILO_TIENDA: ReadonlySet<Pantalla> = new Set(['tienda', 'compra']);
@@ -112,6 +117,8 @@ const ATRAS: Partial<Record<Pantalla, Pantalla>> = {
   'dev-criatura': 'desarrollador',
   'dev-evolucion': 'desarrollador',
   'dev-nivel': 'dev-criatura',
+  'dev-alturas': 'desarrollador',
+  'dev-alturas-copiar': 'desarrollador',
 };
 /** Cuántas especies se ven a la vez en «Añadir una criatura» del modo desarrollador. */
 const POR_PAGINA = 9;
@@ -299,6 +306,8 @@ export class Menu implements Subsistema {
    */
   private muestra: Criatura | null = null;
   private cajaIndice = 0;
+  /** «Quitar mis cambios de alturas» pide una segunda A: así no se borran por un despiste. */
+  private borrarAlturas = false;
   /** La caja enseña las brillantes (autor, 2026-12-10: revisar sus colores); se queda al pasar de una a otra. */
   private cajaBrillante = false;
   private eleccion = 0;
@@ -359,7 +368,7 @@ export class Menu implements Subsistema {
     this.lienzo = raiz.querySelector('.menu-mapa')!;
     this.area = raiz.querySelector('.menu-codigo')!;
     // Con el foco en el cuadro del código, la entrada del juego no lee las teclas: aquí Enter
-    // copia (exportar) o importa, y Esc vuelve a Opciones.
+    // copia (exportar y cambios de alturas) o importa, y Esc vuelve atrás.
     this.area.addEventListener('keyup', () => (this.teclaSoltada = true));
     this.area.addEventListener('keydown', (ev) => {
       if (this.pantalla === 'mote') {
@@ -378,7 +387,7 @@ export class Menu implements Subsistema {
         } else if (ev.key === 'Tab') ev.preventDefault();
         return;
       }
-      if (this.pantalla !== 'importar' && this.pantalla !== 'exportar') return;
+      if (this.pantalla !== 'importar' && this.pantalla !== 'exportar' && this.pantalla !== 'dev-alturas-copiar') return;
       if (ev.key === 'Tab') {
         // Sin ratón, salir del cuadro con Tab dejaba la pantalla sin teclas (probador).
         ev.preventDefault();
@@ -388,7 +397,7 @@ export class Menu implements Subsistema {
         else this.copiar();
       } else if (ev.key === 'Escape') {
         ev.preventDefault();
-        this.abrir('opciones');
+        this.abrir(this.pantalla === 'dev-alturas-copiar' ? 'desarrollador' : 'opciones');
       }
     });
     const abrirDesdeFuera = (p: Pantalla) => () => {
@@ -454,18 +463,20 @@ export class Menu implements Subsistema {
     this.raiz.classList.toggle('estilo-tienda', ESTILO_TIENDA.has(p));
     this.raiz.classList.toggle('estilo-pausa', !ESTILO_TIENDA.has(p));
     this.lienzo.hidden = p !== 'mapa';
-    this.area.hidden = p !== 'exportar' && p !== 'importar' && p !== 'mote';
+    this.area.hidden = p !== 'exportar' && p !== 'importar' && p !== 'mote' && p !== 'dev-alturas-copiar';
     // El mote, en una línea y con la letra del juego; el código de partida, en monoespaciada.
     this.area.classList.toggle('es-mote', p === 'mote');
-    this.area.rows = p === 'mote' ? 1 : 2;
+    this.area.rows = p === 'mote' ? 1 : p === 'dev-alturas-copiar' ? Math.min(14, textoCambios(cambiosAltura()).split('\n').length) : 2;
     this.nota.textContent = '';
     // La vitrina 3D (subsistema «estudio»): junto a la ficha de Datos y, con →, a pantalla completa.
-    this.raiz.classList.toggle('en-vitrina', p === 'vitrina');
+    this.raiz.classList.toggle('en-vitrina', p === 'vitrina' || p === 'dev-alturas');
     // El mapa usa todo el panel de la izquierda: con el ancho máximo del detalle se cortaba (probador, 2026-12-09).
     this.raiz.classList.toggle('en-mapa', p === 'mapa');
     if (p !== 'datos' && p !== 'vitrina' && p !== 'dev-nivel') this.muestra = null;
     const enEstudio = this.vista();
-    if ((p === 'datos' || p === 'vitrina') && enEstudio)
+    if (p !== 'desarrollador') this.borrarAlturas = false;
+    if (p === 'dev-alturas') this.ctx.eventos.emit('estudio:alturas', { especie: this.especieAlturas() });
+    else if ((p === 'datos' || p === 'vitrina') && enEstudio)
       this.ctx.eventos.emit('estudio:mostrar', { especie: enEstudio.especie, modo: p === 'datos' ? 'ficha' : 'grande', brillante: Boolean(enEstudio.brillante) });
     else this.ctx.eventos.emit('estudio:cerrar', {});
     // Sin ayudas de teclas (autor, 2026-12-10: se pueden cambiar en Controles). El pie solo lleva las
@@ -567,8 +578,19 @@ export class Menu implements Subsistema {
           : [{ texto: 'Volver', activa: true, elegir: () => this.irEquipo(this.elegida) }];
         break;
       case 'vitrina':
+      case 'dev-alturas':
         this.titulo.textContent = '';
         this.opciones = [];
+        break;
+      case 'dev-alturas-copiar':
+        this.titulo.textContent = 'Cambios de alturas';
+        this.area.removeAttribute('maxlength');
+        this.opciones = [];
+        this.area.readOnly = true;
+        this.area.value = textoCambios(cambiosAltura());
+        this.area.focus();
+        this.area.select();
+        this.nota.textContent = 'Pulsa Intro para copiarlos y pégalos en el chat con Claude: así valen para todos. Esc, para salir.';
         break;
       case 'mover':
         this.titulo.textContent = `Mover a ${nombreDe(equipo[this.elegida], DATOS)}`;
@@ -719,6 +741,36 @@ export class Menu implements Subsistema {
             elegir: () => {
               this.devPagina = Math.floor(this.cajaIndice / POR_PAGINA);
               this.abrir('dev-criatura');
+            },
+          },
+          {
+            texto: 'Alturas',
+            detalle:
+              'Cada línea a tamaño real junto a ti (cada raya, un metro). ← → otra criatura, ↑ ↓ más alta o más baja, A para probarla en combate. Se guarda en este navegador y se ve al momento en tu partida.',
+            activa: true,
+            elegir: () => this.abrir('dev-alturas'),
+          },
+          {
+            texto: 'Copiar cambios de alturas',
+            detalle: Object.keys(cambiosAltura()).length
+              ? `${Object.keys(cambiosAltura()).length} cambiadas: cópialas y pégalas en el chat con Claude.`
+              : 'Aún no has cambiado ninguna.',
+            activa: Object.keys(cambiosAltura()).length > 0,
+            elegir: () => this.abrir('dev-alturas-copiar'),
+          },
+          {
+            texto: 'Quitar mis cambios de alturas',
+            detalle: this.borrarAlturas ? 'Pulsa A otra vez para quitarlos todos.' : 'Vuelven las alturas del juego. Pide confirmación.',
+            activa: Object.keys(cambiosAltura()).length > 0,
+            elegir: () => {
+              if (!this.borrarAlturas) {
+                this.borrarAlturas = true;
+                this.nota.textContent = 'Pulsa A otra vez para quitar todos tus cambios de alturas.';
+                return;
+              }
+              borrarCambiosAltura();
+              this.abrir('desarrollador');
+              this.nota.textContent = 'Cambios de alturas quitados.';
             },
           },
           {
@@ -873,7 +925,7 @@ export class Menu implements Subsistema {
         break;
       case 'exportar':
         this.titulo.textContent = 'Exportar partida';
-        this.area.maxLength = -1;
+        this.area.removeAttribute('maxlength');
         this.opciones = [];
         this.area.readOnly = true;
         this.area.value = exportarCodigo(this.partida.guardado());
@@ -935,7 +987,7 @@ export class Menu implements Subsistema {
       }
       case 'importar':
         this.titulo.textContent = 'Importar partida';
-        this.area.maxLength = -1;
+        this.area.removeAttribute('maxlength');
         this.opciones = [];
         this.area.readOnly = false;
         this.area.value = '';
@@ -1285,6 +1337,9 @@ export class Menu implements Subsistema {
       case 'vitrina':
         if (this.vista()) hijos.push(this.cabeceraVitrina(this.vista()!));
         break;
+      case 'dev-alturas':
+        hijos.push(this.cabeceraAlturas());
+        break;
       case 'mochila':
         hijos.push(this.bolsa(previa.startsWith('mochila') ? 'cambia' : 'entra', o));
         break;
@@ -1385,10 +1440,70 @@ export class Menu implements Subsistema {
     const caja = el('div', 'menu-vitrina-cabeza');
     const cabeza = el('div', 'menu-cabeza');
     cabeza.append(el('h2', undefined, nombreDe(c, DATOS)), el('span', 'menu-nivel', `Nv. ${c.nivel}`), chipsTipo(esp.tipos));
-    const mide = esp.altura ? `Mide ${esp.altura.toLocaleString('es-ES')} m. Aléjate del todo para verla junto a ti.` : '';
+    const altura = alturaDe(c.especie);
+    const mide = altura ? `Mide ${altura.toLocaleString('es-ES')} m. Aléjate del todo para verla junto a ti.` : '';
     caja.append(cabeza);
     if (mide) caja.append(el('p', 'menu-dato', mide));
     return caja;
+  }
+
+  /** La forma que mide el medidor: la del sitio de la caja en que se esté. */
+  private especieAlturas(): string {
+    const caja = this.caja();
+    this.cajaIndice = Math.min(Math.max(0, this.cajaIndice), caja.length - 1);
+    return caja[this.cajaIndice]!.id;
+  }
+
+  /** El medidor: el nombre y la altura de la elegida, la de su línea y cuánto se ve en combate. */
+  private cabeceraAlturas(): HTMLElement {
+    const id = this.especieAlturas();
+    const esp = DATOS.especies[id]!;
+    const m = alturaDe(id);
+    const metros = (x: number | undefined) => (x === undefined ? 'sin altura' : `${x.toLocaleString('es-ES')} m`);
+    const veces = (x: number) => `×${x.toLocaleString('es-ES', { maximumFractionDigits: 2 })}`;
+    const caja = el('div', 'menu-vitrina-cabeza');
+    const cabeza = el('div', 'menu-cabeza');
+    cabeza.append(el('h2', undefined, `${esp.pok ? `Pok${esp.pok} · ` : ''}${esp.nombre}`), el('span', 'menu-nivel', metros(m)), chipsTipo(esp.tipos));
+    caja.append(cabeza);
+    if (m !== esp.altura) caja.append(el('p', 'menu-dato', `Cambiada por ti: en el juego mide ${metros(esp.altura)}.`));
+    const linea = el('p', 'menu-dato');
+    lineaDe(id).forEach((f, i) => {
+      if (i) linea.append(' · ');
+      linea.append(el(f === id ? 'strong' : 'span', undefined, `${DATOS.especies[f]!.nombre} ${metros(alturaDe(f))}`));
+    });
+    caja.append(linea);
+    caja.append(
+      el(
+        'p',
+        'menu-dato',
+        `En combate, comprimida: ${veces(escalaPorAltura(m, ESCALA_MAXIMA))} el tamaño de siempre de rival y ${veces(escalaPorAltura(m, ESCALA_MAXIMA_TUYA))} de tuya. La silueta eres tú (1,70 m); cada raya, un metro.`,
+      ),
+    );
+    return caja;
+  }
+
+  /** ← → otra forma de la caja; ↑ ↓ más alta o más baja: de 0,1 m en 0,1 m, y desde 2 m, de medio en medio. */
+  private moverAlturas(dir: 'n' | 's' | 'e' | 'o'): void {
+    if (dir === 'e' || dir === 'o') {
+      const n = this.caja().length;
+      this.cajaIndice = (this.cajaIndice + (dir === 'e' ? 1 : -1) + n) % n;
+    } else {
+      const id = this.especieAlturas();
+      const m = alturaDe(id) ?? 0.5;
+      const sube = dir === 'n';
+      const paso = (sube ? m >= 2 : m > 2) ? 0.5 : 0.1;
+      ponerAltura(id, m + (sube ? paso : -paso));
+    }
+    this.ctx.eventos.emit('sonido:tocar', { nombre: 'seleccion' });
+    this.abrir('dev-alturas');
+  }
+
+  /** A en el medidor: combate contra ella, salvaje y al nivel de tu mejor criatura, para verla en su sitio. */
+  private probarAltura(): void {
+    const nivel = Math.max(5, ...this.partida.equipo.map((c) => c.nivel));
+    const salvaje = crearCriatura(DATOS, this.especieAlturas(), nivel, this.ctx.rng);
+    this.cerrar();
+    this.ctx.eventos.emit('encuentro:inicio', { salvajes: [salvaje], visible: false });
   }
 
   private datos(c: Criatura): HTMLElement {
@@ -1567,11 +1682,11 @@ export class Menu implements Subsistema {
       if (document.activeElement !== this.area) this.area.focus();
       return;
     }
-    if (this.pantalla === 'importar' || this.pantalla === 'exportar') {
+    if (this.pantalla === 'importar' || this.pantalla === 'exportar' || this.pantalla === 'dev-alturas-copiar') {
       const enter = this.entrada.consumir('confirmar');
       const esc = this.entrada.consumir('cancelar');
       this.entrada.pulsacion();
-      if (esc) return this.abrir('opciones');
+      if (esc) return this.abrir(this.pantalla === 'dev-alturas-copiar' ? 'desarrollador' : 'opciones');
       if (enter) {
         if (this.pantalla === 'importar') this.importar();
         else this.copiar();
@@ -1585,6 +1700,15 @@ export class Menu implements Subsistema {
     if (this.espera > 0) {
       this.espera--;
       confirmar = false;
+    }
+    // En el medidor de alturas, las flechas son suyas: ← → otra criatura, ↑ ↓ su altura; A, a combatir.
+    if (this.pantalla === 'dev-alturas') {
+      if (cancelar) {
+        this.ctx.eventos.emit('sonido:tocar', { nombre: 'atras' });
+        this.abrir('desarrollador');
+      } else if (confirmar) this.probarAltura();
+      else if (dir) this.moverAlturas(dir);
+      return;
     }
     // En la vitrina, las flechas mantenidas las lee el estudio (girar y acercar); A, la pose.
     if (this.pantalla === 'vitrina') {

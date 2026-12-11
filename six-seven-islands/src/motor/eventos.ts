@@ -57,6 +57,8 @@ export interface MapaEventos {
   /** La vitrina 3D de una criatura (subsistema «estudio»): junto a su ficha o a pantalla completa. */
   /** `brillante`: con los colores de brillante de su línea (core/brillo.ts); sin él, los de siempre. */
   'estudio:mostrar': { especie: string; modo: 'ficha' | 'grande'; brillante?: boolean };
+  /** El medidor de alturas (modo desarrollador): la línea de esta forma en fila, a tamaño real. */
+  'estudio:alturas': { especie: string };
   'estudio:cerrar': Record<string, never>;
   /** En la vitrina, la criatura hace su pose (A). */
   'estudio:pose': Record<string, never>;

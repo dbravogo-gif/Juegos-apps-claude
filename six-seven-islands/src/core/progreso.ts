@@ -11,10 +11,17 @@ export function expParaNivel(nivel: number): number {
   return nivel <= 1 ? 0 : nivel ** 3;
 }
 
+/**
+ * Cuánto más se gana de experiencia que con la fórmula de siempre (autor, 2026-12-11: «cuesta bastante
+ * subir de nivel, al menos los primeros»; primero un 20 % y, el mismo día, un 35 %, sin subir a los
+ * entrenadores: «te diré qué tal»).
+ */
+export const MULTIPLICADOR_EXPERIENCIA = 1.35;
+
 export function expGanada(derrotado: Criatura, datos: DatosJuego, deEntrenador: boolean): number {
   const especie = datos.especies[derrotado.especie];
   const base = Math.floor((especie.expBase * derrotado.nivel) / 7);
-  return Math.max(1, Math.floor(base * (deEntrenador ? 1.5 : 1)));
+  return Math.max(1, Math.floor(base * (deEntrenador ? 1.5 : 1) * MULTIPLICADOR_EXPERIENCIA));
 }
 
 /** Lo que vale un ataque de daño para quien lo usa: potencia, ×1,5 si es de su tipo y, si es de la
