@@ -2,7 +2,7 @@
 // tiradas, y con sus colores por línea evolutiva (data/brillo.ts, de herramientas/brillo.py).
 import { describe, expect, it } from 'vitest';
 import { brilloDe } from '../src/arte/brillo';
-import { PROB_BRILLANTE, brilloDeTonos, colorBrillo, esBrillanteUid, linea, marcarBrillo, oklab, rgbDeOklab } from '../src/core/brillo';
+import { PROB_BRILLANTE, brilloDeTonos, brilloLinea, colorBrillo, esBrillanteUid, giroAntiguo, linea, marcarBrillo, oklab, rgbDeOklab } from '../src/core/brillo';
 import { TONO_BRILLO } from '../src/data/brillo';
 import { fichaDe } from '../src/core/combate';
 import { crearCriatura } from '../src/core/criatura';
@@ -94,6 +94,31 @@ describe('el color de una brillante (colorBrillo, el mismo que el shader)', () =
     // El negro de un cuerpo pasa a un color profundo, más claro que antes.
     const v = sRGB(30);
     expect(oklab(...colorBrillo(v, v, v, br))[0]).toBeGreaterThan(oklab(v, v, v)[0] + 0.05);
+  });
+
+  // Estilos por línea (autor, 2026-12-11: «la inicial de fuego antes era mucho mejor»).
+  it('el estilo A es el giro de antes: un tercio de vuelta lleva el rojo al verde y no toca los grises', () => {
+    const a = brilloLinea('inicial-infernal', { tono: 47, objetivo: 235, estilo: 'A' });
+    expect(a.giro).toBeCloseTo((giroAntiguo('inicial-infernal') * Math.PI) / 180);
+    const tercio = { estilo: 'A' as const, giro: (2 * Math.PI) / 3, tono: 0 };
+    const v = colorBrillo(1, 0, 0, tercio);
+    expect(v[0]).toBeCloseTo(0, 5);
+    expect(v[1]).toBeCloseTo(1, 5);
+    expect(v[2]).toBeCloseTo(0, 5);
+    for (const x of colorBrillo(0.3, 0.3, 0.3, tercio)) expect(x).toBeCloseTo(0.3, 5);
+    for (const l of Object.keys(TONO_BRILLO)) {
+      expect(giroAntiguo(l)).toBeGreaterThanOrEqual(60);
+      expect(giroAntiguo(l)).toBeLessThanOrEqual(300);
+    }
+  });
+
+  it('el estilo C cambia el color pero deja como está un cuerpo negro', () => {
+    const c = brilloDeTonos(60, 265, 'C');
+    const v = sRGB(55);
+    const negro = colorBrillo(v, v, v, c);
+    for (const x of negro) expect(x).toBeCloseTo(v, 2);
+    const naranja = [sRGB(190), sRGB(120), sRGB(60)] as const;
+    expect(distancia(tono(oklab(...colorBrillo(...naranja, c))), 265)).toBeLessThan(10);
   });
 
   it('las pupilas y contornos negros se quedan negros, y el blanco sigue claro', () => {

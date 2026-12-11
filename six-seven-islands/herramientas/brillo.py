@@ -10,7 +10,8 @@ las llevaba a casi todas a la misma zona. Ahora:
 2. Le asigna un tono final de PALETA, lejos del suyo (al menos DISTANCIA grados), sin amarillos
    si es oscura, y repartiendo: en cada línea, el tono final menos usado hasta entonces.
 3. Escribe `src/data/brillo.ts`. Lo ya asignado se conserva al volver a pasarlo (también lo
-   cambiado a mano tras la revisión del autor); solo las líneas nuevas reciben tono.
+   cambiado a mano tras la revisión del autor, como el estilo A, B o C de cada línea); solo las
+   líneas nuevas reciben tono.
 
 Uso: python3 herramientas/brillo.py [--todo]   (--todo: reparte otra vez todas las líneas)
 """
@@ -96,15 +97,19 @@ def hash_texto(t: str) -> int:
     return h
 
 
-def anteriores() -> dict[str, int]:
+def anteriores() -> tuple[dict[str, int], dict[str, str]]:
+    """Los objetivos y los estilos (A, B o C, core/brillo.ts) que ya hay, para conservarlos."""
     if not SALIDA.exists():
-        return {}
-    return {m[0]: int(m[1]) for m in re.findall(r"'([^']+)': \{ tono: -?\d+, objetivo: (\d+)", SALIDA.read_text())}
+        return {}, {}
+    texto = SALIDA.read_text()
+    objetivos = {m[0]: int(m[1]) for m in re.findall(r"'([^']+)': \{ tono: -?\d+, objetivo: (\d+)", texto)}
+    estilos = {m[0]: m[1] for m in re.findall(r"'([^']+)': \{ tono: -?\d+, objetivo: \d+, estilo: '([ABC])'", texto)}
+    return objetivos, estilos
 
 
 def main() -> None:
     tonos = medir()
-    viejos = {} if '--todo' in sys.argv else anteriores()
+    viejos, estilos = ({}, {}) if '--todo' in sys.argv else anteriores()
     uso = {p: 0 for p in PALETA}
     for l, o in viejos.items():
         if l in tonos and o in uso:
@@ -118,11 +123,17 @@ def main() -> None:
         elegido = min(lejos, key=lambda p: (uso[p], (hash_texto(l) + p) % 997))
         uso[elegido] += 1
         objetivo[l] = elegido
-    filas = '\n'.join(f"  '{l}': {{ tono: {t}, objetivo: {objetivo[l]} }}, // saturación {c}, luz {z}" for l, (t, c, z) in tonos.items())
+    def estilo(l: str) -> str:
+        return f", estilo: '{estilos[l]}'" if l in estilos else ''
+    filas = '\n'.join(f"  '{l}': {{ tono: {t}, objetivo: {objetivo[l]}{estilo(l)} }}, // saturación {c}, luz {z}" for l, (t, c, z) in tonos.items())
     SALIDA.write_text(f"""// Generado por herramientas/brillo.py: el color de las brillantes de cada línea (core/brillo.ts).
 // `tono`, el dominante de sus miniaturas, y `objetivo`, al que se lleva, en grados de OKLab. Se puede
 // cambiar un objetivo a mano: el script conserva los que ya hay y solo reparte las líneas nuevas.
-export const TONO_BRILLO: Readonly<Record<string, {{ tono: number; objetivo: number }}>> = {{
+// `estilo` (core/brillo.ts): A, el de antes; B, sin poner, el nuevo; C, el nuevo sin tocar lo negro.
+// Los elige el autor por línea (2026-12-11: la inicial de fuego, la de antes).
+import type {{ EstiloBrillo }} from '../core/brillo';
+
+export const TONO_BRILLO: Readonly<Record<string, {{ tono: number; objetivo: number; estilo?: EstiloBrillo }}>> = {{
 {filas}
 }};
 """)

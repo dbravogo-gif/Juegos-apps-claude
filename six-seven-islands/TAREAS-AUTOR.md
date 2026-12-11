@@ -112,12 +112,17 @@ En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a ot
 
 **Nuevo (2026-12-11):**
 
-1. **Las brillantes, otra vez:** antes casi todas salían azules o amarillas y el negro no cambiaba.
-   Ahora cada línea va a uno de 12 colores repartidos, lejos del suyo, y los negros, grises y
-   blancos también se tiñen (las pupilas siguen negras). Míralas todas seguidas: modo
-   desarrollador, Z → Desarrollador → Caja de criaturas → «✦ Brillantes: sí», con ↑ ↓; o abre el
-   juego con `?brillantes` al final de la dirección. Dime cuáles están mal y, si quieres, de qué
-   color las prefieres: se cambia sin rehacer nada.
+1. **Las brillantes, elige el estilo de cada una.** En
+   [esta hoja](conceptos/brillantes/estilos-abc.png) sale cada línea normal y en tres estilos:
+   - **A**, la de antes;
+   - **B**, la nueva: colores repartidos para que no se repitan, y lo negro también cambia;
+   - **C**, como B pero el negro se queda (la de fuego quedaría con el cuerpo negro y las llamas
+     azules).
+
+   Ahora todas van en B menos la inicial de fuego, que vuelve a la de antes (A). Dime las que quieras
+   cambiar con su número y su letra, por ejemplo «4A, 5C, 30C». Si alguna no te gusta en ninguna,
+   dime de qué color la quieres. Se ven en el juego en Z → Desarrollador → Caja de criaturas →
+   «✦ Brillantes: sí».
 2. **Las estatuas del museo,** con su color de roca.
 3. **Los barcos,** de unas seis barcas (San Sebastián, Los Cristianos, Corralejo).
 4. **La selección de personaje:** las cuatro cartas, iguales de tamaño y de fondo.

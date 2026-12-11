@@ -1,7 +1,11 @@
 // Generado por herramientas/brillo.py: el color de las brillantes de cada línea (core/brillo.ts).
 // `tono`, el dominante de sus miniaturas, y `objetivo`, al que se lleva, en grados de OKLab. Se puede
 // cambiar un objetivo a mano: el script conserva los que ya hay y solo reparte las líneas nuevas.
-export const TONO_BRILLO: Readonly<Record<string, { tono: number; objetivo: number }>> = {
+// `estilo` (core/brillo.ts): A, el de antes; B, sin poner, el nuevo; C, el nuevo sin tocar lo negro.
+// Los elige el autor por línea (2026-12-11: la inicial de fuego, la de antes).
+import type { EstiloBrillo } from '../core/brillo';
+
+export const TONO_BRILLO: Readonly<Record<string, { tono: number; objetivo: number; estilo?: EstiloBrillo }>> = {
   'c004': { tono: 77, objetivo: 325 }, // saturación 0.052, luz 0.54
   'c005': { tono: 63, objetivo: 235 }, // saturación 0.061, luz 0.54
   'c007': { tono: 171, objetivo: 25 }, // saturación 0.047, luz 0.59
@@ -35,7 +39,7 @@ export const TONO_BRILLO: Readonly<Record<string, { tono: number; objetivo: numb
   'cx1': { tono: 188, objetivo: 295 }, // saturación 0.058, luz 0.61
   'inicial-agua': { tono: 224, objetivo: 325 }, // saturación 0.052, luz 0.53
   'inicial-electrico': { tono: 229, objetivo: 110 }, // saturación 0.056, luz 0.64
-  'inicial-infernal': { tono: 47, objetivo: 235 }, // saturación 0.105, luz 0.46
+  'inicial-infernal': { tono: 47, objetivo: 235, estilo: 'A' }, // saturación 0.105, luz 0.46
   'inicial-planta': { tono: 79, objetivo: 265 }, // saturación 0.056, luz 0.46
   'inicial-roca': { tono: 326, objetivo: 140 }, // saturación 0.102, luz 0.43
   'inicial-tierra': { tono: 25, objetivo: 170 }, // saturación 0.075, luz 0.53
