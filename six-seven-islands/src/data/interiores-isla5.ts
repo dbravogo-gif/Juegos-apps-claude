@@ -20,9 +20,10 @@ const SALAS: Record<string, DefSala> = {
   'tienda-chipude': { nombre: 'Tienda de Chipude', gente: vive('tendero-chipude') },
   'casa-chipude-1': { nombre: 'Casa de Chipude', gente: vive('vecina-chipude-1', 'Cuando hay niebla en el monte, aquí arriba hace sol. Y cuando hace sol en el monte, aquí hay niebla.') },
   'casa-chipude-2': { nombre: 'Casa de Chipude', juguetes: true, gente: vive('nino-chipude-2', '¡Mi abuela hace ollas de barro sin torno! Dice que así las hacían los antiguos gomeros.') },
-  'casa-chipude-3': { nombre: 'Casa de Chipude', gente: vive('vecino-chipude-3', 'Por el oeste se baja a Valle Gran Rey, todo palmeras hasta el mar. Pero el camino aún está cortado.') },
+  'casa-chipude-3': { nombre: 'Casa de Chipude', gente: vive('vecino-chipude-3', 'De aquí se baja a Valle Gran Rey, todo palmeras hasta el mar. Pero el camino se ha derrumbado: hasta que lo arreglen, no se pasa.') },
   // El gimnasio, de momento solo la sala (autor, 2026-12-11): su tipo y su mecánica, más adelante.
-  'gimnasio-chipude': { nombre: 'Gimnasio de Chipude', gente: vive('cuidadora-gimnasio-chipude', 'La líder de Chipude está de viaje. Cuando vuelva, el gimnasio abrirá sus pruebas: vuelve entonces.') },
+  // Solo el suelo hasta que el autor elija su mecánica (ISLA-5.md): sin sofás ni macetas.
+  'gimnasio-chipude': { nombre: 'Gimnasio de Chipude', vacia: true, gente: vive('cuidadora-gimnasio-chipude', 'La líder de Chipude está de viaje. Cuando vuelva, el gimnasio abrirá sus pruebas: vuelve entonces.') },
 };
 
 export const INTERIORES_ISLA5: readonly DefInterior[] = generarInteriores(ISLA_5, PUERTAS_ISLA5, SALAS, []);

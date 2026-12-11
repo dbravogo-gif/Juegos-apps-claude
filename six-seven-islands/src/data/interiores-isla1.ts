@@ -17,6 +17,8 @@ export const SALA_INICIAL = 'casa-jugador';
 export interface DefSala {
   nombre: string;
   gente: (s: InteriorGenerado) => Personaje[];
+  /** Solo el suelo, sin muebles (el gimnasio de Chipude, hasta tener mecánica). */
+  vacia?: boolean;
   /** Otro tipo de sala que el de su edificio (el bar es una tienda por fuera). */
   tipo?: TipoSala;
   /** Si los juguetes tapan la escalera (si no se dice, lo decide la casa). */
@@ -110,7 +112,7 @@ export function generarInteriores(
       }
       if (!def || !tipo) continue;
       const tipoSala = def.tipo ?? tipo;
-      const s = generarInterior({ tipo: tipoSala, ancho: e.ancho, fondo: e.fondo, plantas: plantasDe(z, tipoSala), semilla: semillaDe(id), juguetes: def.juguetes });
+      const s = generarInterior({ tipo: tipoSala, ancho: e.ancho, fondo: e.fondo, plantas: plantasDe(z, tipoSala), semilla: semillaDe(id), juguetes: def.juguetes, vacia: def.vacia });
       // Lo que se registra en sus muebles (cosas-casas.ts), abajo y arriba.
       const muebles = mueblesDe(isla.id, id, s.mapa);
       res.push({ id, nombre: def.nombre, mapa: s.mapa, personajes: def.gente(s), entrada: s.entrada, ...(muebles ? { muebles } : {}) });

@@ -57,7 +57,7 @@ export const ENTRENADORES_ISLA5: Readonly<Record<string, DefEntrenador>> = {
   'pastor-agando': {
     equipo: [{ especie: 'c010-3', nivel: 42 }, { especie: 'c003-3', nivel: 42 }],
     premio: 2150,
-    tras: 'Mis cabras se orientan mejor que yo con niebla, pero no pelean mejor. Abajo están los Roques.',
+    tras: 'Mis cabras se orientan mejor que yo con niebla, pero no pelean mejor. Al este están los Roques: cruza el malpaís hasta el mirador.',
   },
   'geologo-agando': {
     equipo: [{ especie: 'c062-2', nivel: 42 }, { especie: 'c012-3', nivel: 43 }],
@@ -67,12 +67,12 @@ export const ENTRENADORES_ISLA5: Readonly<Record<string, DefEntrenador>> = {
   'escaladora-agando': {
     equipo: [{ especie: 'c003-3', nivel: 43 }, { especie: 'c010-3', nivel: 43 }, { especie: 'c032-2', nivel: 43 }],
     premio: 2250,
-    tras: 'Baja con cuidado, que la vereda resbala. Abajo, en Chipude, hay refugio.',
+    tras: 'La vereda resbala, y tú ni te has caído. Ahí mismo tienes el refugio.',
   },
   'pastora-bancales': {
     equipo: [{ especie: 'c009-3', nivel: 42 }, { especie: 'c038-2', nivel: 43 }],
     premio: 2200,
-    tras: 'Este año el trigo viene flojo. Mis criaturas, por lo visto, también.',
+    tras: 'La hierba de los bancales crece sola. Mis criaturas, por lo visto, no tanto.',
   },
   'alfarera-chipude': {
     equipo: [{ especie: 'c063-2', nivel: 43 }, { especie: 'c044-2', nivel: 43 }],

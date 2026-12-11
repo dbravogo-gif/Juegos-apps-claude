@@ -107,7 +107,8 @@ En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a ot
 silbo en el Alto de Garajonay, la niebla se abre hacia el sur.
 
 1. **La bajada a Agando:** el malpaís con los roques y el mirador. ¿Se reconocen como roques de lava?
-2. **La vereda estrecha:** la escaladora te corta el paso. ¿Se nota más dura que Garajonay (niveles 42 y 43)?
+2. **La vereda:** al final te espera la escaladora, en la entrada del pueblo. ¿Se nota más dura que
+   Garajonay (niveles 42 y 43)? Antes de bajar, una vecina del Alto cura a tu equipo.
 3. **Chipude:** los bancales de trigo, la mesa de La Fortaleza al oeste y el pueblo con refugio, tienda
    y gimnasio. Dentro del gimnasio, de momento, solo la sala vacía y una cuidadora. ¿El pueblo te
    parece de cumbre?

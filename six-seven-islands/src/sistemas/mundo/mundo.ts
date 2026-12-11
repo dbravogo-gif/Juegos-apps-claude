@@ -101,6 +101,8 @@ function repartir(lista: Reparto, n: number): PiezaKit | null {
 
 /** El emblema pintado en la azotea de cada gimnasio, por su tipo. */
 const EMBLEMA: Readonly<Record<string, OpcionesCasa['emblema']>> = { roca: 'volcan', aire: 'molino', electrico: 'rayo', lucha: 'terrero', agua: 'ola' };
+/** Sin tipo aún (Chipude), ninguno: el sol de siempre se leía como un gimnasio de Luz (probador, 2026-12-11). */
+const emblemaDe = (tipo: string | undefined): OpcionesCasa['emblema'] => (tipo ? (EMBLEMA[tipo] ?? 'sol') : 'ninguno');
 
 /** Las opciones de casa de una zona: rural de teja por defecto y de balcones en la capital. */
 function estiloDe(z: DefZona): Pick<OpcionesCasa, 'estilo' | 'blanca'> {
@@ -319,7 +321,7 @@ export class Mundo implements Subsistema {
             uso === 'museo'
               ? { estilo: deZona.estilo === 'lanzarote' ? 'lanzarote' : 'rural', techo: 'teja' }
               : uso === 'gimnasio'
-                ? { estilo: 'balcones', blanca: deZona.blanca, techo: 'azotea', emblema: EMBLEMA[m.zonas.get(zona)!.gimnasio ?? m.isla.gimnasio ?? ''] ?? 'sol' }
+                ? { estilo: 'balcones', blanca: deZona.blanca, techo: 'azotea', emblema: emblemaDe(m.zonas.get(zona)!.gimnasio ?? m.isla.gimnasio) }
                 : deZona;
           const geometria = casaCanaria({ ...estilo, uso, ancho: e.ancho, fondo: e.fondo, puerta, huecosPuerta, semilla: pseudo(e.casillas[0]) });
           const casa = new Mesh(geometria, this.materialColores);

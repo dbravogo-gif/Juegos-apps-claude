@@ -22,7 +22,8 @@ export interface OpcionesCasa {
   /** Las de balcones, blancas, de azotea y sin cantería en las esquinas (la capital de Lanzarote). */
   blanca?: boolean;
   /** Lo que lleva pintado en la azotea el gimnasio: el sol (Luz) o un volcán (Roca). */
-  emblema?: 'sol' | 'volcan' | 'molino' | 'rayo' | 'terrero' | 'ola';
+  /** `ninguno`: el gimnasio aún sin tipo (Chipude): sin el sol, que es el de Luz. */
+  emblema?: 'sol' | 'volcan' | 'molino' | 'rayo' | 'terrero' | 'ola' | 'ninguno';
   uso?: UsoCasa;
   /** Ancho de la fachada y fondo del solar, en casillas. La fachada mira al sur (+z). */
   ancho: number;
@@ -318,7 +319,7 @@ export function casaCanaria(op: OpcionesCasa): BufferGeometry {
         const a = Math.PI * (0.95 - i * 0.12);
         M.pon(new SphereGeometry(0.07 * e + (i % 2) * 0.02, 7, 5).translate(0.1 * e + Math.cos(a - 0.35) * 0.46 * e, y + 0.12 + 0.42 * e + Math.sin(a - 0.35) * 0.46 * e, zOla + 0.05), '#F7F4EC');
       }
-    } else if (uso === 'gimnasio') {
+    } else if (uso === 'gimnasio' && op.emblema !== 'ninguno') {
       // Un sol pintado en la azotea: el gimnasio de tipo Luz se reconoce desde arriba.
       M.pon(new CylinderGeometry(0.75, 0.75, 0.03, 20).translate(0, H + 0.135, 0.2), COLORES.solPintado);
       for (let i = 0; i < 8; i++) {

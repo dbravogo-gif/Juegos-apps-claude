@@ -97,6 +97,15 @@ const OFICIO: Readonly<Record<string, NombrePersona>> = {
   nino: 'nino',
   nina: 'nino',
   anciana: 'abuela',
+  // Los de Las Cañadas y Chipude, que salían con figuras genéricas (probador, 2026-12-11).
+  escaladora: 'excursionista',
+  montanero: 'excursionista',
+  guia: 'excursionista',
+  geologo: 'senor',
+  geologa: 'senora',
+  alfarera: 'senora',
+  pastora: 'abuela',
+  cuidadora: 'senora',
 };
 
 /** Un número fijo por id, para repartir sin azar. */
