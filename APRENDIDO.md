@@ -354,3 +354,10 @@ nivel: de nota a regla, y de regla a prueba o hook.
   juego apoya cada edificio en la altura de su primera casilla.
   - Barrera: `tests/edificios-suelo.test.ts`: todas las casillas de cada edificio, a la misma
     altura, en todas las islas. Comprobada: fallaba con los cuatro.
+- **2026-12-11 · Brillantes con un giro de tono al azar** (Six-seven islands; lo vio el autor). Casi
+  todas las criaturas son de tonos cálidos, así que girarlas al azar llevaba a muchas a los mismos
+  azules y amarillos; y girar el tono no cambia nada sin color: el negro, los grises y el blanco se
+  quedaban igual. Las variantes de color se reparten a propósito en un espacio que vea como el ojo
+  (OKLab), y lo neutro se tiñe aparte.
+  - Barrera: `tests/brillo.test.ts`: los tonos finales, repartidos por la paleta y lejos del de cada
+    línea, y los grises con color tras el cambio. Comprobada: sin el teñido, falla.

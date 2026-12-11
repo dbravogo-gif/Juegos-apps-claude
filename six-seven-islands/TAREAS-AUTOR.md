@@ -4,26 +4,16 @@ Lo único que hay que mirar: todo lo que le falta al autor está aquí, y Claude
 añade al surgir. Enlace fijo, que va en cada mensaje:
 https://github.com/dbravogo-gif/Juegos-apps-claude/blob/main/six-seven-islands/TAREAS-AUTOR.md
 
-Actualizado: 2026-12-10.
+Actualizado: 2026-12-11.
 
 ## 1. Decidir
 
 - **D3, la dificultad:** se verá más adelante.
-- **Quién tiene la inicial que la rama que te persigue intenta quitar.** Recomiendo **tu segundo
-  amigo**: la rama va a por él, al final se la quita y la usa contra ti, y tú la recuperas. Otra
-  opción: un desconocido, por ejemplo un antiguo elegido.
-- **La Gomera** (`ISLA-5.md`; la fase 1 ya se puede jugar):
-  - **¿Vale el recorrido?** San Sebastián → Hermigua y Agulo → Garajonay (la escena del silbo) →
-    Roque de Agando → Chipude con el gimnasio → Valle Gran Rey → Los Órganos en barca, y el barco a
-    La Palma desde Valle Gran Rey.
-  - **El gimnasio de Mental, ¿qué mecánica?** A, **el silbo** (recomendado): cada aprendiz silba una
-    secuencia de direcciones y la repites con las flechas para abrir el paso. B, **las ilusiones**:
-    suelo falso que te devuelve al principio y una lente que enseña el de verdad unos segundos. C,
-    **las salas que se repiten**: salidas en el orden que dicen unos grabados que hay que recordar.
+- **La Gomera, más pequeña** (`ISLA-5.md`): ¿vale este recorrido? San Sebastián → Hermigua y Agulo →
+  Garajonay (hechas) → Agando y Chipude, con el gimnasio, en una sola zona → Valle Gran Rey, con una
+  vuelta corta en barca a Los Órganos, y el barco a La Palma. Unas 3.200 casillas y 14 entrenadores
+  (Lanzarote tiene unas 3.900 y 10; Fuerteventura, 5.300 y 15). El gimnasio, más adelante.
 - **Lanzarote:** qué entrenadores y zonas de captura hay que mejorar.
-- **Galvallo** (Pok87, aún sin generar): ¿**Lucha/Eléctrico** en vez de Eléctrico/Lucha?
-  Recomendado: un gallo de pelea encaja mejor en Lucha, y Eléctrico baja a +1 sobre su objetivo en
-  vez de +2 (sección 7, «Los ratios»). Si no, se queda como está: +2 es asumible.
 
 ## 2. Subir
 
@@ -34,7 +24,7 @@ Cada cosa, a su enlace de subida, con el nombre que se indica.
 | Buey de la romería quieto y comiendo (solo llegó caminando; no es imprescindible: quieto puedo sacarlo del primer paso) | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Buey romeria quieto», «Buey romeria comiendo» |
 | Iniciales acercándose y oliendo la mano (la escena de recibir la inicial): la cría, forma 1 de cada una | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Inicial agua oler», «Inicial roca oler»… |
 | Packs de sonido de Kenney (sección 3) | [sonidos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/sonidos) | El .zip tal cual |
-| Fondos de combate (sección 5) | [fondos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/fondos) | «Fondos Combate <paisaje>» |
+| Fondos de combate repintados (sección 5) | [fondos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/fondos) | «Fondos Combate <paisaje>» |
 | Música de cada gimnasio (sección 3) | [gimnasios](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/src/assets/musica/gimnasios) | Tal cual se descarga; Claude la renombra |
 | Música de Pixabay, tal cual se descarga: combates normales, importantes y ciudades | `src/assets/musica/LEEME.md` | La carpeta de cada una |
 
@@ -112,83 +102,48 @@ portátiles.
 - **Ya en el juego (2026-12-10):** los cinco de Tenerife (laurisilva, medianías, costa norte, costa
   sur y Las Cañadas). La Gomera usa de momento los de Tenerife: San Sebastián, la costa sur; Hermigua,
   las medianías; y Garajonay, la laurisilva, que le va perfecta.
-- **Fondos nuevos, opcionales** (subir con «Fondos Combate <nombre>»). Recomiendo los dos de La Gomera
-  primero: es donde más se nota que se repiten. Adjunta «Fondos Combate Tenerife costa sur» como
-  referencia y añade al final el bloque de estilo:
-
-  > Hand-drawn game battle background in the same style and layout as the attached image, 16:9, at
-  > least 1920 × 1080. Horizon in the upper third. An empty, flat ground area in the lower-left
-  > foreground and a smaller raised flat platform in the middle-right background. No creatures, no
-  > people, no text, no logos, no flags.
-
-  | Nombre | Prompt (antes del bloque) |
-  | --- | --- |
-  | La Gomera puerto | A small harbour town on a steep ravine: white and ochre houses, a short square medieval stone tower in a park with palm trees, a ferry pier and a dark sand beach. |
-  | La Gomera valle | A deep green valley: banana plantations and stone terraces on steep slopes, a few white houses, two tall rock pillars side by side on one side, the sea at the far end. |
-  | Tenerife ciudad | A Canarian city avenue: big shady laurel trees, colourful old buildings with wooden balconies, a modern white concert hall in the distance, sea and mountains behind. |
-  | Tenerife gimnasio agua | A bright sports hall with sea-water pools separated by stone walkways, large windows onto the ocean, blue and white tiles. |
+- **Ya en el juego (2026-12-11):** los dos de La Gomera (puerto, en San Sebastián; valle, en Hermigua),
+  Tenerife ciudad (Santa Cruz) y el gimnasio de Agua. Al de la ciudad le borré el rótulo rojo del
+  ferry, que parecía de una naviera real.
 
 ## 6. Probar y puntuar de 1 a 5
 
 En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a otra isla»).
 
-**Nuevo (2026-12-10): estatuas, vecinos, fotos, tamaños y fondos de Tenerife.**
+**Nuevo (2026-12-11):**
 
-1. **Las seis estatuas de Meshy** en el museo (Nueva partida): de piedra clara, cada una con su placa
-   del color de su tipo. Su textura salía marrón oscuro, así que se dibujan como piedra. ¿Te gustan
-   así o las prefieres con su color?
-2. **Los vecinos de Meshy:** el señor (vecinos), la señora (vecinas y tu madre), la abuela (una de
-   cada tres vecinas y la anciana de Betancuria) y el niño, más bajito. Los paseantes, repartidos
-   entre los tres adultos. Mira tu casa, Las Palmas y La Isleta. ¿Se repiten demasiado?
-3. **Las fotos de Héctor y Jorge** en su carta al elegir personaje. A Jorge le quité las marcas
-   (Michelin, adidas, uhlsport, Dekra, Sachs y «Robert Electric Motor») de la foto y de la ropa del
-   3D, que llevaba las mismas: ahora es una sudadera lisa. ¿Se ve bien?
-4. **Las grandes, enormes:** Levarok como rival sale ya unas dos veces más alto que tu Nageel (antes,
-   casi igual). Las rivales grandes crecen más que las tuyas, que están delante y la taparían.
-   ¿Alguna otra que se vea de tamaño raro?
-5. **Los cinco fondos de Tenerife** en sus zonas: laurisilva (Anaga), medianías (La Laguna, La Matanza,
-   Tegueste), costa norte (Santa Cruz, Puerto de la Cruz, Radazul y el gimnasio de Agua), costa sur
-   (Los Gigantes, Los Cristianos, Abades) y Las Cañadas. La Gomera los usa de momento. ¿Pisan bien
-   las criaturas en cada uno?
-6. **Revisar las brillantes, todas seguidas:** modo desarrollador, Z → Desarrollador → Caja de criaturas →
-   «✦ Brillantes: sí» (abajo de la lista). Cada criatura sale con su tono de brillante en la ficha y
-   en 3D (→); con ↑ ↓ pasas a la siguiente. Cada línea evolutiva lleva el mismo tono. Apunta las que
-   se repitan o queden feas y les cambio el tono (no hace falta rehacer nada). Tus brillantes del
-   equipo ya se ven también brillantes en la vitrina 3D.
+1. **Las brillantes, otra vez:** antes casi todas salían azules o amarillas y el negro no cambiaba.
+   Ahora cada línea va a uno de 12 colores repartidos, lejos del suyo, y los negros, grises y
+   blancos también se tiñen (las pupilas siguen negras). Míralas todas seguidas: modo
+   desarrollador, Z → Desarrollador → Caja de criaturas → «✦ Brillantes: sí», con ↑ ↓; o abre el
+   juego con `?brillantes` al final de la dirección. Dime cuáles están mal y, si quieres, de qué
+   color las prefieres: se cambia sin rehacer nada.
+2. **Las estatuas del museo,** con su color de roca.
+3. **Los barcos,** de unas seis barcas (San Sebastián, Los Cristianos, Corralejo).
+4. **La selección de personaje:** las cuatro cartas, iguales de tamaño y de fondo.
+5. **Los fondos nuevos** (sección 5), y las rivales un poco más a la derecha en los de Tenerife. ¿Pisan
+   bien?
+6. **Papeleras y baúles:** objeto solo en un 15 % y nunca uno clave.
+7. **El recordador** se queda en **500** por ataque. Con el simulador: al llegar a Gran Canaria habrás
+   ganado unos 12.000, y sus entrenadores pagan 19.500 más. 500 es menos que dos pociones y la mitad
+   del disco más barato (1.000). Si lo quieres más caro, dime cuánto.
 
-**Nuevo (2026-12-09, última hora): casas con cosas, barcos y edificios.**
+**Del 2026-12-10, cuando puedas (dijiste que lo mirarías):**
 
-1. **Papeleras y baúles:** en muchas casas, A delante de la papelera, el baúl, la estantería o la
-   maceta. La primera vez sale un objeto; después, lo que hay. Prueba en tu casa (el baúl junto a la
-   cama), en Arrecife, Betancuria o La Laguna. ¿Apetece registrar? ¿Hay demasiado o muy poco?
-2. **Pistas de la historia:** estanterías con libros, fotos y radios (arriba, en las casas de dos
-   plantas de Arrecife, Las Palmas y el Puerto de la Cruz). Las radios cambian con lo que has hecho.
-   ¿Se entienden como pistas o despistan?
-3. **Barcos:** ahora miden unas cuatro barcas (antes, poco más de una). Míralos en San Sebastián,
-   Los Cristianos o Corralejo.
-4. **Edificios de Agulo:** el refugio y la tienda ya no están enterrados; tampoco los dos
+1. **Tamaños:** Levarok como rival ya sale unas dos veces más alto que tu Nageel. ¿Alguna otra se ve de
+   tamaño raro?
+2. **Los cinco fondos de Tenerife** en sus zonas: laurisilva (Anaga), medianías (La Laguna, La Matanza,
+   Tegueste), costa norte (Santa Cruz, Puerto de la Cruz, Radazul), costa sur (Los Gigantes, Los
+   Cristianos, Abades) y Las Cañadas. ¿Pisan bien las criaturas en cada uno?
+
+**Del 2026-12-09, aún por probar:**
+
+1. **Edificios de Agulo:** el refugio y la tienda ya no están enterrados; tampoco los dos
    guachinches de La Matanza.
-5. **Cambiador de motes:** en Arrecife, «La casa de los motes». Habla con él, di que sí y elige
-   criatura: escribes el mote (hasta 12 letras), Enter para aceptar, Esc para volver. Vacío, le
-   quita el mote.
-6. **Recordador de ataques:** en Las Palmas, «La casa del recordador». Por 500 de dinero cada uno,
-   una criatura recupera un ataque que pudo aprender a su nivel; si ya sabe cuatro, eliges cuál
-   olvida. ¿Te parece bien el precio?
-7. **Caña y pesca:** la redera de Famara te da la caña al devolverle la red (gana al pescador y al
-   pulpero de Famara; si ya lo hiciste, ya la tienes). Mirando al mar, A echa la caña; cuando salga
+2. **Caña y pesca:** la redera de Famara te da la caña al devolverle la red (gana al pescador y al
+   pulpero de Famara). **No hace falta el menú:** mirando al agua, A echa la caña. Cuando salga
    «¡Ha picado algo!» y el «!», A otra vez, rápido. Cada isla pesca lo suyo. ¿La ventana para tirar
    (0,6 s) es justa, fácil o difícil? ¿Se ve bien el corcho?
-8. **Entrenadores obligatorios (40 %):** ya en las cinco islas: Lanzarote 4 de 10, Fuerteventura
-   6 de 15, Gran Canaria 8 de 19, Tenerife 15 de 40 y La Gomera 4 de 9. Unos miran a otro lado,
-   otros ven más lejos (hasta 8) y en Tenerife hay cuatro pasos estrechados con un árbol o una
-   tunera (salida de La Laguna a Anaga, parada de Abades, Los Cristianos, senda de Los Gigantes).
-   En La Gomera, el pescador te reta al bajar del barco. ¿Se nota que hay que pelear para pasar,
-   sin que agobie?
-9. **Criaturas brillantes (shiny):** 1 de cada 400 salvajes sale con otros colores, sin modelos ni
-   imágenes nuevas. Para verlas sin esperar, abre el juego con `?brillantes` al final de la dirección
-   (https://dbravogo-gif.github.io/Juegos-apps-claude/six-seven-islands/?brillantes): todas las
-   salvajes saldrán brillantes, y las que captures se quedan así en esa partida. ¿Te gustan los
-   colores? Puntúa de 1 a 5.
 
 **Nuevo (2026-12-09, más tarde): La Gomera, fase 1.** Viajar a otra isla → La Gomera, o, en tu
 partida, el marinero de Los Cristianos tras ver la puerta del Teide.
@@ -286,7 +241,7 @@ faltan de Fuerteventura, las 28 de Gran Canaria y las 11 primeras de Tenerife. I
 Image to 3D (`prompts-meshy.md`); Gemini te las va diciendo de una en una, en este mismo orden, con
 `conceptos/criaturas/guia-gemini.txt`. Se suben como «PokN. Nombre» (imagen y .glb) a
 [meshy](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/criaturas/meshy).
-Coste: unos 615 créditos (15 cada una, sin repeticiones). Entre comillas, apodo provisional: el
+Coste: unos 1.000 créditos (unos 25 cada una con los precios de Meshy de diciembre, sin repeticiones). Entre comillas, apodo provisional: el
 nombre lo pones tú. La misma lista, con alturas y referencias, en `PLAN-CRIATURAS.md` y en
 `conceptos/criaturas/plan-criaturas.xlsx`.
 
@@ -294,7 +249,7 @@ nombre lo pones tú. La misma lista, con alturas y referencias, en `PLAN-CRIATUR
 | --- | --- | --- | --- | --- |
 | Pok76–77 | Euphi → Euphoraz | Planta → Planta/Veneno | Cofete | Cardón de Jandía: brote de brazos cortos; gran cardón de candelabro con savia tóxica |
 | Pok84–85 | «Enredo» (2) | Acero | La Isleta | Bola de redes de pesca viejas y plástico; gran mole de redes |
-| Pok87 | Galvallo | Eléctrico/Lucha (ver «Decidir») | Maspalomas, rara | Gallo de pelea |
+| Pok87 | Galvallo | Lucha/Eléctrico | Maspalomas, rara | Gallo de pelea |
 | Pok88–90 | «Perdiz» (3) | Común → Común/Aire | Las cumbres | Polluelo; perdiz de collar; gran perdiz de cresta roja |
 | Pok91–92 | «Almendrita» (2) | Planta | Las cumbres | Capullo de almendro cerrado; se abre en flor con el sol |
 | Pok93 | «Bomba volcánica» | Roca/Infernal | Bandama, rara | Roca redonda y agrietada, con lava dentro, que salió volando del cráter |
@@ -318,8 +273,8 @@ nombre lo pones tú. La misma lista, con alturas y referencias, en `PLAN-CRIATUR
 **Los ratios** (comprobados el 2026-12-10 con el plan y con los datos del juego): siguen
 cuadrando. Todos los tipos quedan a medio punto de su objetivo menos **Eléctrico**: con la sexta
 inicial y la línea que se transforma pasa de 11 a 13 en la lista (16 con las iniciales: el 7,7 %
-del total, frente al 5,9 % previsto). Aire, +1. Sin segundo tipo, el 67 % (objetivo, 60 %). Lo de
-Eléctrico se corrige a medias con Galvallo (sección 1).
+del total, frente al 5,9 % previsto). Aire, +1. Sin segundo tipo, el 67 % (objetivo, 60 %). Con
+Galvallo ya Lucha/Eléctrico, Eléctrico queda a +1.
 
 
 - Mirar si el plan de Meshy trae 3.000 o 4.000 créditos al mes y si se acumulan.
