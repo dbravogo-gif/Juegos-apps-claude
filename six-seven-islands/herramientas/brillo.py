@@ -9,9 +9,12 @@ las llevaba a casi todas a la misma zona. Ahora:
    que reparte los tonos como los ve el ojo: la media circular pesada por la saturación.
 2. Le asigna un tono final de PALETA, lejos del suyo (al menos DISTANCIA grados), sin amarillos
    si es oscura, y repartiendo: en cada línea, el tono final menos usado hasta entonces.
-3. Le sortea un estilo (A, B o C, core/brillo.ts) entre los que no salen monocromos: con la
+3. Le da un segundo tono para lo negro y gris del estilo B (`negro`): a NEGRO_DISTANCIA grados del
+   final, sin amarillos (en lo oscuro salen oliva) y repartiendo igual. Con un solo tono, la B
+   salía de un solo color.
+4. Le sortea un estilo (A, B o C, core/brillo.ts) entre los que no salen monocromos: con la
    misma matemática que el juego (color_brillo), mide cuánto de la criatura queda de otro color.
-4. Escribe `src/data/brillo.ts`. Lo ya asignado se conserva al volver a pasarlo (también lo
+5. Escribe `src/data/brillo.ts`. Lo ya asignado se conserva al volver a pasarlo (también lo
    cambiado a mano tras la revisión del autor, como el estilo A, B o C de cada línea); solo las
    líneas nuevas reciben tono.
 
@@ -37,6 +40,10 @@ DISTANCIA = 80
 # marrón. Por debajo de esta luz media (OKLab), no se le dan.
 AMARILLOS = {85, 110}
 LUZ_AMARILLO = 0.62
+# El segundo tono de la B, entre estos grados del final; y, si se puede, a NEGRO_PROPIO grados al
+# menos del color de la línea, para que no parezca que solo se cambian de sitio sus colores.
+NEGRO_DISTANCIA = (90, 180)
+NEGRO_PROPIO = 60
 
 
 def lineal(c: np.ndarray) -> np.ndarray:
@@ -140,18 +147,16 @@ def color_brillo(rgb: np.ndarray, estilo: str, giro: float, tono: float) -> np.n
 
 
 def contraste(rgb: np.ndarray) -> float:
-    """Lo que no es de su color principal: la parte casi sin color (negros, grises, blancos) más la de
-    color lejano (a más de 50 grados del principal). Cerca de 0, monocroma (el Ravich B: todo azul)."""
+    """Lo que no es de su grupo de color más grande. Los grupos: lo casi sin color (negros, grises y
+    blancos) y cada ventana de 90 grados de tono. Cerca de 0, monocroma (el Ravich B de un solo tono:
+    todo azul). Es simétrica: un cuerpo negro con detalles rojos cuenta igual que uno verde con
+    detalles azules (con lo negro como «otro color», la B de dos tonos salía siempre peor)."""
     lab = oklab(rgb)
-    c = np.hypot(lab[:, 1], lab[:, 2])
-    h = np.arctan2(lab[:, 2], lab[:, 1])
-    color = c >= 0.035
-    if not color.any():
-        return 1.0
-    w = c[color]
-    principal = np.arctan2((np.sin(h[color]) * w).sum(), (np.cos(h[color]) * w).sum())
-    d = np.degrees(np.abs(np.angle(np.exp(1j * (h - principal)))))
-    return float((~color).mean() + (color & (d > 50)).mean())
+    color = np.hypot(lab[:, 1], lab[:, 2]) >= 0.035
+    h = np.degrees(np.arctan2(lab[:, 2], lab[:, 1])) % 360
+    tramos = np.bincount((h[color] // 30).astype(int), minlength=12)
+    ventanas = tramos + np.roll(tramos, -1) + np.roll(tramos, -2)
+    return float(1 - max((~color).sum(), ventanas.max()) / len(rgb))
 
 
 def hash_texto(t: str) -> int:
@@ -163,14 +168,12 @@ def hash_texto(t: str) -> int:
     return h
 
 
-def anteriores() -> tuple[dict[str, int], dict[str, str]]:
-    """Los objetivos y los estilos (A, B o C, core/brillo.ts) que ya hay, para conservarlos."""
+def anteriores() -> dict[str, dict[str, str]]:
+    """Lo que ya hay de cada línea (objetivo, negro y estilo), para conservarlo."""
     if not SALIDA.exists():
-        return {}, {}
-    texto = SALIDA.read_text()
-    objetivos = {m[0]: int(m[1]) for m in re.findall(r"'([^']+)': \{ tono: -?\d+, objetivo: (\d+)", texto)}
-    estilos = {m[0]: m[1] for m in re.findall(r"'([^']+)': \{ tono: -?\d+, objetivo: \d+, estilo: '([ABC])'", texto)}
-    return objetivos, estilos
+        return {}
+    return {m[0]: dict(re.findall(r"(\w+): '?(\w+)'?", m[1]))
+            for m in re.findall(r"^  '([^']+)': \{ ([^}]*) \}", SALIDA.read_text(), re.M)}
 
 
 # El estilo de cada línea (autor, 2026-12-11): «ponlos aleatoriamente del A al C, así cambian más,
@@ -187,14 +190,14 @@ PARECIDA = 0.2
 FIJOS = {'inicial-infernal': 'A'}  # «la inicial de fuego antes era mucho mejor»
 
 
-def estilos_validos(l: str, px: np.ndarray, tono: int, objetivo: int) -> list[str]:
+def estilos_validos(l: str, px: np.ndarray, tono: int, objetivo: int, negro: int) -> list[str]:
     """Los estilos que en esta línea ni salen monocromos ni se quedan casi igual que la normal."""
     rgb = lineal(px)
     lab = oklab(rgb)
     normal = contraste(rgb)
     giro, final = np.radians(objetivo - tono), np.radians(objetivo)
     salida = {'A': color_brillo(rgb, 'A', np.radians(60 + hash_texto(l) % 241), 0),
-              'B': color_brillo(rgb, 'B', giro, final),
+              'B': color_brillo(rgb, 'B', giro, np.radians(negro)),
               'C': color_brillo(rgb, 'C', giro, final)}
     valor = {e: contraste(s) for e, s in salida.items()}
     cambio = {e: float((np.linalg.norm(oklab(s)[:, 1:] - lab[:, 1:], axis=1) > 0.06).mean()) for e, s in salida.items()}
@@ -210,13 +213,18 @@ def estilos_validos(l: str, px: np.ndarray, tono: int, objetivo: int) -> list[st
 def main() -> None:
     pixeles = pixeles_lineas()
     tonos = medir(pixeles)
-    viejos, estilos = ({}, {}) if '--todo' in sys.argv else anteriores()
-    if '--estilos' in sys.argv:
-        estilos = {}
+    previo = {} if '--todo' in sys.argv else anteriores()
+    viejos = {l: int(d['objetivo']) for l, d in previo.items() if 'objetivo' in d}
+    negros = {l: int(d['negro']) for l, d in previo.items() if 'negro' in d}
+    estilos = {} if '--estilos' in sys.argv else {l: d['estilo'] for l, d in previo.items() if 'estilo' in d}
     uso = {p: 0 for p in PALETA}
     for l, o in viejos.items():
         if l in tonos and o in uso:
             uso[o] += 1
+    uso_negro = {p: 0 for p in PALETA}
+    for l, o in negros.items():
+        if l in tonos and o in uso_negro:
+            uso_negro[o] += 1
     objetivo: dict[str, int] = {}
     for l, (tono, _, luz) in tonos.items():
         if l in viejos:
@@ -227,28 +235,38 @@ def main() -> None:
         uso[elegido] += 1
         objetivo[l] = elegido
     for l, (tono, _, _) in tonos.items():
+        if l in negros:
+            continue
+        lejos = [p for p in PALETA if p not in AMARILLOS
+                 and NEGRO_DISTANCIA[0] <= distancia(p, objetivo[l]) <= NEGRO_DISTANCIA[1]]
+        lejos = [p for p in lejos if distancia(p, tono) >= NEGRO_PROPIO] or lejos
+        negros[l] = min(lejos, key=lambda p: (uso_negro[p], (hash_texto(l + ':negro') + p) % 997))
+        uso_negro[negros[l]] += 1
+    for l, (tono, _, _) in tonos.items():
         if l in FIJOS:
             estilos[l] = FIJOS[l]
         elif l not in estilos:
-            validos = estilos_validos(l, pixeles[l], tono, objetivo[l])
+            validos = estilos_validos(l, pixeles[l], tono, objetivo[l], negros[l])
             estilos[l] = validos[hash_texto(l + ':estilo') % len(validos)]
 
     def estilo(l: str) -> str:
         return f", estilo: '{estilos[l]}'"
-    filas = '\n'.join(f"  '{l}': {{ tono: {t}, objetivo: {objetivo[l]}{estilo(l)} }}, // saturación {c}, luz {z}" for l, (t, c, z) in tonos.items())
+    filas = '\n'.join(f"  '{l}': {{ tono: {t}, objetivo: {objetivo[l]}, negro: {negros[l]}{estilo(l)} }}, // saturación {c}, luz {z}" for l, (t, c, z) in tonos.items())
     SALIDA.write_text(f"""// Generado por herramientas/brillo.py: el color de las brillantes de cada línea (core/brillo.ts).
 // `tono`, el dominante de sus miniaturas, y `objetivo`, al que se lleva, en grados de OKLab. Se puede
 // cambiar un objetivo a mano: el script conserva los que ya hay y solo reparte las líneas nuevas.
-// `estilo` (core/brillo.ts): A, el de antes; B, el nuevo; C, el nuevo sin tocar lo negro. Sorteado
-// entre los que no salen monocromos; se puede cambiar a mano (autor, 2026-12-11).
-import type {{ EstiloBrillo }} from '../core/brillo';
+// `negro`, el tono de lo negro y gris en el estilo B. `estilo` (core/brillo.ts): A, el de antes; B,
+// el nuevo, a dos tonos; C, el nuevo sin tocar lo negro. Sorteado entre los que no salen
+// monocromos; se puede cambiar a mano (autor, 2026-12-11).
+import type {{ TonosBrillo }} from '../core/brillo';
 
-export const TONO_BRILLO: Readonly<Record<string, {{ tono: number; objetivo: number; estilo?: EstiloBrillo }}>> = {{
+export const TONO_BRILLO: Readonly<Record<string, TonosBrillo>> = {{
 {filas}
 }};
 """)
     print(f'{len(tonos)} líneas → {SALIDA.relative_to(RAIZ)}')
     print('uso de la paleta:', ' '.join(f'{p}:{n}' for p, n in uso.items()))
+    print('segundo tono:', ' '.join(f'{p}:{n}' for p, n in uso_negro.items()))
     print('estilos:', ' '.join(f'{e}:{list(estilos.values()).count(e)}' for e in 'ABC'))
 
 

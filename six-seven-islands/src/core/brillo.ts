@@ -51,7 +51,9 @@ export function linea(especie: string): string {
  */
 export interface Brillo {
   estilo: EstiloBrillo;
+  /** Cuánto gira el color, en radianes. */
   giro: number;
+  /** El tono, en radianes, del que se tiñe lo que no tiene color (B y C). */
   tono: number;
 }
 
@@ -60,7 +62,9 @@ export interface Brillo {
  * peor que antes; la inicial de fuego antes era mucho mejor»):
  * - `A`, el de antes: gira el tono un ángulo fijo por línea (giroAntiguo) en RGB, como `hue()` de
  *   three; lo que no tiene color se queda igual.
- * - `B`: lleva su color dominante al tono final repartido y tiñe también negros, grises y blancos.
+ * - `B`: lleva su color dominante al tono final repartido y tiñe negros, grises y blancos de un
+ *   segundo tono (`negro` en data/brillo.ts). Con el mismo tono para todo salía de un solo color
+ *   (autor, 2026-12-11: «elimina las que parezcan monocromas, como el Ravich B»).
  * - `C`: como B, pero lo oscuro y casi sin color (un cuerpo negro) se queda como está, sin girar ni
  *   teñir; solo se tiñen, más suave, los grises claros y los blancos.
  */
@@ -71,15 +75,27 @@ export function giroAntiguo(lineaId: string): number {
   return 60 + (hash(lineaId) % 241);
 }
 
-/** El brillo de una línea con su tono dominante y su tono final, en grados de OKLab (estilos B y C). */
-export function brilloDeTonos(tono: number, objetivo: number, estilo: 'B' | 'C' = 'B'): Brillo {
-  return { estilo, giro: ((objetivo - tono) * Math.PI) / 180, tono: (objetivo * Math.PI) / 180 };
+/**
+ * El brillo de una línea con su tono dominante y su tono final, en grados de OKLab (estilos B y C).
+ * `negro`, el tono de lo que no tiene color en B; C tiñe sus grises claros del tono final.
+ */
+export function brilloDeTonos(tono: number, objetivo: number, estilo: 'B' | 'C' = 'B', negro = objetivo): Brillo {
+  const tinte = estilo === 'B' ? negro : objetivo;
+  return { estilo, giro: ((objetivo - tono) * Math.PI) / 180, tono: (tinte * Math.PI) / 180 };
+}
+
+/** Lo que guarda data/brillo.ts de cada línea, en grados de OKLab. */
+export interface TonosBrillo {
+  tono: number;
+  objetivo: number;
+  negro?: number;
+  estilo?: EstiloBrillo;
 }
 
 /** El brillo de una línea con su entrada de data/brillo.ts (B si no dice estilo). */
-export function brilloLinea(lineaId: string, d: { tono: number; objetivo: number; estilo?: EstiloBrillo }): Brillo {
+export function brilloLinea(lineaId: string, d: TonosBrillo): Brillo {
   if (d.estilo === 'A') return { estilo: 'A', giro: (giroAntiguo(lineaId) * Math.PI) / 180, tono: 0 };
-  return brilloDeTonos(d.tono, d.objetivo, d.estilo ?? 'B');
+  return brilloDeTonos(d.tono, d.objetivo, d.estilo ?? 'B', d.negro);
 }
 
 /**

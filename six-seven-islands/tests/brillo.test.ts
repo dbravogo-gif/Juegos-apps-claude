@@ -82,13 +82,17 @@ describe('el color de una brillante (colorBrillo, el mismo que el shader)', () =
     expect(distancia(tono(final), 265)).toBeLessThan(10);
   });
 
-  it('el negro y los grises también cambian: toman el tono final', () => {
+  // B a dos tonos (autor, 2026-12-11): con un solo tono para todo, la B salía de un solo color.
+  it('en B, el negro y los grises también cambian, a un segundo tono distinto del de su color', () => {
+    const dos = brilloDeTonos(60, 265, 'B', 140);
+    const naranja = [sRGB(190), sRGB(120), sRGB(60)] as const;
+    expect(distancia(tono(oklab(...colorBrillo(...naranja, dos))), 265)).toBeLessThan(10);
     for (const gris of [30, 60, 128, 200]) {
       const v = sRGB(gris);
       const antes = oklab(v, v, v);
-      const despues = oklab(...colorBrillo(v, v, v, br));
+      const despues = oklab(...colorBrillo(v, v, v, dos));
       expect(croma(despues), `gris ${gris}`).toBeGreaterThan(0.05);
-      expect(distancia(tono(despues), 265), `gris ${gris}`).toBeLessThan(15);
+      expect(distancia(tono(despues), 140), `gris ${gris}`).toBeLessThan(15);
       expect(despues[0], `gris ${gris}: no se oscurece`).toBeGreaterThanOrEqual(antes[0] - 0.02);
     }
     // El negro de un cuerpo pasa a un color profundo, más claro que antes.
@@ -128,7 +132,14 @@ describe('el color de una brillante (colorBrillo, el mismo que el shader)', () =
     expect(croma(blanco)).toBeLessThan(0.06);
   });
   it('cada línea tiene su estilo elegido, y la inicial de fuego va con el de antes (autor)', () => {
-    for (const [l, d] of Object.entries(TONO_BRILLO)) expect(['A', 'B', 'C'], l).toContain(d.estilo);
+    for (const [l, d] of Object.entries(TONO_BRILLO)) {
+      expect(['A', 'B', 'C'], l).toContain(d.estilo);
+      // El segundo tono de la B: lejos del final para que no salga de un solo color, y sin amarillos.
+      expect(d.negro, l).toBeDefined();
+      const lejos = Math.min(Math.abs((d.negro ?? 0) - d.objetivo) % 360, 360 - (Math.abs((d.negro ?? 0) - d.objetivo) % 360));
+      expect(lejos, l).toBeGreaterThanOrEqual(90);
+      expect([85, 110], l).not.toContain(d.negro);
+    }
     expect(TONO_BRILLO['inicial-infernal']?.estilo).toBe('A');
   });
 

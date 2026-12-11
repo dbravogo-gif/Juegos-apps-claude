@@ -506,8 +506,13 @@ pequeño en el pueblo y la ruta costera se queda fuera (`LA-PALMA.md`).
     blancos también se tiñen (`core/brillo.ts`, `herramientas/brillo.py`). Como algunas quedaban peor
     que antes (la inicial de fuego), cada línea lleva al azar A (la de antes), B (la nueva) o C (la
     nueva sin tocar lo negro), sin los que salen de un solo color o casi iguales a la normal (autor:
-    «elimina las que parezcan monocromas»). La de fuego, siempre A. El autor cambia la que quiera en
+    «elimina las que parezcan monocromas»). La B tiñe lo negro de un segundo tono, a 90-180 grados
+    del de su color, para que lo negro cambie sin quedar de un solo color (autor: «están bien los
+    shiny como propones»). La de fuego, siempre A. El autor cambia la que quiera en
     `src/data/brillo.ts`.
+  - **Animar criaturas con esqueletos de Meshy: descartado** (autor: «si para los otros no es útil,
+    para este lo será menos»). Solo Kurokin traía huesos con nombre; con una sola, la prueba no
+    servía para las demás. Las criaturas se animan por código, sin esqueleto (`ARTE.md`).
 
 ## Decisiones abiertas
 
