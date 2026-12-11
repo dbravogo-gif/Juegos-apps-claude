@@ -100,6 +100,12 @@ export const ENCAJES: Readonly<Record<string, Encaje>> = {
     uno: [s(0.27, 0.765, 0.3), s(0.76, 0.56, 0.19)],
     dos: [s(0.17, 0.765, 0.24), s(0.37, 0.75, 0.24), s(0.6, 0.575, 0.14), s(0.68, 0.54, 0.13)],
   },
+  // Los cuatro de 2026-12-11 se pintaron con la costa sur de referencia: mismas plataformas, mismo
+  // encaje. San Sebastián y Hermigua (La Gomera), Santa Cruz y el gimnasio de Agua (Tenerife).
+  'lg-puerto': { horizonte: 0.34, uno: [s(0.27, 0.765, 0.3), s(0.76, 0.56, 0.19)], dos: [s(0.17, 0.765, 0.24), s(0.37, 0.75, 0.24), s(0.6, 0.575, 0.14), s(0.68, 0.54, 0.13)] },
+  'lg-valle': { horizonte: 0.34, uno: [s(0.27, 0.765, 0.3), s(0.76, 0.56, 0.19)], dos: [s(0.17, 0.765, 0.24), s(0.37, 0.75, 0.24), s(0.6, 0.575, 0.14), s(0.68, 0.54, 0.13)] },
+  'tf-ciudad': { horizonte: 0.34, uno: [s(0.27, 0.765, 0.3), s(0.76, 0.56, 0.19)], dos: [s(0.17, 0.765, 0.24), s(0.37, 0.75, 0.24), s(0.6, 0.575, 0.14), s(0.68, 0.54, 0.13)] },
+  'tf-gimnasio-agua': { horizonte: 0.34, uno: [s(0.27, 0.765, 0.3), s(0.76, 0.56, 0.19)], dos: [s(0.17, 0.765, 0.24), s(0.37, 0.75, 0.24), s(0.6, 0.575, 0.14), s(0.68, 0.54, 0.13)] },
   'tf-canadas': {
     horizonte: 0.4,
     uno: [s(0.32, 0.765, 0.3), s(0.78, 0.555, 0.19)],
