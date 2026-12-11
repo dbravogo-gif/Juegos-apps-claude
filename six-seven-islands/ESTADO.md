@@ -6,7 +6,7 @@ Actualizado: 2026-12-11. Solo el presente; el historial está en git. Máximo 40
 
 **La Gomera (`ISLA-5.md`):** fase 1 hecha (2026-12-09); más pequeña que Lanzarote (unas 3.200
 casillas, 5 zonas). La fase 2 (Agando y Chipude) espera el gimnasio, que el autor decidirá con los
-demás. Tenerife y Gran Canaria, enteras. Revisión en `REVISION.md` y `npm run equilibrio`; decisiones del autor en `RESUMEN-ISLAS.md`. 128 criaturas de Meshy (62 nuevas el 2026-12-11, aún sin sitio en la hierba), 12 fondos
+demás. Tenerife y Gran Canaria, enteras. Revisión en `REVISION.md` y `npm run equilibrio`; decisiones del autor en `RESUMEN-ISLAS.md`. 128 criaturas de Meshy (62 nuevas el 2026-12-11, ya en la hierba de Gran Canaria y Tenerife; faltan sitio las leyendas), 12 fondos
 de combate y 17 de evolución, los 151 ataques (`PLAN-ATAQUES.md`), seis iniciales, gente, animales,
 barco, guagua y música por gimnasio (`src/arte/`). Unos 40 % de entrenadores obligatorios por isla.
 En combate y menús (2026-12-10): velocidad ×1,5 y ×2, barra de experiencia animada, subidas y bajadas

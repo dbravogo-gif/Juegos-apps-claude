@@ -10,6 +10,11 @@ Actualizado: 2026-12-11.
 
 - **D3, la dificultad:** se verá más adelante.
 - **Lanzarote:** qué entrenadores y zonas de captura hay que mejorar.
+- **Las leyendas que ya tienen modelo y aún no tienen sitio:** Quetzaón (la cima del Teide), Hieltitan
+  (la Cueva del Hielo), Abisnoon (lo más hondo de la Cueva del Viento, que quedó fuera) y Soulbiter (La
+  Palma). Mi propuesta: Quetzaón y Hieltitan, un encuentro fijo cada una al fondo de Las Cañadas
+  cuando se abra el Sello; Abisnoon, en lo más hondo del buceo de Radazul; Soulbiter, cuando se haga
+  La Palma. Dime sí, o dónde las quieres.
 
 ## 2. Subir
 
@@ -91,8 +96,11 @@ En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a ot
 **Nuevo (2026-12-11):**
 
 0. **Las 62 criaturas nuevas** (ya son 128 en el juego): míralas en Z → Desarrollador → Caja de
-   criaturas. Ya están en el juego pero aún no salen en la hierba: las pongo en Gran Canaria y Tenerife
-   en el paso siguiente. Glacient, Fortrice y Wallice crecen de forma a forma (1,0, 1,4 y 2,1 veces).
+   criaturas. Ya salen en la hierba de Gran Canaria y Tenerife, cada una en su zona del plan; las
+   raras (Tibicena, Rockflare, Galvallo, Coppernum, Squititan y la línea del avión), con poco peso. Teno,
+   La Orotava y la Cueva del Viento quedaron fuera del recorrido, así que lo suyo va a la zona más
+   parecida: el avión, raro, en Buzanada, junto al aeropuerto del sur; la tortuga Slurpital, en Abades.
+   Toxukunk sale ya formada en Tegueste hasta que subas su 1.ª forma (Pok120). Glacient, Fortrice y Wallice crecen de forma a forma (1,0, 1,4 y 2,1 veces).
    **Confírmame los números:** estos los cambié porque no cuadraban con el Pokédex (el de la cabra y
    el del eléctrico estaban cruzados, y lo de detrás iba corrido):
 
