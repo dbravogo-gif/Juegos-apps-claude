@@ -112,17 +112,16 @@ En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a ot
 
 **Nuevo (2026-12-11):**
 
-1. **Las brillantes, elige el estilo de cada una.** En
-   [esta hoja](conceptos/brillantes/estilos-abc.png) sale cada línea normal y en tres estilos:
-   - **A**, la de antes;
-   - **B**, la nueva: colores repartidos para que no se repitan, y lo negro también cambia;
-   - **C**, como B pero el negro se queda (la de fuego quedaría con el cuerpo negro y las llamas
-     azules).
+1. **Las brillantes, mira cómo han quedado.** Cada línea lleva al azar uno de tres estilos, quitando
+   los que salen de un solo color (como la B de Ravich) o casi igual que la normal. En
+   [esta hoja](conceptos/brillantes/estilos-abc.png) sale cada línea normal y en los tres estilos; el
+   recuadro verde ✓ es el que lleva y los ✗ apagados, los descartados:
+   - **A**, la de antes (la inicial de fuego va siempre con esta);
+   - **B**, colores repartidos para que no se repitan, y lo negro también cambia;
+   - **C**, como B pero el negro se queda.
 
-   Ahora todas van en B menos la inicial de fuego, que vuelve a la de antes (A). Dime las que quieras
-   cambiar con su número y su letra, por ejemplo «4A, 5C, 30C». Si alguna no te gusta en ninguna,
-   dime de qué color la quieres. Se ven en el juego en Z → Desarrollador → Caja de criaturas →
-   «✦ Brillantes: sí».
+   Si quieres cambiar alguna, dime su número y su letra, por ejemplo «4A, 30C». Se ven en el juego
+   en Z → Desarrollador → Caja de criaturas → «✦ Brillantes: sí». Puntúa de 1 a 5 cómo te gustan.
 2. **Las estatuas del museo,** con su color de roca.
 3. **Los barcos,** de unas seis barcas (San Sebastián, Los Cristianos, Corralejo).
 4. **La selección de personaje:** las cuatro cartas, iguales de tamaño y de fondo.

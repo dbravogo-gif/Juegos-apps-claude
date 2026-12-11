@@ -11,7 +11,7 @@ de combate y 17 de evolución, los 151 ataques (`PLAN-ATAQUES.md`), seis inicial
 barco, guagua y música por gimnasio (`src/arte/`). Unos 40 % de entrenadores obligatorios por isla.
 En combate y menús (2026-12-10): velocidad ×1,5 y ×2, barra de experiencia animada, subidas y bajadas
 en chips y con la tecla S, controles configurables y desobediencia al 20 %. Brillantes con 12 tonos
-repartidos y negros que cambian (2026-12-11, `herramientas/brillo.py`).
+repartidos y estilo A, B o C al azar sin los monocromos (2026-12-11, `herramientas/brillo.py`).
 
 ## Siguiente
 
