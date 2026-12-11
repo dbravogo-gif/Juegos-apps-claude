@@ -145,9 +145,12 @@ def main():
     with open(salida or SALIDA_DATOS, 'w', encoding='utf-8') as fh:
         fh.write(ts)
     print(f'{len(listas)} criaturas en el juego: ' + ', '.join(PROVISIONAL.get(f["archivo"], f["especie"]) for f in listas))
-    # Y sus miniaturas del Equipo (D8), desde la imagen que se acaba de dejar junto a cada modelo.
+    # Y sus miniaturas del Equipo (D8), desde la imagen que se acaba de dejar junto a cada modelo, y
+    # con ellas el color de las brillantes de las líneas nuevas (brillo.py).
     if not solo_datos:
-        subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'miniaturas.py')], check=True)
+        herramientas = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+        subprocess.run([sys.executable, os.path.join(herramientas, 'miniaturas.py')], check=True)
+        subprocess.run([sys.executable, os.path.join(herramientas, 'brillo.py')], check=True)
 
 
 if __name__ == '__main__':

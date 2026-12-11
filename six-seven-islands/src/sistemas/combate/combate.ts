@@ -6,7 +6,8 @@
 // primer entrenador. Lucha el equipo de «partida», y al acabar se le devuelve con su vida y su
 // experiencia. Con teclado: flechas para elegir, E, Enter o Espacio para confirmar y Esc para volver.
 
-import { giroBrillo } from '../../core/brillo';
+import { brilloDe } from '../../arte/brillo';
+import type { Brillo } from '../../core/brillo';
 import {
   AdditiveBlending,
   Box3,
@@ -2650,7 +2651,7 @@ async function fantasmas(nuevos: { dispose(): void }[]): Promise<{ grupo: Group;
   return { grupo, animar };
 }
 
-/** El giro de tono de una brillante (core/brillo.ts), o 0. El mismo para toda su línea evolutiva. */
-function tono(c: Criatura): number {
-  return c.brillante ? giroBrillo(c.especie) : 0;
+/** Los colores de una brillante (core/brillo.ts), o null. Los mismos para toda su línea evolutiva. */
+function tono(c: Criatura): Brillo | null {
+  return c.brillante ? brilloDe(c.especie) : null;
 }

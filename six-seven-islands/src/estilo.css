@@ -816,13 +816,9 @@ body {
   opacity: 0.6;
 }
 
-/* Las brillantes (core/brillo.ts): la misma imagen con el tono girado, y una estrella en el aro. */
+/* Las brillantes (core/brillo.ts): su imagen ya viene pintada (arte/brillo.ts); una estrella en el aro. */
 .menu-mini {
   position: relative;
-}
-
-.menu-mini.brillante:not(.debilitada) img {
-  filter: hue-rotate(var(--giro)) saturate(1.15);
 }
 
 .menu-mini.brillante::after {

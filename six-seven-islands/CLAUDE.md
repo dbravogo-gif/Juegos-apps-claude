@@ -31,6 +31,8 @@ Vitest.
   Para sacarlo en imagen: `capturar.mjs` con `--consulta "mapa=12" --ancho 1320 --alto 1512`.
 - `python3 herramientas/miniaturas.py`: rehace las miniaturas del Equipo desde las imágenes de las
   criaturas (lo llama `herramientas/criaturas/juego.py`; una prueba exige la de cada especie).
+- `python3 herramientas/brillo.py`: el color de las brillantes de las líneas nuevas (`src/data/brillo.ts`),
+  medido en sus miniaturas; también lo llama `juego.py`. Los ya asignados se conservan.
 - `python3 herramientas/isla1.py src/data/isla1.ts`: regenera el mapa de Lanzarote desde sus
   rectángulos y caminos. Igual `isla2.py` (Fuerteventura), `isla3.py` (Gran Canaria), `isla4.py` (Tenerife) e
   `isla5.py` (La Gomera).

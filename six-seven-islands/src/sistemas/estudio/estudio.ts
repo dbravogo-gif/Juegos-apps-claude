@@ -28,6 +28,7 @@ import {
 import { clone as clonarConEsqueleto } from 'three/addons/utils/SkeletonUtils.js';
 import { MaterialDiorama } from '../../arte/material';
 import { cargarModelo, rutaModelo } from '../../arte/modelos';
+import { brilloDe } from '../../arte/brillo';
 import { figuraCriatura } from '../../arte/criaturas3d';
 import { PERSONAS, PERSONA_JUGADOR, type DefPersona, type NombrePersona } from '../../arte/personas';
 import { DATOS_COMBATE_PRUEBA as DATOS, MODELO_DE } from '../../data/combate-prueba';
@@ -80,8 +81,8 @@ export class Estudio implements Subsistema {
   /** La especie y el modelo que se ven, y el último pedido (para no pisar una carga con otra). */
   private especie = '';
   private modelo = '';
-  /** El tono de brillante con que se ve (0, la normal). */
-  private tono = 0;
+  /** Si se ve con los colores de brillante (core/brillo.ts). */
+  private brillante = false;
   private pedido = 0;
   private silueta: Group | null = null;
   private altoSilueta = 0;
@@ -112,7 +113,7 @@ export class Estudio implements Subsistema {
     this.grupo.add(this.pedestal, this.aro, this.destello, this.soporte);
     ctx.escena.add(this.grupo);
     this.quitar.push(
-      ctx.eventos.on('estudio:mostrar', (e) => this.mostrar(e.especie, e.modo, e.giro ?? 0)),
+      ctx.eventos.on('estudio:mostrar', (e) => this.mostrar(e.especie, e.modo, e.brillante ?? false)),
       ctx.eventos.on('estudio:cerrar', () => this.cerrar()),
       ctx.eventos.on('estudio:pose', () => {
         if (this.modo !== 'cerrado') this.pose = 0;
@@ -120,7 +121,7 @@ export class Estudio implements Subsistema {
     );
   }
 
-  private mostrar(especie: string, modo: 'ficha' | 'grande', tono = 0): void {
+  private mostrar(especie: string, modo: 'ficha' | 'grande', brillante = false): void {
     const antes = this.modo;
     this.modo = modo;
     this.grupo.visible = true;
@@ -139,17 +140,17 @@ export class Estudio implements Subsistema {
     // En la ficha, su modelo del juego (ya está cargado del combate); a pantalla completa, el
     // detallado si lo tiene (autor: «solo mientras la miras»).
     const modelo = (modo === 'grande' && MODELO_DETALLE[especie]) || MODELO_DE[especie] || MODELO_DE['inicial-roca']!;
-    if (especie !== this.especie || modelo !== this.modelo || tono !== this.tono) void this.cargar(especie, modelo, tono);
+    if (especie !== this.especie || modelo !== this.modelo || brillante !== this.brillante) void this.cargar(especie, modelo, brillante);
     void this.prepararSilueta();
   }
 
-  private async cargar(especie: string, modelo: string, tono: number): Promise<void> {
+  private async cargar(especie: string, modelo: string, brillante: boolean): Promise<void> {
     const pedido = ++this.pedido;
     const cambia = especie !== this.especie;
     this.especie = especie;
     this.modelo = modelo;
-    this.tono = tono;
-    const figura = await figuraCriatura(modelo, 'color', ALTO, tono);
+    this.brillante = brillante;
+    const figura = await figuraCriatura(modelo, 'color', ALTO, brillante ? brilloDe(especie) : null);
     // Mientras cargaba, se pidió otra: esta ya no hace falta.
     if (pedido !== this.pedido || this.modo === 'cerrado') return;
     if (this.figura) this.soporte.remove(this.figura);

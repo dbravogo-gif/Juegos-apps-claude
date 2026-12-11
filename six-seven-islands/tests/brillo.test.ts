@@ -1,7 +1,9 @@
 // Las brillantes (core/brillo.ts): una salvaje de cada PROB_BRILLANTE, decidido por su uid, sin gastar
-// tiradas, y con un giro de tono por línea evolutiva.
+// tiradas, y con sus colores por línea evolutiva (data/brillo.ts, de herramientas/brillo.py).
 import { describe, expect, it } from 'vitest';
-import { PROB_BRILLANTE, esBrillanteUid, giroBrillo, linea, marcarBrillo } from '../src/core/brillo';
+import { brilloDe } from '../src/arte/brillo';
+import { PROB_BRILLANTE, brilloDeTonos, colorBrillo, esBrillanteUid, linea, marcarBrillo, oklab, rgbDeOklab } from '../src/core/brillo';
+import { TONO_BRILLO } from '../src/data/brillo';
 import { fichaDe } from '../src/core/combate';
 import { crearCriatura } from '../src/core/criatura';
 import { crearRng } from '../src/core/rng';
@@ -35,17 +37,71 @@ describe('criaturas brillantes', () => {
     }
   });
 
-  it('el giro es el mismo en toda la línea evolutiva y nunca casi nada', () => {
+  it('los colores son los mismos en toda la línea evolutiva, y cada línea tiene los suyos', () => {
     expect(linea('c041-2')).toBe('c041');
     expect(linea('x1-2r')).toBe('x1');
     expect(linea('inicial-agua')).toBe('inicial-agua');
-    expect(giroBrillo('c041-1')).toBe(giroBrillo('c041-3'));
-    for (const id of Object.keys(DATOS.especies)) {
-      expect(giroBrillo(id)).toBeGreaterThanOrEqual(60);
-      expect(giroBrillo(id)).toBeLessThanOrEqual(300);
+    expect(brilloDe('c041-1')).toEqual(brilloDe('c041-2'));
+    for (const id of Object.keys(DATOS.especies)) expect(TONO_BRILLO[linea(id)], `${id}: falta en data/brillo.ts (python3 herramientas/brillo.py)`).toBeDefined();
+  });
+
+  // El fallo que se arregla (autor, 2026-12-11): casi todas iban a azules o amarillos.
+  it('los tonos finales se reparten por la paleta y quedan lejos del color de cada línea', () => {
+    const lineas = Object.entries(TONO_BRILLO);
+    const uso = new Map<number, number>();
+    for (const [l, { tono, objetivo }] of lineas) {
+      const d = Math.abs(tono - objetivo) % 360;
+      expect(Math.min(d, 360 - d), l).toBeGreaterThanOrEqual(80);
+      uso.set(objetivo, (uso.get(objetivo) ?? 0) + 1);
+    }
+    expect(uso.size).toBeGreaterThanOrEqual(10);
+    expect(Math.max(...uso.values())).toBeLessThanOrEqual(Math.ceil(lineas.length / uso.size) + 1);
+  });
+});
+
+describe('el color de una brillante (colorBrillo, el mismo que el shader)', () => {
+  const sRGB = (x: number) => (x / 255 <= 0.04045 ? x / 255 / 12.92 : ((x / 255 + 0.055) / 1.055) ** 2.4);
+  const tono = (lab: number[]) => ((Math.atan2(lab[2], lab[1]) * 180) / Math.PI + 360) % 360;
+  const croma = (lab: number[]) => Math.hypot(lab[1], lab[2]);
+  const distancia = (a: number, b: number) => Math.min(Math.abs(a - b) % 360, 360 - (Math.abs(a - b) % 360));
+  // Una línea marrón anaranjada (tono 60) que pasa a azul (265).
+  const br = brilloDeTonos(60, 265);
+
+  it('OKLab va y vuelve sin perder el color', () => {
+    const colores: [number, number, number][] = [[0.8, 0.2, 0.1], [0.05, 0.5, 0.9], [0.3, 0.3, 0.3]];
+    for (const c of colores) {
+      const v = rgbDeOklab(...oklab(...c));
+      for (let i = 0; i < 3; i++) expect(v[i]).toBeCloseTo(c[i], 5);
     }
   });
 
+  it('su color dominante pasa al tono final', () => {
+    const naranja = [sRGB(190), sRGB(120), sRGB(60)] as const;
+    expect(distancia(tono(oklab(...naranja)), 60)).toBeLessThan(8);
+    const final = oklab(...colorBrillo(...naranja, br));
+    expect(distancia(tono(final), 265)).toBeLessThan(10);
+  });
+
+  it('el negro y los grises también cambian: toman el tono final', () => {
+    for (const gris of [30, 60, 128, 200]) {
+      const v = sRGB(gris);
+      const antes = oklab(v, v, v);
+      const despues = oklab(...colorBrillo(v, v, v, br));
+      expect(croma(despues), `gris ${gris}`).toBeGreaterThan(0.05);
+      expect(distancia(tono(despues), 265), `gris ${gris}`).toBeLessThan(15);
+      expect(despues[0], `gris ${gris}: no se oscurece`).toBeGreaterThanOrEqual(antes[0] - 0.02);
+    }
+    // El negro de un cuerpo pasa a un color profundo, más claro que antes.
+    const v = sRGB(30);
+    expect(oklab(...colorBrillo(v, v, v, br))[0]).toBeGreaterThan(oklab(v, v, v)[0] + 0.05);
+  });
+
+  it('las pupilas y contornos negros se quedan negros, y el blanco sigue claro', () => {
+    expect(colorBrillo(0, 0, 0, br)).toEqual([0, 0, 0]);
+    const blanco = oklab(...colorBrillo(1, 1, 1, br));
+    expect(blanco[0]).toBeGreaterThan(0.9);
+    expect(croma(blanco)).toBeLessThan(0.06);
+  });
   it('el combate sabe que brilla; si no brilla, la ficha no cambia', () => {
     const c = crearCriatura(DATOS, 'c041-1', 5, crearRng(3));
     expect('brillante' in fichaDe(c, DATOS)).toBe(false);
