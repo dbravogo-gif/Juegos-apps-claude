@@ -117,7 +117,8 @@ En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a ot
 
 1. **La inicial de fuego nueva, el mono,** en sus tres formas: elígela al empezar o mírala en la caja de
    criaturas del modo desarrollador. Infernal, e Infernal/Acero la 3.ª; rápida y de ataques mágicos,
-   como Fennekin. Su brillante sale azul. Puntúa de 1 a 5 cómo se ve en combate.
+   como Fennekin. Su brillante sale azul. Ya no se ve de espaldas en tu lado: la 1.ª y la 3.ª salen
+   de perfil, con la cara y apuntando al rival. Puntúa de 1 a 5 cómo se ve en combate.
 2. **Criaturas animadas con esqueleto (prueba).** En la web publicada, añade `?animaciones` al final
    de la dirección del juego. Delante, las cuatro con esqueleto moviendo los huesos; detrás, las
    mismas como se ven ahora. Repiten lo que hacen en combate: atacar, recibir un golpe, debilitarse

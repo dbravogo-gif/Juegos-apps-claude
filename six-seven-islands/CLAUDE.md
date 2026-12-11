@@ -23,6 +23,9 @@ Vitest.
   jefe. Se pasa tras tocar niveles, ataques, experiencia o entrenadores. Un entrenador nuevo va en
   `herramientas/simular/ruta.ts` (una prueba lo exige).
 - `node ../herramientas/capturar.mjs <carpeta o url> --dispositivo escritorio --pasos "..."`
+- `node herramientas/combate.mjs <tuya> <rival> [salida.png]`, con `npx vite --port 5179` abierto: foto de
+  un combate real. Cada modelo nuevo de criatura se mira así en los dos lados (en el tuyo no debe verse
+  de espaldas; si se ve, `giro` en `RETOQUE`).
 - `node herramientas/obligatorios.ts [isla] [zona]`: cómo hacer obligatorio a cada entrenador evitable
   (girarlo, moverlo, más vista o un obstáculo), con el criterio de `tests/obligatorios.test.ts`.
 - `node herramientas/mapa.ts`: dibuja el mapa por casillas de la isla 1 (`isla-1-casillas.svg`)

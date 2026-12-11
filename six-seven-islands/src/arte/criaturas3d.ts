@@ -65,6 +65,11 @@ export const RETOQUE: Readonly<Record<string, { luz?: number; giro?: number; pie
   'iniciales/inicial-agua-3.glb': { pies: 0.17 },
   // Quantum (2026-12-09): su dibujo es un espíritu que brilla y el modelo salió apagado.
   'criaturas/080.glb': { luz: 0.7 },
+  // El mono de fuego: en tu lado del combate se veía justo de espaldas (autor, 2026-12-11). La 3.ª
+  // sale de Meshy girada unos 30° (apunta de lado) y a la 1.ª la tapan sus orejas; así se ven de
+  // perfil, con la cara y apuntando al rival. La 2.ª, sin giro: con él, el arco quedaba de canto.
+  'iniciales/inicial-infernal-1.glb': { giro: -0.9 },
+  'iniciales/inicial-infernal-3.glb': { giro: -1.4 },
   // La línea que se transforma (autor, 2026-11-30): los aviones salen de Meshy con el morro hacia −x
   // (de perfil); un cuarto de vuelta y miran al frente. Los robots, un poco de lado, para que no se
   // vean tan de espaldas en tu lado del combate.
