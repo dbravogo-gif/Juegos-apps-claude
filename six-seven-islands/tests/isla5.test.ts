@@ -144,7 +144,8 @@ describe('La Gomera (isla 5), fases 1 y 2', () => {
       expect([...s.casillas.values()].filter((c) => c.c === (arriba ? 'z' : 'd')), def.id).toHaveLength(1);
       if (!arriba) expect(def.personajes.length, def.id).toBeGreaterThan(0);
     }
-    const gente = new Set(LA_GOMERA.interiores.flatMap((d) => d.personajes.map((p) => p.id)));
+    // Dentro de una casa o fuera (la vecina que cura en el Alto de Garajonay).
+    const gente = new Set([...LA_GOMERA.interiores, ...ISLA_5.zonas].flatMap((d) => d.personajes.map((p) => p.id)));
     for (const id of [...Object.keys(LA_GOMERA.curanderos), ...LA_GOMERA.tenderos]) expect(gente.has(id), id).toBe(true);
     expect(LA_GOMERA.interiores.some((d) => d.id === LA_GOMERA.refugio)).toBe(true);
   });

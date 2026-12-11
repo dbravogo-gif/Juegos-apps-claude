@@ -120,10 +120,18 @@ Propuesta del 2026-12-09; el recorrido, aprobado por el autor el 2026-12-11.
   dice entonces que se ha abierto hacia el sur.
 - Bajada: un malpaís con cinco roques (`I`) y el mirador, que no se puede esquivar; el pastor de la
   entrada y la escaladora de la vereda estrecha son obligatorios (prueba en `tests/isla5.test.ts`).
-- Chipude: bancales de trigo con hierba, la mesa de La Fortaleza al oeste (altura 6, sin entrar) y el
+- Chipude: bancales de trigo con hierba, la mesa de La Fortaleza al oeste (altura 8, sin entrar) y el
   pueblo con refugio, tienda, tres casas y el **gimnasio**, de momento solo la sala con una cuidadora
-  que dice que la líder está de viaje. El emblema de la azotea es el genérico hasta elegir el tipo.
+  que dice que la líder está de viaje. Sin emblema en la azotea hasta elegir el tipo.
 - Salvajes del 41 al 44 y entrenadores del 42 al 43. Ambiente de viento y pocos pájaros. Fondo de
   combate: las cumbres de Gran Canaria, hasta que haya uno propio.
 - La salida al oeste (Valle Gran Rey, fase 3) queda cerrada; el objetivo dice que el gimnasio está
   cerrado hasta que vuelva su líder.
+- **Arreglos tras el probador (2026-12-11):** una vecina en el Alto de Garajonay que cura y guarda el
+  punto de vuelta (antes eran 95 pasos sin refugio desde Agulo); un letrero en los Roques y un objetivo
+  que guían hasta el mirador; la escaladora, a la vista en la entrada del pueblo; La Fortaleza cierra
+  la franja que quedaba detrás; árbol y roque fuera del camino; textos que cuadran con la escena; sala
+  del gimnasio vacía y personas propias para los oficios nuevos.
+- **Queda:** el presupuesto de render (hasta 0,9 millones de triángulos en los Roques y en Garajonay,
+  por encima de los 750 000), La Fortaleza aún no se lee como mesa, el suelo a cuadros de la sala y la
+  sospecha (confianza baja) de que salen salvajes más a menudo que el 10 % configurado.

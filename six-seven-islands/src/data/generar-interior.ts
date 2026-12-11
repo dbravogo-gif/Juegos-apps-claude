@@ -16,6 +16,8 @@ export interface OpcionesInterior {
   semilla: number;
   /** Si los juguetes tapan la escalera de una casa. Si no se dice, una de cada tres. */
   juguetes?: boolean;
+  /** Sin muebles: solo el suelo (y la gente que viva en ella). */
+  vacia?: boolean;
 }
 
 /** El piso de arriba: el mapa y dónde se aparece al subir (delante del hueco, de espaldas a él). */
@@ -118,12 +120,14 @@ export function generarInterior(op: OpcionesInterior): InteriorGenerado {
       break;
     }
     case 'gimnasio': {
-      pon(1, 1, 'v');
-      pon(w, 1, 'v');
-      plantas();
-      const cy = Math.ceil(d / 2);
-      pon(1, cy, 'q');
-      pon(w, cy, 'q');
+      if (!op.vacia) {
+        pon(1, 1, 'v');
+        pon(w, 1, 'v');
+        plantas();
+        const cy = Math.ceil(d / 2);
+        pon(1, cy, 'q');
+        pon(w, cy, 'q');
+      }
       res.residente = { x: cx, y: 2 };
       break;
     }

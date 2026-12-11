@@ -109,7 +109,7 @@ z.r(6, 27, 2, 1, 'X')
 alt = alturas(z, lambda x, y, c: 4 if x <= 10 and y <= 7 else 3)
 zonas['garajonay'] = dict(nombre='Garajonay', origen=(-60, -23), z=z, alturas=alt, hierba=True, arboles='laurel',
                           flora='laurisilva', clima='niebla',
-                          cierre=('silbo-garajonay', 'La niebla es tan cerrada que no se ve la vereda. Desde el Alto, alguien silba sin parar.'))
+                          cierre=('silbo-garajonay', 'La niebla es tan cerrada que no te atreves a seguir. Desde el Alto, alguien silba sin parar.'))
 
 # 4. Agando y Chipude (40 × 30): de la niebla de Garajonay se baja al malpaís de los Roques, los
 # pitones de lava de Agando, Ojila y La Zarcita, con su mirador: lo más duro antes del gimnasio, y no
@@ -120,8 +120,10 @@ z = Z(40, 30, ':'); z.borde('#')
 z.camino([(8,0),(8,4)], ancho=2)                                # desde Garajonay
 z.camino([(8,4),(22,4)], ancho=2)                               # hacia los Roques
 z.r(22, 1, 17, 12, ';')                                         # el malpaís de los Roques
-for x, y in ((26, 3), (30, 2), (33, 6), (28, 8), (35, 3)): z.p(x, y, 'I')   # Agando, Ojila, La Zarcita...
+# Agando, Ojila, La Zarcita...; ninguno justo al sur de donde se pasa, que taparía al jugador (probador).
+for x, y in ((26, 3), (30, 2), (33, 6), (23, 11), (35, 3)): z.p(x, y, 'I')
 z.p(37, 10, 'g')                                                # el mirador de los Roques
+z.p(21, 3, 'g')                                                 # el letrero: la bajada, junto al mirador
 z.camino([(34,13),(34,18)])                                     # la vereda estrecha que baja al pueblo
 z.r(33, 13, 1, 5, '#'); z.r(35, 13, 4, 5, '#')                  # entre riscos
 # La cresta que separa lo de arriba del pueblo: solo se baja por la vereda (y por el malpaís).
@@ -141,12 +143,14 @@ z.edificio(25, 15, 3, 3, 'C', 26, 'casa-chipude-1')
 z.edificio(17, 21, 6, 4, 'G', 20, 'gimnasio-chipude')
 z.edificio(11, 22, 4, 3, 'C', 12, 'casa-chipude-2')
 z.edificio(26, 22, 3, 3, 'C', 27, 'casa-chipude-3')
-z.r(1, 16, 8, 13, '#')                                          # la mesa de La Fortaleza
+# La mesa de La Fortaleza, pegada a la cresta: con un hueco en la fila 15, el jugador andaba
+# escondido detrás de la mesa (probador, 2026-12-11).
+z.r(1, 15, 8, 14, '#')
 z.p(9, 20, 'g')                                                 # su piedra, con la historia
-for x, y in ((12, 20), (24, 20), (34, 21), (36, 27), (14, 27), (19, 5), (3, 5)): z.p(x, y, 'T')
+for x, y in ((12, 20), (24, 20), (34, 21), (36, 27), (14, 27), (20, 7), (3, 5)): z.p(x, y, 'T')
 def h_chipude(x, y, c):
-    # La Fortaleza, una mesa de roca muy por encima del pueblo.
-    return 6 if c == '#' and 1 <= x <= 8 and 16 <= y <= 28 else 3
+    # La Fortaleza, una mesa de roca muy por encima del pueblo: alta, para que se vea su pared.
+    return 8 if c == '#' and 1 <= x <= 8 and 15 <= y <= 28 else 3
 alt = alturas(z, h_chipude)
 zonas['chipude'] = dict(nombre='Agando y Chipude', origen=(-62, 7), z=z, alturas=alt, hierba=True, casas='rural', arboles='pino',
                         flora='volcan')
@@ -192,14 +196,17 @@ PERSONAJES = {
    "{ id: 'guarda-garajonay', x: 6, y: 13, mira: 'e', entrenador: { vision: 1, obligatorio: true }, frase: 'Soy el guarda del parque. Al Alto solo sube quien respeta el monte. Demuéstramelo.' }",
    # Tu segundo amigo, en el Alto: se ha perdido en la niebla y os encontráis silbando (HISTORIA.md).
    "{ id: 'amigo2-garajonay', x: 6, y: 5, mira: 's', uniforme: 'amigo2' }",
+   # Cura antes de lo más duro (Agando): de Agulo hasta aquí no hay refugio (probador, 2026-12-11).
+   "{ id: 'vecina-alto', x: 9, y: 6, mira: 'o', frase: 'Subo cada día del caserío de El Cedro con agua de la fuente. Bebe, y que beban tus criaturas: lo que queda hasta Chipude es duro.' }",
  ],
  'chipude': [
    # Ve las dos casillas de la vereda que sale de la niebla: no se esquiva.
    "{ id: 'pastor-agando', x: 10, y: 1, mira: 'o', entrenador: { vision: 2, obligatorio: true }, frase: 'Bajas de la niebla como mis cabras: despistado. A ver si peleas mejor de lo que te orientas.' }",
    "{ id: 'geologo-agando', x: 30, y: 6, mira: 's', entrenador: { vision: 3, obligatorio: false }, frase: 'Estos roques son las chimeneas de volcanes viejos: la lava se enfrió dentro y el resto se lo llevó el tiempo.' }",
-   # En lo alto de la vereda estrecha entre riscos: la ve entera, no se esquiva.
-   "{ id: 'escaladora-agando', x: 36, y: 12, mira: 'o', entrenador: { vision: 2, obligatorio: true }, frase: 'He subido al Roque de Agando con cuerdas. Bajar al pueblo contigo será más fácil... o no.' }",
-   "{ id: 'pastora-bancales', x: 17, y: 13, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'En estos bancales se siembra trigo para el gofio. Y entre el trigo, criaturas.' }",
+   # Al pie de la vereda estrecha, a la entrada del pueblo: ve donde acaba, no se esquiva. Arriba, la
+   # cresta la tapaba y solo asomaba el casco (probador, 2026-12-11).
+   "{ id: 'escaladora-agando', x: 35, y: 18, mira: 'o', entrenador: { vision: 2, obligatorio: true }, frase: 'He subido al Roque de Agando con cuerdas. Si has bajado esa vereda sin caerte, a ver si también sabes pelear.' }",
+   "{ id: 'pastora-bancales', x: 17, y: 13, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'En estos bancales se sembraba trigo para el gofio. Ahora crece hierba, y entre la hierba, criaturas.' }",
    "{ id: 'alfarera-chipude', x: 36, y: 24, mira: 'o', entrenador: { vision: 2, obligatorio: false }, frase: 'Hago loza como mi abuela: sin torno, a mano, con barro de aquí. ¿Y tus criaturas, de qué barro son?' }",
    "{ id: 'guia-chipude', x: 11, y: 17, mira: 's', frase: 'Esa mesa de roca es La Fortaleza. Arriba se refugiaban los antiguos gomeros cuando llegaban barcos.' }",
    "{ id: 'vecina-chipude', x: 24, y: 19, mira: 'n', frase: 'El gimnasio está cerrado: la líder anda de viaje. Dicen que vuelve pronto.' }",
@@ -215,7 +222,8 @@ OBJETOS = {'sansebastian': ["{ id: 'pocion-playa-gomera', x: 23, y: 21, objeto: 
                        "{ id: 'cubo-roques', x: 38, y: 1, objeto: 'cubo-blanco' }",
                        "{ id: 'pocion-chipude', x: 35, y: 26, objeto: 'pocion' }"]}
 LETREROS = {'sansebastian': {'13,16': 'La torre del Conde, de piedra roja, entre palmeras.\nLa levantaron hace más de quinientos años para defender el puerto.'},
-            'chipude': {'37,10': 'Mirador de los Roques: Agando, Ojila, La Zarcita y Carmona, pitones de lava de volcanes muy viejos.\nLos días claros, al fondo, el Teide.',
+            'chipude': {'21,3': 'Roques de Agando. Para bajar a Chipude, cruza el malpaís hasta el mirador:\njunto a él empieza la vereda.',
+                        '37,10': 'Mirador de los Roques: Agando, Ojila, La Zarcita y Carmona, pitones de lava de volcanes muy viejos.\nLos días claros, al fondo, el Teide.',
                         '9,20': 'La Fortaleza de Chipude, una mesa de roca que se ve desde media isla.\nArriba se refugiaban los antiguos gomeros, y allí guardaban su ganado.'},
             'garajonay': {'4,3': 'El Alto de Garajonay, el punto más alto de La Gomera.\nCon niebla no se ve nada; sin ella, se ven Tenerife y el Teide, y al oeste La Palma y El Hierro.'}}
 
