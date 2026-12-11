@@ -48,8 +48,8 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | Líder de Aire (Fuerteventura) | 20/21/22 | 16 / 13 (20) | 31 | 26 | 8930 | 0 % | 0 % |
 | 3.er aprendiz Eléctrico (llegada a Gran Canaria) | 24/25 | 18 / 14 (23) | 31 | 31 | 12190 | 0 % | 1 % |
 | Comandante (Roque Nublo) | 24/25/26 | 22 / 18 (28) | 44 | 39 | 17250 | 96 % | 98 % |
-| Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 27 / 22 (34) | 53 | 49 | 25470 | 1 % | 71 % |
-| Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 34 / 27 (42) | 62 | 65 | 43870 | 76 % | 100 % |
+| Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 27 / 21 (34) | 53 | 49 | 25470 | 2 % | 73 % |
+| Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 33 / 26 (42) | 62 | 65 | 43870 | 3 % | 100 % |
 
 ### Inicial de infernal
 
@@ -96,8 +96,8 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | Líder de Aire (Fuerteventura) | 20/21/22 | 16 / 13 (20) | 31 | 26 | 8930 | 55 % | 99 % |
 | 3.er aprendiz Eléctrico (llegada a Gran Canaria) | 24/25 | 18 / 14 (23) | 31 | 31 | 12190 | 0 % | 0 % |
 | Comandante (Roque Nublo) | 24/25/26 | 22 / 18 (28) | 44 | 39 | 17250 | 99 % | 100 % |
-| Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 27 / 21 (34) | 53 | 49 | 25470 | 15 % | 47 % |
-| Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 33 / 26 (42) | 62 | 65 | 43870 | 0 % | 100 % |
+| Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 26 / 21 (33) | 53 | 49 | 25470 | 9 % | 29 % |
+| Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 33 / 26 (41) | 62 | 65 | 43870 | 0 % | 100 % |
 
 ## Golpes contra cada jefe (skill `rpg`)
 
@@ -123,7 +123,7 @@ Tu inicial al nivel con que llegas (perfil «normal») contra cada criatura del 
 | 3.er aprendiz Eléctrico (llegada a Gran Canaria) | Sporecko 18 (409) | Tailsan 24 (480): 5 · 1; Seaglide 25 (440): 4 · 1 |
 | Comandante (Roque Nublo) | Sporecko 22 (409) | Kurokin 24 (474): 2 · 3; Kurokin 25 (474): 3 · 2; Kurokin 26 (474): 3 · 2 |
 | Los dos líderes, 2 contra 2 (Agaete) | Sporecko 27 (409) | Koloi 29 (525): 3 · 1; Kurokin 28 (474): 2 · 3; Mineps 29 (390): 1 · 2; Tailsan 29 (480): 3 · 2; Seaglide 30 (440): 3 · 2 |
-| Líder de Agua (Puerto de la Cruz) | Transcecko 34 (547) | Polisilla 34 (475): 2 · 2; Seabrune 35 (468): 1 · 1; Sierpajable 35 (468): 1 · 6; Salmastar 36 (410): 2 · 5 |
+| Líder de Agua (Puerto de la Cruz) | Sporecko 33 (409) | Polisilla 34 (475): 4 · 1; Seabrune 35 (468): 2 · 2; Sierpajable 35 (468): 1 · 4; Salmastar 36 (410): 2 · 3 |
 
 ### Inicial de infernal
 
@@ -166,7 +166,7 @@ Tu inicial al nivel con que llegas (perfil «normal») contra cada criatura del 
 | Líder de Aire (Fuerteventura) | Voltorrinco 16 (405) | Gullit 20 (270): 1 · 6; Aerund 21 (280): 2 · 7; Azurvan 22 (455): 3 · 5 |
 | 3.er aprendiz Eléctrico (llegada a Gran Canaria) | Voltorrinco 18 (405) | Tailsan 24 (480): 10 · 1; Seaglide 25 (440): 2 · 2 |
 | Comandante (Roque Nublo) | Voltorrinco 22 (405) | Aculiso 24 (288): 1 · 4; Aculiso 25 (288): 2 · 3; Aculiso 26 (288): 2 · 3 |
-| Los dos líderes, 2 contra 2 (Agaete) | Voltorrinco 27 (405) | Koloi 29 (525): 3 · 2; Kurokin 28 (474): 7 · 2; Mineps 29 (390): 5 · 2; Tailsan 29 (480): 8 · 2; Seaglide 30 (440): 2 · 3 |
+| Los dos líderes, 2 contra 2 (Agaete) | Voltorrinco 26 (405) | Koloi 29 (525): 3 · 2; Kurokin 28 (474): 7 · 2; Mineps 29 (390): 6 · 2; Tailsan 29 (480): 8 · 2; Seaglide 30 (440): 2 · 3 |
 | Líder de Agua (Puerto de la Cruz) | Voltorrinco 33 (405) | Polisilla 34 (475): 2 · 3; Seabrune 35 (468): 2 · 2; Sierpajable 35 (468): 5 · 2; Salmastar 36 (410): 2 · 2 |
 
 ## Los tres perfiles (inicial de agua)
@@ -179,9 +179,9 @@ Nivel de la inicial al llegar a cada jefe; entre paréntesis, si toda la experie
 | Líder de Roca (Lanzarote) | 8 (9) | 10 (12) | 10 (13) |
 | Líder de Aire (Fuerteventura) | 12 (16) | 16 (20) | 18 (23) |
 | 3.er aprendiz Eléctrico (llegada a Gran Canaria) | 14 (18) | 18 (23) | 20 (25) |
-| Comandante (Roque Nublo) | 16 (20) | 22 (28) | 24 (31) |
-| Los dos líderes, 2 contra 2 (Agaete) | 19 (24) | 27 (34) | 29 (37) |
-| Líder de Agua (Puerto de la Cruz) | 22 (28) | 33 (42) | 35 (44) |
+| Comandante (Roque Nublo) | 16 (20) | 22 (28) | 24 (30) |
+| Los dos líderes, 2 contra 2 (Agaete) | 19 (24) | 27 (34) | 29 (36) |
+| Líder de Agua (Puerto de la Cruz) | 22 (28) | 33 (42) | 34 (43) |
 
 ## El dinero que hay en cada isla
 
