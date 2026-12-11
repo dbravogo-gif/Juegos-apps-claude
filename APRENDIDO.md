@@ -361,3 +361,9 @@ nivel: de nota a regla, y de regla a prueba o hook.
   (OKLab), y lo neutro se tiñe aparte.
   - Barrera: `tests/brillo.test.ts`: los tonos finales, repartidos por la paleta y lejos del de cada
     línea, y los grises con color tras el cambio. Comprobada: sin el teñido, falla.
+- **2026-12-11 · Criaturas que se ven de espaldas en tu lado del combate** (Six-seven islands; lo vio
+  el autor, y antes con los robots). Tu lado gira la criatura 137° para verla de tres cuartos por
+  detrás; un modelo de Meshy que sale girado (la 3.ª del mono, unos 30°) o tapado por sus orejas queda
+  justo de espaldas. Se arregla con `giro` en `RETOQUE` (`src/arte/criaturas3d.ts`).
+  - Barrera: `herramientas/combate.mjs`, la foto de un combate real con la criatura en cada lado,
+    y en el CLAUDE.md del juego, mirarla así con cada modelo nuevo.
