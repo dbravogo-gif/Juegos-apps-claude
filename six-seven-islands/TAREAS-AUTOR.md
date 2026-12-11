@@ -93,6 +93,15 @@ portátiles.
 
 En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a otra isla»).
 
+**Nuevo (2026-12-11, noche): La Gomera, fase 2.** Viajar a otra isla → La Gomera; tras la escena del
+silbo en el Alto de Garajonay, la niebla se abre hacia el sur.
+
+1. **La bajada a Agando:** el malpaís con los roques y el mirador. ¿Se reconocen como roques de lava?
+2. **La vereda estrecha:** la escaladora te corta el paso. ¿Se nota más dura que Garajonay (niveles 42 y 43)?
+3. **Chipude:** los bancales de trigo, la mesa de La Fortaleza al oeste y el pueblo con refugio, tienda
+   y gimnasio. Dentro del gimnasio, de momento, solo la sala vacía y una cuidadora. ¿El pueblo te
+   parece de cumbre?
+
 **Nuevo (2026-12-11):**
 
 0. **Las 62 criaturas nuevas** (ya son 128 en el juego): míralas en Z → Desarrollador → Caja de

@@ -1,9 +1,9 @@
 // La Gomera (2026-12-09; ISLA-5.md). Fase 1: San Sebastián, Hermigua y Agulo, y Garajonay, con el
-// barco desde Los Cristianos. Desde el muelle se llega a todo; las zonas se tocan; los entrenadores
+// barco desde Los Cristianos. Fase 2 (2026-12-11): Agando y Chipude, tras la niebla, con el gimnasio. Desde el muelle se llega a todo; las zonas se tocan; los entrenadores
 // ven por donde se pasa; en Garajonay, la hierba no se esquiva, el guarda tampoco, y en el Alto tu
 // segundo amigo deja la escena del silbo hecha.
 import { describe, expect, it } from 'vitest';
-import { alcanzables, clave, construirInterior, construirMundo, deClave, DE_ENCUENTROS, transitable, vision } from '../src/core/mundo';
+import { alcanzables, clave, construirInterior, construirMundo, deClave, DE_ENCUENTROS, transitable, vision, type Condicion } from '../src/core/mundo';
 import { ISLAS, LA_GOMERA, TENERIFE } from '../src/data/islas';
 import { ISLA_5, PUERTAS_ISLA5 } from '../src/data/isla5';
 import { GUION_ISLA4 } from '../src/data/guion-isla4';
@@ -15,7 +15,9 @@ const m = construirMundo(ISLA_5);
 const zona = (id: string) => m.zonas.get(id)!;
 const enIsla = (z: string, x: number, y: number) => clave(zona(z).origen.x + x, zona(z).origen.y + y);
 const llegada = enIsla(LA_GOMERA.llegada.zona, LA_GOMERA.llegada.x, LA_GOMERA.llegada.y);
-const r = alcanzables(m, [llegada]);
+/** Lo que se alcanza con la escena del silbo hecha (abre la niebla hacia Agando). */
+const SILBO = new Set<Condicion>(['silbo-garajonay' as Condicion]);
+const r = alcanzables(m, [llegada], { condiciones: SILBO });
 const vecinas = (k: number) => {
   const [x, y] = deClave(k);
   return [clave(x + 1, y), clave(x - 1, y), clave(x, y + 1), clave(x, y - 1)];
@@ -24,7 +26,7 @@ const vecinas = (k: number) => {
 const llegaAlAlto = (prohibidas: Set<number>) =>
   [...alcanzables(m, [llegada], { prohibidas })].some((k) => m.casillas.get(k)?.zona === 'garajonay' && m.casillas.get(k)?.c === ':');
 
-describe('La Gomera (isla 5), fase 1', () => {
+describe('La Gomera (isla 5), fases 1 y 2', () => {
   it('está registrada con su número; el barco de Los Cristianos zarpa tras ver la puerta del Sello', () => {
     expect(ISLAS[5]).toBe(LA_GOMERA);
     expect(transitable(m, zona('sansebastian').origen.x + LA_GOMERA.llegada.x, zona('sansebastian').origen.y + LA_GOMERA.llegada.y)).toBe(true);
@@ -44,10 +46,10 @@ describe('La Gomera (isla 5), fase 1', () => {
     expect(transitable(mt, zt.origen.x + l.x, zt.origen.y + l.y)).toBe(true);
   });
 
-  it('desde el muelle se llega a Hermigua y a Garajonay, a cada puerta, a cada personaje y a cada objeto', () => {
-    for (const z of ['hermigua', 'garajonay']) expect([...r].some((k) => m.casillas.get(k)?.zona === z), z).toBe(true);
+  it('desde el muelle se llega a Hermigua, a Garajonay y a Chipude, a cada puerta, a cada personaje y a cada objeto', () => {
+    for (const z of ['hermigua', 'garajonay', 'chipude']) expect([...r].some((k) => m.casillas.get(k)?.zona === z), z).toBe(true);
     // Y a nada más: no hay huecos que den fuera de las zonas.
-    for (const k of r) expect(m.casillas.get(k)?.zona, `${deClave(k)}`).toMatch(/^(sansebastian|hermigua|garajonay)$/);
+    for (const k of r) expect(m.casillas.get(k)?.zona, `${deClave(k)}`).toMatch(/^(sansebastian|hermigua|garajonay|chipude)$/);
     for (const [z, puertas] of Object.entries(PUERTAS_ISLA5)) {
       for (const xy of Object.keys(puertas)) {
         const [x, y] = xy.split(',').map(Number);
@@ -96,6 +98,26 @@ describe('La Gomera (isla 5), fase 1', () => {
         expect(e.nivel, `${id}: ${e.especie}`).toBeGreaterThanOrEqual(previa?.evoluciona?.find((ev) => ev.a === e.especie)?.nivel ?? 0);
       }
     }
+  });
+
+  it('la niebla cierra la bajada a Agando hasta la escena del silbo, y en Chipude no se esquivan el malpaís ni los dos de la vereda', () => {
+    const sinSilbo = alcanzables(m, [llegada]);
+    expect([...sinSilbo].some((k) => m.casillas.get(k)?.zona === 'chipude')).toBe(false);
+    expect(zona('garajonay').cierre?.condicion).toBe('silbo-garajonay');
+    const pueblo = enIsla('chipude', 20, 19);
+    expect(r.has(pueblo)).toBe(true);
+    expect(zona('chipude').hierbaObligatoria).toBe(true);
+    const malpais = new Set([...m.casillas].filter(([, c]) => c.zona === 'chipude' && c.c === ';').map(([k]) => k));
+    expect(alcanzables(m, [llegada], { condiciones: SILBO, prohibidas: malpais }).has(pueblo)).toBe(false);
+    for (const id of ['pastor-agando', 'escaladora-agando']) {
+      const p = zona('chipude').personajes.find((x) => x.id === id)!;
+      expect(p.entrenador?.obligatorio, id).toBe(true);
+      const prohibidas = new Set([...vision(m, 'chipude', p), enIsla('chipude', p.x, p.y)]);
+      expect(alcanzables(m, [llegada], { condiciones: SILBO, prohibidas }).has(pueblo), id).toBe(false);
+    }
+    // El gimnasio, de momento solo la sala, con quien explica que la líder está de viaje.
+    const gimnasio = LA_GOMERA.interiores.find((d) => d.id === 'gimnasio-chipude')!;
+    expect(gimnasio.personajes.length).toBeGreaterThan(0);
   });
 
   it('sus salvajes existen, van del nivel 38 al 45, y cada zona con hierba tiene tabla', () => {

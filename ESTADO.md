@@ -1,6 +1,6 @@
 # Estado
 
-Actualizado: 2026-12-09. Solo el presente; el historial está en git. Máximo 40 líneas.
+Actualizado: 2026-12-11. Solo el presente; el historial está en git. Máximo 40 líneas.
 
 **Modo de gasto vigente: normal.**
 
@@ -33,7 +33,7 @@ Gasto pequeño aprobado por el autor para Meshy (arte de criaturas). Concepto y 
 
 1. Andamiaje, núcleo y combate 2 contra 2 hechos (`F01` a `F03`). De Leyendas, solo reglas.
 2. Arte de criaturas con Meshy (imagen 2D y después 3D). Islas de este a oeste: de Lanzarote a
-   Tenerife se juegan enteras; La Gomera, fase 1 hecha (2026-12-09; `six-seven-islands/ISLA-5.md`).
+   Tenerife se juegan enteras; La Gomera, fases 1 y 2 hechas (2026-12-11; `six-seven-islands/ISLA-5.md`).
 
 ## Pendiente del autor
 

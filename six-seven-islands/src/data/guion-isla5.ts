@@ -26,6 +26,12 @@ export const GUION_ISLA5: Guion = {
   'tendero-agulo': [
     { dialogo: { lineas: [{ quien: 'Tendero', texto: '¡Buenas! En el monte hay más criaturas que en todo el valle. Llévate cubos.' }] } },
   ],
+  'enfermera-chipude': [
+    { dialogo: { lineas: [{ quien: 'Enfermera', texto: 'Bienvenido a Chipude. Después del malpaís de los Roques, todos llegan aquí con las criaturas agotadas.' }] } },
+  ],
+  'tendero-chipude': [
+    { dialogo: { lineas: [{ quien: 'Tendero', texto: '¡Buenas! Aquí arriba todo llega en guagua y tarda, pero llega. ¿Qué te pongo?' }] } },
+  ],
   // Tu segundo amigo, en el Alto de Garajonay (HISTORIA.md): se perdió en la niebla y os habéis
   // encontrado siguiendo los silbidos. Su rama le pide que se una a ellos; duda y se queda.
   'amigo2-garajonay': [
@@ -45,7 +51,7 @@ export const GUION_ISLA5: Guion = {
     {
       dialogo: {
         lineas: [
-          { quien: '{amigo2}', texto: 'Dicen que el camino al Roque de Agando está cerrado por la niebla. En cuanto se abra, vamos juntos al gimnasio de Chipude.' },
+          { quien: '{amigo2}', texto: 'Mira: la niebla se ha abierto hacia el sur, por donde se baja al Roque de Agando. Por ahí se llega al gimnasio de Chipude.' },
         ],
       },
     },

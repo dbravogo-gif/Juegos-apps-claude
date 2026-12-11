@@ -92,13 +92,14 @@ export const RECORRIDOS: readonly Recorrido[] = [
     ],
     jefes: ['lider-agua'],
   },
-  // La Gomera (ISLA-5.md), fase 1: San Sebastián, Hermigua y Agulo, y Garajonay.
+  // La Gomera (ISLA-5.md), fases 1 y 2: San Sebastián, Hermigua y Agulo, Garajonay, y Agando y Chipude.
   {
     isla: 5,
     tramos: [
       { zona: 'sansebastian', entrenadores: [o('pescador-sansebastian'), o('paseante-torre')] },
       { zona: 'hermigua', entrenadores: [o('senderista-hermigua'), o('platanero-hermigua'), o('pescadora-hermigua'), o('silbador-agulo')] },
       { zona: 'garajonay', entrenadores: [o('buscador-garajonay'), o('excursionista-garajonay'), o('guarda-garajonay')] },
+      { zona: 'chipude', entrenadores: [o('pastor-agando'), o('geologo-agando'), o('escaladora-agando'), o('pastora-bancales'), o('alfarera-chipude')] },
     ],
     jefes: [],
   },
