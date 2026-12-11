@@ -170,7 +170,7 @@ class Linea:
             self.mapa[clave] = libre
         return libre
 
-    def danio(self, k, nivel, poder, tipo, prioridad=0, clave=None):
+    def danio(self, k, nivel, poder, tipo, prioridad=0, clave=None, otra_categoria=False):
         # El escalón, el de la potencia, sin bajar del que vale la pena a su nivel, sin pasar del que
         # permite ni del IV si no es fuerte.
         esc = min(max(escalon(poder), minimo_al_nivel(nivel), key=ORDEN.index), tope_al_nivel(nivel), key=ORDEN.index)
@@ -192,7 +192,7 @@ class Linea:
             if clave in self.mapa and ORDEN.index(MOV[self.mapa[clave]]['escalon']) < m:
                 clave = None
         mid = self.elegir(k, clave, cands)
-        if mid and self.marcada(k) and MOV[mid]['categoria'] != self.cats[k] and self.tiene_bueno(k, MOV[mid]['tipo'], esc):
+        if mid and not otra_categoria and self.marcada(k) and MOV[mid]['categoria'] != self.cats[k] and self.tiene_bueno(k, MOV[mid]['tipo'], esc):
             return None  # de la otra categoría, y ya sabe uno suyo de ese tipo que vale lo mismo
         return self.poner(k, nivel, mid) if mid else None
 
@@ -421,6 +421,35 @@ def reglas_linea(L, evoluciones):
             break
         for lista in L.listas:
             lista[:] = [x for x in lista if x[1] != mid]
+    # Y al menos MIN_POR_LINEA: las de referencia que aprenden poco (Cherubi, Feebas) se quedaban en 6
+    # o 7 (lote del 2026-12-11). En el hueco más largo de la última forma, uno de daño del tipo suyo del
+    # que sabe menos (o Común, si de los suyos no queda); también lo aprenden las formas anteriores que a
+    # ese nivel aún no han evolucionado.
+    ultima = len(L.listas) - 1
+    for _ in range(MIN_POR_LINEA):
+        if len(L.usados()) >= MIN_POR_LINEA:
+            break
+        niveles = sorted({x[0] for x in L.listas[ultima]} | {1, HASTA})
+        cuantos = {t: sum(1 for x in L.listas[ultima] if es_danio(x[1]) and MOV[x[1]]['tipo'] == t) for t in L.tipos[ultima]}
+        antes, mid = len(L.usados()), None
+        # Del hueco más largo al más corto, hasta que en alguno quepa uno nuevo.
+        for a, b in sorted(zip(niveles, niveles[1:]), key=lambda p: p[0] - p[1]):
+            n = (a + b) // 2
+            for t in sorted(L.tipos[ultima], key=lambda t: cuantos[t]) + ['comun']:
+                # Aunque sea de la otra categoría: mejor eso que una línea con tan pocos.
+                mid = L.danio(ultima, n, PODER[min(tope_al_nivel(n), 'IV', key=ORDEN.index)], t, clave=('minimo', n), otra_categoria=True)
+                if mid and len(L.usados()) > antes:  # (si ya lo sabía, `poner` no lo repite)
+                    break
+                mid = None
+            if mid:
+                break
+        if not mid:
+            break
+        for j in range(ultima):
+            if n <= evoluciones[j]:
+                L.poner(j, n, mid)
+        for lista in L.listas:
+            lista.sort(key=lambda x: x[0])
 
 
 # ── Las iniciales ─────────────────────────────────────────────────────────────────────────────────

@@ -66,7 +66,7 @@ const especies: Especie[] = [
   // Roca. Hasta el 13 no se toca (D1); lo de después lo genera aprendizaje.py (aprendizaje-iniciales.ts).
   { id: 'inicial-agua', nombre: 'Cronti', tipos: ['agua'], base: base(50, 65, 64, 44, 48, 43), expBase: 60, ratioCaptura: 45, aprende: enNiveles([1, 'topetazo'], [1, 'chapoteo'], [9, 'remojon'], [13, 'ola-de-cresta']), altura: 0.4, descripcion: '' },
   { id: 'inicial-planta', nombre: 'Lisza', tipos: ['planta'], base: base(36, 39, 36, 77, 50, 76), expBase: 60, ratioCaptura: 45, aprende: enNiveles([1, 'topetazo'], [1, 'mirada-fija'], [7, 'latigazo-de-musgo'], [13, 'esporas-de-hoja']), altura: 0.4, descripcion: '' },
-  { id: 'inicial-infernal', nombre: 'Nokoribi', tipos: ['infernal'], base: base(41, 46, 41, 64, 61, 61), expBase: 60, ratioCaptura: 45, aprende: enNiveles([1, 'topetazo'], [1, 'barrito'], [8, 'soplo-de-brasas'], [9, 'trompazo-de-hierro']), altura: 0.4, descripcion: '' },
+  { id: 'inicial-infernal', nombre: 'Auris', tipos: ['infernal'], base: base(41, 46, 41, 64, 61, 61), expBase: 60, ratioCaptura: 45, aprende: enNiveles([1, 'topetazo'], [1, 'barrito'], [8, 'soplo-de-brasas'], [9, 'trompazo-de-hierro']), altura: 0.4, descripcion: '' },
   { id: 'inicial-tierra', nombre: 'Tsubomi', tipos: ['tierra'], base: base(48, 36, 48, 63, 57, 62), expBase: 60, ratioCaptura: 45, aprende: enNiveles([1, 'topetazo'], [1, 'mirada-fija'], [8, 'arenazo'], [13, 'pisoton']), altura: 0.4, descripcion: '' },
   { id: 'inicial-roca', nombre: 'Armalito', tipos: ['roca'], base: base(59, 71, 68, 33, 54, 29), expBase: 60, ratioCaptura: 45, aprende: enNiveles([1, 'topetazo'], [1, 'caparazon'], [9, 'rodada-de-piedra'], [13, 'pisoton']), altura: 0.4, descripcion: '' },
   // El ornitorrinco (autor, 2026-12-08): Eléctrico y, en la 3.ª forma, Eléctrico/Oscuridad; atacante física.
@@ -96,7 +96,7 @@ const FORMAS_INICIALES: Readonly<
 > = {
   agua: { nombres: ['Chicront', 'Krantacor'], tipos: [['agua'], ['agua']], alturas: [0.9, 1.6], bases: [base(65, 80, 80, 59, 63, 58), base(85, 105, 100, 79, 83, 78)] },
   planta: { nombres: ['Sporecko', 'Transcecko'], tipos: [['planta'], ['planta', 'mental']], alturas: [0.9, 1.7], bases: [base(46, 50, 46, 99, 65, 99), base(60, 65, 60, 130, 85, 130)] },
-  infernal: { nombres: ['Hinozö', 'Dumbotron'], tipos: [['infernal'], ['infernal', 'acero']], alturas: [0.9, 1.7], bases: [base(59, 58, 58, 89, 69, 72), base(74, 69, 72, 113, 99, 103)] },
+  infernal: { nombres: ['Orejuz', 'Mimiflam'], tipos: [['infernal'], ['infernal', 'acero']], alturas: [0.9, 1.7], bases: [base(59, 58, 58, 89, 69, 72), base(74, 69, 72, 113, 99, 103)] },
   roca: { nombres: ['Uralito', 'Reactolito'], tipos: [['roca', 'veneno'], ['roca', 'veneno']], alturas: [1.0, 1.8], bases: [base(76, 92, 88, 42, 69, 38), base(100, 120, 115, 55, 90, 50)] },
   tierra: { nombres: ['Tsuborei', 'Sunaiki'], tipos: [['tierra', 'espectral'], ['tierra', 'espectral']], alturas: [0.9, 1.7], bases: [base(61, 46, 61, 80, 73, 84), base(80, 60, 80, 105, 95, 110)] },
   electrico: { nombres: ['Voltorrinco', 'Umbrayo'], tipos: [['electrico'], ['electrico', 'oscuridad']], alturas: [0.9, 1.6], bases: [base(65, 85, 62, 49, 59, 85), base(85, 110, 80, 64, 76, 115)] },

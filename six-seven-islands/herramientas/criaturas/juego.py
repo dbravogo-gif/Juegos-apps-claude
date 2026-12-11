@@ -33,7 +33,12 @@ POR_QUINTIL = {'Q1': (55, 200), 'Q2': (75, 150), 'Q3': (140, 90), 'Q4': (170, 60
 EVOLUCION = {31: [20], 32: [22], 37: [30], 7: [14, 32], 62: [30], 13: [18, 36], 43: [20], 12: [16, 34], 34: [24], 5: [22, 30], 35: [25], 18: [32, 44], 44: [24],
              9: [20, 32], 38: [15], 29: [14], 54: [22], 11: [16, 30],
              4: [14, 30], 51: [24], 17: [20, 32], 61: [26], 52: [24], 67: [24], 41: [20],
-             36: [24], 57: [24]}
+             36: [24], 57: [24],
+             # Lote del 2026-12-11: el nivel de su referencia, pero al menos 3 por encima del máximo de su
+             # zona (que no salga ya a punto de evolucionar) y la 2.ª, al menos 8 después de la 1.ª.
+             50: [32], 56: [36], 3: [26, 34], 39: [26], 68: [31], 25: [26, 36], 10: [27, 35], 20: [39, 49],
+             33: [30], 42: [31], 1: [32, 40], 30: [32], 53: [34], 65: [33], 2: [37, 45], 63: [36], 59: [38],
+             47: [38], 58: [42], 19: [41, 51], 15: [39, 47]}
 
 # Lo que aprende cada forma lo genera aprendizaje.py (PLAN-ATAQUES.md, paso 4) desde su referencia.
 _APRENDE = {}
@@ -109,7 +114,7 @@ def main():
     origenes = {}
     for nombre in os.listdir(plan.CARPETA_AUTOR):
         # Solo «PokN. Nombre.glb»: las del ornitorrinco («Pok X. …») se importaron a mano.
-        numero = re.match(r'Pok(\d+)\.', nombre)
+        numero = re.match(r'Pok\s?(\d+)\.', nombre)
         if nombre.lower().endswith('.glb') and numero:
             origenes[int(numero.group(1))] = os.path.join(plan.CARPETA_AUTOR, nombre)
     # Las formas de las iniciales: solo el modelo, en public/modelos/iniciales (sus estadísticas son

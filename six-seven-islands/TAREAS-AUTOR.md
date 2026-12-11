@@ -9,13 +9,7 @@ Actualizado: 2026-12-11.
 ## 1. Decidir
 
 - **D3, la dificultad:** se verá más adelante.
-- **La Gomera, más pequeña** (`ISLA-5.md`): ¿vale este recorrido? San Sebastián → Hermigua y Agulo →
-  Garajonay (hechas) → Agando y Chipude, con el gimnasio, en una sola zona → Valle Gran Rey, con una
-  vuelta corta en barca a Los Órganos, y el barco a La Palma. Unas 3.200 casillas y 14 entrenadores
-  (Lanzarote tiene unas 3.900 y 10; Fuerteventura, 5.300 y 15). El gimnasio, más adelante.
 - **Lanzarote:** qué entrenadores y zonas de captura hay que mejorar.
-- **Los nombres de la inicial de fuego (el mono):** de momento lleva los del elefante (Nokoribi, Hinozö
-  y Dumbotron). Dímelos cuando los tengas.
 
 ## 2. Subir
 
@@ -24,7 +18,7 @@ Cada cosa, a su enlace de subida, con el nombre que se indica.
 | Qué | Dónde | Nombre |
 | --- | --- | --- |
 | Estatua del mono para el museo (opcional; como las otras, en arenisca con su pedestal bajo). Mientras, sale su 3.ª forma en piedra | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Estatua fuego mono» |
-| Buey de la romería quieto y comiendo (solo llegó caminando; no es imprescindible: quieto puedo sacarlo del primer paso) | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Buey romeria quieto», «Buey romeria comiendo» |
+| La imagen de Euphoraz (llegó solo el .glb; mientras, uso una foto sacada del modelo) y el .glb de Guayota (llegó solo la imagen: hasta entonces no sale en el juego) | [meshy](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/criaturas/meshy) | «Pok77. Euphoraz», «Pok44. Guayota» |
 | Iniciales acercándose y oliendo la mano (la escena de recibir la inicial): la cría, forma 1 de cada una | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Inicial agua oler», «Inicial roca oler»… |
 | Packs de sonido de Kenney (sección 3) | [sonidos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/sonidos) | El .zip tal cual |
 | Fondos de combate repintados (sección 5) | [fondos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/fondos) | «Fondos Combate <paisaje>» |
@@ -115,6 +109,22 @@ En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a ot
 
 **Nuevo (2026-12-11):**
 
+0. **Las 62 criaturas nuevas** (ya son 128 en el juego): míralas en Z → Desarrollador → Caja de
+   criaturas. Ya están en el juego pero aún no salen en la hierba: las pongo en Gran Canaria y Tenerife
+   en el paso siguiente. Glacient, Fortrice y Wallice crecen de forma a forma (1,0, 1,4 y 2,1 veces).
+   **Confírmame los números:** estos los cambié porque no cuadraban con el Pokédex (el de la cabra y
+   el del eléctrico estaban cruzados, y lo de detrás iba corrido):
+
+   | Subiste | Ahora |
+   | --- | --- |
+   | Pok77 Euphi, Pok78 Euphoraz | Pok76, Pok77 |
+   | Pok101 Volcel, Pok101 Volsatur, Pok102 Resonvolt | Pok104, Pok105, Pok106 |
+   | Pok103 Caprún, Pok104 Terrén, Pok105 Terracán | Pok101, Pok102, Pok103 |
+   | Pok106 Isaturn, Pok107 Pasteril, Pok108 Carnanta | Pok109, Pok110, Pok111 |
+   | Pok109 Triflorra, Pok110 Mestacul, Pok111 Nefratan | Pok112, Pok113, Pok114 |
+
+   Pok134 (Guincho) quitado: lo suple la línea del avión, que irá en su sitio (Teno). Puntúa de 1 a 5
+   cómo se ven.
 1. **La inicial de fuego nueva, el mono,** en sus tres formas: elígela al empezar o mírala en la caja de
    criaturas del modo desarrollador. Infernal, e Infernal/Acero la 3.ª; rápida y de ataques mágicos,
    como Fennekin. Su brillante sale azul. Ya no se ve de espaldas en tu lado: la 1.ª y la 3.ª salen
@@ -270,56 +280,13 @@ La lista la escribe `herramientas/criaturas/plan.py`, con las alturas en `PLAN-C
 
 <!-- plan.py: criaturas por generar (no se edita a mano) -->
 
-**Fuerteventura** (2)
+**Tenerife** (6)
 
 | Pokédex | Criatura (formas) | Tipos | Dónde | Se parece en estadísticas a | Cómo es (la última forma) | Idea |
 | --- | --- | --- | --- | --- | --- | --- |
-| Pok76–77 | Euphi → Euphoraz | Planta → Planta/Veneno | Cofete (opcional) | Cacnea → Cacturne (Q3) | lenta (55), aguante medio, mixta | Cardón de Jandía: brote de cardón de brazos cortos; la 2.ª, gran cardón con brazos de candelabro y savia tóxica. |
-
-**Gran Canaria** (28)
-
-| Pokédex | Criatura (formas) | Tipos | Dónde | Se parece en estadísticas a | Cómo es (la última forma) | Idea |
-| --- | --- | --- | --- | --- | --- | --- |
-| Pok84–85 | «Enredo» (2) | Acero | La Isleta | Trubbish → Garbodor (Q3) | de celeridad media (75), dura, física | Enredo: bola de redes de pesca viejas y plástico; la 2.ª, gran mole de redes. Sustituye a Basún, descartado. |
-| Pok87 | Galvallo | Lucha/Eléctrico | Maspalomas (opcional) (rara) | Minun (Q3; algo más fuerte, al nivel de Hitmontop) | rápida (95), aguante medio, mágica | Gallo de pelea. |
-| Pok88–90 | «Perdiz» (3) | Común → Común/Aire | Las cumbres | Pidove → Tranquill → Unfezant (Q3) | rápida (93), aguante medio, física | Perdiz moruna: polluelo; la 2.ª, perdiz de collar; la 3.ª, gran perdiz de cresta roja. |
-| Pok91–92 | «Almendrita» (2) | Planta | Las cumbres | Cherubi → Cherrim (Q3) | rápida (85), aguante medio, mágica | Almendrita: capullo de almendro cerrado; la 2.ª, se abre en flor de almendro cuando hay sol. |
-| Pok93 | «Bomba volcánica» | Roca/Infernal | Bandama (opcional) (rara) | Solrock (Q3) | de celeridad media (70), dura, física | Bomba volcánica: roca redonda y agrietada, con lava dentro, que salió volando del cráter. |
-| Pok94 | «Tabona» | Oscuridad/Roca | Guayadeque | Sableye (Q2) | lenta (50), aguante medio, mixta | Tabona: duendecillo tallado en obsidiana negra que vive en las casas cueva. |
-| Pok95–96 | «Cantero» (2) | Tierra → Tierra/Acero | Guayadeque | Drilbur → Excadrill (Q4) | rápida (88), aguante medio, física | Cantero: criaturita con cola de maza de piedra que pica la toba de las casas cueva; la 2.ª, gran cantero con brazos de pico de hierro. Sustituye a Tunelín, descartado. |
-| Pok97 | Tibicán | Oscuridad | Guayadeque (rara) | Absol (Q3) | de celeridad media (75), aguante medio, física | [Tu lámina 1](conceptos/criaturas/lamina-1.jpg), abajo en el centro |
-| Pok98–100 | «Burro» (3) | Lucha | Las cumbres | Slakoth → Vigoroth → Slaking (Q5) | muy rápida (100), muy dura, física | Burro: se pasa el día tumbado; la 2.ª, no para quieto y cocea; la 3.ª, enorme burro luchador que solo pelea cuando quiere. La 3.ª es Q5: la vigila el autor. |
-| Pok101–103 | Caprún → Roquén → Terracorn | Tierra | Roque Nublo | Shinx → Luxio → Luxray (Q4) | de celeridad media (70), aguante medio, física | [Tu lámina 1](conceptos/criaturas/lamina-1.jpg), arriba a la izquierda |
-| Pok104–106 | Briso → Alisor → Alisior | Eléctrico | Roque Nublo | Tynamo → Eelektrik → Eelektross (Q4) | lenta (50), dura, mixta | [Tu lámina 2](conceptos/criaturas/lamina-2.jpg), arriba a la izquierda |
-| Pok109 | «Bailador de isa» | Lucha | Tejeda y Artenara | Spinda (Q2) | de celeridad media (60), aguante medio, mixta | Bailador de isa que da vueltas, se marea y marea al rival. Le va al gimnasio de Lucha, el de la confusión. |
-| Pok110 | «Saltador de garrote» | Lucha | Tejeda y Artenara | Zangoose (Q3) | rápida (90), aguante medio, física | Saltador de garrote: criatura ágil que salta riscos con un palo largo, como en el salto del pastor. |
-| Pok111–112 | «Piña luchadora» (2) | Lucha → Lucha/Planta | Tamadaba | Shroomish → Breloom (Q3) | de celeridad media (70), aguante medio, física | Piña de pino canario que rueda; la 2.ª, luchador de piña que reparte patadas. |
-| Pok113–114 | «Lisa de la charca» (2) | Agua | Maspalomas (opcional) | Feebas → Milotic (Q4) | rápida (81), muy dura, mágica | Lisa gris y fea de la charca del oasis; la 2.ª, gran pez precioso con velos de colores. |
-
-**Tenerife** (38)
-
-| Pokédex | Criatura (formas) | Tipos | Dónde | Se parece en estadísticas a | Cómo es (la última forma) | Idea |
-| --- | --- | --- | --- | --- | --- | --- |
-| Pok44 | Magecora | Infernal/Mental | El Teide, por dentro (leyenda; al abrir el Sello) | Reshiram (Q5) | rápida (90), muy dura, mágica | [Tu lámina 1](conceptos/criaturas/lamina-1.jpg), abajo a la derecha. La leyenda infernal, del pueblo de la colada. encerrada dentro del teide, como guayota en el mito: por eso el teide está cerrado y retumba; se la encuentra al abrir el sello. |
-| Pok47 | «Leyenda del agua» | Agua/Oscuridad | Cueva del Viento, lo más hondo (leyenda) | Kyogre (Q5) | rápida (90), muy dura, mágica | La leyenda del agua, del pueblo del Jameo: gran criatura blanca y ciega de los tubos de lava, escondida en lo más hondo de la Cueva del Viento. |
-| Pok115–117 | «Mariposa de laurisilva» (3) | Bicho → Bicho/Aire | Anaga | Wurmple → Cascoon → Dustox (Q2) | de celeridad media (65), aguante medio, mixta | Oruga de la laurisilva; la 2.ª, capullo colgado; la 3.ª, gran mariposa blanca y verde. |
-| Pok118–119 | «Gato del monte» (2) | Oscuridad | Anaga | Poochyena → Mightyena (Q3) | de celeridad media (70), aguante medio, física | Gato del monte: gatito negro asilvestrado; la 2.ª, gran gato de ojos amarillos. |
-| Pok120–121 | «Hurón» (2) | Veneno | Anaga | Stunky → Skuntank (Q3) | rápida (84), aguante medio, física | Hurón de la caza del conejo, que suelta mal olor; la 2.ª, grande y de cola esponjada. |
-| Pok122–123 | «Farol» (2) | Acero → Acero/Espectral | La Laguna | Bronzor → Bronzong (Q4) | muy lenta (33), muy dura, mixta | Farol de hierro de calle antigua con una llamita dentro; la 2.ª, farol grande que alumbra a las ánimas. |
-| Pok124 | «Aldaba» | Acero | La Laguna (rara) | Mawile (Q2) | lenta (50), aguante medio, física | Aldaba de bronce con cara, de las puertas antiguas, que muerde. |
-| Pok125–127 | «Tortuga boba» (3) | Agua | Puerto de la Cruz | Azurill → Marill → Azumarill (Q3) | lenta (50), dura, mixta | Tortuga boba: cría recién salida del huevo; la 2.ª, tortuga marina joven; la 3.ª, gran tortuga marina. |
-| Pok128 | «Vieja» | Agua | Puerto de la Cruz | Luvdisc (Q2) | rápida (97), frágil, mixta | Vieja: pez loro rojo y redondo de los charcos. |
-| Pok129–130 | «Tortuga gigante» (2) | Acero → Acero/Roca | Cueva del Viento | Shieldon → Bastiodon (Q4) | muy lenta (30), muy dura, mixta | Tortuga gigante de las islas, que se creía extinta: cría con caparazón de piedra; la 2.ª, coraza de piedra y hierro. |
+| Pok44 | Guayota | Infernal/Mental | El Teide, por dentro (leyenda; al abrir el Sello) | Reshiram (Q5) | rápida (90), muy dura, mágica | [Tu lámina 1](conceptos/criaturas/lamina-1.jpg), abajo a la derecha. La leyenda infernal, del pueblo de la colada. encerrada dentro del teide, como guayota en el mito: por eso el teide está cerrado y retumba; se la encuentra al abrir el sello. |
+| Pok120 | «Hurón» | Veneno | Anaga | Stunky (Q2) | rápida (84), aguante medio, física | Hurón de la caza del conejo, que suelta mal olor; la 2.ª, grande y de cola esponjada. |
 | Pok133 | «Ánima de lava» | Espectral | Cueva del Viento (rara) | Spiritomb (Q4) | muy lenta (35), dura, mixta | Ánima atrapada en una lágrima de lava del tubo volcánico. |
-| Pok134 | «Guincho» | Aire | Teno y Masca | Skarmory (Q3) | de celeridad media (70), dura, física | Guincho: águila pescadora de los acantilados. |
-| Pok135–136 | «Delfín» (2) | Agua | Los Gigantes (costa) | Buizel → Floatzel (Q4) | muy rápida (115), aguante medio, física | Delfín mular: cría juguetona; la 2.ª, delfín acróbata. |
-| Pok137–138 | «Morena» (2) | Oscuridad → Oscuridad/Agua | Los Gigantes (costa) | Carvanha → Sharpedo (Q3) | rápida (95), frágil, física | Morena de las grietas; la 2.ª, gran morena negra. |
-| Pok139 | «Calamar gigante» | Hielo/Agua | Los Gigantes (costa) (rara) | Lapras (Q4) | de celeridad media (60), muy dura, mixta | Calamar gigante de las aguas profundas y frías. |
-| Pok140–141 | «Neverita» (2) | Hielo | Las Cañadas | Snorunt → Glalie (Q4) | rápida (80), dura, mixta | Neverita: cría que guarda nieve en su caparazón, como los pozos de nieve del Teide; la 2.ª, grande y helada. |
-| Pok142–144 | «Escarcha» (3) | Hielo → Hielo/Mental | Las Cañadas | Solosis → Duosion → Reuniclus (Q4) | muy lenta (30), dura, mágica | Cristalito de escarcha de las retamas; la 2.ª, ramillete de cristales; la 3.ª, gran flor de hielo. |
-| Pok145–147 | «Tajinaste» (3) | Planta → Veneno/Planta | Las Cañadas | Budew → Roselia → Roserade (Q4) | rápida (90), aguante medio, mágica | Tajinaste: brote; la 2.ª, con espigas de flores; la 3.ª, gran torre de flores rojas que suelta polen tóxico. |
-| Pok148 | «Guardián del Sello» | Ancestral/Aire | El Teide, la cima (leyenda) | Rayquaza (Q5) | rápida (95), muy dura, mixta | Guardián del Sello, que vive en lo alto del Teide. |
-| Pok149 | «Guardián del hielo» | Hielo | Cueva del Hielo del Teide (leyenda) | Regice (Q5) | lenta (50), muy dura, mágica | Guardián de la Cueva del Hielo, junto a la cima del Teide. |
 | Pok191–193 | Magmín → Lavtún → Teidrón | Infernal | Las Cañadas | Litwick → Lampent → Chandelure (Q4) | rápida (80), dura, mágica | [Tu lámina 1](conceptos/criaturas/lamina-1.jpg), en el centro |
 
 **La Gomera** (23)
@@ -339,11 +306,10 @@ La lista la escribe `herramientas/criaturas/plan.py`, con las alturas en `PLAN-C
 | Pok170 | «Gara» | Mental | Alto de Garajonay (leyenda) | Cresselia (Q5) | rápida (85), muy dura, mixta | Inspirada en Gara, de la leyenda de Gara y Jonay: criatura de niebla y luna del alto de la isla. |
 | Pok171 | «Jonay» | Aire/Agua | Entre Tenerife y La Gomera (leyenda errante) | Latios (Q5) | muy rápida (110), dura, mágica | Inspirada en Jonay, el que cruzó el mar desde Tenerife: vuela entre las dos islas. |
 
-**La Palma** (17)
+**La Palma** (16)
 
 | Pokédex | Criatura (formas) | Tipos | Dónde | Se parece en estadísticas a | Cómo es (la última forma) | Idea |
 | --- | --- | --- | --- | --- | --- | --- |
-| Pok46 | «Leyenda de tierra» | Tierra/Espectral | El fondo de La Caldera (leyenda) | Groudon (Q5) | rápida (90), muy dura, física | La leyenda de tierra, del pueblo del Llano: duerme en el fondo de La Caldera de Taburiente. |
 | Pok172–173 | «Flor de cumbre» (2) | Planta | La Caldera de Taburiente | Petilil → Lilligant (Q4) | rápida (90), aguante medio, mágica | Capullo de flor de cumbre; la 2.ª, bailarina de pétalos. |
 | Pok174 | «Pelotero» | Bicho/Tierra | La Caldera de Taburiente | Pinsir (Q4) | rápida (85), aguante medio, física | Escarabajo pelotero que empuja una bola de tierra más grande que él. |
 | Pok175–176 | «Bejeque» (2) | Planta → Planta/Roca | Garafía | Lileep → Cradily (Q4) | lenta (43), muy dura, mixta | Bejeque: roseta de hojas gordas pegada a la roca; la 2.ª, gran bejeque con hojas en abanico. |
@@ -373,7 +339,7 @@ La lista la escribe `herramientas/criaturas/plan.py`, con las alturas en `PLAN-C
 **Los ratios** (comprobados el 2026-12-10 con el plan y con los datos del juego): siguen
 cuadrando. Todos los tipos quedan a medio punto de su objetivo menos **Eléctrico**: con la sexta
 inicial y la línea que se transforma pasa de 11 a 13 en la lista (16 con las iniciales: el 7,7 %
-del total, frente al 5,9 % previsto). Aire, +1. Sin segundo tipo, el 67 % (objetivo, 60 %). Con
+del total, frente al 5,9 % previsto). Aire, ya en su objetivo (sin Guincho, 2026-12-11). Sin segundo tipo, el 67 % (objetivo, 60 %). Con
 Galvallo ya Lucha/Eléctrico, Eléctrico queda a +1.
 
 
