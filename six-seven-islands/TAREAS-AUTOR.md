@@ -112,6 +112,11 @@ En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a ot
 
 **Nuevo (2026-12-11):**
 
+0. **Criaturas animadas con esqueleto (prueba).** En la web publicada, añade `?animaciones` al final
+   de la dirección del juego. Delante, las cuatro con esqueleto moviendo los huesos; detrás, las
+   mismas como se ven ahora. Repiten lo que hacen en combate: atacar, recibir un golpe, debilitarse
+   y volver (espacio pausa; L, cámara lenta; 1 a 4 acercan cada una). Puntúa de 1 a 5 y dime si
+   subo con esto el resto de esqueletos o lo dejamos. La de fuego de tu archivo no es Nokoribi.
 1. **Las brillantes, mira cómo han quedado.** Cada línea lleva al azar uno de tres estilos, quitando
    los que salen de un solo color (como la B de Ravich) o casi igual que la normal. En
    [esta hoja](conceptos/brillantes/estilos-abc.png) sale cada línea normal y en los tres estilos; el

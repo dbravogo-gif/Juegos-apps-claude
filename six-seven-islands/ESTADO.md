@@ -20,8 +20,8 @@ repartidos y estilo A, B (a dos tonos) o C al azar, sin los monocromos (2026-12-
    gimnasios y la pelea opcional del aeropuerto del sur de Tenerife.
 2. Criaturas: `CRIATURAS.md` y `PLAN-CRIATURAS.md`, al juego con `herramientas/criaturas/juego.py`
    (los datos son generados: una prueba lo exige). Personajes del autor en `conceptos/personajes/`.
-3. Lo que el autor suba (`TAREAS-AUTOR.md`): sonidos de Kenney y música de los gimnasios. Los
-   esqueletos de Meshy, descartados para animar criaturas (`DISENO.md`, 2026-12-11).
+3. Lo que el autor suba (`TAREAS-AUTOR.md`): sonidos de Kenney y música de los gimnasios. Animar
+   criaturas con los esqueletos de Meshy: prueba en `?animaciones`, a la espera del autor (`DISENO.md`).
 4. Al final: «Reglas de la partida» (reto, semilla, tope de nivel; autor, 2026-12-10).
 
 ## Pendiente del autor
