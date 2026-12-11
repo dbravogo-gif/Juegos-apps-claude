@@ -61,6 +61,8 @@ export type EventoExplorar =
   /** Girar las aspas que se tienen delante (`activas`: estaban giradas). */
   | { tipo: 'aspas'; id: string; activas: boolean }
   | { tipo: 'letrero'; texto: string }
+  /** El ordenador del refugio: se abre la caja de las criaturas. */
+  | { tipo: 'caja' }
   /** Con la caña y mirando al agua, A la echa (core/pesca.ts). */
   | { tipo: 'pescar'; zona: string }
   /** Ha terminado un paso sobre terreno de encuentros: quien juega sortea si sale una criatura. */
@@ -227,6 +229,7 @@ export function interactuar(m: Mundo, e: EstadoExplorar): EventoExplorar[] {
   // Un mueble que se registra: su objeto la primera vez y, después, lo que se lee en él.
   const mueble = muebleEn(m, clave(e.x + dx, e.y + dy));
   if (mueble) {
+    if (mueble.caja) return [{ tipo: 'caja' }];
     if (mueble.objeto && !e.recogidos.includes(mueble.id)) {
       e.recogidos.push(mueble.id);
       return [{ tipo: 'objeto', id: mueble.id, objeto: mueble.objeto, lugar: mueble.lugar }];

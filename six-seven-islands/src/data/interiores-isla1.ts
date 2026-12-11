@@ -5,7 +5,7 @@
 // propio de cada sala: su nombre y quién vive o trabaja en ella. Las frases de los vecinos
 // nuevos son provisionales.
 
-import { construirMundo, deClave, edificios, type Casilla, type DefInterior, type DefIsla, type DefZona, type Personaje } from '../core/mundo';
+import { construirMundo, deClave, edificios, type Casilla, type DefInterior, type DefIsla, type DefMueble, type DefZona, type Personaje } from '../core/mundo';
 import { ISLA_1, PUERTAS_ISLA1 } from './isla1';
 import { generarInterior, type InteriorGenerado, type TipoSala } from './generar-interior';
 import { GIMNASIO_ROCA } from './gimnasio-roca';
@@ -75,6 +75,17 @@ function plantasDe(z: DefZona, tipo: TipoSala): 1 | 2 {
   return balcones && tipo !== 'gimnasio' && tipo !== 'museo' ? 2 : 1;
 }
 
+/**
+ * En el refugio, el ordenador (`k`) abre la caja de las criaturas (autor, 2026-12-11: «debe estar
+ * en los centros de salud»). El id lleva la isla y la sala: «refugio-puerto» hay en dos islas.
+ */
+function conCaja(tipo: TipoSala, isla: string, id: string, mapa: readonly string[], muebles: Record<string, DefMueble> | undefined): Record<string, DefMueble> | undefined {
+  if (tipo !== 'refugio') return muebles;
+  const y = mapa.findIndex((f) => f.includes('k'));
+  if (y < 0) return muebles;
+  return { ...muebles, [`${mapa[y]!.indexOf('k')},${y}`]: { id: `caja-${isla}-${id}`, lugar: 'el ordenador', caja: true } };
+}
+
 /** Número estable a partir de un texto, para variar los muebles entre casas. */
 const semillaDe = (id: string) => [...id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 
@@ -114,7 +125,7 @@ export function generarInteriores(
       const tipoSala = def.tipo ?? tipo;
       const s = generarInterior({ tipo: tipoSala, ancho: e.ancho, fondo: e.fondo, plantas: plantasDe(z, tipoSala), semilla: semillaDe(id), juguetes: def.juguetes, vacia: def.vacia });
       // Lo que se registra en sus muebles (cosas-casas.ts), abajo y arriba.
-      const muebles = mueblesDe(isla.id, id, s.mapa);
+      const muebles = conCaja(tipoSala, isla.id, id, s.mapa, mueblesDe(isla.id, id, s.mapa));
       res.push({ id, nombre: def.nombre, mapa: s.mapa, personajes: def.gente(s), entrada: s.entrada, ...(muebles ? { muebles } : {}) });
       if (s.arriba) {
         const mueblesArriba = mueblesDe(isla.id, ID_ARRIBA(id), s.arriba.mapa);

@@ -19,6 +19,7 @@ import { crearCriatura, curarDelTodo, nombreDe, objetoUtil, puedeAprenderTecnica
 import { transformarCriatura } from '../../core/combate';
 import { calcularEstadisticas, vidaMaxima } from '../../core/estadisticas';
 import { exportarCodigo, importarCodigo } from '../../core/guardado';
+import { MAX_EQUIPO, dejarEnCaja, puedeDejar, sacarDeCaja, type EquipoYCaja } from '../../core/caja';
 import { PRECIO_RECORDAR, discoParaSiempre, enVenta, enVentaEspecial, seGastaAlEnsenar } from '../../core/economia';
 import { ESTADISTICAS, type Criatura, type Estadistica } from '../../core/modelo';
 import { CONTROLES, POR_DEFECTO, asignar, guardarTeclas, nombreTecla, resumenControles, teclaValida, type Control } from '../entrada/controles';
@@ -71,6 +72,8 @@ type Pantalla =
   | 'servicio'
   | 'recordar'
   | 'mote'
+  // La caja del refugio, en su ordenador (autor, 2026-12-11).
+  | 'caja-refugio'
   | 'salir'
   | 'desarrollador'
   | 'dev-zona'
@@ -418,6 +421,7 @@ export class Menu implements Subsistema {
         this.servicio = tipo;
         abrirDesdeFuera('servicio')();
       }),
+      ctx.eventos.on('caja:abrir', abrirDesdeFuera('caja-refugio')),
     );
   }
 
@@ -933,6 +937,31 @@ export class Menu implements Subsistema {
         this.area.select();
         this.nota.textContent = 'Pulsa Intro para copiar el código y guárdalo en una nota: con él recuperas la partida en otro navegador. Esc, para salir sin copiar.';
         break;
+      case 'caja-refugio': {
+        // Una sola lista: primero tu equipo y después la caja. A pasa la elegida al otro lado.
+        const caja = this.partida.caja;
+        const lleno = equipo.length >= MAX_EQUIPO;
+        this.titulo.textContent = `Caja del refugio · ${caja.length} ${caja.length === 1 ? 'guardada' : 'guardadas'}`;
+        this.opciones = [
+          ...equipo.map((c, i) => {
+            const puede = puedeDejar(equipo, i);
+            return {
+              texto: `Equipo · ${nombreDe(c, DATOS)} · Nv. ${c.nivel}`,
+              detalle: puede ? 'La dejas en la caja, y allí se cura.' : 'No puede quedarse en la caja: tu equipo se quedaría sin nadie que pueda luchar.',
+              activa: puede,
+              elegir: () => this.moverCaja(dejarEnCaja(equipo, caja, i, DATOS), `${nombreDe(c, DATOS)} se queda en la caja.`, i),
+            };
+          }),
+          ...caja.map((c, j) => ({
+            texto: `Caja · ${nombreDe(c, DATOS)} · Nv. ${c.nivel}`,
+            detalle: lleno ? 'Tu equipo está lleno: deja antes una en la caja.' : 'Vuelve a tu equipo.',
+            activa: !lleno,
+            elegir: () => this.moverCaja(sacarDeCaja(equipo, caja, j), `${nombreDe(c, DATOS)} vuelve a tu equipo.`, equipo.length + j),
+          })),
+          { texto: 'Salir', detalle: caja.length ? '' : 'La caja está vacía. Cuando captures una con el equipo lleno, vendrá aquí.', activa: true, elegir: () => this.cerrar() },
+        ];
+        break;
+      }
       case 'servicio': {
         const recordar = this.servicio === 'recordar';
         this.titulo.textContent = recordar ? `Recordar un ataque · ${this.partida.dinero} de dinero` : 'Poner un mote';
@@ -1106,6 +1135,17 @@ export class Menu implements Subsistema {
     // Al volver del «¿seguro?», en el ataque que se iba a olvidar.
     if (p === 'olvidar' && this.olvido?.hueco !== undefined) this.eleccion = this.olvido.hueco;
     this.pintar();
+  }
+
+  /** Aplica un paso de la caja (dejar o sacar) y vuelve a ella, con el cursor cerca de donde estaba. */
+  private moverCaja(r: EquipoYCaja | null, nota: string, aqui: number): void {
+    if (!r) return;
+    this.partida.equipo = r.equipo;
+    this.partida.caja = r.caja;
+    this.partida.guardar();
+    this.vuelta['caja-refugio'] = aqui;
+    this.abrir('caja-refugio');
+    this.nota.textContent = nota;
   }
 
   /** Usa un objeto con una criatura del equipo y vuelve a donde toque. */
@@ -1356,6 +1396,18 @@ export class Menu implements Subsistema {
       case 'mover':
       case 'objetivo':
         break;
+      case 'caja-refugio': {
+        // La elegida, con su miniatura y sus tipos: del equipo o de la caja, según dónde esté el cursor.
+        const n = this.partida.equipo.length;
+        const c = this.eleccion < n ? this.partida.equipo[this.eleccion] : this.partida.caja[this.eleccion - n];
+        hijos.push(el('h2', 'menu-encabezado', c ? `${nombreDe(c, DATOS)}${c.brillante ? ' ✦' : ''}` : this.titulo.textContent ?? ''));
+        if (c) {
+          const tipos = DATOS.especies[c.especie]?.tipos.map((t) => TIPO.get(t)?.nombre ?? t).join(' / ') ?? '';
+          hijos.push(miniatura(c), el('p', 'menu-ayuda', `Nivel ${c.nivel} · ${tipos} · Vida ${c.vida} de ${vidaMaxima(c, DATOS)}`));
+        }
+        if (o?.detalle) hijos.push(el('p', 'menu-ayuda', o.detalle));
+        break;
+      }
       case 'servicio': {
         // La criatura elegida, con su miniatura, para no confundir dos de la misma especie.
         const c = typeof o?.dato === 'number' ? this.partida.equipo[o.dato] : undefined;

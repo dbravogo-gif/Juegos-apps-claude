@@ -431,6 +431,8 @@ export interface DefMueble {
   lugar: string;
   /** Lo que se lee (sin objeto, o ya sacado). Si no hay, «No hay nada más.». */
   textos?: readonly TextoMueble[];
+  /** El ordenador del refugio: abre la caja de las criaturas (core/caja.ts). */
+  caja?: boolean;
 }
 
 export interface DefInterior {

@@ -39,6 +39,8 @@ export interface Guardado {
   amigos?: Record<string, string>;
   /** Si el repartidor de experiencia está encendido (desde el 2026-11-26; si falta, apagado). */
   repartir?: boolean;
+  /** Las criaturas de la caja del refugio (desde el 2026-12-11; si falta, vacía). */
+  caja?: Criatura[];
 }
 
 /**
