@@ -21,6 +21,15 @@ Recursos de terceros que usa el juego, con su licencia comprobada (R8).
 | Pista | Autor | Lista | Página |
 | --- | --- | --- | --- |
 | Gimnasio Eléctrico (`gimnasios/electrico.mp3`, 11 s en bucle; el autor, 2026-12-09) | por confirmar | gimnasios | Pixabay, enlace por confirmar |
+| Gimnasio de Roca (`gimnasios/roca.mp3`, 69 s; subida por el autor el 2026-12-11) | por confirmar | gimnasios | Pixabay; la propuesta era *Afro percussion loop 2* (164717), por confirmar |
+| Gimnasio de Aire (`gimnasios/aire.mp3`, 2 min) | por confirmar | gimnasios | Pixabay; la propuesta era *Missing in wind* (166932), por confirmar |
+| Gimnasio de Lucha (`gimnasios/lucha.mp3`, 2 min 24 s) | por confirmar | gimnasios | Pixabay; la propuesta era *Intense Taiko War Drums* (428826), por confirmar |
+| Gimnasio de Agua (`gimnasios/agua.mp3`, 1 min 28 s) | por confirmar | gimnasios | Pixabay; la propuesta era *Deep Water Adventure* (167787), por confirmar |
+
+- **Efectos de Kenney (2026-12-11):** *Impact Sounds* 1.0, *RPG Audio* y *Music Jingles*, de
+  Kenney (www.kenney.nl), con licencia CC0 1.0 (comprobada en el `License.txt` de cada pack el
+  2026-12-11). Los .zip, en `sonidos/`; los candidatos que usa el juego, en `src/assets/efectos/`
+  (pasados a MP3; cuál es cada uno, en su `LEEME.md`).
 
 - **Datos de PokeAPI (2026-12-04):** para el paso 4 de `PLAN-ATAQUES.md`.
   - **Qué se usa:** `herramientas/criaturas/referencias.py` lee los CSV públicos de

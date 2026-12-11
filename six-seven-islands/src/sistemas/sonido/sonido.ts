@@ -323,6 +323,7 @@ export class Sonido implements Subsistema {
   private cargando: string | null = null;
   private fallidas = new Set<string>();
   private leidas = new Map<string, Promise<AudioBuffer | null>>();
+  private muestras = new Map<string, Promise<AudioBuffer | null>>();
 
   init(ctx: Ctx): void {
     this.partida = ctx.get<Partida>('partida');
@@ -333,6 +334,7 @@ export class Sonido implements Subsistema {
     this.quitar.push(
       ev.on('sonido:tocar', ({ nombre }) => this.tocar(nombre as NombreEfecto)),
       ev.on('sonido:alternar', () => this.alternar()),
+      ev.on('sonido:muestra', ({ url }) => this.muestra(url)),
       ev.on('combate:rival', (r) => {
         this.rival = r;
         if (r.soloEvolucion) return;
@@ -537,6 +539,28 @@ export class Sonido implements Subsistema {
       fuente.connect(volumen).connect(this.general);
       fuente.start();
       this.grabada = { url, fuente, volumen };
+    });
+  }
+
+  /** Un efecto grabado candidato, entero y sin tocar (pesan poco: se guardan todos). */
+  private muestra(url: string): void {
+    this.sonados.push(url);
+    const a = this.audio;
+    if (!a || !this.activo) return;
+    let p = this.muestras.get(url);
+    if (!p) {
+      p = fetch(url)
+        .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(`${r.status}`))))
+        .then((datos) => a.decodeAudioData(datos))
+        .catch(() => null);
+      this.muestras.set(url, p);
+    }
+    void p.then((buffer) => {
+      if (!buffer) return;
+      const fuente = a.createBufferSource();
+      fuente.buffer = buffer;
+      fuente.connect(this.general);
+      fuente.start();
     });
   }
 

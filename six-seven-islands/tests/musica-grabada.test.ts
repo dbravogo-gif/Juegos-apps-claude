@@ -3,6 +3,7 @@ import { ISLA_1 } from '../src/data/isla1';
 import { ISLA_2 } from '../src/data/isla2';
 import { ISLA_3 } from '../src/data/isla3';
 import { ZONAS_CON_MUSICA, agrupar, elegirPista, esCombateImportante, gimnasioDe, listaPara, porGimnasio, semillaDe } from '../src/sistemas/sonido/musica-grabada';
+import { EFECTOS_CANDIDATOS, candidatos } from '../src/sistemas/sonido/efectos-grabados';
 
 describe('música grabada', () => {
   it('los líderes, la liga y los jefes tienen la música de los combates importantes', () => {
@@ -66,8 +67,21 @@ describe('música de cada gimnasio', () => {
     expect(agrupar(rutas)).toEqual({ combate: [], importante: [], lugares: ['u2'] });
   });
 
-  it('el gimnasio Eléctrico tiene la pista del autor', () => {
+  it('los cinco gimnasios hechos tienen la pista del autor', () => {
     // Con import.meta.glob de Vite, sin los tipos de Node.
-    expect(Object.keys(import.meta.glob('../src/assets/musica/gimnasios/*.mp3'))).toContain('../src/assets/musica/gimnasios/electrico.mp3');
+    const pistas = Object.keys(import.meta.glob('../src/assets/musica/gimnasios/*.mp3'));
+    for (const tipo of ['roca', 'aire', 'electrico', 'agua', 'lucha']) expect(pistas).toContain(`../src/assets/musica/gimnasios/${tipo}.mp3`);
+  });
+});
+
+describe('efectos grabados candidatos', () => {
+  it('ordena por efecto y por letra, y no admite carpetas desconocidas', () => {
+    const rutas = { '../../assets/efectos/evolucion/a.mp3': 'e', '../../assets/efectos/golpe/b.mp3': 'gb', '../../assets/efectos/golpe/a.mp3': 'ga', '../../assets/efectos/otra/a.mp3': 'x' };
+    expect(candidatos(rutas).map((c) => `${c.efecto} ${c.letra} ${c.url}`)).toEqual(['golpe A ga', 'golpe B gb', 'evolucion A e']);
+  });
+
+  it('cada efecto pedido tiene al menos tres candidatos', () => {
+    const lista = candidatos(import.meta.glob<string>('../src/assets/efectos/*/*.mp3', { eager: true, query: '?url', import: 'default' }));
+    for (const efecto of Object.keys(EFECTOS_CANDIDATOS)) expect(lista.filter((c) => c.efecto === efecto).length).toBeGreaterThanOrEqual(3);
   });
 });
