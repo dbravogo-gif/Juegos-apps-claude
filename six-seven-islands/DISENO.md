@@ -193,9 +193,9 @@ la zona siguiente**. El fallo **le devuelve al refugio con menos dinero**.
     sorteo.
   - Online, cada jugador ve las suyas.
 - **Brillantes** (autor, 2026-12-10: «por código, sin el doble de imágenes ni de Meshys»): 1 de cada
-  400 salvajes (hierba y pesca) sale con otros colores. Mismo modelo y misma imagen con el tono girado
-  (de 60 a 300 grados, igual en toda la línea evolutiva), ✦ junto al nombre y «¡Y brilla!» al
-  aparecer. Se decide por su identificador, sin tiradas (`core/brillo.ts`). `?brillantes` en la
+  400 salvajes (hierba y pesca) sale con otros colores. Mismo modelo y misma imagen con otros colores,
+  iguales en toda la línea evolutiva (estilos A, B y C, abajo, 2026-12-11), ✦ junto al nombre y
+  «¡Y brilla!» al aparecer. Se decide por su identificador, sin tiradas (`core/brillo.ts`). `?brillantes` en la
   dirección las fuerza todas, para probar.
 
 ### Personaje y nombres
@@ -504,8 +504,10 @@ pequeño en el pueblo y la ruta costera se queda fuera (`LA-PALMA.md`).
   - Galvallo, Lucha/Eléctrico. Estatuas de Meshy con su color de roca. Barcos de unas 6 barcas.
   - **Brillantes:** cada línea, a uno de 12 tonos repartidos y lejos del suyo; los negros, grises y
     blancos también se tiñen (`core/brillo.ts`, `herramientas/brillo.py`). Como algunas quedaban peor
-    que antes (la inicial de fuego), el autor elige por línea entre A (la de antes), B (la nueva) y C
-    (la nueva sin tocar lo negro), en `src/data/brillo.ts`.
+    que antes (la inicial de fuego), cada línea lleva al azar A (la de antes), B (la nueva) o C (la
+    nueva sin tocar lo negro), sin los que salen de un solo color o casi iguales a la normal (autor:
+    «elimina las que parezcan monocromas»). La de fuego, siempre A. El autor cambia la que quiera en
+    `src/data/brillo.ts`.
 
 ## Decisiones abiertas
 

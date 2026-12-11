@@ -1,46 +1,46 @@
 // Generado por herramientas/brillo.py: el color de las brillantes de cada línea (core/brillo.ts).
 // `tono`, el dominante de sus miniaturas, y `objetivo`, al que se lleva, en grados de OKLab. Se puede
 // cambiar un objetivo a mano: el script conserva los que ya hay y solo reparte las líneas nuevas.
-// `estilo` (core/brillo.ts): A, el de antes; B, sin poner, el nuevo; C, el nuevo sin tocar lo negro.
-// Los elige el autor por línea (2026-12-11: la inicial de fuego, la de antes).
+// `estilo` (core/brillo.ts): A, el de antes; B, el nuevo; C, el nuevo sin tocar lo negro. Sorteado
+// entre los que no salen monocromos; se puede cambiar a mano (autor, 2026-12-11).
 import type { EstiloBrillo } from '../core/brillo';
 
 export const TONO_BRILLO: Readonly<Record<string, { tono: number; objetivo: number; estilo?: EstiloBrillo }>> = {
-  'c004': { tono: 77, objetivo: 325 }, // saturación 0.052, luz 0.54
-  'c005': { tono: 63, objetivo: 235 }, // saturación 0.061, luz 0.54
-  'c007': { tono: 171, objetivo: 25 }, // saturación 0.047, luz 0.59
-  'c009': { tono: 59, objetivo: 140 }, // saturación 0.074, luz 0.67
-  'c011': { tono: 83, objetivo: 170 }, // saturación 0.042, luz 0.69
-  'c012': { tono: 53, objetivo: 200 }, // saturación 0.043, luz 0.48
-  'c013': { tono: 51, objetivo: 265 }, // saturación 0.078, luz 0.51
-  'c017': { tono: 3, objetivo: 140 }, // saturación 0.083, luz 0.58
-  'c018': { tono: 39, objetivo: 295 }, // saturación 0.083, luz 0.71
-  'c029': { tono: 59, objetivo: 170 }, // saturación 0.055, luz 0.67
-  'c031': { tono: 67, objetivo: 200 }, // saturación 0.051, luz 0.52
-  'c032': { tono: 5, objetivo: 235 }, // saturación 0.055, luz 0.41
-  'c034': { tono: 5, objetivo: 265 }, // saturación 0.068, luz 0.46
-  'c035': { tono: 85, objetivo: 355 }, // saturación 0.043, luz 0.87
-  'c036': { tono: 75, objetivo: 295 }, // saturación 0.086, luz 0.7
-  'c037': { tono: 138, objetivo: 55 }, // saturación 0.046, luz 0.61
-  'c038': { tono: 305, objetivo: 25 }, // saturación 0.041, luz 0.51
-  'c041': { tono: 242, objetivo: 55 }, // saturación 0.052, luz 0.56
-  'c043': { tono: 37, objetivo: 140 }, // saturación 0.079, luz 0.54
-  'c044': { tono: 83, objetivo: 325 }, // saturación 0.08, luz 0.78
-  'c051': { tono: 212, objetivo: 85 }, // saturación 0.055, luz 0.68
-  'c052': { tono: 292, objetivo: 110 }, // saturación 0.065, luz 0.68
-  'c054': { tono: 80, objetivo: 355 }, // saturación 0.07, luz 0.79
-  'c057': { tono: 159, objetivo: 25 }, // saturación 0.069, luz 0.78
-  'c061': { tono: 331, objetivo: 55 }, // saturación 0.048, luz 0.58
-  'c062': { tono: 52, objetivo: 170 }, // saturación 0.084, luz 0.53
-  'c067': { tono: 247, objetivo: 355 }, // saturación 0.042, luz 0.46
-  'c079': { tono: 102, objetivo: 200 }, // saturación 0.06, luz 0.48
-  'c080': { tono: 286, objetivo: 85 }, // saturación 0.083, luz 0.68
-  'c082': { tono: 313, objetivo: 55 }, // saturación 0.067, luz 0.48
-  'cx1': { tono: 188, objetivo: 295 }, // saturación 0.058, luz 0.61
-  'inicial-agua': { tono: 224, objetivo: 325 }, // saturación 0.052, luz 0.53
-  'inicial-electrico': { tono: 229, objetivo: 110 }, // saturación 0.056, luz 0.64
+  'c004': { tono: 77, objetivo: 325, estilo: 'C' }, // saturación 0.052, luz 0.54
+  'c005': { tono: 63, objetivo: 235, estilo: 'C' }, // saturación 0.061, luz 0.54
+  'c007': { tono: 171, objetivo: 25, estilo: 'A' }, // saturación 0.047, luz 0.59
+  'c009': { tono: 59, objetivo: 140, estilo: 'B' }, // saturación 0.074, luz 0.67
+  'c011': { tono: 83, objetivo: 170, estilo: 'C' }, // saturación 0.042, luz 0.69
+  'c012': { tono: 53, objetivo: 200, estilo: 'C' }, // saturación 0.043, luz 0.48
+  'c013': { tono: 51, objetivo: 265, estilo: 'A' }, // saturación 0.078, luz 0.51
+  'c017': { tono: 3, objetivo: 140, estilo: 'A' }, // saturación 0.083, luz 0.58
+  'c018': { tono: 39, objetivo: 295, estilo: 'A' }, // saturación 0.083, luz 0.71
+  'c029': { tono: 59, objetivo: 170, estilo: 'C' }, // saturación 0.055, luz 0.67
+  'c031': { tono: 67, objetivo: 200, estilo: 'A' }, // saturación 0.051, luz 0.52
+  'c032': { tono: 5, objetivo: 235, estilo: 'C' }, // saturación 0.055, luz 0.41
+  'c034': { tono: 5, objetivo: 265, estilo: 'C' }, // saturación 0.068, luz 0.46
+  'c035': { tono: 85, objetivo: 355, estilo: 'A' }, // saturación 0.043, luz 0.87
+  'c036': { tono: 75, objetivo: 295, estilo: 'A' }, // saturación 0.086, luz 0.7
+  'c037': { tono: 138, objetivo: 55, estilo: 'A' }, // saturación 0.046, luz 0.61
+  'c038': { tono: 305, objetivo: 25, estilo: 'B' }, // saturación 0.041, luz 0.51
+  'c041': { tono: 242, objetivo: 55, estilo: 'A' }, // saturación 0.052, luz 0.56
+  'c043': { tono: 37, objetivo: 140, estilo: 'A' }, // saturación 0.079, luz 0.54
+  'c044': { tono: 83, objetivo: 325, estilo: 'A' }, // saturación 0.08, luz 0.78
+  'c051': { tono: 212, objetivo: 85, estilo: 'A' }, // saturación 0.055, luz 0.68
+  'c052': { tono: 292, objetivo: 110, estilo: 'A' }, // saturación 0.065, luz 0.68
+  'c054': { tono: 80, objetivo: 355, estilo: 'B' }, // saturación 0.07, luz 0.79
+  'c057': { tono: 159, objetivo: 25, estilo: 'B' }, // saturación 0.069, luz 0.78
+  'c061': { tono: 331, objetivo: 55, estilo: 'C' }, // saturación 0.048, luz 0.58
+  'c062': { tono: 52, objetivo: 170, estilo: 'A' }, // saturación 0.084, luz 0.53
+  'c067': { tono: 247, objetivo: 355, estilo: 'C' }, // saturación 0.042, luz 0.46
+  'c079': { tono: 102, objetivo: 200, estilo: 'A' }, // saturación 0.06, luz 0.48
+  'c080': { tono: 286, objetivo: 85, estilo: 'A' }, // saturación 0.083, luz 0.68
+  'c082': { tono: 313, objetivo: 55, estilo: 'A' }, // saturación 0.067, luz 0.48
+  'cx1': { tono: 188, objetivo: 295, estilo: 'C' }, // saturación 0.058, luz 0.61
+  'inicial-agua': { tono: 224, objetivo: 325, estilo: 'C' }, // saturación 0.052, luz 0.53
+  'inicial-electrico': { tono: 229, objetivo: 110, estilo: 'C' }, // saturación 0.056, luz 0.64
   'inicial-infernal': { tono: 47, objetivo: 235, estilo: 'A' }, // saturación 0.105, luz 0.46
-  'inicial-planta': { tono: 79, objetivo: 265 }, // saturación 0.056, luz 0.46
-  'inicial-roca': { tono: 326, objetivo: 140 }, // saturación 0.102, luz 0.43
-  'inicial-tierra': { tono: 25, objetivo: 170 }, // saturación 0.075, luz 0.53
+  'inicial-planta': { tono: 79, objetivo: 265, estilo: 'C' }, // saturación 0.056, luz 0.46
+  'inicial-roca': { tono: 326, objetivo: 140, estilo: 'A' }, // saturación 0.102, luz 0.43
+  'inicial-tierra': { tono: 25, objetivo: 170, estilo: 'C' }, // saturación 0.075, luz 0.53
 };

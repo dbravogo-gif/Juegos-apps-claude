@@ -2,7 +2,7 @@
 // tiradas, y con sus colores por línea evolutiva (data/brillo.ts, de herramientas/brillo.py).
 import { describe, expect, it } from 'vitest';
 import { brilloDe } from '../src/arte/brillo';
-import { PROB_BRILLANTE, brilloDeTonos, brilloLinea, colorBrillo, esBrillanteUid, giroAntiguo, linea, marcarBrillo, oklab, rgbDeOklab } from '../src/core/brillo';
+import { PROB_BRILLANTE, TINTE_BRILLO, brilloDeTonos, brilloLinea, colorBrillo, esBrillanteUid, giroAntiguo, linea, marcarBrillo, oklab, rgbDeOklab } from '../src/core/brillo';
 import { TONO_BRILLO } from '../src/data/brillo';
 import { fichaDe } from '../src/core/combate';
 import { crearCriatura } from '../src/core/criatura';
@@ -127,6 +127,21 @@ describe('el color de una brillante (colorBrillo, el mismo que el shader)', () =
     expect(blanco[0]).toBeGreaterThan(0.9);
     expect(croma(blanco)).toBeLessThan(0.06);
   });
+  it('cada línea tiene su estilo elegido, y la inicial de fuego va con el de antes (autor)', () => {
+    for (const [l, d] of Object.entries(TONO_BRILLO)) expect(['A', 'B', 'C'], l).toContain(d.estilo);
+    expect(TONO_BRILLO['inicial-infernal']?.estilo).toBe('A');
+  });
+
+  it('herramientas/brillo.py elige los estilos con los mismos umbrales que el juego', async () => {
+    // El script mide con su copia de color_brillo cuáles salen monocromos: si sus umbrales se
+    // desfasan de los del juego, elegiría con colores que no son los que se ven.
+    const fs = (await import('node:fs' as string)) as { readFileSync(ruta: URL, cod: 'utf8'): string };
+    const py = fs.readFileSync(new URL('../herramientas/brillo.py', import.meta.url), 'utf8');
+    const bloque = /^TINTE = (\{[\s\S]*?\})$/m.exec(py)?.[1] ?? '';
+    const json = bloque.replace(/'/g, '"').replace(/\(/g, '[').replace(/\)/g, ']');
+    expect(JSON.parse(json)).toEqual(TINTE_BRILLO);
+  });
+
   it('el combate sabe que brilla; si no brilla, la ficha no cambia', () => {
     const c = crearCriatura(DATOS, 'c041-1', 5, crearRng(3));
     expect('brillante' in fichaDe(c, DATOS)).toBe(false);
