@@ -9,7 +9,8 @@
 import { type Group } from 'three/webgpu';
 import { figuraCriatura } from '../../arte/criaturas3d';
 import { altoCompanera } from '../../arte/escala-criaturas';
-import { DATOS_COMBATE_PRUEBA, ESPECIE_INICIAL, MODELO_DE } from '../../data/combate-prueba';
+import { alturaDe } from '../../arte/alturas';
+import { ESPECIE_INICIAL, MODELO_DE } from '../../data/combate-prueba';
 import { ladoPisable, sitioCompanera } from '../../core/companera';
 import { lineaActual, type Gesto } from '../../core/guion';
 import type { Ctx, Subsistema } from '../../motor/motor';
@@ -98,7 +99,7 @@ export class Companera implements Subsistema {
     if (!modelo) return;
     // A su altura respecto al jugador, comprimida como en combate y con un mínimo (ARTE.md, «Escala
     // de las criaturas»).
-    const altura = DATOS_COMBATE_PRUEBA.especies[especie]?.altura;
+    const altura = alturaDe(especie);
     void figuraCriatura(modelo, 'color', altoCompanera(altura)).then((f) => {
       if (this.pedida !== especie) return;
       this.figura?.removeFromParent();

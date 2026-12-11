@@ -50,6 +50,7 @@ import { figuraCriatura } from '../../arte/criaturas3d';
 import { crearEscenarioEvolucion, type EscenarioEvolucion } from './escenario-evolucion';
 import { cargarModelo, rutaModelo } from '../../arte/modelos';
 import { ESCALA_MAXIMA, ESCALA_MAXIMA_TUYA, escalaPorAltura } from '../../arte/escala-criaturas';
+import { alturaDe } from '../../arte/alturas';
 import { CUBOS, RADIO_CUBO, figuraCubo, girarCubo } from '../../arte/cubos';
 import { SALA_INICIAL } from '../../data/interiores-isla1';
 import { attribute, dot, float, mix, normalView, positionViewDirection, pow, smoothstep, uv, vec3 } from 'three/tsl';
@@ -540,13 +541,13 @@ export class Combate implements Subsistema {
     this.altos.clear();
     await Promise.all(
       todas.map(async ([lado, c]) => {
-        const alto = TAMANO[lado] * escalaPorAltura(DATOS.especies[c.especie]?.altura, TOPE[lado]);
+        const alto = TAMANO[lado] * escalaPorAltura(alturaDe(c.especie), TOPE[lado]);
         this.altos.set(c.uid, alto);
         this.figuras.set(c.uid, await figuraCriatura(MODELO_DE[c.especie] ?? MODELO_DE['inicial-roca'], 'color', alto, tono(c)));
         // La otra forma de las tuyas que se transforman, para que el cambio no espere a cargar nada.
         const alterna = DATOS.especies[c.especie]?.formaAlterna;
         if (lado === 0 && alterna && MODELO_DE[alterna]) {
-          const altoAlterna = TAMANO[0] * escalaPorAltura(DATOS.especies[alterna]?.altura, ESCALA_MAXIMA_TUYA);
+          const altoAlterna = TAMANO[0] * escalaPorAltura(alturaDe(alterna), ESCALA_MAXIMA_TUYA);
           this.altosAlternos.set(c.uid, altoAlterna);
           this.figurasAlternas.set(c.uid, await figuraCriatura(MODELO_DE[alterna], 'color', altoAlterna, tono(c)));
         }
@@ -564,7 +565,7 @@ export class Combate implements Subsistema {
           // Si puede evolucionar en este combate, su fondo de evolución, ya pedido (el de la escena
           // elegida, en «Probar evolución»).
           if (c.nivel + 1 >= ev.nivel) void this.cargarFondo(`evolucion-${this.tipoEvolucion ?? DATOS.especies[ev.a]?.tipos[0] ?? 'comun'}`);
-          const alto = TAMANO[0] * escalaPorAltura(DATOS.especies[ev.a]?.altura, ESCALA_MAXIMA_TUYA);
+          const alto = TAMANO[0] * escalaPorAltura(alturaDe(ev.a), ESCALA_MAXIMA_TUYA);
           this.figurasEvolucion.set(`${c.uid}>${ev.a}`, { figura: await figuraCriatura(modelo, 'color', alto, tono(c)), alto });
         }),
       ),
@@ -609,10 +610,10 @@ export class Combate implements Subsistema {
     await Promise.all(
       evoluciones.map(async ({ uid, a }) => {
         const c = equipo.find((x) => x.uid === uid)!;
-        const alto = TAMANO[0] * escalaPorAltura(DATOS.especies[c.especie]?.altura, ESCALA_MAXIMA_TUYA);
+        const alto = TAMANO[0] * escalaPorAltura(alturaDe(c.especie), ESCALA_MAXIMA_TUYA);
         this.altos.set(uid, alto);
         this.figuras.set(uid, await figuraCriatura(MODELO_DE[c.especie] ?? MODELO_DE['inicial-roca'], 'color', alto, tono(c)));
-        const altoNueva = TAMANO[0] * escalaPorAltura(DATOS.especies[a]?.altura, ESCALA_MAXIMA_TUYA);
+        const altoNueva = TAMANO[0] * escalaPorAltura(alturaDe(a), ESCALA_MAXIMA_TUYA);
         // Fuera de combate la escena empieza ya: su fondo de evolución, cargado antes.
         await this.cargarFondo(`evolucion-${DATOS.especies[a]?.tipos[0] ?? 'comun'}`);
         this.figurasEvolucion.set(`${uid}>${a}`, { figura: await figuraCriatura(MODELO_DE[a] ?? MODELO_DE['inicial-roca'], 'color', altoNueva, tono(c)), alto: altoNueva });

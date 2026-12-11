@@ -93,6 +93,16 @@ portátiles.
 
 En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a otra isla»).
 
+**Nuevo (2026-12-11, última hora):**
+
+1. **Medidor de alturas** (modo desarrollador: Z → Desarrollador → Alturas). Cada línea sale a tamaño
+   real junto a tu silueta (1,70 m), y cada raya es un metro. ← → otra criatura; ↑ ↓ más alta o más baja
+   (de 0,1 m en 0,1 m, y desde 2 m, de medio en medio); A la prueba en un combate; Esc sale. Se guarda en
+   tu navegador y se ve al momento en tu partida. Al acabar: Z → Desarrollador → **Copiar cambios de
+   alturas** → Intro, y me pegas el texto en el chat; así valen para todos.
+2. **Experiencia +35 %** (los entrenadores siguen igual). Juega el principio: ¿subes ya a buen ritmo?
+   ¿Se hace demasiado fácil después?
+
 **Nuevo (2026-12-11, noche): La Gomera, fase 2.** Viajar a otra isla → La Gomera; tras la escena del
 silbo en el Alto de Garajonay, la niebla se abre hacia el sur.
 

@@ -6,10 +6,14 @@
 // del jugador a su tamaño de verdad) y A hace una pose. Allí carga su modelo detallado (textura a
 // 2K) si lo tiene. Lo manda el menú con los eventos «estudio:*»; las flechas mantenidas las lee
 // este subsistema, que va después de la cámara y la recoloca en cada fotograma mientras está abierto.
+//
+// Modo «alturas» (medidor del modo desarrollador, autor 2026-12-11): toda la línea en fila, cada forma a
+// su altura de verdad junto a la silueta del jugador (1,70 m), sobre un suelo con una raya por metro.
 
 import {
   AnimationMixer,
   Box3,
+  BoxGeometry,
   CanvasTexture,
   CylinderGeometry,
   Group,
@@ -30,6 +34,7 @@ import { MaterialDiorama } from '../../arte/material';
 import { cargarModelo, rutaModelo } from '../../arte/modelos';
 import { brilloDe } from '../../arte/brillo';
 import { figuraCriatura } from '../../arte/criaturas3d';
+import { alturaDe, lineaDe } from '../../arte/alturas';
 import { PERSONAS, PERSONA_JUGADOR, type DefPersona, type NombrePersona } from '../../arte/personas';
 import { DATOS_COMBATE_PRUEBA as DATOS, MODELO_DE } from '../../data/combate-prueba';
 import { MODELO_DETALLE } from '../../data/modelos-detalle';
@@ -57,8 +62,10 @@ const ELEVACION = 0.2;
 /** En la ficha, la criatura se corre a la derecha (la ficha ocupa la izquierda): parte del ancho. */
 const DESPLAZAMIENTO_FICHA = 0.13;
 const DURACION_POSE = 0.9;
+/** En el medidor: hueco entre las figuras de la fila, en unidades del juego. */
+const HUECO_FILA = 0.3;
 
-export type ModoEstudio = 'cerrado' | 'ficha' | 'grande';
+export type ModoEstudio = 'cerrado' | 'ficha' | 'grande' | 'alturas';
 
 export class Estudio implements Subsistema {
   static readonly id = 'estudio';
@@ -93,6 +100,18 @@ export class Estudio implements Subsistema {
   private quieto = 0;
   private zoom = 0;
   private pose = -1;
+  /** El medidor: la fila de formas, la elegida, la línea que hay cargada y el suelo con sus rayas. */
+  private readonly fila = new Group();
+  private formas: { especie: string; raiz: Group }[] = [];
+  private elegidaFila = '';
+  private lineaFila = '';
+  private pedidoFila = 0;
+  private suelo!: Mesh;
+  private readonly rayas = new Group();
+  private geoRaya = new BoxGeometry(1, 0.012, 0.01);
+  private materialRaya = new MeshBasicNodeMaterial({ color: '#2b2533', transparent: true, opacity: 0.35, depthWrite: false });
+  private anchoFila = 0;
+  private altoFila = 0;
   private readonly quitar: (() => void)[] = [];
 
   init(ctx: Ctx): void {
@@ -110,10 +129,16 @@ export class Estudio implements Subsistema {
     this.destello = new Mesh(new TorusGeometry(1, 0.04, 8, 64).rotateX(Math.PI / 2), this.materialDestello);
     this.destello.position.y = PEDESTAL + 0.02;
     this.destello.visible = false;
-    this.grupo.add(this.pedestal, this.aro, this.destello, this.soporte);
+    this.suelo = new Mesh(new BoxGeometry(1, 0.04, 1.6), this.materialPedestal);
+    this.suelo.position.y = -0.02;
+    this.suelo.receiveShadow = true;
+    this.fila.add(this.suelo, this.rayas);
+    this.fila.visible = false;
+    this.grupo.add(this.pedestal, this.aro, this.destello, this.soporte, this.fila);
     ctx.escena.add(this.grupo);
     this.quitar.push(
       ctx.eventos.on('estudio:mostrar', (e) => this.mostrar(e.especie, e.modo, e.brillante ?? false)),
+      ctx.eventos.on('estudio:alturas', (e) => this.mostrarAlturas(e.especie)),
       ctx.eventos.on('estudio:cerrar', () => this.cerrar()),
       ctx.eventos.on('estudio:pose', () => {
         if (this.modo !== 'cerrado') this.pose = 0;
@@ -131,6 +156,7 @@ export class Estudio implements Subsistema {
     }
     if (modo === 'ficha') this.zoom = 0;
     this.quieto = 0;
+    this.verPiezas(false);
     const tipo = DATOS.especies[especie]?.tipos[0] ?? TIPOS[0]!.id;
     this.ctx.escena.background = this.fondo(tipo);
     this.ctx.escena.fog = null;
@@ -142,6 +168,93 @@ export class Estudio implements Subsistema {
     const modelo = (modo === 'grande' && MODELO_DETALLE[especie]) || MODELO_DE[especie] || MODELO_DE['inicial-roca']!;
     if (especie !== this.especie || modelo !== this.modelo || brillante !== this.brillante) void this.cargar(especie, modelo, brillante);
     void this.prepararSilueta();
+  }
+
+  /** Las piezas de la vitrina (pedestal y criatura) o las del medidor (fila, suelo y rayas). */
+  private verPiezas(medidor: boolean): void {
+    this.pedestal.visible = !medidor;
+    this.soporte.visible = !medidor;
+    this.fila.visible = medidor;
+    this.aro.position.set(0, medidor ? 0.01 : PEDESTAL, 0);
+    if (!medidor) {
+      const radio = (this.destello.userData.radio as number | undefined) ?? 1;
+      this.aro.scale.set(radio * 0.97, 1, radio * 0.97);
+    }
+  }
+
+  /** El medidor: la línea de esta forma en fila, a tamaño real; la elegida, con el aro de su tipo. */
+  private mostrarAlturas(especie: string): void {
+    if (this.modo === 'cerrado') this.guardado = { fondo: this.ctx.escena.background as Color | Texture | null, niebla: this.ctx.escena.fog as Fog | null };
+    this.modo = 'alturas';
+    this.grupo.visible = true;
+    this.verPiezas(true);
+    const tipo = DATOS.especies[especie]?.tipos[0] ?? TIPOS[0]!.id;
+    this.ctx.escena.background = this.fondo(tipo);
+    this.ctx.escena.fog = null;
+    this.materialAro.color.setHex(TIPOS.find((t) => t.id === tipo)?.color ?? 0xffffff);
+    this.elegidaFila = especie;
+    const linea = lineaDe(especie);
+    if (linea.join() !== this.lineaFila) {
+      this.lineaFila = linea.join();
+      void this.cargarFila(linea);
+    } else this.colocarFila();
+    void this.prepararSilueta();
+  }
+
+  private async cargarFila(linea: string[]): Promise<void> {
+    const pedido = ++this.pedidoFila;
+    // A tamaño 1 (su medida mayor, como en combate); colocarFila las escala a su altura.
+    const figuras = await Promise.all(linea.map((id) => figuraCriatura(MODELO_DE[id] ?? MODELO_DE['inicial-roca']!, 'color', 1)));
+    if (pedido !== this.pedidoFila || this.modo !== 'alturas') return;
+    for (const f of this.formas) this.fila.remove(f.raiz);
+    this.formas = linea.map((especie, i) => {
+      const raiz = new Group();
+      raiz.add(figuras[i]!);
+      this.fila.add(raiz);
+      return { especie, raiz };
+    });
+    this.colocarFila();
+  }
+
+  /** Cada forma a su altura y en fila, de izquierda a derecha, con la silueta del jugador delante. */
+  private colocarFila(): void {
+    const piezas: { obj: Group; ancho: number; alto: number; fondo: number; especie?: string }[] = [];
+    if (this.silueta) {
+      this.silueta.scale.setScalar(1.25 / (this.silueta.userData.altoModelo as number));
+      this.silueta.rotation.y = 0;
+      piezas.push({ obj: this.silueta, ancho: 0.55, alto: 1.25, fondo: 0.4 });
+    }
+    for (const f of this.formas) {
+      f.raiz.scale.setScalar(Math.max(0.05, (alturaDe(f.especie) ?? 0.5) * METRO));
+      f.raiz.position.set(0, 0, 0);
+      f.raiz.updateMatrixWorld(true);
+      const tam = new Box3().setFromObject(f.raiz).getSize(new Vector3());
+      piezas.push({ obj: f.raiz, ancho: tam.x, alto: tam.y, fondo: tam.z, especie: f.especie });
+    }
+    const total = piezas.reduce((s, p) => s + p.ancho, 0) + HUECO_FILA * Math.max(0, piezas.length - 1);
+    let x = -total / 2;
+    for (const p of piezas) {
+      p.obj.position.set(x + p.ancho / 2, 0, 0);
+      x += p.ancho + HUECO_FILA;
+      if (p.especie && p.especie === this.elegidaFila) {
+        // Sin meterse bajo la de al lado.
+        const radio = Math.max(0.2, Math.min(Math.max(p.ancho, p.fondo) * 0.55, p.ancho / 2 + HUECO_FILA * 0.4));
+        this.aro.position.set(p.obj.position.x, 0.01, 0);
+        this.aro.scale.set(radio, 1, radio);
+      }
+    }
+    this.anchoFila = total;
+    this.altoFila = Math.max(1.25, ...piezas.map((p) => p.alto));
+    const fondo = Math.max(1.6, ...piezas.map((p) => p.fondo + 0.6));
+    this.suelo.scale.set(total + 1.2, 1, fondo / 1.6);
+    // Una raya por metro, detrás de la fila.
+    this.rayas.clear();
+    for (let m = 1; m * METRO <= this.altoFila + 0.01; m++) {
+      const raya = new Mesh(this.geoRaya, this.materialRaya);
+      raya.scale.x = total + 1.2;
+      raya.position.set(0, m * METRO, -fondo / 2);
+      this.rayas.add(raya);
+    }
   }
 
   private async cargar(especie: string, modelo: string, brillante: boolean): Promise<void> {
@@ -208,6 +321,7 @@ export class Estudio implements Subsistema {
   private colocarSilueta(): void {
     const s = this.silueta;
     if (!s) return;
+    if (this.modo === 'alturas') return this.colocarFila();
     const altura = DATOS.especies[this.especie]?.altura ?? 0.5;
     this.altoSilueta = ALTO * (1.25 / Math.max(0.05, altura * METRO));
     s.scale.setScalar(this.altoSilueta / (s.userData.altoModelo as number));
@@ -266,6 +380,12 @@ export class Estudio implements Subsistema {
       if (d === 'n') this.zoom = Math.max(ZOOM_MIN, this.zoom - 1.1 * dt);
       if (d === 's') this.zoom = Math.min(ZOOM_MAX, this.zoom + 1.1 * dt);
     }
+    if (this.modo === 'alturas') {
+      if (this.silueta) this.silueta.visible = true;
+      this.colocarCamaraFila(ctx);
+      this.render.enfocar(ESTUDIO.x, 0.6, ESTUDIO.z);
+      return;
+    }
     // Sin tocar nada, gira sola, despacio.
     this.quieto += dt;
     if (this.quieto > 1.5) this.giro += 0.45 * dt;
@@ -300,6 +420,19 @@ export class Estudio implements Subsistema {
     this.destello.scale.setScalar(radio * (1 + k * 1.4));
     this.materialDestello.opacity = 1 - k;
     if (t >= DURACION_POSE) this.pose = -1;
+  }
+
+  /** En el medidor, la fila entera de frente, con algo de aire arriba para los nombres. */
+  private colocarCamaraFila(ctx: Ctx): void {
+    const camara = ctx.camara as PerspectiveCamera;
+    camara.clearViewOffset();
+    const aspecto = window.innerWidth / Math.max(1, window.innerHeight);
+    const alto = Math.max(this.altoFila * 1.45, ((this.anchoFila + 0.8) / aspecto) * 1.1);
+    const miraY = this.altoFila * 0.62;
+    const distancia = alto / 2 / Math.tan(((camara.fov / 2) * Math.PI) / 180);
+    const e = 0.12;
+    camara.position.set(ESTUDIO.x, ESTUDIO.y + miraY + Math.sin(e) * distancia, ESTUDIO.z + Math.cos(e) * distancia);
+    camara.lookAt(ESTUDIO.x, ESTUDIO.y + miraY, ESTUDIO.z);
   }
 
   private colocarCamara(ctx: Ctx): void {
@@ -344,6 +477,9 @@ export class Estudio implements Subsistema {
     this.pedestal.geometry.dispose();
     this.aro.geometry.dispose();
     this.destello.geometry.dispose();
+    this.suelo.geometry.dispose();
+    this.materialRaya.dispose();
+    this.geoRaya.dispose();
     this.materialAro.dispose();
     this.materialDestello.dispose();
     this.materialPedestal.dispose();

@@ -8,7 +8,8 @@ Actualizado: 2026-12-11. Solo el presente; el historial está en git. Máximo 40
 gimnasio vacía hasta que el autor elija tipo y mecánica con los demás). Falta la fase 3, Valle Gran
 Rey y Los Órganos. Tenerife y Gran Canaria, enteras. Revisión en `REVISION.md` y `npm run equilibrio`; decisiones del autor en `RESUMEN-ISLAS.md`. 128 criaturas de Meshy (62 nuevas el 2026-12-11, ya en la hierba de Gran Canaria y Tenerife; faltan sitio las leyendas), 12 fondos
 de combate y 17 de evolución, los 151 ataques (`PLAN-ATAQUES.md`), seis iniciales, gente, animales,
-barco, guagua y música por gimnasio (`src/arte/`). Unos 40 % de entrenadores obligatorios por isla.
+barco, guagua y música por gimnasio (`src/arte/`). Unos 40 % de entrenadores obligatorios por isla. Experiencia ×1,35 (autor, 2026-12-11) y medidor de
+alturas en el modo desarrollador.
 En combate y menús (2026-12-10): velocidad ×1,5 y ×2, barra de experiencia animada, subidas y bajadas
 en chips y con la tecla S, controles configurables y desobediencia al 20 %. Brillantes con 12 tonos
 repartidos y estilo A, B (a dos tonos) o C al azar, sin los monocromos (2026-12-11, `herramientas/brillo.py`).
