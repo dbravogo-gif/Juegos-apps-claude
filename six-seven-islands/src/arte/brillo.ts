@@ -1,14 +1,15 @@
 // Las brillantes en pantalla (core/brillo.ts): su brillo por especie y su miniatura del Equipo con el
 // mismo color que su modelo 3D, que lo pinta el shader de arte/criaturas3d.ts.
 
-import { brilloDeTonos, colorBrillo, linea, type Brillo } from '../core/brillo';
+import { brilloDeTonos, brilloLinea, colorBrillo, linea, type Brillo } from '../core/brillo';
 import { TONO_BRILLO } from '../data/brillo';
 import { rutaMiniatura } from './miniaturas';
 
 /** El brillo de una especie: el de su línea (data/brillo.ts). Sin entrada, un tono cualquiera de la paleta. */
 export function brilloDe(especie: string): Brillo {
-  const t = TONO_BRILLO[linea(especie)];
-  return t ? brilloDeTonos(t.tono, t.objetivo) : brilloDeTonos(60, 265);
+  const l = linea(especie);
+  const t = TONO_BRILLO[l];
+  return t ? brilloLinea(l, t) : brilloDeTonos(60, 265);
 }
 
 /** sRGB (0-255) a lineal, en tabla: la miniatura son 96 × 96 píxeles. */

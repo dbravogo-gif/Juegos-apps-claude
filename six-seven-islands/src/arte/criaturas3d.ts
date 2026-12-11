@@ -3,7 +3,7 @@
 // estatua en piedra, esta sí con la luz del juego. Los modelos se descargan una vez y se clonan.
 
 import { Box3, Group, Mesh, MeshBasicNodeMaterial, Vector3, type Material, type Node, type Object3D, type Texture } from 'three/webgpu';
-import { cbrt, clamp, dot, float, length, pow, smoothstep, texture, vec2, vec3 } from 'three/tsl';
+import { cbrt, clamp, dot, float, hue, length, pow, smoothstep, texture, vec2, vec3 } from 'three/tsl';
 import { TINTE_BRILLO, type Brillo } from '../core/brillo';
 import { MaterialDiorama } from './material';
 import { COLORES } from './paleta';
@@ -87,7 +87,12 @@ type NodoColor = Node<'vec3'>;
  * umbrales (TINTE_BRILLO), para que el modelo 3D y la miniatura del Equipo salgan iguales.
  */
 function nodoBrillo(rgb: NodoColor, br: Brillo): NodoColor {
+  // El estilo de antes: el mismo giro alrededor del eje gris.
+  if (br.estilo === 'A') return clamp(hue(rgb, float(br.giro)), 0, 1);
   const T = TINTE_BRILLO;
+  const c = br.estilo === 'C';
+  const negro = c ? T.negroC : T.negro;
+  const tinte = c ? T.tinteC : T.tinte;
   const lms = vec3(
     cbrt(dot(rgb, vec3(0.4122214708, 0.5363325363, 0.0514459929))),
     cbrt(dot(rgb, vec3(0.2119034982, 0.6806995451, 0.1073969566))),
@@ -96,15 +101,16 @@ function nodoBrillo(rgb: NodoColor, br: Brillo): NodoColor {
   const L = dot(lms, vec3(0.2104542553, 0.793617785, -0.0040720468));
   const A = dot(lms, vec3(1.9779984951, -2.428592205, 0.4505937099));
   const B = dot(lms, vec3(0.0259040371, 0.7827717662, -0.808675766));
-  const t = float(1)
-    .sub(smoothstep(T.gris[0], T.gris[1], length(vec2(A, B))))
-    .mul(smoothstep(T.negro[0], T.negro[1], L))
-    .mul(float(1).sub(smoothstep(T.blanco[0], T.blanco[1], L).mul(0.5)));
+  const neutro = float(1).sub(smoothstep(T.gris[0], T.gris[1], length(vec2(A, B))));
+  const oscuro = smoothstep(negro[0], negro[1], L);
+  const t = neutro.mul(oscuro).mul(float(1).sub(smoothstep(T.blanco[0], T.blanco[1], L).mul(0.5)));
+  // En C, lo oscuro y casi sin color no gira.
+  const gira = c ? float(1).sub(neutro.mul(float(1).sub(oscuro))) : float(1);
   const cos = Math.cos(br.giro);
   const sen = Math.sin(br.giro);
-  const a = A.mul(cos).sub(B.mul(sen)).add(t.mul(Math.cos(br.tono) * T.tinte));
-  const b = A.mul(sen).add(B.mul(cos)).add(t.mul(Math.sin(br.tono) * T.tinte));
-  const luz = L.add(t.mul(T.aclara).mul(float(1).sub(smoothstep(T.oscuro[0], T.oscuro[1], L))));
+  const a = A.add(A.mul(cos).sub(B.mul(sen)).sub(A).mul(gira)).add(t.mul(Math.cos(br.tono) * tinte));
+  const b = B.add(A.mul(sen).add(B.mul(cos)).sub(B).mul(gira)).add(t.mul(Math.sin(br.tono) * tinte));
+  const luz = c ? L : L.add(t.mul(T.aclara).mul(float(1).sub(smoothstep(T.oscuro[0], T.oscuro[1], L))));
   const cubo = (x: Node<'float'>) => x.mul(x).mul(x);
   const l = cubo(luz.add(a.mul(0.3963377774)).add(b.mul(0.2158037573)));
   const m = cubo(luz.sub(a.mul(0.1055613458)).sub(b.mul(0.0638541728)));
@@ -126,7 +132,7 @@ function nodoBrillo(rgb: NodoColor, br: Brillo): NodoColor {
  * personas. `brillo`: el color de las brillantes (core/brillo.ts); sin él, sus colores de siempre.
  */
 export function materialColor(mapa: Texture | null, luz = 1, brillo: Brillo | null = null): Material {
-  const clave = `color:${mapa?.uuid ?? ''}:${luz}:${brillo ? `${brillo.giro}:${brillo.tono}` : ''}`;
+  const clave = `color:${mapa?.uuid ?? ''}:${luz}:${brillo ? `${brillo.estilo}:${brillo.giro}:${brillo.tono}` : ''}`;
   let m = materiales.get(clave);
   if (!m) {
     const b = new MeshBasicNodeMaterial({ map: mapa ?? undefined });

@@ -503,7 +503,9 @@ pequeño en el pueblo y la ruta costera se queda fuera (`LA-PALMA.md`).
     papeleras y baúles, nunca uno clave; los textos de los muebles son adorno.
   - Galvallo, Lucha/Eléctrico. Estatuas de Meshy con su color de roca. Barcos de unas 6 barcas.
   - **Brillantes:** cada línea, a uno de 12 tonos repartidos y lejos del suyo; los negros, grises y
-    blancos también se tiñen (`core/brillo.ts`, `herramientas/brillo.py`).
+    blancos también se tiñen (`core/brillo.ts`, `herramientas/brillo.py`). Como algunas quedaban peor
+    que antes (la inicial de fuego), el autor elige por línea entre A (la de antes), B (la nueva) y C
+    (la nueva sin tocar lo negro), en `src/data/brillo.ts`.
 
 ## Decisiones abiertas
 
