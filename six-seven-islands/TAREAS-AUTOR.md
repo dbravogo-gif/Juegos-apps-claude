@@ -117,7 +117,8 @@ En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a ot
    [esta hoja](conceptos/brillantes/estilos-abc.png) sale cada línea normal y en los tres estilos; el
    recuadro verde ✓ es el que lleva y los ✗ apagados, los descartados:
    - **A**, la de antes (la inicial de fuego va siempre con esta);
-   - **B**, colores repartidos para que no se repitan, y lo negro también cambia;
+   - **B**, colores repartidos para que no se repitan, y lo negro también cambia, a un segundo
+     color (nuevo: así ya no sale de un solo color y la llevan muchas más);
    - **C**, como B pero el negro se queda.
 
    Si quieres cambiar alguna, dime su número y su letra, por ejemplo «4A, 30C». Se ven en el juego
@@ -259,15 +260,15 @@ nombre lo pones tú. La misma lista, con alturas y referencias, en `PLAN-CRIATUR
 | Pok93 | «Bomba volcánica» | Roca/Infernal | Bandama, rara | Roca redonda y agrietada, con lava dentro, que salió volando del cráter |
 | Pok94 | «Tabona» | Oscuridad/Roca | Guayadeque | Duendecillo de obsidiana negra que vive en las casas cueva |
 | Pok95–96 | «Cantero» (2) | Tierra → Tierra/Acero | Guayadeque | Cola de maza de piedra que pica la toba; gran cantero con brazos de pico de hierro |
-| Pok97 | Tibicán | Oscuridad | Guayadeque, rara | Tu lámina (el tibicena) |
+| Pok97 | Tibicán | Oscuridad | Guayadeque, rara | [Tu lámina 1](conceptos/criaturas/lamina-1.jpg), abajo en el centro (el tibicena) |
 | Pok98–100 | «Burro» (3) | Lucha | Las cumbres | Tumbado todo el día; no para quieto y cocea; enorme burro luchador |
-| Pok101–103 | Caprún → Roquén → Terracorn | Tierra | Roque Nublo | Tu lámina |
-| Pok104–106 | Briso → Alisor → Alisior | Eléctrico | Roque Nublo | Tu lámina |
+| Pok101–103 | Caprún → Roquén → Terracorn | Tierra | Roque Nublo | [Tu lámina 1](conceptos/criaturas/lamina-1.jpg), arriba a la izquierda |
+| Pok104–106 | Briso → Alisor → Alisior | Eléctrico | Roque Nublo | [Tu lámina 2](conceptos/criaturas/lamina-2.jpg), arriba a la izquierda |
 | Pok109 | «Bailador de isa» | Lucha | Tejeda y Artenara | Da vueltas, se marea y marea al rival |
 | Pok110 | «Saltador de garrote» | Lucha | Tejeda y Artenara | Salta riscos con un palo largo, como en el salto del pastor |
 | Pok111–112 | «Piña luchadora» (2) | Lucha → Lucha/Planta | Tamadaba | Piña de pino canario que rueda; luchador de piña que reparte patadas |
 | Pok113–114 | «Lisa de la charca» (2) | Agua | Maspalomas | Lisa gris y fea del oasis; gran pez precioso con velos de colores |
-| Pok44 | Magecora | Infernal/Mental | Dentro del Teide (leyenda) | Tu lámina |
+| Pok44 | Magecora | Infernal/Mental | Dentro del Teide (leyenda) | [Tu lámina 1](conceptos/criaturas/lamina-1.jpg), abajo a la derecha |
 | Pok47 | «Leyenda del agua» | Agua/Oscuridad | Cueva del Viento (leyenda) | Gran criatura blanca y ciega de los tubos de lava |
 | Pok115–117 | «Mariposa de laurisilva» (3) | Bicho → Bicho/Aire | Anaga | Oruga; capullo colgado; gran mariposa blanca y verde |
 | Pok118–119 | «Gato del monte» (2) | Oscuridad | Anaga | Gatito negro asilvestrado; gran gato de ojos amarillos |

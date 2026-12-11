@@ -11,7 +11,7 @@ de combate y 17 de evolución, los 151 ataques (`PLAN-ATAQUES.md`), seis inicial
 barco, guagua y música por gimnasio (`src/arte/`). Unos 40 % de entrenadores obligatorios por isla.
 En combate y menús (2026-12-10): velocidad ×1,5 y ×2, barra de experiencia animada, subidas y bajadas
 en chips y con la tecla S, controles configurables y desobediencia al 20 %. Brillantes con 12 tonos
-repartidos y estilo A, B o C al azar sin los monocromos (2026-12-11, `herramientas/brillo.py`).
+repartidos y estilo A, B (a dos tonos) o C al azar, sin los monocromos (2026-12-11, `herramientas/brillo.py`).
 
 ## Siguiente
 
@@ -20,8 +20,8 @@ repartidos y estilo A, B o C al azar sin los monocromos (2026-12-11, `herramient
    gimnasios y la pelea opcional del aeropuerto del sur de Tenerife.
 2. Criaturas: `CRIATURAS.md` y `PLAN-CRIATURAS.md`, al juego con `herramientas/criaturas/juego.py`
    (los datos son generados: una prueba lo exige). Personajes del autor en `conceptos/personajes/`.
-3. Lo que el autor suba (`TAREAS-AUTOR.md`): sonidos de Kenney y música de los gimnasios. Prueba de
-   animación con Kurokin, el único modelo con esqueleto con nombres (`conceptos/criaturas/esqueletos/`).
+3. Lo que el autor suba (`TAREAS-AUTOR.md`): sonidos de Kenney y música de los gimnasios. Los
+   esqueletos de Meshy, descartados para animar criaturas (`DISENO.md`, 2026-12-11).
 4. Al final: «Reglas de la partida» (reto, semilla, tope de nivel; autor, 2026-12-10).
 
 ## Pendiente del autor
