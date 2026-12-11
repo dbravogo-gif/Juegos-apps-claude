@@ -25,7 +25,7 @@ fase 1 ya tiene 1.430 en 3 zonas, con 9 entrenadores. Objetivo: **unas 3.200 cas
 unos 14 entrenadores**, con el 40 % obligatorios. Por eso Agando va dentro de la zona de Chipude, y
 Los Órganos es una salida corta en barca desde Valle Gran Rey, no una zona entera.
 
-## El recorrido (propuesta)
+## El recorrido (aprobado por el autor, 2026-12-11)
 
 El barco de Los Cristianos llega a **San Sebastián**, al este, como el de verdad.
 
@@ -101,7 +101,7 @@ como se hizo en Tenerife.
 
 ## Estado
 
-Propuesta del 2026-12-09, pendiente de que el autor la apruebe (`TAREAS-AUTOR.md`).
+Propuesta del 2026-12-09; el recorrido, aprobado por el autor el 2026-12-11.
 
 **Fase 1, hecha (2026-12-09):** `herramientas/isla5.py` → `src/data/isla5.ts`, con sus datos
 (`*-isla5.ts`) y `tests/isla5.test.ts`.

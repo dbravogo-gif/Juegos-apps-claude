@@ -2,7 +2,7 @@ INSTRUCCIONES PARA GEMINI
 
 Vamos a generar las criaturas de mi juego de una en una, con el estilo de imagen de la sección
 «CÓMO TIENEN QUE SER LAS IMÁGENES», más abajo. Abajo tienes la lista completa, numerada. Es mi plan: 203 criaturas,
-de las que 81 ya están hechas.
+de las que 142 ya están hechas.
 
 CÓMO VAMOS
 - Al empezar, y cada vez que te diga «siguiente», dime cuál toca, con este formato:
@@ -78,11 +78,15 @@ Pok5. Sporecko, 2.ª forma de 3 · YA HECHA
 
 Pok6. Transcecko, 3.ª forma de 3 · YA HECHA
 
-Pok7. Nokoribi, 1.ª forma de 3 · YA HECHA
+Pok7. Auris, 1.ª forma de 3 · YA HECHA
 
-Pok8. Hinozö, 2.ª forma de 3 · YA HECHA
+Pok8. Orejuz, 2.ª forma de 3 · YA HECHA
 
-Pok9. Dumbotron, 3.ª forma de 3 · YA HECHA
+Pok9. Mimiflam, 3.ª forma de 3
+   Tipo: Infernal/Acero (la línea: Infernal → Infernal → Infernal/Acero)
+   Fuerza: inicial, con estadísticas propias (empieza floja y la final es fuerte).
+   Zona: Inicial (museo de Lanzarote)
+   Idea: El mono de fuego que acaba en arquero con armadura: Infernal/Acero solo la 3.ª; estadísticas como Fennekin, Braixen y Delphox (autor, 2026-12-11; antes, un elefante). Auris → Orejuz → Mimiflam (autor, 2026-12-11). Pídeme la imagen de la 1.ª forma para seguir su diseño.
 
 Pok10. Armalito, 1.ª forma de 3 · YA HECHA
 
@@ -208,19 +212,9 @@ Pok74. Polisilla, 2.ª forma de 2 · YA HECHA
 
 Pok75. Petrowstal, sin evolución · YA HECHA
 
-Pok76. Euphi, 1.ª forma de 2
-   Tipo: Planta (la línea: Planta → Planta/Veneno)
-   Fuerza: quintil 2 de 5, floja. Papel: atacante especial.
-   Estadísticas como: Cacnea (la línea: Cacnea → Cacturne). Solo de referencia: que no se parezca.
-   Zona: Cofete (opcional), Fuerteventura (niveles 17-19)
-   Idea: Cardón de Jandía: brote de cardón de brazos cortos; la 2.ª, gran cardón con brazos de candelabro y savia tóxica.
+Pok76. Euphi, 1.ª forma de 2 · YA HECHA
 
-Pok77. Euphoraz, 2.ª forma de 2
-   Tipo: Planta/Veneno (la línea: Planta → Planta/Veneno)
-   Fuerza: quintil 3 de 5, media. Papel: atacante especial.
-   Estadísticas como: Cacturne (la línea: Cacnea → Cacturne). Solo de referencia: que no se parezca.
-   Zona: Cofete (opcional), Fuerteventura (niveles 17-19)
-   Idea: Cardón de Jandía: brote de cardón de brazos cortos; la 2.ª, gran cardón con brazos de candelabro y savia tóxica.
+Pok77. Euphoraz, 2.ª forma de 2 · YA HECHA
 
 == GRAN CANARIA ==
 
@@ -236,258 +230,88 @@ Pok82. Boltif, 1.ª forma de 2 · YA HECHA
 
 Pok83. Bolterion, 2.ª forma de 2 · YA HECHA
 
-Pok84. Enredo, 1.ª forma de 2
-   Tipo: Acero (la línea: Acero → Acero)
-   Fuerza: quintil 2 de 5, floja. Papel: equilibrada.
-   Estadísticas como: Trubbish (la línea: Trubbish → Garbodor). Solo de referencia: que no se parezca.
-   Zona: La Isleta, Gran Canaria (niveles 18-20)
-   Idea: Enredo: bola de redes de pesca viejas y plástico; la 2.ª, gran mole de redes. Sustituye a Basún, descartado.
+Pok84. Ferrox, 1.ª forma de 2 · YA HECHA
 
-Pok85. Enredo, 2.ª forma de 2
-   Tipo: Acero (la línea: Acero → Acero)
-   Fuerza: quintil 3 de 5, media. Papel: tanque físico.
-   Estadísticas como: Garbodor (la línea: Trubbish → Garbodor). Solo de referencia: que no se parezca.
-   Zona: La Isleta, Gran Canaria (niveles 18-20)
-   Idea: Enredo: bola de redes de pesca viejas y plástico; la 2.ª, gran mole de redes. Sustituye a Basún, descartado.
+Pok85. Ferronaut, 2.ª forma de 2 · YA HECHA
 
 Pok86. Quantum, sin evolución · YA HECHA
 
-Pok87. Galvallo, sin evolución
-   Tipo: Lucha/Eléctrico
-   Fuerza: quintil 3 de 5, media. Papel: atacante especial.
-   Estadísticas como: Minun. Solo de referencia: que no se parezca.
-   Zona: Maspalomas (opcional) (rara), Gran Canaria (niveles 22-26)
-   Idea: Gallo de pelea.
+Pok87. Galvallo, sin evolución · YA HECHA
 
-Pok88. Perdiz, 1.ª forma de 3
-   Tipo: Común (la línea: Común → Común/Aire → Común/Aire)
-   Fuerza: quintil 1 de 5, de las más flojas. Papel: atacante físico.
-   Estadísticas como: Pidove (la línea: Pidove → Tranquill → Unfezant). Solo de referencia: que no se parezca.
-   Zona: Las cumbres, Gran Canaria (niveles 21-23)
-   Idea: Perdiz moruna: polluelo; la 2.ª, perdiz de collar; la 3.ª, gran perdiz de cresta roja.
+Pok88. Piodis, 1.ª forma de 3 · YA HECHA
 
-Pok89. Perdiz, 2.ª forma de 3
-   Tipo: Común/Aire (la línea: Común → Común/Aire → Común/Aire)
-   Fuerza: quintil 2 de 5, floja. Papel: atacante físico.
-   Estadísticas como: Tranquill (la línea: Pidove → Tranquill → Unfezant). Solo de referencia: que no se parezca.
-   Zona: Las cumbres, Gran Canaria (niveles 21-23)
-   Idea: Perdiz moruna: polluelo; la 2.ª, perdiz de collar; la 3.ª, gran perdiz de cresta roja.
+Pok89. Piorion, 2.ª forma de 3 · YA HECHA
 
-Pok90. Perdiz, 3.ª forma de 3
-   Tipo: Común/Aire (la línea: Común → Común/Aire → Común/Aire)
-   Fuerza: quintil 3 de 5, media. Papel: atacante físico.
-   Estadísticas como: Unfezant (la línea: Pidove → Tranquill → Unfezant). Solo de referencia: que no se parezca.
-   Zona: Las cumbres, Gran Canaria (niveles 21-23)
-   Idea: Perdiz moruna: polluelo; la 2.ª, perdiz de collar; la 3.ª, gran perdiz de cresta roja.
+Pok90. Aureopio, 3.ª forma de 3 · YA HECHA
 
-Pok91. Almendrita, 1.ª forma de 2
-   Tipo: Planta (la línea: Planta → Planta)
-   Fuerza: quintil 1 de 5, de las más flojas. Papel: atacante especial.
-   Estadísticas como: Cherubi (la línea: Cherubi → Cherrim). Solo de referencia: que no se parezca.
-   Zona: Las cumbres, Gran Canaria (niveles 21-23)
-   Idea: Almendrita: capullo de almendro cerrado; la 2.ª, se abre en flor de almendro cuando hay sol.
+Pok91. Amandalia, 1.ª forma de 2 · YA HECHA
 
-Pok92. Almendrita, 2.ª forma de 2
-   Tipo: Planta (la línea: Planta → Planta)
-   Fuerza: quintil 3 de 5, media. Papel: atacante especial.
-   Estadísticas como: Cherrim (la línea: Cherubi → Cherrim). Solo de referencia: que no se parezca.
-   Zona: Las cumbres, Gran Canaria (niveles 21-23)
-   Idea: Almendrita: capullo de almendro cerrado; la 2.ª, se abre en flor de almendro cuando hay sol.
+Pok92. Floralmia, 2.ª forma de 2 · YA HECHA
 
-Pok93. Bomba volcánica, sin evolución
-   Tipo: Roca/Infernal
-   Fuerza: quintil 3 de 5, media. Papel: atacante físico.
-   Estadísticas como: Solrock. Solo de referencia: que no se parezca.
-   Zona: Bandama (opcional) (rara), Gran Canaria (niveles 19-21)
-   Idea: Bomba volcánica: roca redonda y agrietada, con lava dentro, que salió volando del cráter.
+Pok93. Rockflare, sin evolución · YA HECHA
 
-Pok94. Tabona, sin evolución
-   Tipo: Oscuridad/Roca
-   Fuerza: quintil 2 de 5, floja. Papel: equilibrada.
-   Estadísticas como: Sableye. Solo de referencia: que no se parezca.
-   Zona: Guayadeque, Gran Canaria (niveles 20-22)
-   Idea: Tabona: duendecillo tallado en obsidiana negra que vive en las casas cueva.
+Pok94. Nictorite, sin evolución · YA HECHA
 
-Pok95. Cantero, 1.ª forma de 2
-   Tipo: Tierra (la línea: Tierra → Tierra/Acero)
-   Fuerza: quintil 2 de 5, floja. Papel: atacante físico.
-   Estadísticas como: Drilbur (la línea: Drilbur → Excadrill). Solo de referencia: que no se parezca.
-   Zona: Guayadeque, Gran Canaria (niveles 20-22)
-   Idea: Cantero: criaturita con cola de maza de piedra que pica la toba de las casas cueva; la 2.ª, gran cantero con brazos de pico de hierro. Sustituye a Tunelín, descartado.
+Pok95. Tufmace, 1.ª forma de 2 · YA HECHA
 
-Pok96. Cantero, 2.ª forma de 2
-   Tipo: Tierra/Acero (la línea: Tierra → Tierra/Acero)
-   Fuerza: quintil 4 de 5, fuerte. Papel: atacante físico.
-   Estadísticas como: Excadrill (la línea: Drilbur → Excadrill). Solo de referencia: que no se parezca.
-   Zona: Guayadeque, Gran Canaria (niveles 20-22)
-   Idea: Cantero: criaturita con cola de maza de piedra que pica la toba de las casas cueva; la 2.ª, gran cantero con brazos de pico de hierro. Sustituye a Tunelín, descartado.
+Pok96. Pickace, 2.ª forma de 2 · YA HECHA
 
-Pok97. Tibicán, sin evolución
-   Tipo: Oscuridad
-   Fuerza: quintil 3 de 5, media. Papel: atacante físico.
-   Estadísticas como: Absol. Solo de referencia: que no se parezca.
-   Zona: Guayadeque (rara), Gran Canaria (niveles 20-22)
-   Idea: lámina del autor: pídemela y dibújala sola, fiel a ella.
+Pok97. Tibicena, sin evolución · YA HECHA
 
-Pok98. Burro, 1.ª forma de 3
-   Tipo: Lucha (la línea: Lucha → Lucha → Lucha)
-   Fuerza: quintil 1 de 5, de las más flojas. Papel: atacante físico.
-   Estadísticas como: Slakoth (la línea: Slakoth → Vigoroth → Slaking). Solo de referencia: que no se parezca.
-   Zona: Las cumbres, Gran Canaria (niveles 21-23)
-   Idea: Burro: se pasa el día tumbado; la 2.ª, no para quieto y cocea; la 3.ª, enorme burro luchador que solo pelea cuando quiere. La 3.ª es Q5: la vigila el autor.
+Pok98. Chimpunché, 1.ª forma de 3 · YA HECHA
 
-Pok99. Burro, 2.ª forma de 3
-   Tipo: Lucha (la línea: Lucha → Lucha → Lucha)
-   Fuerza: quintil 3 de 5, media. Papel: atacante físico.
-   Estadísticas como: Vigoroth (la línea: Slakoth → Vigoroth → Slaking). Solo de referencia: que no se parezca.
-   Zona: Las cumbres, Gran Canaria (niveles 21-23)
-   Idea: Burro: se pasa el día tumbado; la 2.ª, no para quieto y cocea; la 3.ª, enorme burro luchador que solo pelea cuando quiere. La 3.ª es Q5: la vigila el autor.
+Pok99. Punchemo, 2.ª forma de 3 · YA HECHA
 
-Pok100. Burro, 3.ª forma de 3
-   Tipo: Lucha (la línea: Lucha → Lucha → Lucha)
-   Fuerza: quintil 5 de 5, de las más fuertes, nivel legendario. Papel: atacante físico.
-   Estadísticas como: Slaking (la línea: Slakoth → Vigoroth → Slaking). Solo de referencia: que no se parezca.
-   Zona: Las cumbres, Gran Canaria (niveles 21-23)
-   Idea: Burro: se pasa el día tumbado; la 2.ª, no para quieto y cocea; la 3.ª, enorme burro luchador que solo pelea cuando quiere. La 3.ª es Q5: la vigila el autor.
+Pok100. Gorstoll, 3.ª forma de 3 · YA HECHA
 
-Pok101. Caprún, 1.ª forma de 3
-   Tipo: Tierra (la línea: Tierra → Tierra → Tierra)
-   Fuerza: quintil 1 de 5, de las más flojas. Papel: atacante físico.
-   Estadísticas como: Shinx (la línea: Shinx → Luxio → Luxray). Solo de referencia: que no se parezca.
-   Zona: Roque Nublo, Gran Canaria (niveles 22-24)
-   Idea: lámina del autor: pídemela y dibújala sola, fiel a ella.
+Pok101. Caprún, 1.ª forma de 3 · YA HECHA
 
-Pok102. Roquén, 2.ª forma de 3
-   Tipo: Tierra (la línea: Tierra → Tierra → Tierra)
-   Fuerza: quintil 2 de 5, floja. Papel: atacante físico.
-   Estadísticas como: Luxio (la línea: Shinx → Luxio → Luxray). Solo de referencia: que no se parezca.
-   Zona: Roque Nublo, Gran Canaria (niveles 22-24)
-   Idea: lámina del autor: pídemela y dibuja esta forma sola, fiel a ella.
+Pok102. Terrén, 2.ª forma de 3 · YA HECHA
 
-Pok103. Terracorn, 3.ª forma de 3
-   Tipo: Tierra (la línea: Tierra → Tierra → Tierra)
-   Fuerza: quintil 4 de 5, fuerte. Papel: atacante físico.
-   Estadísticas como: Luxray (la línea: Shinx → Luxio → Luxray). Solo de referencia: que no se parezca.
-   Zona: Roque Nublo, Gran Canaria (niveles 22-24)
-   Idea: lámina del autor: pídemela y dibuja esta forma sola, fiel a ella.
+Pok103. Terracán, 3.ª forma de 3 · YA HECHA
 
-Pok104. Briso, 1.ª forma de 3
-   Tipo: Eléctrico (la línea: Eléctrico → Eléctrico → Eléctrico)
-   Fuerza: quintil 1 de 5, de las más flojas. Papel: equilibrada.
-   Estadísticas como: Tynamo (la línea: Tynamo → Eelektrik → Eelektross). Solo de referencia: que no se parezca.
-   Zona: Roque Nublo, Gran Canaria (niveles 22-24)
-   Idea: lámina del autor: pídemela y dibújala sola, fiel a ella.
+Pok104. Volcel, 1.ª forma de 3 · YA HECHA
 
-Pok105. Alisor, 2.ª forma de 3
-   Tipo: Eléctrico (la línea: Eléctrico → Eléctrico → Eléctrico)
-   Fuerza: quintil 3 de 5, media. Papel: equilibrada.
-   Estadísticas como: Eelektrik (la línea: Tynamo → Eelektrik → Eelektross). Solo de referencia: que no se parezca.
-   Zona: Roque Nublo, Gran Canaria (niveles 22-24)
-   Idea: lámina del autor: pídemela y dibuja esta forma sola, fiel a ella.
+Pok105. Volsatur, 2.ª forma de 3 · YA HECHA
 
-Pok106. Alisior, 3.ª forma de 3
-   Tipo: Eléctrico (la línea: Eléctrico → Eléctrico → Eléctrico)
-   Fuerza: quintil 4 de 5, fuerte. Papel: equilibrada.
-   Estadísticas como: Eelektross (la línea: Tynamo → Eelektrik → Eelektross). Solo de referencia: que no se parezca.
-   Zona: Roque Nublo, Gran Canaria (niveles 22-24)
-   Idea: lámina del autor: pídemela y dibuja esta forma sola, fiel a ella.
+Pok106. Resonvolt, 3.ª forma de 3 · YA HECHA
 
 Pok107. Voltecko, 1.ª forma de 2 · YA HECHA
 
 Pok108. Ampertan, 2.ª forma de 2 · YA HECHA
 
-Pok109. Bailador de isa, sin evolución
-   Tipo: Lucha
-   Fuerza: quintil 2 de 5, floja. Papel: equilibrada.
-   Estadísticas como: Spinda. Solo de referencia: que no se parezca.
-   Zona: Tejeda y Artenara, Gran Canaria (niveles 22-25)
-   Idea: Bailador de isa que da vueltas, se marea y marea al rival. Le va al gimnasio de Lucha, el de la confusión.
+Pok109. Isaturn, sin evolución · YA HECHA
 
-Pok110. Saltador de garrote, sin evolución
-   Tipo: Lucha
-   Fuerza: quintil 3 de 5, media. Papel: atacante físico.
-   Estadísticas como: Zangoose. Solo de referencia: que no se parezca.
-   Zona: Tejeda y Artenara, Gran Canaria (niveles 22-25)
-   Idea: Saltador de garrote: criatura ágil que salta riscos con un palo largo, como en el salto del pastor.
+Pok110. Pasteril, sin evolución · YA HECHA
 
-Pok111. Piña luchadora, 1.ª forma de 2
-   Tipo: Lucha (la línea: Lucha → Lucha/Planta)
-   Fuerza: quintil 1 de 5, de las más flojas. Papel: tanque especial.
-   Estadísticas como: Shroomish (la línea: Shroomish → Breloom). Solo de referencia: que no se parezca.
-   Zona: Tamadaba, Gran Canaria (niveles 24-27)
-   Idea: Piña de pino canario que rueda; la 2.ª, luchador de piña que reparte patadas.
+Pok111. Carnanta, 1.ª forma de 2 · YA HECHA
 
-Pok112. Piña luchadora, 2.ª forma de 2
-   Tipo: Lucha/Planta (la línea: Lucha → Lucha/Planta)
-   Fuerza: quintil 3 de 5, media. Papel: atacante físico.
-   Estadísticas como: Breloom (la línea: Shroomish → Breloom). Solo de referencia: que no se parezca.
-   Zona: Tamadaba, Gran Canaria (niveles 24-27)
-   Idea: Piña de pino canario que rueda; la 2.ª, luchador de piña que reparte patadas.
+Pok112. Triflorra, 2.ª forma de 2 · YA HECHA
 
-Pok113. Lisa de la charca, 1.ª forma de 2
-   Tipo: Agua (la línea: Agua → Agua)
-   Fuerza: quintil 1 de 5, de las más flojas. Papel: tanque especial.
-   Estadísticas como: Feebas (la línea: Feebas → Milotic). Solo de referencia: que no se parezca.
-   Zona: Maspalomas (opcional), Gran Canaria (niveles 22-26)
-   Idea: Lisa gris y fea de la charca del oasis; la 2.ª, gran pez precioso con velos de colores.
+Pok113. Mestacul, 1.ª forma de 2 · YA HECHA
 
-Pok114. Lisa de la charca, 2.ª forma de 2
-   Tipo: Agua (la línea: Agua → Agua)
-   Fuerza: quintil 4 de 5, fuerte. Papel: tanque especial.
-   Estadísticas como: Milotic (la línea: Feebas → Milotic). Solo de referencia: que no se parezca.
-   Zona: Maspalomas (opcional), Gran Canaria (niveles 22-26)
-   Idea: Lisa gris y fea de la charca del oasis; la 2.ª, gran pez precioso con velos de colores.
+Pok114. Nefratan, 2.ª forma de 2 · YA HECHA
 
 == TENERIFE ==
 
-Pok44. Magecora, sin evolución
+Pok44. Guayota, sin evolución
    Tipo: Infernal/Mental
    Fuerza: quintil 5 de 5, de las más fuertes, nivel legendario. Papel: atacante especial.
    Estadísticas como: Reshiram. Solo de referencia: que no se parezca.
    Zona: El Teide, por dentro (leyenda; al abrir el Sello), Tenerife (sale tras la Liga)
    Idea: lámina del autor: pídemela y dibújala sola, fiel a ella.
 
-Pok47. Leyenda del agua, sin evolución
-   Tipo: Agua/Oscuridad
-   Fuerza: quintil 5 de 5, de las más fuertes, nivel legendario. Papel: atacante especial.
-   Estadísticas como: Kyogre. Solo de referencia: que no se parezca.
-   Zona: Cueva del Viento, lo más hondo (leyenda), Tenerife (sale tras la Liga)
-   Idea: La leyenda del agua, del pueblo del Jameo: gran criatura blanca y ciega de los tubos de lava, escondida en lo más hondo de la Cueva del Viento.
+Pok47. Abisnoon, sin evolución · YA HECHA
 
-Pok115. Mariposa de laurisilva, 1.ª forma de 3
-   Tipo: Bicho (la línea: Bicho → Bicho → Bicho/Aire)
-   Fuerza: quintil 1 de 5, de las más flojas. Papel: equilibrada.
-   Estadísticas como: Wurmple (la línea: Wurmple → Cascoon → Dustox). Solo de referencia: que no se parezca.
-   Zona: Anaga, Tenerife (niveles 26-29)
-   Idea: Oruga de la laurisilva; la 2.ª, capullo colgado; la 3.ª, gran mariposa blanca y verde.
+Pok115. Ninef, 1.ª forma de 3 · YA HECHA
 
-Pok116. Mariposa de laurisilva, 2.ª forma de 3
-   Tipo: Bicho (la línea: Bicho → Bicho → Bicho/Aire)
-   Fuerza: quintil 1 de 5, de las más flojas. Papel: tanque físico.
-   Estadísticas como: Cascoon (la línea: Wurmple → Cascoon → Dustox). Solo de referencia: que no se parezca.
-   Zona: Anaga, Tenerife (niveles 26-29)
-   Idea: Oruga de la laurisilva; la 2.ª, capullo colgado; la 3.ª, gran mariposa blanca y verde.
+Pok116. Ninflit, 2.ª forma de 3 · YA HECHA
 
-Pok117. Mariposa de laurisilva, 3.ª forma de 3
-   Tipo: Bicho/Aire (la línea: Bicho → Bicho → Bicho/Aire)
-   Fuerza: quintil 2 de 5, floja. Papel: tanque especial.
-   Estadísticas como: Dustox (la línea: Wurmple → Cascoon → Dustox). Solo de referencia: que no se parezca.
-   Zona: Anaga, Tenerife (niveles 26-29)
-   Idea: Oruga de la laurisilva; la 2.ª, capullo colgado; la 3.ª, gran mariposa blanca y verde.
+Pok117. Ninfast, 3.ª forma de 3 · YA HECHA
 
-Pok118. Gato del monte, 1.ª forma de 2
-   Tipo: Oscuridad (la línea: Oscuridad → Oscuridad)
-   Fuerza: quintil 1 de 5, de las más flojas. Papel: atacante físico.
-   Estadísticas como: Poochyena (la línea: Poochyena → Mightyena). Solo de referencia: que no se parezca.
-   Zona: Anaga, Tenerife (niveles 26-29)
-   Idea: Gato del monte: gatito negro asilvestrado; la 2.ª, gran gato de ojos amarillos.
+Pok118. Hurstik, 1.ª forma de 2 · YA HECHA
 
-Pok119. Gato del monte, 2.ª forma de 2
-   Tipo: Oscuridad (la línea: Oscuridad → Oscuridad)
-   Fuerza: quintil 3 de 5, media. Papel: atacante físico.
-   Estadísticas como: Mightyena (la línea: Poochyena → Mightyena). Solo de referencia: que no se parezca.
-   Zona: Anaga, Tenerife (niveles 26-29)
-   Idea: Gato del monte: gatito negro asilvestrado; la 2.ª, gran gato de ojos amarillos.
+Pok119. Umbraron, 2.ª forma de 2 · YA HECHA
 
 Pok120. Hurón, 1.ª forma de 2
    Tipo: Veneno (la línea: Veneno → Veneno)
@@ -496,75 +320,25 @@ Pok120. Hurón, 1.ª forma de 2
    Zona: Anaga, Tenerife (niveles 26-29)
    Idea: Hurón de la caza del conejo, que suelta mal olor; la 2.ª, grande y de cola esponjada.
 
-Pok121. Hurón, 2.ª forma de 2
-   Tipo: Veneno (la línea: Veneno → Veneno)
-   Fuerza: quintil 3 de 5, media. Papel: equilibrada.
-   Estadísticas como: Skuntank (la línea: Stunky → Skuntank). Solo de referencia: que no se parezca.
-   Zona: Anaga, Tenerife (niveles 26-29)
-   Idea: Hurón de la caza del conejo, que suelta mal olor; la 2.ª, grande y de cola esponjada.
+Pok121. Toxukunk, 2.ª forma de 2 · YA HECHA
 
-Pok122. Farol, 1.ª forma de 2
-   Tipo: Acero (la línea: Acero → Acero/Espectral)
-   Fuerza: quintil 2 de 5, floja. Papel: tanque físico.
-   Estadísticas como: Bronzor (la línea: Bronzor → Bronzong). Solo de referencia: que no se parezca.
-   Zona: La Laguna, Tenerife (niveles 27-29)
-   Idea: Farol de hierro de calle antigua con una llamita dentro; la 2.ª, farol grande que alumbra a las ánimas.
+Pok122. Ironthorn, 1.ª forma de 2 · YA HECHA
 
-Pok123. Farol, 2.ª forma de 2
-   Tipo: Acero/Espectral (la línea: Acero → Acero/Espectral)
-   Fuerza: quintil 4 de 5, fuerte. Papel: tanque físico.
-   Estadísticas como: Bronzong (la línea: Bronzor → Bronzong). Solo de referencia: que no se parezca.
-   Zona: La Laguna, Tenerife (niveles 27-29)
-   Idea: Farol de hierro de calle antigua con una llamita dentro; la 2.ª, farol grande que alumbra a las ánimas.
+Pok123. Ironplasm, 2.ª forma de 2 · YA HECHA
 
-Pok124. Aldaba, sin evolución
-   Tipo: Acero
-   Fuerza: quintil 2 de 5, floja. Papel: tanque físico.
-   Estadísticas como: Mawile. Solo de referencia: que no se parezca.
-   Zona: La Laguna (rara), Tenerife (niveles 27-29)
-   Idea: Aldaba de bronce con cara, de las puertas antiguas, que muerde.
+Pok124. Coppernum, sin evolución · YA HECHA
 
-Pok125. Tortuga boba, 1.ª forma de 3
-   Tipo: Agua (la línea: Agua → Agua → Agua)
-   Fuerza: quintil 1 de 5, de las más flojas. Papel: tanque especial.
-   Estadísticas como: Azurill (la línea: Azurill → Marill → Azumarill). Solo de referencia: que no se parezca.
-   Zona: Puerto de la Cruz, Tenerife (niveles 29-32)
-   Idea: Tortuga boba: cría recién salida del huevo; la 2.ª, tortuga marina joven; la 3.ª, gran tortuga marina.
+Pok125. Waterbob, 1.ª forma de 3 · YA HECHA
 
-Pok126. Tortuga boba, 2.ª forma de 3
-   Tipo: Agua (la línea: Agua → Agua → Agua)
-   Fuerza: quintil 1 de 5, de las más flojas. Papel: equilibrada.
-   Estadísticas como: Marill (la línea: Azurill → Marill → Azumarill). Solo de referencia: que no se parezca.
-   Zona: Puerto de la Cruz, Tenerife (niveles 29-32)
-   Idea: Tortuga boba: cría recién salida del huevo; la 2.ª, tortuga marina joven; la 3.ª, gran tortuga marina.
+Pok126. Wasertor, 2.ª forma de 3 · YA HECHA
 
-Pok127. Tortuga boba, 3.ª forma de 3
-   Tipo: Agua (la línea: Agua → Agua → Agua)
-   Fuerza: quintil 3 de 5, media. Papel: equilibrada.
-   Estadísticas como: Azumarill (la línea: Azurill → Marill → Azumarill). Solo de referencia: que no se parezca.
-   Zona: Puerto de la Cruz, Tenerife (niveles 29-32)
-   Idea: Tortuga boba: cría recién salida del huevo; la 2.ª, tortuga marina joven; la 3.ª, gran tortuga marina.
+Pok127. Wasertan, 3.ª forma de 3 · YA HECHA
 
-Pok128. Vieja, sin evolución
-   Tipo: Agua
-   Fuerza: quintil 2 de 5, floja. Papel: equilibrada.
-   Estadísticas como: Luvdisc. Solo de referencia: que no se parezca.
-   Zona: Puerto de la Cruz, Tenerife (niveles 29-32)
-   Idea: Vieja: pez loro rojo y redondo de los charcos.
+Pok128. Grandmar, sin evolución · YA HECHA
 
-Pok129. Tortuga gigante, 1.ª forma de 2
-   Tipo: Acero (la línea: Acero → Acero/Roca)
-   Fuerza: quintil 2 de 5, floja. Papel: tanque físico.
-   Estadísticas como: Shieldon (la línea: Shieldon → Bastiodon). Solo de referencia: que no se parezca.
-   Zona: Cueva del Viento, Tenerife (niveles 30-33)
-   Idea: Tortuga gigante de las islas, que se creía extinta: cría con caparazón de piedra; la 2.ª, coraza de piedra y hierro.
+Pok129. Slurpital, 1.ª forma de 2 · YA HECHA
 
-Pok130. Tortuga gigante, 2.ª forma de 2
-   Tipo: Acero/Roca (la línea: Acero → Acero/Roca)
-   Fuerza: quintil 4 de 5, fuerte. Papel: tanque físico.
-   Estadísticas como: Bastiodon (la línea: Shieldon → Bastiodon). Solo de referencia: que no se parezca.
-   Zona: Cueva del Viento, Tenerife (niveles 30-33)
-   Idea: Tortuga gigante de las islas, que se creía extinta: cría con caparazón de piedra; la 2.ª, coraza de piedra y hierro.
+Pok130. Snailito, 2.ª forma de 2 · YA HECHA
 
 Pok131. Ishiro, 1.ª forma de 2 · YA HECHA
 
@@ -577,117 +351,35 @@ Pok133. Ánima de lava, sin evolución
    Zona: Cueva del Viento (rara), Tenerife (niveles 30-33)
    Idea: Ánima atrapada en una lágrima de lava del tubo volcánico.
 
-Pok134. Guincho, sin evolución
-   Tipo: Aire
-   Fuerza: quintil 3 de 5, media. Papel: tanque físico.
-   Estadísticas como: Skarmory. Solo de referencia: que no se parezca.
-   Zona: Teno y Masca, Tenerife (niveles 31-34)
-   Idea: Guincho: águila pescadora de los acantilados.
+Pok135. Barskew, 1.ª forma de 2 · YA HECHA
 
-Pok135. Delfín, 1.ª forma de 2
-   Tipo: Agua (la línea: Agua → Agua)
-   Fuerza: quintil 2 de 5, floja. Papel: atacante físico.
-   Estadísticas como: Buizel (la línea: Buizel → Floatzel). Solo de referencia: que no se parezca.
-   Zona: Los Gigantes (costa), Tenerife (niveles 32-35)
-   Idea: Delfín mular: cría juguetona; la 2.ª, delfín acróbata.
+Pok136. Mulartin, 2.ª forma de 2 · YA HECHA
 
-Pok136. Delfín, 2.ª forma de 2
-   Tipo: Agua (la línea: Agua → Agua)
-   Fuerza: quintil 4 de 5, fuerte. Papel: atacante físico.
-   Estadísticas como: Floatzel (la línea: Buizel → Floatzel). Solo de referencia: que no se parezca.
-   Zona: Los Gigantes (costa), Tenerife (niveles 32-35)
-   Idea: Delfín mular: cría juguetona; la 2.ª, delfín acróbata.
+Pok137. Bastir, 1.ª forma de 2 · YA HECHA
 
-Pok137. Morena, 1.ª forma de 2
-   Tipo: Oscuridad (la línea: Oscuridad → Oscuridad/Agua)
-   Fuerza: quintil 2 de 5, floja. Papel: atacante físico.
-   Estadísticas como: Carvanha (la línea: Carvanha → Sharpedo). Solo de referencia: que no se parezca.
-   Zona: Los Gigantes (costa), Tenerife (niveles 32-35)
-   Idea: Morena de las grietas; la 2.ª, gran morena negra.
+Pok138. Burnet, 2.ª forma de 2 · YA HECHA
 
-Pok138. Morena, 2.ª forma de 2
-   Tipo: Oscuridad/Agua (la línea: Oscuridad → Oscuridad/Agua)
-   Fuerza: quintil 3 de 5, media. Papel: atacante físico.
-   Estadísticas como: Sharpedo (la línea: Carvanha → Sharpedo). Solo de referencia: que no se parezca.
-   Zona: Los Gigantes (costa), Tenerife (niveles 32-35)
-   Idea: Morena de las grietas; la 2.ª, gran morena negra.
+Pok139. Squititan, sin evolución · YA HECHA
 
-Pok139. Calamar gigante, sin evolución
-   Tipo: Hielo/Agua
-   Fuerza: quintil 4 de 5, fuerte. Papel: equilibrada.
-   Estadísticas como: Lapras. Solo de referencia: que no se parezca.
-   Zona: Los Gigantes (costa) (rara), Tenerife (niveles 32-35)
-   Idea: Calamar gigante de las aguas profundas y frías.
+Pok140. Foxyce, 1.ª forma de 2 · YA HECHA
 
-Pok140. Neverita, 1.ª forma de 2
-   Tipo: Hielo (la línea: Hielo → Hielo)
-   Fuerza: quintil 2 de 5, floja. Papel: equilibrada.
-   Estadísticas como: Snorunt (la línea: Snorunt → Glalie). Solo de referencia: que no se parezca.
-   Zona: Las Cañadas, Tenerife (niveles 33-36)
-   Idea: Neverita: cría que guarda nieve en su caparazón, como los pozos de nieve del Teide; la 2.ª, grande y helada.
+Pok141. Foxartic, 2.ª forma de 2 · YA HECHA
 
-Pok141. Neverita, 2.ª forma de 2
-   Tipo: Hielo (la línea: Hielo → Hielo)
-   Fuerza: quintil 4 de 5, fuerte. Papel: equilibrada.
-   Estadísticas como: Glalie (la línea: Snorunt → Glalie). Solo de referencia: que no se parezca.
-   Zona: Las Cañadas, Tenerife (niveles 33-36)
-   Idea: Neverita: cría que guarda nieve en su caparazón, como los pozos de nieve del Teide; la 2.ª, grande y helada.
+Pok142. Wallice, 1.ª forma de 3 · YA HECHA
 
-Pok142. Escarcha, 1.ª forma de 3
-   Tipo: Hielo (la línea: Hielo → Hielo → Hielo/Mental)
-   Fuerza: quintil 1 de 5, de las más flojas. Papel: atacante especial.
-   Estadísticas como: Solosis (la línea: Solosis → Duosion → Reuniclus). Solo de referencia: que no se parezca.
-   Zona: Las Cañadas, Tenerife (niveles 33-36)
-   Idea: Cristalito de escarcha de las retamas; la 2.ª, ramillete de cristales; la 3.ª, gran flor de hielo.
+Pok143. Fortrice, 2.ª forma de 3 · YA HECHA
 
-Pok143. Escarcha, 2.ª forma de 3
-   Tipo: Hielo (la línea: Hielo → Hielo → Hielo/Mental)
-   Fuerza: quintil 2 de 5, floja. Papel: atacante especial.
-   Estadísticas como: Duosion (la línea: Solosis → Duosion → Reuniclus). Solo de referencia: que no se parezca.
-   Zona: Las Cañadas, Tenerife (niveles 33-36)
-   Idea: Cristalito de escarcha de las retamas; la 2.ª, ramillete de cristales; la 3.ª, gran flor de hielo.
+Pok144. Glacient, 3.ª forma de 3 · YA HECHA
 
-Pok144. Escarcha, 3.ª forma de 3
-   Tipo: Hielo/Mental (la línea: Hielo → Hielo → Hielo/Mental)
-   Fuerza: quintil 4 de 5, fuerte. Papel: atacante especial.
-   Estadísticas como: Reuniclus (la línea: Solosis → Duosion → Reuniclus). Solo de referencia: que no se parezca.
-   Zona: Las Cañadas, Tenerife (niveles 33-36)
-   Idea: Cristalito de escarcha de las retamas; la 2.ª, ramillete de cristales; la 3.ª, gran flor de hielo.
+Pok145. Lizyard, 1.ª forma de 3 · YA HECHA
 
-Pok145. Tajinaste, 1.ª forma de 3
-   Tipo: Planta (la línea: Planta → Veneno/Planta → Veneno/Planta)
-   Fuerza: quintil 1 de 5, de las más flojas. Papel: atacante especial.
-   Estadísticas como: Budew (la línea: Budew → Roselia → Roserade). Solo de referencia: que no se parezca.
-   Zona: Las Cañadas, Tenerife (niveles 33-36)
-   Idea: Tajinaste: brote; la 2.ª, con espigas de flores; la 3.ª, gran torre de flores rojas que suelta polen tóxico.
+Pok146. Lizeven, 2.ª forma de 3 · YA HECHA
 
-Pok146. Tajinaste, 2.ª forma de 3
-   Tipo: Veneno/Planta (la línea: Planta → Veneno/Planta → Veneno/Planta)
-   Fuerza: quintil 3 de 5, media. Papel: atacante especial.
-   Estadísticas como: Roselia (la línea: Budew → Roselia → Roserade). Solo de referencia: que no se parezca.
-   Zona: Las Cañadas, Tenerife (niveles 33-36)
-   Idea: Tajinaste: brote; la 2.ª, con espigas de flores; la 3.ª, gran torre de flores rojas que suelta polen tóxico.
+Pok147. Lizatox, 3.ª forma de 3 · YA HECHA
 
-Pok147. Tajinaste, 3.ª forma de 3
-   Tipo: Veneno/Planta (la línea: Planta → Veneno/Planta → Veneno/Planta)
-   Fuerza: quintil 4 de 5, fuerte. Papel: atacante especial.
-   Estadísticas como: Roserade (la línea: Budew → Roselia → Roserade). Solo de referencia: que no se parezca.
-   Zona: Las Cañadas, Tenerife (niveles 33-36)
-   Idea: Tajinaste: brote; la 2.ª, con espigas de flores; la 3.ª, gran torre de flores rojas que suelta polen tóxico.
+Pok148. Quetzaón, sin evolución · YA HECHA
 
-Pok148. Guardián del Sello, sin evolución
-   Tipo: Ancestral/Aire
-   Fuerza: quintil 5 de 5, de las más fuertes, nivel legendario. Papel: equilibrada.
-   Estadísticas como: Rayquaza. Solo de referencia: que no se parezca.
-   Zona: El Teide, la cima (leyenda), Tenerife (sale tras la Liga)
-   Idea: Guardián del Sello, que vive en lo alto del Teide.
-
-Pok149. Guardián del hielo, sin evolución
-   Tipo: Hielo
-   Fuerza: quintil 5 de 5, de las más fuertes, nivel legendario. Papel: tanque especial.
-   Estadísticas como: Regice. Solo de referencia: que no se parezca.
-   Zona: Cueva del Hielo del Teide (leyenda), Tenerife (sale tras la Liga)
-   Idea: Guardián de la Cueva del Hielo, junto a la cima del Teide.
+Pok149. Hieltitan, sin evolución · YA HECHA
 
 Pok191. Magmín, 1.ª forma de 3
    Tipo: Infernal (la línea: Infernal → Infernal → Infernal)
@@ -875,12 +567,7 @@ Pok171. Jonay, sin evolución
 
 == LA PALMA ==
 
-Pok46. Leyenda de tierra, sin evolución
-   Tipo: Tierra/Espectral
-   Fuerza: quintil 5 de 5, de las más fuertes, nivel legendario. Papel: atacante físico.
-   Estadísticas como: Groudon. Solo de referencia: que no se parezca.
-   Zona: El fondo de La Caldera (leyenda), La Palma (sale tras la Liga)
-   Idea: La leyenda de tierra, del pueblo del Llano: duerme en el fondo de La Caldera de Taburiente.
+Pok46. Soulbiter, sin evolución · YA HECHA
 
 Pok172. Flor de cumbre, 1.ª forma de 2
    Tipo: Planta (la línea: Planta → Planta)

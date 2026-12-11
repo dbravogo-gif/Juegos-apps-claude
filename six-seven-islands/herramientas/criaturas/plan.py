@@ -19,9 +19,10 @@ RAIZ = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..'))
 
 # Objetivos por tipo principal de las 188 de la lista (CRIATURAS.md, «Por tipo principal»).
 # Eléctrico 10 y Lucha 10 desde que Galvallo es Lucha/Eléctrico (autor, 2026-12-11): fuera de la
-# lista, la sexta inicial y la línea que se transforma ya suben Eléctrico en el juego.
+# lista, la sexta inicial y la línea que se transforma ya suben Eléctrico en el juego. Aire 11 desde
+# que el Guincho (Pok134) no existe: lo suple la línea que se transforma (autor, 2026-12-11).
 OBJETIVO = {
-    'Común': 16, 'Agua': 21, 'Tierra': 10, 'Planta': 17, 'Aire': 12, 'Eléctrico': 10, 'Hielo': 8,
+    'Común': 16, 'Agua': 21, 'Tierra': 10, 'Planta': 17, 'Aire': 11, 'Eléctrico': 10, 'Hielo': 8,
     'Infernal': 16, 'Lucha': 10, 'Mental': 8, 'Oscuridad': 8, 'Espectral': 7, 'Acero': 8, 'Roca': 10,
     'Ancestral': 4, 'Bicho': 13, 'Veneno': 10,
 }
@@ -115,7 +116,7 @@ LAMINA = 'Lámina del autor.'
 INICIALES = [
     ('agua', 'Cronti → Chicront → Krantacor', ['Agua', 'Agua', 'Agua'], 'Nombres del autor; la 1.ª forma ya está hecha.'),
     ('planta', None, ['Planta', 'Planta', 'Planta/Mental'], 'El lagarto chamán, que acaba en chamán de Planta/Mental; la 1.ª forma ya está hecha.'),
-    ('infernal', None, ['Infernal', 'Infernal', 'Infernal/Acero'], 'El mono de fuego que acaba en arquero con armadura: Infernal/Acero solo la 3.ª; estadísticas como Fennekin, Braixen y Delphox (autor, 2026-12-11; antes, un elefante). Nombres provisionales, los del elefante.'),
+    ('infernal', None, ['Infernal', 'Infernal', 'Infernal/Acero'], 'El mono de fuego que acaba en arquero con armadura: Infernal/Acero solo la 3.ª; estadísticas como Fennekin, Braixen y Delphox (autor, 2026-12-11; antes, un elefante). Auris → Orejuz → Mimiflam (autor, 2026-12-11).'),
     ('roca', 'Armalito → Uralito → Reactolito', ['Roca', 'Roca/Veneno', 'Roca/Veneno'], 'Lámina del autor; la 1.ª forma ya está hecha.'),
     ('tierra', None, ['Tierra', 'Tierra/Espectral', 'Tierra/Espectral'],
      'Por diseñar: la inicial del pueblo de los pueblos sepultados por el volcán. Una cría de tierra y ceniza que, al evolucionar, gana un aire espectral. Que no se parezca a las otras cuatro iniciales.'),
@@ -250,7 +251,6 @@ ESPECIES = [
     (62, 'Ishiro → Ishiradon', ['Roca', 'Roca'], 'tf-cueva', [],
      'Lámina del autor (dino-casco-roca.jpg): dinosaurio con casco de roca. Ishiradon es la estrella de la líder de Roca.'),
     (89, None, ['Espectral'], 'tf-cueva*', [], 'Ánima atrapada en una lágrima de lava del tubo volcánico.'),
-    (75, None, ['Aire'], 'tf-teno', ['lp-roque'], 'Guincho: águila pescadora de los acantilados.'),
     (59, None, ['Agua', 'Agua'], 'tf-gigantes', ['lg-organos', 'eh-restinga'],
      'Delfín mular: cría juguetona; la 2.ª, delfín acróbata.'),
     (47, None, ['Oscuridad', 'Oscuridad/Agua'], 'tf-gigantes', ['lg-organos', 'eh-orchilla', 'eh-restinga'],
@@ -331,7 +331,7 @@ APODO = {
     83: 'Bomba volcánica', 71: 'Tabona', 68: 'Cantero', 25: 'Burro', 73: 'Bailador de isa',
     77: 'Saltador de garrote', 33: 'Piña luchadora', 42: 'Lisa de la charca', 1: 'Mariposa de laurisilva',
     30: 'Gato del monte', 53: 'Hurón', 65: 'Farol', 72: 'Aldaba', 2: 'Tortuga boba', 74: 'Vieja',
-    63: 'Tortuga gigante', 62: 'Dino de casco', 89: 'Ánima de lava', 75: 'Guincho', 59: 'Delfín',
+    63: 'Tortuga gigante', 62: 'Dino de casco', 89: 'Ánima de lava', 59: 'Delfín',
     47: 'Morena', 90: 'Calamar gigante', 58: 'Neverita', 15: 'Escarcha', 19: 'Tajinaste',
     101: 'Guardián del Sello', 99: 'Guardián del hielo', 6: 'Silbador', 49: 'Caracol hipnótico',
     14: 'Duende de laurisilva', 46: 'Bruma', 64: 'Coruja', 87: 'Mantis', 8: 'Bucio', 100: 'Gara',
@@ -383,7 +383,9 @@ ALTURA = {
     77: [1.3], 33: [0.4, 1.2], 42: [0.6, 2.5],
     1: [0.3, 0.6, 1.0], 30: [0.4, 1.0], 53: [0.4, 1.0], 65: [0.5, 1.3], 72: [0.6], 2: [0.3, 0.8, 1.8],
     74: [0.6], 63: [0.5, 1.5], 62: [0.9, 1.6], 89: [1.0], 75: [1.7], 59: [0.8, 2.0], 47: [0.8, 2.5],
-    90: [3.5], 58: [0.5, 1.5], 15: [0.3, 0.6, 1.0], 19: [0.3, 0.8, 2.0], 101: [7.0], 99: [2.0],
+    # Escarcha (Pok142-144): las tres formas se parecen de forma, así que solo el tamaño dice que ha
+    # crecido (autor, 2026-12-11). Con 0,3-0,6-1,0 m se veían a 0,85-1,0-1,36; así, a 0,85-1,36-2,06.
+    90: [3.5], 58: [0.5, 1.5], 15: [0.4, 1.0, 2.0], 19: [0.3, 0.8, 2.0], 101: [7.0], 99: [2.0],
     6: [0.4, 0.8, 1.6], 49: [0.5, 0.9], 14: [0.4, 0.7, 1.5], 46: [0.6, 1.1], 64: [0.4, 1.2],
     66: [0.5, 1.5], 87: [1.4], 8: [0.5, 1.0, 1.5], 100: [1.5], 96: [2.0],
     40: [0.4, 1.1], 45: [0.5, 1.1], 86: [1.4], 60: [0.8, 1.5], 88: [1.1], 85: [1.5], 70: [0.6, 1.0],
@@ -394,6 +396,10 @@ ALTURA = {
 
 # Tipos que eligió el autor (los demás secundarios son propuesta).
 DEL_AUTOR = {31, 32, 7, 16, 34, 5, 35, 95, 78, 10, 20, 36, 66, 40, 28, 26, 62}
+
+# Especies de la lista de referencia que el autor ha quitado del plan (su número de la lista se queda,
+# para no mover los demás; su número de Pokédex no se reutiliza).
+RETIRADAS = {75: 'Guincho (Pok134): lo suple la línea que se transforma (autor, 2026-12-11)'}
 
 # ── Datos derivados ───────────────────────────────────────────────────────────────────────────
 REF = {}  # nº → [(nombre, quintil, papel)]
@@ -482,7 +488,8 @@ def archivos_del_autor():
     for nombre in sorted(os.listdir(CARPETA_AUTOR)):
         if nombre == 'LEEME.md':
             continue
-        m = re.match(r'Pok(\d+)\.\s(.*)\.(glb|webp|png|jpe?g)$', nombre, re.I)
+        # También «Pok 44. Nombre», con espacio (así subió el autor el lote del 2026-12-11).
+        m = re.match(r'Pok\s?(\d+)\.\s(.*)\.(glb|webp|png|jpe?g)$', nombre, re.I)
         if not m:
             raros.append(nombre)
             continue
@@ -507,10 +514,13 @@ def fijar_pokedex(filas, renumerar=False):
     actual = {f['archivo']: f['orden'] for f in filas}
     if len(set(actual.values())) != len(actual):
         raise SystemExit('Hay dos criaturas con el mismo número de Pokédex.')
-    perdidas = [f'{n} ({a})' for a, n in leer_pokedex().items() if a not in actual]
+    retiradas = {f'{k:03d}' for k in RETIRADAS}
+    perdidas = [f'{n} ({a})' for a, n in leer_pokedex().items() if a not in actual and a not in retiradas]
     if perdidas and not renumerar:
         raise SystemExit('Estas criaturas numeradas ya no están en el plan: ' + ', '.join(perdidas) +
                          '. Un número dado no se pierde; renumerar solo si el autor lo decide (--renumerar).')
+    # Las retiradas se quedan en el archivo: así su número queda ocupado y no se reutiliza.
+    actual.update({a: n for a, n in leer_pokedex().items() if a in retiradas and not renumerar})
     with open(RUTA_POKEDEX, 'w', encoding='utf-8') as fh:
         json.dump({str(n): a for a, n in sorted(actual.items(), key=lambda x: x[1])}, fh, ensure_ascii=False, indent=0)
         fh.write('\n')
@@ -533,7 +543,7 @@ def comprobar(filas):
             errores.append(f'{clave}: una evolución más baja que la forma anterior')
     lista = [f for f in filas if f['n'] != '—']
     nums = sorted(n for n, *_r in ESPECIES)
-    esperado = sorted(k for k in REF if k not in (21, 22, 23, 24))
+    esperado = sorted(k for k in REF if k not in (21, 22, 23, 24) and k not in RETIRADAS)
     if nums != esperado:
         errores.append(f'faltan o sobran especies: {set(esperado) ^ set(nums)}')
     principal = collections.Counter(f['tipos'].split('/')[0] for f in lista)

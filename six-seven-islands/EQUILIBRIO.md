@@ -129,12 +129,12 @@ Tu inicial al nivel con que llegas (perfil «normal») contra cada criatura del 
 
 | Jefe | Tu inicial | Sus criaturas: tus golpes · los suyos |
 | --- | --- | --- |
-| Líder de Roca (Lanzarote) | Nokoribi 10 (314) | Kine 11 (237): 3 · 2; Ishiro 11 (350): 4 · 1; Ishiradon 12 (495): 6 · 1 |
-| Líder de Aire (Fuerteventura) | Hinozö 16 (405) | Gullit 20 (270): 4 · 3; Aerund 21 (280): 6 · 4; Azurvan 22 (455): 6 · 2 |
-| 3.er aprendiz Eléctrico (llegada a Gran Canaria) | Hinozö 18 (405) | Tailsan 24 (480): 5 · 2; Seaglide 25 (440): 7 · 1 |
-| Comandante (Roque Nublo) | Hinozö 22 (405) | Dragombo 24 (340): 3 · 5; Dragombo 25 (340): 3 · 4; Dragombo 26 (340): 3 · 5 |
-| Los dos líderes, 2 contra 2 (Agaete) | Hinozö 27 (405) | Koloi 29 (525): 4 · 2; Kurokin 28 (474): 5 · 1; Mineps 29 (390): 2 · 1; Tailsan 29 (480): 5 · 2; Seaglide 30 (440): 7 · 1 |
-| Líder de Agua (Puerto de la Cruz) | Hinozö 33 (405) | Polisilla 34 (475): 7 · 2; Seabrune 35 (468): 4 · 1; Sierpajable 35 (468): 7 · 2; Salmastar 36 (410): 7 · 1 |
+| Líder de Roca (Lanzarote) | Auris 10 (314) | Kine 11 (237): 3 · 2; Ishiro 11 (350): 4 · 1; Ishiradon 12 (495): 6 · 1 |
+| Líder de Aire (Fuerteventura) | Orejuz 16 (405) | Gullit 20 (270): 4 · 3; Aerund 21 (280): 6 · 4; Azurvan 22 (455): 6 · 2 |
+| 3.er aprendiz Eléctrico (llegada a Gran Canaria) | Orejuz 18 (405) | Tailsan 24 (480): 5 · 2; Seaglide 25 (440): 7 · 1 |
+| Comandante (Roque Nublo) | Orejuz 22 (405) | Dragombo 24 (340): 3 · 5; Dragombo 25 (340): 3 · 4; Dragombo 26 (340): 3 · 5 |
+| Los dos líderes, 2 contra 2 (Agaete) | Orejuz 27 (405) | Koloi 29 (525): 4 · 2; Kurokin 28 (474): 5 · 1; Mineps 29 (390): 2 · 1; Tailsan 29 (480): 5 · 2; Seaglide 30 (440): 7 · 1 |
+| Líder de Agua (Puerto de la Cruz) | Orejuz 33 (405) | Polisilla 34 (475): 7 · 2; Seabrune 35 (468): 4 · 1; Sierpajable 35 (468): 7 · 2; Salmastar 36 (410): 7 · 1 |
 
 ### Inicial de roca
 

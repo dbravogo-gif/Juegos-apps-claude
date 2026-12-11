@@ -21,8 +21,8 @@ modelo se llaman «PokN. Nombre» (autor, 2026-11-17): N es su número en esta l
 nunca, y el nombre es el suyo o su apodo. Se suben a `conceptos/criaturas/meshy/`. Para que Gemini te las vaya
 diciendo de una en una: `conceptos/criaturas/guia-gemini.txt`, que lleva sus instrucciones arriba.
 
-**Coste.** Faltan 122 criaturas (hay 81 hechas). A 15 créditos cada una
-(Smart Topology y textura, precio comprobado el 2026-11-07), son unos 1.830 créditos sin
+**Coste.** Faltan 60 criaturas (hay 142 hechas). A 15 créditos cada una
+(Smart Topology y textura, precio comprobado el 2026-11-07), son unos 900 créditos sin
 contar repeticiones. Por isla, en la tabla de abajo.
 
 ## Las cuentas
@@ -35,7 +35,7 @@ Todas cuadran: si no, el script no genera nada.
 | Agua | 21 | 21 | 9 |
 | Tierra | 10 | 10 | 7 |
 | Planta | 17 | 17 | 4 |
-| Aire | 12 | 12 | 8 |
+| Aire | 11 | 11 | 8 |
 | Eléctrico | 10 | 10 | 1 |
 | Hielo | 8 | 8 | 1 |
 | Infernal | 16 | 16 | 1 |
@@ -56,14 +56,14 @@ Todas cuadran: si no, el script no genera nada.
 
 | Isla | Especies nuevas | Criaturas | Por generar | Créditos |
 | --- | --- | --- | --- | --- |
-| Lanzarote | 42 | 42 | 0 | 0 |
-| Fuerteventura | 30 | 30 | 2 | 30 |
-| Gran Canaria | 28 | 37 | 28 | 420 |
-| Tenerife | 25 | 40 | 38 | 570 |
+| Lanzarote | 42 | 42 | 1 | 15 |
+| Fuerteventura | 30 | 30 | 0 | 0 |
+| Gran Canaria | 37 | 37 | 0 | 0 |
+| Tenerife | 39 | 39 | 6 | 90 |
 | La Gomera | 14 | 23 | 23 | 345 |
-| La Palma | 11 | 17 | 17 | 255 |
+| La Palma | 11 | 17 | 16 | 240 |
 | El Hierro | 12 | 14 | 14 | 210 |
-| **Total** | | **203** | **122** | **1.830** |
+| **Total** | | **202** | **60** | **900** |
 
 Lanzarote incluye las 15 iniciales. Las leyendas, desde la mitad del viaje (autor, 2026-11-20).
 
@@ -133,7 +133,7 @@ Gimnasio de **Agua**, en el Puerto de la Cruz, líder 36-38; la Liga, en el Teid
 | Valle de La Orotava | 28-31 | Jablín → Rabijable · «Perdiz» · «Gato del monte» · «Hurón» |
 | Puerto de la Cruz | 29-32 | Seacumber → Seabrune · Ampert → Plasmon · **«Tortuga boba»** · **«Vieja»** |
 | Cueva del Viento | 30-33 | Pioto → Pitohui → Pitox · **«Tortuga gigante»** · **Ishiro → Ishiradon** · **«Ánima de lava»** (rara) |
-| Teno y Masca | 31-34 | «Guirre» · Caprún → Roquén → Terracorn · Voltecko → Ampertan · **«Guincho»** |
+| Teno y Masca | 31-34 | «Guirre» · Caprún → Roquén → Terracorn · Voltecko → Ampertan |
 | Los Gigantes (costa) | 32-35 | «Tortuga boba» · **«Delfín»** · **«Morena»** · **«Calamar gigante»** (rara) |
 | Las Cañadas | 33-36 | **Magmín → Lavtún → Teidrón** · **«Neverita»** · **«Escarcha»** · **«Tajinaste»** |
 | El Teide, la cima (leyenda) | tras la Liga | **«Guardián del Sello»** |
@@ -170,7 +170,7 @@ Gimnasio de **Planta**, en La Caldera de Taburiente, líder 50-51.
 | La Caldera de Taburiente | 42-45 | Caprún → Roquén → Terracorn · **«Flor de cumbre»** · **«Pelotero»** · «Bejeque» |
 | Los Llanos y Tazacorte | 42-45 | «Hurón» · **«Tunera»** · **«Cochinilla»** · **«Diablillo»** |
 | Garafía | 43-46 | Dragosil → Dragombo → Dragalis · «Perdiz» · **«Bejeque»** · «Saltamontes gigante» · «Diablillo» |
-| Roque de los Muchachos | 44-47 | «Guincho» · «Escarcha» · **«Carámbano»** · **«Saltamontes gigante»** |
+| Roque de los Muchachos | 44-47 | «Escarcha» · **«Carámbano»** · **«Saltamontes gigante»** |
 | Fuencaliente | 45-48 | «Bomba volcánica» · «Tunera» · «Cochinilla» · **«Tea»** |
 | El observatorio del Roque (leyenda) | tras la Liga | **«Guardián de las estrellas»** |
 | El fondo de La Caldera (leyenda) | tras la Liga | **«Leyenda de tierra»** |
@@ -214,9 +214,9 @@ nombre lo pone el autor. La idea va en la primera forma de cada especie.
 | Pok4. Lisza | inicial-planta-1 (hecha) | 1.ª | Planta A | Propias (del autor) | 0,4 m | Inicial (museo de Lanzarote) | El lagarto chamán, que acaba en chamán de Planta/Mental; la 1.ª forma ya está hecha. |
 | Pok5. Sporecko | inicial-planta-2 (hecha) | 2.ª | Planta A | Propias (del autor) | 0,9 m |  |  |
 | Pok6. Transcecko | inicial-planta-3 (hecha) | 3.ª | Planta/Mental A | Propias (del autor) | 1,7 m |  |  |
-| Pok7. Nokoribi | inicial-infernal-1 (hecha) | 1.ª | Infernal A | Propias (del autor) | 0,4 m | Inicial (museo de Lanzarote) | El mono de fuego que acaba en arquero con armadura: Infernal/Acero solo la 3.ª; estadísticas como Fennekin, Braixen y Delphox (autor, 2026-12-11; antes, un elefante). Nombres provisionales, los del elefante. |
-| Pok8. Hinozö | inicial-infernal-2 (hecha) | 2.ª | Infernal A | Propias (del autor) | 0,9 m |  |  |
-| Pok9. Dumbotron | inicial-infernal-3 (hecha) | 3.ª | Infernal/Acero A | Propias (del autor) | 1,7 m |  |  |
+| Pok7. Auris | inicial-infernal-1 (hecha) | 1.ª | Infernal A | Propias (del autor) | 0,4 m | Inicial (museo de Lanzarote) | El mono de fuego que acaba en arquero con armadura: Infernal/Acero solo la 3.ª; estadísticas como Fennekin, Braixen y Delphox (autor, 2026-12-11; antes, un elefante). Auris → Orejuz → Mimiflam (autor, 2026-12-11). |
+| Pok8. Orejuz | inicial-infernal-2 (hecha) | 2.ª | Infernal A | Propias (del autor) | 0,9 m |  |  |
+| Pok9. Mimiflam | inicial-infernal-3 | 3.ª | Infernal/Acero A | Propias (del autor) | 1,7 m |  |  |
 | Pok10. Armalito | inicial-roca-1 (hecha) | 1.ª | Roca A | Propias (del autor) | 0,4 m | Inicial (museo de Lanzarote) | Lámina del autor; la 1.ª forma ya está hecha. |
 | Pok11. Uralito | inicial-roca-2 (hecha) | 2.ª | Roca/Veneno A | Propias (del autor) | 1,0 m |  |  |
 | Pok12. Reactolito | inicial-roca-3 (hecha) | 3.ª | Roca/Veneno A | Propias (del autor) | 1,8 m |  |  |
@@ -283,8 +283,8 @@ nombre lo pone el autor. La idea va en la primera forma de cada especie.
 | Pok73. Fisilla | 052-1 (hecha) | 1.ª | Veneno | Shellos (Q2, EN) | 0,4 m | Sotavento | Carabela: medusa con una vela azul que flota en la laguna; la 2.ª, colonia grande con vela de colores. |
 | Pok74. Polisilla | 052-2 (hecha) | 2.ª | Veneno/Agua | Gastrodon (Q3, TE) | 1,2 m |  |  |
 | Pok75. Petrowstal | 082 (hecha) | única | Roca/Mental | Lunatone (Q3, AE) | 1,0 m | Tindaya (opcional) (rara) | Piedra de la montaña sagrada: roca clara con grabados que flota y medita. |
-| Pok76. Euphi | 050-1 | 1.ª | Planta | Cacnea (Q2, AE) | 0,4 m | Cofete (opcional) | Cardón de Jandía: brote de cardón de brazos cortos; la 2.ª, gran cardón con brazos de candelabro y savia tóxica. |
-| Pok77. Euphoraz | 050-2 | 2.ª | Planta/Veneno | Cacturne (Q3, AE) | 1,8 m |  |  |
+| Pok76. Euphi | 050-1 (hecha) | 1.ª | Planta | Cacnea (Q2, AE) | 0,4 m | Cofete (opcional) | Cardón de Jandía: brote de cardón de brazos cortos; la 2.ª, gran cardón con brazos de candelabro y savia tóxica. |
+| Pok77. Euphoraz | 050-2 (hecha) | 2.ª | Planta/Veneno | Cacturne (Q3, AE) | 1,8 m |  |  |
 
 ### Gran Canaria
 
@@ -296,79 +296,78 @@ nombre lo pone el autor. La idea va en la primera forma de cada especie.
 | Pok81. Levarok | 041-2 (hecha) | 2.ª | Agua | Gyarados (Q4, AF) | 4,0 m |  |  |
 | Pok82. Boltif | 057-1 (hecha) | 1.ª | Eléctrico/Agua | Joltik (Q2, AE) | 0,1 m | La Isleta | Pez volador eléctrico (autor, 2026-12-09). |
 | Pok83. Bolterion | 057-2 (hecha) | 2.ª | Eléctrico/Agua | Galvantula (Q3, AE) | 0,8 m |  |  |
-| Pok84. Enredo | 056-1 | 1.ª | Acero | Trubbish (Q2, EN) | 0,6 m | La Isleta | Enredo: bola de redes de pesca viejas y plástico; la 2.ª, gran mole de redes. Sustituye a Basún, descartado. |
-| Pok85. Enredo | 056-2 | 2.ª | Acero | Garbodor (Q3, TF) | 1,9 m |  |  |
+| Pok84. Ferrox | 056-1 (hecha) | 1.ª | Acero | Trubbish (Q2, EN) | 0,6 m | La Isleta | Enredo: bola de redes de pesca viejas y plástico; la 2.ª, gran mole de redes. Sustituye a Basún, descartado. |
+| Pok85. Ferronaut | 056-2 (hecha) | 2.ª | Acero | Garbodor (Q3, TF) | 1,9 m |  |  |
 | Pok86. Quantum | 080 (hecha) | única | Eléctrico/Espectral | Plusle (Q3, AE) | 1,2 m | La Isleta (rara) | Electrón, energía difusa, que parece que no ocupa espacio. Energía cuántica (autor, 2026-12-09). |
-| Pok87. Galvallo | 081 | única | Lucha/Eléctrico | Minun (Q3, AE) | 0,4 m | Maspalomas (opcional) (rara) | Gallo de pelea. |
-| Pok88. Perdiz | 003-1 | 1.ª | Común | Pidove (Q1, AF) | 0,3 m | Las cumbres | Perdiz moruna: polluelo; la 2.ª, perdiz de collar; la 3.ª, gran perdiz de cresta roja. |
-| Pok89. Perdiz | 003-2 | 2.ª | Común/Aire | Tranquill (Q2, AF) | 0,6 m |  |  |
-| Pok90. Perdiz | 003-3 | 3.ª | Común/Aire | Unfezant (Q3, AF) | 1,2 m |  |  |
-| Pok91. Almendrita | 039-1 | 1.ª | Planta | Cherubi (Q1, AE) | 0,4 m | Las cumbres | Almendrita: capullo de almendro cerrado; la 2.ª, se abre en flor de almendro cuando hay sol. |
-| Pok92. Almendrita | 039-2 | 2.ª | Planta | Cherrim (Q3, AE) | 0,5 m |  |  |
-| Pok93. Bomba volcánica | 083 | única | Roca/Infernal | Solrock (Q3, AF) | 1,2 m | Bandama (opcional) (rara) | Bomba volcánica: roca redonda y agrietada, con lava dentro, que salió volando del cráter. |
-| Pok94. Tabona | 071 | única | Oscuridad/Roca | Sableye (Q2, EN) | 0,5 m | Guayadeque | Tabona: duendecillo tallado en obsidiana negra que vive en las casas cueva. |
-| Pok95. Cantero | 068-1 | 1.ª | Tierra | Drilbur (Q2, AF) | 0,4 m | Guayadeque | Cantero: criaturita con cola de maza de piedra que pica la toba de las casas cueva; la 2.ª, gran cantero con brazos de pico de hierro. Sustituye a Tunelín, descartado. |
-| Pok96. Cantero | 068-2 | 2.ª | Tierra/Acero | Excadrill (Q4, AF) | 1,0 m |  |  |
-| Pok97. Tibicán | 078 | única | Oscuridad A | Absol (Q3, AF) | 1,6 m | Guayadeque (rara) | Lámina del autor (la leyenda del tibicena). |
-| Pok98. Burro | 025-1 | 1.ª | Lucha | Slakoth (Q1, AF) | 0,8 m | Las cumbres | Burro: se pasa el día tumbado; la 2.ª, no para quieto y cocea; la 3.ª, enorme burro luchador que solo pelea cuando quiere. La 3.ª es Q5: la vigila el autor. |
-| Pok99. Burro | 025-2 | 2.ª | Lucha | Vigoroth (Q3, AF) | 1,4 m |  |  |
-| Pok100. Burro | 025-3 | 3.ª | Lucha | Slaking (Q5, AF) | 2,2 m |  |  |
-| Pok101. Caprún | 010-1 | 1.ª | Tierra A | Shinx (Q1, AF) | 0,5 m | Roque Nublo | Lámina del autor. |
-| Pok102. Roquén | 010-2 | 2.ª | Tierra A | Luxio (Q2, AF) | 1,1 m |  |  |
-| Pok103. Terracorn | 010-3 | 3.ª | Tierra A | Luxray (Q4, AF) | 2,5 m |  |  |
-| Pok104. Briso | 020-1 | 1.ª | Eléctrico A | Tynamo (Q1, EN) | 0,4 m | Roque Nublo | Lámina del autor. |
-| Pok105. Alisor | 020-2 | 2.ª | Eléctrico A | Eelektrik (Q3, EN) | 1,5 m |  |  |
-| Pok106. Alisior | 020-3 | 3.ª | Eléctrico A | Eelektross (Q4, EN) | 4,0 m |  |  |
+| Pok87. Galvallo | 081 (hecha) | única | Lucha/Eléctrico | Minun (Q3, AE) | 0,4 m | Maspalomas (opcional) (rara) | Gallo de pelea. |
+| Pok88. Piodis | 003-1 (hecha) | 1.ª | Común | Pidove (Q1, AF) | 0,3 m | Las cumbres | Perdiz moruna: polluelo; la 2.ª, perdiz de collar; la 3.ª, gran perdiz de cresta roja. |
+| Pok89. Piorion | 003-2 (hecha) | 2.ª | Común/Aire | Tranquill (Q2, AF) | 0,6 m |  |  |
+| Pok90. Aureopio | 003-3 (hecha) | 3.ª | Común/Aire | Unfezant (Q3, AF) | 1,2 m |  |  |
+| Pok91. Amandalia | 039-1 (hecha) | 1.ª | Planta | Cherubi (Q1, AE) | 0,4 m | Las cumbres | Almendrita: capullo de almendro cerrado; la 2.ª, se abre en flor de almendro cuando hay sol. |
+| Pok92. Floralmia | 039-2 (hecha) | 2.ª | Planta | Cherrim (Q3, AE) | 0,5 m |  |  |
+| Pok93. Rockflare | 083 (hecha) | única | Roca/Infernal | Solrock (Q3, AF) | 1,2 m | Bandama (opcional) (rara) | Bomba volcánica: roca redonda y agrietada, con lava dentro, que salió volando del cráter. |
+| Pok94. Nictorite | 071 (hecha) | única | Oscuridad/Roca | Sableye (Q2, EN) | 0,5 m | Guayadeque | Tabona: duendecillo tallado en obsidiana negra que vive en las casas cueva. |
+| Pok95. Tufmace | 068-1 (hecha) | 1.ª | Tierra | Drilbur (Q2, AF) | 0,4 m | Guayadeque | Cantero: criaturita con cola de maza de piedra que pica la toba de las casas cueva; la 2.ª, gran cantero con brazos de pico de hierro. Sustituye a Tunelín, descartado. |
+| Pok96. Pickace | 068-2 (hecha) | 2.ª | Tierra/Acero | Excadrill (Q4, AF) | 1,0 m |  |  |
+| Pok97. Tibicena | 078 (hecha) | única | Oscuridad A | Absol (Q3, AF) | 1,6 m | Guayadeque (rara) | Lámina del autor (la leyenda del tibicena). |
+| Pok98. Chimpunché | 025-1 (hecha) | 1.ª | Lucha | Slakoth (Q1, AF) | 0,8 m | Las cumbres | Burro: se pasa el día tumbado; la 2.ª, no para quieto y cocea; la 3.ª, enorme burro luchador que solo pelea cuando quiere. La 3.ª es Q5: la vigila el autor. |
+| Pok99. Punchemo | 025-2 (hecha) | 2.ª | Lucha | Vigoroth (Q3, AF) | 1,4 m |  |  |
+| Pok100. Gorstoll | 025-3 (hecha) | 3.ª | Lucha | Slaking (Q5, AF) | 2,2 m |  |  |
+| Pok101. Caprún | 010-1 (hecha) | 1.ª | Tierra A | Shinx (Q1, AF) | 0,5 m | Roque Nublo | Lámina del autor. |
+| Pok102. Terrén | 010-2 (hecha) | 2.ª | Tierra A | Luxio (Q2, AF) | 1,1 m |  |  |
+| Pok103. Terracán | 010-3 (hecha) | 3.ª | Tierra A | Luxray (Q4, AF) | 2,5 m |  |  |
+| Pok104. Volcel | 020-1 (hecha) | 1.ª | Eléctrico A | Tynamo (Q1, EN) | 0,4 m | Roque Nublo | Lámina del autor. |
+| Pok105. Volsatur | 020-2 (hecha) | 2.ª | Eléctrico A | Eelektrik (Q3, EN) | 1,5 m |  |  |
+| Pok106. Resonvolt | 020-3 (hecha) | 3.ª | Eléctrico A | Eelektross (Q4, EN) | 4,0 m |  |  |
 | Pok107. Voltecko | 036-1 (hecha) | 1.ª | Eléctrico A | Electrike (Q1, AE) | 0,6 m | Tejeda y Artenara | Lámina del autor. |
 | Pok108. Ampertan | 036-2 (hecha) | 2.ª | Eléctrico A | Manectric (Q3, AE) | 1,5 m |  |  |
-| Pok109. Bailador de isa | 073 | única | Lucha | Spinda (Q2, EN) | 1,1 m | Tejeda y Artenara | Bailador de isa que da vueltas, se marea y marea al rival. Le va al gimnasio de Lucha, el de la confusión. |
-| Pok110. Saltador de garrote | 077 | única | Lucha | Zangoose (Q3, AF) | 1,3 m | Tejeda y Artenara | Saltador de garrote: criatura ágil que salta riscos con un palo largo, como en el salto del pastor. |
-| Pok111. Piña luchadora | 033-1 | 1.ª | Lucha | Shroomish (Q1, TE) | 0,4 m | Tamadaba | Piña de pino canario que rueda; la 2.ª, luchador de piña que reparte patadas. |
-| Pok112. Piña luchadora | 033-2 | 2.ª | Lucha/Planta | Breloom (Q3, AF) | 1,2 m |  |  |
-| Pok113. Lisa de la charca | 042-1 | 1.ª | Agua | Feebas (Q1, TE) | 0,6 m | Maspalomas (opcional) | Lisa gris y fea de la charca del oasis; la 2.ª, gran pez precioso con velos de colores. |
-| Pok114. Lisa de la charca | 042-2 | 2.ª | Agua | Milotic (Q4, TE) | 2,5 m |  |  |
+| Pok109. Isaturn | 073 (hecha) | única | Lucha | Spinda (Q2, EN) | 1,1 m | Tejeda y Artenara | Bailador de isa que da vueltas, se marea y marea al rival. Le va al gimnasio de Lucha, el de la confusión. |
+| Pok110. Pasteril | 077 (hecha) | única | Lucha | Zangoose (Q3, AF) | 1,3 m | Tejeda y Artenara | Saltador de garrote: criatura ágil que salta riscos con un palo largo, como en el salto del pastor. |
+| Pok111. Carnanta | 033-1 (hecha) | 1.ª | Lucha | Shroomish (Q1, TE) | 0,4 m | Tamadaba | Piña de pino canario que rueda; la 2.ª, luchador de piña que reparte patadas. |
+| Pok112. Triflorra | 033-2 (hecha) | 2.ª | Lucha/Planta | Breloom (Q3, AF) | 1,2 m |  |  |
+| Pok113. Mestacul | 042-1 (hecha) | 1.ª | Agua | Feebas (Q1, TE) | 0,6 m | Maspalomas (opcional) | Lisa gris y fea de la charca del oasis; la 2.ª, gran pez precioso con velos de colores. |
+| Pok114. Nefratan | 042-2 (hecha) | 2.ª | Agua | Milotic (Q4, TE) | 2,5 m |  |  |
 
 ### Tenerife
 
 | Pokédex | Id interno | Forma | Tipos | Estadísticas de | Altura | Zona | Idea |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Pok44. Magecora | 095 | única | Infernal/Mental A | Reshiram (Q5, AE) | 3,5 m | El Teide, por dentro (leyenda; al abrir el Sello) | Lámina del autor: la leyenda infernal, del pueblo de la Colada. Encerrada dentro del Teide, como Guayota en el mito: por eso el Teide está cerrado y retumba; se la encuentra al abrir el Sello. |
-| Pok47. Leyenda del agua | 093 | única | Agua/Oscuridad | Kyogre (Q5, AE) | 5,0 m | Cueva del Viento, lo más hondo (leyenda) | La leyenda del agua, del pueblo del Jameo: gran criatura blanca y ciega de los tubos de lava, escondida en lo más hondo de la Cueva del Viento. |
-| Pok115. Mariposa de laurisilva | 001-1 | 1.ª | Bicho | Wurmple (Q1, EN) | 0,3 m | Anaga | Oruga de la laurisilva; la 2.ª, capullo colgado; la 3.ª, gran mariposa blanca y verde. |
-| Pok116. Mariposa de laurisilva | 001-2 | 2.ª | Bicho | Cascoon (Q1, TF) | 0,6 m |  |  |
-| Pok117. Mariposa de laurisilva | 001-3 | 3.ª | Bicho/Aire | Dustox (Q2, TE) | 1,0 m |  |  |
-| Pok118. Gato del monte | 030-1 | 1.ª | Oscuridad | Poochyena (Q1, AF) | 0,4 m | Anaga | Gato del monte: gatito negro asilvestrado; la 2.ª, gran gato de ojos amarillos. |
-| Pok119. Gato del monte | 030-2 | 2.ª | Oscuridad | Mightyena (Q3, AF) | 1,0 m |  |  |
+| Pok44. Guayota | 095 | única | Infernal/Mental A | Reshiram (Q5, AE) | 3,5 m | El Teide, por dentro (leyenda; al abrir el Sello) | Lámina del autor: la leyenda infernal, del pueblo de la Colada. Encerrada dentro del Teide, como Guayota en el mito: por eso el Teide está cerrado y retumba; se la encuentra al abrir el Sello. |
+| Pok47. Abisnoon | 093 (hecha) | única | Agua/Oscuridad | Kyogre (Q5, AE) | 5,0 m | Cueva del Viento, lo más hondo (leyenda) | La leyenda del agua, del pueblo del Jameo: gran criatura blanca y ciega de los tubos de lava, escondida en lo más hondo de la Cueva del Viento. |
+| Pok115. Ninef | 001-1 (hecha) | 1.ª | Bicho | Wurmple (Q1, EN) | 0,3 m | Anaga | Oruga de la laurisilva; la 2.ª, capullo colgado; la 3.ª, gran mariposa blanca y verde. |
+| Pok116. Ninflit | 001-2 (hecha) | 2.ª | Bicho | Cascoon (Q1, TF) | 0,6 m |  |  |
+| Pok117. Ninfast | 001-3 (hecha) | 3.ª | Bicho/Aire | Dustox (Q2, TE) | 1,0 m |  |  |
+| Pok118. Hurstik | 030-1 (hecha) | 1.ª | Oscuridad | Poochyena (Q1, AF) | 0,4 m | Anaga | Gato del monte: gatito negro asilvestrado; la 2.ª, gran gato de ojos amarillos. |
+| Pok119. Umbraron | 030-2 (hecha) | 2.ª | Oscuridad | Mightyena (Q3, AF) | 1,0 m |  |  |
 | Pok120. Hurón | 053-1 | 1.ª | Veneno | Stunky (Q2, EN) | 0,4 m | Anaga | Hurón de la caza del conejo, que suelta mal olor; la 2.ª, grande y de cola esponjada. |
-| Pok121. Hurón | 053-2 | 2.ª | Veneno | Skuntank (Q3, EN) | 1,0 m |  |  |
-| Pok122. Farol | 065-1 | 1.ª | Acero | Bronzor (Q2, TF) | 0,5 m | La Laguna | Farol de hierro de calle antigua con una llamita dentro; la 2.ª, farol grande que alumbra a las ánimas. |
-| Pok123. Farol | 065-2 | 2.ª | Acero/Espectral | Bronzong (Q4, TF) | 1,3 m |  |  |
-| Pok124. Aldaba | 072 | única | Acero | Mawile (Q2, TF) | 0,6 m | La Laguna (rara) | Aldaba de bronce con cara, de las puertas antiguas, que muerde. |
-| Pok125. Tortuga boba | 002-1 | 1.ª | Agua | Azurill (Q1, TE) | 0,3 m | Puerto de la Cruz | Tortuga boba: cría recién salida del huevo; la 2.ª, tortuga marina joven; la 3.ª, gran tortuga marina. |
-| Pok126. Tortuga boba | 002-2 | 2.ª | Agua | Marill (Q1, EN) | 0,8 m |  |  |
-| Pok127. Tortuga boba | 002-3 | 3.ª | Agua | Azumarill (Q3, EN) | 1,8 m |  |  |
-| Pok128. Vieja | 074 | única | Agua | Luvdisc (Q2, EN) | 0,6 m | Puerto de la Cruz | Vieja: pez loro rojo y redondo de los charcos. |
-| Pok129. Tortuga gigante | 063-1 | 1.ª | Acero | Shieldon (Q2, TF) | 0,5 m | Cueva del Viento | Tortuga gigante de las islas, que se creía extinta: cría con caparazón de piedra; la 2.ª, coraza de piedra y hierro. |
-| Pok130. Tortuga gigante | 063-2 | 2.ª | Acero/Roca | Bastiodon (Q4, TF) | 1,5 m |  |  |
+| Pok121. Toxukunk | 053-2 (hecha) | 2.ª | Veneno | Skuntank (Q3, EN) | 1,0 m |  |  |
+| Pok122. Ironthorn | 065-1 (hecha) | 1.ª | Acero | Bronzor (Q2, TF) | 0,5 m | La Laguna | Farol de hierro de calle antigua con una llamita dentro; la 2.ª, farol grande que alumbra a las ánimas. |
+| Pok123. Ironplasm | 065-2 (hecha) | 2.ª | Acero/Espectral | Bronzong (Q4, TF) | 1,3 m |  |  |
+| Pok124. Coppernum | 072 (hecha) | única | Acero | Mawile (Q2, TF) | 0,6 m | La Laguna (rara) | Aldaba de bronce con cara, de las puertas antiguas, que muerde. |
+| Pok125. Waterbob | 002-1 (hecha) | 1.ª | Agua | Azurill (Q1, TE) | 0,3 m | Puerto de la Cruz | Tortuga boba: cría recién salida del huevo; la 2.ª, tortuga marina joven; la 3.ª, gran tortuga marina. |
+| Pok126. Wasertor | 002-2 (hecha) | 2.ª | Agua | Marill (Q1, EN) | 0,8 m |  |  |
+| Pok127. Wasertan | 002-3 (hecha) | 3.ª | Agua | Azumarill (Q3, EN) | 1,8 m |  |  |
+| Pok128. Grandmar | 074 (hecha) | única | Agua | Luvdisc (Q2, EN) | 0,6 m | Puerto de la Cruz | Vieja: pez loro rojo y redondo de los charcos. |
+| Pok129. Slurpital | 063-1 (hecha) | 1.ª | Acero | Shieldon (Q2, TF) | 0,5 m | Cueva del Viento | Tortuga gigante de las islas, que se creía extinta: cría con caparazón de piedra; la 2.ª, coraza de piedra y hierro. |
+| Pok130. Snailito | 063-2 (hecha) | 2.ª | Acero/Roca | Bastiodon (Q4, TF) | 1,5 m |  |  |
 | Pok131. Ishiro | 062-1 (hecha) | 1.ª | Roca A | Cranidos (Q2, AF) | 0,9 m | Cueva del Viento | Lámina del autor (dino-casco-roca.jpg): dinosaurio con casco de roca. Ishiradon es la estrella de la líder de Roca. |
 | Pok132. Ishiradon | 062-2 (hecha) | 2.ª | Roca A | Rampardos (Q4, AF) | 1,6 m |  |  |
 | Pok133. Ánima de lava | 089 | única | Espectral | Spiritomb (Q4, EN) | 1,0 m | Cueva del Viento (rara) | Ánima atrapada en una lágrima de lava del tubo volcánico. |
-| Pok134. Guincho | 075 | única | Aire | Skarmory (Q3, TF) | 1,7 m | Teno y Masca | Guincho: águila pescadora de los acantilados. |
-| Pok135. Delfín | 059-1 | 1.ª | Agua | Buizel (Q2, AF) | 0,8 m | Los Gigantes (costa) | Delfín mular: cría juguetona; la 2.ª, delfín acróbata. |
-| Pok136. Delfín | 059-2 | 2.ª | Agua | Floatzel (Q4, AF) | 2,0 m |  |  |
-| Pok137. Morena | 047-1 | 1.ª | Oscuridad | Carvanha (Q2, AF) | 0,8 m | Los Gigantes (costa) | Morena de las grietas; la 2.ª, gran morena negra. |
-| Pok138. Morena | 047-2 | 2.ª | Oscuridad/Agua | Sharpedo (Q3, AF) | 2,5 m |  |  |
-| Pok139. Calamar gigante | 090 | única | Hielo/Agua | Lapras (Q4, EN) | 3,5 m | Los Gigantes (costa) (rara) | Calamar gigante de las aguas profundas y frías. |
-| Pok140. Neverita | 058-1 | 1.ª | Hielo | Snorunt (Q2, EN) | 0,5 m | Las Cañadas | Neverita: cría que guarda nieve en su caparazón, como los pozos de nieve del Teide; la 2.ª, grande y helada. |
-| Pok141. Neverita | 058-2 | 2.ª | Hielo | Glalie (Q4, EN) | 1,5 m |  |  |
-| Pok142. Escarcha | 015-1 | 1.ª | Hielo | Solosis (Q1, AE) | 0,3 m | Las Cañadas | Cristalito de escarcha de las retamas; la 2.ª, ramillete de cristales; la 3.ª, gran flor de hielo. |
-| Pok143. Escarcha | 015-2 | 2.ª | Hielo | Duosion (Q2, AE) | 0,6 m |  |  |
-| Pok144. Escarcha | 015-3 | 3.ª | Hielo/Mental | Reuniclus (Q4, AE) | 1,0 m |  |  |
-| Pok145. Tajinaste | 019-1 | 1.ª | Planta | Budew (Q1, AE) | 0,3 m | Las Cañadas | Tajinaste: brote; la 2.ª, con espigas de flores; la 3.ª, gran torre de flores rojas que suelta polen tóxico. |
-| Pok146. Tajinaste | 019-2 | 2.ª | Veneno/Planta | Roselia (Q3, AE) | 0,8 m |  |  |
-| Pok147. Tajinaste | 019-3 | 3.ª | Veneno/Planta | Roserade (Q4, AE) | 2,0 m |  |  |
-| Pok148. Guardián del Sello | 101 | única | Ancestral/Aire | Rayquaza (Q5, EN) | 7,0 m | El Teide, la cima (leyenda) | Guardián del Sello, que vive en lo alto del Teide. |
-| Pok149. Guardián del hielo | 099 | única | Hielo | Regice (Q5, TE) | 2,0 m | Cueva del Hielo del Teide (leyenda) | Guardián de la Cueva del Hielo, junto a la cima del Teide. |
+| Pok135. Barskew | 059-1 (hecha) | 1.ª | Agua | Buizel (Q2, AF) | 0,8 m | Los Gigantes (costa) | Delfín mular: cría juguetona; la 2.ª, delfín acróbata. |
+| Pok136. Mulartin | 059-2 (hecha) | 2.ª | Agua | Floatzel (Q4, AF) | 2,0 m |  |  |
+| Pok137. Bastir | 047-1 (hecha) | 1.ª | Oscuridad | Carvanha (Q2, AF) | 0,8 m | Los Gigantes (costa) | Morena de las grietas; la 2.ª, gran morena negra. |
+| Pok138. Burnet | 047-2 (hecha) | 2.ª | Oscuridad/Agua | Sharpedo (Q3, AF) | 2,5 m |  |  |
+| Pok139. Squititan | 090 (hecha) | única | Hielo/Agua | Lapras (Q4, EN) | 3,5 m | Los Gigantes (costa) (rara) | Calamar gigante de las aguas profundas y frías. |
+| Pok140. Foxyce | 058-1 (hecha) | 1.ª | Hielo | Snorunt (Q2, EN) | 0,5 m | Las Cañadas | Neverita: cría que guarda nieve en su caparazón, como los pozos de nieve del Teide; la 2.ª, grande y helada. |
+| Pok141. Foxartic | 058-2 (hecha) | 2.ª | Hielo | Glalie (Q4, EN) | 1,5 m |  |  |
+| Pok142. Wallice | 015-1 (hecha) | 1.ª | Hielo | Solosis (Q1, AE) | 0,4 m | Las Cañadas | Cristalito de escarcha de las retamas; la 2.ª, ramillete de cristales; la 3.ª, gran flor de hielo. |
+| Pok143. Fortrice | 015-2 (hecha) | 2.ª | Hielo | Duosion (Q2, AE) | 1,0 m |  |  |
+| Pok144. Glacient | 015-3 (hecha) | 3.ª | Hielo/Mental | Reuniclus (Q4, AE) | 2,0 m |  |  |
+| Pok145. Lizyard | 019-1 (hecha) | 1.ª | Planta | Budew (Q1, AE) | 0,3 m | Las Cañadas | Tajinaste: brote; la 2.ª, con espigas de flores; la 3.ª, gran torre de flores rojas que suelta polen tóxico. |
+| Pok146. Lizeven | 019-2 (hecha) | 2.ª | Veneno/Planta | Roselia (Q3, AE) | 0,8 m |  |  |
+| Pok147. Lizatox | 019-3 (hecha) | 3.ª | Veneno/Planta | Roserade (Q4, AE) | 2,0 m |  |  |
+| Pok148. Quetzaón | 101 (hecha) | única | Ancestral/Aire | Rayquaza (Q5, EN) | 7,0 m | El Teide, la cima (leyenda) | Guardián del Sello, que vive en lo alto del Teide. |
+| Pok149. Hieltitan | 099 (hecha) | única | Hielo | Regice (Q5, TE) | 2,0 m | Cueva del Hielo del Teide (leyenda) | Guardián de la Cueva del Hielo, junto a la cima del Teide. |
 | Pok191. Magmín | 016-1 | 1.ª | Infernal A | Litwick (Q1, AE) | 0,4 m | Las Cañadas | Lámina del autor. Nace del Teide: vive en Las Cañadas (autor, 2026-11-17). |
 | Pok192. Lavtún | 016-2 | 2.ª | Infernal A | Lampent (Q2, AE) | 1,0 m |  |  |
 | Pok193. Teidrón | 016-3 | 3.ª | Infernal A | Chandelure (Q4, AE) | 2,2 m |  |  |
@@ -405,7 +404,7 @@ nombre lo pone el autor. La idea va en la primera forma de cada especie.
 
 | Pokédex | Id interno | Forma | Tipos | Estadísticas de | Altura | Zona | Idea |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Pok46. Leyenda de tierra | 091 | única | Tierra/Espectral | Groudon (Q5, AF) | 4,5 m | El fondo de La Caldera (leyenda) | La leyenda de tierra, del pueblo del Llano: duerme en el fondo de La Caldera de Taburiente. |
+| Pok46. Soulbiter | 091 (hecha) | única | Tierra/Espectral | Groudon (Q5, AF) | 4,5 m | El fondo de La Caldera (leyenda) | La leyenda de tierra, del pueblo del Llano: duerme en el fondo de La Caldera de Taburiente. |
 | Pok172. Flor de cumbre | 045-1 | 1.ª | Planta | Petilil (Q1, AE) | 0,5 m | La Caldera de Taburiente | Capullo de flor de cumbre; la 2.ª, bailarina de pétalos. |
 | Pok173. Flor de cumbre | 045-2 | 2.ª | Planta | Lilligant (Q4, AE) | 1,1 m |  |  |
 | Pok174. Pelotero | 086 | única | Bicho/Tierra | Pinsir (Q4, AF) | 1,4 m | La Caldera de Taburiente | Escarabajo pelotero que empuja una bola de tierra más grande que él. |

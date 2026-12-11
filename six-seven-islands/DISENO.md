@@ -140,8 +140,8 @@ la zona siguiente**. El fallo **le devuelve al refugio con menos dinero**.
   - Agua, que no acaba en Hielo: un caimán con una burbuja de agua en la cabeza;
   - Planta, que acaba en chamán (Planta/Mental): un lagarto con hojas y musgo;
   - Infernal: un mono de fuego que acaba en arquero con armadura, Infernal/Acero solo en la 3.ª y
-    con estadísticas como Fennekin, Braixen y Delphox (autor, 2026-12-11; antes, un elefante). Los
-    nombres, provisionales: los del elefante hasta que el autor dé los suyos;
+    con estadísticas como Fennekin, Braixen y Delphox (autor, 2026-12-11; antes, un elefante). Se
+    llaman Auris, Orejuz y Mimiflam (autor, 2026-12-11);
   - Roca, con Veneno en la segunda y la tercera forma: un armadillo de piedra. Sustituye a
     Planta/Veneno. Su historia se hace con el autor (la del museo es provisional).
   - **Ciclo del autor:** el agua gana a la roca, la roca al fuego, el fuego a la planta y la
