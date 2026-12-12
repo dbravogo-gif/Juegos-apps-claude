@@ -106,6 +106,11 @@ export class Partida implements Subsistema {
   equipo: Criatura[] = [];
   /** La caja del refugio: las que no caben en el equipo (core/caja.ts; autor, 2026-12-11). */
   caja: Criatura[] = [];
+  /**
+   * Las formas que has tenido alguna vez (capturadas, evolucionadas o regaladas): en combate, un
+   * cubo junto al nombre de la salvaje dice si ya la tienes (autor, 2026-12-12).
+   */
+  readonly capturadas = new Set<string>();
   mochila: Record<string, number> = {};
   /** El repartidor de experiencia, encendido o apagado desde la mochila (D3, 2026-11-26). */
   repartir = false;
@@ -247,6 +252,7 @@ export class Partida implements Subsistema {
       explorar: structuredClone(this.estado),
       equipo: structuredClone(this.equipo),
       ...(this.caja.length ? { caja: structuredClone(this.caja) } : {}),
+      capturadas: [...this.registrarCapturadas()],
       mochila: { ...this.mochila },
       ultimoRefugio: this.ultimoRefugio,
       refugios: { ...this.refugios },
@@ -282,6 +288,12 @@ export class Partida implements Subsistema {
     this.ctx.eventos.emit('jugador:elegido', { nombre: this.nombre, persona: this.persona });
     this.ctx.eventos.emit('zona:entrar', { zonaId: this.estado.zona });
     this.guardar();
+  }
+
+  /** Apunta las formas del equipo y de la caja (lo nuevo: capturas, evoluciones y regalos). */
+  registrarCapturadas(): Set<string> {
+    for (const c of [...this.equipo, ...this.caja]) this.capturadas.add(c.especie);
+    return this.capturadas;
   }
 
   guardar(): void {
@@ -475,6 +487,9 @@ export class Partida implements Subsistema {
     }
     this.equipo = cambiarRetiradas(g.equipo, ESPECIES_RETIRADAS, DATOS);
     this.caja = cambiarRetiradas(g.caja ?? [], ESPECIES_RETIRADAS, DATOS);
+    this.capturadas.clear();
+    for (const e of g.capturadas ?? []) if (DATOS.especies[e]) this.capturadas.add(e);
+    this.registrarCapturadas();
     this.mochila = g.mochila;
     this.ultimoRefugio = this.interiores.has(g.ultimoRefugio) ? g.ultimoRefugio : this.datos.refugio;
     this.refugios = { ...g.refugios };
