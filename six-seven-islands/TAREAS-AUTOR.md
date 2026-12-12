@@ -104,7 +104,7 @@ En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a ot
    (de 0,1 m en 0,1 m, y desde 2 m, de medio en medio); A la prueba en un combate; Esc sale. Se guarda en
    tu navegador y se ve al momento en tu partida. Al acabar: Z → Desarrollador → **Copiar cambios de
    alturas** → Intro, y me pegas el texto en el chat; así valen para todos.
-2. **Experiencia +35 %** (los entrenadores siguen igual). Juega el principio: ¿subes ya a buen ritmo?
+2. **Experiencia ×1,62** (2026-12-12: otro 20 % sobre el +35 %; los entrenadores siguen igual). ¿Subes ya a buen ritmo?
    ¿Se hace demasiado fácil después?
 
 **Nuevo (2026-12-11, noche): La Gomera, fase 2.** Viajar a otra isla → La Gomera; tras la escena del
