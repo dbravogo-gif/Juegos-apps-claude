@@ -164,6 +164,26 @@ function chipTipo(t: string): string {
 }
 /** Los tipos de una criatura, en sus colores, para ponerlos bajo su nombre (autor, 2026-11-19). */
 const chipsTipos = (tipos: readonly string[]) => tipos.map(chipTipo).join('');
+/**
+ * El estado alterado, junto a los tipos (autor, 2026-12-12: «puedes quemar a alguien pero no lo
+ * ves»). En sustantivo, para no dar género a la criatura.
+ */
+const CHIP_ESTADO: Record<string, { texto: string; fondo: string; letra: string }> = {
+  quemado: { texto: 'Quemadura', fondo: '#E2552B', letra: '#FFFFFF' },
+  dormido: { texto: 'Sueño', fondo: '#8C8FA8', letra: '#FFFFFF' },
+  paralizado: { texto: 'Parálisis', fondo: '#E8C21A', letra: '#2B2320' },
+  envenenado: { texto: 'Veneno', fondo: '#9B4FB0', letra: '#FFFFFF' },
+  intoxicado: { texto: 'Veneno grave', fondo: '#6E2C86', letra: '#FFFFFF' },
+};
+/** El cubo de la salvaje que ya tienes: un cubo pequeño en perspectiva, dibujo propio. */
+const CUBO_CAPTURADA =
+  '<svg class="combate-capturada" viewBox="0 0 20 20" role="img" aria-label="Ya la tienes"><title>Ya la tienes</title>' +
+  '<path d="M10 2 L17 6 L10 10 L3 6 Z" fill="#FFF6E0"/><path d="M3 6 L10 10 L10 18 L3 14 Z" fill="#F2B544"/><path d="M17 6 L10 10 L10 18 L17 14 Z" fill="#C9822B"/>' +
+  '<path d="M10 2 L17 6 L17 14 L10 18 L3 14 L3 6 Z M3 6 L10 10 L17 6 M10 10 L10 18" fill="none" stroke="#2B2320" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+const chipEstado = (estado: string | null | undefined) => {
+  const e = estado ? CHIP_ESTADO[estado] : undefined;
+  return e ? `<i class="combate-estado" style="background:${e.fondo};color:${e.letra}">${e.texto}</i>` : '';
+};
 const ESTADISTICA: Record<string, string> = { fuerza: 'la fuerza', escudo: 'el escudo', magia: 'la magia', resMagica: 'la resistencia mágica', celeridad: 'la celeridad' };
 
 type Fase = 'fuera' | 'entrando' | 'mensajes' | 'menu' | 'barra' | 'saliendo';
@@ -324,6 +344,8 @@ export class Combate implements Subsistema {
   private texto!: HTMLParagraphElement;
   private menu!: HTMLDivElement;
   private botones: HTMLSpanElement[] = [];
+  /** El estado alterado que se ve en cada hueco, al ritmo de los mensajes (no el del final del turno). */
+  private estadoVisto: (string | null)[] = [null, null, null, null];
   private fichas: { dueno: HTMLElement; nombre: HTMLElement; nivel: HTMLElement; chips: HTMLElement; etapas: HTMLElement; relleno: HTMLElement; numeros: HTMLElement | null; exp: HTMLElement | null; expCaja: HTMLElement | null }[] = [];
   /**
    * La experiencia que enseña la barra de cada criatura tuya (por uid). Va con los mensajes, no con el
@@ -1206,9 +1228,20 @@ export class Combate implements Subsistema {
           });
           break;
         }
-        case 'estado':
-          this.encolar({ texto: ev.estado === 'colera' ? `¡${ev.nombre} se ha puesto en cólera!` : `¡${ev.nombre} está ${ev.estado}!`, duracion: 1, saltable: true });
+        case 'estado': {
+          const p = this.pos(ev.ref);
+          this.encolar({
+            texto: ev.estado === 'colera' ? `¡${ev.nombre} se ha puesto en cólera!` : `¡${ev.nombre} está ${ev.estado}!`,
+            duracion: 1,
+            saltable: true,
+            empezar: () => {
+              if (ev.estado === 'colera') return;
+              this.estadoVisto[p] = ev.estado;
+              this.pintarChips(p);
+            },
+          });
           break;
+        }
         // La cólera y la ceguera (PLAN-ATAQUES.md).
         case 'arrebato':
           this.encolar({ texto: `¡${ev.nombre} está en cólera y usa otro ataque!`, duracion: 1, saltable: true });
@@ -1341,7 +1374,20 @@ export class Combate implements Subsistema {
               animar: (t) => this.animarLanzamiento(t, hecho),
             });
           } else {
-            this.encolar({ texto: ev.lado === 0 ? `Usas ${nombre}.` : `El entrenador usa ${nombre}.`, duracion: 1, saltable: true });
+            // Un remedio sobre la que está luchando le quita el estado de la ficha.
+            const uid = o?.tipo === 'remedio' && ev.objetivo !== null ? this.estado?.lados[ev.lado].equipo[ev.objetivo]?.uid : undefined;
+            this.encolar({
+              texto: ev.lado === 0 ? `Usas ${nombre}.` : `El entrenador usa ${nombre}.`,
+              duracion: 1,
+              saltable: true,
+              empezar: () => {
+                for (let p = 0; p < 4; p++) {
+                  if (!uid || this.uidEn[p] !== uid) continue;
+                  this.estadoVisto[p] = null;
+                  this.pintarChips(p);
+                }
+              },
+            });
           }
           break;
         }
@@ -1401,6 +1447,19 @@ export class Combate implements Subsistema {
                 : `No te quedan criaturas que puedan luchar… ${vuelta}.`,
           };
           if (textos[ev.resultado]) this.encolar({ texto: textos[ev.resultado], duracion: 1.8, saltable: true });
+          break;
+        }
+        case 'despierta': {
+          const p = this.pos(ev.ref);
+          this.encolar({
+            texto: `¡${ev.nombre} se despierta!`,
+            duracion: 1,
+            saltable: true,
+            empezar: () => {
+              this.estadoVisto[p] = null;
+              this.pintarChips(p);
+            },
+          });
           break;
         }
         default:
@@ -1799,6 +1858,7 @@ export class Combate implements Subsistema {
     f.nombre.textContent = nombreDe(c, DATOS);
     f.nivel.textContent = `Nv. ${c.nivel}`;
     this.tiposEn[p] = chipsTipos(DATOS.especies[c.especie].tipos);
+    if (deGolpe) this.estadoVisto[p] = c.estado?.tipo ?? null;
     this.pintarChips(p);
     if (deGolpe) this.pintarVida(p, c.vida, vidaMaxima(c, DATOS), true);
   }
@@ -1828,17 +1888,20 @@ export class Combate implements Subsistema {
     this.pintarExp(p);
     this.pintarDueno(p, ficha.uid);
     f.nombre.textContent = ficha.brillante ? `${ficha.nombre} ✦` : ficha.nombre;
+    // La salvaje que ya tienes (o has tenido), con un cubo junto al nombre (autor, 2026-12-12).
+    if (p >= 2 && !this.entrenador && this.partida.registrarCapturadas().has(ficha.especie)) f.nombre.insertAdjacentHTML('beforeend', CUBO_CAPTURADA);
     f.nivel.textContent = `Nv. ${ficha.nivel}`;
     // La que entra llega sin subidas ni bajadas (en el núcleo se ponen a cero al cambiar).
     this.etapasVistas[p] = {};
     this.tiposEn[p] = chipsTipos(DATOS.especies[ficha.especie].tipos);
+    this.estadoVisto[p] = ficha.estado;
     this.pintarChips(p);
     this.pintarVida(p, ficha.vida, ficha.vidaMax, true);
   }
 
   /** Los chips de una ficha: sus tipos y, detrás, lo que lleva subido o bajado. */
   private pintarChips(p: number, nueva?: EstadisticaCombate): void {
-    this.fichas[p]!.chips.innerHTML = this.tiposEn[p] + chipsEtapas(this.etapasVistas[p], nueva);
+    this.fichas[p]!.chips.innerHTML = this.tiposEn[p] + chipEstado(this.estadoVisto[p]) + chipsEtapas(this.etapasVistas[p], nueva);
     this.fichas[p]!.etapas.innerHTML = filaEtapas(this.etapasVistas[p]);
   }
 

@@ -41,6 +41,8 @@ export interface Guardado {
   repartir?: boolean;
   /** Las criaturas de la caja del refugio (desde el 2026-12-11; si falta, vacía). */
   caja?: Criatura[];
+  /** Las especies (formas) que has tenido alguna vez, para el cubo junto al nombre (desde el 2026-12-12). */
+  capturadas?: string[];
 }
 
 /**

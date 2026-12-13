@@ -1472,6 +1472,14 @@ body {
   font: 700 18px/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
+/* El cubo de la salvaje que ya tienes, junto a su nombre. */
+.combate-capturada {
+  width: 18px;
+  height: 18px;
+  margin-left: 6px;
+  vertical-align: -3px;
+}
+
 .combate-nivel {
   float: right;
   margin: 2px 0 0;
