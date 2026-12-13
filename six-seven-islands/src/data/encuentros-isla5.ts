@@ -11,6 +11,8 @@ export const ENCUENTROS_ISLA5: TablaEncuentros = {
     { especie: 'c017-3', nivel: [38, 40], peso: 25 },
     { especie: 'c054-2', nivel: [38, 40], peso: 25 },
     { especie: 'c044-2', nivel: [38, 40], peso: 25 },
+    // Silbador, su primera forma (evoluciona a los 44; autor, 2026-12-13: llegó el lote de La Gomera).
+    { especie: 'c006-1', nivel: [38, 40], peso: 15 },
   ],
   // La laurisilva de Garajonay, con niebla: plantas, bichos y lo que vuela entre los laureles.
   garajonay: [
@@ -19,6 +21,9 @@ export const ENCUENTROS_ISLA5: TablaEncuentros = {
     { especie: 'c061-2', nivel: [39, 41], peso: 20 },
     { especie: 'c032-2', nivel: [39, 41], peso: 20 },
     { especie: 'c038-2', nivel: [40, 41], peso: 20 },
+    // El duende y la bruma de la laurisilva, sus primeras formas (evolucionan a los 44).
+    { especie: 'c014-1', nivel: [39, 41], peso: 15 },
+    { especie: 'c046-1', nivel: [39, 41], peso: 15 },
   ],
   // El malpaís de los Roques de Agando y los bancales de Chipude: piedra, tierra y lo que vuela alto.
   chipude: [

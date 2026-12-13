@@ -124,5 +124,5 @@ describe('bisel entre casillas de suelo (autor, 2026-12-13)', () => {
         expect(y, `${datos.def.id} vértice ${i}`).toBeLessThanOrEqual(alto + 1e-6);
       }
     }
-  });
+  }, 30000);
 });

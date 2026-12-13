@@ -78,6 +78,10 @@ export const RETOQUE: Readonly<Record<string, { luz?: number; giro?: number; pie
   'criaturas/x1-3.glb': { giro: Math.PI / 2 },
   'criaturas/x1-2r.glb': { giro: -0.45 },
   'criaturas/x1-3r.glb': { giro: -0.45 },
+  // Mormentus y Malpax (2026-12-13): dos gigantes de piedra que en tu lado del combate se veían casi de
+  // espaldas; un poco de lado, como los robots.
+  'criaturas/046-2.glb': { giro: -1.1 },
+  'criaturas/048-2.glb': { giro: -0.5 },
 };
 
 const materiales = new Map<string, Material>();

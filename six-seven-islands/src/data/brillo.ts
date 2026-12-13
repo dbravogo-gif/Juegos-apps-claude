@@ -12,12 +12,14 @@ export const TONO_BRILLO: Readonly<Record<string, TonosBrillo>> = {
   'c003': { tono: 73, objetivo: 200, negro: 295, estilo: 'A' }, // saturación 0.084, luz 0.76
   'c004': { tono: 77, objetivo: 325, negro: 140, estilo: 'B' }, // saturación 0.052, luz 0.54
   'c005': { tono: 63, objetivo: 235, negro: 325, estilo: 'B' }, // saturación 0.061, luz 0.54
+  'c006': { tono: 286, objetivo: 25, negro: 200, estilo: 'A' }, // saturación 0.077, luz 0.5
   'c007': { tono: 171, objetivo: 25, negro: 235, estilo: 'B' }, // saturación 0.047, luz 0.59
   'c009': { tono: 59, objetivo: 140, negro: 265, estilo: 'B' }, // saturación 0.074, luz 0.67
   'c010': { tono: 66, objetivo: 235, negro: 325, estilo: 'A' }, // saturación 0.054, luz 0.54
   'c011': { tono: 83, objetivo: 170, negro: 355, estilo: 'B' }, // saturación 0.042, luz 0.69
   'c012': { tono: 53, objetivo: 200, negro: 295, estilo: 'C' }, // saturación 0.043, luz 0.48
   'c013': { tono: 51, objetivo: 265, negro: 170, estilo: 'C' }, // saturación 0.078, luz 0.51
+  'c014': { tono: 304, objetivo: 140, negro: 25, estilo: 'C' }, // saturación 0.045, luz 0.53
   'c015': { tono: 239, objetivo: 110, negro: 355, estilo: 'A' }, // saturación 0.051, luz 0.81
   'c017': { tono: 3, objetivo: 140, negro: 235, estilo: 'B' }, // saturación 0.083, luz 0.58
   'c018': { tono: 39, objetivo: 295, negro: 200, estilo: 'A' }, // saturación 0.083, luz 0.71
@@ -39,7 +41,10 @@ export const TONO_BRILLO: Readonly<Record<string, TonosBrillo>> = {
   'c042': { tono: 271, objetivo: 85, negro: 355, estilo: 'B' }, // saturación 0.119, luz 0.65
   'c043': { tono: 37, objetivo: 140, negro: 265, estilo: 'B' }, // saturación 0.079, luz 0.54
   'c044': { tono: 83, objetivo: 325, negro: 235, estilo: 'A' }, // saturación 0.08, luz 0.78
+  'c046': { tono: 279, objetivo: 170, negro: 55, estilo: 'B' }, // saturación 0.051, luz 0.54
   'c047': { tono: 303, objetivo: 170, negro: 55, estilo: 'C' }, // saturación 0.049, luz 0.46
+  'c048': { tono: 44, objetivo: 200, negro: 295, estilo: 'B' }, // saturación 0.124, luz 0.55
+  'c049': { tono: 297, objetivo: 110, negro: 235, estilo: 'A' }, // saturación 0.069, luz 0.63
   'c050': { tono: 127, objetivo: 235, negro: 25, estilo: 'B' }, // saturación 0.105, luz 0.67
   'c051': { tono: 212, objetivo: 85, negro: 355, estilo: 'A' }, // saturación 0.055, luz 0.68
   'c052': { tono: 292, objetivo: 110, negro: 200, estilo: 'B' }, // saturación 0.065, luz 0.68

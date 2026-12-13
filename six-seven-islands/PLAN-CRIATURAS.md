@@ -21,8 +21,8 @@ modelo se llaman «PokN. Nombre» (autor, 2026-11-17): N es su número en esta l
 nunca, y el nombre es el suyo o su apodo. Se suben a `conceptos/criaturas/meshy/`. Para que Gemini te las vaya
 diciendo de una en una: `conceptos/criaturas/guia-gemini.txt`, que lleva sus instrucciones arriba.
 
-**Coste.** Faltan 60 criaturas (hay 142 hechas). A 15 créditos cada una
-(Smart Topology y textura, precio comprobado el 2026-11-07), son unos 900 créditos sin
+**Coste.** Faltan 48 criaturas (hay 154 hechas). A 15 créditos cada una
+(Smart Topology y textura, precio comprobado el 2026-11-07), son unos 720 créditos sin
 contar repeticiones. Por isla, en la tabla de abajo.
 
 ## Las cuentas
@@ -60,10 +60,10 @@ Todas cuadran: si no, el script no genera nada.
 | Fuerteventura | 30 | 30 | 0 | 0 |
 | Gran Canaria | 37 | 37 | 0 | 0 |
 | Tenerife | 39 | 39 | 6 | 90 |
-| La Gomera | 14 | 23 | 23 | 345 |
-| La Palma | 11 | 17 | 16 | 240 |
+| La Gomera | 20 | 23 | 13 | 195 |
+| La Palma | 12 | 17 | 14 | 210 |
 | El Hierro | 12 | 14 | 14 | 210 |
-| **Total** | | **202** | **60** | **900** |
+| **Total** | | **202** | **48** | **720** |
 
 Lanzarote incluye las 15 iniciales. Las leyendas, desde la mitad del viaje (autor, 2026-11-20).
 
@@ -377,16 +377,16 @@ nombre lo pone el autor. La idea va en la primera forma de cada especie.
 | Pokédex | Id interno | Forma | Tipos | Estadísticas de | Altura | Zona | Idea |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Pok43. Leyenda verde | 094 | única | Planta/Tierra | Dialga (Q5, AE) | 4,0 m | Garajonay, el jardín de las Hespérides (leyenda) | La leyenda verde, del pueblo del Hoyo: escondida en la laurisilva de Garajonay, el jardín de las Hespérides de los antiguos; guarda frutos de oro y sangra savia de drago. |
-| Pok150. Silbador | 006-1 | 1.ª | Mental | Ralts (Q1, AE) | 0,4 m | Hermigua y Agulo | Silbador: criaturita de orejas enormes que habla silbando, como el silbo gomero; la 2.ª, con orejas como alas; la 3.ª, alta y elegante, habla con la mente. |
-| Pok151. Silbador | 006-2 | 2.ª | Mental | Kirlia (Q1, AE) | 0,8 m |  |  |
-| Pok152. Silbador | 006-3 | 3.ª | Mental | Gardevoir (Q4, AE) | 1,6 m |  |  |
-| Pok153. Caracol hipnótico | 049-1 | 1.ª | Mental | Spoink (Q2, TE) | 0,5 m | Valle Gran Rey | Caracol de concha en espiral que hipnotiza; la 2.ª, gran caracol de concha brillante. |
-| Pok154. Caracol hipnótico | 049-2 | 2.ª | Mental | Grumpig (Q3, TE) | 0,9 m |  |  |
-| Pok155. Duende de laurisilva | 014-1 | 1.ª | Espectral | Gothita (Q1, TE) | 0,4 m | Garajonay | Duende de musgo y niebla de la laurisilva; la 2.ª, más alto, con barba de líquenes; la 3.ª, guardiana del bosque. |
-| Pok156. Duende de laurisilva | 014-2 | 2.ª | Espectral | Gothorita (Q2, TE) | 0,7 m |  |  |
-| Pok157. Duende de laurisilva | 014-3 | 3.ª | Espectral/Planta | Gothitelle (Q4, TE) | 1,5 m |  |  |
-| Pok158. Bruma | 046-1 | 1.ª | Espectral | Munna (Q1, AE) | 0,6 m | Garajonay | Bruma: nubecilla de niebla con ojos que da sueño; la 2.ª, gran nube de niebla que viaja con el viento. |
-| Pok159. Bruma | 046-2 | 2.ª | Espectral/Aire | Musharna (Q4, AE) | 1,1 m |  |  |
+| Pok150. Extrafil | 006-1 (hecha) | 1.ª | Mental | Ralts (Q1, AE) | 0,4 m | Hermigua y Agulo | Silbador: criaturita de orejas enormes que habla silbando, como el silbo gomero; la 2.ª, con orejas como alas; la 3.ª, alta y elegante, habla con la mente. |
+| Pok151. Extravious | 006-2 (hecha) | 2.ª | Mental | Kirlia (Q1, AE) | 0,8 m |  |  |
+| Pok152. Extrasion | 006-3 (hecha) | 3.ª | Mental | Gardevoir (Q4, AE) | 1,6 m |  |  |
+| Pok153. Mentug | 049-1 (hecha) | 1.ª | Mental | Spoink (Q2, TE) | 0,5 m | Valle Gran Rey | Caracol de concha en espiral que hipnotiza; la 2.ª, gran caracol de concha brillante. |
+| Pok154. Psitug | 049-2 (hecha) | 2.ª | Mental | Grumpig (Q3, TE) | 0,9 m |  |  |
+| Pok155. Facetasm | 014-1 (hecha) | 1.ª | Espectral | Gothita (Q1, TE) | 0,4 m | Garajonay | Duende de musgo y niebla de la laurisilva; la 2.ª, más alto, con barba de líquenes; la 3.ª, guardiana del bosque. |
+| Pok156. Deadtasm | 014-2 (hecha) | 2.ª | Espectral | Gothorita (Q2, TE) | 0,7 m |  |  |
+| Pok157. Deadyard | 014-3 (hecha) | 3.ª | Espectral/Planta | Gothitelle (Q4, TE) | 1,5 m |  |  |
+| Pok158. Muria | 046-1 (hecha) | 1.ª | Espectral | Munna (Q1, AE) | 0,6 m | Garajonay | Bruma: nubecilla de niebla con ojos que da sueño; la 2.ª, gran nube de niebla que viaja con el viento. |
+| Pok159. Mormentus | 046-2 (hecha) | 2.ª | Espectral/Aire | Musharna (Q4, AE) | 1,1 m |  |  |
 | Pok160. Coruja | 064-1 | 1.ª | Oscuridad | Zorua (Q2, AE) | 0,4 m | Garajonay | Coruja (lechuza) que crea ilusiones; la 2.ª, gran lechuza de cara blanca como una máscara. |
 | Pok161. Coruja | 064-2 | 2.ª | Oscuridad/Mental | Zoroark (Q4, AE) | 1,2 m |  |  |
 | Pok162. Miralín | 066-1 | 1.ª | Mental A | Elgyem (Q2, AE) | 0,5 m | Roque de Agando | Lámina del autor. |
@@ -418,8 +418,8 @@ nombre lo pone el autor. La idea va en la primera forma de cada especie.
 | Pok182. Cochinilla | 055-2 | 2.ª | Bicho | Crustle (Q3, TF) | 1,4 m |  |  |
 | Pok183. Diablillo | 069-1 | 1.ª | Infernal | Darumaka (Q2, AF) | 0,6 m | Los Llanos y Tazacorte | Diablillo de fuegos artificiales, como el de las fiestas de Tijarafe; la 2.ª, gran diablo que escupe cohetes. |
 | Pok184. Diablillo | 069-2 | 2.ª | Infernal/Oscuridad | Darmanitan (Q4, AF) | 1,3 m |  |  |
-| Pok185. Tea | 048-1 | 1.ª | Infernal | Numel (Q2, AE) | 0,7 m | Fuencaliente | Tea: tronquito de pino resinoso con una llama; la 2.ª, gran tocón de tea ardiendo. |
-| Pok186. Tea | 048-2 | 2.ª | Infernal | Camerupt (Q3, AE) | 1,9 m |  |  |
+| Pok185. Lavax | 048-1 (hecha) | 1.ª | Infernal | Numel (Q2, AE) | 0,7 m | Fuencaliente | Tea: tronquito de pino resinoso con una llama; la 2.ª, gran tocón de tea ardiendo. |
+| Pok186. Malpax | 048-2 (hecha) | 2.ª | Infernal | Camerupt (Q3, AE) | 1,9 m |  |  |
 | Pok187. Guardián de las estrellas | 098 | única | Acero/Mental | Cobalion (Q5, TF) | 2,0 m | El observatorio del Roque (leyenda) | Guardián de las estrellas, en el observatorio del Roque. |
 
 ### El Hierro

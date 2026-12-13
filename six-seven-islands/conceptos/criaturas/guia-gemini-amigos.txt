@@ -2,7 +2,7 @@ INSTRUCCIONES PARA GEMINI
 
 Vamos a generar las criaturas de mi juego de una en una, con el estilo de imagen de la sección
 «CÓMO TIENEN QUE SER LAS IMÁGENES», más abajo. Abajo tienes la lista completa, numerada. Es mi plan: 203 criaturas,
-de las que 142 ya están hechas.
+de las que 154 ya están hechas.
 
 CÓMO VAMOS
 - Al empezar, y cada vez que te diga «siguiente», dime cuál toca, con este formato:
@@ -411,75 +411,25 @@ Pok43. Leyenda verde, sin evolución
    Zona: Garajonay, el jardín de las Hespérides (leyenda), La Gomera (sale tras la Liga)
    Idea: La leyenda verde, del pueblo del Hoyo: escondida en la laurisilva de Garajonay, el jardín de las Hespérides de los antiguos; guarda frutos de oro y sangra savia de drago.
 
-Pok150. Silbador, 1.ª forma de 3
-   Tipo: Mental (la línea: Mental → Mental → Mental)
-   Fuerza: quintil 1 de 5, de las más flojas. Papel: atacante especial.
-   Estadísticas como: Ralts (la línea: Ralts → Kirlia → Gardevoir). Solo de referencia: que no se parezca.
-   Zona: Hermigua y Agulo, La Gomera (niveles 34-37)
-   Idea: Silbador: criaturita de orejas enormes que habla silbando, como el silbo gomero; la 2.ª, con orejas como alas; la 3.ª, alta y elegante, habla con la mente.
+Pok150. Extrafil, 1.ª forma de 3 · YA HECHA
 
-Pok151. Silbador, 2.ª forma de 3
-   Tipo: Mental (la línea: Mental → Mental → Mental)
-   Fuerza: quintil 1 de 5, de las más flojas. Papel: atacante especial.
-   Estadísticas como: Kirlia (la línea: Ralts → Kirlia → Gardevoir). Solo de referencia: que no se parezca.
-   Zona: Hermigua y Agulo, La Gomera (niveles 34-37)
-   Idea: Silbador: criaturita de orejas enormes que habla silbando, como el silbo gomero; la 2.ª, con orejas como alas; la 3.ª, alta y elegante, habla con la mente.
+Pok151. Extravious, 2.ª forma de 3 · YA HECHA
 
-Pok152. Silbador, 3.ª forma de 3
-   Tipo: Mental (la línea: Mental → Mental → Mental)
-   Fuerza: quintil 4 de 5, fuerte. Papel: atacante especial.
-   Estadísticas como: Gardevoir (la línea: Ralts → Kirlia → Gardevoir). Solo de referencia: que no se parezca.
-   Zona: Hermigua y Agulo, La Gomera (niveles 34-37)
-   Idea: Silbador: criaturita de orejas enormes que habla silbando, como el silbo gomero; la 2.ª, con orejas como alas; la 3.ª, alta y elegante, habla con la mente.
+Pok152. Extrasion, 3.ª forma de 3 · YA HECHA
 
-Pok153. Caracol hipnótico, 1.ª forma de 2
-   Tipo: Mental (la línea: Mental → Mental)
-   Fuerza: quintil 2 de 5, floja. Papel: tanque especial.
-   Estadísticas como: Spoink (la línea: Spoink → Grumpig). Solo de referencia: que no se parezca.
-   Zona: Valle Gran Rey, La Gomera (niveles 37-40)
-   Idea: Caracol de concha en espiral que hipnotiza; la 2.ª, gran caracol de concha brillante.
+Pok153. Mentug, 1.ª forma de 2 · YA HECHA
 
-Pok154. Caracol hipnótico, 2.ª forma de 2
-   Tipo: Mental (la línea: Mental → Mental)
-   Fuerza: quintil 3 de 5, media. Papel: tanque especial.
-   Estadísticas como: Grumpig (la línea: Spoink → Grumpig). Solo de referencia: que no se parezca.
-   Zona: Valle Gran Rey, La Gomera (niveles 37-40)
-   Idea: Caracol de concha en espiral que hipnotiza; la 2.ª, gran caracol de concha brillante.
+Pok154. Psitug, 2.ª forma de 2 · YA HECHA
 
-Pok155. Duende de laurisilva, 1.ª forma de 3
-   Tipo: Espectral (la línea: Espectral → Espectral → Espectral/Planta)
-   Fuerza: quintil 1 de 5, de las más flojas. Papel: tanque especial.
-   Estadísticas como: Gothita (la línea: Gothita → Gothorita → Gothitelle). Solo de referencia: que no se parezca.
-   Zona: Garajonay, La Gomera (niveles 36-39)
-   Idea: Duende de musgo y niebla de la laurisilva; la 2.ª, más alto, con barba de líquenes; la 3.ª, guardiana del bosque.
+Pok155. Facetasm, 1.ª forma de 3 · YA HECHA
 
-Pok156. Duende de laurisilva, 2.ª forma de 3
-   Tipo: Espectral (la línea: Espectral → Espectral → Espectral/Planta)
-   Fuerza: quintil 2 de 5, floja. Papel: tanque especial.
-   Estadísticas como: Gothorita (la línea: Gothita → Gothorita → Gothitelle). Solo de referencia: que no se parezca.
-   Zona: Garajonay, La Gomera (niveles 36-39)
-   Idea: Duende de musgo y niebla de la laurisilva; la 2.ª, más alto, con barba de líquenes; la 3.ª, guardiana del bosque.
+Pok156. Deadtasm, 2.ª forma de 3 · YA HECHA
 
-Pok157. Duende de laurisilva, 3.ª forma de 3
-   Tipo: Espectral/Planta (la línea: Espectral → Espectral → Espectral/Planta)
-   Fuerza: quintil 4 de 5, fuerte. Papel: tanque especial.
-   Estadísticas como: Gothitelle (la línea: Gothita → Gothorita → Gothitelle). Solo de referencia: que no se parezca.
-   Zona: Garajonay, La Gomera (niveles 36-39)
-   Idea: Duende de musgo y niebla de la laurisilva; la 2.ª, más alto, con barba de líquenes; la 3.ª, guardiana del bosque.
+Pok157. Deadyard, 3.ª forma de 3 · YA HECHA
 
-Pok158. Bruma, 1.ª forma de 2
-   Tipo: Espectral (la línea: Espectral → Espectral/Aire)
-   Fuerza: quintil 1 de 5, de las más flojas. Papel: atacante especial.
-   Estadísticas como: Munna (la línea: Munna → Musharna). Solo de referencia: que no se parezca.
-   Zona: Garajonay, La Gomera (niveles 36-39)
-   Idea: Bruma: nubecilla de niebla con ojos que da sueño; la 2.ª, gran nube de niebla que viaja con el viento.
+Pok158. Muria, 1.ª forma de 2 · YA HECHA
 
-Pok159. Bruma, 2.ª forma de 2
-   Tipo: Espectral/Aire (la línea: Espectral → Espectral/Aire)
-   Fuerza: quintil 4 de 5, fuerte. Papel: atacante especial.
-   Estadísticas como: Musharna (la línea: Munna → Musharna). Solo de referencia: que no se parezca.
-   Zona: Garajonay, La Gomera (niveles 36-39)
-   Idea: Bruma: nubecilla de niebla con ojos que da sueño; la 2.ª, gran nube de niebla que viaja con el viento.
+Pok159. Mormentus, 2.ª forma de 2 · YA HECHA
 
 Pok160. Coruja, 1.ª forma de 2
    Tipo: Oscuridad (la línea: Oscuridad → Oscuridad/Mental)
@@ -660,19 +610,9 @@ Pok184. Diablillo, 2.ª forma de 2
    Zona: Los Llanos y Tazacorte, La Palma (niveles 42-45)
    Idea: Diablillo de fuegos artificiales, como el de las fiestas de Tijarafe; la 2.ª, gran diablo que escupe cohetes.
 
-Pok185. Tea, 1.ª forma de 2
-   Tipo: Infernal (la línea: Infernal → Infernal)
-   Fuerza: quintil 2 de 5, floja. Papel: atacante especial.
-   Estadísticas como: Numel (la línea: Numel → Camerupt). Solo de referencia: que no se parezca.
-   Zona: Fuencaliente, La Palma (niveles 45-48)
-   Idea: Tea: tronquito de pino resinoso con una llama; la 2.ª, gran tocón de tea ardiendo.
+Pok185. Lavax, 1.ª forma de 2 · YA HECHA
 
-Pok186. Tea, 2.ª forma de 2
-   Tipo: Infernal (la línea: Infernal → Infernal)
-   Fuerza: quintil 3 de 5, media. Papel: atacante especial.
-   Estadísticas como: Camerupt (la línea: Numel → Camerupt). Solo de referencia: que no se parezca.
-   Zona: Fuencaliente, La Palma (niveles 45-48)
-   Idea: Tea: tronquito de pino resinoso con una llama; la 2.ª, gran tocón de tea ardiendo.
+Pok186. Malpax, 2.ª forma de 2 · YA HECHA
 
 Pok187. Guardián de las estrellas, sin evolución
    Tipo: Acero/Mental
