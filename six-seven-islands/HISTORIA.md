@@ -320,6 +320,5 @@ rival; `{amigo}`, el nombre que le pones.
 
 ## Lo que falta decidir
 
-Nada de la historia. Solo, cuando el autor pueda:
-- si le valen los nombres de los pueblos, de las ramas y del aparato (ahora «el Sello»);
-- los tipos de los gimnasios de Tenerife, La Gomera, La Palma y El Hierro.
+Lo que no cuadra o está sin escribir, con opciones y recomendación: `HISTORIA-DUDAS.md` (2026-12-13). El
+autor lo cierra con ChatGPT y se lo pasa a Claude. Los tipos de gimnasio ya están decididos (`DISENO.md`).

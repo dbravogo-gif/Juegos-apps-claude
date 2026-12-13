@@ -81,7 +81,8 @@ propuesta de Claude y qué frena mientras siga abierto.
   - Lo que más gasta son los personajes de KayKit: cada uno son 5 o 6 mallas, más su sombra.
     Los de Meshy son una sola malla, así que al cambiarlos baja solo.
   - Falta medirlo en los portátiles del autor y sus amigos.
-- **El autor y sus amigos, dentro del juego** (autor, 2026-11-11; para más adelante).
+- **El autor y sus amigos, dentro del juego** (autor, 2026-11-11; para más adelante). Óscar es solo un
+  protagonista elegible: no sale por el mapa ni en la historia (autor, 2026-12-13).
   - 4 o 5 personajes repartidos por el mapa en sitios concretos.
   - Al hablar con ellos, su retrato aparece encima de la pantalla, en 2 o 3 poses según lo
     que dicen.

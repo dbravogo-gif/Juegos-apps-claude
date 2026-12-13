@@ -45,6 +45,10 @@ Vitest.
 Las que surjan de errores observados (regla R6) o de decisiones del autor, cada una con la fecha
 y el porqué.
 
+- **2026-12-13 · Cada pueblo con su aspecto: las ciudades, grises, y los bosques, con su suelo** (autor:
+  «las casillas de suelo y paredes de Santa Cruz o Los Cristianos deben ser grises, parecer de ciudad y no
+  ser todas marrones; lo mismo con las zonas de bosque»). Y los bichos, en parte en los bosques, cuando
+  cuadren por nivel con ese momento del juego.
 - **2026-12-10 · Unos 40 % de entrenadores obligatorios en cada isla, sin contar los gimnasios**
   (autor: «debe haber entrenadores obligatorios en todo el juego»). Obligatorio quiere decir que el
   mapa no deja esquivarlo de camino a lo importante, y evitable, que sí se rodea

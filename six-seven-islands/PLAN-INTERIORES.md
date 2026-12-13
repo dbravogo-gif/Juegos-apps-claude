@@ -68,7 +68,8 @@ recordar movimientos… e ideas de Pokémon que aún no se hayan visto». Mecán
   - **Registro:** como mucho 2 o 3 premios, y llegan de otra forma, sin tener que volver al
     museo.
   - **Huevos:** con su mecánica completa (por diseñar).
-  - **Fósiles:** ya estaban pensados; varias criaturas serán fósiles.
+  - **Fósiles:** ya estaban pensados. Desde el 2026-12-13 (autor): Geods y cuatro nuevos; lo decidido y lo
+    que falta, en `HISTORIA-DUDAS.md` (sección 3).
 - **Fuera:** bicicleta (el mapa no es tan grande), detector de objetos y guardería.
 - **Pidió más ideas:** la tanda de abajo, para elegir.
 

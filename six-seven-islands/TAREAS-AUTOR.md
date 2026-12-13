@@ -22,6 +22,9 @@ Actualizado: 2026-12-13.
     los tres pasos crecen en puente o en muro). B, el reloj de sol (el suelo florece o se marchita con la
     luz; una tecla adelanta el sol). C, el invernadero (plantas que giran hacia una luz que mueves).
     Detalle en `ISLA-6.md`.
+- **La historia: lo que queda por cuadrar** (2026-12-13), en `HISTORIA-DUDAS.md`: 5 contradicciones, 9 huecos
+  y los fósiles, cada uno con opciones y mi recomendación. Arriba lleva un resumen para pegar en ChatGPT.
+  Cuando lo tengáis, pásamelo tal cual.
 - **Las leyendas que ya tienen modelo y aún no tienen sitio:** Quetzaón (la cima del Teide), Hieltitan
   (la Cueva del Hielo), Abisnoon (lo más hondo de la Cueva del Viento, que quedó fuera) y Soulbiter (La
   Palma). Mi propuesta: Quetzaón y Hieltitan, un encuentro fijo cada una al fondo de Las Cañadas
