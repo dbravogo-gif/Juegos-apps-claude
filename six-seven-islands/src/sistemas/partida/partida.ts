@@ -9,6 +9,7 @@
 // Parámetros de prueba: ?abrir=todo abre todos los pasos cerrados; ?nueva empieza sin cargar;
 // ?semilla=N fija el azar de una partida nueva (sin ella, cada partida nueva es distinta).
 
+import { compactarCaja, enCaja, type Hueco } from '../../core/caja';
 import { marcarBrillo } from '../../core/brillo';
 import { PASOS_POR_CASILLA, avanzar, cambiarDePiso, crearExploracion, cumplir, entrar, interactuar, salir, type EstadoExplorar, type EventoExplorar } from '../../core/explorar';
 import { abrirDialogo, elegirDialogo, lineaActual, objetivoActual, pasoDialogo, pulsar, type Dialogo, type Efecto, type EstadoDialogo, type Tecla } from '../../core/guion';
@@ -108,7 +109,7 @@ export class Partida implements Subsistema {
   /** El equipo (hasta 6) y la mochila (objeto → cuántos). Se llenan al elegir la inicial. */
   equipo: Criatura[] = [];
   /** La caja del refugio: las que no caben en el equipo (core/caja.ts; autor, 2026-12-11). */
-  caja: Criatura[] = [];
+  caja: Hueco[] = [];
   /**
    * Las formas que has tenido alguna vez (capturadas, evolucionadas o regaladas): en combate, un
    * cubo junto al nombre de la salvaje dice si ya la tienes (autor, 2026-12-12).
@@ -257,7 +258,7 @@ export class Partida implements Subsistema {
       // La casilla de la compañera y el giro son de este rato, no de la partida.
       explorar: structuredClone({ ...this.estado, previa: undefined, giro: undefined }),
       equipo: structuredClone(this.equipo),
-      ...(this.caja.length ? { caja: structuredClone(this.caja) } : {}),
+      ...(compactarCaja(this.caja).length ? { caja: structuredClone(compactarCaja(this.caja)) } : {}),
       capturadas: [...this.registrarCapturadas()],
       mochila: { ...this.mochila },
       ultimoRefugio: this.ultimoRefugio,
@@ -298,7 +299,7 @@ export class Partida implements Subsistema {
 
   /** Apunta las formas del equipo y de la caja (lo nuevo: capturas, evoluciones y regalos). */
   registrarCapturadas(): Set<string> {
-    for (const c of [...this.equipo, ...this.caja]) this.capturadas.add(c.especie);
+    for (const c of [...this.equipo, ...enCaja(this.caja)]) this.capturadas.add(c.especie);
     return this.capturadas;
   }
 
@@ -1181,7 +1182,7 @@ export class Partida implements Subsistema {
       inicial: this.estado.inicial,
       dialogo: this.dialogo ? lineaActual(this.dialogo).texto : null,
       equipo: this.equipo.map((c) => ({ especie: c.especie, nivel: c.nivel, vida: c.vida, exp: c.exp })),
-      caja: this.caja.map((c) => ({ especie: c.especie, nivel: c.nivel })),
+      caja: enCaja(this.caja).map((c) => ({ especie: c.especie, nivel: c.nivel })),
       mochila: { ...this.mochila },
       dinero: this.dinero,
       vencidos: [...this.vencidos],

@@ -39,8 +39,8 @@ export interface Guardado {
   amigos?: Record<string, string>;
   /** Si el repartidor de experiencia está encendido (desde el 2026-11-26; si falta, apagado). */
   repartir?: boolean;
-  /** Las criaturas de la caja del refugio (desde el 2026-12-11; si falta, vacía). */
-  caja?: Criatura[];
+  /** La caja del refugio (desde el 2026-12-11; si falta, vacía): una criatura o un hueco vacío por posición (`core/caja.ts`). */
+  caja?: (Criatura | null)[];
   /** Las especies (formas) que has tenido alguna vez, para el cubo junto al nombre (desde el 2026-12-12). */
   capturadas?: string[];
 }
@@ -98,13 +98,14 @@ export function reubicar(e: EstadoExplorar, antes: Origenes, ahora: Origenes): E
  * (`retiradas`: id viejo → id nuevo). La Vida no pasa del máximo de la nueva. Sin esto, una
  * partida con una criatura quitada no cargaría.
  */
-export function cambiarRetiradas(equipo: readonly Criatura[], retiradas: Readonly<Record<string, string>>, datos: DatosJuego): Criatura[] {
+export function cambiarRetiradas<T extends Criatura | null>(equipo: readonly T[], retiradas: Readonly<Record<string, string>>, datos: DatosJuego): T[] {
   return equipo.map((c) => {
+    if (!c) return c;
     const nueva = retiradas[c.especie];
     if (!nueva || datos.especies[c.especie]) return c;
     const r = { ...structuredClone(c), especie: nueva };
     r.vida = Math.min(r.vida, vidaMaxima(r, datos));
-    return r;
+    return r as T;
   });
 }
 
