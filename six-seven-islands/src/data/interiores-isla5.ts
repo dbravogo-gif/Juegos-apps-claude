@@ -21,6 +21,12 @@ const SALAS: Record<string, DefSala> = {
   'casa-chipude-1': { nombre: 'Casa de Chipude', gente: vive('vecina-chipude-1', 'Cuando hay niebla en el monte, aquí arriba hace sol. Y cuando hace sol en el monte, aquí hay niebla.') },
   'casa-chipude-2': { nombre: 'Casa de Chipude', juguetes: true, gente: vive('nino-chipude-2', '¡Mi abuela hace ollas de barro sin torno! Dice que así las hacían los antiguos gomeros.') },
   'casa-chipude-3': { nombre: 'Casa de Chipude', gente: vive('vecino-chipude-3', 'De aquí se baja a Valle Gran Rey, todo palmeras hasta el mar. Pero el camino se ha derrumbado: hasta que lo arreglen, no se pasa.') },
+  // Valle Gran Rey (fase 3).
+  'refugio-vallegranrey': { nombre: 'Refugio de Valle Gran Rey', gente: vive('enfermera-vallegranrey') },
+  'tienda-vallegranrey': { nombre: 'Tienda de Valle Gran Rey', gente: vive('tendero-vallegranrey') },
+  'casa-calera': { nombre: 'Casa de La Calera', gente: vive('vecina-calera-1', 'Esta casa la hizo mi abuelo con piedra del barranco. Cuando llueve fuerte, el barranco se oye desde la cama.') },
+  'casa-vueltas-1': { nombre: 'Casa de Vueltas', gente: vive('pescador-vueltas-2', 'Mi marido sale al amanecer y vuelve con el barco lleno. Dice que el mar de aquí es el más hondo de las islas.') },
+  'casa-vueltas-2': { nombre: 'Casa de Vueltas', juguetes: true, gente: vive('nina-vueltas', '¡Desde mi ventana veo los barcos! El que sale hacia La Palma tiene una bandera azul.') },
   // El gimnasio, de momento solo la sala (autor, 2026-12-11): su tipo y su mecánica, más adelante.
   // Solo el suelo hasta que el autor elija su mecánica (ISLA-5.md): sin sofás ni macetas.
   'gimnasio-chipude': { nombre: 'Gimnasio de Chipude', vacia: true, gente: vive('cuidadora-gimnasio-chipude', 'La líder de Chipude está de viaje. Cuando vuelva, el gimnasio abrirá sus pruebas: vuelve entonces.') },

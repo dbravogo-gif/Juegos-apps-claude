@@ -100,6 +100,7 @@ export const RECORRIDOS: readonly Recorrido[] = [
       { zona: 'hermigua', entrenadores: [o('senderista-hermigua'), o('platanero-hermigua'), o('pescadora-hermigua'), o('silbador-agulo')] },
       { zona: 'garajonay', entrenadores: [o('buscador-garajonay'), o('excursionista-garajonay'), o('guarda-garajonay')] },
       { zona: 'chipude', entrenadores: [o('pastor-agando'), o('geologo-agando'), o('escaladora-agando'), o('pastora-bancales'), o('alfarera-chipude')] },
+      { zona: 'vallegranrey', entrenadores: [o('guarda-barranco'), o('palmero-borbalan'), o('surfista-playa'), o('pescador-vueltas')] },
     ],
     jefes: [],
   },

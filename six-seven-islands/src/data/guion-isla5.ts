@@ -26,6 +26,36 @@ export const GUION_ISLA5: Guion = {
   'tendero-agulo': [
     { dialogo: { lineas: [{ quien: 'Tendero', texto: '¡Buenas! En el monte hay más criaturas que en todo el valle. Llévate cubos.' }] } },
   ],
+  // Valle Gran Rey (fase 3): la enfermera y el tendero, y el barco a La Palma. La primera vez, al
+  // subir se cumple `isla5-completada` (como en Tenerife); después, el barco lleva a cualquier isla abierta.
+  'enfermera-vallegranrey': [
+    { dialogo: { lineas: [{ quien: 'Enfermera', texto: 'Bienvenido a Valle Gran Rey. Aquí abajo se descansa bien: si vas a cruzar el mar, que tu equipo esté como nuevo.' }] } },
+  ],
+  'tendero-vallegranrey': [
+    { dialogo: { lineas: [{ quien: 'Tendero', texto: '¡Buenas! Para ir a La Palma, lo que te falte, que allí hay más monte que tiendas.' }] } },
+  ],
+  'marinero-vallegranrey': [
+    {
+      sin: 'isla5-completada',
+      dialogo: {
+        lineas: [
+          { quien: 'Marinero', texto: '¡Bienvenido al puerto de Vueltas! Este es el barco que cruza a La Palma: dos horas, si el mar se porta.' },
+          { quien: 'Marinero', texto: 'Dicen que allí arriba hay un observatorio que mira las estrellas, y bosques que huelen a lluvia. ¿Qué dices?' },
+        ],
+        pregunta: { quien: 'Marinero', texto: '¿Subes al barco?' },
+        efecto: { viaje: 6, condicion: 'isla5-completada' },
+        tras: [{ quien: 'Marinero', texto: '¡Pues arriba! Rumbo a Santa Cruz de La Palma.' }],
+      },
+    },
+    {
+      dialogo: {
+        lineas: [{ quien: 'Marinero', texto: 'El barco sale cuando tú digas, a cualquier isla que ya hayas abierto.' }],
+        pregunta: { quien: 'Marinero', texto: '¿Zarpas?' },
+        siPorDefecto: true,
+        efecto: { servicio: 'barco' },
+      },
+    },
+  ],
   'enfermera-chipude': [
     { dialogo: { lineas: [{ quien: 'Enfermera', texto: 'Bienvenido a Chipude. Después del malpaís de los Roques, todos llegan aquí con las criaturas agotadas.' }] } },
   ],

@@ -110,6 +110,7 @@ const OFICIOS: readonly [RegExp, number][] = [
   [/pescador|marinero|farer|redera/, 0x2e5d8c],
   [/surfista/, 0x2aa3b8],
   [/agricultor|cabrer|pastor/, 0x8a6a3e],
+  [/palmero/, 0x6b8f3e],
   [/arqueolog/, 0xb59a62],
   [/vigilante|guarda|guardiana/, 0x4f5d75],
   [/guia/, 0xd08a2c],

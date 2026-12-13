@@ -157,7 +157,9 @@ export type Condicion =
   | 'isla4-completada'
   /** Te has encontrado con tu segundo amigo en el Alto de Garajonay, siguiendo los silbidos (La Gomera). */
   | 'silbo-garajonay'
-  /** Aún no se cumple: llegará con el resto de La Gomera (fases 2 y 3, ISLA-5.md). */
+  /** Has vencido al gimnasio de Chipude (La Gomera). Aún no se cumple: el autor elige su mecánica (ISLA-5.md). Abre la carretera a Valle Gran Rey. */
+  | 'gimnasio5-vencido'
+  /** Has tomado el barco de Valle Gran Rey a La Palma (isla 5, ISLA-5.md). */
   | 'isla5-completada'
   /** Has dicho que sí a luchar ya con un entrenador que lo pregunta (el terrero de Agaete). */
   | `listo:${string}`;
