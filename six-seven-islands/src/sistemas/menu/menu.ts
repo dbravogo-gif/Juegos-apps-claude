@@ -24,6 +24,9 @@ import { PRECIO_RECORDAR, discoParaSiempre, enVenta, enVentaEspecial, seGastaAlE
 import { ESTADISTICAS, type Criatura, type Estadistica } from '../../core/modelo';
 import { CONTROLES, POR_DEFECTO, asignar, guardarTeclas, nombreTecla, resumenControles, teclaValida, type Control } from '../entrada/controles';
 import { guardarVelocidad, leerVelocidad, siguienteVelocidad, textoVelocidad } from './velocidad';
+import { guardarMargen, leerMargen, siguienteMargen, textoMargen } from './tope';
+import { GIMNASIOS } from '../../data/gimnasios';
+import { topeDeNivel } from '../../core/tope-nivel';
 import { aprenderMovimiento, evolucionesPosibles, expParaNivel, movimientosDelNivel, recordables, repartirMovimientos } from '../../core/progreso';
 import { describirMovimiento } from '../../core/describir';
 import { svgMochila } from '../../arte/mochila';
@@ -460,6 +463,15 @@ export class Menu implements Subsistema {
     if (nota) this.nota.textContent = nota;
   }
 
+  /** La explicación del tope de nivel, con el que rige ahora según el próximo gimnasio. */
+  private detalleTope(): string {
+    const margen = leerMargen();
+    const base = 'Ninguna criatura sube más niveles por encima de la segunda más fuerte del líder del próximo gimnasio. No vale para la liga.';
+    if (margen === null) return `${base} Ahora: sin tope. Cambia: sin tope, +2, +3, +5 o +8.`;
+    const tope = topeDeNivel(GIMNASIOS, this.partida.estado.condiciones, margen);
+    return `${base} Ahora: ${tope === null ? 'no hay gimnasios por vencer, sin tope' : `hasta el nivel ${tope}`}. Cambia: sin tope, +2, +3, +5 o +8.`;
+  }
+
   private abrir(p: Pantalla): void {
     if (CON_VUELTA.has(this.pantalla) && p !== this.pantalla) this.vuelta[this.pantalla] = this.eleccion;
     this.pantalla = p;
@@ -684,6 +696,18 @@ export class Menu implements Subsistema {
               const v = siguienteVelocidad(this.ctx.tiempo.escala);
               this.ctx.tiempo.escala = v;
               guardarVelocidad(v);
+              const e = this.eleccion;
+              this.abrir('opciones');
+              this.eleccion = e;
+              this.pintar();
+            },
+          },
+          {
+            texto: `Tope de nivel: ${textoMargen(leerMargen())}`,
+            detalle: this.detalleTope(),
+            activa: true,
+            elegir: () => {
+              guardarMargen(siguienteMargen(leerMargen()));
               const e = this.eleccion;
               this.abrir('opciones');
               this.eleccion = e;

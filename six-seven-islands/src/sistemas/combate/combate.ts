@@ -59,6 +59,9 @@ import { avanceBarra, fraccionExp, tramosExp } from './barra-exp';
 import { chipsEtapas, filaEtapas, sumarEtapa, type EtapasVistas } from './etapas';
 import { DATOS_COMBATE_PRUEBA, ESPECIE_INICIAL, MODELO_DE } from '../../data/combate-prueba';
 import { equipoDeEntrenador } from '../../data/equipos';
+import { GIMNASIOS } from '../../data/gimnasios';
+import { topeDeNivel } from '../../core/tope-nivel';
+import { leerMargen } from '../menu/tope';
 import { TIPOS } from '../../data/tipos';
 import type { Ctx, Subsistema } from '../../motor/motor';
 import type { Entrada } from '../entrada/entrada';
@@ -249,6 +252,8 @@ export class Combate implements Subsistema {
   private materialCubo!: MaterialDiorama;
   /** Si ya se ha dicho lo que gana el resto del equipo con el repartidor, en esta tanda de experiencia. */
   private repartoContado = false;
+  /** Las criaturas a las que ya se avisó, en este combate, de que el tope de nivel las frena. */
+  private avisadasTope = new Set<string>();
   /** El cubo de captura lanzado, desde que sale hasta que se abre o acaba el combate. */
   private cuboCaptura: Group | null = null;
   private materialDestello!: MeshBasicNodeMaterial;
@@ -547,8 +552,11 @@ export class Combate implements Subsistema {
     const conAliado = aliado.length
       ? { aliadoDesde: propias.length, activosIniciales: [[propias.findIndex((c) => c.vida > 0), propias.length + Math.max(0, aliado.findIndex((c) => c.vida > 0))], op.activosRival ?? [0, 1]] as [number[], number[]] }
       : {};
+    // El tope de nivel de la opción (autor, 2026-12-13): según el próximo gimnasio sin vencer.
+    const tope = topeDeNivel(GIMNASIOS, this.partida.estado.condiciones, leerMargen());
+    this.avisadasTope.clear();
     const r = iniciarCombate(
-      { equipos: [[...propias, ...aliado], rival], formato: this.formato, salvaje: entrenador === null, control: ['jugador', 'ia'], rng, experiencia: true, repartir: this.partida.repartir && (this.partida.mochila.repartidor ?? 0) > 0, rebeldes, ...(campo ? { campo } : {}), ...conAliado },
+      { equipos: [[...propias, ...aliado], rival], formato: this.formato, salvaje: entrenador === null, control: ['jugador', 'ia'], rng, experiencia: true, repartir: this.partida.repartir && (this.partida.mochila.repartidor ?? 0) > 0, rebeldes, ...(tope !== null ? { tope } : {}), ...(campo ? { campo } : {}), ...conAliado },
       DATOS,
     );
     this.estado = r.estado;
@@ -1334,7 +1342,14 @@ export class Combate implements Subsistema {
             this.pintarExpDe(uid);
           };
           // Con el repartidor, lo del resto del equipo en un solo mensaje (luego, sus subidas una a una).
-          if (!ev.repartida) this.encolar({ texto: `${ev.nombre} gana ${ev.cantidad} puntos de experiencia.`, duracion: 1.1, saltable: true, animar: llenar(0) });
+          if (!ev.repartida) {
+            if (ev.cantidad > 0) this.encolar({ texto: `${ev.nombre} gana ${ev.cantidad} puntos de experiencia.`, duracion: 1.1, saltable: true, animar: llenar(0) });
+            // Una vez por criatura y combate: tres rivales seguidos no repiten el aviso.
+            if (ev.tope !== undefined && uid && !this.avisadasTope.has(uid)) {
+              this.avisadasTope.add(uid);
+              this.encolar({ texto: `${ev.nombre} no sube de nivel por ahora (tope: nivel ${ev.tope}). Venciendo al próximo gimnasio, podrá seguir.`, duracion: 1.8, saltable: true });
+            }
+          }
           else if (!this.repartoContado) this.encolar({ texto: `El resto del equipo gana ${ev.cantidad} puntos de experiencia cada una.`, duracion: 1.3, saltable: true, animar: llenar(0) });
           else if (vista && tramos.length) {
             // Sin mensaje propio: la barra no está a la vista; se apunta lo ganado.
