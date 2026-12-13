@@ -14,7 +14,7 @@ import {
 } from 'three/webgpu';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { EDIFICIOS, TRANSITABLES, clave, deClave, type Casilla, type CasillaMundo, type DefZona, type Mundo } from '../../core/mundo';
-import { ESCALON, FONDO, alturaSuelo } from '../../arte/escala';
+import { BISEL, ESCALON, FONDO, SALTO_BISEL, alturaSuelo } from '../../arte/escala';
 import { COLORES } from '../../arte/paleta';
 import { piezaKit } from './kit';
 
@@ -145,6 +145,18 @@ export function alturaCara(cm: CasillaMundo | undefined, cumbre: number | undefi
     default:
       return alturaSuelo(cm.h);
   }
+}
+
+/**
+ * El suelo natural, con lo que crece o se echa sobre él (árboles, viñas, sombrillas) y las coladas y
+ * crestas bajas: entre estas casillas, un desnivel pequeño se bisela (arte/escala.ts) en vez de ser un
+ * escalón. Lo que ocupa casilla entera (casas, muros, roca) y el agua siguen con escalón.
+ */
+export const SUAVES: ReadonlySet<string> = new Set(['.', ',', ':', '_', '"', ';', 'a', 'D', 't', 'K', 'L', 'T', 'Y', 'b', 'V', 'U', 'O']);
+
+/** Si el paso entre dos casillas vecinas va por una rampa biselada (quien anda sigue `mezclaBisel`). */
+export function biselado(a: CasillaMundo | undefined, b: CasillaMundo | undefined): boolean {
+  return !!a && !!b && SUAVES.has(a.c) && SUAVES.has(b.c) && Math.abs(alturaCara(a, undefined) - alturaCara(b, undefined)) <= SALTO_BISEL;
 }
 
 const COLOR_ARRIBA: Partial<Record<Casilla, string>> = {
@@ -293,7 +305,54 @@ export function geometriaTerreno(m: Mundo, cumbre: Map<number, number>): BufferG
       col.push(c.r, c.g, c.b);
     }
   };
+  // Un triángulo de cara plana: la normal sale de sus vértices (las rampas del bisel).
+  const tri = (a: number[], b: number[], cc: number[], hex: Color, tono: number, doble = false) => {
+    const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
+    const vx = cc[0] - a[0], vy = cc[1] - a[1], vz = cc[2] - a[2];
+    let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+    const l = Math.hypot(nx, ny, nz) || 1;
+    nx /= l; ny /= l; nz /= l;
+    c.copy(hex).multiplyScalar(tono);
+    for (const [v, s] of doble ? ([[a, 1], [b, 1], [cc, 1], [a, -1], [cc, -1], [b, -1]] as const) : ([[a, 1], [b, 1], [cc, 1]] as const)) {
+      pos.push(v[0], v[1], v[2]);
+      nor.push(nx * s, ny * s, nz * s);
+      col.push(c.r, c.g, c.b);
+    }
+  };
   const casillas = new Set<number>([...m.casillas.keys(), ...cumbre.keys()]);
+  const tope = (kk: number) => alturaCara(m.casillas.get(kk), cumbre.get(kk));
+  const suave = (kk: number) => {
+    const cv = m.casillas.get(kk);
+    return !!cv && SUAVES.has(cv.c) && !cumbre.has(kk);
+  };
+  /**
+   * Las alturas de los 16 vértices (4 × 4, de oeste a este y de norte a sur) de una casilla de suelo: su
+   * centro a su altura; sobre cada borde, a media altura con la vecina si también es suelo y no hay más
+   * de SALTO_BISEL; y en cada esquina, la media de las cuatro casillas que la tocan. Cada vértice se
+   * calcula igual desde cualquier casilla que lo toque, así que no quedan grietas entre ellas.
+   */
+  const memoria = new Map<number, number[]>();
+  const rejilla = (x: number, y: number): number[] => {
+    const k = clave(x, y);
+    const hecha = memoria.get(k);
+    if (hecha) return hecha;
+    const t = tope(k);
+    const lado = (dx: number, dy: number) => {
+      const kk = clave(x + dx, y + dy);
+      return suave(kk) && Math.abs(tope(kk) - t) <= SALTO_BISEL ? (t + tope(kk)) / 2 : t;
+    };
+    const esquina = (sx: number, sy: number) => {
+      const ks = [clave(x + sx, y), clave(x, y + sy), clave(x + sx, y + sy)];
+      if (!ks.every(suave)) return t;
+      const hs = [t, ...ks.map(tope)];
+      return Math.max(...hs) - Math.min(...hs) <= SALTO_BISEL ? (hs[0] + hs[1] + hs[2] + hs[3]) / 4 : t;
+    };
+    const O = lado(-1, 0), E = lado(1, 0), N = lado(0, -1), S = lado(0, 1);
+    const g = [esquina(-1, -1), N, N, esquina(1, -1), O, t, t, E, O, t, t, E, esquina(-1, 1), S, S, esquina(1, 1)];
+    memoria.set(k, g);
+    return g;
+  };
+  const U = [-0.5, -0.5 + BISEL, 0.5 - BISEL, 0.5];
   for (const k of casillas) {
     const [x, y] = deClave(k);
     const cm = m.casillas.get(k);
@@ -304,7 +363,38 @@ export function geometriaTerreno(m: Mundo, cumbre: Map<number, number>): BufferG
     const z0 = y - 0.5;
     const z1 = y + 0.5;
     const arriba = colorDeCasilla(m, k, esCumbre, tinte);
-    quad([x0, top, z1], [x1, top, z1], [x1, top, z0], [x0, top, z0], [0, 1, 0], arriba, 0.95 + (pseudo(k) % 11) * 0.01);
+    const tonoArriba = 0.95 + (pseudo(k) % 11) * 0.01;
+    const g = suave(k) ? rejilla(x, y) : null;
+    if (g && g.some((h) => h !== top)) {
+      // Con bisel: la rejilla de 3 × 3 trozos, cada uno en dos triángulos.
+      for (let j = 0; j < 3; j++) {
+        for (let i = 0; i < 3; i++) {
+          const a = [x + U[i]!, g[(j + 1) * 4 + i]!, y + U[j + 1]!];
+          const b = [x + U[i + 1]!, g[(j + 1) * 4 + i + 1]!, y + U[j + 1]!];
+          const cc = [x + U[i + 1]!, g[j * 4 + i + 1]!, y + U[j]!];
+          const d = [x + U[i]!, g[j * 4 + i]!, y + U[j]!];
+          tri(a, b, cc, arriba, tonoArriba);
+          tri(a, cc, d, arriba, tonoArriba);
+        }
+      }
+      // Lo que queda sin cerrar entre dos rejillas vecinas (en una esquina que no es de las cuatro): se une por el este y el sur.
+      for (const [dx, dy] of [[1, 0], [0, 1]] as const) {
+        const kv = clave(x + dx, y + dy);
+        if (!suave(kv) || Math.abs(tope(kv) - top) > SALTO_BISEL) continue;
+        const h = rejilla(x + dx, y + dy);
+        for (let s = 0; s < 3; s++) {
+          const ia = (n: number) => (dx ? (n * 4 + 3) : (3 * 4 + n));
+          const ib = (n: number) => (dx ? (n * 4) : n);
+          const a0 = g[ia(s)]!, a1 = g[ia(s + 1)]!, b0 = h[ib(s)]!, b1 = h[ib(s + 1)]!;
+          if (Math.abs(a0 - b0) < 1e-6 && Math.abs(a1 - b1) < 1e-6) continue;
+          const p = (n: number, alt: number) => (dx ? [x + 0.5, alt, y + U[n]!] : [x + U[n]!, alt, y + 0.5]);
+          tri(p(s, a0), p(s + 1, a1), p(s + 1, b1), arriba, tonoArriba, true);
+          tri(p(s, a0), p(s + 1, b1), p(s, b0), arriba, tonoArriba, true);
+        }
+      }
+    } else {
+      quad([x0, top, z1], [x1, top, z1], [x1, top, z0], [x0, top, z0], [0, 1, 0], arriba, tonoArriba);
+    }
     const lado = colorLado(cm, esCumbre, m.isla.colores);
     const vecinos: [number, number, number[], number[][]][] = [
       [x, y + 1, [0, 0, 1], [[x0, z1], [x1, z1]]],
@@ -316,6 +406,8 @@ export function geometriaTerreno(m: Mundo, cumbre: Map<number, number>): BufferG
       const kv = clave(vx, vy);
       const abajo = alturaCara(m.casillas.get(kv), cumbre.get(kv));
       if (abajo >= top) continue;
+      // Entre casillas de suelo con poco desnivel no hay escalón: lo cubre la rampa del bisel.
+      if (suave(k) && suave(kv) && top - abajo <= SALTO_BISEL) continue;
       if (cm?.c === '#' && top - abajo > 1.4) {
         // Los riscos altos, por estratos de un escalón, de tono algo distinto cada uno: lisos, los
         // acantilados de Los Gigantes parecían un bloque (probador, 2026-12-02).

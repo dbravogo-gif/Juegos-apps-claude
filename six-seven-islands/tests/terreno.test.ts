@@ -6,8 +6,8 @@ import { Color } from 'three/webgpu';
 import { clave, construirMundo, type Casilla } from '../src/core/mundo';
 import { ISLA_1 } from '../src/data/isla1';
 import { ISLAS } from '../src/data/islas';
-import { alturaCara, colorDeCasilla, manchas } from '../src/sistemas/mundo/terreno';
-import { NIVEL_MAR } from '../src/arte/escala';
+import { alturaCara, biselado, colorDeCasilla, geometriaTerreno, cumbres, manchas, SUAVES } from '../src/sistemas/mundo/terreno';
+import { BISEL, NIVEL_MAR, SALTO_BISEL, mezclaBisel } from '../src/arte/escala';
 
 const m = construirMundo(ISLA_1);
 const cara = (c: Casilla, h = 0) => alturaCara({ c, zona: 'x', h }, undefined);
@@ -77,6 +77,51 @@ describe('terreno de todas las islas', () => {
       for (const [k, cm] of mundo.casillas) {
         if (AGUA.has(cm.c)) continue;
         expect(alturaCara(cm, undefined), `${datos.def.id} ${cm.zona} ${cm.c} ${k}`).toBeGreaterThan(NIVEL_MAR + 0.05);
+      }
+    }
+  });
+});
+
+describe('bisel entre casillas de suelo (autor, 2026-12-13)', () => {
+  const casilla = (c: Casilla, h = 0) => ({ c, zona: 'x', h });
+
+  it('mezclaBisel va de 0 a 1, sube sin saltos y deja plano el centro de cada casilla', () => {
+    expect(mezclaBisel(0)).toBe(0);
+    expect(mezclaBisel(1)).toBe(1);
+    expect(mezclaBisel(0.5)).toBeCloseTo(0.5, 10);
+    // Plano a lo ancho de 1 - 2 × BISEL: lo puesto en el centro de la casilla no se mueve.
+    expect(mezclaBisel(0.5 - BISEL)).toBe(0);
+    expect(mezclaBisel(0.5 + BISEL)).toBe(1);
+    let antes = 0;
+    for (let i = 1; i <= 100; i++) {
+      const v = mezclaBisel(i / 100);
+      expect(v).toBeGreaterThanOrEqual(antes);
+      expect(v - antes).toBeLessThan(0.05);
+      antes = v;
+    }
+  });
+
+  it('solo se bisela entre suelo natural y con desnivel pequeño; casas, muros y agua siguen con escalón', () => {
+    expect(biselado(casilla('.', 0), casilla('.', 1))).toBe(true); // el escalón de media casilla
+    expect(biselado(casilla('.', 0), casilla('.', 3))).toBe(false); // más de SALTO_BISEL: risco
+    expect(biselado(casilla('.'), casilla('~'))).toBe(false); // agua
+    expect(biselado(casilla('.'), casilla('#'))).toBe(false); // roca
+    expect(biselado(casilla('.'), casilla('='))).toBe(false); // muro bajo
+    expect(biselado(casilla('.'), undefined)).toBe(false);
+    for (const c of SUAVES) expect(alturaCara(casilla(c as Casilla, 0), undefined)).toBeGreaterThan(NIVEL_MAR);
+    expect(SALTO_BISEL).toBeLessThan(1);
+  });
+
+  it('la geometría de cada isla es finita y la rampa no se sale de la altura de las casillas que une', () => {
+    for (const datos of Object.values(ISLAS)) {
+      const mundo = construirMundo(datos.def);
+      const pos = geometriaTerreno(mundo, cumbres(mundo)).getAttribute('position');
+      let alto = -Infinity;
+      for (const cm of mundo.casillas.values()) alto = Math.max(alto, alturaCara(cm, undefined));
+      for (let i = 0; i < pos.count; i++) {
+        const y = pos.getY(i);
+        expect(Number.isFinite(pos.getX(i) + y + pos.getZ(i)), `${datos.def.id} vértice ${i}`).toBe(true);
+        expect(y, `${datos.def.id} vértice ${i}`).toBeLessThanOrEqual(alto + 1e-6);
       }
     }
   });

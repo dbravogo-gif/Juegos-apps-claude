@@ -45,7 +45,8 @@ import { TIPOS } from '../../data/tipos';
 import { colorUniforme, inicialesDeAmigos, puebloQueTePersigue, type TipoInicial } from '../../data/pueblos';
 import { AMIGOS } from '../../data/textos-isla1';
 import { COLORES } from '../../arte/paleta';
-import { NIVEL_MAR, alturaSuelo } from '../../arte/escala';
+import { NIVEL_MAR, alturaSuelo, mezclaBisel } from '../../arte/escala';
+import { biselado } from '../mundo/terreno';
 import { aMaterialDelJuego, cargarModelo, rutaModelo } from '../../arte/modelos';
 import { materialColor } from '../../arte/criaturas3d';
 import { PERSONAS, PERSONA_JUGADOR, personaDe, type DefPersona, type NombrePersona } from '../../arte/personas';
@@ -649,10 +650,13 @@ export class Personaje implements Subsistema {
     const m = this.partida.activo();
     const e = this.partida.estado;
     const p = posicionVisual(e, 0);
-    const h0 = pies(m.casillas.get(clave(e.desdeX, e.desdeY)));
-    const h1 = pies(m.casillas.get(clave(e.x, e.y)));
+    const c0 = m.casillas.get(clave(e.desdeX, e.desdeY));
+    const c1 = m.casillas.get(clave(e.x, e.y));
+    const h0 = pies(c0);
+    const h1 = pies(c1);
     const t = e.paso === 0 ? 1 : Math.min(1, e.paso / PASOS_POR_CASILLA);
-    return { x: p.x, y: h0 + (h1 - h0) * t, z: p.y };
+    // Entre casillas de suelo con bisel, sigue la rampa del terreno (arte/escala.ts); si no, en línea recta.
+    return { x: p.x, y: h0 + (h1 - h0) * (biselado(c0, c1) ? mezclaBisel(t) : t), z: p.y };
   }
 
   /** Tras cada paso fijo (después de «partida»): se guarda dónde ha quedado el jugador. */
