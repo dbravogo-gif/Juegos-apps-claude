@@ -68,7 +68,7 @@ const especies: Especie[] = [
   { id: 'inicial-planta', nombre: 'Lisza', tipos: ['planta'], base: base(36, 39, 36, 77, 50, 76), expBase: 60, ratioCaptura: 45, aprende: enNiveles([1, 'topetazo'], [1, 'mirada-fija'], [7, 'latigazo-de-musgo'], [13, 'esporas-de-hoja']), altura: 0.4, descripcion: '' },
   { id: 'inicial-infernal', nombre: 'Auris', tipos: ['infernal'], base: base(41, 46, 41, 64, 61, 61), expBase: 60, ratioCaptura: 45, aprende: enNiveles([1, 'topetazo'], [1, 'barrito'], [8, 'soplo-de-brasas'], [9, 'trompazo-de-hierro']), altura: 0.4, descripcion: '' },
   { id: 'inicial-tierra', nombre: 'Tsubomi', tipos: ['tierra'], base: base(48, 36, 48, 63, 57, 62), expBase: 60, ratioCaptura: 45, aprende: enNiveles([1, 'topetazo'], [1, 'mirada-fija'], [8, 'arenazo'], [13, 'pisoton']), altura: 0.4, descripcion: '' },
-  { id: 'inicial-roca', nombre: 'Armalito', tipos: ['roca'], base: base(59, 71, 68, 33, 54, 29), expBase: 60, ratioCaptura: 45, aprende: enNiveles([1, 'topetazo'], [1, 'caparazon'], [9, 'rodada-de-piedra'], [13, 'pisoton']), altura: 0.4, descripcion: '' },
+  { id: 'inicial-roca', nombre: 'Armalito', tipos: ['roca'], base: base(62, 65, 68, 33, 57, 29), expBase: 60, ratioCaptura: 45, aprende: enNiveles([1, 'topetazo'], [1, 'caparazon'], [9, 'rodada-de-piedra'], [13, 'pisoton']), altura: 0.4, descripcion: '' },
   // El ornitorrinco (autor, 2026-12-08): Eléctrico y, en la 3.ª forma, Eléctrico/Oscuridad; atacante física.
   { id: 'inicial-electrico', nombre: 'Chispico', tipos: ['electrico'], base: base(50, 66, 48, 38, 46, 66), expBase: 60, ratioCaptura: 45, aprende: enNiveles([1, 'topetazo'], [1, 'mirada-fija'], [9, 'calambrazo'], [13, 'trastada']), altura: 0.4, descripcion: '' },
 ];

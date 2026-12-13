@@ -79,6 +79,8 @@ PROPIAS = {
     # Quantum (2026-12-09): «fuerza similar a la de un zeraora (600), rápido y de ataque especial
     # potente». Rara de La Isleta: difícil de capturar, sin ser legendaria.
     '080': dict(base=(85, 70, 75, 130, 90, 150), exp=250, captura=25),
+    # Oreps (autor, 2026-12-13: «parece muy fuerte» al principio): Escudo 85 → 78, lo demás de su referencia.
+    '012-1': dict(base=(55, 75, 78, 25, 25, 15), exp=55, captura=200),
 }
 
 

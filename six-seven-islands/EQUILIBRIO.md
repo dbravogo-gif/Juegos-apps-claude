@@ -70,7 +70,7 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | Jefe | Su nivel | Tus niveles | Salvajes | Entrenadores | Dinero | Ganas a la primera | Con la inicial por delante |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Primer entrenador (El Golfo) | 4 | 5, sola | 0 | 0 | 0 | 100 % | — |
-| Líder de Roca (Lanzarote) | 11/11/12 | 13 / 10 (16) | 11 | 10 | 2130 | 1 % | 69 % |
+| Líder de Roca (Lanzarote) | 11/11/12 | 13 / 10 (16) | 11 | 10 | 2130 | 0 % | 69 % |
 | Líder de Aire (Fuerteventura) | 20/21/22 | 22 / 17 (27) | 31 | 26 | 8930 | 100 % | 100 % |
 | 3.er aprendiz Eléctrico (llegada a Gran Canaria) | 24/25 | 24 / 19 (31) | 31 | 31 | 12190 | 0 % | 2 % |
 | Comandante (Roque Nublo) | 24/25/26 | 30 / 24 (38) | 44 | 39 | 17250 | 100 % | 100 % |
