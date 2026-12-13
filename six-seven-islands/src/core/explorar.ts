@@ -6,6 +6,8 @@
 // Las funciones reciben el mapa activo: la isla o el interior donde está el jugador.
 
 import { DE_ENCUENTROS, EDIFICIOS, aspasEn, cierreEn, clave, corrienteEn, letreroEn, muebleEn, palancaEn, presente, textoMueble, transitable, type Condicion, type Direccion, type Mundo } from './mundo';
+import { sitioCompanera } from './companera';
+import { GIRO_PASOS } from './mimo';
 import { CON_CANA } from './pesca';
 
 /** Pasos fijos que se tarda en cruzar una casilla: 11 a 60 Hz, unos 0,18 s. */
@@ -42,6 +44,10 @@ export interface EstadoExplorar {
   inicial: string | null;
   /** Una corriente de viento le empuja hacia aquí (gimnasio de Aire): no manda el teclado. */
   empuje?: Direccion | null;
+  /** La casilla de la que salió en el último paso: donde va la compañera, que le sigue a una casilla. No se guarda. */
+  previa?: { x: number; y: number } | null;
+  /** Pasos con la flecha hacia la compañera apretada desde que se giró hacia ella (para girar sin andar). No se guarda. */
+  giro?: number;
 }
 
 export type EventoExplorar =
@@ -65,6 +71,8 @@ export type EventoExplorar =
   | { tipo: 'caja' }
   /** Con la caña y mirando al agua, A la echa (core/pesca.ts). */
   | { tipo: 'pescar'; zona: string }
+  /** A, mirando a la compañera que te sigue: la acaricias (core/mimo.ts). */
+  | { tipo: 'companera' }
   /** Ha terminado un paso sobre terreno de encuentros: quien juega sortea si sale una criatura. */
   | { tipo: 'hierba'; zona: string; terreno: string }
   /** Se intenta andar contra algo que no se cruza: una vez por intento, para que suene el golpe. */
@@ -101,8 +109,20 @@ export function avanzar(m: Mundo, e: EstadoExplorar, dir: Direccion | null): Eve
   }
   if (!dir) {
     e.avisoEn = null;
+    e.giro = 0;
     return eventos;
   }
+  // Hacia la compañera (a tu espalda), un toque solo gira en el sitio para mirarla y poder acariciarla;
+  // si se mantiene la flecha, pasados unos pasos, se anda como siempre (autor, 2026-12-13).
+  if (!e.empuje) {
+    const ella = casillaCompanera(m, e);
+    if (ella && direccionHacia(e, ella) === dir && (e.mira !== dir || (e.giro ?? 0) > 0)) {
+      e.mira = dir;
+      e.giro = (e.giro ?? 0) + 1;
+      if (e.giro <= GIRO_PASOS) return eventos;
+    }
+  }
+  e.giro = 0;
   e.mira = dir;
   const [dx, dy] = DESPLAZAMIENTO[dir];
   const nx = e.x + dx;
@@ -110,6 +130,7 @@ export function avanzar(m: Mundo, e: EstadoExplorar, dir: Direccion | null): Eve
   if (transitable(m, nx, ny, { condiciones: new Set(e.condiciones) })) {
     e.desdeX = e.x;
     e.desdeY = e.y;
+    e.previa = { x: e.x, y: e.y };
     e.x = nx;
     e.y = ny;
     e.paso = 1;
@@ -182,6 +203,8 @@ export function entrar(e: EstadoExplorar, id: string, sala: Mundo): void {
   e.paso = 0;
   e.mira = 'n';
   e.avisoEn = null;
+  e.previa = null;
+  e.giro = 0;
 }
 
 /**
@@ -198,6 +221,8 @@ export function cambiarDePiso(e: EstadoExplorar, id: string, sala: Mundo, punto:
   e.paso = 0;
   e.mira = mira;
   e.avisoEn = null;
+  e.previa = null;
+  e.giro = 0;
 }
 
 /** Sale del interior: vuelve a la puerta de la isla, mirando al sur. */
@@ -211,6 +236,32 @@ export function salir(e: EstadoExplorar): void {
   e.paso = 0;
   e.mira = 's';
   e.avisoEn = null;
+  e.previa = null;
+  e.giro = 0;
+}
+
+/**
+ * La casilla donde está la compañera cuando se está parado: la de la que se viene (le sigue a una
+ * casilla) o, si no se sabe (se acaba de cargar o de cruzar una puerta), su sitio al aparecer, que se
+ * anota en `previa` para que girar no lo cambie. Null si aún no se ha elegido inicial.
+ */
+export function casillaCompanera(m: Mundo, e: EstadoExplorar): { x: number; y: number } | null {
+  if (e.inicial === null) return null;
+  const p = e.previa;
+  if (p && Math.abs(p.x - e.x) + Math.abs(p.y - e.y) === 1) return p;
+  const [dx, dy] = sitioCompanera(m, e.x, e.y, e.mira, new Set(e.condiciones));
+  const x = e.x + Math.round(dx);
+  const y = e.y + Math.round(dy);
+  if (Math.abs(x - e.x) + Math.abs(y - e.y) !== 1) return null;
+  e.previa = { x, y };
+  return e.previa;
+}
+
+/** Hacia dónde cae una casilla vecina. */
+function direccionHacia(e: EstadoExplorar, c: { x: number; y: number }): Direccion {
+  if (c.x > e.x) return 'e';
+  if (c.x < e.x) return 'o';
+  return c.y > e.y ? 's' : 'n';
 }
 
 /**
@@ -220,6 +271,8 @@ export function salir(e: EstadoExplorar): void {
 export function interactuar(m: Mundo, e: EstadoExplorar): EventoExplorar[] {
   if (e.paso > 0) return [];
   const [dx, dy] = DESPLAZAMIENTO[e.mira];
+  const ella = casillaCompanera(m, e);
+  if (ella && ella.x === e.x + dx && ella.y === e.y + dy) return [{ tipo: 'companera' }];
   const aspas = aspasEn(m, clave(e.x + dx, e.y + dy));
   if (aspas) return [{ tipo: 'aspas', id: aspas, activas: e.condiciones.includes(`aspas:${aspas}`) }];
   const letrero = letreroEn(m, clave(e.x + dx, e.y + dy));

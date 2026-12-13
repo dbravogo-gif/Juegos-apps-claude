@@ -12,6 +12,7 @@ import { altoCompanera } from '../../arte/escala-criaturas';
 import { alturaDe } from '../../arte/alturas';
 import { ESPECIE_INICIAL, MODELO_DE } from '../../data/combate-prueba';
 import { ladoPisable, sitioCompanera } from '../../core/companera';
+import { quienSigue } from '../../core/mimo';
 import { lineaActual, type Gesto } from '../../core/guion';
 import type { Ctx, Subsistema } from '../../motor/motor';
 import type { Partida } from '../partida/partida';
@@ -88,7 +89,7 @@ export class Companera implements Subsistema {
    */
   private especieQueSigue(inicial: string): string {
     const base = ESPECIE_INICIAL[inicial] ?? '';
-    return this.partida.equipo.find((c) => c.especie === base || c.especie.startsWith(`${base}-`))?.especie ?? base;
+    return quienSigue(this.partida.equipo, base)?.especie ?? base;
   }
 
   /** Carga el modelo si cambia (al elegirla en el museo o al evolucionar). */
