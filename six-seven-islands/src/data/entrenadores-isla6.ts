@@ -1,6 +1,6 @@
 // Los entrenadores de la isla 6, La Palma (PROVISIONAL): del 43 al 49 (ISLA-6.md), un poco por encima de los
 // de Valle Gran Rey (43 y 44). Fase 1: 43 y 44 en Santa Cruz, 44 y 45 en Los Tilos y 45 a 47 en Garafía. Fase 2:
-// 45 a 47 en Los Llanos, 47 y 48 en la Caldera y 47 a 49 en Fuencaliente. Con las
+// 45 a 47 en Los Llanos, 47 y 48 en la Caldera y 47 a 49 en Fuencaliente. Fase 3: 48 y 49 en el Roque. Con las
 // criaturas que ya hay hasta que lleguen las de la isla.
 
 import type { DefEntrenador } from './entrenadores-isla1';
@@ -146,5 +146,26 @@ export const ENTRENADORES_ISLA6: Readonly<Record<string, DefEntrenador>> = {
     equipo: [{ especie: 'c067-2', nivel: 49 }, { especie: 'c003-3', nivel: 49 }, { especie: 'c020-2', nivel: 48 }],
     premio: 2900,
     tras: 'Mi faro guía a los barcos. Tú no necesitas faro: sabes muy bien adónde vas.',
+  },
+  // El Roque de los Muchachos.
+  'astronomo-roque': {
+    equipo: [{ especie: 'c071', nivel: 48 }, { especie: 'c067-2', nivel: 49 }],
+    premio: 2900,
+    tras: 'Sube, sube. Arriba el cielo está tan limpio que da vértigo mirarlo.',
+  },
+  'montanera-roque': {
+    equipo: [{ especie: 'c012-3', nivel: 48 }, { especie: 'c009-3', nivel: 49 }],
+    premio: 2900,
+    tras: 'Pasa al mirador. Hay alguien allí que lleva un buen rato mirando al sur.',
+  },
+  'excursionista-roque': {
+    equipo: [{ especie: 'c004-3', nivel: 48 }, { especie: 'c044-2', nivel: 48 }],
+    premio: 2850,
+    tras: 'Ahora sí que no siento las piernas. Ni el orgullo.',
+  },
+  'fotografo-roque': {
+    equipo: [{ especie: 'c003-3', nivel: 48 }, { especie: 'c035-2', nivel: 48 }],
+    premio: 2850,
+    tras: 'Me has tapado la foto… y encima me has ganado.',
   },
 };

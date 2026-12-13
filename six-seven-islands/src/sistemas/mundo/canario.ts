@@ -440,6 +440,22 @@ export function iglesia(ancho: number, fondo: number): BufferGeometry {
   return M.fusionar();
 }
 
+/**
+ * Una cúpula de observatorio (el Roque de los Muchachos, La Palma): tambor blanco, cúpula plateada con la rendija
+ * hacia el sur (hacia la cámara) y una puerta, sobre un zócalo. Del ancho de sus casillas.
+ */
+export function observatorio(ancho: number): BufferGeometry {
+  const M = new Montaje();
+  const r = ancho * 0.42;
+  M.cajaRedonda(ancho * 0.95, 0.2, ancho * 0.95, 0, 0, 0, COLORES.canteria, 0.06);
+  M.pon(new CylinderGeometry(r, r, 1.4, 20).translate(0, 0.9, 0), COLORES.cal);
+  M.pon(new SphereGeometry(r * 1.02, 20, 8, 0, Math.PI * 2, 0, Math.PI / 2).translate(0, 1.6, 0), '#D9DDE2');
+  const s = Math.SQRT1_2 * r * 1.02;
+  M.pon(new BoxGeometry(r * 0.3, r * 0.95, 0.06).rotateX(-Math.PI / 4).translate(0, 1.6 + s, s), '#2E3440');
+  M.caja(0.36, 0.7, 0.1, 0, 0.2, r + 0.02, COLORES.carpinteriaVerde);
+  return M.fusionar();
+}
+
 /** El faro: torre redonda blanca con dos bandas rojas, galería, linterna y cúpula, sobre un zócalo. */
 export function faro(): BufferGeometry {
   const M = new Montaje();

@@ -28,8 +28,9 @@ Actualizado: 2026-12-13.
 - **Las leyendas que ya tienen modelo y aún no tienen sitio:** Quetzaón (la cima del Teide), Hieltitan
   (la Cueva del Hielo), Abisnoon (lo más hondo de la Cueva del Viento, que quedó fuera) y Soulbiter (La
   Palma). Mi propuesta: Quetzaón y Hieltitan, un encuentro fijo cada una al fondo de Las Cañadas
-  cuando se abra el Sello; Abisnoon, en lo más hondo del buceo de Radazul; Soulbiter, cuando se haga
-  La Palma. Dime sí, o dónde las quieres.
+  cuando se abra el Sello; Abisnoon, en lo más hondo del buceo de Radazul; Soulbiter, en el fondo de la
+  Caldera de Taburiente tras vencer al gimnasio (el guía ya dice que «allí duerme algo muy antiguo»).
+  Dime sí, o dónde las quieres.
 
 ## 2. Subir
 
@@ -122,7 +123,7 @@ En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a ot
 - **Bichos en los bosques**, a su nivel: Tamadaba (Chitick y Winstal), Anaga (Chitick), Garajonay
   (Ninfast y Cicadread), Los Tilos (Cicadread y Winstal) y el pinar de Garafía (Cicadread y Escolper).
 
-**Nuevo (2026-12-13): Valle Gran Rey y La Palma, fases 1 y 2.** Modo desarrollador → Viajar a otra isla → La
+**Nuevo (2026-12-13): Valle Gran Rey y La Palma entera (salvo su gimnasio).** Modo desarrollador → Viajar a otra isla → La
 Palma. Valle Gran Rey (La Gomera) está al sur de Chipude, cerrado por un derrumbe hasta vencer al gimnasio;
 mientras tanto se llega en barco desde La Palma (marinero de Santa Cruz → La Gomera deja en su muelle).
 
@@ -146,8 +147,13 @@ mientras tanto se llega en barco desde La Palma (marinero de Santa Cruz → La G
    Niveles 44 a 46.
 0. **Fuencaliente (nuevo):** pueblo con refugio, paso con un geólogo, salinas blancas, viñas en hoyos de picón,
    malpaís, conos y faro. Niveles 46 a 48. ¿Se lee como tierra de volcanes recientes?
-0. **Qué falta de La Palma** (`ISLA-6.md`): el Roque de los Muchachos con la escena del señor (fase 3) y el
-   gimnasio de la Caldera, cuando elijas su mecánica. Las criaturas son provisionales (las que ya tienen modelo).
+0. **El Roque de los Muchachos (nuevo, fase 3):** cerrado hasta vencer al gimnasio de la Caldera (para verlo antes,
+   modo desarrollador). Corredor con un astrónomo, meseta con codesos, tres cúpulas del observatorio y el mirador
+   sobre el mar de nubes, tras una montañera. Allí, **el señor** (el pescador de Arrecife) te cuenta la leyenda
+   del Sello y te enseña El Hierro. El texto es provisional hasta que cerréis `HISTORIA-DUDAS.md`. ¿Se lee
+   como una cumbre por encima de las nubes? ¿La escena emociona o se hace larga?
+0. **Qué falta de La Palma** (`ISLA-6.md`): solo el gimnasio de la Caldera, cuando elijas su mecánica. Las
+   criaturas son provisionales (las que ya tienen modelo).
 
 **Nuevo (2026-12-11, última hora):**
 

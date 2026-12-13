@@ -313,7 +313,7 @@ function probarIsla(c: Isla): void {
         expect(conEdificio.has(p), `puerta ${deClave(p)}`).toBe(true);
         expect(r.has(p), `puerta ${deClave(p)}`).toBe(true);
       }
-      for (const z of orden) for (const e of edificios(m, z)) if (e.tipo !== 'F') expect(e.puertas.length, `${e.tipo} de ${z}`).toBeGreaterThan(0);
+      for (const z of orden) for (const e of edificios(m, z)) if (e.tipo !== 'F' && e.tipo !== '@') expect(e.puertas.length, `${e.tipo} de ${z}`).toBeGreaterThan(0);
     });
 
     it('todas las puertas dan al sur, hacia la cámara (las fachadas se dibujan mirando al sur)', () => {

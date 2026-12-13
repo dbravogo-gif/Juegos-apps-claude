@@ -56,4 +56,32 @@ export const GUION_ISLA6: Guion = {
   'enfermera-fuencaliente': [
     { dialogo: { lineas: [{ quien: 'Enfermera', texto: 'Bienvenido a Fuencaliente. Cuidado con el malpaís: las piedras queman las patas de las criaturas.' }] } },
   ],
+  // El señor que te vigila (HISTORIA.md, parte 6): el pescador del muelle de Arrecife, en el mirador del Roque,
+  // tras la penúltima medalla. PROVISIONAL: su nombre, de quién desciende tu compañera, cómo se encienden los
+  // círculos de las leyendas y cómo cruza su barca el mar de nubes los decide el autor (HISTORIA-DUDAS.md). El
+  // Hierro (isla 7) aún no existe: la barca espera y `isla6-completada` no se cumple.
+  'viejo-roque': [
+    {
+      sin: 'senor-roque',
+      dialogo: {
+        lineas: [
+          { quien: 'Pescador', texto: '¿Te acuerdas de mí? El del muelle de Arrecife. Llevo tiempo siguiéndote.' },
+          { quien: 'Pescador', texto: 'Te voy a contar una leyenda que me contaron de niño. No sé si será verdad…' },
+          { quien: 'Pescador', texto: 'Hace siglos, seis pueblos peleaban en círculo por las islas, cada uno guiado por una leyenda.' },
+          { quien: 'Pescador', texto: 'Para acabar con la guerra, las leyendas y las ancestrales hicieron el Sello: un aparato de piedra y metal con trece círculos.' },
+          { quien: 'Pescador', texto: 'Siete círculos son las pintaderas, una por isla. Los otros seis son de las leyendas.' },
+          { quien: 'Pescador', texto: 'Con el Sello completo se abre el corazón del Teide. Allí se celebra la Liga y se renueva el pacto.' },
+          { quien: 'Pescador', texto: '…Ahora ya lo sé: eres el elegido.' },
+          { quien: 'Pescador', texto: 'Mira al sur, entre las nubes. ¿Ves esa sombra? Es El Hierro, la isla que no sale en los mapas. Allí está la última pintadera.' },
+          { quien: 'Pescador', texto: 'Te llevaré en mi barca. Cuando el mar de nubes se abra, nos vamos.' },
+        ],
+        efecto: { condicion: 'senor-roque' },
+      },
+    },
+    {
+      dialogo: {
+        lineas: [{ quien: 'Pescador', texto: 'La barca está lista. Cuando el mar de nubes se abra, cruzaremos a El Hierro. Descansa mientras tanto.' }],
+      },
+    },
+  ],
 };

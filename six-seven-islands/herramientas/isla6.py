@@ -2,6 +2,7 @@
 # escribe src/data/isla6.ts con el mapa, los personajes y a qué sala lleva cada puerta.
 # Fase 1: Santa Cruz de La Palma (la llegada en barco desde Valle Gran Rey), Los Tilos y Garafía.
 # Fase 2: Los Llanos y Tazacorte, Fuencaliente (opcional) y la Caldera de Taburiente (el gimnasio, solo la sala).
+# Fase 3: el Roque de los Muchachos, cerrado hasta vencer al gimnasio, con el observatorio y la escena del señor.
 # Uso, desde six-seven-islands/: python3 herramientas/isla6.py src/data/isla6.ts
 import sys
 
@@ -34,7 +35,7 @@ zonas = {}
 
 # La isla, de norte a sur y de oeste a este (origen en casillas, con 4 de margen para la costa):
 #   Garafía (4,4) 40×30 | Los Tilos (44,4) 36×30 | Santa Cruz (80,4) 34×30
-#   Los Llanos (4,34) 40×30 | la Caldera (44,34) 36×30 | el Roque (80,34) 34×30 (fase 3)
+#   Los Llanos (4,34) 40×30 | la Caldera (44,34) 36×30 | el Roque (80,34) 34×30
 #   Fuencaliente (24,64) 40×28, debajo de Los Llanos
 # Cada zona toca a las de al lado: los pasos se abren a los dos lados, en las mismas casillas globales.
 
@@ -145,7 +146,8 @@ zonas['llanos'] = dict(nombre='Los Llanos y Tazacorte', origen=(4, 34), z=z, alt
 # 5. La Caldera de Taburiente (36 × 30): se entra por la garganta del oeste, que guarda un guarda. Dentro, el
 # fondo de la caldera, con pinar y hierba alta, y el río, que solo se vadea por un sitio (lo guarda un
 # senderista). Antes del río, el refugio y la tienda; después, el gimnasio de Planta (de momento, solo la
-# sala: el autor elige su mecánica). Al este, la subida al Roque de los Muchachos llega en la fase 3.
+# sala: el autor elige su mecánica). Al este, la subida al Roque de los Muchachos, cerrada (X) hasta que el
+# gimnasio tenga campeón.
 z = Z(36, 30, ':'); z.borde('#')
 z.r(1, 1, 9, 28, '#')                                           # la garganta: roca a los dos lados
 z.camino([(0,14),(19,14)], ancho=2)                             # el camino, desde Los Llanos hasta el río
@@ -157,9 +159,11 @@ z.edificio(11, 10, 4, 3, 'R', 12, 'refugio-caldera')
 z.edificio(15, 10, 4, 3, 'S', 16, 'tienda-caldera')
 z.edificio(26, 9, 6, 4, 'G', 29, 'gimnasio-caldera')
 z.p(24, 16, 'g')                                                # el letrero de la Caldera
+z.r(35, 14, 1, 2, 'X')                                          # la subida al Roque, cerrada
 for x, y in ((13, 4), (17, 7), (12, 21), (16, 25), (26, 4), (32, 6), (25, 21), (31, 25), (33, 19), (18, 19)): z.p(x, y, 'T')
 alt = alturas(z, lambda x, y, c: 0 if c == '~' else 1 if c == 'i' else 4 if c == '#' else 2 if x in (19, 22) else 3)
-zonas['caldera'] = dict(nombre='La Caldera de Taburiente', origen=(44, 34), z=z, alturas=alt, casas='rural', arboles='pino', flora='humeda')
+zonas['caldera'] = dict(nombre='La Caldera de Taburiente', origen=(44, 34), z=z, alturas=alt, casas='rural', arboles='pino', flora='humeda',
+                        cierre=('gimnasio6-vencido', 'El sendero a la cumbre está cerrado. El guarda dice que solo sube quien ha vencido al gimnasio de la Caldera.'))
 
 # 6. Fuencaliente (40 × 28): el sur volcánico, opcional y lo más duro antes del gimnasio. Se baja de Los
 # Llanos por un paso que guarda un bodeguero; arriba, el pueblo, con refugio. Por el paso del volcán (un
@@ -185,6 +189,22 @@ for x, y in ((5, 5), (8, 10), (33, 10), (12, 10)): z.p(x, y, 'T')
 alt = alturas(z, lambda x, y, c: 3 if c == '#' else 1)
 zonas['fuencaliente'] = dict(nombre='Fuencaliente', origen=(24, 64), z=z, alturas=alt, casas='rural', flora='volcan',
                              suelo="{ a: '#E6E1D6', w: '#CFE3E8' }", nota_suelo='Las salinas, blancas de sal.')
+
+# 7. El Roque de los Muchachos (34 × 30): la cumbre de la isla, por encima del mar de nubes. Se sube desde la
+# Caldera por un corredor entre peñas (un astrónomo); arriba, la meseta con codesos y hierba alta, las cúpulas
+# del observatorio al norte y, al sureste, el mirador sobre las nubes, al que se entra pasando a una montañera.
+# Allí espera el señor (HISTORIA.md, parte 6).
+z = Z(34, 30, '_'); z.borde('#')
+z.r(27, 1, 6, 28, 'x'); z.r(1, 25, 26, 4, 'x')                  # el mar de nubes, al este y al sur
+z.r(1, 1, 10, 13, '#'); z.r(1, 16, 10, 9, '#')                  # las peñas del corredor de subida
+z.camino([(0,14),(10,14)], ancho=2)                             # el corredor, desde la Caldera
+z.r(11, 17, 11, 7, '"')                                         # codesos y hierba alta
+z.r(13, 3, 2, 2, '@'); z.r(17, 2, 3, 3, '@'); z.r(22, 3, 2, 2, '@')   # las cúpulas del observatorio
+z.r(22, 16, 2, 9, '#'); z.r(26, 16, 1, 2, '#')                  # las peñas del mirador, con su entrada
+z.p(26, 19, 'g'); z.p(16, 6, 'g')                               # el mirador y el observatorio
+for x, y in ((12, 9), (21, 9), (25, 11), (26, 23), (31, 0)): z.p(x, y, 'I') if z.g[y][x] in '_' else None
+alt = alturas(z, lambda x, y, c: 1 if c == 'x' else 7 if c == '#' else 3 if x <= 3 else 4 if x <= 10 else 5)
+zonas['roque'] = dict(nombre='Roque de los Muchachos', origen=(80, 34), z=z, alturas=alt, flora='volcan')
 
 # La costa de La Palma, con sitio para las zonas que faltan (Los Llanos, la Caldera y el Roque, debajo
 # de estas tres, y Fuencaliente, al sur). Lo que queda dentro y no es de ninguna zona no se pisa.
@@ -242,6 +262,16 @@ PERSONAJES = {
    "{ id: 'guia-caldera', x: 13, y: 16, mira: 'n', frase: 'Dicen que en el fondo de la Caldera duerme algo muy antiguo. Yo solo he visto pinos… y el gimnasio, cerrado.' }",
    "{ id: 'vecino-caldera', x: 25, y: 16, mira: 'n', frase: 'El líder del gimnasio se fue a buscar semillas a la cumbre. Dicen que vuelve pronto.' }",
  ],
+ 'roque': [
+   # El astrónomo guarda el corredor de subida; la montañera, la entrada del mirador.
+   "{ id: 'astronomo-roque', x: 6, y: 14, mira: 's', entrenador: { vision: 1, obligatorio: true }, frase: 'Subo cada noche a mirar las estrellas, y cada noche alguien quiere pelear. ¡Esta vez, tú!' }",
+   "{ id: 'montanera-roque', x: 24, y: 16, mira: 'e', entrenador: { vision: 1, obligatorio: true }, frase: 'Al mirador se entra por aquí. Desde allí se ven las nubes por debajo de los pies. Pero primero, un combate.' }",
+   "{ id: 'excursionista-roque', x: 16, y: 20, mira: 'n', entrenador: { vision: 3, obligatorio: false }, frase: 'He subido desde la costa a pie. Tengo las piernas muertas, pero las criaturas, frescas.' }",
+   "{ id: 'fotografo-roque', x: 20, y: 7, mira: 's', entrenador: { vision: 3, obligatorio: false }, frase: 'Espero la foto de las cúpulas con la Vía Láctea detrás. Mientras tanto, ¡lucha!' }",
+   "{ id: 'guia-roque', x: 15, y: 7, mira: 's', frase: 'Estas cúpulas miran las estrellas. Aquí arriba, por encima de las nubes, el cielo está más limpio que en casi ningún sitio.' }",
+   # El señor que te vigila (HISTORIA.md): el pescador de Arrecife. Su escena, en guion-isla6.ts.
+   "{ id: 'viejo-roque', x: 25, y: 21, mira: 's', uniforme: 'tuyo', frase: 'Mira al sur, entre las nubes.' }",
+ ],
  'fuencaliente': [
    "{ id: 'bodeguero-fuencaliente', x: 10, y: 2, mira: 'e', entrenador: { vision: 1, obligatorio: true }, frase: 'Bajas a Fuencaliente, tierra de volcanes y de vino. Para pasar, a ver qué cosecha traes.' }",
    "{ id: 'geologo-fuencaliente', x: 20, y: 12, mira: 'e', entrenador: { vision: 1, obligatorio: true }, frase: 'Al otro lado está el Teneguía, el volcán más joven de la isla. Ahí las criaturas queman.' }",
@@ -268,6 +298,8 @@ OBJETOS = {'santacruzpalma': ["{ id: 'pocion-santacruzpalma', x: 9, y: 25, objet
            'caldera': ["{ id: 'superpocion-caldera', x: 12, y: 27, objeto: 'superpocion' }",
                        "{ id: 'cubo-caldera', x: 34, y: 2, objeto: 'cubo-blanco' }",
                        "{ id: 'superpocion-rio', x: 34, y: 27, objeto: 'superpocion' }"],
+           'roque': ["{ id: 'superpocion-roque', x: 12, y: 23, objeto: 'superpocion' }",
+                     "{ id: 'cubo-roque', x: 25, y: 1, objeto: 'cubo-blanco' }"],
            'fuencaliente': ["{ id: 'superpocion-fuencaliente', x: 35, y: 14, objeto: 'superpocion' }",
                             "{ id: 'cubo-fuencaliente', x: 3, y: 16, objeto: 'cubo-blanco' }",
                             "{ id: 'superpocion-teneguia', x: 30, y: 23, objeto: 'superpocion' }"]}
@@ -278,6 +310,8 @@ LETREROS = {'santacruzpalma': {'19,9': 'El Barco de la Virgen: una réplica de p
             'llanos': {'12,16': 'Puerto de Tazacorte. Aquí atracan los barcos de pesca y los que cargan plátanos.',
                        '24,17': 'La plaza de Los Llanos, a la sombra de sus laureles de Indias.'},
             'caldera': {'24,16': 'La Caldera de Taburiente: un cráter enorme, rodeado de cumbres y de pinos.\nPor su fondo baja el agua que riega media isla.'},
+            'roque': {'26,19': 'Roque de los Muchachos: 2426 metros, la cumbre de la isla.\nAl sur, entre las nubes, los días claros se ve El Hierro.',
+                      '16,6': 'Observatorio del Roque de los Muchachos. Por encima del mar de nubes, el cielo es de los más limpios del mundo.'},
             'fuencaliente': {'23,14': 'El Teneguía, el volcán más joven de esta punta: la última vez que despertó fue en 1971.',
                              '16,16': 'Las salinas de Fuencaliente: el mar entra en los charcos, el sol lo seca y queda la sal.'}}
 
@@ -315,6 +349,7 @@ def pu(d):
 ts=("// Isla 6, inspirada en La Palma (2026-12-13): el mapa por casillas (ISLA-6.md). Lo genera\n"
 "// herramientas/isla6.py; las pruebas lo vigilan. Fase 1: Santa Cruz de La Palma, Los Tilos y Garafía.\n"
 "// Fase 2: Los Llanos y Tazacorte, la Caldera de Taburiente (el gimnasio, solo la sala) y Fuencaliente.\n"
+"// Fase 3: el Roque de los Muchachos, con el observatorio y la escena del señor.\n"
 "// Una letra por casilla, con la leyenda de src/core/mundo.ts. Las coordenadas de personajes y\n"
 "// objetos son de su zona: x hacia el este, y hacia el sur. Los interiores van aparte.\n"
 "import type { DefIsla } from '../core/mundo';\n\n"

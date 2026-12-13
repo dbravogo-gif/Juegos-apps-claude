@@ -23,6 +23,7 @@ export const TEJADOS: Partial<Record<Casilla, { color: string; nombre: string }>
   G: { color: '#E9B949', nombre: 'Gimnasio' },
   M: { color: COLORES.tejaCanaria, nombre: 'Museo' },
   F: { color: '#FFFFFF', nombre: 'Faro' },
+  '@': { color: '#D9DDE2', nombre: 'Observatorio' },
 };
 
 const FUENTE = "system-ui, -apple-system, 'Segoe UI', sans-serif";
