@@ -284,8 +284,11 @@ export const LA_PALMA: DatosIsla = {
     { hasta: 'zona:garafia', texto: 'Cruza la laurisilva de Los Tilos hasta salir al norte, a Garafía' },
     { hasta: 'zona:llanos', texto: 'Baja por el pinar de Garafía, pasando al guarda, hasta Los Llanos' },
     { hasta: 'zona:caldera', texto: 'Sigue la calle mayor de Los Llanos hacia el este, hasta la Caldera de Taburiente' },
-    // El gimnasio de la Caldera espera su mecánica (ISLA-6.md); el Roque de los Muchachos llega en la fase 3.
+    // El gimnasio de la Caldera espera su mecánica (ISLA-6.md): hasta entonces, el Roque sigue cerrado.
     { hasta: 'gimnasio6-vencido', texto: 'El gimnasio de la Caldera está cerrado: su líder volverá pronto' },
+    { hasta: 'senor-roque', texto: 'Sube al Roque de los Muchachos: alguien te espera en el mirador, sobre las nubes' },
+    // El Hierro (isla 7) aún no existe: la barca del señor espera.
+    { hasta: 'isla6-completada', texto: 'La barca del señor saldrá hacia El Hierro cuando se abra el mar de nubes' },
   ],
   curanderos: {
     'enfermera-santacruzpalma': 'refugio-santacruzpalma',
@@ -299,7 +302,7 @@ export const LA_PALMA: DatosIsla = {
   refugio: 'refugio-santacruzpalma',
   llegada: { zona: 'santacruzpalma', x: 24, y: 14 },
   // Sin fondos propios todavía: los de La Gomera y Tenerife que más se parecen (2026-12-13).
-  fondos: { santacruzpalma: 'lg-puerto', tilos: 'tf-laurisilva', garafia: 'gc-pinar', llanos: 'lg-valle', caldera: 'gc-pinar', fuencaliente: 'tf-canadas' },
+  fondos: { santacruzpalma: 'lg-puerto', tilos: 'tf-laurisilva', garafia: 'gc-pinar', llanos: 'lg-valle', caldera: 'gc-pinar', fuencaliente: 'tf-canadas', roque: 'gc-cumbres' },
 };
 
 /** Las islas por su número, de este a oeste. */

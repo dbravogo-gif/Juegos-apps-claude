@@ -77,6 +77,8 @@ export const LEYENDA = {
   // Ninguno se pisa.
   I: 'roque',
   x: 'mar de nubes',
+  /** La Palma (2026-12-13): las cúpulas del observatorio del Roque de los Muchachos. Sin puerta, como el faro. */
+  '@': 'observatorio',
   // Interiores: salas pequeñas aparte (ISLA-1.md, «Decisiones técnicas»).
   m: 'suelo',
   '|': 'pared',
@@ -108,7 +110,7 @@ export const MUEBLES: ReadonlySet<string> = new Set(['o', 'h', 'c', 'k', 'l', 'v
 /** Terreno de encuentros: la hierba alta, el malpaís, la arena de las dunas y el agua de buceo. */
 export const DE_ENCUENTROS: ReadonlySet<string> = new Set(['"', ';', 'D', 'i']);
 /** Las letras de los edificios. Cada grupo de casillas iguales y contiguas es un edificio. */
-export const EDIFICIOS: ReadonlySet<string> = new Set(['C', 'M', 'R', 'S', 'G', 'F', 'J']);
+export const EDIFICIOS: ReadonlySet<string> = new Set(['C', 'M', 'R', 'S', 'G', 'F', 'J', '@']);
 
 export type Direccion = 'n' | 's' | 'e' | 'o';
 /**
@@ -163,6 +165,8 @@ export type Condicion =
   | 'isla5-completada'
   /** Has vencido al gimnasio de la Caldera de Taburiente (La Palma). Aún no se cumple: el autor elige su mecánica (ISLA-6.md). Abre el camino al Roque de los Muchachos. */
   | 'gimnasio6-vencido'
+  /** El señor que te vigila se ha presentado en el mirador del Roque de los Muchachos y te ha contado la leyenda del Sello (La Palma). */
+  | 'senor-roque'
   /** Has subido al barco del señor, en el Roque de los Muchachos (La Palma, isla 6, ISLA-6.md). Aún no se cumple: El Hierro no existe. */
   | 'isla6-completada'
   /** Has dicho que sí a luchar ya con un entrenador que lo pregunta (el terrero de Agaete). */

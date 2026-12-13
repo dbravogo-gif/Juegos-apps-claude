@@ -194,4 +194,4 @@ Nivel de la inicial al llegar a cada jefe; entre paréntesis, si toda la experie
 | Gran Canaria | 19500 |
 | Tenerife | 66480 |
 | La Gomera | 37780 |
-| La Palma | 70650 |
+| La Palma | 82150 |

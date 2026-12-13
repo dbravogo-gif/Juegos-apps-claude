@@ -1,7 +1,8 @@
 // Qué criaturas salen en cada zona de la isla 6, La Palma (PROVISIONAL): las que ya tienen modelo, a los
 // niveles de la isla (42 a 48; ISLA-6.md), hasta que lleguen las suyas (PLAN-CRIATURAS.md). Ninguna sale
 // evolucionada antes de tiempo. Santa Cruz de La Palma no tiene hierba. Fase 2: Los Llanos (43 a 45), la
-// Caldera (44 a 46) y Fuencaliente (46 a 48).
+// Caldera (44 a 46) y Fuencaliente (46 a 48). Fase 3: el Roque
+// de los Muchachos (45 a 48).
 
 import type { EntradaEncuentro, TablaEncuentros } from '../core/encuentros';
 
@@ -61,6 +62,15 @@ export const ENCUENTROS_ISLA6: TablaEncuentros = {
     { especie: 'c071', nivel: [46, 48], peso: 15 },
     { especie: 'c020-2', nivel: [46, 48], peso: 15 },
     { especie: 'c068-2', nivel: [46, 48], peso: 15 },
+  ],
+  // El Roque de los Muchachos: codesos de cumbre, aves que planean sobre las nubes y piedra de noche.
+  roque: [
+    { especie: 'c009-3', nivel: [45, 48], peso: 20 },
+    { especie: 'c004-3', nivel: [45, 48], peso: 20 },
+    { especie: 'c012-3', nivel: [45, 48], peso: 15 },
+    { especie: 'c071', nivel: [45, 48], peso: 15 },
+    { especie: 'c044-2', nivel: [45, 48], peso: 15 },
+    { especie: 'c010-3', nivel: [45, 48], peso: 15 },
   ],
 };
 

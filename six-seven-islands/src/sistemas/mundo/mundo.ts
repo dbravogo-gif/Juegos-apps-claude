@@ -16,7 +16,7 @@ import { Montaje } from '../../arte/montaje';
 import type { Ctx, Subsistema } from '../../motor/motor';
 import type { Partida } from '../partida/partida';
 import { alturaCara, cumbres, decoracion, geometriaTerreno, pseudo } from './terreno';
-import { casaCanaria, faro, iglesia, type OpcionesCasa, type UsoCasa } from './canario';
+import { casaCanaria, faro, iglesia, observatorio, type OpcionesCasa, type UsoCasa } from './canario';
 import { bocaCueva } from './kit';
 import { VARIANTES, piezaKit, type PiezaKit } from './kit';
 import { geometriaEspuma, geometriaPiezasMar, planMar } from './mar';
@@ -338,6 +338,15 @@ export class Mundo implements Subsistema {
           const risco = new Mesh(geometria, this.materialColores);
           risco.position.set(cx, base, cz);
           this.anadir(risco);
+          for (const k of e.casillas) this.subirTapa(k, base + geometria.boundingBox!.max.y);
+          continue;
+        }
+        if (e.tipo === '@') {
+          // Las cúpulas del observatorio del Roque de los Muchachos (La Palma).
+          const geometria = observatorio(Math.min(e.ancho, e.fondo));
+          const cupula = new Mesh(geometria, this.materialColores);
+          cupula.position.set(cx, base, cz);
+          this.anadir(cupula);
           for (const k of e.casillas) this.subirTapa(k, base + geometria.boundingBox!.max.y);
           continue;
         }

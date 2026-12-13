@@ -99,4 +99,17 @@ viñas en hoyos, malpaís del Teneguía, conos y faro).
   (`gimnasio6-vencido`, que aún no se cumple). Fondos prestados: Los Llanos `lg-valle`, la Caldera `gc-pinar`,
   Fuencaliente `tf-canadas`.
 
-Fase 3 (el Roque de los Muchachos y la escena del señor): pendiente; abrirá desde el este de la Caldera.
+**Fase 3, hecha (2026-12-13):** las 7 zonas. El Roque de los Muchachos (34 × 30) se sube desde el este de la
+Caldera por un paso cerrado (X) hasta `gimnasio6-vencido`: corredor entre peñas con un astrónomo (obligatorio),
+meseta con codesos y hierba alta (salvajes 45 a 48), tres cúpulas del observatorio (letra `@`, edificio sin
+puerta, `observatorio()` en `canario.ts`) y, sobre el mar de nubes, el mirador, al que se entra pasando a una
+montañera (obligatoria).
+- **La escena del señor** (`guion-isla6.ts`, `viejo-roque`): es el pescador de Arrecife, con tu uniforme. Te cuenta
+  la leyenda del Sello, te dice que eres el elegido, te enseña El Hierro y promete llevarte en su barca. Cumple
+  `senor-roque`. Es PROVISIONAL: no dice su nombre, ni de quién desciende tu compañera, ni cómo se encienden los
+  círculos de las leyendas, ni cómo cruza la barca (`HISTORIA-DUDAS.md`, puntos 1, 8, 9 y 10).
+- `isla6-completada` no se cumple hasta que exista El Hierro: entonces la barca llevará a la isla 7.
+- Entrenadores: 31 en la isla, 13 obligatorios (42 %). La prueba de obligatorios abre ahora las X de cada isla,
+  porque una X también es una entrada de su zona.
+
+Fase 4 (el gimnasio, cuando el autor elija su mecánica, y la revisión del probador): pendiente.

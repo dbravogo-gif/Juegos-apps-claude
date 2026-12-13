@@ -3,7 +3,7 @@
 // las entradas, puertas y gente de la zona quedan partidas en dos. Y que se puede pasar: él solo, de
 // pie, no tapa el camino. Los evitables, al revés: tests/evitables.test.ts.
 import { describe, expect, it } from 'vitest';
-import { TODAS_LAS_CONDICIONES, clave, construirMundo, transitable, vision, type Mundo } from '../src/core/mundo';
+import { TODAS_LAS_CONDICIONES, clave, construirMundo, transitable, vision, type Condicion, type Mundo } from '../src/core/mundo';
 import { ISLAS } from '../src/data/islas';
 
 const LADOS = [[1, 0], [-1, 0], [0, 1], [0, -1]] as const;
@@ -60,7 +60,10 @@ function grupos(m: Mundo, zona: string, pisable: (k: number) => boolean, prohibi
 describe('entrenadores obligatorios', () => {
   for (const isla of Object.values(ISLAS)) {
     const m = construirMundo(isla.def);
-    const condiciones = new Set(TODAS_LAS_CONDICIONES);
+    // Con sus pasos cerrados (X) abiertos: una X también es una entrada de su zona (el Roque de los Muchachos
+    // solo se alcanza por la de la Caldera).
+    const cierres = isla.def.zonas.flatMap((z) => [z.cierre, ...Object.values(z.cierres ?? {})]).flatMap((c) => (c ? [c.condicion] : []));
+    const condiciones = new Set<Condicion>([...TODAS_LAS_CONDICIONES, ...cierres]);
     const entrenadores = [...m.zonas.values()].flatMap((z) => z.personajes.filter((p) => p.entrenador).map((p) => ({ zona: z.id, p })));
     const obligatorios = entrenadores.filter((e) => e.p.entrenador!.obligatorio);
     const llegadas = [isla.llegada, ...Object.values(isla.llegadas ?? {})].map((l) => clave(m.zonas.get(l.zona)!.origen.x + l.x, m.zonas.get(l.zona)!.origen.y + l.y));

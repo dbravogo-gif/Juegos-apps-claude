@@ -30,6 +30,7 @@ const COLOR: Partial<Record<Casilla, string>> = {
   S: '#b8d8ff',
   G: '#FFEB9E',
   F: '#ffffff',
+  '@': '#D9DDE2',
   d: '#B98A5A',
   X: '#FF6B6B',
   P: '#B98A5A',
@@ -39,7 +40,7 @@ const COLOR: Partial<Record<Casilla, string>> = {
   L: '#2e2628',
   w: '#3FA672',
 };
-const NOMBRE: Partial<Record<Casilla, string>> = { C: 'casa', M: 'museo', R: 'refugio', S: 'tienda', G: 'gimnasio', F: 'faro' };
+const NOMBRE: Partial<Record<Casilla, string>> = { C: 'casa', M: 'museo', R: 'refugio', S: 'tienda', G: 'gimnasio', F: 'faro', '@': 'observatorio' };
 
 // node herramientas/mapa.ts [salida.svg] [la-palma]: por defecto, la isla 1 (Lanzarote).
 const laPalma = process.argv[3] === 'la-palma';

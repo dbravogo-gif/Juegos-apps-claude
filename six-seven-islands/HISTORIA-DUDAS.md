@@ -70,7 +70,8 @@ Cada punto dice de dónde sale, qué falta y la recomendación de Claude, que va
    - **A (recomendada):** tu compañera desciende de la criatura del señor, que murió o se perdió cuando la
      traición; te lo dice en el Roque de los Muchachos.
    - B: el que desciende eres tú: el señor es tu abuelo.
-9. **El señor:** su nombre (los jefes llevan nombres normales, alguno canario) y si vuelve después de El
+9. **El señor** (su escena del Roque ya está en el juego con lo decidido y sin esto: `src/data/guion-isla6.ts`,
+   `viejo-roque`; se reescribe cuando lo cerréis): su nombre (los jefes llevan nombres normales, alguno canario) y si vuelve después de El
    Hierro (la Liga, el final).
 10. **Las ancestrales:** ¿qué son? ¿Criaturas de tipo Ancestral que piensan y hablan, o una fuerza? ¿Cómo
     cruza la barca del señor el mar de nubes? Hay una legendaria, la Guardiana del mar de nubes.
