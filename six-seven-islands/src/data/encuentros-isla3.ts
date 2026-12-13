@@ -56,6 +56,9 @@ export const ENCUENTROS_ISLA3: TablaEncuentros = {
     { especie: 'c007-2', nivel: [24, 27], peso: 15 },
     { especie: 'c032-2', nivel: [24, 27], peso: 12 },
     { especie: 'c078', nivel: [27, 27], peso: 3 },
+    // Bichos del bosque (autor, 2026-12-13: los bichos, en parte en los bosques, si cuadran por nivel).
+    { especie: 'c005-2', nivel: [24, 27], peso: 15 },
+    { especie: 'c029-2', nivel: [24, 27], peso: 10 },
   ],
   // Fase 4, las opcionales: el fondo de la caldera de Bandama y las dunas de Maspalomas.
   bandama: [

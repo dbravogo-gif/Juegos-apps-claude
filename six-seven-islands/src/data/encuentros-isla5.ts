@@ -24,6 +24,9 @@ export const ENCUENTROS_ISLA5: TablaEncuentros = {
     // El duende y la bruma de la laurisilva, sus primeras formas (evolucionan a los 44).
     { especie: 'c014-1', nivel: [39, 41], peso: 15 },
     { especie: 'c046-1', nivel: [39, 41], peso: 15 },
+    // Bichos del bosque (autor, 2026-12-13: los bichos, en parte en los bosques, si cuadran por nivel).
+    { especie: 'c001-3', nivel: [40, 41], peso: 15 },
+    { especie: 'c005-3', nivel: [39, 41], peso: 10 },
   ],
   // El malpaís de los Roques de Agando y los bancales de Chipude: piedra, tierra y lo que vuela alto.
   chipude: [

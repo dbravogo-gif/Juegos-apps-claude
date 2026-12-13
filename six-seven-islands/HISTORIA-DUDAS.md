@@ -116,4 +116,5 @@ comprueba antes de diseñarlos):
   `PLAN-INTERIORES.md`) o el laboratorio de la arqueóloga. Desde la cuarta medalla.
 - **Qué son las piezas y dónde salen:** por ejemplo, esquirlas de obsidiana en cuevas y volcanes, tres por
   fósil.
-- **Geods:** si deja de salir en la cueva de Ajuy y solo se consigue de fósil (recomendado).
+- **Geods:** si deja de salir en la cueva de Ajuy y solo se consigue de fósil (recomendado). Su evolución,
+  Beetlex, también sale salvaje en Anaga y en Garajonay: lo coherente es quitarla de ahí.

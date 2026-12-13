@@ -23,6 +23,8 @@ export const ENCUENTROS_ISLA4: TablaEncuentros = {
     { especie: 'c032-2', nivel: [28, 30], peso: 15 },
     { especie: 'c007-2', nivel: [27, 30], peso: 15 },
     { especie: 'c061-2', nivel: [27, 30], peso: 15 },
+    // Bichos del bosque (autor, 2026-12-13: los bichos, en parte en los bosques, si cuadran por nivel).
+    { especie: 'c005-2', nivel: [27, 29], peso: 15 },
   ],
   // Fase 2. La finca de plataneras del Puerto: lo que vive junto al mar.
   puerto: [

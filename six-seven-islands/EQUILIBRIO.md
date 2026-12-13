@@ -182,7 +182,7 @@ Nivel de la inicial al llegar a cada jefe; entre paréntesis, si toda la experie
 | Líder de Aire (Fuerteventura) | 17 (21) | 22 (27) | 24 (31) |
 | 3.er aprendiz Eléctrico (llegada a Gran Canaria) | 19 (25) | 24 (31) | 27 (34) |
 | Comandante (Roque Nublo) | 21 (27) | 30 (38) | 32 (41) |
-| Los dos líderes, 2 contra 2 (Agaete) | 26 (32) | 36 (45) | 38 (49) |
+| Los dos líderes, 2 contra 2 (Agaete) | 26 (32) | 36 (45) | 39 (49) |
 | Líder de Agua (Puerto de la Cruz) | 30 (38) | 44 (56) | 46 (58) |
 
 ## El dinero que hay en cada isla

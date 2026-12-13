@@ -16,6 +16,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { EDIFICIOS, TRANSITABLES, clave, deClave, type Casilla, type CasillaMundo, type DefZona, type Mundo } from '../../core/mundo';
 import { BISEL, ESCALON, FONDO, SALTO_BISEL, alturaSuelo } from '../../arte/escala';
 import { COLORES } from '../../arte/paleta';
+import { aspectoDe, type Aspecto } from '../../data/aspecto';
 import { piezaKit } from './kit';
 
 /** Si el punto (x, y) cae dentro del polígono (regla par-impar). */
@@ -252,6 +253,34 @@ function sueloAlrededor(m: Mundo, x: number, y: number): CasillaMundo | undefine
   return mejor?.cm;
 }
 
+/**
+ * Las paletas de cada aspecto de zona (src/data/aspecto.ts; autor, 2026-12-13). Mandan sobre el suelo propio
+ * de la zona en las letras que traen: las ciudades eran de tierra naranja, con las puertas y los solares
+ * de caramelo. `lado` es la pared de los desniveles; `ladoRoca`, la de los muros (`#`).
+ */
+const PALETAS: Readonly<Record<Aspecto, { arriba: Partial<Record<string, string>>; lado: string; ladoRoca?: string }>> = {
+  // Aceras gris claro, calzada gris más oscura y muros de piedra gris; bajo los edificios, acera.
+  ciudad: {
+    arriba: {
+      ':': '#BEBDB8', ',': '#94959A', d: '#AEADA9', X: '#AEADA9', '#': '#9EA0A4', '=': '#B4B3AE', U: '#BEBDB8',
+      C: '#AEADA9', R: '#AEADA9', S: '#AEADA9', G: '#AEADA9', F: '#AEADA9', J: '#AEADA9', M: '#BEBDB8',
+    },
+    lado: '#85868B',
+    ladoRoca: '#74767B',
+  },
+  // Mantillo oscuro y musgo bajo los laureles; las veredas, de tierra apagada.
+  laurisilva: {
+    arriba: { ':': '#5D6943', ',': '#7C7659', '.': '#4E7F48', '"': '#3C7347', d: '#7C7659', T: '#3E6C3D', U: '#5D6943' },
+    lado: '#4C4636',
+    ladoRoca: '#5A5A52',
+  },
+  // La pinocha: un manto rojizo de agujas, y el camino, más claro.
+  pinar: {
+    arriba: { ':': '#9A7A56', ',': '#B59A72', '.': '#7E9956', '"': '#6E8547', d: '#B59A72', T: '#6F8A4D', U: '#9A7A56' },
+    lado: '#6B5642',
+  },
+};
+
 /** Color de la cara de arriba de una casilla de la isla (sin el tono que la varía). */
 export function colorDeCasilla(m: Mundo, k: number, esCumbre = false, c = new Color()): Color {
   const [x, y] = deClave(k);
@@ -259,29 +288,31 @@ export function colorDeCasilla(m: Mundo, k: number, esCumbre = false, c = new Co
   if (cm && PLANTAS.has(cm.c)) cm = sueloAlrededor(m, x, y) ?? cm;
   const zona = cm ? m.zonas.get(cm.zona) : undefined;
   if (!esCumbre && zona?.flora === 'volcan' && (cm?.c === '_' || cm?.c === ':')) return colorTimanfaya(x, y, c);
-  c.set(colorArriba(cm, esCumbre, m.isla.colores, zona));
+  c.set(colorArriba(cm, esCumbre, m.isla.colores, zona, zona ? aspectoDe(m.isla.id, zona.id) : undefined));
   // La arena, a manchas claras y oscuras: la playa negra del Puerto era una franja lisa (probador,
   // 2026-12-02).
   if (!esCumbre && cm?.c === 'a') c.multiplyScalar(0.9 + manchas(x, y, 3) * 0.2);
   return c;
 }
 
-function colorArriba(cm: CasillaMundo | undefined, esCumbre: boolean, isla: ColoresIsla, zona?: DefZona): string {
+function colorArriba(cm: CasillaMundo | undefined, esCumbre: boolean, isla: ColoresIsla, zona?: DefZona, aspecto?: Aspecto): string {
   if (esCumbre) return isla?.cumbre ?? COLORES.cumbre;
   if (!cm) return COLORES.tierra;
   // Bajo los edificios singulares (`M`), el suelo de la zona: los de Meshy no llenan el solar y
   // asomaba el naranja de debajo de las casas (2026-12-07).
   const c = cm.c === 'M' ? ':' : cm.c;
-  return zona?.suelo?.[c] ?? isla?.suelo?.[c] ?? COLOR_ARRIBA[c] ?? COLORES.arenaCaramelo; // bajo los edificios, como el camino
+  const paleta = aspecto ? PALETAS[aspecto].arriba : undefined;
+  return paleta?.[c] ?? zona?.suelo?.[c] ?? isla?.suelo?.[c] ?? COLOR_ARRIBA[c] ?? COLORES.arenaCaramelo; // bajo los edificios, como el camino
 }
 
-function colorLado(cm: CasillaMundo | undefined, esCumbre: boolean, isla: ColoresIsla): string {
+function colorLado(cm: CasillaMundo | undefined, esCumbre: boolean, isla: ColoresIsla, aspecto?: Aspecto): string {
   if (esCumbre) return isla?.ladoCumbre ?? '#9196C6';
-  if (cm?.c === '#') return '#7E746F';
+  const paleta = aspecto ? PALETAS[aspecto] : undefined;
+  if (cm?.c === '#') return paleta?.ladoRoca ?? '#7E746F';
   if (cm?.c === 'a') return COLORES.ladoArena;
   if (cm?.c === 'K' || cm?.c === 'D' || cm?.c === 'E') return COLORES.ladoDuna;
   if (cm?.c === '_' || cm?.c === ';' || cm?.c === 'L' || cm?.c === 'Q') return '#4A4247';
-  return '#8E6A4D';
+  return paleta?.lado ?? '#8E6A4D';
 }
 
 /** El tono de cada estrato de los riscos altos, de abajo arriba. */
@@ -395,7 +426,7 @@ export function geometriaTerreno(m: Mundo, cumbre: Map<number, number>): BufferG
     } else {
       quad([x0, top, z1], [x1, top, z1], [x1, top, z0], [x0, top, z0], [0, 1, 0], arriba, tonoArriba);
     }
-    const lado = colorLado(cm, esCumbre, m.isla.colores);
+    const lado = colorLado(cm, esCumbre, m.isla.colores, cm ? aspectoDe(m.isla.id, cm.zona) : undefined);
     const vecinos: [number, number, number[], number[][]][] = [
       [x, y + 1, [0, 0, 1], [[x0, z1], [x1, z1]]],
       [x, y - 1, [0, 0, -1], [[x1, z0], [x0, z0]]],
