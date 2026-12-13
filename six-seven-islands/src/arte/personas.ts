@@ -34,6 +34,9 @@ export const PERSONAS = {
   hector: { archivo: 'personas/hector.glb', jugable: { nombre: 'Héctor', foto: 'personas/carta-hector.webp' }, mover: { clip: 'Running', pie: 4.1 }, parado: { clip: 'Walking', fotograma: 0 } },
   jorge: { archivo: 'personas/jorge.glb', jugable: { nombre: 'Jorge', foto: 'personas/carta-jorge.webp' }, mover: { clip: 'Running', pie: 4.1 }, parado: { clip: 'Walking', fotograma: 0 } },
   aaron: { archivo: 'personas/aaron.glb', jugable: { nombre: 'Aarón', foto: 'personas/carta-aaron.webp' }, mover: { clip: 'Running', pie: 4.1 }, parado: { clip: 'Walking', fotograma: 0 } },
+  // Óscar (autor, 2026-12-13): el quinto protagonista; falta Germán. Sus animaciones traen 156 canales
+  // (más huesos que las de los otros), con los mismos nombres de clip.
+  oscar: { archivo: 'personas/oscar.glb', jugable: { nombre: 'Óscar', foto: 'personas/carta-oscar.webp' }, mover: { clip: 'Running', pie: 4.1 }, parado: { clip: 'Walking', fotograma: 0 } },
   pescador: { archivo: 'personas/pescador.glb' },
   informatico: { archivo: 'personas/informatico.glb' },
   // Los oficios y los entrenadores (autor, 2026-12-09). Los que traen esqueleto, parados con el
