@@ -33,7 +33,7 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Primer entrenador (El Golfo) | 4 | 5, sola | 0 | 0 | 0 | 100 % | — |
 | Líder de Roca (Lanzarote) | 11/11/12 | 13 / 10 (16) | 11 | 10 | 2130 | 7 % | 96 % |
-| Líder de Aire (Fuerteventura) | 20/21/22 | 22 / 17 (27) | 31 | 26 | 8930 | 18 % | 97 % |
+| Líder de Aire (Fuerteventura) | 20/21/22 | 22 / 17 (27) | 31 | 26 | 8930 | 51 % | 99 % |
 | 3.er aprendiz Eléctrico (llegada a Gran Canaria) | 24/25 | 24 / 19 (31) | 31 | 31 | 12190 | 2 % | 22 % |
 | Comandante (Roque Nublo) | 24/25/26 | 30 / 24 (38) | 44 | 39 | 17250 | 100 % | 100 % |
 | Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 36 / 28 (45) | 53 | 49 | 25470 | 91 % | 96 % |
@@ -44,7 +44,7 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | Jefe | Su nivel | Tus niveles | Salvajes | Entrenadores | Dinero | Ganas a la primera | Con la inicial por delante |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Primer entrenador (El Golfo) | 4 | 5, sola | 0 | 0 | 0 | 97 % | — |
-| Líder de Roca (Lanzarote) | 11/11/12 | 13 / 10 (16) | 11 | 10 | 2130 | 16 % | 99 % |
+| Líder de Roca (Lanzarote) | 11/11/12 | 13 / 10 (16) | 11 | 10 | 2130 | 16 % | 98 % |
 | Líder de Aire (Fuerteventura) | 20/21/22 | 22 / 17 (27) | 31 | 26 | 8930 | 0 % | 0 % |
 | 3.er aprendiz Eléctrico (llegada a Gran Canaria) | 24/25 | 24 / 19 (31) | 31 | 31 | 12190 | 2 % | 58 % |
 | Comandante (Roque Nublo) | 24/25/26 | 30 / 24 (38) | 44 | 39 | 17250 | 100 % | 100 % |
@@ -57,7 +57,7 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Primer entrenador (El Golfo) | 4 | 5, sola | 0 | 0 | 0 | 99 % | — |
 | Líder de Roca (Lanzarote) | 11/11/12 | 13 / 10 (16) | 11 | 10 | 2130 | 0 % | 0 % |
-| Líder de Aire (Fuerteventura) | 20/21/22 | 22 / 17 (27) | 31 | 26 | 8930 | 16 % | 95 % |
+| Líder de Aire (Fuerteventura) | 20/21/22 | 22 / 17 (27) | 31 | 26 | 8930 | 28 % | 96 % |
 | 3.er aprendiz Eléctrico (llegada a Gran Canaria) | 24/25 | 24 / 19 (31) | 31 | 31 | 12190 | 0 % | 7 % |
 | Comandante (Roque Nublo) | 24/25/26 | 30 / 24 (38) | 44 | 39 | 17250 | 100 % | 100 % |
 | Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 36 / 28 (45) | 53 | 49 | 25470 | 62 % | 86 % |
@@ -80,8 +80,8 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | Jefe | Su nivel | Tus niveles | Salvajes | Entrenadores | Dinero | Ganas a la primera | Con la inicial por delante |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Primer entrenador (El Golfo) | 4 | 5, sola | 0 | 0 | 0 | 99 % | — |
-| Líder de Roca (Lanzarote) | 11/11/12 | 13 / 10 (16) | 11 | 10 | 2130 | 26 % | 92 % |
-| Líder de Aire (Fuerteventura) | 20/21/22 | 22 / 17 (28) | 31 | 26 | 8930 | 3 % | 96 % |
+| Líder de Roca (Lanzarote) | 11/11/12 | 13 / 10 (16) | 11 | 10 | 2130 | 26 % | 91 % |
+| Líder de Aire (Fuerteventura) | 20/21/22 | 22 / 17 (28) | 31 | 26 | 8930 | 4 % | 100 % |
 | 3.er aprendiz Eléctrico (llegada a Gran Canaria) | 24/25 | 24 / 19 (31) | 31 | 31 | 12190 | 0 % | 62 % |
 | Comandante (Roque Nublo) | 24/25/26 | 30 / 24 (38) | 44 | 39 | 17250 | 100 % | 100 % |
 | Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 36 / 28 (45) | 53 | 49 | 25470 | 94 % | 99 % |
@@ -141,7 +141,7 @@ Tu inicial al nivel con que llegas (perfil «normal») contra cada criatura del 
 | Jefe | Tu inicial | Sus criaturas: tus golpes · los suyos |
 | --- | --- | --- |
 | Líder de Roca (Lanzarote) | Armalito 13 (324) | Kine 11 (237): 3 · 4; Ishiro 11 (350): 2 · 4; Ishiradon 12 (495): 3 · 3 |
-| Líder de Aire (Fuerteventura) | Uralito 22 (419) | Gullit 20 (270): 1 · 12; Aerund 21 (280): 1 · 18; Azurvan 22 (455): 2 · 9 |
+| Líder de Aire (Fuerteventura) | Uralito 22 (419) | Gullit 20 (270): 1 · 12; Aerund 21 (280): 1 · 18; Azurvan 22 (455): 2 · 10 |
 | 3.er aprendiz Eléctrico (llegada a Gran Canaria) | Uralito 24 (419) | Tailsan 24 (480): 3 · 2; Seaglide 25 (440): 2 · 2 |
 | Comandante (Roque Nublo) | Uralito 30 (419) | Quillfire 24 (351): 1 · 11; Quillfire 25 (351): 1 · 9; Quillfire 26 (351): 1 · 9 |
 | Los dos líderes, 2 contra 2 (Agaete) | Reactolito 36 (548) | Koloi 29 (525): 2 · 6; Kurokin 28 (474): 3 · 3; Mineps 29 (390): 2 · 7; Tailsan 29 (480): 2 · 3; Seaglide 30 (440): 1 · 4 |
