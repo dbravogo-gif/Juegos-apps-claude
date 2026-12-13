@@ -684,6 +684,162 @@ body {
   justify-content: flex-start;
 }
 
+/* La caja del refugio (autor, 2026-12-13): todo el panel, sin columna de opciones. El color de cada caja
+   solo adorna (una criatura puede ir en cualquiera). */
+.menu-juego.en-caja {
+  grid-template-columns: minmax(0, 1fr);
+  background: rgb(24 18 30 / 0.94);
+}
+
+.menu-juego.en-caja .menu-columna {
+  display: none;
+}
+
+.menu-juego.en-caja .menu-detalle {
+  max-width: none;
+  justify-self: center;
+  padding: 20px 32px;
+}
+
+.caja-pantalla {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.caja-cuerpo {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.caja-equipo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  border-radius: 16px;
+  background: rgb(255 246 234 / 0.1);
+}
+
+.caja-titulo {
+  margin: 0 0 2px;
+  font: 800 13px/1 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgb(255 246 234 / 0.7);
+}
+
+.caja-lado {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--tipo) 26%, white);
+}
+
+.caja-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 4px 10px;
+  border: 3px solid transparent;
+  border-radius: 10px;
+  color: #2a2230;
+  font: 700 18px/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.caja-cabecera small {
+  font-weight: 600;
+  font-size: 13px;
+  opacity: 0.65;
+}
+
+.caja-cabecera.cursor {
+  border-color: var(--coral);
+  background: rgb(255 255 255 / 0.55);
+}
+
+.caja-rejilla {
+  display: grid;
+  grid-template-columns: repeat(6, 58px);
+  grid-auto-rows: 58px;
+  gap: 4px;
+}
+
+.caja-casilla {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 58px;
+  height: 58px;
+  border: 3px solid transparent;
+  border-radius: 12px;
+}
+
+.caja-casilla.hueco {
+  background: rgb(255 255 255 / 0.5);
+}
+
+.caja-casilla.puesto {
+  background: rgb(255 246 234 / 0.12);
+}
+
+.caja-casilla.puesto.vacia {
+  border: 2px dashed rgb(255 246 234 / 0.2);
+}
+
+.caja-casilla.cursor {
+  border: 3px solid var(--coral);
+  box-shadow: 0 0 0 3px rgb(255 107 107 / 0.3);
+}
+
+.caja-casilla.en-mano {
+  opacity: 0.45;
+  border: 3px dashed #f2c14e;
+}
+
+.caja-casilla .menu-mini {
+  width: 44px;
+  height: 44px;
+  padding: 3px;
+  border-width: 2px;
+}
+
+/* La criatura de la mano, sobre el hueco que señala el cursor. */
+.caja-llevada {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  z-index: 2;
+  filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.45));
+}
+
+.caja-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 42px;
+  color: var(--crema);
+  font: 500 15px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.caja-info b {
+  font-size: 19px;
+}
+
+.caja-nota {
+  min-height: 20px;
+  margin: 0;
+  color: #f2c14e;
+  font: 600 14px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
 .menu-juego.en-vitrina .menu-columna {
   justify-content: flex-end;
 }

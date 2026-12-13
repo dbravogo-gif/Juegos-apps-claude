@@ -95,10 +95,16 @@ En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a ot
 
 **Nuevo (2026-12-11, última hora):**
 
-0. **Caja de criaturas** en todos los refugios (los 20 de las cinco islas): el ordenador junto al
-   mostrador. Ponte delante y pulsa A: arriba tu equipo y debajo la caja; A pasa la elegida al otro
-   lado (la que dejas se cura). Si capturas con el equipo lleno, va sola a la caja. ¿Te vale así, o
-   prefieres poder abrirla desde cualquier sitio?
+0. **Caja de criaturas estilo Pokémon** (2026-12-13; solo en el ordenador de los refugios, como pediste):
+   equipo a la izquierda (6 puestos) y, a la derecha, una caja de 6 × 5 huecos. Hay **15 cajas**, una por
+   color (los 17 tipos menos Oscuridad y Veneno), con «Caja Agua», «Caja Planta»…; el color solo adorna y
+   cualquier criatura va en cualquiera. Flechas para el cursor; **A** coge la que señalas y, con una en la
+   mano, la deja (si el sitio está ocupado se cambian; la que pasa del equipo a la caja se cura); **X**
+   devuelve la de la mano o sale. Para cambiar de caja, sube a su nombre y ve a izquierda o derecha (puedes
+   llevar una en la mano). Con huecos libres: dejas cada una donde quieras. No puedes dejar a la última que
+   puede luchar. Las capturas con el equipo lleno van al primer hueco libre. Las partidas de antes no se
+   tocan (sus criaturas ocupan los primeros huecos). ¿Se maneja bien solo con flechas, A y X? ¿Se ve
+   bien cada color? ¿Falta algo (ordenar, buscar por especie)?
 1. **Medidor de alturas** (modo desarrollador: Z → Desarrollador → Alturas). Cada línea sale a tamaño
    real junto a tu silueta (1,70 m), y cada raya es un metro. ← → otra criatura; ↑ ↓ más alta o más baja
    (de 0,1 m en 0,1 m, y desde 2 m, de medio en medio); A la prueba en un combate; Esc sale. Se guarda en

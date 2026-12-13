@@ -19,7 +19,8 @@ import { crearCriatura, curarDelTodo, nombreDe, objetoUtil, puedeAprenderTecnica
 import { transformarCriatura } from '../../core/combate';
 import { calcularEstadisticas, vidaMaxima } from '../../core/estadisticas';
 import { exportarCodigo, importarCodigo } from '../../core/guardado';
-import { MAX_EQUIPO, dejarEnCaja, puedeDejar, sacarDeCaja, type EquipoYCaja } from '../../core/caja';
+import { cajasVisibles, moverCriatura, type Lugar } from '../../core/caja';
+import { dibujarCaja, lugarDe, moverCursor, posicionInicial, type Direccion, type Posicion } from './pantalla-caja';
 import { PRECIO_RECORDAR, discoParaSiempre, enVenta, enVentaEspecial, seGastaAlEnsenar } from '../../core/economia';
 import { ESTADISTICAS, type Criatura, type Estadistica } from '../../core/modelo';
 import { CONTROLES, POR_DEFECTO, asignar, guardarTeclas, nombreTecla, resumenControles, teclaValida, type Control } from '../entrada/controles';
@@ -318,6 +319,8 @@ export class Menu implements Subsistema {
   private borrarAlturas = false;
   /** La caja enseña las brillantes (autor, 2026-12-10: revisar sus colores); se queda al pasar de una a otra. */
   private cajaBrillante = false;
+  /** La caja del refugio: dónde está el cursor, lo que llevas en la mano y lo último que pasó. */
+  private cajaUi: { pos: Posicion; mano: Lugar | null; nota: string } = { pos: posicionInicial(), mano: null, nota: '' };
   private eleccion = 0;
   /** La criatura con la que se está haciendo algo (Datos, Mover, Objeto), por su sitio en el equipo. */
   private elegida = 0;
@@ -427,7 +430,10 @@ export class Menu implements Subsistema {
         // El barco tiene su pantalla; los motes y el recordador comparten la del equipo.
         abrirDesdeFuera(tipo === 'barco' ? 'barco' : 'servicio')();
       }),
-      ctx.eventos.on('caja:abrir', abrirDesdeFuera('caja-refugio')),
+      ctx.eventos.on('caja:abrir', () => {
+        this.cajaUi = { pos: posicionInicial(), mano: null, nota: '' };
+        abrirDesdeFuera('caja-refugio')();
+      }),
     );
   }
 
@@ -491,6 +497,8 @@ export class Menu implements Subsistema {
     this.raiz.classList.toggle('en-vitrina', p === 'vitrina' || p === 'dev-alturas');
     // El mapa usa todo el panel de la izquierda: con el ancho máximo del detalle se cortaba (probador, 2026-12-09).
     this.raiz.classList.toggle('en-mapa', p === 'mapa');
+    // La caja usa todo el ancho: su pantalla lleva el equipo, las cajas y la ficha.
+    this.raiz.classList.toggle('en-caja', p === 'caja-refugio');
     if (p !== 'datos' && p !== 'vitrina' && p !== 'dev-nivel') this.muestra = null;
     const enEstudio = this.vista();
     if (p !== 'desarrollador') this.borrarAlturas = false;
@@ -964,31 +972,11 @@ export class Menu implements Subsistema {
         this.area.select();
         this.nota.textContent = 'Pulsa Intro para copiar el código y guárdalo en una nota: con él recuperas la partida en otro navegador. Esc, para salir sin copiar.';
         break;
-      case 'caja-refugio': {
-        // Una sola lista: primero tu equipo y después la caja. A pasa la elegida al otro lado.
-        const caja = this.partida.caja;
-        const lleno = equipo.length >= MAX_EQUIPO;
-        this.titulo.textContent = `Caja del refugio · ${caja.length} ${caja.length === 1 ? 'guardada' : 'guardadas'}`;
-        this.opciones = [
-          ...equipo.map((c, i) => {
-            const puede = puedeDejar(equipo, i);
-            return {
-              texto: `Equipo · ${nombreDe(c, DATOS)} · Nv. ${c.nivel}`,
-              detalle: puede ? 'La dejas en la caja, y allí se cura.' : 'No puede quedarse en la caja: tu equipo se quedaría sin nadie que pueda luchar.',
-              activa: puede,
-              elegir: () => this.moverCaja(dejarEnCaja(equipo, caja, i, DATOS), `${nombreDe(c, DATOS)} se queda en la caja.`, i),
-            };
-          }),
-          ...caja.map((c, j) => ({
-            texto: `Caja · ${nombreDe(c, DATOS)} · Nv. ${c.nivel}`,
-            detalle: lleno ? 'Tu equipo está lleno: deja antes una en la caja.' : 'Vuelve a tu equipo.',
-            activa: !lleno,
-            elegir: () => this.moverCaja(sacarDeCaja(equipo, caja, j), `${nombreDe(c, DATOS)} vuelve a tu equipo.`, equipo.length + j),
-          })),
-          { texto: 'Salir', detalle: caja.length ? '' : 'La caja está vacía. Cuando captures una con el equipo lleno, vendrá aquí.', activa: true, elegir: () => this.cerrar() },
-        ];
+      case 'caja-refugio':
+        // Toda la pantalla es la rejilla (dibujarCaja); las teclas, en teclasCaja.
+        this.titulo.textContent = 'Caja del refugio';
+        this.opciones = [];
         break;
-      }
       case 'barco': {
         this.titulo.textContent = '¿A dónde vas?';
         this.opciones = [
@@ -1180,15 +1168,84 @@ export class Menu implements Subsistema {
     this.pintar();
   }
 
-  /** Aplica un paso de la caja (dejar o sacar) y vuelve a ella, con el cursor cerca de donde estaba. */
-  private moverCaja(r: EquipoYCaja | null, nota: string, aqui: number): void {
-    if (!r) return;
+  /** El dibujo de la caja con lo que hay ahora. */
+  private cajaPantalla(): HTMLElement {
+    const u = this.cajaUi;
+    return dibujarCaja(
+      { equipo: this.partida.equipo, caja: this.partida.caja, pos: u.pos, mano: u.mano, cajas: cajasVisibles(this.partida.caja), nota: u.nota },
+      {
+        miniatura,
+        nombreTipo: (id) => TIPO.get(id)?.nombre ?? id,
+        colorTipo: (id) => css(TIPO.get(id)?.color ?? 0xa8a29e),
+        ficha: (c) => {
+          const tipos = DATOS.especies[c.especie]?.tipos.map((t) => TIPO.get(t)?.nombre ?? t).join(' / ') ?? '';
+          return { titulo: `${nombreDe(c, DATOS)}${c.brillante ? ' ✦' : ''}`, datos: `Nivel ${c.nivel} · ${tipos} · Vida ${c.vida} de ${vidaMaxima(c, DATOS)}` };
+        },
+      },
+    );
+  }
+
+  /**
+   * Las teclas de la caja: flechas para el cursor; A coge la criatura que señalas y, con una en la mano,
+   * la deja (si el sitio está ocupado, se cambian); X devuelve la de la mano o sale.
+   */
+  private teclasCaja(confirmar: boolean, cancelar: boolean, dir: Direccion | null): void {
+    const u = this.cajaUi;
+    const sonar = (nombre: 'seleccion' | 'confirmar' | 'atras') => this.ctx.eventos.emit('sonido:tocar', { nombre });
+    if (dir) {
+      const antes = JSON.stringify(u.pos);
+      u.pos = moverCursor(u.pos, dir, cajasVisibles(this.partida.caja));
+      if (JSON.stringify(u.pos) !== antes) sonar('seleccion');
+      u.nota = '';
+      return this.pintar();
+    }
+    if (cancelar) {
+      sonar('atras');
+      if (!u.mano) return this.cerrar();
+      u.mano = null;
+      u.nota = 'La dejas donde estaba.';
+      return this.pintar();
+    }
+    if (!confirmar) return;
+    const sitio = lugarDe(u.pos);
+    const en = (l: Lugar) => (l.en === 'equipo' ? this.partida.equipo[l.i] : this.partida.caja[l.i]) ?? null;
+    if (!sitio) return sonar('atras');
+    if (!u.mano) {
+      if (!en(sitio)) return sonar('atras');
+      u.mano = sitio;
+      u.nota = '';
+      sonar('confirmar');
+      return this.pintar();
+    }
+    if (u.mano.en === sitio.en && u.mano.i === sitio.i) {
+      u.mano = null;
+      u.nota = '';
+      sonar('confirmar');
+      return this.pintar();
+    }
+    const origen = en(u.mano)!;
+    const destino = en(sitio);
+    const r = moverCriatura(this.partida.equipo, this.partida.caja, u.mano, sitio, DATOS);
+    if (!r.ok) {
+      u.nota = r.motivo;
+      sonar('atras');
+      return this.pintar();
+    }
+    const a = nombreDe(origen, DATOS);
+    const entraEnCaja = u.mano.en === 'equipo' && sitio.en === 'caja';
+    u.nota = destino
+      ? `${a} y ${nombreDe(destino, DATOS)} se cambian de sitio.${u.mano.en !== sitio.en ? ' La que pasa a la caja se cura.' : ''}`
+      : entraEnCaja
+        ? `${a} se queda en la caja y allí se cura.`
+        : u.mano.en === 'caja' && sitio.en === 'equipo'
+          ? `${a} vuelve a tu equipo.`
+          : `${a} cambia de sitio.`;
     this.partida.equipo = r.equipo;
     this.partida.caja = r.caja;
     this.partida.guardar();
-    this.vuelta['caja-refugio'] = aqui;
-    this.abrir('caja-refugio');
-    this.nota.textContent = nota;
+    u.mano = null;
+    sonar('confirmar');
+    this.pintar();
   }
 
   /** Usa un objeto con una criatura del equipo y vuelve a donde toque. */
@@ -1439,18 +1496,9 @@ export class Menu implements Subsistema {
       case 'mover':
       case 'objetivo':
         break;
-      case 'caja-refugio': {
-        // La elegida, con su miniatura y sus tipos: del equipo o de la caja, según dónde esté el cursor.
-        const n = this.partida.equipo.length;
-        const c = this.eleccion < n ? this.partida.equipo[this.eleccion] : this.partida.caja[this.eleccion - n];
-        hijos.push(el('h2', 'menu-encabezado', c ? `${nombreDe(c, DATOS)}${c.brillante ? ' ✦' : ''}` : this.titulo.textContent ?? ''));
-        if (c) {
-          const tipos = DATOS.especies[c.especie]?.tipos.map((t) => TIPO.get(t)?.nombre ?? t).join(' / ') ?? '';
-          hijos.push(miniatura(c), el('p', 'menu-ayuda', `Nivel ${c.nivel} · ${tipos} · Vida ${c.vida} de ${vidaMaxima(c, DATOS)}`));
-        }
-        if (o?.detalle) hijos.push(el('p', 'menu-ayuda', o.detalle));
+      case 'caja-refugio':
+        hijos.push(this.cajaPantalla());
         break;
-      }
       case 'servicio': {
         // La criatura elegida, con su miniatura, para no confundir dos de la misma especie.
         const c = typeof o?.dato === 'number' ? this.partida.equipo[o.dato] : undefined;
@@ -1816,6 +1864,8 @@ export class Menu implements Subsistema {
       }
       return;
     }
+    // En la caja manda su rejilla: el cursor recorre el equipo y los huecos, y A coge y suelta.
+    if (this.pantalla === 'caja-refugio') return this.teclasCaja(confirmar, cancelar, dir);
     if (dir) {
       const lado = dir === 'e' ? 1 : dir === 'o' ? -1 : 0;
       if (REJILLA.has(this.pantalla)) {
