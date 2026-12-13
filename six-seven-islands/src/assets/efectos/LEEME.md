@@ -1,8 +1,10 @@
 # Efectos grabados candidatos
 
-Para que el autor elija uno de cada en Opciones → Probar sonidos (al final de la lista): golpe
-normal, eficaz y poco eficaz, inicio de combate y evolución (autor, 2026-12-11). Hasta que elija,
-el juego sigue con los de código. Los lee `src/sistemas/sonido/efectos-grabados.ts`.
+Para elegir uno de cada en Opciones → Probar sonidos (al final de la lista): golpe normal, eficaz y
+poco eficaz, inicio de combate y evolución (autor, 2026-12-11). Desde el 2026-12-13 el juego usa los
+que dice `ELEGIDOS` en `src/sistemas/sonido/efectos-grabados.ts` (golpe A, eficaz A, poco eficaz B,
+inicio de combate B, evolución C: por medidas, porque Claude no oye); los de código quedan de
+respaldo. Para cambiar uno, se cambia su letra allí.
 
 De los packs de Kenney que subió el autor (`sonidos/kenney_*.zip`; CC0, en `CREDITS.md`), pasados a
 MP3 mono de 96 kbps. Elegidos sin oírlos: los golpes por nombre, y las fanfarrias por duración y por

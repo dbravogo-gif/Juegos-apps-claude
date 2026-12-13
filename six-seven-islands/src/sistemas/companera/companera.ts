@@ -19,6 +19,7 @@ import type { Partida } from '../partida/partida';
 import type { Personaje } from '../personaje/personaje';
 import { escalaAparicion, poseGesto, SONIDO_GESTO } from './gestos';
 import { Rastro, type Punto } from './rastro';
+import { Saltos } from './saltos';
 
 /** A cuánto va detrás del jugador, en casillas. */
 const DISTANCIA = 1;
@@ -36,6 +37,9 @@ export class Companera implements Subsistema {
   private cargada: string | null = null;
   private pedida: string | null = null;
   private rastro = new Rastro();
+  /** Los saltitos al seguirte (saltos.ts) y dónde estaba el jugador en el fotograma anterior. */
+  private saltos = new Saltos();
+  private jugadorAntes: Punto | null = null;
   private anterior: Punto | null = null;
   private giro = 0;
   private reloj = 0;
@@ -141,9 +145,15 @@ export class Companera implements Subsistema {
       const [dx, dz] = sitioCompanera(this.partida.activo(), e.x, e.y, e.mira, new Set(e.condiciones));
       this.rastro.reiniciar({ x: actual.x + dx * DISTANCIA, y: actual.y, z: actual.z + dz * DISTANCIA }, actual);
       this.anterior = null;
+      this.saltos.reiniciar();
+      this.jugadorAntes = null;
     }
     this.rastro.anadir(actual);
-    const q = this.rastro.atras(actual, DISTANCIA);
+    // Los saltitos (autor, 2026-12-13): se queda atrás mientras el jugador anda, y salta a su sitio.
+    const anda = this.jugadorAntes ? Math.hypot(actual.x - this.jugadorAntes.x, actual.z - this.jugadorAntes.z) : 0;
+    this.jugadorAntes = actual;
+    const pose = this.saltos.avanzar(dt, anda);
+    const q = this.rastro.atras(actual, DISTANCIA + pose.retraso);
 
     // Mira hacia donde anda; parada, sigue mirando igual.
     const a = this.anterior;
@@ -155,16 +165,15 @@ export class Companera implements Subsistema {
       this.giro += (objetivo - this.giro) * Math.min(1, dt * 12);
     }
     this.anterior = q;
-    // Saltitos al andar y una respiración suave parada.
+    // Una respiración suave parada.
     this.reloj += dt;
     this.marcha += ((movida > 0.002 ? 1 : 0) - this.marcha) * Math.min(1, dt * 10);
-    const salto = Math.abs(Math.sin(this.reloj * 11)) * 0.07 * this.marcha;
     const respira = 1 + Math.sin(this.reloj * 2.2) * 0.02 * (1 - this.marcha);
     this.tAparicion += dt;
     const escala = escalaAparicion(this.tAparicion);
-    f.position.set(q.x, q.y + salto, q.z);
+    f.position.set(q.x, q.y + pose.alto, q.z);
     f.rotation.set(0, this.giro, 0);
-    f.scale.set(escala, escala * respira, escala);
+    f.scale.set(escala * pose.sxz, escala * pose.sy * respira, escala * pose.sxz);
     if (this.mezcla > 0.001) this.posar(f, actual, escala);
   }
 
