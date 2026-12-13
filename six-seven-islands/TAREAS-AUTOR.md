@@ -4,7 +4,7 @@ Lo único que hay que mirar: todo lo que le falta al autor está aquí, y Claude
 añade al surgir. Enlace fijo, que va en cada mensaje:
 https://github.com/dbravogo-gif/Juegos-apps-claude/blob/main/six-seven-islands/TAREAS-AUTOR.md
 
-Actualizado: 2026-12-11.
+Actualizado: 2026-12-13.
 
 ## 1. Decidir
 
@@ -105,6 +105,14 @@ En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a ot
    puede luchar. Las capturas con el equipo lleno van al primer hueco libre. Las partidas de antes no se
    tocan (sus criaturas ocupan los primeros huecos). ¿Se maneja bien solo con flechas, A y X? ¿Se ve
    bien cada color? ¿Falta algo (ordenar, buscar por especie)?
+0. **Las 12 criaturas de ayer y hoy (Pok150–159, 185 y 186)** ya están en el juego, con miniatura, brillante y
+   su Pokémon de referencia para las estadísticas: **Silbador** (Extrafil → Extravious → Extrasion, Mental;
+   evoluciona a 44 y 52), **Mentug → Psitug** (Mental, a 48), **Facetasm → Deadtasm → Deadyard** (Espectral,
+   la última Espectral/Planta; a 44 y 52), **Muria → Mormentus** (Espectral/Aire, a 44) y **Lavax → Malpax**
+   (Infernal, a 53). Salen salvajes: Silbador en Hermigua, y Facetasm y Muria en Garajonay. Mentug y Lavax aún
+   no tienen sitio (Valle Gran Rey y La Palma, que no están hechos) y los niveles de evolución de esos dos son
+   provisionales. Míralas en Z → Desarrollador → Caja de criaturas. Mormentus y Malpax salían de espaldas en
+   tu lado del combate: los giré un poco. ¿Se ven bien?
 1. **Medidor de alturas** (modo desarrollador: Z → Desarrollador → Alturas). Cada línea sale a tamaño
    real junto a tu silueta (1,70 m), y cada raya es un metro. ← → otra criatura; ↑ ↓ más alta o más baja
    (de 0,1 m en 0,1 m, y desde 2 m, de medio en medio); A la prueba en un combate; Esc sale. Se guarda en
@@ -289,13 +297,13 @@ partida, el marinero de Los Cristianos tras ver la puerta del Teide.
 
 ## 7. Meshy y criaturas
 
-**Todas las que faltan por generar** (59 formas, de 34 líneas), por isla y en el orden del plan: las 6 de
-Tenerife son el siguiente lote; después La Gomera (23), La Palma (16) y El Hierro (14). Imagen 2D y después
+**Todas las que faltan por generar** (47 formas, de 29 líneas), por isla y en el orden del plan: las 6 de
+Tenerife son el siguiente lote; después La Gomera (13), La Palma (14) y El Hierro (14). Imagen 2D y después
 Image to 3D (`prompts-meshy.md`); Gemini te las va diciendo de una en una, en este mismo orden, con
 `conceptos/criaturas/guia-gemini.txt`. Se suben como «PokN. Nombre» (imagen y .glb) a
 [meshy](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/criaturas/meshy).
 Coste: unos 25 créditos cada una (precios de Meshy de diciembre, sin repeticiones): unos 150 el
-lote siguiente y unos 1.475 todas. Entre comillas, apodo provisional: el nombre lo pones tú.
+lote siguiente y unos 1.175 todas. Entre comillas, apodo provisional: el nombre lo pones tú.
 
 **Se parece en estadísticas a:** el Pokémon del que copia las estadísticas cada forma (solo
 referencia interna, no sale en el juego), y entre paréntesis su fuerza, de Q1 (de las más flojas) a
@@ -315,15 +323,11 @@ La lista la escribe `herramientas/criaturas/plan.py`, con las alturas en `PLAN-C
 | Pok133 | «Ánima de lava» | Espectral | Cueva del Viento (rara) | Spiritomb (Q4) | muy lenta (35), dura, mixta | Ánima atrapada en una lágrima de lava del tubo volcánico. |
 | Pok191–193 | Magmín → Lavtún → Teidrón | Infernal | Las Cañadas | Litwick → Lampent → Chandelure (Q4) | rápida (80), dura, mágica | [Tu lámina 1](conceptos/criaturas/lamina-1.jpg), en el centro |
 
-**La Gomera** (23)
+**La Gomera** (13)
 
 | Pokédex | Criatura (formas) | Tipos | Dónde | Se parece en estadísticas a | Cómo es (la última forma) | Idea |
 | --- | --- | --- | --- | --- | --- | --- |
 | Pok43 | «Leyenda verde» | Planta/Tierra | Garajonay, el jardín de las Hespérides (leyenda) | Dialga (Q5) | rápida (90), muy dura, mágica | La leyenda verde, del pueblo del Hoyo: escondida en la laurisilva de Garajonay, el jardín de las Hespérides de los antiguos; guarda frutos de oro y sangra savia de drago. |
-| Pok150–152 | «Silbador» (3) | Mental | Hermigua y Agulo | Ralts → Kirlia → Gardevoir (Q4) | rápida (80), dura, mágica | Silbador: criaturita de orejas enormes que habla silbando, como el silbo gomero; la 2.ª, con orejas como alas; la 3.ª, alta y elegante, habla con la mente. |
-| Pok153–154 | «Caracol hipnótico» (2) | Mental | Valle Gran Rey | Spoink → Grumpig (Q3) | rápida (80), dura, mágica | Caracol de concha en espiral que hipnotiza; la 2.ª, gran caracol de concha brillante. |
-| Pok155–157 | «Duende de laurisilva» (3) | Espectral → Espectral/Planta | Garajonay | Gothita → Gothorita → Gothitelle (Q4) | de celeridad media (65), dura, mágica | Duende de musgo y niebla de la laurisilva; la 2.ª, más alto, con barba de líquenes; la 3.ª, guardiana del bosque. |
-| Pok158–159 | «Bruma» (2) | Espectral → Espectral/Aire | Garajonay | Munna → Musharna (Q4) | muy lenta (29), muy dura, mágica | Bruma: nubecilla de niebla con ojos que da sueño; la 2.ª, gran nube de niebla que viaja con el viento. |
 | Pok160–161 | «Coruja» (2) | Oscuridad → Oscuridad/Mental | Garajonay | Zorua → Zoroark (Q4) | muy rápida (105), aguante medio, mixta | Coruja (lechuza) que crea ilusiones; la 2.ª, gran lechuza de cara blanca como una máscara. |
 | Pok162–163 | Miralín → Reflexán | Mental | Roque de Agando | Elgyem → Beheeyem (Q4) | lenta (40), dura, mágica | [Tu lámina 2](conceptos/criaturas/lamina-2.jpg), abajo, la tercera |
 | Pok164–165 | Esporín → Micelord | Planta | Garajonay | Foongus → Amoonguss (Q3) | muy lenta (30), dura, mixta | [Tu lámina 2](conceptos/criaturas/lamina-2.jpg), abajo a la izquierda |
@@ -332,7 +336,7 @@ La lista la escribe `herramientas/criaturas/plan.py`, con las alturas en `PLAN-C
 | Pok170 | «Gara» | Mental | Alto de Garajonay (leyenda) | Cresselia (Q5) | rápida (85), muy dura, mixta | Inspirada en Gara, de la leyenda de Gara y Jonay: criatura de niebla y luna del alto de la isla. |
 | Pok171 | «Jonay» | Aire/Agua | Entre Tenerife y La Gomera (leyenda errante) | Latios (Q5) | muy rápida (110), dura, mágica | Inspirada en Jonay, el que cruzó el mar desde Tenerife: vuela entre las dos islas. |
 
-**La Palma** (16)
+**La Palma** (14)
 
 | Pokédex | Criatura (formas) | Tipos | Dónde | Se parece en estadísticas a | Cómo es (la última forma) | Idea |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -344,7 +348,6 @@ La lista la escribe `herramientas/criaturas/plan.py`, con las alturas en `PLAN-C
 | Pok179–180 | «Tunera» (2) | Planta → Planta/Acero | Los Llanos y Tazacorte | Ferroseed → Ferrothorn (Q4) | muy lenta (20), muy dura, física | Tunera: palita de tunera con espinas de metal; la 2.ª, gran tunera que lanza espinas. |
 | Pok181–182 | «Cochinilla» (2) | Bicho | Los Llanos y Tazacorte | Dwebble → Crustle (Q3) | lenta (45), dura, física | Cochinilla de la tunera, blanca y algodonosa; la 2.ª, gran bicho de caparazón rojo carmín. Sustituye a Cangrix, descartado. |
 | Pok183–184 | «Diablillo» (2) | Infernal → Infernal/Oscuridad | Los Llanos y Tazacorte | Darumaka → Darmanitan (Q4) | rápida (95), aguante medio, física | Diablillo de fuegos artificiales, como el de las fiestas de Tijarafe; la 2.ª, gran diablo que escupe cohetes. |
-| Pok185–186 | «Tea» (2) | Infernal | Fuencaliente | Numel → Camerupt (Q3) | lenta (40), aguante medio, mixta | Tea: tronquito de pino resinoso con una llama; la 2.ª, gran tocón de tea ardiendo. |
 | Pok187 | «Guardián de las estrellas» | Acero/Mental | El observatorio del Roque (leyenda) | Cobalion (Q5) | muy rápida (108), muy dura, mixta | Guardián de las estrellas, en el observatorio del Roque. |
 
 **El Hierro** (14)

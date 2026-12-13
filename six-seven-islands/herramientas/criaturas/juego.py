@@ -38,7 +38,11 @@ EVOLUCION = {31: [20], 32: [22], 37: [30], 7: [14, 32], 62: [30], 13: [18, 36], 
              # zona (que no salga ya a punto de evolucionar) y la 2.ª, al menos 8 después de la 1.ª.
              50: [32], 56: [36], 3: [26, 34], 39: [26], 68: [31], 25: [26, 36], 10: [27, 35], 20: [39, 49],
              33: [30], 42: [31], 1: [32, 40], 30: [32], 53: [34], 65: [33], 2: [37, 45], 63: [36], 59: [38],
-             47: [38], 58: [42], 19: [41, 51], 15: [39, 47]}
+             47: [38], 58: [42], 19: [41, 51], 15: [39, 47],
+             # Lote del 2026-12-13 (La Gomera y La Palma), con la misma regla: al menos 3 por encima del máximo de
+             # su zona. Silbador (Hermigua y Agulo, Garajonay), duende y bruma (Garajonay): zonas de 38 a 41.
+             # El caracol (Valle Gran Rey, 42 a 45 por ahora) y la tea (La Palma, aún sin diseñar) son provisionales.
+             6: [44, 52], 49: [48], 14: [44, 52], 46: [44], 48: [53]}
 
 # Lo que aprende cada forma lo genera aprendizaje.py (PLAN-ATAQUES.md, paso 4) desde su referencia.
 _APRENDE = {}
