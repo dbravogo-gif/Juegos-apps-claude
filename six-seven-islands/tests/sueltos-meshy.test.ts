@@ -5,6 +5,7 @@ import { ISLA_2 } from '../src/data/isla2';
 import { ISLA_3 } from '../src/data/isla3';
 import { ISLA_4 } from '../src/data/isla4';
 import { ISLA_5 } from '../src/data/isla5';
+import { ISLA_6 } from '../src/data/isla6';
 
 // Con import.meta.glob de Vite, sin los tipos de Node.
 const MODELOS = Object.keys(import.meta.glob('../public/modelos/{animales,vehiculos}/*.glb')).map((r) => r.replace('../public/modelos/', ''));
@@ -23,7 +24,7 @@ describe('Modelos sueltos de Meshy (animales y vehículos)', () => {
   it('cada barco flota en el mar, sin pisar el muelle ni la tierra', () => {
     let barcos = 0;
     const malos: string[] = [];
-    for (const isla of [ISLA_1, ISLA_2, ISLA_3, ISLA_4, ISLA_5]) {
+    for (const isla of [ISLA_1, ISLA_2, ISLA_3, ISLA_4, ISLA_5, ISLA_6]) {
       for (const zona of isla.zonas) {
         const c = (x: number, y: number) => zona.mapa[y]?.[x];
         const bes = zona.mapa.flatMap((fila, y) => [...fila].flatMap((l, x) => (l === 'B' ? [[x, y] as const] : [])));
@@ -41,6 +42,6 @@ describe('Modelos sueltos de Meshy (animales y vehículos)', () => {
       }
     }
     expect(malos).toEqual([]);
-    expect(barcos).toBe(10);
+    expect(barcos).toBe(11);
   });
 });

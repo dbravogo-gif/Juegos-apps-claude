@@ -161,6 +161,8 @@ export type Condicion =
   | 'gimnasio5-vencido'
   /** Has tomado el barco de Valle Gran Rey a La Palma (isla 5, ISLA-5.md). */
   | 'isla5-completada'
+  /** Has subido al barco del señor, en el Roque de los Muchachos (La Palma, isla 6, ISLA-6.md). Aún no se cumple: El Hierro no existe. */
+  | 'isla6-completada'
   /** Has dicho que sí a luchar ya con un entrenador que lo pregunta (el terrero de Agaete). */
   | `listo:${string}`;
 export const TODAS_LAS_CONDICIONES: ReadonlySet<Condicion> = new Set(['inicial-elegida', 'anciano', 'gimnasio-vencido', 'mensaje-rival', 'soldados-fuego']);

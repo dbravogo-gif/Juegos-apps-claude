@@ -104,6 +104,16 @@ export const RECORRIDOS: readonly Recorrido[] = [
     ],
     jefes: [],
   },
+  // La Palma (ISLA-6.md), fase 1: Santa Cruz, Los Tilos y Garafía.
+  {
+    isla: 6,
+    tramos: [
+      { zona: 'santacruzpalma', entrenadores: [o('estibador-santacruzpalma'), o('turista-santacruzpalma')] },
+      { zona: 'tilos', entrenadores: [o('excursionista-tilos'), o('botanica-tilos'), o('entomologo-tilos'), o('guarda-tilos'), o('fotografo-tilos')] },
+      { zona: 'garafia', entrenadores: [o('pastor-garafia'), o('lenador-garafia'), o('cabrero-garafia')] },
+    ],
+    jefes: [],
+  },
 ];
 
 /** Los entrenadores que no se luchan por separado (van con otro en un dos contra dos). */

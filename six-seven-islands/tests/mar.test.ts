@@ -27,7 +27,7 @@ describe('el mar de Lanzarote', () => {
       if (huella.size) barcos++;
       for (const p of planMar(mi, cumbres(mi)).piezas) expect(huella.has(claveMar(p.x, p.y)), `${isla.def.id} ${p.tipo} ${p.x},${p.y}`).toBe(false);
     }
-    expect(barcos).toBe(5);
+    expect(barcos).toBe(6);
   });
 
   it('las rocas, boyas y barcas están en el mar, nunca en tierra ni junto a donde se camina', () => {

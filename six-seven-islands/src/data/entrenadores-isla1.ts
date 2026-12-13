@@ -100,6 +100,12 @@ const OFICIO: Readonly<Record<string, string>> = {
   alfarera: 'Alfarera',
   // Valle Gran Rey.
   palmero: 'Palmero',
+  // La Palma.
+  estibador: 'Estibador',
+  botanica: 'Botánica',
+  entomologo: 'Entomólogo',
+  fotografo: 'Fotógrafo',
+  lenador: 'Leñador',
   // Tu amigo habla con el nombre que le pusiste.
   amigo: '{amigo}',
 };

@@ -13,8 +13,9 @@ import { ISLA_2 } from '../src/data/isla2.ts';
 import { ISLA_3 } from '../src/data/isla3.ts';
 import { ISLA_4 } from '../src/data/isla4.ts';
 import { ISLA_5 } from '../src/data/isla5.ts';
+import { ISLA_6 } from '../src/data/isla6.ts';
 
-const ISLAS: Record<number, DefIsla> = { 1: ISLA_1, 2: ISLA_2, 3: ISLA_3, 4: ISLA_4, 5: ISLA_5 };
+const ISLAS: Record<number, DefIsla> = { 1: ISLA_1, 2: ISLA_2, 3: ISLA_3, 4: ISLA_4, 5: ISLA_5, 6: ISLA_6 };
 const LADOS = [[1, 0], [-1, 0], [0, 1], [0, -1]] as const;
 const DIRS: readonly Direccion[] = ['n', 's', 'e', 'o'];
 const X = (k: number) => k % 4096;

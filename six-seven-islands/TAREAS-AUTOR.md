@@ -10,6 +10,18 @@ Actualizado: 2026-12-13.
 
 - **D3, la dificultad:** se verá más adelante.
 - **Lanzarote:** qué entrenadores y zonas de captura hay que mejorar.
+- **Los dos gimnasios que faltan: el de Chipude (La Gomera) y el de la Caldera (La Palma).** Sin ellos,
+  La Palma no se juega de verdad: Valle Gran Rey sigue cortado por un derrumbe hasta vencer al de
+  Chipude. Tu regla (2026-11-22): cada gimnasio, una mecánica nueva. Mi recomendación va primero:
+  - **Chipude (tipo Mental, efecto: mente nublada):** **A, el silbo** (cada aprendiz silba una secuencia
+    de direcciones; la repites con las flechas y se abre el paso; Garajonay ya la enseña sin riesgo).
+    B, las ilusiones (parte del suelo es falso; una lente te lo enseña unos segundos). C, las salas
+    que se repiten (pasillos que te devuelven al principio si no coges las salidas en el orden de unos
+    grabados). Detalle en `ISLA-5.md`.
+  - **La Caldera (tipo Planta, líder 50 a 51):** **A, los brotes** (plantas semillas en tierra negra y a
+    los tres pasos crecen en puente o en muro). B, el reloj de sol (el suelo florece o se marchita con la
+    luz; una tecla adelanta el sol). C, el invernadero (plantas que giran hacia una luz que mueves).
+    Detalle en `ISLA-6.md`.
 - **Las leyendas que ya tienen modelo y aún no tienen sitio:** Quetzaón (la cima del Teide), Hieltitan
   (la Cueva del Hielo), Abisnoon (lo más hondo de la Cueva del Viento, que quedó fuera) y Soulbiter (La
   Palma). Mi propuesta: Quetzaón y Hieltitan, un encuentro fijo cada una al fondo de Las Cañadas
@@ -95,6 +107,26 @@ portátiles.
 ## 6. Probar y puntuar de 1 a 5
 
 En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a otra isla»).
+
+**Nuevo (2026-12-13): Valle Gran Rey y La Palma, fase 1.** Modo desarrollador → Viajar a otra isla → La
+Palma. Valle Gran Rey (La Gomera) está al sur de Chipude, cerrado por un derrumbe hasta vencer al gimnasio;
+mientras tanto se llega en barco desde La Palma (marinero de Santa Cruz → La Gomera deja en su muelle).
+
+0. **Valle Gran Rey:** desfiladero con un guarda → La Calera (refugio, tienda) → palmeral con hierba alta
+   → playa al norte (letrero de Los Órganos) y puerto de Vueltas al sur, solo por un pescador. El
+   marinero del puerto ofrece La Palma. ¿Se lee como un valle de palmeras que baja al mar? ¿Se entiende
+   que el derrumbe de Chipude abre cuando haya campeón?
+0. **Santa Cruz de La Palma:** la llegada en barco, calle Real con balcones, iglesia y el Barco de la
+   Virgen (letrero). Sube a Los Tilos por una cuesta estrecha que guarda un estibador (no se esquiva).
+0. **Los Tilos:** laurisilva con niebla ligera, hierba obligatoria; el excursionista de la entrada y el
+   guarda del barranco no se esquivan. Refugio (centro de visitantes), mirador y cascada al fondo de
+   ramales con objetos. Niveles 42 a 44. ¿Se hace largo o corto?
+0. **Garafía:** garganta con un pastor (obligatorio), pueblo con refugio, tienda y tres casas, pinar con
+   hierba alta al oeste y dehesas al sur. Niveles 44 a 46. Al sur seguirá el camino a Los Llanos: de momento,
+   el objetivo dice que aún no está abierto.
+0. **Qué falta de La Palma** (`ISLA-6.md`): Los Llanos y Tazacorte, Fuencaliente, la Caldera (el gimnasio,
+   solo la sala hasta que elijas) y el Roque de los Muchachos con la escena del señor. Las criaturas son
+   provisionales (las que ya tienen modelo).
 
 **Nuevo (2026-12-11, última hora):**
 

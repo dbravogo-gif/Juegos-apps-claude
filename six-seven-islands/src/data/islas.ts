@@ -36,6 +36,11 @@ import { INTERIORES_ISLA5 } from './interiores-isla5';
 import { ENCUENTROS_ISLA5, PESCA_ISLA5 } from './encuentros-isla5';
 import { ENTRENADORES_ISLA5 } from './entrenadores-isla5';
 import { GUION_ISLA5 } from './guion-isla5';
+import { ISLA_6, PUERTAS_ISLA6 } from './isla6';
+import { INTERIORES_ISLA6 } from './interiores-isla6';
+import { ENCUENTROS_ISLA6, PESCA_ISLA6 } from './encuentros-isla6';
+import { ENTRENADORES_ISLA6 } from './entrenadores-isla6';
+import { GUION_ISLA6 } from './guion-isla6';
 import { REGATAS_AGUA } from './gimnasio-agua';
 
 export interface DatosIsla {
@@ -260,5 +265,33 @@ export const LA_GOMERA: DatosIsla = {
   fondos: { sansebastian: 'lg-puerto', hermigua: 'lg-valle', garajonay: 'tf-laurisilva', chipude: 'gc-cumbres', vallegranrey: 'lg-valle' },
 };
 
+/**
+ * La Palma (ISLA-6.md). Fase 1: Santa Cruz de La Palma, la llegada en barco desde Valle Gran Rey, Los Tilos y
+ * Garafía. Llegarán Los Llanos, la Caldera (con el gimnasio de Planta), Fuencaliente y el Roque de los Muchachos.
+ */
+export const LA_PALMA: DatosIsla = {
+  numero: 6,
+  nombre: 'La Palma',
+  def: ISLA_6,
+  puertas: PUERTAS_ISLA6,
+  interiores: INTERIORES_ISLA6,
+  encuentros: ENCUENTROS_ISLA6,
+  pesca: PESCA_ISLA6,
+  entrenadores: ENTRENADORES_ISLA6,
+  guion: GUION_ISLA6,
+  objetivos: [
+    { hasta: 'zona:tilos', texto: 'Sube por la cuesta del oeste, pasando al estibador, hasta Los Tilos' },
+    { hasta: 'zona:garafia', texto: 'Cruza la laurisilva de Los Tilos hasta salir al norte, a Garafía' },
+    // Los Llanos y lo que sigue llegan en la fase 2 (ISLA-6.md): de momento, esta es la última.
+    { hasta: 'zona:llanos', texto: 'El camino a Los Llanos aún no está abierto: explora Garafía y su pinar' },
+  ],
+  curanderos: { 'enfermera-santacruzpalma': 'refugio-santacruzpalma', 'enfermera-tilos': 'refugio-tilos', 'enfermera-garafia': 'refugio-garafia' },
+  tenderos: new Set(['tendero-santacruzpalma', 'tendero-garafia']),
+  refugio: 'refugio-santacruzpalma',
+  llegada: { zona: 'santacruzpalma', x: 24, y: 14 },
+  // Sin fondos propios todavía: los de La Gomera y Tenerife que más se parecen (2026-12-13).
+  fondos: { santacruzpalma: 'lg-puerto', tilos: 'tf-laurisilva', garafia: 'gc-pinar' },
+};
+
 /** Las islas por su número, de este a oeste. */
-export const ISLAS: Readonly<Record<number, DatosIsla>> = { 1: LANZAROTE, 2: FUERTEVENTURA, 3: GRAN_CANARIA, 4: TENERIFE, 5: LA_GOMERA };
+export const ISLAS: Readonly<Record<number, DatosIsla>> = { 1: LANZAROTE, 2: FUERTEVENTURA, 3: GRAN_CANARIA, 4: TENERIFE, 5: LA_GOMERA, 6: LA_PALMA };
