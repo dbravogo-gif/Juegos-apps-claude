@@ -106,6 +106,7 @@ En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a ot
    alturas** → Intro, y me pegas el texto en el chat; así valen para todos.
 2. **Experiencia ×2,43** (2026-12-13: otro 50 % sobre el ×1,62; los entrenadores siguen igual). ¿Ahora subes demasiado deprisa? Si es así, dime cuánto bajarla.
    ¿Se hace demasiado fácil después?
+3. **Tope de nivel** (Menú › Opciones › Tope de nivel): ninguna criatura sube más de +2, +3, +5 u +8 niveles por encima de la segunda más fuerte del líder del próximo gimnasio; la liga no tiene tope. Por defecto, +5. Prueba: ¿te frena donde esperas y el aviso se entiende? ¿Prefieres otro margen por defecto, o sin tope?
 
 **Nuevo (2026-12-11, noche): La Gomera, fase 2.** Viajar a otra isla → La Gomera; tras la escena del
 silbo en el Alto de Garajonay, la niebla se abre hacia el sur.

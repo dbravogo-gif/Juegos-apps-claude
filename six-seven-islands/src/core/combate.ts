@@ -20,6 +20,7 @@ import type {
   ObjetivoMovimiento,
 } from './modelo';
 import { aplicarExperiencia, expGanada, type SubidaNivel } from './progreso';
+import { expRecortada } from './tope-nivel';
 import { entero, probabilidad, type EstadoRng } from './rng';
 
 export type IdLado = 0 | 1;
@@ -120,6 +121,8 @@ export interface EstadoCombate {
   experiencia: boolean;
   /** El repartidor de experiencia encendido: el resto del equipo se lleva la mitad (D3). */
   repartir?: boolean;
+  /** El nivel que ninguna criatura del lado 0 pasa por ahora (tope por gimnasio, 2026-12-13). */
+  tope?: number;
   lados: [LadoCombate, LadoCombate];
   /** Huecos de un lado controlado por un jugador que esperan su criatura de refresco. */
   pendientes: Ref[];
@@ -203,7 +206,8 @@ export type Evento =
   | { tipo: 'estado'; ref: Ref; nombre: string; estado: EstadoAlterado }
   | { tipo: 'etapa'; ref: Ref; nombre: string; estadistica: EstadisticaCombate; cambio: number }
   | { tipo: 'debilitado'; ref: Ref; nombre: string }
-  | { tipo: 'experiencia'; indice: number; nombre: string; cantidad: number; subidas: SubidaNivel[]; repartida?: true }
+  /** `tope`: el nivel que frenó la experiencia (se llevó menos de lo que le tocaba). */
+  | { tipo: 'experiencia'; indice: number; nombre: string; cantidad: number; subidas: SubidaNivel[]; repartida?: true; tope?: number }
   | { tipo: 'objetoUsado'; lado: IdLado; objeto: string; objetivo: number | null }
   | { tipo: 'captura'; exito: boolean; sacudidas: number }
   | { tipo: 'huida'; exito: boolean }
@@ -229,6 +233,8 @@ export interface ParametrosCombate {
    * las que han luchado se llevan la mitad y el resto del equipo en pie, la otra mitad.
    */
   repartir?: boolean;
+  /** El tope de nivel por gimnasio (core/tope-nivel.ts): sin él, la experiencia no se recorta. */
+  tope?: number;
   /** Uids de las criaturas que pueden desobedecer (F25): la inicial, hasta el anciano. */
   rebeldes?: string[];
   /** El campo del gimnasio donde se lucha. */
@@ -369,6 +375,7 @@ export function iniciarCombate(p: ParametrosCombate, datos: DatosJuego): Resulta
     salvaje: p.salvaje,
     experiencia: p.experiencia,
     ...(p.repartir ? { repartir: true } : {}),
+    ...(p.tope !== undefined ? { tope: p.tope } : {}),
     lados,
     pendientes: [],
     intentosHuida: 0,
@@ -955,11 +962,15 @@ function repartirExperiencia(e: EstadoCombate, derrotado: Criatura, datos: Datos
   const resto = e.repartir ? lado.equipo.map((_, i) => i).filter((i) => !vivos.includes(i) && vivo(lado.equipo[i]) && !delAliado(lado, i)) : [];
   const total = expGanada(derrotado, datos, !e.salvaje);
   const dar = (indices: number[], puntos: number, repartida: boolean) => {
-    const cantidad = Math.max(1, Math.floor(puntos / indices.length));
+    const bruta = Math.max(1, Math.floor(puntos / indices.length));
     for (const i of indices) {
+      const cantidad = expRecortada(lado.equipo[i], bruta, e.tope ?? null);
       const { criatura, subidas } = aplicarExperiencia(lado.equipo[i], cantidad, datos);
       lado.equipo[i] = criatura;
-      ev.push({ tipo: 'experiencia', indice: i, nombre: nombreDe(criatura, datos), cantidad, subidas, ...(repartida ? { repartida: true as const } : {}) });
+      ev.push({
+        tipo: 'experiencia', indice: i, nombre: nombreDe(criatura, datos), cantidad, subidas,
+        ...(repartida ? { repartida: true as const } : {}), ...(cantidad < bruta && e.tope !== undefined ? { tope: e.tope } : {}),
+      });
     }
   };
   if (vivos.length) {

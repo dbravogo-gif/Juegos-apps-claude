@@ -25,6 +25,7 @@ export function informe(fecha: string): string {
   l.push('- **Perfiles:** «directo» solo lucha lo forzoso; «normal» vence a todos los entrenadores del camino; «completo» hace también las zonas opcionales.');
   l.push('- **Equipo:** la inicial y dos compañeras capturables en Lanzarote. La inicial se lleva la mitad de la experiencia y cada compañera una cuarta parte. Todas, en la forma de su nivel.');
   l.push('- **Combates:** el simulador ataca siempre con lo que más daño hace y usa 3 pociones (superpociones en Gran Canaria) por debajo del 30 % de vida. Nunca cambia de criatura, así que **la probabilidad es algo pesimista**. 100 combates por casilla.', '');
+  l.push('- **Tope de nivel:** no se modela. Es una opción de Opciones (por defecto +5 sobre la segunda criatura del líder del próximo gimnasio) y recorta los niveles de más; con él, los números de abajo son techo, no suelo.', '');
 
   l.push('## El primer combate', '');
   l.push('La inicial sola a nivel 5, que aún desobedece (hasta el anciano), con 2 pociones; 300 combates.', '');
