@@ -191,6 +191,8 @@ export interface Criatura {
   exp: number;
   /** De 1 a 14: lo buena que es. Hace de IV común a todas las estadísticas. */
   valia: number;
+  /** Lo que ha subido de Valía acariciando a su entrenador (core/mimo.ts): como mucho +5 sobre la de la captura. */
+  valiaGanada?: number;
   temperamento: string;
   vida: number;
   movimientos: MovimientoAprendido[];

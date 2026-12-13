@@ -22,12 +22,14 @@ import { MOLINOS } from '../../data/gimnasio-aire';
 import { puntoRecado } from '../../core/recados';
 import { AMIGOS, NOMBRE_TIPO_INICIAL, PRESENTACION } from '../../data/textos-isla1';
 import { PUEBLOS, deRama, inicialDelRival, inicialesDeAmigos, puebloQueTePersigue, type TipoInicial } from '../../data/pueblos';
-import { crearCriatura, curarDelTodo } from '../../core/criatura';
+import { crearCriatura, curarDelTodo, nombreDe } from '../../core/criatura';
+import { acariciar, nuevoMimo, quienSigue } from '../../core/mimo';
+import { regalosDe } from '../../data/mimos';
 import { expParaNivel } from '../../core/progreso';
 import { sortearEncuentro } from '../../core/encuentros';
 import { lanzar, PAUSA_PESCADO, pasoPesca, terminada, textoPesca, type EstadoPesca } from '../../core/pesca';
 import { perdidaPorDerrota } from '../../core/economia';
-import { crearRng } from '../../core/rng';
+import { crearRng, elegir } from '../../core/rng';
 import { claveGuardado, esCodigoDesarrollador } from '../../core/desarrollador';
 import { VERSION_GUARDADO, cambiarRetiradas, deserializar, refugiosAlViajar, reubicar, serializar, type Guardado, type Origenes } from '../../core/guardado';
 import type { Criatura } from '../../core/modelo';
@@ -135,6 +137,8 @@ export class Partida implements Subsistema {
   private regataPendiente: string | null = null;
   /** El servicio de la casa que se abre al acabar el diálogo (motes o recordar ataques). */
   private servicioPendiente: 'motes' | 'recordar' | 'barco' | null = null;
+  /** Cuándo fue lo último que te dio la compañera al acariciarla (en segundos de reloj; no se guarda). */
+  private mimo = nuevoMimo();
   /** La caña echada (core/pesca.ts), mientras se pesca; la interfaz pinta su texto. */
   pesca: EstadoPesca | null = null;
   /** El juez que dio la salida: al perder, habla él (y la cámara se le acerca). */
@@ -250,7 +254,8 @@ export class Partida implements Subsistema {
     return {
       version: VERSION_GUARDADO,
       isla: this.datos.numero,
-      explorar: structuredClone(this.estado),
+      // La casilla de la compañera y el giro son de este rato, no de la partida.
+      explorar: structuredClone({ ...this.estado, previa: undefined, giro: undefined }),
       equipo: structuredClone(this.equipo),
       ...(this.caja.length ? { caja: structuredClone(this.caja) } : {}),
       capturadas: [...this.registrarCapturadas()],
@@ -744,6 +749,9 @@ export class Partida implements Subsistema {
       case 'choque':
         this.ctx.eventos.emit('sonido:tocar', { nombre: 'choque' });
         break;
+      case 'companera':
+        this.acariciarCompanera();
+        break;
       case 'objeto':
         this.mochila[ev.objeto] = (this.mochila[ev.objeto] ?? 0) + 1;
         this.ctx.eventos.emit('objeto:recogido', { id: ev.id, objeto: ev.objeto });
@@ -876,6 +884,32 @@ export class Partida implements Subsistema {
         break;
       }
     }
+  }
+
+  /**
+   * A, mirando a la compañera: se acurruca (gesto «carino») y, de vez en cuando, te trae un objeto o se
+   * hace un poco mejor (core/mimo.ts). El reloj es el de la sesión, no se guarda.
+   */
+  private acariciarCompanera(): void {
+    const base = ESPECIE_INICIAL[this.estado.inicial ?? ''] ?? '';
+    const c = quienSigue(this.equipo, base);
+    const nombre = c ? nombreDe(c, DATOS) : DATOS.especies[base]?.nombre ?? 'Tu compañera';
+    const r = acariciar(this.ctx.rng, performance.now() / 1000, this.mimo, c, regalosDe(this.datos.numero));
+    const lineas: Dialogo['lineas'][number][] = [
+      { texto: elegir(this.ctx.rng, [`${nombre} se acurruca contra ti.`, `${nombre} te mira contenta y se deja acariciar.`, `${nombre} cierra los ojos y ronronea bajito.`]), gesto: 'carino' },
+    ];
+    if (r.objeto) {
+      this.mochila[r.objeto] = (this.mochila[r.objeto] ?? 0) + 1;
+      const o = NOMBRE_OBJETO[r.objeto] ?? DATOS.objetos[r.objeto]?.nombre ?? r.objeto;
+      lineas.push({ texto: `Ha encontrado algo por el camino y te lo da: ${o}.` });
+      this.ctx.eventos.emit('sonido:tocar', { nombre: 'nivel' });
+    }
+    if (r.valia !== undefined) {
+      lineas.push({ texto: `¡${nombre} se siente más fuerte a tu lado! Su Valía sube a ${r.valia}.` });
+      this.ctx.eventos.emit('sonido:tocar', { nombre: 'nivel' });
+    }
+    if (r.objeto || r.valia !== undefined) this.guardar();
+    this.abrir({ lineas }, 'mimo');
   }
 
   private abrir(d: Dialogo, guionId: string): void {
