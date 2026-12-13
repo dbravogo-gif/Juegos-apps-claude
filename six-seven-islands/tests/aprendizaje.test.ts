@@ -63,6 +63,18 @@ describe('qué aprende cada criatura', () => {
     }
   });
 
+  it('las primeras formas, sin Lucha antes del 11 ni prioridad antes del 15 (o su evolución, si es antes)', () => {
+    // Autor, 2026-12-12: Kotono con Agarrón y Arrancada al 1-6 arrasaba con tanta criatura Normal y Roca.
+    for (const e of primeras) {
+      const tope = (n: number) => Math.min(n, e.evoluciona?.[0]?.nivel ?? 99);
+      for (const a of e.aprende) {
+        const m = DATOS.movimientos[a.movimiento]!;
+        if (m.tipo === 'lucha') expect(a.nivel, `${e.id}: ${a.movimiento}`).toBeGreaterThanOrEqual(tope(11));
+        if ((m.prioridad ?? 0) > 0) expect(a.nivel, `${e.id}: ${a.movimiento}`).toBeGreaterThanOrEqual(tope(15));
+      }
+    }
+  });
+
   it('uno de daño de su tipo antes del nivel 12 (las primeras formas) o al evolucionar (las demás)', () => {
     for (const e of especies) {
       const tope = anterior.get(e.id)?.nivel ?? 11;

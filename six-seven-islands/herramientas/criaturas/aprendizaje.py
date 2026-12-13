@@ -46,6 +46,11 @@ MAX_A_NIVEL_1 = 4
 MAX_POR_NIVEL = 2
 # Nivel al que se aprende un ataque de daño que no es Común y caía al 1 en una primera forma.
 NIVEL_PRIMER_TIPO = 5
+# Las primeras formas, sin Lucha antes del 11 ni prioridad antes del 15 (autor, 2026-12-12: Kotono
+# con Agarrón y Arrancada al 1-6 arrasaba contra tanta criatura Normal y Roca). Solo las primeras
+# formas y sin pasar de su evolución, para que quien evoluciona no pierda el ataque.
+DESDE_LUCHA = 11
+DESDE_PRIORIDAD = 15
 # Si la menor de Fuerza y Magia no llega a este tanto de la mayor, la categoría manda (paso 4).
 MARCADA = 0.8
 # Nada flojo tarde: desde el 25, al menos el escalón II, y desde el 35, el III (salvo los rápidos).
@@ -355,6 +360,11 @@ def reglas_forma(L, k, evoluciones):
         for x in lista:
             if x[0] == 1 and MOV[x[1]]['categoria'] != 'estado' and MOV[x[1]]['tipo'] != 'comun':
                 x[0] = NIVEL_PRIMER_TIPO
+        tope_forma = evoluciones[0] if evoluciones and len(L.listas) > 1 else HASTA
+        for x in lista:
+            m = MOV[x[1]]
+            desde = max(DESDE_LUCHA if m['tipo'] == 'lucha' else 1, DESDE_PRIORIDAD if m.get('prioridad', 0) > 0 else 1)
+            x[0] = max(x[0], min(desde, tope_forma))
         if not any(x[0] == 1 and MOV[x[1]]['categoria'] != 'estado' for x in lista):
             hay = next((x for x in lista if x[1] == 'topetazo'), None)
             if hay:
