@@ -109,6 +109,7 @@ En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a ot
 3. **Tope de nivel** (Menú › Opciones › Tope de nivel): ninguna criatura sube más de +2, +3, +5 u +8 niveles por encima de la segunda más fuerte del líder del próximo gimnasio; la liga no tiene tope. Por defecto, +5. Prueba: ¿te frena donde esperas y el aviso se entiende? ¿Prefieres otro margen por defecto, o sin tope?
 4. **Cambiar tras caer la del rival** (combates de entrenador, uno contra uno): al caer una, sale «El entrenador va a sacar una criatura de tipo X. ¿Cambias de criatura?» (solo el tipo, no el nombre). Seguir o cambiar sin gastar turno. ¿Te gusta cómo se lee y cuándo aparece?
 5. **Repartidor de experiencia (mochila)**: ahora las que luchan se llevan el 60 % y cada una del resto del equipo en pie, el 30 % (antes, la mitad repartida). Si luchan varias a la vez, se parten ese 60 %. ¿Es lo que querías?
+6. **El barco a cualquier isla abierta:** habla con el marinero de un puerto (ya no ofrece un viaje fijo) y elige entre las islas que ya has desbloqueado. Por ejemplo, de Las Palmas a Lanzarote sin cruzar Fuerteventura. La primera vez a una isla nueva sigue como siempre. ¿Llegar siempre al puerto principal de la isla (y no al más cercano) te vale?
 
 **Nuevo (2026-12-11, noche): La Gomera, fase 2.** Viajar a otra isla → La Gomera; tras la escena del
 silbo en el Alto de Garajonay, la niebla se abre hacia el sur.

@@ -340,10 +340,10 @@ export const GUION_ISLA1: Guion = {
     },
     {
       dialogo: {
-        lineas: [{ quien: 'Marinero', texto: 'El barco a Fuerteventura sale cuando tú digas. Las dunas no se mueven… mucho.' }],
-        pregunta: { quien: 'Marinero', texto: '¿Vuelves a Fuerteventura?' },
-        efecto: { viaje: 2 },
-        tras: [{ quien: 'Marinero', texto: '¡Levamos anclas!' }],
+        lineas: [{ quien: 'Marinero', texto: 'El barco sale cuando tú digas. Desde aquí llegas a cualquier isla que ya hayas abierto.' }],
+        pregunta: { quien: 'Marinero', texto: '¿Zarpas?' },
+        siPorDefecto: true,
+        efecto: { servicio: 'barco' },
       },
     },
   ],

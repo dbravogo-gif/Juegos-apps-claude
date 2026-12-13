@@ -7,10 +7,10 @@ export const GUION_ISLA5: Guion = {
   'marinero-sansebastian': [
     {
       dialogo: {
-        lineas: [{ quien: 'Marinero', texto: '¡Bienvenido a San Sebastián de La Gomera! Este barco va y viene de Los Cristianos.' }],
-        pregunta: { quien: 'Marinero', texto: '¿Vuelves a Tenerife?' },
-        efecto: { viaje: 4 },
-        tras: [{ quien: 'Marinero', texto: '¡Levamos anclas!' }],
+        lineas: [{ quien: 'Marinero', texto: '¡Bienvenido a San Sebastián de La Gomera! Este barco te lleva a cualquier isla que ya hayas abierto.' }],
+        pregunta: { quien: 'Marinero', texto: '¿Zarpas?' },
+        siPorDefecto: true,
+        efecto: { servicio: 'barco' },
       },
     },
   ],

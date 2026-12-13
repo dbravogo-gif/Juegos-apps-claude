@@ -34,11 +34,11 @@ export interface Efecto {
   objeto?: string;
   /** Girar las aspas de ese molino, o devolverlas a su sitio: activa o desactiva `aspas:<id>`. */
   aspas?: string;
-  /** Al acabar, abre el servicio de esa casa: poner un mote o recordar un ataque (PLAN-INTERIORES.md). */
+  /** Al acabar, abre el servicio de esa casa: poner un mote, recordar un ataque (PLAN-INTERIORES.md) o elegir isla en el barco. */
   servicio?: Servicio;
 }
 
-export type Servicio = 'motes' | 'recordar';
+export type Servicio = 'motes' | 'recordar' | 'barco';
 
 export interface Dialogo {
   lineas: readonly Linea[];

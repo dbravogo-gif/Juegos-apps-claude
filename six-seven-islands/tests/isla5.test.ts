@@ -34,7 +34,7 @@ describe('La Gomera (isla 5), fases 1 y 2', () => {
     expect(barco[0]!.sin).toBe('sello-visto');
     expect(barco.some((e) => e.dialogo.efecto?.viaje === 5 && e.dialogo.efecto.condicion === 'isla4-completada')).toBe(true);
     // Y de San Sebastián se vuelve a Tenerife.
-    expect(GUION_ISLA5['marinero-sansebastian']!.some((e) => e.dialogo.efecto?.viaje === 4)).toBe(true);
+    expect(GUION_ISLA5['marinero-sansebastian']!.some((e) => e.dialogo.efecto?.servicio === 'barco')).toBe(true);
     expect(zona('sansebastian').personajes.some((p) => p.id === 'marinero-sansebastian')).toBe(true);
   });
 

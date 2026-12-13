@@ -12,6 +12,7 @@
 import { marcarBrillo } from '../../core/brillo';
 import { PASOS_POR_CASILLA, avanzar, cambiarDePiso, crearExploracion, cumplir, entrar, interactuar, salir, type EstadoExplorar, type EventoExplorar } from '../../core/explorar';
 import { abrirDialogo, elegirDialogo, lineaActual, objetivoActual, pasoDialogo, pulsar, type Dialogo, type Efecto, type EstadoDialogo, type Tecla } from '../../core/guion';
+import { destinosBarco } from '../../core/barco';
 import { TODAS_LAS_CONDICIONES, caminoHastaTi, clave, construirInterior, construirMundo, deClave, enIsla, entrenadorQueVe, quienRetaAlCargar, transitable, type Condicion, type Direccion, type Mundo } from '../../core/mundo';
 import { PERSONA_JUGADOR, PERSONAS } from '../../arte/personas';
 import { ISLAS, LANZAROTE, type DatosIsla } from '../../data/islas';
@@ -133,7 +134,7 @@ export class Partida implements Subsistema {
   /** La regata que empieza al acabar el diálogo del juez (el gimnasio de Agua). */
   private regataPendiente: string | null = null;
   /** El servicio de la casa que se abre al acabar el diálogo (motes o recordar ataques). */
-  private servicioPendiente: 'motes' | 'recordar' | null = null;
+  private servicioPendiente: 'motes' | 'recordar' | 'barco' | null = null;
   /** La caña echada (core/pesca.ts), mientras se pesca; la interfaz pinta su texto. */
   pesca: EstadoPesca | null = null;
   /** El juez que dio la salida: al perder, habla él (y la cámara se le acerca). */
@@ -307,6 +308,11 @@ export class Partida implements Subsistema {
     }
   }
 
+
+  /** Las islas a las que el barco puede llevar desde aquí: las desbloqueadas (core/barco.ts). */
+  destinosBarco(): number[] {
+    return destinosBarco(this.datos.numero, Object.keys(ISLAS).map(Number), this.estado.condiciones);
+  }
 
   /** Zarpa en barco: fundido a negro, se guarda la partida en la isla de destino y se recarga. */
   viajar(n: number): void {

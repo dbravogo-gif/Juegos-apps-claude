@@ -39,7 +39,7 @@ export interface MapaEventos {
   /** Se abre la caja de las criaturas, en el ordenador de un refugio. */
   'caja:abrir': Record<string, never>;
   /** Se abre un servicio de una casa al acabar de hablar: poner motes o recordar ataques. */
-  'servicio:abrir': { tipo: 'motes' | 'recordar' };
+  'servicio:abrir': { tipo: 'motes' | 'recordar' | 'barco' };
   /** Al empezar una partida nueva: el nombre y la persona elegidos. */
   'jugador:elegido': { nombre: string; persona: string };
   /** Se gana la pintadera de una isla (al vencer a su líder): la interfaz la enseña en grande. */

@@ -73,6 +73,8 @@ type Pantalla =
   | 'olvidar-si'
   // Los servicios de las casas (PLAN-INTERIORES.md): elegir criatura, recordar un ataque y el mote.
   | 'servicio'
+  // El barco: a qué isla ya desbloqueada se va (autor, 2026-12-13).
+  | 'barco'
   | 'recordar'
   | 'mote'
   // La caja del refugio, en su ordenador (autor, 2026-12-11).
@@ -333,7 +335,7 @@ export class Menu implements Subsistema {
   /** La tienda abierta es el mostrador de discos de técnicas (D4). */
   private discos = false;
   /** El servicio de la casa abierto: poner motes o recordar ataques. */
-  private servicio: 'motes' | 'recordar' = 'motes';
+  private servicio: 'motes' | 'recordar' | 'barco' = 'motes';
   /** Si ya se soltó la tecla que abrió el cuadro del mote (sus repeticiones no escriben). */
   private teclaSoltada = true;
   /** La opción elegida en las pantallas con vuelta, para volver a ella al regresar. */
@@ -422,7 +424,8 @@ export class Menu implements Subsistema {
       }),
       ctx.eventos.on('servicio:abrir', ({ tipo }) => {
         this.servicio = tipo;
-        abrirDesdeFuera('servicio')();
+        // El barco tiene su pantalla; los motes y el recordador comparten la del equipo.
+        abrirDesdeFuera(tipo === 'barco' ? 'barco' : 'servicio')();
       }),
       ctx.eventos.on('caja:abrir', abrirDesdeFuera('caja-refugio')),
     );
@@ -983,6 +986,22 @@ export class Menu implements Subsistema {
             elegir: () => this.moverCaja(sacarDeCaja(equipo, caja, j), `${nombreDe(c, DATOS)} vuelve a tu equipo.`, equipo.length + j),
           })),
           { texto: 'Salir', detalle: caja.length ? '' : 'La caja está vacía. Cuando captures una con el equipo lleno, vendrá aquí.', activa: true, elegir: () => this.cerrar() },
+        ];
+        break;
+      }
+      case 'barco': {
+        this.titulo.textContent = '¿A dónde vas?';
+        this.opciones = [
+          ...this.partida.destinosBarco().map((n) => ({
+            texto: ISLAS[n]!.nombre,
+            detalle: MEDALLAS.find((m) => m.isla === n)?.gimnasio ? `Gimnasio de ${MEDALLAS.find((m) => m.isla === n)!.gimnasio}.` : 'Sin gimnasio por ahora.',
+            activa: true,
+            elegir: () => {
+              this.cerrar();
+              this.partida.viajar(n);
+            },
+          })),
+          { texto: 'Quedarme aquí', detalle: 'Sigues en tierra.', activa: true, elegir: () => this.cerrar() },
         ];
         break;
       }
