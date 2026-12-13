@@ -15,9 +15,10 @@ export function expParaNivel(nivel: number): number {
  * Cuánto más se gana de experiencia que con la fórmula de siempre (autor, 2026-12-11: «cuesta bastante
  * subir de nivel, al menos los primeros»; primero un 20 % y, el mismo día, un 35 %, sin subir a los
  * entrenadores: «te diré qué tal»). El 2026-12-12, otro 20 % sobre eso (1,35 × 1,2): «sigue siendo
- * muy poca».
+ * muy poca». Y el 2026-12-13, otro 50 % sobre eso (1,62 × 1,5): «potencia la experiencia otro 50 %
+ * adicional».
  */
-export const MULTIPLICADOR_EXPERIENCIA = 1.62;
+export const MULTIPLICADOR_EXPERIENCIA = 2.43;
 
 export function expGanada(derrotado: Criatura, datos: DatosJuego, deEntrenador: boolean): number {
   const especie = datos.especies[derrotado.especie];
