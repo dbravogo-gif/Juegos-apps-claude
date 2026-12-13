@@ -12,7 +12,7 @@ Un archivo por animación, con el nombre del personaje delante. La imagen, con c
 
 | Quién | Imagen | GLB |
 | --- | --- | --- |
-| Los cuatro protagonistas: Dani, Héctor, Jorge y Aarón | `Dani.webp` | `Dani quieto.glb`, `Dani caminando.glb`, `Dani corriendo.glb` y `Dani acariciar.glb` |
+| Los protagonistas: Dani, Héctor, Jorge, Aarón y Óscar (falta Germán) | `Dani.webp` | `Dani quieto.glb`, `Dani caminando.glb`, `Dani corriendo.glb` y `Dani acariciar.glb` |
 | Tendero, enfermera y marinero | `Tendero.webp` | `Tendero quieto.glb` |
 | Líderes: lucha, aire (volador), eléctrico, agua y roca | `Lider lucha.webp` | `Lider lucha quieto.glb` y `Lider lucha reto.glb` |
 

@@ -14,8 +14,8 @@ describe('personas de Meshy', () => {
     }
   });
 
-  it('los cuatro amigos se pueden elegir', () => {
-    expect(JUGABLES.map(([n]) => n)).toEqual(['dani', 'hector', 'jorge', 'aaron']);
+  it('los cinco protagonistas se pueden elegir', () => {
+    expect(JUGABLES.map(([n]) => n)).toEqual(['dani', 'hector', 'jorge', 'aaron', 'oscar']);
   });
 
   it('los oficios por el principio del id, y los líderes por el suyo', () => {

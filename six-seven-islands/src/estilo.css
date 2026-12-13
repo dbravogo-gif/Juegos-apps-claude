@@ -357,12 +357,17 @@ body {
   font: 500 20px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
+/* Las cartas se encogen para caber en una fila con cualquier número de protagonistas (cinco con Óscar,
+   seis con Germán) en un portátil de 1024 px de ancho. */
 .inicio-personas {
   display: flex;
-  gap: 16px;
+  gap: 14px;
+  max-width: 96vw;
 }
 
 .inicio-carta {
+  flex: 0 1 206px;
+  min-width: 0;
   margin: 0;
   padding: 10px 10px 8px;
   border: 3px solid transparent;
@@ -374,8 +379,11 @@ body {
 /* Las cartas salen de herramientas/cartas-personas.py: misma altura y fondo blanco (autor, 2026-12-11). */
 .inicio-carta img {
   display: block;
-  width: 180px;
-  height: 200px;
+  width: 100%;
+  max-width: 180px;
+  height: auto;
+  aspect-ratio: 9 / 10;
+  margin: 0 auto;
   object-fit: contain;
 }
 
@@ -383,8 +391,10 @@ body {
 .inicio-sin-foto {
   display: grid;
   place-items: center;
-  width: 180px;
-  height: 200px;
+  width: 100%;
+  max-width: 180px;
+  aspect-ratio: 9 / 10;
+  margin: 0 auto;
   border-radius: 10px;
   background: #f3e9df;
   color: var(--coral);

@@ -11,7 +11,7 @@ from PIL import Image
 
 RAIZ = os.path.normpath(os.path.join(os.path.dirname(__file__), '..'))
 CARPETA = os.path.join(RAIZ, 'public', 'modelos', 'personas')
-AMIGOS = ['dani', 'hector', 'jorge', 'aaron']
+AMIGOS = ['dani', 'hector', 'jorge', 'aaron', 'oscar']
 ANCHO, ALTO = 360, 400
 # La figura ocupa este alto del lienzo (o el ancho, si con los brazos abiertos no cabe).
 ALTO_FIGURA = 0.92

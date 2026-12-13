@@ -105,6 +105,11 @@ En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a ot
    puede luchar. Las capturas con el equipo lleno van al primer hueco libre. Las partidas de antes no se
    tocan (sus criaturas ocupan los primeros huecos). ¿Se maneja bien solo con flechas, A y X? ¿Se ve
    bien cada color? ¿Falta algo (ordenar, buscar por especie)?
+0. **Óscar, el quinto protagonista** (2026-12-13): ya sale en «¿Quién eres?» tras Aarón, con su carta y las tres
+   animaciones (correr, andar y acariciar; su GLB las traía todas juntas). Las cartas se encogen para que
+   quepan en una fila aunque sean cinco o seis (al subir a Germán). Elígelo y juega un rato: ¿corre bien, el
+   tamaño casa con el de los otros? Dime también qué papel tiene en la historia, que no lo tengo apuntado
+   (¿otro amigo que acompaña, o solo un personaje elegible como los demás?).
 0. **Las 12 criaturas de ayer y hoy (Pok150–159, 185 y 186)** ya están en el juego, con miniatura, brillante y
    su Pokémon de referencia para las estadísticas: **Silbador** (Extrafil → Extravious → Extrasion, Mental;
    evoluciona a 44 y 52), **Mentug → Psitug** (Mental, a 48), **Facetasm → Deadtasm → Deadyard** (Espectral,
