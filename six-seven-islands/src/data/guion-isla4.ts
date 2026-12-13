@@ -7,10 +7,10 @@ export const GUION_ISLA4: Guion = {
   'marinero-santacruz': [
     {
       dialogo: {
-        lineas: [{ quien: 'Marinero', texto: '¡Bienvenido a Santa Cruz de Tenerife! Este barco va y viene de Agaete.' }],
-        pregunta: { quien: 'Marinero', texto: '¿Vuelves a Gran Canaria?' },
-        efecto: { viaje: 3 },
-        tras: [{ quien: 'Marinero', texto: '¡Levamos anclas!' }],
+        lineas: [{ quien: 'Marinero', texto: '¡Bienvenido a Santa Cruz de Tenerife! Este barco te lleva a cualquier isla que ya hayas abierto.' }],
+        pregunta: { quien: 'Marinero', texto: '¿Zarpas?' },
+        siPorDefecto: true,
+        efecto: { servicio: 'barco' },
       },
     },
   ],
@@ -220,10 +220,10 @@ export const GUION_ISLA4: Guion = {
     },
     {
       dialogo: {
-        lineas: [{ quien: 'Marinero', texto: 'El barco a La Gomera sale cuando tú digas.' }],
-        pregunta: { quien: 'Marinero', texto: '¿Vuelves a La Gomera?' },
-        efecto: { viaje: 5 },
-        tras: [{ quien: 'Marinero', texto: '¡Levamos anclas!' }],
+        lineas: [{ quien: 'Marinero', texto: 'El barco sale cuando tú digas, a cualquier isla que ya hayas abierto.' }],
+        pregunta: { quien: 'Marinero', texto: '¿Zarpas?' },
+        siPorDefecto: true,
+        efecto: { servicio: 'barco' },
       },
     },
   ],

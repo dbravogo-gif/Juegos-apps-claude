@@ -37,7 +37,7 @@ describe('Tenerife (isla 4), fases 1 y 2', () => {
     expect(barco[0]!.sin).toBe('gimnasio3-vencido');
     expect(barco.some((e) => e.dialogo.efecto?.viaje === 4 && e.dialogo.efecto.condicion === 'isla3-completada')).toBe(true);
     // Y de Santa Cruz se puede volver a Gran Canaria.
-    expect(GUION_ISLA4['marinero-santacruz']!.some((e) => e.dialogo.efecto?.viaje === 3)).toBe(true);
+    expect(GUION_ISLA4['marinero-santacruz']!.some((e) => e.dialogo.efecto?.servicio === 'barco')).toBe(true);
     expect(zona('santacruz').personajes.some((p) => p.id === 'marinero-santacruz')).toBe(true);
   });
 
