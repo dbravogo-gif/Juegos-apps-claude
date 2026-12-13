@@ -277,7 +277,7 @@ nombre lo pone el autor. La idea va en la primera forma de cada especie.
 | Pok67. Pioto | 017-1 (hecha) | 1.ª | Veneno | Zubat (Q1, EN) | 0,3 m | Cueva de Ajuy | Polluelo insectívoro; la 2.ª, pitohui joven; la 3.ª, ave del paraíso que desprende veneno de las alas, con aguijones o garras como rasgo propio. |
 | Pok68. Pitohui | 017-2 (hecha) | 2.ª | Veneno/Aire | Golbat (Q3, EN) | 0,8 m |  |  |
 | Pok69. Pitox | 017-3 (hecha) | 3.ª | Veneno/Aire | Crobat (Q4, EN) | 1,5 m |  |  |
-| Pok70. Geods | 061-1 (hecha) | 1.ª | Roca | Anorith (Q2, AF) | 0,5 m | Cueva de Ajuy | Geoda con forma de fósil; la 2.ª, escarabajo atlas o hércules cristalino, con geodas. |
+| Pok70. Geods | 061-1 (hecha) | 1.ª | Roca | Anorith (Q2, AF) | 0,5 m | Cueva de Ajuy | Geoda con forma de fósil; la 2.ª, escarabajo atlas o hércules cristalino, con geodas. **Fósil** (autor, 2026-12-13; `HISTORIA-DUDAS.md`). |
 | Pok71. Beetlex | 061-2 (hecha) | 2.ª | Roca/Bicho | Armaldo (Q4, AF) | 1,4 m |  |  |
 | Pok72. Escolper | 079 (hecha) | única | Veneno/Bicho | Seviper (Q3, AE) | 1,8 m | Cofete (opcional) | Escolopendra: ciempiés gigante de las piedras, con colores de aviso. |
 | Pok73. Fisilla | 052-1 (hecha) | 1.ª | Veneno | Shellos (Q2, EN) | 0,4 m | Sotavento | Carabela: medusa con una vela azul que flota en la laguna; la 2.ª, colonia grande con vela de colores. |

@@ -74,7 +74,7 @@ la zona siguiente**. El fallo **le devuelve al refugio con menos dinero**.
     la pieza de El Hierro era imposible de conseguir. Tras la penúltima medalla, un señor te lleva
     a El Hierro a por la última, y desde allí vuelves a Tenerife.
   - **Medallas** (autor, 2026-11-15): siete, una por isla. Gran Canaria tiene dos gimnasios
-    (Eléctrico y Lucha) y cada uno da media pintadera; Tenerife, uno. Ocho piezas más las cinco
+    (Eléctrico y Lucha) y cada uno da media pintadera; Tenerife, uno. Siete pintaderas más las seis
     leyendas son los trece círculos del cubo de Metatrón. La historia, en `HISTORIA.md`.
   - **Tabla de tipos en combate** (autor, 2026-11-15): la T abre lo que daña a cada criatura. Sin
     pistas en los botones de ataque: al autor no le gustaron.
