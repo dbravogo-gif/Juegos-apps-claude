@@ -15,6 +15,9 @@ export const ENCUENTROS_ISLA6: TablaEncuentros = {
     // El duende y la bruma de la laurisilva, sus primeras formas (evolucionan a los 44).
     { especie: 'c014-1', nivel: [42, 43], peso: 10 },
     { especie: 'c046-1', nivel: [42, 43], peso: 10 },
+    // Bichos del bosque (autor, 2026-12-13: los bichos, en parte en los bosques, si cuadran por nivel).
+    { especie: 'c005-3', nivel: [42, 44], peso: 15 },
+    { especie: 'c029-2', nivel: [42, 44], peso: 10 },
   ],
   // El pinar de Garafía y sus dehesas: lo que vuela, lo que trepa y lo que pelea.
   garafia: [
@@ -23,6 +26,9 @@ export const ENCUENTROS_ISLA6: TablaEncuentros = {
     { especie: 'c033-2', nivel: [44, 46], peso: 20 },
     { especie: 'c003-3', nivel: [44, 46], peso: 15 },
     { especie: 'c010-3', nivel: [44, 46], peso: 20 },
+    // Las cigarras y el ciempiés de la pinocha (bichos del bosque; autor, 2026-12-13).
+    { especie: 'c005-3', nivel: [44, 46], peso: 15 },
+    { especie: 'c079', nivel: [44, 46], peso: 10 },
   ],
 };
 

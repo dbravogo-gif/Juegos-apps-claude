@@ -111,6 +111,17 @@ portátiles.
 
 En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a otra isla»).
 
+**Nuevo (2026-12-13): ciudades grises, bosques con su suelo y bichos en los bosques** (lo que pediste).
+- **Ciudades:** Arrecife, Puerto del Rosario, Las Palmas, Santa Cruz, La Laguna, Puerto de la Cruz, Los
+  Cristianos, San Sebastián y Santa Cruz de La Palma tienen aceras gris claro, calzada gris más oscura y
+  muros grises, también bajo las puertas y los edificios (antes asomaba el naranja). Los pueblos siguen de
+  tierra, para que se distingan. ¿Parecen ciudad? ¿Alguna otra debería serlo (Corralejo, Morro Jable, Los
+  Gigantes)?
+- **Bosques:** la laurisilva (Anaga, Garajonay, Los Tilos) con mantillo y musgo oscuros; el pinar
+  (Tamadaba, Garafía) con pinocha rojiza y hierba oliva.
+- **Bichos en los bosques**, a su nivel: Tamadaba (Chitick y Winstal), Anaga (Chitick), Garajonay
+  (Ninfast y Cicadread), Los Tilos (Cicadread y Winstal) y el pinar de Garafía (Cicadread y Escolper).
+
 **Nuevo (2026-12-13): Valle Gran Rey y La Palma, fase 1.** Modo desarrollador → Viajar a otra isla → La
 Palma. Valle Gran Rey (La Gomera) está al sur de Chipude, cerrado por un derrumbe hasta vencer al gimnasio;
 mientras tanto se llega en barco desde La Palma (marinero de Santa Cruz → La Gomera deja en su muelle).
