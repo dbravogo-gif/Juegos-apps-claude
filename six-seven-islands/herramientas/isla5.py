@@ -2,6 +2,8 @@
 # caminos y escribe src/data/isla5.ts con el mapa, los personajes y a qué sala lleva cada puerta.
 # Fase 1: San Sebastián (la llegada en barco desde Los Cristianos), Hermigua y Agulo, y Garajonay.
 # Fase 2 (2026-12-11): Agando y Chipude, con el gimnasio (de momento, solo la sala; autor).
+# Fase 3 (2026-12-13): Valle Gran Rey, al sur de Chipude, cerrado tras un derrumbe hasta vencer al
+# gimnasio, con el muelle desde el que sale el barco a La Palma (ISLA-6.md).
 # Uso, desde six-seven-islands/: python3 herramientas/isla5.py src/data/isla5.ts
 import sys
 
@@ -147,13 +149,51 @@ z.edificio(26, 22, 3, 3, 'C', 27, 'casa-chipude-3')
 # escondido detrás de la mesa (probador, 2026-12-11).
 z.r(1, 15, 8, 14, '#')
 z.p(9, 20, 'g')                                                 # su piedra, con la historia
+# La carretera a Valle Gran Rey, al sur: cortada por un derrumbe (X) hasta que el gimnasio tenga campeón.
+z.r(22, 27, 2, 3, ','); z.r(22, 28, 2, 1, 'X')
 for x, y in ((12, 20), (24, 20), (34, 21), (36, 27), (14, 27), (20, 7), (3, 5)): z.p(x, y, 'T')
 def h_chipude(x, y, c):
     # La Fortaleza, una mesa de roca muy por encima del pueblo: alta, para que se vea su pared.
     return 8 if c == '#' and 1 <= x <= 8 and 15 <= y <= 28 else 3
 alt = alturas(z, h_chipude)
 zonas['chipude'] = dict(nombre='Agando y Chipude', origen=(-62, 7), z=z, alturas=alt, hierba=True, casas='rural', arboles='pino',
-                        flora='volcan')
+                        flora='volcan',
+                        cierre=('gimnasio5-vencido', 'Un derrumbe ha cortado la carretera de Valle Gran Rey. Dicen que la despejarán en cuanto el gimnasio de Chipude tenga campeón.'))
+
+# 5. Valle Gran Rey (40 × 28): el barranco de palmeras que baja de Chipude al mar, al oeste. Arriba, La
+# Calera, con refugio, tienda y casas; en medio, el palmeral de Borbalán, con hierba alta; abajo, el
+# puerto de Vueltas, de donde sale el barco a La Palma. A la playa, al norte, se baja por la calle; al
+# puerto solo por un paso entre peñas, donde espera un pescador. Los Órganos, los acantilados de
+# columnas de basalto, solo se ven desde el mar: aquí, un letrero (no hay excursión; ISLA-6.md).
+z = Z(40, 28, ':'); z.borde('#')
+z.r(22, 0, 2, 1, ',')                                           # la carretera, que baja de Chipude
+z.r(1, 1, 12, 6, '#')                                           # los acantilados del noroeste
+z.r(13, 1, 9, 4, '#'); z.r(24, 1, 15, 4, '#')                  # el desfiladero: la carretera baja entre peñas
+z.r(1, 7, 5, 20, '~')                                           # el mar, al oeste
+z.r(6, 7, 6, 10, 'a')                                           # la playa de Valle Gran Rey
+z.r(6, 20, 6, 7, 'a')                                           # la playa del puerto de Vueltas
+z.r(6, 17, 6, 3, '#')                                           # la punta que parte las dos playas (el mar sigue por fuera)
+z.r(12, 17, 1, 10, '#')                                         # y el muro del puerto, con un solo paso
+z.camino([(22,0),(22,22)], ancho=2)                             # la carretera del valle
+z.camino([(12,9),(36,9)], ancho=2)                              # la calle de La Calera
+z.camino([(12,21),(36,21)], ancho=2)                            # la calle de Vueltas, que entra al puerto
+z.r(4, 22, 2, 1, 'P'); z.r(2, 21, 2, 2, 'B')                    # el muelle y el barco de La Palma
+z.edificio(14, 5, 4, 3, 'R', 15, 'refugio-vallegranrey')
+z.edificio(26, 5, 4, 3, 'S', 27, 'tienda-vallegranrey')
+z.edificio(31, 5, 3, 3, 'C', 32, 'casa-calera')
+z.r(19, 5, 3, 3, 'M')                                           # la ermita de La Calera (sin puerta)
+z.edificio(14, 17, 4, 3, 'C', 15, 'casa-vueltas-1')
+z.edificio(28, 17, 4, 3, 'C', 29, 'casa-vueltas-2')
+z.r(25, 12, 12, 5, '"'); z.r(13, 12, 8, 4, '"'); z.r(25, 24, 11, 2, '"')   # el palmeral de Borbalán
+z.p(9, 8, 'g')                                                  # el letrero de Los Órganos
+for x, y in ((25, 8), (36, 7), (21, 8), (19, 11), (37, 8), (13, 11), (24, 11), (37, 20), (20, 24), (14, 24), (30, 23), (37, 24), (25, 16), (31, 14), (34, 15), (16, 14)): z.p(x, y, 'T')
+def h_valle(x, y, c):
+    # Baja de Chipude (3) al mar (0): la carretera, en cuesta; la arena y el agua, a ras.
+    if c in '~aPB': return 0
+    h = 3 if y <= 3 else 2 if y <= 9 else 1
+    return min(h, 1) if x <= 12 else h
+alt = alturas(z, h_valle)
+zonas['vallegranrey'] = dict(nombre='Valle Gran Rey', origen=(-62, 37), z=z, alturas=alt, casas='rural', arboles='palmera', flora='humeda')
 
 # Toda la isla, desplazada para que no haya coordenadas negativas. Las fases siguientes crecen al
 # sur y al oeste (Agando, Chipude, Valle Gran Rey).
@@ -165,7 +205,7 @@ for v in zonas.values(): v['origen'] = (v['origen'][0] + DESPLAZAMIENTO, v['orig
 # Hermigua quedan fuera. Garajonay, en el centro de la isla, con tierra alrededor: al norte, la costa
 # sube en diagonal hacia Vallehermoso; al oeste y al sur, el resto de la isla (fases 2 y 3). Con la
 # costa pegada al Alto, parecía un monte junto al mar.
-SILUETA = [(-80.5,-33.5),(-45.5,-33.5),(-24.5,-23.5),(9.5,-23.5),(23.5,-9.5),(23.5,23.5),(-5.5,31.5),(-18.5,42.5),(-80.5,42.5)]
+SILUETA = [(-80.5,-33.5),(-45.5,-33.5),(-24.5,-23.5),(9.5,-23.5),(23.5,-9.5),(23.5,23.5),(-5.5,31.5),(-15.5,46.5),(-17.5,62.5),(-25.5,70.5),(-59.5,70.5),(-62.5,64.5),(-62.5,42.5),(-80.5,42.5)]
 SILUETA = [(x + DESPLAZAMIENTO, y + DESPLAZAMIENTO_Y) for x, y in SILUETA]
 
 PERSONAJES = {
@@ -212,6 +252,19 @@ PERSONAJES = {
    "{ id: 'vecina-chipude', x: 24, y: 19, mira: 'n', frase: 'El gimnasio está cerrado: la líder anda de viaje. Dicen que vuelve pronto.' }",
    "{ id: 'nino-chipude', x: 29, y: 26, mira: 'n', frase: '¡Desde el mirador de los Roques se ve el Teide! Yo silbo desde allí y me contesta el eco.' }",
  ],
+ 'vallegranrey': [
+   # El guarda de la carretera: ocupa media calzada y ve la otra; el derrumbe de arriba ya está despejado.
+   "{ id: 'guarda-barranco', x: 22, y: 3, mira: 'e', entrenador: { vision: 1, obligatorio: true }, frase: 'Soy el guarda del barranco. Aquí abajo todo el mundo viene a ver el mar, pero antes de verlo me enseñan lo que traen.' }",
+   "{ id: 'palmero-borbalan', x: 27, y: 14, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'Subo a las palmeras a por el guarapo y me pillan las criaturas por abajo. ¡Ahora te toca a ti!' }",
+   "{ id: 'surfista-playa', x: 9, y: 13, mira: 's', entrenador: { vision: 3, obligatorio: false }, frase: 'Vengo a la playa a coger olas. Hoy no hay, así que cojo combates.' }",
+   # Guarda el paso al puerto: no se rodea (la punta y el muro lo cierran).
+   "{ id: 'pescador-vueltas', x: 12, y: 21, mira: 's', entrenador: { vision: 1, obligatorio: true }, frase: 'Desde Vueltas salen los barcos a todas partes. Pero primero, a ver si mereces subir a uno.' }",
+   "{ id: 'marinero-vallegranrey', x: 6, y: 21, mira: 'o', frase: 'Este barco sale de Vueltas hacia La Palma y a cualquier isla que ya hayas abierto.' }",
+   "{ id: 'guia-vallegranrey', x: 10, y: 11, mira: 'o', frase: 'Esos acantilados de columnas son Los Órganos: solo se ven bien desde el mar. Los días claros se ve hasta La Palma.' }",
+   "{ id: 'vecina-calera', x: 17, y: 11, mira: 'n', frase: 'En La Calera siempre corre aire. Por eso las palmeras de Valle Gran Rey son las más altas de la isla.' }",
+   "{ id: 'nino-vueltas', x: 20, y: 23, mira: 'n', frase: '¡Mi padre pesca al amanecer y trae criaturas que no salen en tierra! Dice que el mar de aquí es otro.' }",
+   "{ id: 'pescadora-vueltas', x: 8, y: 24, mira: 'o', frase: 'Vendo el pescado en la playa. Y a veces algo que no es pescado y se me escapa.' }",
+ ],
 }
 OBJETOS = {'sansebastian': ["{ id: 'pocion-playa-gomera', x: 23, y: 21, objeto: 'pocion' }"],
            'hermigua': ["{ id: 'superpocion-platanera-gomera', x: 27, y: 22, objeto: 'superpocion' }", "{ id: 'cubo-bancal', x: 1, y: 22, objeto: 'cubo-blanco' }"],
@@ -220,11 +273,15 @@ OBJETOS = {'sansebastian': ["{ id: 'pocion-playa-gomera', x: 23, y: 21, objeto: 
                          "{ id: 'superpocion-garajonay-2', x: 31, y: 25, objeto: 'superpocion' }"],
            'chipude': ["{ id: 'superpocion-bancales', x: 3, y: 13, objeto: 'superpocion' }",
                        "{ id: 'cubo-roques', x: 38, y: 1, objeto: 'cubo-blanco' }",
-                       "{ id: 'pocion-chipude', x: 35, y: 26, objeto: 'pocion' }"]}
+                       "{ id: 'pocion-chipude', x: 35, y: 26, objeto: 'pocion' }"],
+           'vallegranrey': ["{ id: 'superpocion-borbalan', x: 35, y: 15, objeto: 'superpocion' }",
+                            "{ id: 'cubo-vueltas', x: 14, y: 25, objeto: 'cubo-blanco' }",
+                            "{ id: 'pocion-playa-valle', x: 7, y: 13, objeto: 'pocion' }"]}
 LETREROS = {'sansebastian': {'13,16': 'La torre del Conde, de piedra roja, entre palmeras.\nLa levantaron hace más de quinientos años para defender el puerto.'},
             'chipude': {'21,3': 'Roques de Agando. Para bajar a Chipude, cruza el malpaís hasta el mirador:\njunto a él empieza la vereda.',
                         '37,10': 'Mirador de los Roques: Agando, Ojila, La Zarcita y Carmona, pitones de lava de volcanes muy viejos.\nLos días claros, al fondo, el Teide.',
                         '9,20': 'La Fortaleza de Chipude, una mesa de roca que se ve desde media isla.\nArriba se refugiaban los antiguos gomeros, y allí guardaban su ganado.'},
+            'vallegranrey': {'9,8': 'Los Órganos: acantilados de columnas de basalto, de más de cien metros, que solo se ven bien desde el mar.\nSe forman cuando la lava se enfría despacio y se parte en prismas, como los tubos de un órgano.'},
             'garajonay': {'4,3': 'El Alto de Garajonay, el punto más alto de La Gomera.\nCon niebla no se ve nada; sin ella, se ven Tenerife y el Teide, y al oeste La Palma y El Hierro.'}}
 
 def bloque(lista, nombre):
@@ -263,6 +320,7 @@ def pu(d):
 ts=("// Isla 5, inspirada en La Gomera (2026-12-09): el mapa por casillas (ISLA-5.md). Lo genera\n"
 "// herramientas/isla5.py; las pruebas lo vigilan. Fase 1: San Sebastián, Hermigua y Agulo, y Garajonay.\n"
 "// Fase 2 (2026-12-11): Agando y Chipude, con el gimnasio (solo la sala, hasta que el autor elija).\n"
+"// Fase 3 (2026-12-13): Valle Gran Rey, con el muelle del barco a La Palma.\n"
 "// Una letra por casilla, con la leyenda de src/core/mundo.ts. Las coordenadas de personajes y\n"
 "// objetos son de su zona: x hacia el este, y hacia el sur. Los interiores van aparte.\n"
 "import type { DefIsla } from '../core/mundo';\n\n"

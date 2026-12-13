@@ -79,4 +79,25 @@ export const ENTRENADORES_ISLA5: Readonly<Record<string, DefEntrenador>> = {
     premio: 2250,
     tras: 'Del mejor barro. Se nota en cómo pegan tus criaturas.',
   },
+  // Valle Gran Rey (fase 3): del 43 al 44, justo por encima de Chipude.
+  'guarda-barranco': {
+    equipo: [{ especie: 'c010-3', nivel: 43 }, { especie: 'c012-3', nivel: 44 }],
+    premio: 2300,
+    tras: 'Pasa, que el mar no se va a ir. Y si te pierdes, la carretera es la que baja.',
+  },
+  'palmero-borbalan': {
+    equipo: [{ especie: 'c050-2', nivel: 43 }, { especie: 'c001-3', nivel: 44 }],
+    premio: 2300,
+    tras: 'Me bajo de la palmera para perder y vuelvo a subir. Así es la vida del palmero.',
+  },
+  'surfista-playa': {
+    equipo: [{ especie: 'c041-2', nivel: 43 }, { especie: 'c057-2', nivel: 44 }],
+    premio: 2300,
+    tras: 'Mañana habrá olas y tú ya no estarás. Menos mal.',
+  },
+  'pescador-vueltas': {
+    equipo: [{ especie: 'c018-2', nivel: 44 }, { especie: 'c051-2', nivel: 44 }, { especie: 'c041-2', nivel: 44 }],
+    premio: 2350,
+    tras: 'Has ganado en mi puerto: el barco es tuyo. Dicen que La Palma, desde allí, parece otro mundo.',
+  },
 };

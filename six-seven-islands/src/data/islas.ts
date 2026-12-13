@@ -226,7 +226,7 @@ export const TENERIFE: DatosIsla = {
   },
 };
 
-/** La Gomera (ISLA-5.md). Fases 1 y 2: San Sebastián, Hermigua y Agulo, Garajonay, y Agando y Chipude. */
+/** La Gomera (ISLA-5.md). Fases 1 a 3: San Sebastián, Hermigua y Agulo, Garajonay, Agando y Chipude, y Valle Gran Rey. */
 export const LA_GOMERA: DatosIsla = {
   numero: 5,
   nombre: 'La Gomera',
@@ -243,16 +243,21 @@ export const LA_GOMERA: DatosIsla = {
     { hasta: 'silbo-garajonay', texto: 'Sigue los silbidos por la niebla de Garajonay hasta el Alto' },
     { hasta: 'zona:chipude', texto: 'La niebla se ha abierto: baja por el sur hacia el Roque de Agando' },
     { hasta: 'vencido:escaladora-agando', texto: 'Cruza el malpaís de los Roques hasta el mirador y baja por la vereda a Chipude' },
-    { hasta: 'isla5-completada', texto: 'El gimnasio de Chipude está cerrado: su líder volverá pronto' },
+    // El gimnasio, de momento solo la sala (el autor elige su mecánica): el derrumbe de la carretera sur sigue.
+    { hasta: 'gimnasio5-vencido', texto: 'El gimnasio de Chipude está cerrado: su líder volverá pronto' },
+    { hasta: 'zona:vallegranrey', texto: 'Baja por la carretera del sur, ya despejada, a Valle Gran Rey' },
+    { hasta: 'isla5-completada', texto: 'Cruza el valle hasta el puerto de Vueltas y toma el barco a La Palma' },
   ],
-  curanderos: { 'enfermera-sansebastian': 'refugio-sansebastian', 'enfermera-agulo': 'refugio-agulo', 'vecina-alto': 'refugio-agulo', 'enfermera-chipude': 'refugio-chipude' },
-  tenderos: new Set(['tendero-sansebastian', 'tendero-agulo', 'tendero-chipude']),
+  curanderos: { 'enfermera-sansebastian': 'refugio-sansebastian', 'enfermera-agulo': 'refugio-agulo', 'vecina-alto': 'refugio-agulo', 'enfermera-chipude': 'refugio-chipude', 'enfermera-vallegranrey': 'refugio-vallegranrey' },
+  tenderos: new Set(['tendero-sansebastian', 'tendero-agulo', 'tendero-chipude', 'tendero-vallegranrey']),
   refugio: 'refugio-sansebastian',
   llegada: { zona: 'sansebastian', x: 24, y: 9 },
+  // De vuelta de La Palma, al muelle de Vueltas, en Valle Gran Rey.
+  llegadas: { 6: { zona: 'vallegranrey', x: 5, y: 22 } },
   // Sin fondos propios todavía: los de Tenerife que más se parecen (2026-12-10). Garajonay es
   // laurisilva como Anaga; San Sebastián, pueblo con puerto y acantilados como la costa sur.
   // Agando y Chipude, cumbre con roques, como las de Gran Canaria.
-  fondos: { sansebastian: 'lg-puerto', hermigua: 'lg-valle', garajonay: 'tf-laurisilva', chipude: 'gc-cumbres' },
+  fondos: { sansebastian: 'lg-puerto', hermigua: 'lg-valle', garajonay: 'tf-laurisilva', chipude: 'gc-cumbres', vallegranrey: 'lg-valle' },
 };
 
 /** Las islas por su número, de este a oeste. */

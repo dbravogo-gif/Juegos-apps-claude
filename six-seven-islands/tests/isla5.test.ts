@@ -18,6 +18,9 @@ const llegada = enIsla(LA_GOMERA.llegada.zona, LA_GOMERA.llegada.x, LA_GOMERA.ll
 /** Lo que se alcanza con la escena del silbo hecha (abre la niebla hacia Agando). */
 const SILBO = new Set<Condicion>(['silbo-garajonay' as Condicion]);
 const r = alcanzables(m, [llegada], { condiciones: SILBO });
+/** Y con el gimnasio de Chipude vencido: se abre la carretera de Valle Gran Rey. */
+const GIMNASIO = new Set<Condicion>(['silbo-garajonay', 'gimnasio5-vencido'] as Condicion[]);
+const rv = alcanzables(m, [llegada], { condiciones: GIMNASIO });
 const vecinas = (k: number) => {
   const [x, y] = deClave(k);
   return [clave(x + 1, y), clave(x - 1, y), clave(x, y + 1), clave(x, y - 1)];
@@ -26,7 +29,7 @@ const vecinas = (k: number) => {
 const llegaAlAlto = (prohibidas: Set<number>) =>
   [...alcanzables(m, [llegada], { prohibidas })].some((k) => m.casillas.get(k)?.zona === 'garajonay' && m.casillas.get(k)?.c === ':');
 
-describe('La Gomera (isla 5), fases 1 y 2', () => {
+describe('La Gomera (isla 5), fases 1 a 3', () => {
   it('está registrada con su número; el barco de Los Cristianos zarpa tras ver la puerta del Sello', () => {
     expect(ISLAS[5]).toBe(LA_GOMERA);
     expect(transitable(m, zona('sansebastian').origen.x + LA_GOMERA.llegada.x, zona('sansebastian').origen.y + LA_GOMERA.llegada.y)).toBe(true);
@@ -48,17 +51,20 @@ describe('La Gomera (isla 5), fases 1 y 2', () => {
 
   it('desde el muelle se llega a Hermigua, a Garajonay y a Chipude, a cada puerta, a cada personaje y a cada objeto', () => {
     for (const z of ['hermigua', 'garajonay', 'chipude']) expect([...r].some((k) => m.casillas.get(k)?.zona === z), z).toBe(true);
+    // Sin vencer el gimnasio, el derrumbe cierra Valle Gran Rey; vencido, se llega a todo.
+    expect([...r].some((k) => m.casillas.get(k)?.zona === 'vallegranrey')).toBe(false);
+    expect([...rv].some((k) => m.casillas.get(k)?.zona === 'vallegranrey')).toBe(true);
     // Y a nada más: no hay huecos que den fuera de las zonas.
-    for (const k of r) expect(m.casillas.get(k)?.zona, `${deClave(k)}`).toMatch(/^(sansebastian|hermigua|garajonay|chipude)$/);
+    for (const k of rv) expect(m.casillas.get(k)?.zona, `${deClave(k)}`).toMatch(/^(sansebastian|hermigua|garajonay|chipude|vallegranrey)$/);
     for (const [z, puertas] of Object.entries(PUERTAS_ISLA5)) {
       for (const xy of Object.keys(puertas)) {
         const [x, y] = xy.split(',').map(Number);
-        expect(vecinas(enIsla(z, x!, y!)).some((v) => r.has(v)), `${z} ${xy}`).toBe(true);
+        expect(vecinas(enIsla(z, x!, y!)).some((v) => rv.has(v)), `${z} ${xy}`).toBe(true);
       }
     }
     for (const z of ISLA_5.zonas) {
-      for (const p of z.personajes) expect(vecinas(enIsla(z.id, p.x, p.y)).some((v) => r.has(v)), p.id).toBe(true);
-      for (const o of z.objetos ?? []) expect(r.has(enIsla(z.id, o.x, o.y)), o.id).toBe(true);
+      for (const p of z.personajes) expect(vecinas(enIsla(z.id, p.x, p.y)).some((v) => rv.has(v)), p.id).toBe(true);
+      for (const o of z.objetos ?? []) expect(rv.has(enIsla(z.id, o.x, o.y)), o.id).toBe(true);
     }
   });
 
@@ -84,14 +90,14 @@ describe('La Gomera (isla 5), fases 1 y 2', () => {
 
   it('cada entrenador ve casillas por las que se pasa, dice quién es y tiene equipo que existe', () => {
     for (const p of ISLA_5.zonas.flatMap((z) => z.personajes.filter((x) => x.entrenador).map((x) => ({ ...x, zona: z.id })))) {
-      expect(vision(m, p.zona, p).some((k) => r.has(k)), p.id).toBe(true);
+      expect(vision(m, p.zona, p).some((k) => rv.has(k)), p.id).toBe(true);
       expect(LA_GOMERA.entrenadores[p.id], p.id).toBeDefined();
     }
     for (const [id, def] of Object.entries(LA_GOMERA.entrenadores)) {
       expect(quienEs(id), id).toBeDefined();
       for (const e of def.equipo) {
         expect(DATOS.especies[e.especie], e.especie).toBeDefined();
-        // Por encima de los últimos de Tenerife y hasta el líder (44 a 46; ISLA-5.md).
+        // Por encima de los últimos de Tenerife y hasta el líder (44 a 46; ISLA-5.md); Valle Gran Rey, 43 y 44.
         expect(e.nivel, `${id}: ${e.especie}`).toBeGreaterThanOrEqual(38);
         expect(e.nivel, `${id}: ${e.especie}`).toBeLessThanOrEqual(46);
         const previa = Object.values(DATOS.especies).find((s) => s.evoluciona?.some((ev) => ev.a === e.especie));
@@ -118,6 +124,28 @@ describe('La Gomera (isla 5), fases 1 y 2', () => {
     // El gimnasio, de momento solo la sala, con quien explica que la líder está de viaje.
     const gimnasio = LA_GOMERA.interiores.find((d) => d.id === 'gimnasio-chipude')!;
     expect(gimnasio.personajes.length).toBeGreaterThan(0);
+  });
+
+  it('Valle Gran Rey: el barco a La Palma sale de su puerto, y al puerto solo se entra por el pescador', () => {
+    expect(zona('chipude').cierre?.condicion).toBe('gimnasio5-vencido');
+    const barco = GUION_ISLA5['marinero-vallegranrey']!;
+    expect(barco[0]!.sin).toBe('isla5-completada');
+    expect(barco[0]!.dialogo.efecto).toEqual({ viaje: 6, condicion: 'isla5-completada' });
+    expect(barco.some((e) => e.dialogo.efecto?.servicio === 'barco')).toBe(true);
+    expect(zona('vallegranrey').personajes.some((p) => p.id === 'marinero-vallegranrey')).toBe(true);
+    // De vuelta de La Palma, se llega al muelle (y se pisa).
+    const l = LA_GOMERA.llegadas![6]!;
+    expect(l.zona).toBe('vallegranrey');
+    expect(transitable(m, zona('vallegranrey').origen.x + l.x, zona('vallegranrey').origen.y + l.y)).toBe(true);
+    expect(m.casillas.get(enIsla('vallegranrey', l.x, l.y))?.c).toBe('P');
+    // El puerto queda tras el pescador: su vista parte el valle del muelle.
+    const pescador = zona('vallegranrey').personajes.find((p) => p.id === 'pescador-vueltas')!;
+    const prohibidas = new Set([...vision(m, 'vallegranrey', pescador), enIsla('vallegranrey', pescador.x, pescador.y)]);
+    expect(alcanzables(m, [llegada], { condiciones: GIMNASIO, prohibidas }).has(enIsla('vallegranrey', l.x, l.y))).toBe(false);
+    expect(rv.has(enIsla('vallegranrey', l.x, l.y))).toBe(true);
+    // Valle Gran Rey tiene su refugio, su tienda y su tabla de salvajes.
+    expect(LA_GOMERA.curanderos['enfermera-vallegranrey']).toBe('refugio-vallegranrey');
+    expect(LA_GOMERA.encuentros.vallegranrey).toBeDefined();
   });
 
   it('sus salvajes existen, van del nivel 38 al 45, y cada zona con hierba tiene tabla', () => {

@@ -41,6 +41,6 @@ describe('Modelos sueltos de Meshy (animales y vehículos)', () => {
       }
     }
     expect(malos).toEqual([]);
-    expect(barcos).toBe(9);
+    expect(barcos).toBe(10);
   });
 });

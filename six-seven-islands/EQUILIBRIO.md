@@ -193,4 +193,4 @@ Nivel de la inicial al llegar a cada jefe; entre paréntesis, si toda la experie
 | Fuerteventura | 9190 |
 | Gran Canaria | 19500 |
 | Tenerife | 66480 |
-| La Gomera | 28530 |
+| La Gomera | 37780 |

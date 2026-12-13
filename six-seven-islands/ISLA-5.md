@@ -135,3 +135,17 @@ Propuesta del 2026-12-09; el recorrido, aprobado por el autor el 2026-12-11.
 - **Queda:** el presupuesto de render (hasta 0,9 millones de triángulos en los Roques y en Garajonay,
   por encima de los 750 000), La Fortaleza aún no se lee como mesa, el suelo a cuadros de la sala y la
   sospecha (confianza baja) de que salen salvajes más a menudo que el 10 % configurado.
+
+**Fase 3, hecha (2026-12-13):** Valle Gran Rey, una zona de 40 × 28 al sur de Chipude.
+- La carretera de Chipude baja por un derrumbe (`X`, `cierre: gimnasio5-vencido`): sigue cerrada hasta
+  que el gimnasio tenga campeón (condición nueva; aún no se cumple, el autor elige su mecánica). Para
+  probarlo: Viajar a otra isla → La Gomera, o poner la condición a mano.
+- Desfiladero (el guarda, obligatorio) → La Calera (refugio, tienda, casa, ermita) → palmeral de
+  Borbalán (hierba alta, 43 a 45) → playa al norte (letrero de Los Órganos, sin excursión) y puerto de
+  Vueltas al sur, solo por un paso donde espera un pescador obligatorio. 4 entrenadores (43 y 44), 2 de
+  ellos obligatorios: 8 de 18 en la isla.
+- El marinero del puerto: la primera vez ofrece La Palma y, al subir, se cumple `isla5-completada`; luego,
+  el barco a cualquier isla abierta. De vuelta de La Palma se llega a este muelle.
+- Los Órganos: solo un letrero en la playa (decisión de Claude: la excursión en barca no aporta jugabilidad
+  y costaba otra zona).
+

@@ -275,6 +275,8 @@ export const AMBIENTE: Record<string, { mar?: number; viento?: number; volcan?: 
   garajonay: { pajaros: 0.8, viento: 0.5 },
   // Agando y Chipude: cumbre de roques y bancales, más viento y pocos pájaros.
   chipude: { viento: 0.7, pajaros: 0.35 },
+  // Valle Gran Rey: el mar al fondo del barranco, y pájaros en el palmeral.
+  vallegranrey: { mar: 0.6, pajaros: 0.55, viento: 0.25 },
 };
 const CAPAS = ['mar', 'viento', 'volcan', 'pajaros'] as const;
 type Capa = (typeof CAPAS)[number];

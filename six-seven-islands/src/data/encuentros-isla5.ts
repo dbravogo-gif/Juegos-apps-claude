@@ -33,6 +33,14 @@ export const ENCUENTROS_ISLA5: TablaEncuentros = {
     { especie: 'c003-3', nivel: [42, 44], peso: 20 },
     { especie: 'c017-3', nivel: [41, 43], peso: 15 },
   ],
+  // El palmeral de Borbalán, en Valle Gran Rey: lo del valle cálido, un poco por encima de Chipude.
+  vallegranrey: [
+    { especie: 'c050-2', nivel: [43, 45], peso: 25 },
+    { especie: 'c001-3', nivel: [43, 45], peso: 20 },
+    { especie: 'c003-3', nivel: [43, 45], peso: 20 },
+    { especie: 'c005-3', nivel: [43, 45], peso: 15 },
+    { especie: 'c044-2', nivel: [43, 45], peso: 20 },
+  ],
 };
 
 // Pesca: Levarok 30, Salmastar 30, Seabrune 20, Bolterion 15 y Koralsalm 5, la rara.

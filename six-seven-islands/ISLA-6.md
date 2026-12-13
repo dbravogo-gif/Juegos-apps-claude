@@ -1,0 +1,76 @@
+# Isla 6: La Palma (plan y estado)
+
+2026-12-13. Pedida por el autor («La Palma estaría bien que la hicieras para que luego solo quedara
+definir cómo haremos El Hierro y el Teide»). Parte de lo ya decidido: `PLAN-CRIATURAS.md` (zonas, niveles
+y especies), `HISTORIA.md` (sección 6) y `DISENO.md` (gimnasio de Planta; tamaño como Lanzarote y
+Fuerteventura). Lo antiguo de `LA-PALMA.md` es la isla 1 que fue y solo vale de inspiración.
+
+⚠️ Excepción R1 (anunciada): es una tarea grande y el autor pidió construirla sin plan previo, así que
+este documento es el plan y se construye por fases. Lo que es suyo según su regla del 2026-11-22
+(la **mecánica del gimnasio**) no se construye hasta que elija: la sala queda vacía, como la de Chipude.
+
+## El recorrido (propuesta de Claude; geografía de memoria, confianza media, simplificada)
+
+El barco de Valle Gran Rey (La Gomera) llega a **Santa Cruz de La Palma**, al este. De ahí, hacia el oeste
+por el norte, y vuelta por el sur hasta la Caldera.
+
+| # | Zona | Niveles | Qué es |
+| --- | --- | --- | --- |
+| 1 | Santa Cruz de La Palma | sin hierba | El puerto, la calle Real con balcones de madera, refugio, tienda y casas. Sin salvajes |
+| 2 | Los Tilos | 40-43 | Laurisilva con niebla ligera, el barranco y la cascada de Los Tilos. Hierba obligatoria |
+| 3 | Garafía | 43-46 | El norte de pinares y laderas, con su pueblo (refugio y tienda), el mirador y las palmeras de Tijarafe |
+| 4 | Los Llanos y Tazacorte | 42-45 | El valle del oeste: plataneras, tuneras y el puerto de Tazacorte. Cruce de caminos |
+| 5 | Fuencaliente | 45-48 | El sur volcánico, **opcional**: conos, viñas bajas en picón, las salinas y el faro |
+| 6 | La Caldera de Taburiente | 42-45 | La caldera, el río y el **gimnasio de Planta** (líder 50-51) |
+| 7 | Roque de los Muchachos | 44-47 | La cumbre, cerrada hasta vencer al líder: el observatorio y la escena del señor |
+
+Fuencaliente es la zona opcional más dura (la de más nivel antes del gimnasio): su ruta no es obligatoria.
+
+## La historia (`HISTORIA.md`)
+
+Ganas la penúltima medalla. En el Roque de los Muchachos, entre las nubes, **el señor** (el antiguo elegido
+de tu pueblo) se presenta: te cuenta la leyenda del Sello («No sé si será verdad…»), confirma que eres el
+elegido, te enseña El Hierro desde la cumbre y te lleva en su barca. El Hierro aún no existe en el juego:
+la escena queda hecha y el viaje espera a que exista la isla 7.
+
+## El gimnasio (lo elige el autor)
+
+Tipo **Planta**, en la Caldera; líder a nivel 50-51; efecto de campo y mecánica por decidir. Tiene que
+ser distinto de los de Roca, Aire, Eléctrico, Lucha y Agua. Opciones propuestas:
+
+- **A · Los brotes (recomendada):** la sala tiene un cauce y cortes de suelo. Plantas semillas en los
+  trozos de tierra negra y a los tres pasos crecen en puente o en muro; decides dónde, y alguno se cierra
+  detrás de ti. Cada aprendiz está al final de un tramo distinto.
+- **B · El reloj de sol:** el suelo florece o se marchita con la luz. Una tecla adelanta el sol; algunos
+  caminos solo se abren de día y otros de noche, y los aprendices vigilan uno de cada.
+- **C · El invernadero:** cada sala tiene plantas que giran hacia una luz que mueves con las flechas;
+  las que quedan a la sombra te cierran el paso y las iluminadas se abren.
+
+## Niveles
+
+| | Tenerife | La Gomera | La Palma |
+| --- | --- | --- | --- |
+| Salvajes | 26 a 40 | 38 a 45 | 40 a 48 |
+| Entrenadores | 28 a 40 | 40 a 46 | 43 a 49 |
+| Líder | 36 a 38 | 44 a 46 | 50 a 51 |
+
+Hasta que lleguen las criaturas de la isla (`PLAN-CRIATURAS.md`), salen las que ya tienen modelo.
+
+## Qué es de la fase 3 de La Gomera
+
+El barco a La Palma sale de **Valle Gran Rey** (`ISLA-5.md`): se hace antes, porque es el puente. Su acceso
+sigue cerrado hasta el gimnasio de Chipude (lo dijo el autor: el camino «se ha derrumbado»).
+
+## Fases
+
+| Fase | Qué | Coste |
+| --- | --- | --- |
+| 0 | Valle Gran Rey (Gomera, fase 3) y el barco a La Palma | medio |
+| 1 | Santa Cruz de La Palma, Los Tilos y Garafía | alto |
+| 2 | Los Llanos y Tazacorte, Fuencaliente y la Caldera (gimnasio, solo la sala) | alto |
+| 3 | El Roque de los Muchachos y la escena del señor | medio |
+| 4 | Pulido y revisión del probador; el gimnasio, cuando el autor elija | medio |
+
+## Estado
+
+Fase 0 (Valle Gran Rey y el barco), hecha (2026-12-13). Fases 1 a 3: pendientes.
