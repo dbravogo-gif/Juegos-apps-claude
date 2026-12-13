@@ -2360,7 +2360,7 @@ export class Combate implements Subsistema {
         destello.visible = true;
         destello.position.set(0, nueva.alto * k * 0.5, 0);
         this.texto.textContent = `¡${nombre} es ahora ${especieNueva.nombre}!`;
-        this.ctx.eventos.emit('sonido:tocar', { nombre: 'captura' });
+        this.ctx.eventos.emit('sonido:tocar', { nombre: 'evolucion' });
       },
       animar: (t) => {
         caer(this.reloj);

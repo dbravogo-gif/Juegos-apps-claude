@@ -10,6 +10,7 @@
 import type { Ctx, Subsistema } from '../../motor/motor';
 import type { Partida } from '../partida/partida';
 import { agrupar, elegirPista, gimnasioDe, listaPara, porGimnasio, semillaDe } from './musica-grabada';
+import { candidatos, urlsElegidas } from './efectos-grabados';
 import type { Criatura } from '../../core/modelo';
 import { rangoDe, type Rango } from '../../core/rango';
 import { DATOS_COMBATE_PRUEBA } from '../../data/combate-prueba';
@@ -77,6 +78,10 @@ export const EFECTOS = {
   cuboAbsorbe: { onda: 'sine', desde: 1200, hasta: 350, duracion: 0.3, volumen: 0.14, retraso: 0.55, con: 'chasquido' },
   sacudida: { onda: 'square', desde: 300, hasta: 260, duracion: 0.05, volumen: 0.16 },
   captura: { onda: 'square', desde: 523, hasta: 523, duracion: 0.11, volumen: 0.16, notas: [0, 4, 7, 12, 7, 12] },
+  // La evolución y el inicio de un combate de entrenador (2026-12-13): suenan grabados (ELEGIDOS en
+  // efectos-grabados.ts); estos de código, de respaldo mientras se leen los archivos.
+  evolucion: { onda: 'square', desde: 523, hasta: 523, duracion: 0.11, volumen: 0.16, notas: [0, 4, 7, 12, 7, 12] },
+  inicioCombate: { onda: 'sawtooth', desde: 220, hasta: 660, duracion: 0.5, volumen: 0.12 },
   escapa: { onda: 'triangle', desde: 440, hasta: 440, duracion: 0.12, volumen: 0.16, notas: [0, -5] },
   nivel: { onda: 'square', desde: 523, hasta: 523, duracion: 0.09, volumen: 0.15, notas: [0, 4, 7, 12, 16] },
   curar: { onda: 'sine', desde: 523, hasta: 523, duracion: 0.12, volumen: 0.2, notas: [0, 4, 7, 12] },
@@ -326,6 +331,9 @@ export class Sonido implements Subsistema {
   private fallidas = new Set<string>();
   private leidas = new Map<string, Promise<AudioBuffer | null>>();
   private muestras = new Map<string, Promise<AudioBuffer | null>>();
+  /** Los efectos grabados que usa el juego, por nombre de efecto, y los ya descodificados por url. */
+  private elegidos = urlsElegidas(candidatos(import.meta.glob<string>('../../assets/efectos/*/*.{mp3,ogg,wav}', { eager: true, query: '?url', import: 'default' })));
+  private buffers = new Map<string, AudioBuffer>();
 
   init(ctx: Ctx): void {
     this.partida = ctx.get<Partida>('partida');
@@ -342,6 +350,7 @@ export class Sonido implements Subsistema {
         if (r.soloEvolucion) return;
         this.combates++;
         this.pistaCombate = undefined;
+        if (r.entrenador) this.tocar('inicioCombate');
       }),
       // La evolución también empieza así: con el barrido de siempre.
       ev.on('encuentro:inicio', ({ salvajes, tipoEvolucion }) => {
@@ -358,6 +367,8 @@ export class Sonido implements Subsistema {
     if (this.audio) return;
     const audio = new AudioContext();
     this.audio = audio;
+    // Los efectos grabados del juego, leídos ya para que el primer golpe no suene de código.
+    for (const { url } of this.elegidos.values()) void this.leerMuestra(url);
     this.general = audio.createGain();
     this.general.gain.value = this.activo ? 0.6 : 0;
     this.general.connect(audio.destination);
@@ -404,6 +415,13 @@ export class Sonido implements Subsistema {
     const a = this.audio;
     const d: DefEfecto | undefined = EFECTOS[nombre];
     if (!a || !d || !this.activo) return;
+    // Si tiene uno grabado ya leído, suena ese en vez del de código.
+    const g = this.elegidos.get(nombre);
+    const grabado = g && this.buffers.get(g.url);
+    if (g && grabado) {
+      this.reproducir(grabado, g.ganancia, espera);
+      return;
+    }
     const retraso = espera + (d.retraso ?? 0);
     for (const otro of typeof d.con === 'string' ? [d.con] : (d.con ?? [])) if (otro in EFECTOS) this.tocar(otro as NombreEfecto, retraso);
     const t0 = a.currentTime + retraso;
@@ -549,21 +567,34 @@ export class Sonido implements Subsistema {
     this.sonados.push(url);
     const a = this.audio;
     if (!a || !this.activo) return;
+    void this.leerMuestra(url).then((buffer) => {
+      if (buffer) this.reproducir(buffer, 1, 0);
+    });
+  }
+
+  /** Lee y descodifica un efecto grabado, una sola vez. */
+  private leerMuestra(url: string): Promise<AudioBuffer | null> {
     let p = this.muestras.get(url);
     if (!p) {
+      const a = this.audio!;
       p = fetch(url)
         .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(`${r.status}`))))
         .then((datos) => a.decodeAudioData(datos))
+        .then((b) => (this.buffers.set(url, b), b))
         .catch(() => null);
       this.muestras.set(url, p);
     }
-    void p.then((buffer) => {
-      if (!buffer) return;
-      const fuente = a.createBufferSource();
-      fuente.buffer = buffer;
-      fuente.connect(this.general);
-      fuente.start();
-    });
+    return p;
+  }
+
+  private reproducir(buffer: AudioBuffer, ganancia: number, espera: number): void {
+    const a = this.audio!;
+    const fuente = a.createBufferSource();
+    fuente.buffer = buffer;
+    const g = a.createGain();
+    g.gain.value = ganancia;
+    fuente.connect(g).connect(this.general);
+    fuente.start(a.currentTime + espera);
   }
 
   /** Lee y descodifica una pista; guarda las tres últimas (cada una ocupa decenas de MB). */

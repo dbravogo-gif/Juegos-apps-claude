@@ -178,6 +178,8 @@ const NOMBRE_EFECTO: Record<NombreEfecto, string | null> = {
   lanzar: 'Lanzar el cubo',
   sacudida: 'El cubo se sacude',
   captura: 'Captura',
+  evolucion: 'Evoluciona (grabado)',
+  inicioCombate: 'Empieza un combate de entrenador (grabado)',
   escapa: 'Se escapa',
   nivel: 'Sube de nivel',
   curar: 'Curar',

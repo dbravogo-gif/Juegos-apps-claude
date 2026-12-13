@@ -30,17 +30,20 @@ Cada cosa, a su enlace de subida, con el nombre que se indica.
 
 ## 3. Sonido
 
-- **Elige los golpes, el inicio de combate y la evolución** (de los packs de Kenney que subiste):
-  Z → Opciones → Probar sonidos, al final de la lista. Hay 3 o 4 de cada uno: golpe normal, eficaz y
-  poco eficaz (A a C), empieza un combate y evoluciona (A a D). Dime la letra de cada uno, por
-  ejemplo «normal B, eficaz A, poco eficaz C, combate D, evolución A», y los pongo en el juego. Los
-  elegí sin oírlos (Claude no oye). Si alguno te sirve para los **sonidos de rango** (salvaje que
-  aparece, criatura que sale), dímelo.
+- **Los efectos grabados ya suenan** (2026-12-13; me dijiste «a tu criterio»). Claude no oye, así que los
+  elegí por medidas: sin graves (los altavoces de un portátil no los dan) y cortos. **Golpe normal A,
+  eficaz A, poco eficaz B** (con menos volumen cuanto menos pega), **inicio de combate B** (solo contra
+  entrenadores y líderes: las salvajes siguen con su sonido por rango) y **evolución C** (al aparecer la
+  nueva forma). Si algo no te gusta, dime la letra de Z → Opciones → Probar sonidos (A a D) y lo cambio:
+  es una línea (`ELEGIDOS` en `efectos-grabados.ts`). Si alguno te sirve para los **sonidos de rango**
+  (salvaje que aparece, criatura que sale), dímelo.
 - **La música de los gimnasios ya suena** en los cinco: Roca, Aire (tu «viento»), Eléctrico, Lucha y
   Agua, dentro del gimnasio y en sus combates.
 - **Para los créditos:** el enlace de Pixabay de la del Eléctrico, y si las otras cuatro son las que
   te propuse (Afro percussion loop 2, Missing in wind, Intense Taiko War Drums y Deep Water
   Adventure); si alguna no, su enlace.
+- **Música de combates normales, importantes y ciudades:** sigue sin subir (carpetas en
+  `src/assets/musica/`; hasta entonces suena la de código).
 
 ## 4. Modelos de Meshy que faltan (prompts para Gemini)
 
@@ -105,6 +108,11 @@ En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a ot
    puede luchar. Las capturas con el equipo lleno van al primer hueco libre. Las partidas de antes no se
    tocan (sus criaturas ocupan los primeros huecos). ¿Se maneja bien solo con flechas, A y X? ¿Se ve
    bien cada color? ¿Falta algo (ordenar, buscar por especie)?
+0. **La criatura que te sigue, a saltitos** (2026-12-13): ya no rueda detrás de ti. Se queda quieta mientras
+   te alejas y se va haciendo más pequeña, como cogiendo carrerilla; se agacha del todo, salta (más alta y
+   estirada en el aire) y cae junto a ti, y vuelta a empezar. Si paras, da un último salto si se quedó
+   lejos. Corre con el inicial por una calle larga: ¿se ve bien o salta demasiado/poco? Tamaño, altura y
+   cuánto se queda atrás son constantes en `sistemas/companera/saltos.ts`.
 0. **Óscar, el quinto protagonista** (2026-12-13): ya sale en «¿Quién eres?» tras Aarón, con su carta y las tres
    animaciones (correr, andar y acariciar; su GLB las traía todas juntas). Las cartas se encogen para que
    quepan en una fila aunque sean cinco o seis (al subir a Germán). Elígelo y juega un rato: ¿corre bien, el

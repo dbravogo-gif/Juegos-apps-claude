@@ -3,7 +3,8 @@ import { ISLA_1 } from '../src/data/isla1';
 import { ISLA_2 } from '../src/data/isla2';
 import { ISLA_3 } from '../src/data/isla3';
 import { ZONAS_CON_MUSICA, agrupar, elegirPista, esCombateImportante, gimnasioDe, listaPara, porGimnasio, semillaDe } from '../src/sistemas/sonido/musica-grabada';
-import { EFECTOS_CANDIDATOS, candidatos } from '../src/sistemas/sonido/efectos-grabados';
+import { EFECTOS, type NombreEfecto } from '../src/sistemas/sonido/sonido';
+import { EFECTOS_CANDIDATOS, ELEGIDOS, candidatos, urlsElegidas } from '../src/sistemas/sonido/efectos-grabados';
 
 describe('música grabada', () => {
   it('los líderes, la liga y los jefes tienen la música de los combates importantes', () => {
@@ -83,5 +84,14 @@ describe('efectos grabados candidatos', () => {
   it('cada efecto pedido tiene al menos tres candidatos', () => {
     const lista = candidatos(import.meta.glob<string>('../src/assets/efectos/*/*.mp3', { eager: true, query: '?url', import: 'default' }));
     for (const efecto of Object.keys(EFECTOS_CANDIDATOS)) expect(lista.filter((c) => c.efecto === efecto).length).toBeGreaterThanOrEqual(3);
+  });
+
+  it('cada efecto elegido existe como efecto de código (el respaldo) y como archivo grabado', () => {
+    const lista = candidatos(import.meta.glob<string>('../src/assets/efectos/*/*.mp3', { eager: true, query: '?url', import: 'default' }));
+    const urls = urlsElegidas(lista);
+    for (const nombre of Object.keys(ELEGIDOS)) {
+      expect(nombre in EFECTOS, nombre).toBe(true);
+      expect(urls.has(nombre as NombreEfecto), nombre).toBe(true);
+    }
   });
 });
