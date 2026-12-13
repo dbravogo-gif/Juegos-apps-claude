@@ -1,6 +1,7 @@
 // La Palma (2026-12-13; ISLA-6.md). Fase 1: Santa Cruz de La Palma (la llegada en barco desde Valle Gran Rey),
-// Los Tilos y Garafía. Desde el muelle se llega a todo; las zonas se tocan; los entrenadores ven por donde se
-// pasa; en Los Tilos, la hierba no se esquiva y los dos guardas tampoco.
+// Los Tilos y Garafía. Fase 2: Los Llanos y Tazacorte, la Caldera de Taburiente (con la sala del gimnasio) y
+// Fuencaliente. Desde el muelle se llega a todo; las zonas se tocan; los entrenadores ven por donde se pasa; en
+// Los Tilos, la hierba no se esquiva y los dos guardas tampoco; y cada paso estrecho tiene su entrenador.
 import { describe, expect, it } from 'vitest';
 import { alcanzables, clave, construirInterior, construirMundo, deClave, DE_ENCUENTROS, transitable, vision } from '../src/core/mundo';
 import { ISLAS, LA_GOMERA, LA_PALMA } from '../src/data/islas';
@@ -13,6 +14,7 @@ import { quienEs } from '../src/data/entrenadores-isla1';
 const m = construirMundo(ISLA_6);
 const zona = (id: string) => m.zonas.get(id)!;
 const enIsla = (z: string, x: number, y: number) => clave(zona(z).origen.x + x, zona(z).origen.y + y);
+const ZONAS = ['santacruzpalma', 'tilos', 'garafia', 'llanos', 'caldera', 'fuencaliente'];
 const llegada = enIsla(LA_PALMA.llegada.zona, LA_PALMA.llegada.x, LA_PALMA.llegada.y);
 const r = alcanzables(m, [llegada]);
 const vecinas = (k: number) => {
@@ -22,7 +24,7 @@ const vecinas = (k: number) => {
 /** ¿Se llega a la salida de Los Tilos hacia Garafía (su casilla de la izquierda) sin pisar estas casillas? */
 const llegaAGarafia = (prohibidas: Set<number>) => alcanzables(m, [llegada], { prohibidas }).has(enIsla('garafia', 20, 12));
 
-describe('La Palma (isla 6), fase 1', () => {
+describe('La Palma (isla 6), fases 1 y 2', () => {
   it('está registrada con su número; el barco de Valle Gran Rey zarpa tras vencer al gimnasio de Chipude y deja en su muelle', () => {
     expect(ISLAS[6]).toBe(LA_PALMA);
     const barco = GUION_ISLA5['marinero-vallegranrey']!;
@@ -37,10 +39,10 @@ describe('La Palma (isla 6), fase 1', () => {
     expect(LA_GOMERA.llegadas![6]!.zona).toBe('vallegranrey');
   });
 
-  it('desde el muelle se llega a Los Tilos y a Garafía, a cada puerta, a cada personaje y a cada objeto', () => {
-    for (const z of ['santacruzpalma', 'tilos', 'garafia']) expect([...r].some((k) => m.casillas.get(k)?.zona === z), z).toBe(true);
+  it('desde el muelle se llega a todas las zonas, a cada puerta, a cada personaje y a cada objeto', () => {
+    for (const z of ZONAS) expect([...r].some((k) => m.casillas.get(k)?.zona === z), z).toBe(true);
     // Y a nada más: no hay huecos que den fuera de las zonas.
-    for (const k of r) expect(m.casillas.get(k)?.zona, `${deClave(k)}`).toMatch(/^(santacruzpalma|tilos|garafia)$/);
+    for (const k of r) expect(m.casillas.get(k)?.zona, `${deClave(k)}`).toMatch(/^(santacruzpalma|tilos|garafia|llanos|caldera|fuencaliente)$/);
     for (const [z, puertas] of Object.entries(PUERTAS_ISLA6)) {
       for (const xy of Object.keys(puertas)) {
         const [x, y] = xy.split(',').map(Number);
@@ -122,8 +124,33 @@ describe('La Palma (isla 6), fase 1', () => {
     expect(LA_PALMA.interiores.some((d) => d.id === LA_PALMA.refugio)).toBe(true);
   });
 
-  it('sus objetivos se cumplen en orden y el último espera a la fase 2', () => {
+  it('de Garafía se baja a Los Llanos, y de allí a la Caldera y a Fuencaliente, cada paso con su entrenador', () => {
+    // [zona y entrenador obligatorio, a dónde no se llega sin pasar por él]
+    const pasos: [string, string, string, number, number][] = [
+      ['garafia', 'guarda-pinar', 'llanos', 20, 14],
+      ['llanos', 'platanero-llanos', 'caldera', 12, 14],
+      ['llanos', 'senderista-cumbre', 'fuencaliente', 15, 8],
+      ['caldera', 'guarda-caldera', 'caldera', 12, 14],
+      ['caldera', 'senderista-caldera', 'caldera', 29, 14],
+      ['fuencaliente', 'bodeguero-fuencaliente', 'fuencaliente', 15, 8],
+      ['fuencaliente', 'geologo-fuencaliente', 'fuencaliente', 3, 16],
+    ];
+    for (const [z, id, destino, x, y] of pasos) {
+      const p = zona(z).personajes.find((q) => q.id === id)!;
+      expect(p.entrenador?.obligatorio, id).toBe(true);
+      expect(r.has(enIsla(destino, x, y)), `${destino} ${x},${y}`).toBe(true);
+      const vistas = new Set([...vision(m, z, p), enIsla(z, p.x, p.y)]);
+      expect(alcanzables(m, [llegada], { prohibidas: vistas }).has(enIsla(destino, x, y)), id).toBe(false);
+    }
+    // Tazacorte tiene barco de vuelta, como Santa Cruz.
+    expect(GUION_ISLA6['marinero-llanos']!.some((e) => e.dialogo.efecto?.servicio === 'barco')).toBe(true);
+    // El gimnasio de la Caldera, de momento, es una sala vacía con su cuidadora.
+    const gimnasio = LA_PALMA.interiores.find((d) => d.id === 'gimnasio-caldera')!;
+    expect(gimnasio.personajes.map((p) => p.id)).toEqual(['cuidadora-gimnasio-caldera']);
+  });
+
+  it('sus objetivos se cumplen en orden y el último espera al gimnasio de la Caldera', () => {
     const o = LA_PALMA.objetivos;
-    expect(o.map((x) => x.hasta)).toEqual(['zona:tilos', 'zona:garafia', 'zona:llanos']);
+    expect(o.map((x) => x.hasta)).toEqual(['zona:tilos', 'zona:garafia', 'zona:llanos', 'zona:caldera', 'gimnasio6-vencido']);
   });
 });

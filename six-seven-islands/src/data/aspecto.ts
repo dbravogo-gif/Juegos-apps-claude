@@ -13,7 +13,7 @@ export const ASPECTO_ZONAS: Readonly<Record<string, Readonly<Record<string, Aspe
   'gran-canaria': { palmas: 'ciudad', tamadaba: 'pinar' },
   tenerife: { santacruz: 'ciudad', laguna: 'ciudad', puerto: 'ciudad', cristianos: 'ciudad', anaga: 'laurisilva' },
   gomera: { sansebastian: 'ciudad', garajonay: 'laurisilva' },
-  lapalma: { santacruzpalma: 'ciudad', tilos: 'laurisilva', garafia: 'pinar' },
+  lapalma: { santacruzpalma: 'ciudad', tilos: 'laurisilva', garafia: 'pinar', llanos: 'ciudad', caldera: 'pinar' },
 };
 
 export function aspectoDe(isla: string, zona: string): Aspecto | undefined {

@@ -122,7 +122,7 @@ En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a ot
 - **Bichos en los bosques**, a su nivel: Tamadaba (Chitick y Winstal), Anaga (Chitick), Garajonay
   (Ninfast y Cicadread), Los Tilos (Cicadread y Winstal) y el pinar de Garafía (Cicadread y Escolper).
 
-**Nuevo (2026-12-13): Valle Gran Rey y La Palma, fase 1.** Modo desarrollador → Viajar a otra isla → La
+**Nuevo (2026-12-13): Valle Gran Rey y La Palma, fases 1 y 2.** Modo desarrollador → Viajar a otra isla → La
 Palma. Valle Gran Rey (La Gomera) está al sur de Chipude, cerrado por un derrumbe hasta vencer al gimnasio;
 mientras tanto se llega en barco desde La Palma (marinero de Santa Cruz → La Gomera deja en su muelle).
 
@@ -136,11 +136,18 @@ mientras tanto se llega en barco desde La Palma (marinero de Santa Cruz → La G
    guarda del barranco no se esquivan. Refugio (centro de visitantes), mirador y cascada al fondo de
    ramales con objetos. Niveles 42 a 44. ¿Se hace largo o corto?
 0. **Garafía:** garganta con un pastor (obligatorio), pueblo con refugio, tienda y tres casas, pinar con
-   hierba alta al oeste y dehesas al sur. Niveles 44 a 46. Al sur seguirá el camino a Los Llanos: de momento,
-   el objetivo dice que aún no está abierto.
-0. **Qué falta de La Palma** (`ISLA-6.md`): Los Llanos y Tazacorte, Fuencaliente, la Caldera (el gimnasio,
-   solo la sala hasta que elijas) y el Roque de los Muchachos con la escena del señor. Las criaturas son
-   provisionales (las que ya tienen modelo).
+   hierba alta al oeste y dehesas al sur. Niveles 44 a 46. Al sur, un paso entre peñas con un guarda baja a
+   Los Llanos.
+0. **Los Llanos y Tazacorte (nuevo, fase 2):** ciudad gris con plataneras, tuneras, playa y puerto con barco de
+   vuelta. Al este, la calle mayor (con un platanero que no se esquiva) lleva a la Caldera; al sur, un camino
+   con una senderista baja a Fuencaliente. Niveles 43 a 45. ¿Se distingue de Santa Cruz?
+0. **La Caldera de Taburiente (nuevo):** garganta con un guarda, refugio y tienda, pinar a los dos lados de un
+   río que solo se vadea por un sitio (lo guarda una senderista) y el gimnasio, solo la sala con su cuidadora.
+   Niveles 44 a 46.
+0. **Fuencaliente (nuevo):** pueblo con refugio, paso con un geólogo, salinas blancas, viñas en hoyos de picón,
+   malpaís, conos y faro. Niveles 46 a 48. ¿Se lee como tierra de volcanes recientes?
+0. **Qué falta de La Palma** (`ISLA-6.md`): el Roque de los Muchachos con la escena del señor (fase 3) y el
+   gimnasio de la Caldera, cuando elijas su mecánica. Las criaturas son provisionales (las que ya tienen modelo).
 
 **Nuevo (2026-12-11, última hora):**
 

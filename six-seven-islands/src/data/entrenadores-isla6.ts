@@ -1,5 +1,6 @@
 // Los entrenadores de la isla 6, La Palma (PROVISIONAL): del 43 al 49 (ISLA-6.md), un poco por encima de los
-// de Valle Gran Rey (43 y 44). Fase 1: 43 y 44 en Santa Cruz, 44 y 45 en Los Tilos y 45 a 47 en Garafía. Con las
+// de Valle Gran Rey (43 y 44). Fase 1: 43 y 44 en Santa Cruz, 44 y 45 en Los Tilos y 45 a 47 en Garafía. Fase 2:
+// 45 a 47 en Los Llanos, 47 y 48 en la Caldera y 47 a 49 en Fuencaliente. Con las
 // criaturas que ya hay hasta que lleguen las de la isla.
 
 import type { DefEntrenador } from './entrenadores-isla1';
@@ -57,5 +58,93 @@ export const ENTRENADORES_ISLA6: Readonly<Record<string, DefEntrenador>> = {
     equipo: [{ especie: 'c003-3', nivel: 45 }, { especie: 'c044-2', nivel: 46 }, { especie: 'c009-3', nivel: 45 }],
     premio: 2600,
     tras: 'Mis cabras ya sabían que perdería. No me dijeron nada, pero lo sabían.',
+  },
+  'guarda-pinar': {
+    equipo: [{ especie: 'c010-3', nivel: 46 }, { especie: 'c004-3', nivel: 46 }],
+    premio: 2600,
+    tras: 'Baja con cuidado: el pinar acaba en Los Llanos, y allí hace calor de verdad.',
+  },
+  // Los Llanos y Tazacorte.
+  'platanero-llanos': {
+    equipo: [{ especie: 'c044-2', nivel: 46 }, { especie: 'c054-2', nivel: 46 }, { especie: 'c038-2', nivel: 47 }],
+    premio: 2650,
+    tras: 'La Caldera está al este, por la calle mayor. Llévate agua: el sendero es largo.',
+  },
+  'senderista-cumbre': {
+    equipo: [{ especie: 'c009-3', nivel: 46 }, { especie: 'c068-2', nivel: 47 }],
+    premio: 2650,
+    tras: 'Al sur se baja a Fuencaliente, la de los volcanes. Ahí el suelo aún está caliente.',
+  },
+  'platanero-plantacion': {
+    equipo: [{ especie: 'c054-2', nivel: 45 }, { especie: 'c017-3', nivel: 45 }],
+    premio: 2600,
+    tras: 'Las plataneras dan sombra, pero no protegen de entrenadores como tú.',
+  },
+  'agricultor-tuneras': {
+    equipo: [{ especie: 'c034-2', nivel: 45 }, { especie: 'c044-2', nivel: 46 }],
+    premio: 2600,
+    tras: 'Las tuneras pinchan, pero tus criaturas pinchan más.',
+  },
+  'pescador-tazacorte': {
+    equipo: [{ especie: 'c051-2', nivel: 45 }, { especie: 'c042-2', nivel: 46 }],
+    premio: 2600,
+    tras: 'Hoy no pesco nada. Ni peces ni victorias.',
+  },
+  'surfista-tazacorte': {
+    equipo: [{ especie: 'c035-2', nivel: 45 }, { especie: 'c052-2', nivel: 46 }],
+    premio: 2600,
+    tras: 'En Tazacorte se ponen las mejores olas del oeste. Y los mejores atardeceres.',
+  },
+  // La Caldera de Taburiente.
+  'guarda-caldera': {
+    equipo: [{ especie: 'c033-2', nivel: 47 }, { especie: 'c010-3', nivel: 47 }],
+    premio: 2700,
+    tras: 'Bienvenido a la Caldera. Respeta el río y los pinos, y no te pasará nada.',
+  },
+  'senderista-caldera': {
+    equipo: [{ especie: 'c039-2', nivel: 47 }, { especie: 'c004-3', nivel: 48 }],
+    premio: 2700,
+    tras: 'El vado está justo detrás. Pisa las piedras, que el agua baja fría.',
+  },
+  'botanica-caldera': {
+    equipo: [{ especie: 'c050-2', nivel: 48 }, { especie: 'c007-3', nivel: 48 }],
+    premio: 2750,
+    tras: 'Aquí crecen plantas que no hay en ningún otro sitio del mundo. Y criaturas también.',
+  },
+  'escaladora-caldera': {
+    equipo: [{ especie: 'c012-3', nivel: 48 }, { especie: 'c025-3', nivel: 48 }],
+    premio: 2750,
+    tras: 'Desde arriba se ve toda la Caldera, como un plato gigante. Te lo recomiendo.',
+  },
+  'montanero-caldera': {
+    equipo: [{ especie: 'c005-3', nivel: 47 }, { especie: 'c019-2', nivel: 48 }, { especie: 'c003-3', nivel: 47 }],
+    premio: 2750,
+    tras: 'El gimnasio está cerrado, pero el líder vuelve pronto. Eso dicen siempre.',
+  },
+  // Fuencaliente.
+  'bodeguero-fuencaliente': {
+    equipo: [{ especie: 'c013-3', nivel: 47 }, { especie: 'c083', nivel: 47 }],
+    premio: 2700,
+    tras: 'El vino de aquí crece en ceniza volcánica. Por eso sabe así de fuerte.',
+  },
+  'geologo-fuencaliente': {
+    equipo: [{ especie: 'c071', nivel: 48 }, { especie: 'c048-1', nivel: 48 }],
+    premio: 2750,
+    tras: 'El Teneguía entró en erupción en 1971. La tierra aquí todavía es joven.',
+  },
+  'vendimiadora-fuencaliente': {
+    equipo: [{ especie: 'c039-2', nivel: 48 }, { especie: 'c048-1', nivel: 48 }],
+    premio: 2750,
+    tras: 'Ni la vendimia me cansa tanto como este combate.',
+  },
+  'salinero-fuencaliente': {
+    equipo: [{ especie: 'c090', nivel: 48 }, { especie: 'c018-3', nivel: 48 }],
+    premio: 2750,
+    tras: 'Sal, sol y agua de mar. No hace falta nada más. Bueno, ganar también estaría bien.',
+  },
+  'farero-fuencaliente': {
+    equipo: [{ especie: 'c067-2', nivel: 49 }, { especie: 'c003-3', nivel: 49 }, { especie: 'c020-2', nivel: 48 }],
+    premio: 2900,
+    tras: 'Mi faro guía a los barcos. Tú no necesitas faro: sabes muy bien adónde vas.',
   },
 };

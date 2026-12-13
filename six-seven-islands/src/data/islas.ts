@@ -282,15 +282,24 @@ export const LA_PALMA: DatosIsla = {
   objetivos: [
     { hasta: 'zona:tilos', texto: 'Sube por la cuesta del oeste, pasando al estibador, hasta Los Tilos' },
     { hasta: 'zona:garafia', texto: 'Cruza la laurisilva de Los Tilos hasta salir al norte, a Garafía' },
-    // Los Llanos y lo que sigue llegan en la fase 2 (ISLA-6.md): de momento, esta es la última.
-    { hasta: 'zona:llanos', texto: 'El camino a Los Llanos aún no está abierto: explora Garafía y su pinar' },
+    { hasta: 'zona:llanos', texto: 'Baja por el pinar de Garafía, pasando al guarda, hasta Los Llanos' },
+    { hasta: 'zona:caldera', texto: 'Sigue la calle mayor de Los Llanos hacia el este, hasta la Caldera de Taburiente' },
+    // El gimnasio de la Caldera espera su mecánica (ISLA-6.md); el Roque de los Muchachos llega en la fase 3.
+    { hasta: 'gimnasio6-vencido', texto: 'El gimnasio de la Caldera está cerrado: su líder volverá pronto' },
   ],
-  curanderos: { 'enfermera-santacruzpalma': 'refugio-santacruzpalma', 'enfermera-tilos': 'refugio-tilos', 'enfermera-garafia': 'refugio-garafia' },
-  tenderos: new Set(['tendero-santacruzpalma', 'tendero-garafia']),
+  curanderos: {
+    'enfermera-santacruzpalma': 'refugio-santacruzpalma',
+    'enfermera-tilos': 'refugio-tilos',
+    'enfermera-garafia': 'refugio-garafia',
+    'enfermera-llanos': 'refugio-llanos',
+    'enfermera-caldera': 'refugio-caldera',
+    'enfermera-fuencaliente': 'refugio-fuencaliente',
+  },
+  tenderos: new Set(['tendero-santacruzpalma', 'tendero-garafia', 'tendero-llanos', 'tendero-caldera']),
   refugio: 'refugio-santacruzpalma',
   llegada: { zona: 'santacruzpalma', x: 24, y: 14 },
   // Sin fondos propios todavía: los de La Gomera y Tenerife que más se parecen (2026-12-13).
-  fondos: { santacruzpalma: 'lg-puerto', tilos: 'tf-laurisilva', garafia: 'gc-pinar' },
+  fondos: { santacruzpalma: 'lg-puerto', tilos: 'tf-laurisilva', garafia: 'gc-pinar', llanos: 'lg-valle', caldera: 'gc-pinar', fuencaliente: 'tf-canadas' },
 };
 
 /** Las islas por su número, de este a oeste. */

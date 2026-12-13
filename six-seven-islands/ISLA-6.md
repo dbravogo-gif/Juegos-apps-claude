@@ -83,7 +83,20 @@ obligatoria) y Garafía (40 × 30, pinar y pueblo). La silueta ya deja sitio par
   el excursionista y el guarda de Los Tilos, y el pastor de la garganta de Garafía): 40 %.
 - Salvajes del 42 al 46 (Los Tilos 42 a 44, Garafía 44 a 46; más bajos que lo previsto en el plan, para enlazar con
   Valle Gran Rey, 43 a 45). Pesca del 42 al 46.
-- El camino a Los Llanos, al sur de Garafía, se abre en la fase 2: de momento el objetivo dice que no está abierto.
 - Las criaturas son las que ya tienen modelo; las de la isla (`PLAN-CRIATURAS.md`) llegan cuando estén.
 
-Fases 2 y 3: pendientes.
+**Fase 2, hecha (2026-12-13):** 6 de las 7 zonas. Garafía abre al sur un paso entre peñas con un guarda
+(obligatorio) que baja a Los Llanos y Tazacorte (40 × 30: puerto con barco de vuelta, playa, plataneras,
+tuneras, refugio, tienda, iglesia y cuatro casas; aspecto de ciudad). De allí, al este, la Caldera de Taburiente
+(36 × 30: garganta con guarda, refugio, tienda, el río que solo se vadea por un sitio y la sala del gimnasio
+vacía con su cuidadora; pinar) y, al sur, Fuencaliente (40 × 28: pueblo, paso con un geólogo, salinas blancas,
+viñas en hoyos, malpaís del Teneguía, conos y faro).
+- Entrenadores: 27 en la isla (17 nuevos, del 45 al 49); 11 obligatorios (41 %): los de la fase 1, el guarda del
+  pinar, el platanero de la calle mayor (a la Caldera), la senderista del camino de Fuencaliente, el guarda y la
+  senderista de la Caldera (el vado) y el bodeguero y el geólogo de Fuencaliente.
+- Salvajes: Los Llanos 43 a 45, la Caldera 44 a 46 (con bichos del bosque) y Fuencaliente 46 a 48 (fuego y roca).
+- El objetivo acaba en el gimnasio de la Caldera, cerrado hasta que el autor elija su mecánica
+  (`gimnasio6-vencido`, que aún no se cumple). Fondos prestados: Los Llanos `lg-valle`, la Caldera `gc-pinar`,
+  Fuencaliente `tf-canadas`.
+
+Fase 3 (el Roque de los Muchachos y la escena del señor): pendiente; abrirá desde el este de la Caldera.

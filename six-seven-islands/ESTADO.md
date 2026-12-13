@@ -1,13 +1,13 @@
 # Estado de Six-seven islands
 
-Actualizado: 2026-12-11. Solo el presente; el historial está en git. Máximo 40 líneas.
+Actualizado: 2026-12-13. Solo el presente; el historial está en git. Máximo 40 líneas.
 
 ## Fase actual
 
 **La Gomera (`ISLA-5.md`):** fases 1 a 3 hechas (Agando y Chipude el 2026-12-11, con la sala del
 gimnasio vacía hasta que el autor elija tipo y mecánica; Valle Gran Rey el 2026-12-13, cerrado por un derrumbe
-hasta vencer ese gimnasio, con el barco a La Palma). **La Palma (`ISLA-6.md`):** fase 1 hecha (2026-12-13: Santa
-Cruz, Los Tilos y Garafía); faltan Los Llanos, Fuencaliente y la Caldera (gimnasio de Planta, solo la sala) y el Roque
+hasta vencer ese gimnasio, con el barco a La Palma). **La Palma (`ISLA-6.md`):** fases 1 y 2 hechas (2026-12-13: Santa
+Cruz, Los Tilos, Garafía, Los Llanos y Tazacorte, la Caldera con la sala del gimnasio vacía y Fuencaliente); falta el Roque
 de los Muchachos con la escena del señor. Tenerife y Gran Canaria, enteras. Revisión en `REVISION.md` y `npm run equilibrio`; decisiones del autor en `RESUMEN-ISLAS.md`. 140 criaturas de Meshy (62 nuevas el 2026-12-11, en la hierba de Gran Canaria y Tenerife; 12 más el 2026-12-13, en La Gomera salvo Mentug y Lavax; faltan sitio las leyendas), 12 fondos
 de combate y 17 de evolución, los 151 ataques (`PLAN-ATAQUES.md`), seis iniciales, gente, animales,
 barco, guagua y música por gimnasio (`src/arte/`). Unos 40 % de entrenadores obligatorios por isla. Experiencia ×2,43 con tope de nivel opcional por gimnasio, +5 por defecto (autor, 2026-12-13) y medidor de
