@@ -107,6 +107,8 @@ En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a ot
 2. **Experiencia ×2,43** (2026-12-13: otro 50 % sobre el ×1,62; los entrenadores siguen igual). ¿Ahora subes demasiado deprisa? Si es así, dime cuánto bajarla.
    ¿Se hace demasiado fácil después?
 3. **Tope de nivel** (Menú › Opciones › Tope de nivel): ninguna criatura sube más de +2, +3, +5 u +8 niveles por encima de la segunda más fuerte del líder del próximo gimnasio; la liga no tiene tope. Por defecto, +5. Prueba: ¿te frena donde esperas y el aviso se entiende? ¿Prefieres otro margen por defecto, o sin tope?
+4. **Cambiar tras caer la del rival** (combates de entrenador, uno contra uno): al caer una, sale «El entrenador va a sacar una criatura de tipo X. ¿Cambias de criatura?» (solo el tipo, no el nombre). Seguir o cambiar sin gastar turno. ¿Te gusta cómo se lee y cuándo aparece?
+5. **Repartidor de experiencia (mochila)**: ahora las que luchan se llevan el 60 % y cada una del resto del equipo en pie, el 30 % (antes, la mitad repartida). Si luchan varias a la vez, se parten ese 60 %. ¿Es lo que querías?
 
 **Nuevo (2026-12-11, noche): La Gomera, fase 2.** Viajar a otra isla → La Gomera; tras la escena del
 silbo en el Alto de Garajonay, la niebla se abre hacia el sur.
@@ -277,13 +279,13 @@ partida, el marinero de Los Cristianos tras ver la puerta del Teide.
 
 ## 7. Meshy y criaturas
 
-**Todas las que faltan por generar** (122), por isla y en el orden del plan: las primeras 41 (las 2
-de Fuerteventura, las 28 de Gran Canaria y las 11 primeras de Tenerife) son el siguiente lote. Imagen 2D y después
+**Todas las que faltan por generar** (59 formas, de 34 líneas), por isla y en el orden del plan: las 6 de
+Tenerife son el siguiente lote; después La Gomera (23), La Palma (16) y El Hierro (14). Imagen 2D y después
 Image to 3D (`prompts-meshy.md`); Gemini te las va diciendo de una en una, en este mismo orden, con
 `conceptos/criaturas/guia-gemini.txt`. Se suben como «PokN. Nombre» (imagen y .glb) a
 [meshy](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/criaturas/meshy).
-Coste: unos 25 créditos cada una (precios de Meshy de diciembre, sin repeticiones): unos 1.000 el
-lote siguiente y unos 3.050 todas. Entre comillas, apodo provisional: el nombre lo pones tú.
+Coste: unos 25 créditos cada una (precios de Meshy de diciembre, sin repeticiones): unos 150 el
+lote siguiente y unos 1.475 todas. Entre comillas, apodo provisional: el nombre lo pones tú.
 
 **Se parece en estadísticas a:** el Pokémon del que copia las estadísticas cada forma (solo
 referencia interna, no sale en el juego), y entre paréntesis su fuerza, de Q1 (de las más flojas) a

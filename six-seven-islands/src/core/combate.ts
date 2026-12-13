@@ -123,6 +123,10 @@ export interface EstadoCombate {
   repartir?: boolean;
   /** El nivel que ninguna criatura del lado 0 pasa por ahora (tope por gimnasio, 2026-12-13). */
   tope?: number;
+  /** Al caer una criatura del rival, se ofrece cambiar la tuya antes de que salga la siguiente (autor, 2026-12-13). */
+  ofrecerCambio?: true;
+  /** La que va a salir del rival mientras decides si cambias: se fija al ofrecer, para que lo que ves sea lo que sale. */
+  oferta?: { ref: Ref; indice: number };
   lados: [LadoCombate, LadoCombate];
   /** Huecos de un lado controlado por un jugador que esperan su criatura de refresco. */
   pendientes: Ref[];
@@ -212,6 +216,8 @@ export type Evento =
   | { tipo: 'captura'; exito: boolean; sacudidas: number }
   | { tipo: 'huida'; exito: boolean }
   | { tipo: 'reemplazoPendiente'; ref: Ref }
+  /** Va a salir una del rival, de este tipo (el primero): puedes cambiar la tuya antes (`responderOferta`). */
+  | { tipo: 'ofreceCambio'; tipoRival: string }
   | { tipo: 'fin'; resultado: ResultadoCombate };
 
 export interface Resultado {
@@ -235,6 +241,12 @@ export interface ParametrosCombate {
   repartir?: boolean;
   /** El tope de nivel por gimnasio (core/tope-nivel.ts): sin él, la experiencia no se recorta. */
   tope?: number;
+  /**
+   * Al caer una criatura de un rival que maneja la IA (uno contra uno), se ofrece cambiar la tuya sin
+   * gastar turno, y solo se dice el tipo de la que va a salir, no cuál (autor, 2026-12-13). Quien lo
+   * enciende responde con `responderOferta()`; sin él, el rival saca la siguiente al momento.
+   */
+  ofrecerCambio?: boolean;
   /** Uids de las criaturas que pueden desobedecer (F25): la inicial, hasta el anciano. */
   rebeldes?: string[];
   /** El campo del gimnasio donde se lucha. */
@@ -376,6 +388,7 @@ export function iniciarCombate(p: ParametrosCombate, datos: DatosJuego): Resulta
     experiencia: p.experiencia,
     ...(p.repartir ? { repartir: true } : {}),
     ...(p.tope !== undefined ? { tope: p.tope } : {}),
+    ...(p.ofrecerCambio ? { ofrecerCambio: true as const } : {}),
     lados,
     pendientes: [],
     intentosHuida: 0,
@@ -500,6 +513,7 @@ export function transformarCriatura(c: Criatura, datos: DatosJuego): Criatura {
 export function resolverTurno(estado: EstadoCombate, decisiones: Decisiones, datos: DatosJuego): Resultado {
   if (estado.fin) throw new Error('El combate ya ha terminado');
   if (estado.pendientes.length) throw new Error('Faltan criaturas de refresco: usa reemplazar()');
+  if (estado.oferta) throw new Error('Hay una oferta de cambio sin responder: usa responderOferta()');
   const e: EstadoCombate = structuredClone(estado);
   const ev: Evento[] = [];
   e.turno += 1;
@@ -590,6 +604,29 @@ export function reemplazar(estado: EstadoCombate, ref: Ref, indice: number, dato
   const ev: Evento[] = [];
   e.pendientes.splice(p, 1);
   meter(e, ref, indice, datos, ev);
+  return { estado: e, eventos: ev };
+}
+
+/**
+ * Responde a la oferta de cambio: `indice` es la criatura tuya que sale (sin gastar turno), o `null`
+ * para seguir con la que está. Después sale la del rival, la que se anunció.
+ */
+export function responderOferta(estado: EstadoCombate, indice: number | null, datos: DatosJuego): Resultado {
+  const o = estado.oferta;
+  if (!o) throw new Error('No hay ninguna oferta de cambio');
+  const ref: Ref = { lado: 0, hueco: 0 };
+  if (indice !== null && !banquillo(estado, 0).includes(indice)) throw new Error(`La criatura ${indice} no puede salir`);
+  const e: EstadoCombate = structuredClone(estado);
+  const ev: Evento[] = [];
+  delete e.oferta;
+  if (indice !== null) {
+    const c = criaturaEn(e, ref)!;
+    // Como en un cambio normal: al retirarse, la intoxicación vuelve a empezar desde 1/16.
+    if (c.estado?.tipo === 'intoxicado') c.estado.turnos = 1;
+    ev.push({ tipo: 'retirada', ref, nombre: nombreDe(c, datos) });
+    meter(e, ref, indice, datos, ev);
+  }
+  meter(e, o.ref, o.indice, datos, ev);
   return { estado: e, eventos: ev };
 }
 
@@ -951,18 +988,22 @@ function debilitar(e: EstadoCombate, ref: Ref, datos: DatosJuego, ev: Evento[]):
   if (ref.lado === 1 && e.experiencia) repartirExperiencia(e, c, datos, ev);
 }
 
+/** Con el repartidor, lo que se lleva (de la experiencia del rival) quien lucha y cada una del resto en pie (autor, 2026-12-13). */
+export const REPARTO_LUCHAN = 0.6;
+export const REPARTO_RESTO = 0.3;
+
 /**
  * La experiencia de un rival caído se reparte entre las criaturas del lado 0 que salieron contra él.
- * Con el repartidor encendido (y alguien más en pie), ellas se llevan la mitad y el resto del equipo
- * propio en pie se reparte la otra mitad; las del aliado, nunca.
+ * Con el repartidor encendido (y alguien más en pie), las que luchan se llevan el 60 % (entre ellas)
+ * y cada una del resto del equipo propio en pie, un 30 %, entero para cada una; las del aliado, nunca.
  */
 function repartirExperiencia(e: EstadoCombate, derrotado: Criatura, datos: DatosJuego, ev: Evento[]): void {
   const lado = e.lados[0];
   const vivos = lado.participantes.filter((i) => vivo(lado.equipo[i]));
   const resto = e.repartir ? lado.equipo.map((_, i) => i).filter((i) => !vivos.includes(i) && vivo(lado.equipo[i]) && !delAliado(lado, i)) : [];
   const total = expGanada(derrotado, datos, !e.salvaje);
-  const dar = (indices: number[], puntos: number, repartida: boolean) => {
-    const bruta = Math.max(1, Math.floor(puntos / indices.length));
+  const dar = (indices: number[], puntos: number, repartida: boolean, porCabeza = false) => {
+    const bruta = Math.max(1, Math.floor(porCabeza ? puntos : puntos / indices.length));
     for (const i of indices) {
       const cantidad = expRecortada(lado.equipo[i], bruta, e.tope ?? null);
       const { criatura, subidas } = aplicarExperiencia(lado.equipo[i], cantidad, datos);
@@ -974,9 +1015,8 @@ function repartirExperiencia(e: EstadoCombate, derrotado: Criatura, datos: Datos
     }
   };
   if (vivos.length) {
-    const mitad = resto.length ? total / 2 : total;
-    dar(vivos, mitad, false);
-    if (resto.length) dar(resto, total - mitad, true);
+    dar(vivos, resto.length ? total * REPARTO_LUCHAN : total, false);
+    if (resto.length) dar(resto, total * REPARTO_RESTO, true, true);
   }
   lado.participantes = lado.activos.filter((i) => i >= 0 && vivo(lado.equipo[i]) && !delAliado(lado, i));
 }
@@ -1041,13 +1081,26 @@ function prepararReemplazos(e: EstadoCombate, datos: DatosJuego, ev: Evento[]): 
         return;
       }
       disponibles -= 1;
-      if (l.control === 'ia' || aliado) meter(e, ref, elegirReemplazoIA(e, lado, libres, datos), datos, ev);
-      else {
+      if (l.control === 'ia' || aliado) {
+        const indice = elegirReemplazoIA(e, lado, libres, datos);
+        if (seOfreceCambio(e, lado, aliado)) {
+          e.oferta = { ref, indice };
+          ev.push({ tipo: 'ofreceCambio', tipoRival: datos.especies[l.equipo[indice].especie].tipos[0] });
+        } else meter(e, ref, indice, datos, ev);
+      } else {
         e.pendientes.push(ref);
         ev.push({ tipo: 'reemplazoPendiente', ref: { ...ref } });
       }
     });
   }
+}
+
+/** Si, al caer una del rival, se ofrece cambiar la tuya: uno contra uno, la tuya en pie y con suplente. */
+function seOfreceCambio(e: EstadoCombate, lado: IdLado, aliado: boolean): boolean {
+  if (!e.ofrecerCambio || lado !== 1 || aliado || e.pendientes.length) return false;
+  const [mio, rival] = e.lados;
+  if (mio.control !== 'jugador' || mio.aliadoDesde !== undefined || mio.activos.length !== 1 || rival.activos.length !== 1) return false;
+  return mio.activos[0] >= 0 && vivo(mio.equipo[mio.activos[0]]) && banquillo(e, 0).length > 0;
 }
 
 function comprobarFin(e: EstadoCombate, ev: Evento[]): void {
