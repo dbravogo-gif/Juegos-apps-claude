@@ -30,4 +30,30 @@ export const GUION_ISLA6: Guion = {
   'tendero-garafia': [
     { dialogo: { lineas: [{ quien: 'Tendero', texto: '¡Buenas! Aquí arriba todo llega en guagua y tarda, pero llega. ¿Qué te pongo?' }] } },
   ],
+  // El barco de Tazacorte, el puerto del oeste: también a cualquier isla abierta.
+  'marinero-llanos': [
+    {
+      dialogo: {
+        lineas: [{ quien: 'Marinero', texto: '¡Bienvenido al puerto de Tazacorte! Desde aquí también zarpo a cualquier isla que ya hayas abierto.' }],
+        pregunta: { quien: 'Marinero', texto: '¿Zarpas?' },
+        siPorDefecto: true,
+        efecto: { servicio: 'barco' },
+      },
+    },
+  ],
+  'enfermera-llanos': [
+    { dialogo: { lineas: [{ quien: 'Enfermera', texto: 'Bienvenido a Los Llanos. Si vas a la Caldera, descansa antes: allí arriba solo hay un refugio pequeño.' }] } },
+  ],
+  'tendero-llanos': [
+    { dialogo: { lineas: [{ quien: 'Tendero', texto: '¡Buenas! Plátanos no vendo, que para eso están las plantaciones. Lo demás, todo.' }] } },
+  ],
+  'enfermera-caldera': [
+    { dialogo: { lineas: [{ quien: 'Enfermera', texto: 'Bienvenido al refugio de la Caldera. Aquí curamos a los que bajan del sendero y a los que suben.' }] } },
+  ],
+  'tendero-caldera': [
+    { dialogo: { lineas: [{ quien: 'Tendero', texto: 'Todo lo que ves subió a lomos de mulo. Por eso no regateo.' }] } },
+  ],
+  'enfermera-fuencaliente': [
+    { dialogo: { lineas: [{ quien: 'Enfermera', texto: 'Bienvenido a Fuencaliente. Cuidado con el malpaís: las piedras queman las patas de las criaturas.' }] } },
+  ],
 };

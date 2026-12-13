@@ -104,13 +104,16 @@ export const RECORRIDOS: readonly Recorrido[] = [
     ],
     jefes: [],
   },
-  // La Palma (ISLA-6.md), fase 1: Santa Cruz, Los Tilos y Garafía.
+  // La Palma (ISLA-6.md), fases 1 y 2: Santa Cruz, Los Tilos, Garafía, Los Llanos, la Caldera y Fuencaliente.
   {
     isla: 6,
     tramos: [
       { zona: 'santacruzpalma', entrenadores: [o('estibador-santacruzpalma'), o('turista-santacruzpalma')] },
       { zona: 'tilos', entrenadores: [o('excursionista-tilos'), o('botanica-tilos'), o('entomologo-tilos'), o('guarda-tilos'), o('fotografo-tilos')] },
-      { zona: 'garafia', entrenadores: [o('pastor-garafia'), o('lenador-garafia'), o('cabrero-garafia')] },
+      { zona: 'garafia', entrenadores: [o('pastor-garafia'), o('lenador-garafia'), o('cabrero-garafia'), o('guarda-pinar')] },
+      { zona: 'llanos', entrenadores: [o('platanero-plantacion'), o('agricultor-tuneras'), o('pescador-tazacorte'), o('surfista-tazacorte'), o('platanero-llanos'), o('senderista-cumbre')] },
+      { zona: 'caldera', entrenadores: [o('guarda-caldera'), o('senderista-caldera'), o('botanica-caldera'), o('escaladora-caldera'), o('montanero-caldera')] },
+      { zona: 'fuencaliente', entrenadores: [o('bodeguero-fuencaliente'), o('geologo-fuencaliente'), o('vendimiadora-fuencaliente'), o('salinero-fuencaliente'), o('farero-fuencaliente')] },
     ],
     jefes: [],
   },

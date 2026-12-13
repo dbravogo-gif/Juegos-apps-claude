@@ -1,6 +1,7 @@
 # Generador de la isla 6, La Palma (2026-12-13; ISLA-6.md): dibuja cada zona con rectángulos y caminos y
 # escribe src/data/isla6.ts con el mapa, los personajes y a qué sala lleva cada puerta.
 # Fase 1: Santa Cruz de La Palma (la llegada en barco desde Valle Gran Rey), Los Tilos y Garafía.
+# Fase 2: Los Llanos y Tazacorte, Fuencaliente (opcional) y la Caldera de Taburiente (el gimnasio, solo la sala).
 # Uso, desde six-seven-islands/: python3 herramientas/isla6.py src/data/isla6.ts
 import sys
 
@@ -33,7 +34,9 @@ zonas = {}
 
 # La isla, de norte a sur y de oeste a este (origen en casillas, con 4 de margen para la costa):
 #   Garafía (4,4) 40×30 | Los Tilos (44,4) 36×30 | Santa Cruz (80,4) 34×30
-# Las demás zonas (Los Llanos, la Caldera, el Roque y Fuencaliente) llegan en las fases 2 y 3.
+#   Los Llanos (4,34) 40×30 | la Caldera (44,34) 36×30 | el Roque (80,34) 34×30 (fase 3)
+#   Fuencaliente (24,64) 40×28, debajo de Los Llanos
+# Cada zona toca a las de al lado: los pasos se abren a los dos lados, en las mismas casillas globales.
 
 # 1. Santa Cruz de La Palma (34 × 30): donde atraca el barco de Valle Gran Rey, al este, como la capital
 # de verdad: el puerto, la calle Real con balcones de madera, la iglesia y el Barco de la Virgen, entre
@@ -84,7 +87,7 @@ zonas['tilos'] = dict(nombre='Los Tilos', origen=(44, 4), z=z, alturas=alt, hier
 
 # 3. Garafía (40 × 30): el norte de pinares. Se entra por una garganta del este, que guarda un pastor, y se
 # llega al pueblo, con refugio, tienda y casas. Al oeste, el pinar con hierba alta y un mirador sobre el
-# mar. Al sur seguirá el camino a Los Llanos (fase 2).
+# mar. Al sur, entre peñas, baja el camino a Los Llanos (fase 2).
 z = Z(40, 30, ':'); z.borde('#')
 z.r(31, 1, 8, 28, '#')                                          # la peña del este
 z.camino([(31,12),(39,12)], ancho=2)                            # la garganta, desde Los Tilos
@@ -99,13 +102,89 @@ z.edificio(26, 8, 4, 3, 'S', 27, 'tienda-garafia')
 z.edificio(15, 15, 4, 3, 'C', 16, 'casa-garafia-2')
 z.edificio(26, 15, 4, 3, 'C', 27, 'casa-garafia-3')
 z.r(1, 1, 12, 10, G); z.r(1, 15, 12, 13, G)                     # el pinar, con hierba alta
-z.r(14, 22, 8, 6, G); z.r(24, 22, 6, 6, G)                      # y las dehesas del sur
+z.r(14, 22, 8, 4, G); z.r(24, 22, 6, 4, G)                      # y las dehesas del sur
+z.r(13, 26, 9, 3, '#'); z.r(24, 26, 7, 3, '#')                  # el barranco de la Cumbre Nueva: la calle sigue entre peñas
+z.camino([(22,26),(22,29)], ancho=2)                            # y baja a Los Llanos: la guarda el guarda del pinar
 z.p(3, 3, 'g')                                                  # el mirador de Garafía
 for x, y in ((5, 3), (9, 7), (4, 9), (11, 3), (8, 17), (4, 20), (10, 24), (5, 26), (12, 18), (8, 5), (7, 24),
-             (13, 21), (21, 4), (31, 20), (20, 9), (20, 16), (13, 8), (25, 24), (16, 25), (28, 26)): z.p(x, y, 'T')
+             (13, 21), (21, 4), (31, 20), (20, 9), (20, 16), (13, 8), (25, 24), (16, 25)): z.p(x, y, 'T')
 # La peña del este, más alta que el paso (3) y que el pinar (2): la isla sube hacia el centro.
 alt = alturas(z, lambda x, y, c: (4 if c == '#' else 3) if x >= 31 else 2)
 zonas['garafia'] = dict(nombre='Garafía', origen=(4, 4), z=z, alturas=alt, casas='rural', arboles='pino', flora='humeda')
+
+# 4. Los Llanos y Tazacorte (40 × 30): el valle del oeste, el cruce de caminos. Del norte baja el camino de
+# Garafía; al oeste, la playa y el puerto de Tazacorte, con barco; en medio, Los Llanos, con refugio, tienda,
+# casas y la iglesia; plataneras con hierba alta entre sus filas y tuneras al noreste. Al este sube el
+# camino de la Caldera (un platanero lo guarda) y al sur baja el de Fuencaliente (un senderista).
+z = Z(40, 30, ':'); z.borde('#')
+z.r(0, 1, 10, 28, '~')                                          # el mar, al oeste
+z.r(10, 2, 3, 26, 'a')                                          # la playa de Tazacorte
+for y in range(2, 9): z.r(13, y, 9, 1, 'b' if y % 2 == 0 else G)    # plataneras del norte, en filas
+for y in range(24, 29): z.r(13, y, 9, 1, 'b' if y % 2 == 0 else G)  # y las del sur
+z.r(25, 2, 14, 7, G)                                            # las tuneras del noreste, con hierba alta
+z.r(35, 9, 4, 5, '#'); z.r(35, 16, 4, 13, '#')                  # la ladera de la Caldera, a los dos lados del camino
+z.r(24, 24, 6, 5, '#'); z.r(32, 24, 3, 5, '#')                  # y el barranco del sur
+z.camino([(10,14),(39,14)], ancho=2)                            # la calle mayor, del muelle a la Caldera
+z.camino([(22,0),(22,23)], ancho=2)                             # la calle del norte, que baja de Garafía
+z.camino([(10,22),(34,22)], ancho=2)                            # la calle de abajo
+z.camino([(30,22),(30,29)], ancho=2)                            # la bajada a Fuencaliente
+z.r(8, 14, 2, 1, 'P'); z.r(6, 13, 2, 2, 'B')                    # el muelle y el barco de Tazacorte
+z.edificio(13, 10, 3, 3, 'C', 14, 'casa-tazacorte-1')
+z.edificio(17, 10, 4, 3, 'C', 18, 'casa-tazacorte-2')
+z.edificio(25, 10, 4, 3, 'R', 26, 'refugio-llanos')
+z.edificio(30, 10, 4, 3, 'S', 31, 'tienda-llanos')
+z.edificio(13, 18, 3, 3, 'C', 14, 'casa-llanos-1')
+z.edificio(17, 18, 4, 3, 'C', 18, 'casa-llanos-2')
+z.r(26, 17, 5, 4, 'M')                                          # la iglesia de Los Remedios (sin puerta)
+z.p(12, 16, 'g'); z.p(24, 17, 'f')                              # el puerto y la plaza de los laureles
+for x, y in ((27, 3), (31, 3), (36, 4), (29, 7), (26, 6), (37, 7)): z.p(x, y, 'U')
+for x, y in ((12, 3), (10, 11), (12, 12), (12, 25), (24, 20), (33, 18), (21, 16)): z.p(x, y, 'T')
+alt = alturas(z, lambda x, y, c: 0 if c in '~PB' else 3 if c == '#' else 2 if y < 9 or x >= 35 else 1)
+zonas['llanos'] = dict(nombre='Los Llanos y Tazacorte', origen=(4, 34), z=z, alturas=alt, casas='balcones', arboles='palmera', flora='humeda')
+
+# 5. La Caldera de Taburiente (36 × 30): se entra por la garganta del oeste, que guarda un guarda. Dentro, el
+# fondo de la caldera, con pinar y hierba alta, y el río, que solo se vadea por un sitio (lo guarda un
+# senderista). Antes del río, el refugio y la tienda; después, el gimnasio de Planta (de momento, solo la
+# sala: el autor elige su mecánica). Al este, la subida al Roque de los Muchachos llega en la fase 3.
+z = Z(36, 30, ':'); z.borde('#')
+z.r(1, 1, 9, 28, '#')                                           # la garganta: roca a los dos lados
+z.camino([(0,14),(19,14)], ancho=2)                             # el camino, desde Los Llanos hasta el río
+z.camino([(22,14),(34,14)], ancho=2)                            # y del vado al gimnasio
+z.r(11, 2, 8, 7, G); z.r(11, 17, 8, 11, G)                      # el pinar de este lado, con hierba alta
+z.r(23, 2, 12, 6, G); z.r(23, 17, 12, 11, G)                    # y el del otro
+z.r(20, 1, 2, 28, '~'); z.r(20, 14, 2, 2, 'i')                  # el río y su vado
+z.edificio(11, 10, 4, 3, 'R', 12, 'refugio-caldera')
+z.edificio(15, 10, 4, 3, 'S', 16, 'tienda-caldera')
+z.edificio(26, 9, 6, 4, 'G', 29, 'gimnasio-caldera')
+z.p(24, 16, 'g')                                                # el letrero de la Caldera
+for x, y in ((13, 4), (17, 7), (12, 21), (16, 25), (26, 4), (32, 6), (25, 21), (31, 25), (33, 19), (18, 19)): z.p(x, y, 'T')
+alt = alturas(z, lambda x, y, c: 0 if c == '~' else 1 if c == 'i' else 4 if c == '#' else 2 if x in (19, 22) else 3)
+zonas['caldera'] = dict(nombre='La Caldera de Taburiente', origen=(44, 34), z=z, alturas=alt, casas='rural', arboles='pino', flora='humeda')
+
+# 6. Fuencaliente (40 × 28): el sur volcánico, opcional y lo más duro antes del gimnasio. Se baja de Los
+# Llanos por un paso que guarda un bodeguero; arriba, el pueblo, con refugio. Por el paso del volcán (un
+# geólogo) se llega a las viñas en picón, el malpaís del Teneguía, las salinas y el faro.
+z = Z(40, 28, '_'); z.borde('#')
+z.r(1, 1, 38, 3, '#')                                           # la sierra del norte
+z.camino([(10,0),(10,7)], ancho=2)                              # la bajada desde Los Llanos
+z.camino([(4,8),(36,8)], ancho=2)                               # la calle del pueblo
+z.edificio(14, 4, 4, 3, 'R', 15, 'refugio-fuencaliente')
+z.edificio(20, 4, 4, 3, 'C', 21, 'casa-fuencaliente-1')
+z.edificio(26, 4, 4, 3, 'C', 27, 'casa-fuencaliente-2')
+z.r(1, 12, 38, 2, '#')                                          # la sierra del volcán
+z.camino([(20,10),(20,23)], ancho=2)                            # el paso del volcán y el camino al faro
+z.r(2, 15, 14, 11, 'a')                                         # las salinas: tierra blanca y charcos de sal
+z.r(3, 17, 5, 2, 'w'); z.r(9, 17, 5, 2, 'w'); z.r(3, 21, 5, 2, 'w'); z.r(9, 21, 5, 2, 'w')
+for y in (16, 18, 20):
+    for x in range(24, 36, 2): z.p(x, y, 'V')                   # las viñas, cada una en su hoyo de picón
+z.r(25, 22, 12, 4, ';')                                         # el malpaís del Teneguía
+for x, y in ((37, 15), (37, 16), (36, 16), (37, 17), (23, 19), (23, 20)): z.p(x, y, 'Q')
+z.r(19, 24, 2, 2, 'F')                                          # el faro
+z.p(23, 14, 'g'); z.p(16, 16, 'g')                              # el volcán y las salinas
+for x, y in ((5, 5), (8, 10), (33, 10), (12, 10)): z.p(x, y, 'T')
+alt = alturas(z, lambda x, y, c: 3 if c == '#' else 1)
+zonas['fuencaliente'] = dict(nombre='Fuencaliente', origen=(24, 64), z=z, alturas=alt, casas='rural', flora='volcan',
+                             suelo="{ a: '#E6E1D6', w: '#CFE3E8' }", nota_suelo='Las salinas, blancas de sal.')
 
 # La costa de La Palma, con sitio para las zonas que faltan (Los Llanos, la Caldera y el Roque, debajo
 # de estas tres, y Fuencaliente, al sur). Lo que queda dentro y no es de ninguna zona no se pisa.
@@ -137,6 +216,40 @@ PERSONAJES = {
    "{ id: 'guia-garafia', x: 20, y: 14, mira: 'n', frase: 'Garafía es el norte de la isla: pinares, laderas y pueblos colgados. Desde el mirador, los días claros, se ve El Hierro.' }",
    "{ id: 'vecina-garafia', x: 24, y: 10, mira: 'o', frase: 'Aquí arriba se hace el pan y el queso, y todo lo demás sube en guagua. Por eso nos conocemos todos.' }",
    "{ id: 'nino-garafia', x: 13, y: 20, mira: 'n', frase: 'En el pinar hay criaturas que vuelan, y otras que se esconden en las agujas del suelo.' }",
+   # El guarda del pinar, en la bajada a Los Llanos: ocupa media calle y ve la otra.
+   "{ id: 'guarda-pinar', x: 22, y: 27, mira: 'e', entrenador: { vision: 1, obligatorio: true }, frase: 'Por aquí se baja a Los Llanos, entre peñas. Yo cuido el pinar, y el que baja, pelea conmigo.' }",
+ ],
+ 'llanos': [
+   "{ id: 'marinero-llanos', x: 11, y: 13, mira: 'o', frase: 'Este barco sale de Tazacorte a cualquier isla que ya hayas abierto.' }",
+   # El camino de la Caldera, entre la ladera: el platanero ocupa media vereda y ve la otra.
+   "{ id: 'platanero-llanos', x: 37, y: 14, mira: 's', entrenador: { vision: 1, obligatorio: true }, frase: 'Arriba está la Caldera, y el gimnasio. Yo subo cada día con los plátanos; tú, primero, me ganas.' }",
+   "{ id: 'senderista-cumbre', x: 30, y: 26, mira: 'e', entrenador: { vision: 1, obligatorio: true }, frase: 'Este camino baja a Fuencaliente, al volcán. Es duro: si no me ganas a mí, allí no duras nada.' }",
+   "{ id: 'platanero-plantacion', x: 20, y: 5, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'Entre las plataneras siempre se esconde algo. Hoy, yo.' }",
+   "{ id: 'agricultor-tuneras', x: 33, y: 5, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'Las tuneras pinchan, pero dan higos. Mis criaturas pinchan y no dan nada.' }",
+   "{ id: 'pescador-tazacorte', x: 11, y: 19, mira: 's', entrenador: { vision: 3, obligatorio: false }, frase: 'En Tazacorte se pesca desde que hay barcos. ¿Y tú, qué sabes pescar?' }",
+   "{ id: 'surfista-tazacorte', x: 11, y: 6, mira: 's', entrenador: { vision: 3, obligatorio: false }, frase: 'Las olas de aquí son de arena negra. ¡Igual que mis criaturas: duras!' }",
+   "{ id: 'guia-llanos', x: 20, y: 16, mira: 'n', frase: 'Los Llanos es el pueblo más grande del oeste. Arriba, la Caldera; abajo, el volcán; y al mar, Tazacorte.' }",
+   "{ id: 'vecina-llanos', x: 25, y: 16, mira: 'o', frase: 'Los laureles de la plaza dan sombra a todo el pueblo. Hay quien dice que son más viejos que la iglesia.' }",
+   "{ id: 'nino-llanos', x: 16, y: 16, mira: 's', frase: '¡Mi padre dice que en la Caldera hay un gimnasio, pero que el líder no está nunca!' }",
+   "{ id: 'pescadora-tazacorte', x: 12, y: 19, mira: 'o', frase: 'Al atardecer, desde la playa, se ve el sol meterse en el mar. Es lo más bonito de la isla.' }",
+ ],
+ 'caldera': [
+   "{ id: 'guarda-caldera', x: 5, y: 14, mira: 's', entrenador: { vision: 1, obligatorio: true }, frase: 'Esto es la Caldera de Taburiente, parque protegido. Para entrar, demuestra que cuidas a tus criaturas.' }",
+   "{ id: 'senderista-caldera', x: 19, y: 14, mira: 's', entrenador: { vision: 1, obligatorio: true }, frase: 'El río solo se vadea por aquí, y el agua está fría. ¡Antes de mojarte, un combate!' }",
+   "{ id: 'botanica-caldera', x: 14, y: 20, mira: 'e', entrenador: { vision: 3, obligatorio: false }, frase: 'Aquí crecen plantas que no hay en ningún otro sitio del mundo. Y criaturas también.' }",
+   "{ id: 'escaladora-caldera', x: 30, y: 4, mira: 's', entrenador: { vision: 3, obligatorio: false }, frase: 'He subido a todos los picos de la Caldera. Ahora quiero subirte a ti el nivel… ¡perdiendo!' }",
+   "{ id: 'montanero-caldera', x: 28, y: 22, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'Del fondo de la Caldera a la cumbre hay casi dos mil metros. Yo los subo con mis criaturas.' }",
+   "{ id: 'guia-caldera', x: 13, y: 16, mira: 'n', frase: 'Dicen que en el fondo de la Caldera duerme algo muy antiguo. Yo solo he visto pinos… y el gimnasio, cerrado.' }",
+   "{ id: 'vecino-caldera', x: 25, y: 16, mira: 'n', frase: 'El líder del gimnasio se fue a buscar semillas a la cumbre. Dicen que vuelve pronto.' }",
+ ],
+ 'fuencaliente': [
+   "{ id: 'bodeguero-fuencaliente', x: 10, y: 2, mira: 'e', entrenador: { vision: 1, obligatorio: true }, frase: 'Bajas a Fuencaliente, tierra de volcanes y de vino. Para pasar, a ver qué cosecha traes.' }",
+   "{ id: 'geologo-fuencaliente', x: 20, y: 12, mira: 'e', entrenador: { vision: 1, obligatorio: true }, frase: 'Al otro lado está el Teneguía, el volcán más joven de la isla. Ahí las criaturas queman.' }",
+   "{ id: 'vendimiadora-fuencaliente', x: 30, y: 17, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'Las viñas de aquí crecen en el picón, cada una en su hoyo. ¡Y mis criaturas, en la lava!' }",
+   "{ id: 'salinero-fuencaliente', x: 14, y: 19, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'La sal de estas salinas la hace el sol y el viento. Lo mío lo hacen mis criaturas.' }",
+   "{ id: 'farero-fuencaliente', x: 22, y: 23, mira: 'e', entrenador: { vision: 3, obligatorio: false }, frase: 'Desde el faro se ven pasar los barcos y, los días claros, El Hierro. ¿No me crees? ¡Lucha!' }",
+   "{ id: 'guia-fuencaliente', x: 17, y: 16, mira: 'e', frase: 'Las salinas, el faro y el volcán: aquí se acaba la isla. Más al sur solo queda el mar… y El Hierro.' }",
+   "{ id: 'vecina-fuencaliente', x: 18, y: 9, mira: 'n', frase: 'Aquí la tierra es negra y caliente. Las uvas salen dulces, y las criaturas, con mal genio.' }",
  ],
 }
 OBJETOS = {'santacruzpalma': ["{ id: 'pocion-santacruzpalma', x: 9, y: 25, objeto: 'pocion' }",
@@ -147,11 +260,26 @@ OBJETOS = {'santacruzpalma': ["{ id: 'pocion-santacruzpalma', x: 9, y: 25, objet
                      "{ id: 'pocion-tilos', x: 3, y: 24, objeto: 'pocion' }"],
            'garafia': ["{ id: 'superpocion-pinar', x: 2, y: 2, objeto: 'superpocion' }",
                        "{ id: 'cubo-garafia', x: 2, y: 27, objeto: 'cubo-blanco' }",
-                       "{ id: 'pocion-garafia', x: 24, y: 17, objeto: 'pocion' }"]}
+                       "{ id: 'pocion-garafia', x: 24, y: 17, objeto: 'pocion' }"],
+           'llanos': ["{ id: 'pocion-llanos', x: 14, y: 9, objeto: 'pocion' }",
+                      "{ id: 'superpocion-tuneras', x: 38, y: 2, objeto: 'superpocion' }",
+                      "{ id: 'cubo-llanos', x: 21, y: 27, objeto: 'cubo-blanco' }",
+                      "{ id: 'pocion-tazacorte', x: 11, y: 27, objeto: 'pocion' }"],
+           'caldera': ["{ id: 'superpocion-caldera', x: 12, y: 27, objeto: 'superpocion' }",
+                       "{ id: 'cubo-caldera', x: 34, y: 2, objeto: 'cubo-blanco' }",
+                       "{ id: 'superpocion-rio', x: 34, y: 27, objeto: 'superpocion' }"],
+           'fuencaliente': ["{ id: 'superpocion-fuencaliente', x: 35, y: 14, objeto: 'superpocion' }",
+                            "{ id: 'cubo-fuencaliente', x: 3, y: 16, objeto: 'cubo-blanco' }",
+                            "{ id: 'superpocion-teneguia', x: 30, y: 23, objeto: 'superpocion' }"]}
 LETREROS = {'santacruzpalma': {'19,9': 'El Barco de la Virgen: una réplica de piedra de la nao que llevó a los marinos al otro lado del océano.\nDentro hay un museo de barcos.'},
             'tilos': {'28,25': 'La cascada de Los Tilos cae del risco entre laureles. El agua baja todo el año:\npor eso el barranco es verde hasta en agosto.',
                       '7,24': 'Mirador del Barranco del Agua. Cuando la niebla se levanta, abajo se ve el mar\ny, al este, los tejados de Santa Cruz.'},
-            'garafia': {'3,3': 'Mirador de Garafía: el pinar baja hasta el mar y, los días claros, se ve El Hierro.'}}
+            'garafia': {'3,3': 'Mirador de Garafía: el pinar baja hasta el mar y, los días claros, se ve El Hierro.'},
+            'llanos': {'12,16': 'Puerto de Tazacorte. Aquí atracan los barcos de pesca y los que cargan plátanos.',
+                       '24,17': 'La plaza de Los Llanos, a la sombra de sus laureles de Indias.'},
+            'caldera': {'24,16': 'La Caldera de Taburiente: un cráter enorme, rodeado de cumbres y de pinos.\nPor su fondo baja el agua que riega media isla.'},
+            'fuencaliente': {'23,14': 'El Teneguía, el volcán más joven de esta punta: la última vez que despertó fue en 1971.',
+                             '16,16': 'Las salinas de Fuencaliente: el mar entra en los charcos, el sol lo seca y queda la sal.'}}
 
 def bloque(lista, nombre):
     if not lista: return ''
@@ -186,6 +314,7 @@ def pu(d):
 
 ts=("// Isla 6, inspirada en La Palma (2026-12-13): el mapa por casillas (ISLA-6.md). Lo genera\n"
 "// herramientas/isla6.py; las pruebas lo vigilan. Fase 1: Santa Cruz de La Palma, Los Tilos y Garafía.\n"
+"// Fase 2: Los Llanos y Tazacorte, la Caldera de Taburiente (el gimnasio, solo la sala) y Fuencaliente.\n"
 "// Una letra por casilla, con la leyenda de src/core/mundo.ts. Las coordenadas de personajes y\n"
 "// objetos son de su zona: x hacia el este, y hacia el sur. Los interiores van aparte.\n"
 "import type { DefIsla } from '../core/mundo';\n\n"

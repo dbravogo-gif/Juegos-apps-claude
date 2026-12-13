@@ -281,6 +281,10 @@ export const AMBIENTE: Record<string, { mar?: number; viento?: number; volcan?: 
   santacruzpalma: { mar: 0.8, pajaros: 0.3, viento: 0.2 },
   tilos: { pajaros: 0.8, viento: 0.3 },
   garafia: { pajaros: 0.5, viento: 0.55 },
+  // Los Llanos y Tazacorte, entre plataneras y el mar; la Caldera, con el río y el pinar; Fuencaliente, volcán y viento.
+  llanos: { mar: 0.5, pajaros: 0.45, viento: 0.25 },
+  caldera: { pajaros: 0.6, viento: 0.5 },
+  fuencaliente: { mar: 0.4, viento: 0.7, volcan: 0.35 },
 };
 const CAPAS = ['mar', 'viento', 'volcan', 'pajaros'] as const;
 type Capa = (typeof CAPAS)[number];

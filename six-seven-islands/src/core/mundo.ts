@@ -161,6 +161,8 @@ export type Condicion =
   | 'gimnasio5-vencido'
   /** Has tomado el barco de Valle Gran Rey a La Palma (isla 5, ISLA-5.md). */
   | 'isla5-completada'
+  /** Has vencido al gimnasio de la Caldera de Taburiente (La Palma). Aún no se cumple: el autor elige su mecánica (ISLA-6.md). Abre el camino al Roque de los Muchachos. */
+  | 'gimnasio6-vencido'
   /** Has subido al barco del señor, en el Roque de los Muchachos (La Palma, isla 6, ISLA-6.md). Aún no se cumple: El Hierro no existe. */
   | 'isla6-completada'
   /** Has dicho que sí a luchar ya con un entrenador que lo pregunta (el terrero de Agaete). */

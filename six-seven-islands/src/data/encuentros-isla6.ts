@@ -1,6 +1,7 @@
 // Qué criaturas salen en cada zona de la isla 6, La Palma (PROVISIONAL): las que ya tienen modelo, a los
 // niveles de la isla (42 a 48; ISLA-6.md), hasta que lleguen las suyas (PLAN-CRIATURAS.md). Ninguna sale
-// evolucionada antes de tiempo. Santa Cruz de La Palma no tiene hierba.
+// evolucionada antes de tiempo. Santa Cruz de La Palma no tiene hierba. Fase 2: Los Llanos (43 a 45), la
+// Caldera (44 a 46) y Fuencaliente (46 a 48).
 
 import type { EntradaEncuentro, TablaEncuentros } from '../core/encuentros';
 
@@ -29,6 +30,37 @@ export const ENCUENTROS_ISLA6: TablaEncuentros = {
     // Las cigarras y el ciempiés de la pinocha (bichos del bosque; autor, 2026-12-13).
     { especie: 'c005-3', nivel: [44, 46], peso: 15 },
     { especie: 'c079', nivel: [44, 46], peso: 10 },
+  ],
+  // Los Llanos y Tazacorte: plataneras, tuneras y costa. Lo que vive entre el campo y el mar.
+  llanos: [
+    { especie: 'c054-2', nivel: [43, 45], peso: 20 },
+    { especie: 'c044-2', nivel: [43, 45], peso: 20 },
+    { especie: 'c034-2', nivel: [43, 45], peso: 15 },
+    { especie: 'c009-3', nivel: [43, 45], peso: 15 },
+    { especie: 'c052-2', nivel: [43, 45], peso: 10 },
+    { especie: 'c038-2', nivel: [43, 45], peso: 10 },
+    { especie: 'c017-3', nivel: [43, 45], peso: 10 },
+  ],
+  // La Caldera de Taburiente: pinar, roca y el río. Plantas, aves, rocas y los bichos del pinar.
+  caldera: [
+    { especie: 'c050-2', nivel: [44, 46], peso: 15 },
+    { especie: 'c033-2', nivel: [44, 46], peso: 15 },
+    { especie: 'c012-3', nivel: [44, 46], peso: 15 },
+    { especie: 'c004-3', nivel: [44, 46], peso: 15 },
+    { especie: 'c042-2', nivel: [44, 46], peso: 10 },
+    { especie: 'c039-2', nivel: [44, 46], peso: 10 },
+    // Bichos del bosque (autor, 2026-12-13).
+    { especie: 'c005-3', nivel: [44, 46], peso: 10 },
+    { especie: 'c001-3', nivel: [44, 46], peso: 10 },
+  ],
+  // Fuencaliente: volcanes recientes, malpaís y salinas. Fuego, roca y lo que aguanta el calor.
+  fuencaliente: [
+    { especie: 'c048-1', nivel: [46, 48], peso: 20 },
+    { especie: 'c013-3', nivel: [46, 48], peso: 20 },
+    { especie: 'c083', nivel: [46, 48], peso: 15 },
+    { especie: 'c071', nivel: [46, 48], peso: 15 },
+    { especie: 'c020-2', nivel: [46, 48], peso: 15 },
+    { especie: 'c068-2', nivel: [46, 48], peso: 15 },
   ],
 };
 

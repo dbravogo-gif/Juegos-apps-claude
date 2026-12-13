@@ -192,6 +192,12 @@ export const COSAS: Readonly<Record<string, Readonly<Record<string, CosasSala>>>
       h: { textos: solo('Un mapa de Garajonay lleno de flechas a lápiz. Alguien ha escrito encima: «sigue el silbo».') },
     },
   },
+  lapalma: {
+    'casa-santacruzpalma-1': { '+': { objeto: 'superpocion', textos: solo('Una caja de puros vacía que todavía huele a tabaco.') } },
+    'casa-garafia-2': { '+': { objeto: 'cubo-blanco', textos: solo('Una manta de lana de oveja, de las que tejen en Garafía.') } },
+    'casa-llanos-1': { '*': { textos: solo('Bocetos de un mural: una criatura enorme dormida en el fondo de la Caldera, rodeada de pinos.') } },
+    'casa-fuencaliente-2': { '+': { objeto: 'superpocion', textos: solo('Un bote de sal de las salinas, con una etiqueta escrita a mano: «para el abuelo».') } },
+  },
 };
 
 /** Los muebles que se registran en una sala, con su casilla (`"x,y"`), o nada si no tiene. */
