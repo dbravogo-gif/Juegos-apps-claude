@@ -246,7 +246,7 @@ describe('salvajes, objetos y cambios', () => {
     expect(tipos(jugar(false).eventos)).not.toContain('experiencia');
   });
 
-  it('con el repartidor, las que luchan se llevan la mitad y el resto en pie se reparte la otra (D3)', () => {
+  it('con el repartidor, las que luchan se llevan el 60 % y cada una del resto en pie, el 30 % (autor, 2026-12-13)', () => {
     const jugar = (repartir: boolean) => {
       const rival = cr('rama', 3);
       rival.vida = 1;
@@ -259,11 +259,11 @@ describe('salvajes, objetos y cambios', () => {
     expect(sin.map((x) => x.indice)).toEqual([0]);
     const total = sin[0].cantidad;
     const con = jugar(true);
-    // La que luchó, la mitad; las dos en pie que no salieron, un cuarto cada una; la caída, nada.
+    // La que luchó, el 60 %; cada una de las dos en pie que no salieron, el 30 % (no se parte entre ellas); la caída, nada.
     expect(con.map((x) => [x.indice, x.cantidad, x.repartida ?? false])).toEqual([
-      [0, Math.floor(total / 2), false],
-      [1, Math.floor(total / 2 / 2), true],
-      [2, Math.floor(total / 2 / 2), true],
+      [0, Math.floor(total * 0.6), false],
+      [1, Math.floor(total * 0.3), true],
+      [2, Math.floor(total * 0.3), true],
     ]);
   });
 

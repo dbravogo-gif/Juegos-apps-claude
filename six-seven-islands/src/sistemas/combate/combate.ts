@@ -33,7 +33,7 @@ import {
   type Texture,
 } from 'three/webgpu';
 import { CLIMAS, describirMovimiento } from '../../core/describir';
-import { agarrada, climaActual, debeRecargar, delAliado, esperaTransformacion, iniciarCombate, objetivoDe, objetoUtilEnCombate, reemplazar, resolverTurno, type Accion, type EstadoCombate, type Evento, type FichaCombate, type Ref, type Resultado } from '../../core/combate';
+import { agarrada, climaActual, debeRecargar, delAliado, esperaTransformacion, iniciarCombate, objetivoDe, objetoUtilEnCombate, reemplazar, resolverTurno, type Accion, type EstadoCombate, type Evento, type FichaCombate, type Ref, type Resultado, responderOferta } from '../../core/combate';
 import { separar, soltarPiezas, trocear } from '../../arte/despiece';
 import { nombreDe } from '../../core/criatura';
 import { guardarCapturada, MAX_EQUIPO } from '../../core/caja';
@@ -194,7 +194,7 @@ type Fase = 'fuera' | 'entrando' | 'mensajes' | 'menu' | 'barra' | 'saliendo';
  * Qué menú está abierto: el principal, los ataques, la mochila, el equipo, el cambio obligado, la
  * rival a la que atacar, o qué ataque olvidar para aprender uno nuevo (y su «¿seguro?»).
  */
-type Menu = 'raiz' | 'ataques' | 'mochila' | 'equipo' | 'forzado' | 'objetivo' | 'olvidar' | 'olvidar-si';
+type Menu = 'raiz' | 'ataques' | 'mochila' | 'equipo' | 'forzado' | 'objetivo' | 'olvidar' | 'olvidar-si' | 'oferta' | 'oferta-equipo';
 
 interface Opcion {
   html: string;
@@ -556,7 +556,7 @@ export class Combate implements Subsistema {
     const tope = topeDeNivel(GIMNASIOS, this.partida.estado.condiciones, leerMargen());
     this.avisadasTope.clear();
     const r = iniciarCombate(
-      { equipos: [[...propias, ...aliado], rival], formato: this.formato, salvaje: entrenador === null, control: ['jugador', 'ia'], rng, experiencia: true, repartir: this.partida.repartir && (this.partida.mochila.repartidor ?? 0) > 0, rebeldes, ...(tope !== null ? { tope } : {}), ...(campo ? { campo } : {}), ...conAliado },
+      { equipos: [[...propias, ...aliado], rival], formato: this.formato, salvaje: entrenador === null, control: ['jugador', 'ia'], rng, experiencia: true, repartir: this.partida.repartir && (this.partida.mochila.repartidor ?? 0) > 0, rebeldes, ...(tope !== null ? { tope } : {}), ...(entrenador !== null && this.formato === 1 && !aliado.length ? { ofrecerCambio: true } : {}), ...(campo ? { campo } : {}), ...conAliado },
       DATOS,
     );
     this.estado = r.estado;
@@ -931,6 +931,11 @@ export class Combate implements Subsistema {
     this.seguir(r);
   }
 
+  /** Cómo se llama el rival en los mensajes de un uno contra uno: el líder, la líder o el entrenador. */
+  private quienRival(): string {
+    return this.entrenador?.startsWith('lider') ? (LIDERES_EL.has(this.entrenador) ? 'El líder' : 'La líder') : 'El entrenador';
+  }
+
   private seguir(r: Resultado): void {
     this.estado = r.estado;
     this.menu.hidden = true;
@@ -1292,6 +1297,10 @@ export class Combate implements Subsistema {
         case 'desconfusa':
           this.encolar({ texto: `${ev.nombre} ya no está confusa.`, duracion: 1, saltable: true });
           break;
+        case 'ofreceCambio':
+          // El aviso, con el tipo y sin el nombre; la pregunta la hace el menú al acabar los mensajes.
+          this.encolar({ texto: `${this.quienRival()} se prepara para sacar a la siguiente...`, duracion: 1.2, saltable: true });
+          break;
         case 'debilitado': {
           const p = this.pos(ev.ref);
           this.encolar({
@@ -1543,9 +1552,9 @@ export class Combate implements Subsistema {
         this.ctx.eventos.emit('sonido:tocar', { nombre: 'atras' });
         this.eleccion = this.opciones.length - 1;
         this.pintarMenu();
-      } else if (cancelar && this.menuActual !== 'raiz' && this.menuActual !== 'forzado') {
+      } else if (cancelar && this.menuActual !== 'raiz' && this.menuActual !== 'forzado' && this.menuActual !== 'oferta') {
         this.ctx.eventos.emit('sonido:tocar', { nombre: 'atras' });
-        this.abrirMenu(this.menuActual === 'objetivo' ? 'ataques' : this.menuActual === 'olvidar-si' ? 'olvidar' : 'raiz');
+        this.abrirMenu(this.menuActual === 'objetivo' ? 'ataques' : this.menuActual === 'olvidar-si' ? 'olvidar' : this.menuActual === 'oferta-equipo' ? 'oferta' : 'raiz');
       }
       return;
     }
@@ -1586,6 +1595,8 @@ export class Combate implements Subsistema {
     } else if (this.fase === 'mensajes') {
       if (this.estado?.fin) this.terminar();
       else if (this.estado?.pendientes.length) this.abrirMenu('forzado');
+      // Va a salir una del rival: se puede cambiar la tuya (sin gastar turno), sabiendo solo su tipo.
+      else if (this.estado?.oferta) this.abrirMenu('oferta');
       // Dos contra dos con un amigo: si han caído todas las tuyas, tu amigo sigue solo (no decides nada).
       else if (!this.activa(0)) {
         this.texto.textContent = `${this.nombreAliado} sigue luchando...`;
@@ -1719,6 +1730,29 @@ export class Combate implements Subsistema {
         ];
         break;
       }
+      case 'oferta': {
+        // Solo el tipo de la que sale, no cuál es (autor, 2026-12-13): para cambiar con algo de información.
+        const tipo = e.oferta ? DATOS.especies[e.lados[1].equipo[e.oferta.indice]!.especie]!.tipos[0]! : 'comun';
+        texto = `${this.quienRival()} va a sacar una criatura de tipo ${NOMBRE_TIPO.get(tipo) ?? tipo}. ¿Cambias de criatura?`;
+        this.opciones = [
+          { html: boton(`Seguir con ${nombre}`), activa: true, elegir: () => this.seguir(responderOferta(this.estado!, null, DATOS)) },
+          { html: boton('Cambiar de criatura', chipTipo(tipo)), activa: e.lados[0].equipo.some((x, i) => x.vida > 0 && !e.lados[0].activos.includes(i)), elegir: () => this.abrirMenu('oferta-equipo') },
+        ];
+        break;
+      }
+      case 'oferta-equipo': {
+        texto = '¿A quién sacas?';
+        const l = e.lados[0];
+        this.opciones = [
+          ...l.equipo.map((x, indice) => ({
+            html: boton(`${nombreDe(x, DATOS)} · Nv. ${x.nivel}`, `Vida ${x.vida}/${vidaMaxima(x, DATOS)}${l.activos.includes(indice) ? ' · en combate' : ''}`),
+            activa: x.vida > 0 && !l.activos.includes(indice),
+            elegir: () => this.seguir(responderOferta(this.estado!, indice, DATOS)),
+          })),
+          { html: boton('Volver'), activa: true, elegir: () => this.abrirMenu('oferta') },
+        ];
+        break;
+      }
       case 'equipo':
       case 'forzado': {
         texto = '¿A quién sacas?';
@@ -1736,7 +1770,7 @@ export class Combate implements Subsistema {
     }
     this.texto.textContent = texto;
     this.menu.hidden = false;
-    this.menu.classList.toggle('lista', cual === 'mochila' || cual === 'equipo' || cual === 'forzado' || cual === 'objetivo');
+    this.menu.classList.toggle('lista', cual === 'mochila' || cual === 'equipo' || cual === 'forzado' || cual === 'objetivo' || cual === 'oferta-equipo');
     this.menu.classList.toggle('compacto', cual === 'olvidar');
     this.menu.replaceChildren();
     this.botones = this.opciones.map((o) => {
