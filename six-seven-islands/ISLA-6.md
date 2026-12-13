@@ -50,7 +50,7 @@ ser distinto de los de Roca, Aire, Eléctrico, Lucha y Agua. Opciones propuestas
 
 | | Tenerife | La Gomera | La Palma |
 | --- | --- | --- | --- |
-| Salvajes | 26 a 40 | 38 a 45 | 40 a 48 |
+| Salvajes | 26 a 40 | 38 a 45 | 42 a 48 |
 | Entrenadores | 28 a 40 | 40 a 46 | 43 a 49 |
 | Líder | 36 a 38 | 44 a 46 | 50 a 51 |
 
@@ -73,4 +73,17 @@ sigue cerrado hasta el gimnasio de Chipude (lo dijo el autor: el camino «se ha 
 
 ## Estado
 
-Fase 0 (Valle Gran Rey y el barco), hecha (2026-12-13). Fases 1 a 3: pendientes.
+Fase 0 (Valle Gran Rey y el barco), hecha (2026-12-13).
+
+**Fase 1, hecha (2026-12-13):** `herramientas/isla6.py` → `src/data/isla6.ts`, con sus datos (`*-isla6.ts`) y
+`tests/isla6.test.ts`. El mapa tiene 3 de las 7 zonas, en fila de este a oeste: Santa Cruz de La Palma (34 × 30,
+llegada en barco, calle Real con balcones, sin hierba), Los Tilos (36 × 30, laurisilva con niebla y hierba
+obligatoria) y Garafía (40 × 30, pinar y pueblo). La silueta ya deja sitio para las que faltan.
+- Entrenadores: 10 (Santa Cruz 2, Los Tilos 5, Garafía 3), del 43 al 47; 4 obligatorios (el estibador de la cuesta,
+  el excursionista y el guarda de Los Tilos, y el pastor de la garganta de Garafía): 40 %.
+- Salvajes del 42 al 46 (Los Tilos 42 a 44, Garafía 44 a 46; más bajos que lo previsto en el plan, para enlazar con
+  Valle Gran Rey, 43 a 45). Pesca del 42 al 46.
+- El camino a Los Llanos, al sur de Garafía, se abre en la fase 2: de momento el objetivo dice que no está abierto.
+- Las criaturas son las que ya tienen modelo; las de la isla (`PLAN-CRIATURAS.md`) llegan cuando estén.
+
+Fases 2 y 3: pendientes.

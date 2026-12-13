@@ -277,6 +277,10 @@ export const AMBIENTE: Record<string, { mar?: number; viento?: number; volcan?: 
   chipude: { viento: 0.7, pajaros: 0.35 },
   // Valle Gran Rey: el mar al fondo del barranco, y pájaros en el palmeral.
   vallegranrey: { mar: 0.6, pajaros: 0.55, viento: 0.25 },
+  // La Palma. Santa Cruz y su puerto; el barranco de Los Tilos, con pájaros; el pinar de Garafía, con viento.
+  santacruzpalma: { mar: 0.8, pajaros: 0.3, viento: 0.2 },
+  tilos: { pajaros: 0.8, viento: 0.3 },
+  garafia: { pajaros: 0.5, viento: 0.55 },
 };
 const CAPAS = ['mar', 'viento', 'volcan', 'pajaros'] as const;
 type Capa = (typeof CAPAS)[number];

@@ -166,8 +166,8 @@ describe('el cursor de la caja', () => {
 describe('el ordenador de cada refugio', () => {
   const refugios = Object.values(ISLAS).flatMap((isla) => isla.interiores.filter((d) => d.id.startsWith('refugio-')).map((d) => ({ isla: isla.numero, d })));
 
-  it('hay refugios en las cinco islas', () => {
-    expect(new Set(refugios.map((r) => r.isla)).size).toBe(5);
+  it('hay refugios en las seis islas', () => {
+    expect(new Set(refugios.map((r) => r.isla)).size).toBe(6);
   });
 
   it.each(refugios.map((r) => [`${r.isla} · ${r.d.id}`, r.d] as const))('%s: abre la caja desde una casilla a la que se llega', (_, d) => {
