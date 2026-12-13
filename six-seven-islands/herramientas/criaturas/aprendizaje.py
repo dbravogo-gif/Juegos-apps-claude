@@ -56,11 +56,6 @@ HASTA = 50
 # Los que más molestan al principio (cegar y cólera): no antes de este nivel.
 DESDE_MOLESTOS = 12
 MOLESTOS = ('cegar', 'colera')
-# Los de prioridad, no antes del 15, y los de Lucha, no antes del 11 (autor, 2026-12-12: «Kotono no
-# puede tener ataque de lucha al principio, hay muchos tipo roca y normal; y uno de prioridad a nivel
-# tan bajo es demasiado fuerte»).
-DESDE_PRIORIDAD = 15
-DESDE_LUCHA = 11
 
 
 def escalon(poder):
@@ -199,10 +194,6 @@ class Linea:
         mid = self.elegir(k, clave, cands)
         if mid and not otra_categoria and self.marcada(k) and MOV[mid]['categoria'] != self.cats[k] and self.tiene_bueno(k, MOV[mid]['tipo'], esc):
             return None  # de la otra categoría, y ya sabe uno suyo de ese tipo que vale lo mismo
-        if mid and MOV[mid]['prioridad'] > 0:
-            nivel = max(nivel, DESDE_PRIORIDAD)
-        if mid and MOV[mid]['tipo'] == 'lucha':
-            nivel = max(nivel, DESDE_LUCHA)
         return self.poner(k, nivel, mid) if mid else None
 
     def tiene_bueno(self, k, tipo, esc):
