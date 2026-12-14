@@ -120,6 +120,13 @@ export class Entrada implements Subsistema {
     return d;
   }
 
+  /** Una pulsación nueva de dirección, sin las repeticiones de mantenerla (el silbo: cada una, una nota). */
+  pulsacionNueva(): Direccion | null {
+    const d = this.toqueRepetido ? null : this.toque;
+    this.toque = null;
+    return d;
+  }
+
   /**
    * ¿Se ha pulsado esta acción desde la última vez que se preguntó? `cancelar` también se lleva
    * la de `menu` (Z o Esc vuelven en los menús); `menu` solo la suya.

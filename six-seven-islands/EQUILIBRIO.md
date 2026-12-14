@@ -1,6 +1,6 @@
 # Equilibrio de Six-seven islands
 
-Generado el 2026-12-13 con `npm run equilibrio` (`herramientas/simular/`). No se edita a mano.
+Generado el 2026-12-14 con `npm run equilibrio` (`herramientas/simular/`). No se edita a mano.
 
 **Cómo se calcula** (supuestos, para leer los números con cuidado):
 
@@ -40,6 +40,7 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | Comandante (Roque Nublo) | 24/25/26 | 30 / 24 (38) | 44 | 39 | 17250 | 100 % | 100 % |
 | Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 36 / 28 (45) | 53 | 49 | 25470 | 91 % | 96 % |
 | Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 44 / 35 (56) | 62 | 65 | 43870 | 94 % | 100 % |
+| Líder de Mental (Chipude) | 45/45/46/47 | 64 / 51 (81) | 100 | 111 | 128980 | 100 % | 100 % |
 
 ### Inicial de planta
 
@@ -52,6 +53,7 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | Comandante (Roque Nublo) | 24/25/26 | 30 / 24 (38) | 44 | 39 | 17250 | 100 % | 100 % |
 | Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 36 / 29 (46) | 53 | 49 | 25470 | 83 % | 93 % |
 | Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 45 / 35 (56) | 62 | 65 | 43870 | 100 % | 99 % |
+| Líder de Mental (Chipude) | 45/45/46/47 | 64 / 51 (81) | 100 | 111 | 128980 | 100 % | 100 % |
 
 ### Inicial de infernal
 
@@ -64,6 +66,7 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | Comandante (Roque Nublo) | 24/25/26 | 30 / 24 (38) | 44 | 39 | 17250 | 100 % | 100 % |
 | Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 36 / 28 (45) | 53 | 49 | 25470 | 62 % | 86 % |
 | Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 44 / 35 (56) | 62 | 65 | 43870 | 85 % | 100 % |
+| Líder de Mental (Chipude) | 45/45/46/47 | 64 / 51 (81) | 100 | 111 | 128980 | 100 % | 100 % |
 
 ### Inicial de roca
 
@@ -76,6 +79,7 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | Comandante (Roque Nublo) | 24/25/26 | 30 / 24 (38) | 44 | 39 | 17250 | 100 % | 100 % |
 | Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 36 / 28 (45) | 53 | 49 | 25470 | 54 % | 88 % |
 | Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 44 / 35 (56) | 62 | 65 | 43870 | 56 % | 98 % |
+| Líder de Mental (Chipude) | 45/45/46/47 | 64 / 51 (81) | 100 | 111 | 128980 | 97 % | 98 % |
 
 ### Inicial de tierra
 
@@ -88,6 +92,7 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | Comandante (Roque Nublo) | 24/25/26 | 30 / 24 (38) | 44 | 39 | 17250 | 100 % | 100 % |
 | Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 36 / 28 (45) | 53 | 49 | 25470 | 94 % | 99 % |
 | Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 44 / 35 (56) | 62 | 65 | 43870 | 97 % | 100 % |
+| Líder de Mental (Chipude) | 45/45/46/47 | 64 / 51 (81) | 100 | 111 | 128980 | 100 % | 100 % |
 
 ### Inicial de electrico
 
@@ -100,6 +105,7 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | Comandante (Roque Nublo) | 24/25/26 | 30 / 24 (38) | 44 | 39 | 17250 | 100 % | 100 % |
 | Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 36 / 28 (45) | 53 | 49 | 25470 | 60 % | 97 % |
 | Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 44 / 35 (56) | 62 | 65 | 43870 | 100 % | 100 % |
+| Líder de Mental (Chipude) | 45/45/46/47 | 64 / 51 (81) | 100 | 111 | 128980 | 100 % | 100 % |
 
 ## Golpes contra cada jefe (skill `rpg`)
 
@@ -115,6 +121,7 @@ Tu inicial al nivel con que llegas (perfil «normal») contra cada criatura del 
 | Comandante (Roque Nublo) | Chicront 30 (405) | Mineps 24 (390): 2 · 6; Mineps 25 (390): 2 · 5; Mineps 26 (390): 2 · 4 |
 | Los dos líderes, 2 contra 2 (Agaete) | Krantacor 36 (530) | Koloi 29 (525): 2 · 4; Kurokin 28 (474): 1 · 7; Mineps 29 (390): 1 · 5; Tailsan 29 (480): 1 · 7; Seaglide 30 (440): 3 · 5 |
 | Líder de Agua (Puerto de la Cruz) | Krantacor 44 (530) | Polisilla 34 (475): 3 · 7; Seabrune 35 (468): 3 · 7; Sierpajable 35 (468): 2 · 8; Salmastar 36 (410): 3 · 10 |
+| Líder de Mental (Chipude) | Krantacor 64 (530) | Mentug 45 (330): 1 · 7; Petrowstal 45 (460): 1 · 4; Extravious 46 (278): 1 · 6; Glacient 47 (490): 2 · 4 |
 
 ### Inicial de planta
 
@@ -126,6 +133,7 @@ Tu inicial al nivel con que llegas (perfil «normal») contra cada criatura del 
 | Comandante (Roque Nublo) | Sporecko 30 (409) | Kurokin 24 (474): 1 · 5; Kurokin 25 (474): 2 · 4; Kurokin 26 (474): 2 · 4 |
 | Los dos líderes, 2 contra 2 (Agaete) | Transcecko 36 (547) | Koloi 29 (525): 1 · 3; Kurokin 28 (474): 1 · 6; Mineps 29 (390): 1 · 3; Tailsan 29 (480): 2 · 3; Seaglide 30 (440): 2 · 3 |
 | Líder de Agua (Puerto de la Cruz) | Transcecko 45 (547) | Polisilla 34 (475): 1 · 2; Seabrune 35 (468): 1 · 2; Sierpajable 35 (468): 1 · 8; Salmastar 36 (410): 1 · 8 |
+| Líder de Mental (Chipude) | Transcecko 64 (547) | Mentug 45 (330): 1 · 8; Petrowstal 45 (460): 1 · 4; Extravious 46 (278): 1 · 14; Glacient 47 (490): 2 · 2 |
 
 ### Inicial de infernal
 
@@ -137,6 +145,7 @@ Tu inicial al nivel con que llegas (perfil «normal») contra cada criatura del 
 | Comandante (Roque Nublo) | Orejuz 30 (405) | Dragombo 24 (340): 1 · 7; Dragombo 25 (340): 1 · 7; Dragombo 26 (340): 1 · 7 |
 | Los dos líderes, 2 contra 2 (Agaete) | Mimiflam 36 (538) | Koloi 29 (525): 2 · 2; Kurokin 28 (474): 2 · 2; Mineps 29 (390): 1 · 4; Tailsan 29 (480): 2 · 2; Seaglide 30 (440): 2 · 3 |
 | Líder de Agua (Puerto de la Cruz) | Mimiflam 44 (538) | Polisilla 34 (475): 2 · 3; Seabrune 35 (468): 1 · 3; Sierpajable 35 (468): 2 · 2; Salmastar 36 (410): 2 · 3 |
+| Líder de Mental (Chipude) | Mimiflam 64 (538) | Mentug 45 (330): 1 · 9; Petrowstal 45 (460): 1 · 6; Extravious 46 (278): 1 · 12; Glacient 47 (490): 1 · 6 |
 
 ### Inicial de roca
 
@@ -148,6 +157,7 @@ Tu inicial al nivel con que llegas (perfil «normal») contra cada criatura del 
 | Comandante (Roque Nublo) | Uralito 30 (419) | Quillfire 24 (351): 1 · 11; Quillfire 25 (351): 1 · 9; Quillfire 26 (351): 1 · 9 |
 | Los dos líderes, 2 contra 2 (Agaete) | Reactolito 36 (548) | Koloi 29 (525): 2 · 6; Kurokin 28 (474): 3 · 3; Mineps 29 (390): 2 · 7; Tailsan 29 (480): 2 · 3; Seaglide 30 (440): 1 · 4 |
 | Líder de Agua (Puerto de la Cruz) | Reactolito 44 (548) | Polisilla 34 (475): 2 · 5; Seabrune 35 (468): 2 · 4; Sierpajable 35 (468): 4 · 2; Salmastar 36 (410): 2 · 5 |
+| Líder de Mental (Chipude) | Reactolito 64 (548) | Mentug 45 (330): 1 · 5; Petrowstal 45 (460): 1 · 4; Extravious 46 (278): 1 · 7; Glacient 47 (490): 1 · 3 |
 
 ### Inicial de tierra
 
@@ -159,6 +169,7 @@ Tu inicial al nivel con que llegas (perfil «normal») contra cada criatura del 
 | Comandante (Roque Nublo) | Tsuborei 30 (405) | Ampert 24 (320): 1 · 79; Ampert 25 (320): 1 · 79; Ampert 26 (320): 1 · 79 |
 | Los dos líderes, 2 contra 2 (Agaete) | Sunaiki 36 (530) | Koloi 29 (525): 2 · 3; Kurokin 28 (474): 2 · 5; Mineps 29 (390): 1 · 10; Tailsan 29 (480): 2 · 7; Seaglide 30 (440): 2 · 3 |
 | Líder de Agua (Puerto de la Cruz) | Sunaiki 44 (530) | Polisilla 34 (475): 1 · 4; Seabrune 35 (468): 2 · 3; Sierpajable 35 (468): 2 · 5; Salmastar 36 (410): 2 · 4 |
+| Líder de Mental (Chipude) | Sunaiki 64 (530) | Mentug 45 (330): 1 · 8; Petrowstal 45 (460): 1 · 5; Extravious 46 (278): 1 · 6; Glacient 47 (490): 1 · 2 |
 
 ### Inicial de electrico
 
@@ -170,6 +181,7 @@ Tu inicial al nivel con que llegas (perfil «normal») contra cada criatura del 
 | Comandante (Roque Nublo) | Voltorrinco 30 (405) | Aculiso 24 (288): 1 · 5; Aculiso 25 (288): 1 · 5; Aculiso 26 (288): 1 · 5 |
 | Los dos líderes, 2 contra 2 (Agaete) | Umbrayo 36 (530) | Koloi 29 (525): 2 · 2; Kurokin 28 (474): 2 · 4; Mineps 29 (390): 2 · 5; Tailsan 29 (480): 2 · 4; Seaglide 30 (440): 1 · 7 |
 | Líder de Agua (Puerto de la Cruz) | Umbrayo 44 (530) | Polisilla 34 (475): 1 · 6; Seabrune 35 (468): 1 · 5; Sierpajable 35 (468): 2 · 4; Salmastar 36 (410): 1 · 5 |
+| Líder de Mental (Chipude) | Umbrayo 64 (530) | Mentug 45 (330): 1 · 9; Petrowstal 45 (460): 1 · 5; Extravious 46 (278): 1 · 10; Glacient 47 (490): 1 · 4 |
 
 ## Los tres perfiles (inicial de agua)
 
@@ -184,6 +196,7 @@ Nivel de la inicial al llegar a cada jefe; entre paréntesis, si toda la experie
 | Comandante (Roque Nublo) | 21 (27) | 30 (38) | 32 (41) |
 | Los dos líderes, 2 contra 2 (Agaete) | 26 (32) | 36 (45) | 39 (49) |
 | Líder de Agua (Puerto de la Cruz) | 30 (38) | 44 (56) | 46 (58) |
+| Líder de Mental (Chipude) | 35 (44) | 64 (81) | 65 (82) |
 
 ## El dinero que hay en cada isla
 
@@ -193,5 +206,5 @@ Nivel de la inicial al llegar a cada jefe; entre paréntesis, si toda la experie
 | Fuerteventura | 9190 |
 | Gran Canaria | 19500 |
 | Tenerife | 66480 |
-| La Gomera | 37780 |
+| La Gomera | 47680 |
 | La Palma | 82150 |

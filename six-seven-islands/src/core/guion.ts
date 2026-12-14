@@ -28,6 +28,8 @@ export interface Efecto {
   viaje?: number;
   /** Una regata del gimnasio de Agua (el id de su tramo): empieza al acabar el diálogo. */
   regata?: string;
+  /** Un silbo del gimnasio de Chipude (su id, en `DatosIsla.silbos`): se escucha y se repite al acabar el diálogo. */
+  silbo?: string;
   /** Una parada de la guagua de la isla (su id, en `DatosIsla.paradas`): se va al acabar el diálogo. */
   guagua?: string;
   /** Un objeto que se recibe (uno). El diálogo dice cuál. */

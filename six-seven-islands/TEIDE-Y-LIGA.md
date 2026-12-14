@@ -1,0 +1,89 @@
+# El Teide y la Liga: plan (2026-12-14)
+
+Pedido por el autor el 2026-12-14. No podía aprobar el plan, así que se construye por fases pequeñas y publicadas
+(⚠️ excepción R1). Lo de historia está marcado como **propuesta**: el autor la cierra con ChatGPT
+(`HISTORIA-DUDAS.md`) y se cambia en un solo archivo de guion.
+
+## El recorrido
+
+1. **Las Cañadas** (ya hecho): la puerta del Sello al pie del cono.
+2. **La puerta del Sello se abre** con las pintaderas. Ahí se descubre Chano y lucháis dos contra dos,
+   tú con tu segundo amigo contra Chano y su comandante.
+3. **El corazón del Teide:** una cueva grande, de varias salas que suben por dentro del volcán hacia la
+   cumbre. Está hecha de salas encadenadas, cada una con su paisaje:
+   - **El vestíbulo del Sello:** pintaderas grabadas en la roca y la primera boca del Sello, sin riesgo.
+   - **Las galerías de lava:** ríos de lava, las bocas del Sello por parejas y los soldados de Chano.
+   - **El lago de la Guardiana:** un lago subterráneo con un objeto y criaturas de agua y de hielo.
+   - **La Cueva del Hielo,** un ramal: la sala de Hieltitan, cerrada hasta ganar la Liga.
+   - **La cámara de Magecora,** al fondo: la leyenda encerrada, que retumba; se abre tras la Liga.
+   - **La estación vieja:** el túnel de servicio del teleférico, con refugio y tienda antes del pico.
+4. **El teleférico:** de la estación vieja a La Rambleta, con un fundido como la guagua.
+5. **La cumbre:** el cráter con sus fumarolas, el mar de nubes alrededor, la estación de arriba y la
+   **torre de la Liga** (modelo de Meshy).
+6. **La Liga, por dentro:** se entra a un vestíbulo con enfermera y tienda. Después, un piso por
+   guardián, cada uno con su sala, y la escalera al siguiente solo se abre al vencerle. Arriba, el
+   campeón.
+
+## La mecánica nueva: las bocas del Sello
+
+Son anillos de luz con el dibujo de una pintadera, por parejas del mismo color. Al pisar una, apareces
+en su pareja. Ningún gimnasio tiene algo parecido (regla del 2026-11-22). Se enseñan sin riesgo en el
+vestíbulo, con una sola pareja y el camino a la vista. En las galerías se combinan con la lava, que
+corta el paso, y con soldados que vigilan la salida de una boca.
+
+## La historia (propuesta)
+
+- **Qué quiere Chano** (duda 7): despertar a Magecora, la leyenda infernal encerrada, y atarla a él con
+  el Sello. Con ella, su pueblo mandaría sobre los otros cinco, como antes del pacto.
+- **En la puerta:** «Gracias por juntarlas todas». Pierde y se mete en el Teide antes de que se cierre.
+- **En la cueva:** sus soldados te cierran el paso. En la cámara de Magecora el Sello no se completa: le
+  faltan las leyendas. Chano, furioso, rompe el suelo y huye por el teleférico.
+- **En la cumbre:** el operario del teleférico vio subir a Chano. La Liga lo ha retenido en la torre: los
+  guardianes no dejan pasar a nadie que no les gane.
+- **La Liga:** cuatro guardianes, uno por piso, y el campeón arriba. El campeón es **tu rival**, el
+  amigo, que llegó antes; ganarle cierra la historia de los dos (como el rival de la primera generación
+  de Pokémon: la idea, no la obra). Alternativa: un campeón nuevo, y el rival, antes del primer piso.
+- **Tras la Liga:** el pacto se renueva en lo alto de la torre, y despiertan las leyendas que faltan: la
+  de la cima (Quetzaón), Hieltitan en la Cueva del Hielo y Magecora en su cámara. Chano, ya sin
+  poder, se queda en la cumbre, arrepentido.
+
+**Mientras no exista El Hierro,** la puerta se abre con la pintadera de La Palma (`gimnasio6-vencido`)
+y la escena del señor (`isla6-completada`). Al hacer El Hierro se cambia por su condición.
+
+## Los cuatro guardianes y el campeón (propuesta)
+
+| Piso | Guardián | Tipo | Sala | Niveles |
+| --- | --- | --- | --- | --- |
+| 1 | La guardiana del volcán | Infernal | lava y basalto | 57-58 |
+| 2 | El guardián del mar de nubes | Aire y Hielo | nubes por el suelo | 58-59 |
+| 3 | La guardiana de los antiguos | Ancestral y Espectral | pintaderas y estatuas | 59-60 |
+| 4 | El guardián de las estrellas | Mental y Oscuridad | a oscuras, con estrellas | 60-61 |
+| 5 | El campeón | Variado | la cima de la torre | 62-64 |
+
+Cueva: salvajes 53-56 y soldados 55-57. Legendarias tras la Liga, a nivel 65 (Magecora, 70). Los niveles
+dejan sitio a El Hierro (52-56), que va entre La Palma y el Teide.
+
+## Meshy (hasta 1000 créditos; saldo al empezar: 3240)
+
+| Qué | Cómo | Créditos |
+| --- | --- | --- |
+| Torre de la Liga | imagen (nano-banana-pro) + 3D con textura (meshy 7.5) | ≈ 40 (con un repaso, 80) |
+| Estación y cabina del teleférico | dos imágenes + dos 3D | ≈ 80 |
+| Cristales y bocas del Sello | una imagen + un 3D | ≈ 40 |
+| Magecora (de la lámina del autor) | imagen limpia + 3D + rig | ≈ 60 |
+| Fondos de combate: la Liga y la cueva | dos imágenes | ≈ 20 |
+
+Total previsto: unos 300. Cada tarea se apunta en `conceptos/criaturas/meshy-tareas.json`.
+
+## Fases
+
+1. **Gimnasios de Chipude (el silbo) y de la Caldera (los brotes)**, con las mecánicas recomendadas
+   (⚠️ excepción a la regla de elegir: el autor no podía).
+2. **La puerta del Sello y el corazón del Teide**, con las bocas del Sello y las salas de las leyendas.
+3. **El teleférico, la cumbre y la torre**, con los modelos de Meshy.
+4. **La Liga por dentro**, con los cuatro guardianes, el campeón y las leyendas tras ganarla.
+5. **La revisión completa** (`REVISION-2026-12.md`): código, rendimiento, casillas y herramientas
+   gratis de IA.
+
+En el modo desarrollador, **«Abrirlo todo»** da todas las pintaderas y condiciones para probar el Teide
+y la Liga sin jugar antes las islas.

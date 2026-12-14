@@ -136,6 +136,12 @@ export const EFECTOS = {
   llamadaLeyenda: { onda: 'square', desde: 440, hasta: 440, duracion: 0.12, volumen: 0.1, notas: [0, 7, 12, 15, 19, 24], retraso: 0.45 },
   brillo: { onda: 'triangle', desde: 1319, hasta: 1319, duracion: 0.06, volumen: 0.06, notas: [0, 7] },
   brilloLargo: { onda: 'triangle', desde: 1319, hasta: 1319, duracion: 0.06, volumen: 0.07, notas: [0, 4, 7, 12] },
+  // El silbo de Chipude (2026-12-14): cada dirección, un silbido distinto. Arriba sube, abajo baja; a la
+  // derecha, dos golpes agudos, y a la izquierda, uno grave que se dobla.
+  silboN: { onda: 'sine', desde: 1500, hasta: 2300, duracion: 0.32, volumen: 0.16, ataque: 0.04 },
+  silboS: { onda: 'sine', desde: 1700, hasta: 950, duracion: 0.32, volumen: 0.16, ataque: 0.04 },
+  silboE: { onda: 'sine', desde: 1900, hasta: 2000, duracion: 0.12, volumen: 0.15, notas: [0, 2] },
+  silboO: { onda: 'sine', desde: 1150, hasta: 1250, duracion: 0.16, volumen: 0.16, notas: [0, -4] },
   campana: { onda: 'sine', desde: 440, hasta: 438, duracion: 1.6, volumen: 0.06, acorde: [1, 2, 3.01, 4.2, 5.4], retraso: 0.2 },
 } as const satisfies Record<string, DefEfecto>;
 
