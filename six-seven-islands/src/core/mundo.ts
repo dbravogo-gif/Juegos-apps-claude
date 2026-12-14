@@ -119,6 +119,8 @@ export type Direccion = 'n' | 's' | 'e' | 'o';
  */
 export type Condicion =
   | 'inicial-elegida'
+  /** Has desayunado con tu amigo en el bar y le has puesto nombre: hasta entonces no se elige compañera (autor, 2026-12-14). */
+  | 'amigo-conocido'
   | 'anciano'
   | 'gimnasio-vencido'
   /** Se zarpa por primera vez de Morro Jable a Gran Canaria. */
@@ -184,7 +186,7 @@ export type Condicion =
   | 'chano-huye'
   /** Has ganado la Liga, en la torre de la cumbre del Teide: despiertan las leyendas que faltan. */
   | 'liga-vencida';
-export const TODAS_LAS_CONDICIONES: ReadonlySet<Condicion> = new Set(['inicial-elegida', 'anciano', 'gimnasio-vencido', 'mensaje-rival', 'soldados-fuego']);
+export const TODAS_LAS_CONDICIONES: ReadonlySet<Condicion> = new Set(['inicial-elegida', 'amigo-conocido', 'anciano', 'gimnasio-vencido', 'mensaje-rival', 'soldados-fuego']);
 
 export interface Personaje {
   id: string;
