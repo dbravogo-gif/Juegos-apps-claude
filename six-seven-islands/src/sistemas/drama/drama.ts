@@ -35,6 +35,8 @@ export class Drama implements Subsistema {
   private objetivo = 0;
   private ritmo = 1;
   private enEscena = false;
+  /** El puzle de glifos que arde en la escena de ahora (se calma al acabar). */
+  private glifos = '';
   private zona = '';
   /** Los focos encendidos (en el mundo) y sus conos. */
   private focos: Vector3[] = [];
@@ -61,6 +63,7 @@ export class Drama implements Subsistema {
       ctx.eventos.on('drama:empieza', () => (this.enEscena = true)),
       ctx.eventos.on('drama:fin', () => {
         this.enEscena = false;
+        this.personaje.arderGlifos(this.glifos, false);
         // Las luces de la sala suben despacio (en la cima, mientras habla el campeón).
         this.objetivo = this.penumbra();
         this.ritmo = Math.max(0.05, Math.abs(this.nivel - this.objetivo)) / SUBIR_LUCES;
@@ -113,6 +116,13 @@ export class Drama implements Subsistema {
         break;
       case 'aparecer':
         this.personaje.aparecer(p.personaje, p.como, p.segundos);
+        break;
+      case 'fundir':
+        this.personaje.fundir(p.personaje, p.segundos);
+        break;
+      case 'glifos':
+        this.glifos = p.puzle;
+        this.personaje.arderGlifos(p.puzle, true);
         break;
       case 'sonido':
         ctx.eventos.emit('sonido:tocar', { nombre: p.nombre });

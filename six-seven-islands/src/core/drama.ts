@@ -27,6 +27,10 @@ export type PasoEscena = (
   /** El rótulo grande: el nombre de quien espera y, debajo, lo que es. `{amigo}` es el nombre de tu amigo. */
   | { tipo: 'rotulo'; titulo: string; subtitulo?: string; segundos: number }
   | { tipo: 'esperar'; segundos: number }
+  /** Una cosa que se deshace (el permafrost de Hieltitan, que funde el fuego): se encoge y se va. */
+  | { tipo: 'fundir'; personaje: string; segundos: number }
+  /** Las estelas de un puzle de glifos arden a la vez (core/glifos.ts), antes de lo que despiertan. */
+  | { tipo: 'glifos'; puzle: string }
 ) & {
   /** Segundos que se espera tras empezar este paso antes de seguir (0 si no se dice: van a la vez). */
   tras?: number;

@@ -136,6 +136,11 @@ export type Condicion =
   | `vencido:${string}`
   /** Ya se ha visto una escena de revelación (core/drama.ts): `escena:<id>`. */
   | `escena:${string}`
+  /** Un glifo encendido (`glifo:<puzle>:<glifo>`) y el puzle entero resuelto (`glifos:<puzle>`; core/glifos.ts). */
+  | `glifo:${string}`
+  | `glifos:${string}`
+  /** Un hielo que no se funde nunca, fundido por una criatura de fuego (el permafrost de Hieltitan). */
+  | `fundido:${string}`
   | `palanca:${string}`
   | `aspas:${string}`
   /** Un recado cumplido (HISTORIA.md): `recado:<id>`. */
@@ -227,6 +232,16 @@ export interface Personaje {
    * Solo deja de estar al capturarla (`vencido:<id>`, que va en su `sin`): si cae, vuelve a esperar.
    */
   leyenda?: { especie: string; nivel: number };
+  /**
+   * Una estela de piedra, no una persona (los glifos del cráter; core/glifos.ts). Con `glifo`, se toca
+   * y se enciende; sin él, es la inscripción, que se lee con su guion.
+   */
+  estela?: { puzle: string; glifo?: string };
+  /**
+   * Una pared de hielo que solo funde una criatura de `tipo` del equipo, y desde `con` (antes no se
+   * sabe cómo): al fundirla se cumple `funde`, que empieza su escena (el permafrost de Hieltitan).
+   */
+  permafrost?: { tipo: string; funde: Condicion; con?: Condicion };
 }
 
 /** ¿Está el personaje, con estas condiciones cumplidas? Sin condiciones, se da por presente. */

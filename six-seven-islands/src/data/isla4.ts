@@ -905,6 +905,12 @@ export const ISLA_4: DefIsla = {
         { id: 'aspirante-cumbre-2', x: 16, y: 11, mira: 's', entrenador: { vision: 2, obligatorio: false }, frase: 'Entreno junto a las fumarolas: el calor del cráter curte a cualquiera.' },
         { id: 'leyenda-quetzaon', x: 19, y: 2, mira: 's', leyenda: { especie: 'c101', nivel: 65 }, con: 'escena:quetzaon', sin: 'vencido:leyenda-quetzaon' },
         { id: 'chano-cumbre', x: 15, y: 10, mira: 'o', uniforme: 'tuyo', con: 'liga-vencida' },
+        { id: 'inscripcion-crater', x: 19, y: 9, mira: 's', estela: { puzle: 'quetzaon' } },
+        { id: 'estela-sol', x: 21, y: 7, mira: 'e', estela: { puzle: 'quetzaon', glifo: 'sol' } },
+        { id: 'estela-montana', x: 16, y: 8, mira: 's', estela: { puzle: 'quetzaon', glifo: 'montana' } },
+        { id: 'estela-serpiente', x: 21, y: 3, mira: 'e', estela: { puzle: 'quetzaon', glifo: 'serpiente' } },
+        { id: 'estela-viento', x: 18, y: 3, mira: 'n', estela: { puzle: 'quetzaon', glifo: 'viento' } },
+        { id: 'estela-luna', x: 16, y: 3, mira: 'n', estela: { puzle: 'quetzaon', glifo: 'luna' } },
       ],
       objetos: [{ id: 'superpocion-cumbre', x: 21, y: 15, objeto: 'superpocion' }],
       alturas: [

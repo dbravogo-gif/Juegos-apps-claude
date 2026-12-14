@@ -69,15 +69,29 @@ Cada guardián lleva seis criaturas finales, todas de uno de sus dos tipos (`tes
 Cueva: salvajes 53-56 y soldados 55-57. Legendarias tras la Liga, a nivel 65 (Magecora, 70). Los niveles
 dejan sitio a El Hierro (52-56), que va entre La Palma y el Teide.
 
-## El drama antes de cada revelación (hecho en parte, 2026-12-14)
+## El drama antes de cada revelación (hecho salvo Soulbiter, 2026-12-14)
 
 Autor: «la liga, la cueva y los lugares de los legendarios deben ser especiales, épicos, y mejor si conseguimos
 dar algo de drama o incertidumbre al momento antes de ver lo que hay». Herramienta común: las escenas
 (`core/drama.ts`, datos en `data/escenas.ts`, se pintan en el subsistema «drama»): luz que baja o sube,
 focos, temblor, cámara hacia alguien, figura que surge, crece o baja del cielo, y rótulo grande. Cada
-legendaria, distinta (autor): Quetzaón, el temblor (hecho); Hieltitan, descifrar unas runas; Soulbiter, las
-luces que se apagan en un cementerio, tras El Hierro y antes de la Liga, con alguien que avisa de que algo ha
-despertado. La Liga: pisos a media luz y la cima con el campeón sorpresa (hecho).
+legendaria, distinta (autor). La Liga: pisos a media luz y la cima con el campeón sorpresa (hecho).
+
+- **Quetzaón, los jeroglíficos** (autor, 2026-12-14: «que sean los jeroglíficos, pega más»; hecho). Cinco
+  estelas con un glifo cada una rodean el cráter (sol, montaña, serpiente, viento, luna; `data/glifos.ts`) y
+  una inscripción al sur cuenta el orden con acertijos: «el ojo de fuego», «la que nunca se mueve», «la que no
+  tiene patas», «el que nadie ve», «el ojo de plata». Cada estela dice lo que tiene tallado, no su nombre: hay
+  que descifrarlo. Bien tocado, el glifo se enciende en oro y echa un haz al cielo; fuera de orden, se apagan
+  todos (`core/glifos.ts`). Antes de la Liga, la piedra está fría. Con los cinco, arden a la vez, se oscurece,
+  sopla el viento y Quetzaón baja entre los haces.
+- **Hieltitan, el permafrost** (autor, 2026-12-14: «llevar un pokemon tipo fuego y usarlo para quemar un
+  permafrost»; hecho). Al fondo de la Cueva del Hielo, una pared de hielo azul con una sombra dentro tapa una
+  gruta. La historia: los neveros sacaban hielo de esa cueva para la isla, y contaban que esa pared no la abría
+  ningún pico, solo el fuego de una criatura; la guardiana de la cima te lo recuerda al ganar la Liga. Con una
+  criatura Infernal con fuerzas en el equipo, se le pide (la pregunta empieza en «No»): llamarada, el hielo cruje,
+  se calienta y se deshace en vapor, y Hieltitan se despereza en la gruta.
+- **Soulbiter, el apagón en un cementerio** (pendiente): las luces se apagan, ambiente de miedo por algún suceso,
+  tras El Hierro y antes de la Liga, con alguien que avisa de que algo ha despertado y dónde.
 
 ## Meshy (hasta 1000 créditos; saldo al empezar: 3240)
 

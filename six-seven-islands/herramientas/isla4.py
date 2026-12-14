@@ -396,7 +396,7 @@ zonas['canadas'] = dict(nombre='Las Cañadas del Teide', origen=(-90, 50), z=z, 
 # (dentro del Teide) o desde Las Cañadas. Una meseta de picón por encima del mar de nubes (`x`), con la
 # estación de arriba al suroeste, el cráter con sus fumarolas al este (malpaís con criaturas y conos) y, en
 # lo más alto, la torre de la Liga (`G`, modelo de Meshy). Un aspirante a la Liga vigila la explanada de la
-# torre. Tras ganar la Liga, Quetzaón se posa en el borde del cráter y Chano espera, arrepentido.
+# torre. Tras ganar la Liga, las estelas del cráter despiertan a Quetzaón y Chano espera, arrepentido.
 z = Z(26, 22, '_'); z.borde('x')
 z.r(0, 18, 26, 4, 'x'); z.r(0, 0, 3, 18, 'x'); z.r(23, 0, 3, 18, 'x'); z.r(0, 0, 26, 1, 'x')   # el mar de nubes, alrededor
 z.r(4, 12, 5, 4, 'M')                                           # la estación de arriba del teleférico
@@ -567,6 +567,14 @@ PERSONAJES['cumbre'] = [
    # Tras la Liga (TEIDE-Y-LIGA.md): Quetzaón, en el borde del cráter, y Chano, arrepentido.
    "{ id: 'leyenda-quetzaon', x: 19, y: 2, mira: 's', leyenda: { especie: 'c101', nivel: 65 }, con: 'escena:quetzaon', sin: 'vencido:leyenda-quetzaon' }",
    "{ id: 'chano-cumbre', x: 15, y: 10, mira: 'o', uniforme: 'tuyo', con: 'liga-vencida' }",
+   # Los glifos del cráter (data/glifos.ts; autor, 2026-12-14): cinco estelas en el borde, que se tocan
+   # desde la senda (no tapan el paso alrededor), y la inscripción con el acertijo, al sur.
+   "{ id: 'inscripcion-crater', x: 19, y: 9, mira: 's', estela: { puzle: 'quetzaon' } }",
+   "{ id: 'estela-sol', x: 21, y: 7, mira: 'e', estela: { puzle: 'quetzaon', glifo: 'sol' } }",
+   "{ id: 'estela-montana', x: 16, y: 8, mira: 's', estela: { puzle: 'quetzaon', glifo: 'montana' } }",
+   "{ id: 'estela-serpiente', x: 21, y: 3, mira: 'e', estela: { puzle: 'quetzaon', glifo: 'serpiente' } }",
+   "{ id: 'estela-viento', x: 18, y: 3, mira: 'n', estela: { puzle: 'quetzaon', glifo: 'viento' } }",
+   "{ id: 'estela-luna', x: 16, y: 3, mira: 'n', estela: { puzle: 'quetzaon', glifo: 'luna' } }",
 ]
 OBJETOS = {'santacruz': ["{ id: 'superpocion-sanabria', x: 23, y: 1, objeto: 'superpocion' }"],
            'laguna': ["{ id: 'pocion-vega', x: 6, y: 24, objeto: 'pocion' }"],

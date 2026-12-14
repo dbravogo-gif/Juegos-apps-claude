@@ -51,6 +51,8 @@ import { biselado } from '../mundo/terreno';
 import { aMaterialDelJuego, cargarModelo, rutaModelo } from '../../arte/modelos';
 import { figuraCriatura, materialColor } from '../../arte/criaturas3d';
 import { MODELO_DE } from '../../data/combate-prueba';
+import { figuraEstela, figuraPermafrost, type Estela, type Permafrost } from '../../arte/estelas';
+import { glifoEncendido } from '../../core/glifos';
 import { PERSONAS, PERSONA_JUGADOR, personaDe, type DefPersona, type NombrePersona } from '../../arte/personas';
 import type { Ctx, Subsistema } from '../../motor/motor';
 import type { Partida } from '../partida/partida';
@@ -202,6 +204,13 @@ export class Personaje implements Subsistema {
   private leyendas = new Map<string, { raiz: Object3D; suelo: number }>();
   /** Las que están apareciendo en una escena. */
   private apariciones = new Map<Object3D, { como: 'surgir' | 'crecer' | 'bajar'; t: number; segundos: number; y: number }>();
+  /** Las estelas de los glifos (core/glifos.ts), con cómo están: 0 apagada, 1 encendida, 2 ardiendo. */
+  private estelas: { p: DefPersonaje; e: Estela; estado: number }[] = [];
+  /** Los puzles de glifos que arden en su escena (los haces más fuertes, hasta que acaba). */
+  private ardiendo = new Set<string>();
+  /** El permafrost de cada sala, por id, y los que se están fundiendo (segundos que llevan y que duran). */
+  private permafrosts = new Map<string, Permafrost>();
+  private fusiones = new Map<string, { t: number; segundos: number }>();
   /** Los que solo están con ciertas condiciones (soldados, siluetas): se enseñan o se esconden. */
   private condicionados: { p: DefPersonaje; raiz: Object3D }[] = [];
   /** Los de uniforme, por hacer hasta saber de qué color va (el del pueblo que te persigue). */
@@ -327,6 +336,28 @@ export class Personaje implements Subsistema {
                 this.lugarDe.set(f, this.lugar(z.id));
                 f.visible = presente(p, this.partida.estado.condiciones);
               });
+            continue;
+          }
+          // Las estelas de los glifos y el permafrost (arte/estelas.ts): piedra y hielo, no personas.
+          if (p.estela || p.permafrost) {
+            const k = enIsla(mapa, z.id, p.x, p.y);
+            const [x, y] = deClave(k);
+            let raiz: Object3D;
+            if (p.estela) {
+              const e = figuraEstela(p.estela.glifo);
+              this.estelas.push({ p, e, estado: 0 });
+              raiz = e.raiz;
+            } else {
+              const f = figuraPermafrost();
+              this.permafrosts.set(p.id, f);
+              raiz = f.raiz;
+            }
+            raiz.position.set(x, pies(mapa.casillas.get(k)), y);
+            raiz.rotation.y = GIRO[p.mira];
+            ctx.escena.add(raiz);
+            this.objetos.push(raiz);
+            this.condicionados.push({ p, raiz });
+            this.lugarDe.set(raiz, this.lugar(z.id));
             continue;
           }
           // Los de uniforme se hacen al saber qué pueblo te persigue (al elegir inicial).
@@ -622,6 +653,37 @@ export class Personaje implements Subsistema {
   }
 
   /** Avanza las apariciones: la curva sale de golpe y frena al final (con un pequeño rebote al crecer). */
+  /** Los glifos de un puzle arden a la vez (su escena) o vuelven a brillar en calma (al acabar). */
+  arderGlifos(puzle: string, si: boolean): void {
+    if (si) this.ardiendo.add(puzle);
+    else this.ardiendo.delete(puzle);
+  }
+
+  /** El permafrost empieza a fundirse: en `segundos` ya no está (lo quita su condición al acabar la escena). */
+  fundir(id: string, segundos: number): void {
+    if (this.permafrosts.has(id)) this.fusiones.set(id, { t: 0, segundos });
+  }
+
+  /** Cada glifo, encendido si su condición se cumple; y lo que se funde, un poco más. */
+  private animarCosas(dt: number): void {
+    const cond = this.partida.estado.condiciones;
+    for (const s of this.estelas) {
+      const { puzle, glifo } = s.p.estela!;
+      if (!glifo) continue;
+      const estado = cond.includes(glifoEncendido(puzle, glifo)) ? (this.ardiendo.has(puzle) ? 2 : 1) : 0;
+      if (estado !== s.estado) {
+        s.estado = estado;
+        s.e.encender(estado > 0, estado === 2);
+      }
+    }
+    for (const [id, f] of this.fusiones) {
+      f.t += dt;
+      const k = Math.min(1, f.t / f.segundos);
+      this.permafrosts.get(id)?.fundir(1 - (1 - k) ** 2);
+      if (k >= 1) this.fusiones.delete(id);
+    }
+  }
+
   private animarApariciones(dt: number): void {
     for (const [r, a] of this.apariciones) {
       a.t += dt;
@@ -881,6 +943,7 @@ export class Personaje implements Subsistema {
     this.ocultarVisionesVencidas();
     this.presentes(ctx);
     if (this.apariciones.size) this.animarApariciones(dt);
+    if (this.estelas.length || this.fusiones.size) this.animarCosas(dt);
     this.reloj += dt;
     if (this.tExclamacion >= 0) {
       // Salta y se queda un momento; dura lo mismo que la espera de «partida» (0,75 s).

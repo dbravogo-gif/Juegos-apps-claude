@@ -116,6 +116,14 @@ export const EFECTOS = {
   'gruñido': { onda: 'ruido', desde: 700, hasta: 260, duracion: 1.3, volumen: 0.13, filtro: 'bandpass', q: 2.5, ataque: 0.1 },
   ventolera: { onda: 'ruido', desde: 900, hasta: 500, duracion: 1.8, volumen: 0.1, filtro: 'bandpass', q: 0.9, ataque: 0.7 },
   susurro: { onda: 'ruido', desde: 2400, hasta: 1500, duracion: 1.4, volumen: 0.07, filtro: 'bandpass', q: 3, granos: 3, separacion: 0.4, ataque: 0.3 },
+  // Las legendarias (autor, 2026-12-14). El glifo de Quetzaón: un golpe en la piedra y un acorde hueco
+  // que vibra; al fallar, los glifos se apagan con un acorde que cae y un retumbo. El permafrost de
+  // Hieltitan: la llamarada (un soplo que sube), el hielo que cruje (chasquidos sueltos) y el vapor.
+  glifo: { onda: 'sine', desde: 330, hasta: 330, duracion: 0.9, volumen: 0.07, acorde: [1, 1.5, 2], ataque: 0.12, con: 'chasquido' },
+  glifosApagan: { onda: 'sine', desde: 330, hasta: 110, duracion: 0.8, volumen: 0.08, acorde: [1, 1.19], con: 'retumbo' },
+  llamarada: { onda: 'ruido', desde: 400, hasta: 1600, duracion: 1.4, volumen: 0.16, filtro: 'bandpass', q: 0.7, ataque: 0.25, con: 'retumbo' },
+  crujido: { onda: 'ruido', desde: 3000, hasta: 1200, duracion: 0.05, volumen: 0.14, filtro: 'bandpass', q: 1.5, granos: 6, separacion: 0.13 },
+  vapor: { onda: 'ruido', desde: 6000, hasta: 4000, duracion: 2.2, volumen: 0.06, filtro: 'highpass', q: 0.5, ataque: 0.3 },
   // Por rango (autor, 2026-11-27: «más épico cuanto mejor sea, además de un sonido para
   // legendarios»). Cada rango añade algo al anterior, todo en La: el 1, un barrido corto; el 2, el
   // barrido de siempre; el 3, un arpegio mayor encima; el 4, un arpegio más alto y un redoble; el 5,

@@ -167,9 +167,13 @@ describe('el Teide por dentro: niveles y legendarias', () => {
     }
   });
 
-  it('la legendaria de la Cueva del Hielo espera a la Liga, se combate desde su diálogo y, capturada, se va', () => {
+  it('la legendaria de la Cueva del Hielo espera tras el permafrost, se combate desde su diálogo y, capturada, se va', () => {
     const p = sala('teide-hielo').personajes.find((x) => x.leyenda)!;
-    expect(p.con).toBe('liga-vencida');
+    // Sale en la escena del deshielo (autor, 2026-12-14): el permafrost solo lo funde una Infernal, tras la Liga.
+    expect(p.con).toBe('escena:hieltitan');
+    const hielo = sala('teide-hielo').personajes.find((x) => x.permafrost)!;
+    expect(hielo.permafrost).toEqual({ tipo: 'infernal', funde: 'fundido:hieltitan', con: 'liga-vencida' });
+    expect(hielo.sin).toBe('escena:hieltitan');
     expect(p.sin).toBe(`vencido:${p.id}`);
     expect(DATOS.especies[p.leyenda!.especie]).toBeDefined();
     expect(GUION_TEIDE[p.id]!.some((e) => e.dialogo.efecto?.leyenda === p.id)).toBe(true);

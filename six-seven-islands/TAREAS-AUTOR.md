@@ -123,19 +123,26 @@ portátiles.
 
 En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a otra isla»).
 
+**Nuevo (2026-12-14, 3.ª tanda): las dos legendarias como pediste.** Modo desarrollador → Tenerife.
+- **Quetzaón, los jeroglíficos** (la cumbre, tras ganar la Liga): lee la piedra ancha al sur del cráter; es un
+  acertijo. Luego toca las cinco estelas en el orden que dice (cada una te cuenta lo que tiene tallado). Bien, se
+  encienden en oro; mal, se apagan todas. Con las cinco, baja Quetzaón. Pista si te atascas: sol, montaña,
+  serpiente, viento, luna.
+- **Hieltitan, el permafrost** (Cueva del Hielo, más allá del lago de la guardiana, tras ganar la Liga): lleva
+  una criatura Infernal y habla con la pared de hielo del fondo. Se funde y sale él.
+- Puntúa de 1 a 5: ¿el acertijo se entiende sin la pista? ¿Fundir el hielo se siente épico o corto?
+
 **Nuevo (2026-12-14, 2.ª tanda): el drama antes de cada revelación.** Tu petición: «especiales, épicos, con
 drama o incertidumbre antes de ver lo que hay».
 - **Cada piso de la Liga** se entra a media luz, con el guardián bajo un foco; al avanzar se encienden las luces
   con el sonido de su piso y sale su rótulo grande («Guardiana del volcán · Infernal · Roca»). Luego te reta.
 - **La cima**, a oscuras, con alguien de espaldas al fondo. Al avanzar, los focos se encienden por parejas; el
   último, sobre él. Se da la vuelta: tu amigo, con su nombre en grande. Nadie te dice antes quién es.
-- **Quetzaón** (tras ganar la Liga, al acercarte al borde del cráter): tiembla la montaña, una sombra tapa el
-  sol y baja del cielo con un temblor enorme. Antes no se le ve.
 - **La cumbre** ahora flota sobre un mar de nubes (no se ven el mar ni el pueblo), y ante la torre la cámara se
   aleja para que quepa entera.
 - **Arreglos del probador:** perder en la Liga te deja en su vestíbulo; el campeón tiene la figura de tu amigo;
   cada guardián va de su color; reja de hierro; un fondo de combate por piso.
-- Puntúa de 1 a 5: ¿te da intriga la cima antes de saber quién es? ¿La bajada de Quetzaón impresiona? ¿Los
+- Puntúa de 1 a 5: ¿te da intriga la cima antes de saber quién es? ¿Los
   rótulos son demasiado grandes o están bien?
 
 **Nuevo (2026-12-14): la cumbre del Teide y la Liga.** Modo desarrollador → Viajar a otra isla → Tenerife →
@@ -146,7 +153,7 @@ Viajar a una zona → La cumbre del Teide (de verdad se sube en el teleférico, 
   Eléctrico), la laurisilva (Planta y Veneno), las nubes (Aire y Hielo), los antiguos (Espectral y Tierra),
   el terrero de lucha canaria (Acero y Lucha) y las estrellas (Mental y Oscuridad). En la cima, el campeón:
   tu amigo. Puedes bajar a curarte cuando quieras; los vencidos no vuelven a luchar.
-- **Tras ganarla:** Chano arrepentido en la cumbre y Quetzaón en el borde del cráter.
+- **Tras ganarla:** Chano arrepentido en la cumbre; las estelas del cráter y el permafrost despiertan.
 - Puntúa de 1 a 5: ¿la torre se ve «bastante guapa» por fuera? ¿Cada piso se distingue? ¿Ocho combates
   seguidos se hacen largos o bien? ¿La historia (Chano, el Sello, tu amigo campeón) te convence?
 
