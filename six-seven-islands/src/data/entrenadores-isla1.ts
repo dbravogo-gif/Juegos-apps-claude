@@ -95,6 +95,10 @@ const OFICIO: Readonly<Record<string, string>> = {
   senderista: 'Senderista',
   silbador: 'Silbador',
   soldado: 'Soldado de {rama}',
+  // El corazón del Teide (guion-teide.ts).
+  chano: 'Chano',
+  guardiana: 'Guardiana',
+  operario: 'Operario',
   geologo: 'Geólogo',
   pastora: 'Pastora',
   alfarera: 'Alfarera',

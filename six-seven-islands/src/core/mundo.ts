@@ -177,7 +177,13 @@ export type Condicion =
   | 'semilla'
   /** Has plantado una semilla en esa tierra negra, y ha crecido el puente (core/brotes.ts). */
   | `sembrado:${string}`
-  | `brote:${string}`;
+  | `brote:${string}`
+  /** Has abierto la puerta del Sello (Las Cañadas) venciendo a Chano: se entra al corazón del Teide (TEIDE-Y-LIGA.md). */
+  | 'sello-abierto'
+  /** Has visto a Chano fallar ante la cámara de Magecora y huir por el teleférico (el corazón del Teide). */
+  | 'chano-huye'
+  /** Has ganado la Liga, en la torre de la cumbre del Teide: despiertan las leyendas que faltan. */
+  | 'liga-vencida';
 export const TODAS_LAS_CONDICIONES: ReadonlySet<Condicion> = new Set(['inicial-elegida', 'anciano', 'gimnasio-vencido', 'mensaje-rival', 'soldados-fuego']);
 
 export interface Personaje {
@@ -211,6 +217,12 @@ export interface Personaje {
   uniforme?: 'perseguidor' | 'tuyo' | 'amigo2';
   /** Se dibuja en negro, sin dejar ver quién es (el jefe, antes de descubrirse). */
   silueta?: boolean;
+  /**
+   * Una leyenda que espera en su sitio (TEIDE-Y-LIGA.md): se dibuja con el modelo de su especie y,
+   * al hablarle, su guion lleva `efecto: { leyenda: <id> }` y se lucha con ella como con una salvaje.
+   * Solo deja de estar al capturarla (`vencido:<id>`, que va en su `sin`): si cae, vuelve a esperar.
+   */
+  leyenda?: { especie: string; nivel: number };
 }
 
 /** ¿Está el personaje, con estas condiciones cumplidas? Sin condiciones, se da por presente. */
@@ -254,6 +266,8 @@ export interface DefZona {
   aspas?: Readonly<Record<string, string>>;
   /** Lo que se lee al mirar una roca grabada (`g`) o una escultura (`f`), por casilla. */
   letreros?: Readonly<Record<string, string>>;
+  /** Las bocas del Sello, por casilla (`"x,y"` de la zona): por parejas, al pisar una se aparece en la otra. */
+  bocas?: Readonly<Record<string, DefBoca>>;
   /** Muebles que se registran (`MUEBLES`), por casilla (`"x,y"` de la zona). */
   muebles?: Readonly<Record<string, DefMueble>>;
   personajes: readonly Personaje[];
@@ -286,6 +300,16 @@ export interface Corriente {
   dir: Direccion;
   alterna?: Direccion;
   aspas?: string;
+}
+
+/**
+ * Una boca del Sello (el corazón del Teide, TEIDE-Y-LIGA.md): un anillo de luz en el suelo. Las dos
+ * bocas de la misma `pareja` (en la misma zona) se llevan la una a la otra. Con `con`, está apagada
+ * (es suelo sin más) hasta que se cumple.
+ */
+export interface DefBoca {
+  pareja: string;
+  con?: Condicion;
 }
 
 /** Lo que abre una casilla X y lo que se dice al chocar con ella cerrada. */
@@ -396,6 +420,13 @@ export function construirMundo(isla: DefIsla): Mundo {
         if ((c === 'g' || c === 'f') && !z.letreros?.[`${x},${y}`]) throw new Error(`Zona «${z.id}»: la roca grabada o escultura de ${x},${y} no tiene texto`);
       }),
     );
+    const parejas = new Map<string, number>();
+    for (const [k, b] of Object.entries(z.bocas ?? {})) {
+      const [x, y] = k.split(',').map(Number);
+      if (!TRANSITABLES.has(z.mapa[y]?.[x] ?? '')) throw new Error(`Zona «${z.id}»: la boca de ${k} no está sobre suelo`);
+      parejas.set(b.pareja, (parejas.get(b.pareja) ?? 0) + 1);
+    }
+    for (const [p, n] of parejas) if (n !== 2) throw new Error(`Zona «${z.id}»: la pareja de bocas «${p}» tiene ${n} bocas, no 2`);
     for (const k of Object.keys(z.muebles ?? {})) {
       const [x, y] = k.split(',').map(Number);
       if (!MUEBLES.has(z.mapa[y]?.[x] ?? '')) throw new Error(`Zona «${z.id}»: en ${k} no hay un mueble que registrar`);
@@ -474,6 +505,24 @@ export interface DefInterior {
    * Solo se dibuja; las reglas son las de siempre. Sus muros bajos (`=`) dejan ver por encima.
    */
   oscura?: boolean;
+  /** Rocas grabadas (`g`) que se leen, como en `DefZona`. */
+  letreros?: Readonly<Record<string, string>>;
+  /** Las bocas del Sello (el corazón del Teide), como en `DefZona`. */
+  bocas?: Readonly<Record<string, DefBoca>>;
+  /**
+   * A dónde lleva cada escalera (`e` o `z`), por casilla: a otra sala y a su casilla, mirando hacia
+   * `mira`. Así se encadenan salas (el corazón del Teide). Sin esto, la escalera sube a `<id>-arriba`.
+   */
+  enlaces?: Readonly<Record<string, Enlace>>;
+  /** La puerta de fuera no deja entrar hasta cumplir `condicion`: mientras, se lee `aviso` (la puerta del Sello). */
+  cerrada?: Cierre;
+}
+
+export interface Enlace {
+  sala: string;
+  x: number;
+  y: number;
+  mira: Direccion;
 }
 
 /**
@@ -481,7 +530,7 @@ export interface DefInterior {
  * que sus casillas tienen claves propias y se dibuja aparte sin estorbar.
  */
 export function construirInterior(def: DefInterior, origen: { x: number; y: number }): Mundo {
-  const zona: DefZona = { id: def.id, nombre: def.nombre, origen, mapa: def.mapa, altura: 0, hierbaObligatoria: false, personajes: def.personajes, cierres: def.cierres, palancas: def.palancas, objetos: def.objetos, corrientes: def.corrientes, aspas: def.aspas, muebles: def.muebles };
+  const zona: DefZona = { id: def.id, nombre: def.nombre, origen, mapa: def.mapa, altura: 0, hierbaObligatoria: false, personajes: def.personajes, cierres: def.cierres, palancas: def.palancas, objetos: def.objetos, corrientes: def.corrientes, aspas: def.aspas, muebles: def.muebles, letreros: def.letreros, bocas: def.bocas };
   return construirMundo({ id: def.id, zonas: [zona], inicio: { zona: def.id, ...def.entrada } });
 }
 
@@ -525,6 +574,25 @@ export function cierreEn(m: Mundo, k: number): Cierre | undefined {
   if (!z) return undefined;
   const [x, y] = deClave(k);
   return z.cierres?.[`${x - z.origen.x},${y - z.origen.y}`] ?? z.cierre;
+}
+
+/**
+ * A dónde lleva la boca del Sello de la casilla `k` (la clave de su pareja), o null si ahí no hay
+ * boca o está apagada (core: TEIDE-Y-LIGA.md, «la mecánica nueva»).
+ */
+export function bocaEn(m: Mundo, k: number, condiciones?: ReadonlySet<string> | readonly string[]): number | null {
+  const cm = m.casillas.get(k);
+  const z = cm ? m.zonas.get(cm.zona) : undefined;
+  if (!z?.bocas) return null;
+  const [x, y] = deClave(k);
+  const propia = `${x - z.origen.x},${y - z.origen.y}`;
+  const b = z.bocas[propia];
+  const tiene = (c: string) => (!condiciones ? false : 'has' in condiciones ? condiciones.has(c) : condiciones.includes(c));
+  if (!b || (b.con && !tiene(b.con))) return null;
+  const otra = Object.entries(z.bocas).find(([xy, o]) => xy !== propia && o.pareja === b.pareja);
+  if (!otra) return null;
+  const [ox, oy] = otra[0].split(',').map(Number);
+  return clave(z.origen.x + ox, z.origen.y + oy);
 }
 
 /** Hacia dónde empuja la corriente de la casilla `k` con estas condiciones, o null si no hay. */
@@ -603,6 +671,12 @@ export function alcanzables(m: Mundo, desde: readonly number[], opciones: Opcion
   }
   for (let i = 0; i < cola.length; i++) {
     const [x, y] = deClave(cola[i]);
+    // Una boca del Sello lleva a su pareja (y se sale de ella andando).
+    const boca = bocaEn(m, cola[i], op.condiciones);
+    if (boca !== null && !vistas.has(boca)) {
+      vistas.add(boca);
+      cola.push(boca);
+    }
     for (const [dx, dy] of VECINOS) {
       const k = clave(x + dx, y + dy);
       if (!vistas.has(k) && transitable(m, x + dx, y + dy, op)) {

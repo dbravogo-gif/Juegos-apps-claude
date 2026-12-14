@@ -10,7 +10,8 @@ import { ENCUENTROS_ISLA1 } from '../src/data/encuentros-isla1';
 import { ENCUENTROS_ISLA2 } from '../src/data/encuentros-isla2';
 import { ENTRENADORES_ISLA1 } from '../src/data/entrenadores-isla1';
 import { ENTRENADORES_ISLA2 } from '../src/data/entrenadores-isla2';
-import { ESPECIE_RAMA, RAMA_SIN_EVOLUCIONAR, type TipoInicial } from '../src/data/pueblos';
+import { ESPECIE_RAMA, PUEBLOS, puebloQueTePersigue, type TipoInicial } from '../src/data/pueblos';
+import { formaDeRama } from '../src/data/equipos';
 import { TABLA_TIPOS } from '../src/data/tipos';
 
 const MODELOS = Object.keys(import.meta.glob('../public/modelos/**/*.glb')).map((r) => r.replace('../public/modelos/', ''));
@@ -101,9 +102,11 @@ describe('los equipos por nivel llevan la forma de su nivel (probador, 2026-11-2
   });
 
   it('el comandante del Roque Nublo ya no lleva primeras formas al 26', () => {
-    for (const [pueblo, especie] of Object.entries(ESPECIE_RAMA)) {
-      if (RAMA_SIN_EVOLUCIONAR.has(pueblo as TipoInicial)) continue;
-      const forma = formaAlNivel(DATOS, especie, 26);
+    for (const inicial of Object.keys(PUEBLOS) as TipoInicial[]) {
+      const especie = ESPECIE_RAMA[puebloQueTePersigue(inicial)];
+      const forma = formaDeRama(inicial, 26);
+      // Ampert se queda: su forma siguiente (Eléctrico/Agua) le ganaría a la Tierra.
+      if (formaAlNivel(DATOS, especie, 26) !== forma) continue;
       // Todas las ramas evolucionan antes del 26 salvo la de Agua (Aculiso, al 30).
       if ((DATOS.especies[especie]!.evoluciona![0]!.nivel) <= 26) expect(forma, especie).not.toBe(especie);
     }

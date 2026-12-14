@@ -4,7 +4,7 @@
 // dentro. Los muebles salen de las letras del mapa (LEYENDA) y las estatuas del museo, de sus
 // personajes. Una malla por sala. Lee «partida»; no la cambia.
 
-import { BoxGeometry, BufferGeometry, ConeGeometry, CylinderGeometry, Float32BufferAttribute, Group, Mesh, MeshBasicNodeMaterial, PlaneGeometry, SphereGeometry, type Object3D } from 'three/webgpu';
+import { BoxGeometry, BufferGeometry, CircleGeometry, ConeGeometry, CylinderGeometry, Float32BufferAttribute, Group, Mesh, MeshBasicNodeMaterial, PlaneGeometry, RingGeometry, SphereGeometry, type Object3D } from 'three/webgpu';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { MODELO_ESTATUA, MODELO_FINAL_INICIAL, MODELO_INICIAL, figuraCriatura } from '../../arte/criaturas3d';
 import { attribute } from 'three/tsl';
@@ -19,6 +19,17 @@ import { idBrote } from '../../core/brotes';
 import { tunera } from '../mundo/kit';
 import type { Ctx, Subsistema } from '../../motor/motor';
 import type { Partida } from '../partida/partida';
+
+/** El color de cada pareja de bocas del Teide (cueva-teide.ts). */
+const COLOR_BOCA: Readonly<Record<string, string>> = {
+  rojo: '#FF4A3D',
+  azul: '#3D8BFF',
+  verde: '#3DDC6A',
+  ambar: '#FFB02E',
+  violeta: '#B05CFF',
+  blanco: '#F4F4F4',
+  cian: '#3DE6E6',
+};
 
 /** Lo alto de una compuerta (antes 1,3, y de basalto oscuro: se perdía entre las baldosas). */
 const ALTO_COMPUERTA = 1.5;
@@ -245,6 +256,35 @@ export function tramosDe(sala: Mundo, letra: string): Tramo[] {
   return tramos;
 }
 
+/**
+ * La boca de un túnel de la cueva del Teide, en vez de una escalera de madera: hacia arriba (`e`, en la
+ * pared del fondo), peldaños de piedra que suben a un hueco oscuro con su arco de roca; hacia abajo
+ * (`z`, en la pared de delante), peldaños que bajan a la oscuridad entre dos rocas.
+ */
+function tunel(M: Montaje, x: number, z: number, sube: boolean, hielo: boolean): void {
+  const piedra = hielo ? '#A9CBDA' : COLORES.basalto;
+  const borde = hielo ? '#E3F2F7' : COLORES.basaltoClaro;
+  const roca = hielo ? '#C5E0EB' : '#3E4A4A';
+  if (sube) {
+    for (let i = 0; i < 5; i++) {
+      const alto = 0.2 * (i + 1);
+      const zc = z + 0.4 - 0.18 * i;
+      M.caja(0.8, alto, 0.18, x, SUELO, zc, i % 2 ? piedra : COLORES.lavaNegra);
+      M.caja(0.82, 0.03, 0.04, x, SUELO + alto - 0.02, zc + 0.08, borde, 0.95);
+    }
+    M.caja(0.78, 1.25, 0.06, x, SUELO + 1.0, z - 0.47, '#0E0B0A');
+    for (const s of [-1, 1]) M.pon(abollar(new BoxGeometry(0.3, 2.3, 0.5, 2, 4, 2), 0.1, x * 5 + s * 7 + z).translate(x + s * 0.55, SUELO + 1.15, z - 0.25), roca);
+    M.pon(abollar(new BoxGeometry(1.4, 0.4, 0.55, 3, 2, 2), 0.1, x + z * 5).translate(x, SUELO + 2.15, z - 0.25), roca);
+    return;
+  }
+  M.caja(0.86, 0.012, 0.96, x, SUELO + 0.004, z, '#0E0B0A');
+  for (let i = 0; i < 3; i++) {
+    M.caja(0.76, 0.012, 0.16, x, SUELO + 0.018, z - 0.34 + i * 0.24, piedra, 0.85 - i * 0.25);
+    M.caja(0.78, 0.014, 0.03, x, SUELO + 0.03, z - 0.28 + i * 0.24, borde, 0.8 - i * 0.25);
+  }
+  for (const s of [-1, 1]) M.pon(abollar(new SphereGeometry(0.5, 8, 6), 0.18, x * 3 + s * 5 + z).scale(0.34, 0.6, 0.5).translate(x + s * 0.58, SUELO + 0.2, z), roca);
+}
+
 /** La sala entera, en sus casillas de mundo: suelo, paredes, muebles, alfombra y estatuas. */
 export function geometriaSala(sala: Mundo, id: string): BufferGeometry {
   const M = new Montaje();
@@ -274,6 +314,12 @@ export function geometriaSala(sala: Mundo, id: string): BufferGeometry {
   // El claro del pinar de la Caldera (gimnasio-caldera.ts): pinocha en el suelo, paredes de risco,
   // setos y pinos, y cauces de agua con tierra negra donde brotan los puentes (los pone `Salas`).
   const caldera = id === 'gimnasio-caldera';
+  // El Teide por dentro (cueva-teide.ts): galerías de basalto, sin cuadros; la gruta de hielo, azulada;
+  // y la estación vieja del teleférico, de hormigón gris.
+  const teide = id.startsWith('teide-');
+  const hielo = id === 'teide-hielo';
+  const estacion = id === 'teide-estacion';
+  const roca = teide && !estacion;
   const volcanica = !piscinas && !caldera && [...sala.casillas.values()].some((c) => c.c === 'L' || c.c === '~');
   // La cueva marina (pozas y sin lava): roca vieja y húmeda, sin cuadros ni paredes lisas, que
   // parecían tablas de madera (probador, 2026-11-13).
@@ -291,11 +337,11 @@ export function geometriaSala(sala: Mundo, id: string): BufferGeometry {
   // (solo la puerta da a la calle) y con suelo de barro. Antes eran una casa más, con ventanas
   // (probador, 2026-11-23).
   const casaCueva = !volcanica && /(^|-)cueva(-|$)/.test(id);
-  const suelo = volcanica ? [COLORES.basalto, COLORES.lavaNegra] : piscinas ? ['#9A948D', '#8E8881'] : electrico ? ['#8E98A2', '#7C8690'] : tagoror ? ['#A9A190', '#A09886'] : caldera ? ['#7B6142', '#745B3D'] : terrero ? ['#D9BD8C', '#D2B583'] : casaCueva ? ['#B4704A', '#AA6743'] : [COLORES.maderaSuelo, COLORES.maderaSueloOscura];
+  const suelo = hielo ? ['#C6DCE6', '#BCD3DE'] : estacion ? ['#9A9893', '#928F8A'] : volcanica ? [COLORES.basalto, COLORES.lavaNegra] : piscinas ? ['#9A948D', '#8E8881'] : electrico ? ['#8E98A2', '#7C8690'] : tagoror ? ['#A9A190', '#A09886'] : caldera ? ['#7B6142', '#745B3D'] : terrero ? ['#D9BD8C', '#D2B583'] : casaCueva ? ['#B4704A', '#AA6743'] : [COLORES.maderaSuelo, COLORES.maderaSueloOscura];
   // La arena del terrero y el barro de la cueva, con grano en vez de cuadros: en dos tonos
   // alternos parecían un damero (probador, 2026-11-23).
-  const granulado = terrero || casaCueva || caldera;
-  M.caja(maxX - minX + 1, 0.1, maxY - minY + 1, centroX, SUELO - 0.1, centroY, volcanica ? COLORES.lavaNegra : COLORES.maderaSueloOscura, 0.8);
+  const granulado = terrero || casaCueva || caldera || roca;
+  M.caja(maxX - minX + 1, 0.1, maxY - minY + 1, centroX, SUELO - 0.1, centroY, volcanica || roca ? COLORES.lavaNegra : COLORES.maderaSueloOscura, 0.8);
   // Paredes por tramos, lisas: un solo color, sin juntas entre casillas.
   for (const t of tramosDePared(sala)) {
     const alto = t.y0 === minY ? ALTO_PARED : t.y1 === maxY ? ALTO_DELANTE : ALTO_LADO;
@@ -304,26 +350,26 @@ export function geometriaSala(sala: Mundo, id: string): BufferGeometry {
     const cx = (t.x0 + t.x1) / 2;
     const cz = (t.y0 + t.y1) / 2;
     const fila = t.y0 === t.y1;
-    if (cueva || casaCueva) {
+    if (cueva || casaCueva || roca) {
       // Roca abollada, un bloque por casilla, de altura algo distinta: pared de cueva. En la casa
-      // cueva, encalada.
+      // cueva, encalada; en la gruta de hielo del Teide, hielo azulado.
       for (let px = t.x0; px <= t.x1; px++) {
         for (let pz = t.y0; pz <= t.y1; pz++) {
           const v = (px * 5 + pz * 11) % 4;
           const h = alto * (0.85 + v * 0.08);
-          const color = casaCueva ? (v % 2 ? COLORES.cal : '#E6DED0') : v % 2 ? COLORES.basalto : '#3E4A4A';
+          const color = casaCueva ? (v % 2 ? COLORES.cal : '#E6DED0') : hielo ? (v % 2 ? '#DCEEF5' : '#B4D3E0') : v % 2 ? COLORES.basalto : '#3E4A4A';
           M.pon(abollar(new BoxGeometry(1.08, h, 1.08, 2, 3, 2), casaCueva ? 0.1 : 0.14, px * 31 + pz).translate(px, SUELO + h / 2, pz), color, 0.9 + v * 0.05);
         }
       }
       continue;
     }
-    M.caja(an, alto, fo, cx, SUELO, cz, volcanica ? COLORES.lavaParda : tagoror ? '#877D6E' : caldera ? '#5E5048' : COLORES.cal);
+    M.caja(an, alto, fo, cx, SUELO, cz, volcanica ? COLORES.lavaParda : tagoror ? '#877D6E' : caldera ? '#5E5048' : estacion ? '#8C8A85' : COLORES.cal);
     // El zócalo sobresale solo hacia los lados de la pared; en las columnas se queda 1 cm corto
     // por cada punta para no solaparse con el de la fila en la esquina.
-    if (alto > ALTO_DELANTE) M.caja(fila ? an - 0.02 : 1.02, 0.45, fila ? 1.02 : fo - 0.02, cx, SUELO, cz, volcanica ? COLORES.escoriaHonda : piscinas ? '#1F6FA6' : tagoror ? '#6B6256' : caldera ? '#4A3F38' : COLORES.zocaloOcre);
+    if (alto > ALTO_DELANTE) M.caja(fila ? an - 0.02 : 1.02, 0.45, fila ? 1.02 : fo - 0.02, cx, SUELO, cz, volcanica ? COLORES.escoriaHonda : piscinas ? '#1F6FA6' : tagoror ? '#6B6256' : caldera ? '#4A3F38' : estacion ? '#5F5E5A' : COLORES.zocaloOcre);
     // El remate, 1 cm más alto que la pared: con la cara de arriba a la misma altura, las dos
     // se peleaban por cada píxel.
-    if (t.y0 === minY && fila) M.caja(an + 0.02, 0.13, 1.02, cx, SUELO + alto - 0.12, cz, volcanica ? COLORES.basalto : COLORES.balcon);
+    if (t.y0 === minY && fila) M.caja(an + 0.02, 0.13, 1.02, cx, SUELO + alto - 0.12, cz, volcanica ? COLORES.basalto : estacion ? '#6E6C68' : COLORES.balcon);
   }
   // Mostradores: cada tramo seguido, de una pieza, por lo mismo que las paredes.
   for (const t of tramosDe(sala, 'c')) {
@@ -362,8 +408,32 @@ export function geometriaSala(sala: Mundo, id: string): BufferGeometry {
     // El grano: un tono solo, con una variación mínima y sin patrón (con el de `n` se leía damero).
     const grano = (((x * 73856093) ^ (y * 19349663)) >>> 0) % 4;
     M.pon(new PlaneGeometry(1, 1).rotateX(-Math.PI / 2).translate(x, SUELO + 0.002, y), colorSuelo, cueva ? 0.9 + (n % 3) * 0.06 : granulado ? 0.975 + grano * 0.01 : 0.96 + (n % 3) * 0.03);
-    if (cueva && n === 2) M.pon(abollar(new SphereGeometry(0.5, 7, 4), 0.25, n + x).scale(0.18, 0.07, 0.14).translate(x - 0.25, SUELO, y + 0.2), COLORES.basalto);
-    if (cm.c === '#' && volcanica) {
+    if ((cueva || roca) && n === 2) M.pon(abollar(new SphereGeometry(0.5, 7, 4), 0.25, n + x).scale(0.18, 0.07, 0.14).translate(x - 0.25, SUELO, y + 0.2), hielo ? '#9FC2D2' : COLORES.basalto);
+    if (roca && !cueva && !hielo && cm.c === 'm' && grano === 3) M.caja(0.17, 0.008, 0.12, x + 0.18, SUELO + 0.002, y - 0.2, '#7A3420', 0.9);
+    // El malpaís del Teide por dentro (donde salen criaturas): picón rojizo con piedras; en la gruta
+    // de hielo, escarcha. Antes era suelo sin más y no se veía dónde había encuentros.
+    if (teide && cm.c === ';') {
+      M.caja(0.98, 0.012, 0.98, x, SUELO + 0.002, y, hielo ? '#A8D2E6' : '#6B3A2C', 0.94 + (grano % 2) * 0.06);
+      for (const [dx, dz, t] of [[-0.25, -0.2, 0.16], [0.22, 0.18, 0.12], [0.2, -0.28, 0.09]] as const) {
+        if ((grano + t * 100) % 3 < 2) M.pon(abollar(new SphereGeometry(0.5, 6, 4), 0.3, x * 3 + y + t * 50).scale(t, t * 0.6, t * 0.9).translate(x + dx, SUELO + 0.01, y + dz), hielo ? '#EAF6FB' : COLORES.lavaNegra);
+      }
+    }
+    if (cm.c === '#' && hielo) {
+      // Un pilar de hielo de cinco caras, con dos cristales al pie.
+      const alto = 1.4 + ((x * 5 + y * 3) % 3) * 0.3;
+      M.pon(abollar(new CylinderGeometry(0.26, 0.4, alto, 5), 0.04, x * 7 + y).translate(x, SUELO + alto / 2, y), '#CDE7F1', 0.95 + (n % 3) * 0.04);
+      for (const s of [-1, 1]) M.pon(new ConeGeometry(0.1, 0.45, 5).rotateZ(s * 0.5).translate(x + s * 0.3, SUELO + 0.18, y + 0.15), '#E8F6FB');
+    } else if (cm.c === '#' && estacion) {
+      // Un pilar de hormigón con su base.
+      M.caja(0.5, 2.1, 0.5, x, SUELO, y, '#9A9893');
+      M.caja(0.6, 0.2, 0.6, x, SUELO, y, '#6E6C68');
+    } else if (cm.c === 'g' && teide) {
+      // La roca grabada con una pintadera: un menhir de basalto; el grabado, encendido, lo pone `Salas`.
+      M.pon(abollar(new BoxGeometry(0.72, 1.15, 0.5, 2, 3, 2), 0.07, x * 11 + y).translate(x, SUELO + 0.575, y), '#4A4440');
+      M.pon(abollar(new BoxGeometry(0.8, 0.16, 0.58, 2, 1, 2), 0.05, x + y * 11).translate(x, SUELO + 0.08, y), COLORES.basalto);
+    } else if ((cm.c === 'e' || cm.c === 'z') && teide) {
+      tunel(M, x, y, cm.c === 'e', hielo);
+    } else if (cm.c === '#' && volcanica) {
       // Columna de basalto hexagonal, de altura variable, como las de los acantilados.
       const alto = 1.2 + ((x * 5 + y * 3) % 4) * 0.25;
       M.pon(new CylinderGeometry(0.4, 0.44, alto, 6).translate(x, SUELO + alto / 2, y), COLORES.basalto, 0.95 + (n % 3) * 0.04);
@@ -428,7 +498,7 @@ export function geometriaSala(sala: Mundo, id: string): BufferGeometry {
     } else if (cm.c === 'X') {
       // La compuerta la pone `Salas`, que la hunde al abrirse.
     } else if (cm.c === '|') {
-      if (y === minY && !volcanica && !casaCueva && !caldera) {
+      if (y === minY && !volcanica && !casaCueva && !caldera && !teide) {
         // Ventanas en la pared del fondo, una de cada tres casillas (en la roca, ninguna).
         if ((x - minX) % 3 === 2 && x < maxX) {
           M.caja(0.62, 0.72, 0.06, x, SUELO + 0.95, y + 0.5, COLORES.canteria);
@@ -525,6 +595,9 @@ export class Salas implements Subsistema {
   /** Los brotes de la Caldera: el tallo crece mientras se anda y, a los tres pasos, sale el puente. */
   private brotes: { id: string; tallo: Group; puente: Group; visto: number }[] = [];
   private materialesBrote: Record<'tierra' | 'tallo' | 'hoja' | 'raiz', MaterialDiorama> | null = null;
+  /** Las bocas del Teide: un aro de su color que late; apagado (gris) hasta que se cumple su `con`. */
+  private bocas: { aro: Mesh; centro: Mesh; con?: Condicion; color: MeshBasicNodeMaterial; fase: number }[] = [];
+  private bocaApagada: MeshBasicNodeMaterial | null = null;
   private reloj = 0;
   private geometrias: BufferGeometry[] = [];
   private materialesExtra: { dispose(): void }[] = [];
@@ -544,7 +617,9 @@ export class Salas implements Subsistema {
     const aspaAgua = new MeshBasicNodeMaterial({ color: '#1F6FA6' });
     // En el de Chipude, un portillo de madera con el aspa morada de Mental.
     const aspaMental = new MeshBasicNodeMaterial({ color: '#7E5BC7' });
-    this.materialesExtra.push(piedra, lava, agua, viento, piedraCompuerta, maderaCompuerta, aspaAgua, aspaMental);
+    // El grabado de las pintaderas del Teide, dorado y sin luz: brilla en la cueva.
+    const oro = new MeshBasicNodeMaterial({ color: '#FFC94A' });
+    this.materialesExtra.push(piedra, lava, agua, viento, piedraCompuerta, maderaCompuerta, aspaAgua, aspaMental, oro);
     // Las aspas de cada molino, de su color (probador, 2026-12-05).
     const lona = new Map<string, MaterialDiorama>();
     const lonaDe = (id: string): MaterialDiorama | null => {
@@ -596,8 +671,24 @@ export class Salas implements Subsistema {
         grupo.add(m);
         this.mallas.push(m);
       }
+      this.montarBocas(sala, grupo);
       for (const [k, c] of sala.casillas) {
         const [x, y] = deClave(k);
+        if (c.c === 'g' && id.startsWith('teide-')) {
+          // La pintadera grabada en el menhir, encendida: un aro y tres triángulos, como un sello.
+          const sello = new Group();
+          const aro = new RingGeometry(0.16, 0.22, 20);
+          sello.add(new Mesh(aro, oro));
+          this.geometrias.push(aro);
+          for (let i = 0; i < 3; i++) {
+            const t = new CircleGeometry(0.09, 3).rotateZ(Math.PI / 2 + (i * 2 * Math.PI) / 3).translate(Math.cos((i * 2 * Math.PI) / 3 + Math.PI / 2) * 0.07, Math.sin((i * 2 * Math.PI) / 3 + Math.PI / 2) * 0.07, 0);
+            sello.add(new Mesh(t, oro));
+            this.geometrias.push(t);
+          }
+          sello.position.set(x, SUELO + 0.72, y + 0.29);
+          grupo.add(sello);
+          continue;
+        }
         if (c.c === 'X') {
           const cierre = cierreEn(sala, k);
           if (!cierre) continue;
@@ -694,6 +785,36 @@ export class Salas implements Subsistema {
   private lavaMaterial: MeshBasicNodeMaterial | null = null;
   private piedraMaterial: MaterialDiorama | null = null;
 
+  /** Las bocas del Teide de una sala: un aro de su color sobre una losa oscura, con un disco que late dentro. */
+  private montarBocas(sala: Mundo, grupo: Group): void {
+    for (const z of sala.zonas.values()) {
+      for (const [xy, b] of Object.entries(z.bocas ?? {})) {
+        const [bx, by] = xy.split(',').map(Number) as [number, number];
+        const x = z.origen.x + bx;
+        const y = z.origen.y + by;
+        if (!this.bocaApagada) {
+          this.bocaApagada = new MeshBasicNodeMaterial({ color: '#4A4A4E' });
+          this.materialesExtra.push(this.bocaApagada);
+        }
+        const color = new MeshBasicNodeMaterial({ color: COLOR_BOCA[b.pareja] ?? '#FFFFFF', transparent: true, opacity: 0.85 });
+        this.materialesExtra.push(color);
+        const losa = new CylinderGeometry(0.46, 0.48, 0.03, 24).translate(0, 0.015, 0);
+        const aroG = new RingGeometry(0.3, 0.42, 28, 1, 0, Math.PI * 1.6).rotateX(-Math.PI / 2).translate(0, 0.035, 0);
+        const centroG = new CircleGeometry(0.24, 24).rotateX(-Math.PI / 2).translate(0, 0.034, 0);
+        this.geometrias.push(losa, aroG, centroG);
+        const base = new Mesh(losa, this.piedraMaterial ?? this.material);
+        base.receiveShadow = true;
+        const aro = new Mesh(aroG, color);
+        const centro = new Mesh(centroG, color);
+        const g = new Group();
+        g.add(base, aro, centro);
+        g.position.set(x, SUELO, y);
+        grupo.add(g);
+        this.bocas.push({ aro, centro, con: b.con, color, fase: (bx * 3 + by * 7) % 6 });
+      }
+    }
+  }
+
   /** Las compuertas se hunden en la lava y las palancas bajan, poco a poco, al cumplirse lo suyo. */
   /** La tierra negra de un cauce de la Caldera, con su tallo (escondido) y su puente de raíces (escondido). */
   private montarBrote(id: string, x: number, y: number): Group {
@@ -742,6 +863,16 @@ export class Salas implements Subsistema {
     const dentro = this.partida.estado.dentro;
     for (const [id, g] of this.grupos) g.visible = id === dentro;
     this.reloj += dt;
+    // Las bocas: encendidas, el aro de su color y el centro latiendo; apagadas, grises y quietas.
+    for (const b of this.bocas) {
+      const encendida = !b.con || hechas.includes(b.con);
+      const mat = encendida ? b.color : (this.bocaApagada ?? b.color);
+      b.aro.material = mat;
+      b.centro.material = mat;
+      const latido = encendida ? 0.55 + 0.45 * Math.sin(this.reloj * 3 + b.fase) : 0.3;
+      b.centro.scale.setScalar(latido);
+      b.aro.rotation.y = encendida ? this.reloj * 0.6 : 0;
+    }
     // Las flechas del viento: hacia donde sopla cada corriente, y avanzando un poco, en bucle.
     const giro: Record<Direccion, number> = { n: 0, o: Math.PI / 2, s: Math.PI, e: -Math.PI / 2 };
     const paso: Record<Direccion, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0], o: [-1, 0] };
@@ -788,6 +919,7 @@ export class Salas implements Subsistema {
     for (const p of this.palancas) p.mango.removeFromParent();
     for (const f of this.flechas) f.malla.removeFromParent();
     for (const mo of this.molinos) mo.aspas.removeFromParent();
+    this.bocas = [];
     for (const g of this.geometrias) g.dispose();
     for (const m of this.materialesExtra) m.dispose();
     for (const g of this.grupos.values()) g.removeFromParent();

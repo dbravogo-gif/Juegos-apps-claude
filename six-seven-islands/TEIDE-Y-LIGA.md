@@ -87,3 +87,29 @@ Total previsto: unos 300. Cada tarea se apunta en `conceptos/criaturas/meshy-tar
 
 En el modo desarrollador, **«Abrirlo todo»** da todas las pintaderas y condiciones para probar el Teide
 y la Liga sin jugar antes las islas.
+
+## Hecho
+
+**Fase 2, la puerta del Sello y el corazón del Teide (2026-12-14).**
+
+- **La puerta:** en Las Cañadas, tras la escena del señor en La Palma (`senor-roque`), Chano y su
+  comandante vigilan la boca de la puerta; tu segundo amigo, a tu lado. 2 contra 2 (Chano 57-59); al
+  ganarle, `sello-abierto` y la puerta deja pasar (antes, su aviso).
+- **Seis salas** (`src/data/cueva-teide.ts`), unidas por túneles (`enlaces`: cada escalera lleva a otra
+  sala y casilla): vestíbulo (una boca roja que cruza la lava, sin riesgo), galerías de lava (seis
+  parejas; la blanca, apagada hasta vencer a su soldado), lago de la Guardiana (una boca a la isla del
+  lago), Cueva del Hielo (Hieltitan, nivel 65, tras la Liga), cámara de Magecora (Chano huye por la
+  costra y la abre) y estación vieja (enfermera, tienda y el operario, aún sin cabina).
+- **Las bocas** (`DefBoca`, `bocaEn` en `core/mundo.ts`): por parejas, con `con` para las apagadas; las
+  tiene en cuenta `alcanzables`, y `construirMundo` exige parejas de dos sobre suelo.
+- **Las legendarias en el mapa:** un personaje con `leyenda` se ve con su modelo de Meshy y, al hablarle
+  y aceptar, se combate como salvaje; capturada, se va; si no, sigue esperando.
+- **Soldados de la rama:** cinco obligatorios (54-57) y uno opcional. Los de la rama ya solo
+  evolucionan a formas que siguen siendo débiles a tu inicial (`formaDeRama`): Sierpajable
+  (Agua/Tierra) no recibía daño Eléctrico.
+- **Pruebas:** `tests/teide.test.ts` (bocas, túneles con vuelta, subida con y sin cada condición, cada
+  soldado obligatorio corta su sala, niveles y legendaria).
+
+**Pendiente de esta fase:** Magecora en la cámara (le faltan datos y modelo), Quetzaón en la cumbre,
+Soulbiter y Abisnoon (sin sitio aún), y «Abrirlo todo» en el modo desarrollador.
+

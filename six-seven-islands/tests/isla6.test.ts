@@ -171,6 +171,6 @@ describe('La Palma (isla 6)', () => {
 
   it('sus objetivos se cumplen en orden y acaban en la barca del señor, que espera a El Hierro', () => {
     const o = LA_PALMA.objetivos;
-    expect(o.map((x) => x.hasta)).toEqual(['zona:tilos', 'zona:garafia', 'zona:llanos', 'zona:caldera', 'gimnasio6-vencido', 'senor-roque', 'isla6-completada']);
+    expect(o.map((x) => x.hasta)).toEqual(['zona:tilos', 'zona:garafia', 'zona:llanos', 'zona:caldera', 'gimnasio6-vencido', 'senor-roque', 'sello-abierto', 'isla6-completada']);
   });
 });

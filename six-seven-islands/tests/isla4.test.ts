@@ -13,6 +13,8 @@ import { quienEs } from '../src/data/entrenadores-isla1';
 import { objetivoActual } from '../src/core/guion';
 import { GIMNASIO_AGUA } from '../src/data/gimnasio-agua';
 import { MEDALLAS } from '../src/data/medallas';
+import { ENTRENADORES_TEIDE } from '../src/data/guion-teide';
+import { SALAS_TEIDE } from '../src/data/cueva-teide';
 
 const m = construirMundo(ISLA_4);
 const zona = (id: string) => m.zonas.get(id)!;
@@ -84,6 +86,8 @@ describe('Tenerife (isla 4), fases 1 y 2', () => {
     }
     for (const [id, def] of Object.entries(TENERIFE.entrenadores)) {
       expect(quienEs(id), id).toBeDefined();
+      // Los del Teide por dentro se juegan tras La Palma: sus niveles, en tests/teide.test.ts.
+      if (id in ENTRENADORES_TEIDE) continue;
       expect(def.equipo.length, id).toBeGreaterThan(0);
       for (const e of def.equipo) {
         expect(DATOS.especies[e.especie], e.especie).toBeDefined();
@@ -100,6 +104,7 @@ describe('Tenerife (isla 4), fases 1 y 2', () => {
 
   it('sus salvajes existen, van del nivel 26 al 40 y ninguna sale evolucionada antes de tiempo', () => {
     for (const [z, t] of Object.entries(TENERIFE.encuentros)) {
+      if (SALAS_TEIDE.some((s) => s.id === z)) continue;
       expect(zona(z), z).toBeDefined();
       // Cada zona con tabla tiene hierba, y cada zona con hierba, tabla.
       expect([...m.casillas.values()].some((c) => c.zona === z && DE_ENCUENTROS.has(c.c)), z).toBe(true);
@@ -119,9 +124,10 @@ describe('Tenerife (isla 4), fases 1 y 2', () => {
   it('sus interiores tienen salida y gente, y las enfermeras y los tenderos existen', () => {
     for (const def of TENERIFE.interiores) {
       const s = construirInterior(def, { x: 0, y: 0 });
-      const salida = def.id.endsWith('-arriba') ? 'z' : 'd';
+      // Las salas de la cueva del Teide sin puerta salen por su escalera de bajada.
+      const salida = def.id.endsWith('-arriba') || (def.enlaces && !def.mapa.some((f) => f.includes('d'))) ? 'z' : 'd';
       expect([...s.casillas.values()].filter((c) => c.c === salida), def.id).toHaveLength(1);
-      if (!def.id.endsWith('-arriba')) expect(def.personajes.length, def.id).toBeGreaterThan(0);
+      if (!def.id.endsWith('-arriba')) expect(def.personajes.length + (def.objetos?.length ?? 0), def.id).toBeGreaterThan(0);
     }
     // Quien cura vive en un interior, o al aire libre como la aguadora de Anaga (2026-12-10).
     const gente = new Set([...TENERIFE.interiores, ...ISLA_4.zonas].flatMap((d) => d.personajes.map((p) => p.id)));

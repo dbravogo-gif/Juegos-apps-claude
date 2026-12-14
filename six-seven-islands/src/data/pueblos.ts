@@ -81,9 +81,3 @@ export const ESPECIE_RAMA: Readonly<Record<TipoInicial, string>> = {
   electrico: 'c067-1',
 };
 
-/**
- * Las ramas cuyos soldados no evolucionan: Ampert pasa al 24 a Plasmon, Eléctrico/Agua, y su Agua
- * le ganaría a la Tierra, a la que persigue (simulador, 2026-12-08: el comandante del Roque Nublo
- * pasaba del 100 al 2 %). Hasta que los Hijos del Rayo tengan una especie que siga siendo Eléctrica.
- */
-export const RAMA_SIN_EVOLUCIONAR: ReadonlySet<TipoInicial> = new Set(['electrico']);

@@ -374,6 +374,7 @@ z.camino([(22,29),(22,15)], ancho=2)                            # la subida por 
 z.camino([(8,22),(23,22)], ancho=2)                             # al refugio y a la guagua
 z.camino([(20,15),(23,15)]); z.camino([(20,12),(20,15)])        # hasta la puerta
 z.p(20, 11, 's')                                                # la puerta del Sello, en la falda del Teide
+z.p(20, 12, 'd'); z.puertas.append((20, 12, 'teide-vestibulo'))  # se entra al corazón del Teide (TEIDE-Y-LIGA.md)
 z.edificio(9, 18, 5, 3, 'R', 11, 'refugio-canadas')
 for x, y, w, h in ((3, 15, 5, 2), (27, 18, 6, 2), (13, 25, 6, 2), (30, 24, 5, 3)): z.r(x, y, w, h, 'L')   # coladas
 z.r(25, 15, 10, 2, ';'); z.r(24, 20, 2, 7, ';'); z.r(2, 24, 9, 4, ';'); z.r(19, 17, 3, 3, ';')   # malpaís
@@ -523,6 +524,11 @@ PERSONAJES['canadas'] = [
    "{ id: 'geologa-canadas', x: 26, y: 13, mira: 'o', entrenador: { vision: 6, obligatorio: true }, frase: 'Cada color de estas piedras es una erupción distinta. ¡Y cada criatura de aquí, más dura que la anterior!' }",
    "{ id: 'astronomo-canadas', x: 12, y: 24, mira: 'n', entrenador: { vision: 2, obligatorio: false }, frase: 'Subo por las noches a mirar las estrellas. Hoy he subido de día… a luchar.' }",
    "{ id: 'guarda-canadas', x: 20, y: 17, mira: 'n', entrenador: { vision: 4, obligatorio: true }, frase: 'Soy guarda del parque. Para llegar a la puerta del Teide, antes tienes que pasar por mí.' }",
+   # La puerta del Sello, de vuelta con seis pintaderas (guion-teide.ts): Chano y su comandante, al oeste de su boca
+   # (20,13) para no tapar la vista de la geóloga ni la del guarda; a tu lado, tu segundo amigo.
+   "{ id: 'chano-sello', x: 19, y: 13, mira: 'e', uniforme: 'tuyo', entrenador: { vision: 3, obligatorio: true }, con: 'senor-roque', sin: 'sello-abierto' }",
+   "{ id: 'comandante-sello', x: 18, y: 13, mira: 'e', uniforme: 'perseguidor', con: 'senor-roque', sin: 'sello-abierto' }",
+   "{ id: 'amigo2-sello', x: 21, y: 14, mira: 'o', uniforme: 'amigo2', con: 'senor-roque' }",
    # Junto a la puerta del Sello, el líder de Agua: te explica por qué nadie entra (HISTORIA.md).
    "{ id: 'lider-agua-teide', x: 19, y: 12, mira: 'e', con: 'gimnasio4-vencido' }",
    # Y la silueta, que vuelve a aparecer junto a la puerta y se va al verte (HISTORIA.md).

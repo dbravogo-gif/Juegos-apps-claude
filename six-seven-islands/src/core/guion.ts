@@ -38,6 +38,8 @@ export interface Efecto {
   aspas?: string;
   /** Al acabar, abre el servicio de esa casa: poner un mote, recordar un ataque (PLAN-INTERIORES.md) o elegir isla en el barco. */
   servicio?: Servicio;
+  /** Al acabar, el combate con esa leyenda (el id de su personaje, que lleva `leyenda`). */
+  leyenda?: string;
 }
 
 export type Servicio = 'motes' | 'recordar' | 'barco';

@@ -892,6 +892,7 @@ export class Combate implements Subsistema {
           if (pareja) this.partida.vencerA(pareja.entrenador);
           this.partida.vencerA(this.entrenador);
         }
+        this.partida.acabarLeyenda(Boolean(e.capturada), e.fin === 'derrota');
         // Quien pregunta antes de luchar, si te ha vencido, vuelve a preguntar (probador, 2026-11-23).
         if (e.fin !== 'victoria' && this.entrenador) this.partida.olvidarListo(this.entrenador);
         this.partida.terminarCombate();

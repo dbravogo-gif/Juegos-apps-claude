@@ -5,7 +5,7 @@
 //
 // Las funciones reciben el mapa activo: la isla o el interior donde está el jugador.
 
-import { DE_ENCUENTROS, EDIFICIOS, aspasEn, cierreEn, clave, corrienteEn, letreroEn, muebleEn, palancaEn, presente, textoMueble, transitable, type Condicion, type Direccion, type Mundo } from './mundo';
+import { DE_ENCUENTROS, EDIFICIOS, aspasEn, bocaEn, deClave, cierreEn, clave, corrienteEn, letreroEn, muebleEn, palancaEn, presente, textoMueble, transitable, type Condicion, type Direccion, type Mundo } from './mundo';
 import { sitioCompanera } from './companera';
 import { GIRO_PASOS } from './mimo';
 import { CON_CANA } from './pesca';
@@ -61,7 +61,9 @@ export type EventoExplorar =
   /** Salir del interior por su puerta. */
   | { tipo: 'salida' }
   /** Andar hacia una escalera: se sube (`e`) o se baja (`z`) de piso (autor, 2026-11-19). */
-  | { tipo: 'escalera'; sube: boolean }
+  | { tipo: 'escalera'; sube: boolean; x: number; y: number }
+  /** Ha pisado una boca del Sello y ha aparecido en su pareja (el corazón del Teide). */
+  | { tipo: 'boca'; desde: number; hasta: number }
   | { tipo: 'hablar'; zona: string; personaje: string }
   /** Usar la palanca que se tiene delante (`ya`: estaba bajada). */
   | { tipo: 'palanca'; id: string; ya: boolean }
@@ -148,7 +150,7 @@ export function avanzar(m: Mundo, e: EstadoExplorar, dir: Direccion | null): Eve
   const k = clave(nx, ny);
   const cm = m.casillas.get(k);
   if (cm?.c === 'e' || cm?.c === 'z') {
-    eventos.push({ tipo: 'escalera', sube: cm.c === 'e' });
+    eventos.push({ tipo: 'escalera', sube: cm.c === 'e', x: nx, y: ny });
     return eventos;
   }
   // Contra lo que no se cruza, una sola vez mientras se empuja: el aviso del paso cerrado, si lo
@@ -176,6 +178,16 @@ function llegar(m: Mundo, e: EstadoExplorar, eventos: EventoExplorar[]): void {
     eventos.push({ tipo: 'objeto', id: o.objeto.id, objeto: o.objeto.objeto });
   }
   if (DE_ENCUENTROS.has(cm.c)) eventos.push({ tipo: 'hierba', zona: cm.zona, terreno: cm.c });
+  // Una boca del Sello: se aparece en su pareja, ya parado (sin pasar por las casillas de en medio).
+  const boca = bocaEn(m, k, e.condiciones);
+  if (boca !== null) {
+    [e.x, e.y] = deClave(boca);
+    e.desdeX = e.x;
+    e.desdeY = e.y;
+    e.previa = null;
+    eventos.push({ tipo: 'boca', desde: k, hasta: boca });
+    return;
+  }
   // Sobre una corriente, lo siguiente es dejarse llevar; fuera de ellas, vuelve a mandar el jugador.
   e.empuje = corrienteEn(m, k, e.condiciones);
   const puerta = cruzarPuerta(m, e, e.mira);
@@ -191,7 +203,8 @@ function cruzarPuerta(m: Mundo, e: EstadoExplorar, dir: Direccion): EventoExplor
   const [dx, dy] = DESPLAZAMIENTO[dir];
   const delante = m.casillas.get(clave(e.x + dx, e.y + dy));
   if (!delante) return { tipo: 'salida' };
-  return EDIFICIOS.has(delante.c) ? { tipo: 'puerta', x: e.x, y: e.y } : null;
+  // La puerta del Sello (Las Cañadas) también lleva dentro: al corazón del Teide.
+  return EDIFICIOS.has(delante.c) || delante.c === 's' ? { tipo: 'puerta', x: e.x, y: e.y } : null;
 }
 
 /** Entra en un interior: recuerda la puerta de la isla y aparece en la entrada de la sala, mirando al norte. */

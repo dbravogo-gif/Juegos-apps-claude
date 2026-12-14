@@ -8,6 +8,40 @@
 import type { EntradaEncuentro, TablaEncuentros } from '../core/encuentros';
 
 export const ENCUENTROS_ISLA4: TablaEncuentros = {
+  // El corazón del Teide (cueva-teide.ts; 53 a 57, TEIDE-Y-LIGA.md). Las galerías de lava: fuego y roca,
+  // con Malpax, que solo sale aquí, y el acero espectral de las grietas.
+  'teide-galerias': [
+    { especie: 'c048-2', nivel: [53, 55], peso: 25 },
+    { especie: 'c013-3', nivel: [53, 55], peso: 20 },
+    { especie: 'c083', nivel: [53, 55], peso: 10 },
+    { especie: 'c065-2', nivel: [53, 55], peso: 15 },
+    { especie: 'c063-2', nivel: [53, 55], peso: 15 },
+    { especie: 'c071', nivel: [53, 55], peso: 15 },
+  ],
+  // El lago de la Guardiana: agua fría y lo que vive en el hielo de sus orillas (Foxartic, solo aquí).
+  'teide-lago': [
+    { especie: 'c018-3', nivel: [54, 56], peso: 20 },
+    { especie: 'c058-2', nivel: [54, 56], peso: 20 },
+    { especie: 'c090', nivel: [54, 56], peso: 15 },
+    { especie: 'c047-2', nivel: [54, 56], peso: 15 },
+    { especie: 'c074', nivel: [54, 56], peso: 15 },
+    { especie: 'c002-3', nivel: [54, 56], peso: 15 },
+  ],
+  // La cámara de Magecora: lo oscuro y lo espectral que atrae el corazón de lava. Tibicena, el perro
+  // demonio del Teide de las leyendas guanches, tiene aquí su casa.
+  'teide-camara': [
+    { especie: 'c078', nivel: [55, 57], peso: 20 },
+    { especie: 'c048-2', nivel: [55, 57], peso: 20 },
+    { especie: 'c046-2', nivel: [55, 57], peso: 20 },
+    { especie: 'c014-3', nivel: [55, 57], peso: 20 },
+    { especie: 'c080', nivel: [55, 57], peso: 20 },
+  ],
+  // La Cueva del Hielo, tras la Liga.
+  'teide-hielo': [
+    { especie: 'c058-2', nivel: [58, 60], peso: 35 },
+    { especie: 'c015-3', nivel: [58, 60], peso: 35 },
+    { especie: 'c018-3', nivel: [58, 60], peso: 30 },
+  ],
   // La vega de La Laguna, fuera del camino: criaturas de campo y, rara, la aldaba que muerde.
   laguna: [
     { especie: 'c065-1', nivel: [26, 28], peso: 30 },

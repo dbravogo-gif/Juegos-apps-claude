@@ -258,7 +258,7 @@ describe('escaleras de las casas (autor, 2026-11-19)', () => {
     const k = [...m.casillas].find(([, c]) => c.c === 'e')![0];
     const [ex, ey] = deClave(k);
     const e: EstadoExplorar = { ...crearExploracion(m), x: ex, y: ey + 1, desdeX: ex, desdeY: ey + 1, zona: abajo.id, dentro: abajo.id, fuera: { x: 1, y: 2, zona: 'capital' } };
-    expect(avanzar(m, e, 'n')).toEqual([{ tipo: 'escalera', sube: true }]);
+    expect(avanzar(m, e, 'n')).toMatchObject([{ tipo: 'escalera', sube: true }]);
     const defArriba = INTERIORES_ISLA1.find((d) => d.id === `${abajo.id}-arriba`)!;
     const arriba = salas.get(defArriba.id)!;
     cambiarDePiso(e, defArriba.id, arriba, defArriba.entrada, 'n');
@@ -267,6 +267,6 @@ describe('escaleras de las casas (autor, 2026-11-19)', () => {
     // Seguir pulsando hacia arriba no vuelve a bajar: se anda hacia el cuarto.
     expect(avanzar(arriba, e, 'n').some((ev) => ev.tipo === 'escalera')).toBe(false);
     const e2: EstadoExplorar = { ...e, x: e.desdeX, y: e.desdeY, paso: 0 };
-    expect(avanzar(arriba, e2, 's')).toEqual([{ tipo: 'escalera', sube: false }]);
+    expect(avanzar(arriba, e2, 's')).toMatchObject([{ tipo: 'escalera', sube: false }]);
   });
 });
