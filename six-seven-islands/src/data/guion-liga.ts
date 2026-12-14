@@ -4,6 +4,7 @@
 
 import type { Guion } from '../core/guion';
 import type { DefEntrenador } from './entrenadores-isla1';
+import { INSCRIPCION_QUETZAON } from './glifos';
 
 export const GUION_LIGA: Guion = {
   // El teleférico: abajo, en Las Cañadas, la cabina está arriba hasta que Chano sube por dentro del Teide.
@@ -94,7 +95,8 @@ export const GUION_LIGA: Guion = {
       dialogo: {
         lineas: [
           { quien: 'Guardiana', texto: 'Hacía cincuenta años que nadie renovaba el pacto. Las leyendas que faltaban han despertado.' },
-          { quien: 'Guardiana', texto: 'Quetzaón se ha posado en el borde del cráter, y Hieltitan respira en su cueva, más allá del lago de la guardiana.' },
+          { quien: 'Guardiana', texto: 'Alrededor del cráter hay cinco estelas con glifos de los antiguos. Quien las despierte en su orden verá bajar a Quetzaón.' },
+          { quien: 'Guardiana', texto: 'Y Hieltitan respira detrás del permafrost de la Cueva del Hielo, más allá del lago. Ese hielo no lo abre ningún pico: solo el fuego de una criatura.' },
           { quien: 'Guardiana', texto: 'Tu nombre queda grabado en la piedra de la cima, junto al de los elegidos de antes.' },
         ],
         pregunta: { quien: 'Guardiana', texto: '¿Quieres que te baje a la estación del teleférico?' },
@@ -114,6 +116,8 @@ export const GUION_LIGA: Guion = {
       },
     },
   ],
+  // La inscripción del cráter: el acertijo de los glifos (data/glifos.ts).
+  'inscripcion-crater': [{ dialogo: { lineas: INSCRIPCION_QUETZAON.map((texto) => ({ texto })) } }],
   'leyenda-quetzaon': [
     {
       dialogo: {

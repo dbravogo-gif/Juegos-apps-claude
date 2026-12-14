@@ -67,26 +67,27 @@ const CIMA: DefEscena = {
 };
 
 /**
- * Quetzaón (autor: «otra, el temblor»): tras ganar la Liga, al acercarte al borde del cráter la
- * montaña empieza a temblar; una sombra tapa el sol y, con un temblor enorme, baja del cielo y se posa.
+ * Quetzaón (autor, 2026-12-14: «que sean los jeroglíficos, pega más»): tras ganar la Liga, las cinco
+ * estelas del cráter responden (data/glifos.ts). Al encender la última en su orden, arden todas a la vez,
+ * el cielo se oscurece, se levanta el viento y la que vuela baja a mirarte.
  */
 const QUETZAON: DefEscena = {
   id: 'quetzaon',
   zona: 'cumbre',
   x: [15, 22],
-  y: [3, 7],
-  con: 'liga-vencida',
+  y: [1, 10],
+  con: 'glifos:quetzaon',
   pasos: [
-    { tipo: 'temblor', fuerza: 0.05, segundos: 2.2 },
-    { tipo: 'sonido', nombre: 'terremoto', tras: 1.6 },
-    { tipo: 'luz', nivel: 0.45, segundos: 1.6 },
-    { tipo: 'sonido', nombre: 'ventolera', tras: 1.0 },
-    { tipo: 'camara', personaje: 'leyenda-quetzaon', distancia: 17, elevacion: 34, tras: 1.2 },
-    { tipo: 'temblor', fuerza: 0.12, segundos: 2.6 },
+    { tipo: 'glifos', puzle: 'quetzaon' },
+    { tipo: 'sonido', nombre: 'brilloLargo', tras: 0.9 },
+    { tipo: 'luz', nivel: 0.5, segundos: 1.6 },
+    { tipo: 'sonido', nombre: 'ventolera', tras: 1.2 },
+    { tipo: 'camara', personaje: 'leyenda-quetzaon', distancia: 17, elevacion: 34, tras: 1.0 },
+    { tipo: 'temblor', fuerza: 0.06, segundos: 2.4 },
     { tipo: 'aparecer', personaje: 'leyenda-quetzaon', como: 'bajar', segundos: 2.2 },
-    { tipo: 'sonido', nombre: 'rugido', tras: 2.2 },
-    { tipo: 'temblor', fuerza: 0.35, segundos: 1.0 },
-    { tipo: 'sonido', nombre: 'terremoto' },
+    { tipo: 'sonido', nombre: 'ventolera', tras: 2.2 },
+    { tipo: 'sonido', nombre: 'rugido' },
+    { tipo: 'temblor', fuerza: 0.25, segundos: 0.9 },
     { tipo: 'luz', nivel: 0, segundos: 0.6, tras: 0.7 },
     { tipo: 'rotulo', titulo: 'Quetzaón', subtitulo: 'Ancestral · Aire', segundos: 2.8, tras: 2.6 },
     { tipo: 'camara' },
@@ -94,7 +95,38 @@ const QUETZAON: DefEscena = {
   luego: { hablar: 'leyenda-quetzaon' },
 };
 
-export const ESCENAS_TENERIFE: readonly DefEscena[] = [...PISOS.map(piso), CIMA, QUETZAON];
+/**
+ * Hieltitan (autor, 2026-12-14: quemar el permafrost con una criatura de fuego): al decir que sí, la
+ * llamarada; el hielo cruje, se calienta y se deshace en vapor, y detrás, en la gruta, algo enorme se
+ * despereza.
+ */
+const HIELTITAN: DefEscena = {
+  id: 'hieltitan',
+  zona: 'teide-hielo',
+  x: [1, 13],
+  y: [3, 11],
+  con: 'fundido:hieltitan',
+  pasos: [
+    { tipo: 'sonido', nombre: 'llamarada' },
+    { tipo: 'luz', nivel: 0.35, segundos: 0.6, tras: 0.5 },
+    { tipo: 'camara', personaje: 'leyenda-hieltitan', distancia: 13, elevacion: 58, tras: 0.6 },
+    { tipo: 'fundir', personaje: 'permafrost-hieltitan', segundos: 2.6 },
+    { tipo: 'temblor', fuerza: 0.04, segundos: 2.6 },
+    { tipo: 'sonido', nombre: 'crujido', tras: 0.9 },
+    { tipo: 'sonido', nombre: 'vapor', tras: 0.8 },
+    { tipo: 'sonido', nombre: 'crujido', tras: 1.1 },
+    { tipo: 'aparecer', personaje: 'leyenda-hieltitan', como: 'crecer', segundos: 1.8 },
+    { tipo: 'sonido', nombre: 'retumbo', tras: 1.6 },
+    { tipo: 'sonido', nombre: 'rugido' },
+    { tipo: 'temblor', fuerza: 0.28, segundos: 0.9 },
+    { tipo: 'luz', nivel: 0, segundos: 0.6, tras: 0.7 },
+    { tipo: 'rotulo', titulo: 'Hieltitan', subtitulo: 'Hielo', segundos: 2.8, tras: 2.6 },
+    { tipo: 'camara' },
+  ],
+  luego: { hablar: 'leyenda-hieltitan' },
+};
+
+export const ESCENAS_TENERIFE: readonly DefEscena[] = [...PISOS.map(piso), CIMA, QUETZAON, HIELTITAN];
 
 /** Cada piso, a media luz hasta que se encienden las luces; la cima, casi a oscuras. */
 export const PENUMBRAS_TENERIFE: readonly Penumbra[] = [

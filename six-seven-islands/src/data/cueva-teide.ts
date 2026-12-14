@@ -127,7 +127,7 @@ export const LAGO_GUARDIANA: DefInterior = {
   cierres: { '3,1': { condicion: 'liga-vencida', aviso: HIELO_CERRADO } },
   enlaces: {
     '10,16': { sala: 'teide-galerias', x: 10, y: 1, mira: 's' },
-    '3,0': { sala: 'teide-hielo', x: 7, y: 8, mira: 'n' },
+    '3,0': { sala: 'teide-hielo', x: 7, y: 11, mira: 'n' },
     '17,0': { sala: 'teide-camara', x: 9, y: 12, mira: 'n' },
   },
   personajes: [
@@ -140,8 +140,14 @@ export const LAGO_GUARDIANA: DefInterior = {
 export const CUEVA_HIELO: DefInterior = {
   id: 'teide-hielo',
   nombre: 'Cueva del Hielo',
+  // Al fondo, una pared de permafrost (autor, 2026-12-14: «que haya que llevar un pokemon tipo fuego y
+  // usarlo para quemar un permafrost») tapa una gruta pequeña. Dentro duerme Hieltitan: tras la Liga,
+  // una criatura Infernal del equipo funde el hielo y se abre la gruta (data/escenas.ts).
   mapa: [
     '|||||||||||||||',
+    '|||||mmmmm|||||',
+    '||||#mmmmm#||||',
+    '|||||||m|||||||',
     '|#mmmmmmmmmmm#|',
     '|mmmmmmmmmmmmm|',
     '|mm#mmmmmmm#mm|',
@@ -152,9 +158,12 @@ export const CUEVA_HIELO: DefInterior = {
     '|##mmmmmmmmm##|',
     '|||||||z|||||||',
   ],
-  entrada: { x: 7, y: 8 },
-  enlaces: { '7,9': { sala: 'teide-lago', x: 3, y: 1, mira: 's' } },
-  personajes: [{ id: 'leyenda-hieltitan', x: 7, y: 2, mira: 's', leyenda: { especie: 'c099', nivel: 65 }, con: 'liga-vencida', sin: 'vencido:leyenda-hieltitan' }],
+  entrada: { x: 7, y: 11 },
+  enlaces: { '7,12': { sala: 'teide-lago', x: 3, y: 1, mira: 's' } },
+  personajes: [
+    { id: 'permafrost-hieltitan', x: 7, y: 3, mira: 's', permafrost: { tipo: 'infernal', funde: 'fundido:hieltitan', con: 'liga-vencida' }, sin: 'escena:hieltitan' },
+    { id: 'leyenda-hieltitan', x: 7, y: 1, mira: 's', leyenda: { especie: 'c099', nivel: 65 }, con: 'escena:hieltitan', sin: 'vencido:leyenda-hieltitan' },
+  ],
 };
 
 export const CAMARA_MAGECORA: DefInterior = {

@@ -119,8 +119,8 @@ export const GUION_TEIDE: Guion = {
     {
       dialogo: {
         lineas: [
-          { texto: 'Una criatura enorme de hielo abre los ojos. El aire de la cueva se vuelve blanco.' },
-          { texto: 'Hieltitan te mira sin moverse, como si te hubiera estado esperando.' },
+          { texto: 'Donde estaba el hielo queda una gruta que gotea. Dentro, una criatura enorme se sacude la escarcha y abre los ojos.' },
+          { texto: 'Hieltitan mira el vapor que sube y luego te mira a ti, como si te hubiera estado esperando cincuenta años.' },
         ],
         pregunta: { texto: '¿Te acercas?' },
         efecto: { leyenda: 'leyenda-hieltitan' },

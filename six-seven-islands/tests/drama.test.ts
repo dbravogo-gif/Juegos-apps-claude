@@ -103,10 +103,44 @@ describe('las escenas de Tenerife', () => {
     }
   });
 
-  it('Quetzaón: su escena (y él) solo tras ganar la Liga', () => {
+  it('Quetzaón: su escena empieza al resolver los glifos, que solo responden tras ganar la Liga', () => {
     const q = ESCENAS_TENERIFE.find((e) => e.id === 'quetzaon')!;
-    expect(q.con).toBe('liga-vencida');
+    expect(q.con).toBe('glifos:quetzaon');
+    expect(TENERIFE.glifos?.quetzaon?.con).toBe('liga-vencida');
+    expect(q.pasos[0]).toEqual({ tipo: 'glifos', puzle: 'quetzaon' });
     expect(q.luego?.hablar).toBe('leyenda-quetzaon');
+  });
+
+  it('Quetzaón: cada glifo del orden tiene su estela y su dibujo, se toca desde la senda (sin pisar el cráter) y la escena salta allí mismo', () => {
+    const def = TENERIFE.glifos!.quetzaon!;
+    const cumbre = TENERIFE.def.zonas.find((z) => z.id === 'cumbre')!;
+    const q = ESCENAS_TENERIFE.find((e) => e.id === 'quetzaon')!;
+    const ocupadas = new Set(cumbre.personajes.map((p) => `${p.x},${p.y}`));
+    for (const g of def.orden) {
+      const e = cumbre.personajes.find((p) => p.estela?.glifo === g)!;
+      expect(e, g).toBeDefined();
+      expect(def.dibujo[g], g).toBeTruthy();
+      const desde = [[0, -1], [1, 0], [0, 1], [-1, 0]]
+        .map(([dx, dy]) => [e.x + dx!, e.y + dy!] as const)
+        .filter(([x, y]) => cumbre.mapa[y]?.[x] === '_' && !ocupadas.has(`${x},${y}`));
+      expect(desde.length, g).toBeGreaterThan(0);
+      expect(desde.some(([x, y]) => x >= q.x[0] && x <= q.x[1] && y >= q.y[0] && y <= q.y[1]), g).toBe(true);
+    }
+    expect(cumbre.personajes.some((p) => p.estela && !p.estela.glifo)).toBe(true);
+  });
+
+  it('Hieltitan: el permafrost lo funde una Infernal tras la Liga; la escena lo deshace antes de que salga él', () => {
+    const h = ESCENAS_TENERIFE.find((e) => e.id === 'hieltitan')!;
+    const sala = TENERIFE.interiores.find((s) => s.id === 'teide-hielo')!;
+    const hielo = sala.personajes!.find((p) => p.permafrost)!;
+    expect(h.con).toBe(hielo.permafrost!.funde);
+    const i = h.pasos.findIndex((p) => p.tipo === 'fundir' && p.personaje === hielo.id);
+    const j = h.pasos.findIndex((p) => p.tipo === 'aparecer');
+    expect(i).toBeGreaterThanOrEqual(0);
+    expect(j).toBeGreaterThan(i);
+    expect(hielo.sin).toBe(vista('hieltitan'));
+    // Tras decir que sí, se está delante del hielo: dentro del rectángulo de la escena.
+    expect(escenaEn([h], 'teide-hielo', hielo.x, hielo.y + 1, [hielo.permafrost!.funde])?.id).toBe('hieltitan');
   });
 
   it('cada piso de la Liga: se entra a media luz (la casilla de llegada no dispara la escena) y su guardián te ve tras ella', () => {

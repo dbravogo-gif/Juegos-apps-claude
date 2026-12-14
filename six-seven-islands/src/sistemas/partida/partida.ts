@@ -25,6 +25,8 @@ import { puntoRecado } from '../../core/recados';
 import { AMIGOS, NOMBRE_TIPO_INICIAL, PRESENTACION } from '../../data/textos-isla1';
 import { PUEBLOS, deRama, inicialDelRival, inicialesDeAmigos, puebloQueTePersigue, type TipoInicial } from '../../data/pueblos';
 import { crearCriatura, curarDelTodo, nombreDe } from '../../core/criatura';
+import { anticiparGlifo, glifoEncendido, glifosResueltos, tocarGlifo } from '../../core/glifos';
+import { TIPOS } from '../../data/tipos';
 import { acariciar, nuevoMimo, quienSigue } from '../../core/mimo';
 import { regalosDe } from '../../data/mimos';
 import { expParaNivel } from '../../core/progreso';
@@ -882,6 +884,15 @@ export class Partida implements Subsistema {
           else this.pedirNombre();
           break;
         }
+        // Las estelas de los glifos y el permafrost: piedra y hielo con su propia lógica.
+        if (quienHabla?.estela?.glifo) {
+          this.tocarEstela(quienHabla.estela.puzle, quienHabla.estela.glifo, ev.personaje);
+          break;
+        }
+        if (quienHabla?.permafrost) {
+          this.tocarPermafrost(quienHabla.permafrost, ev.personaje);
+          break;
+        }
         // Un recado (HISTORIA.md): pide, da el premio al cumplirlo y luego da las gracias.
         const recado = this.datos.recados?.[ev.personaje];
         const punto = recado ? puntoRecado(recado, this.estado.condiciones, this.equipo.map((c) => c.especie), this.vencidos) : 'cerrado';
@@ -1210,8 +1221,66 @@ export class Partida implements Subsistema {
     this.modo = 'fundido';
   }
 
+  /**
+   * Una estela con su glifo (core/glifos.ts): se dice qué hay tallado y, si ya responde, se pregunta si
+   * se toca; lo que pasará se sabe antes (el orden es fijo), así que se cuenta al decir que sí.
+   */
+  private tocarEstela(puzle: string, glifo: string, id: string): void {
+    const def = this.datos.glifos?.[puzle];
+    if (!def) return;
+    const lineas = [{ texto: `Una estela de piedra con un glifo tallado: ${def.dibujo[glifo] ?? 'algo que el viento ha borrado'}.` }];
+    const cond = this.estado.condiciones;
+    const r = anticiparGlifo(def, cond, glifo);
+    if (r === 'fria') return this.abrir({ lineas: [...lineas, { texto: 'Pones la mano encima. La piedra está fría y no pasa nada.' }] }, id);
+    if (r === 'ya') {
+      const texto = cond.includes(glifosResueltos(puzle)) ? 'Todos los glifos brillan a la vez, en calma.' : 'El glifo brilla con una luz dorada.';
+      return this.abrir({ lineas: [...lineas, { texto }] }, id);
+    }
+    const alguno = def.orden.some((g) => cond.includes(glifoEncendido(puzle, g)));
+    const tras =
+      r === 'mal'
+        ? alguno
+          ? 'El glifo se enciende un instante… y todos se apagan a la vez. No era ese.'
+          : 'El glifo se enciende un instante y se apaga. No era ese.'
+        : r === 'completo'
+          ? 'El último glifo se enciende. Las estelas zumban a la vez y el aire se vuelve pesado…'
+          : 'El glifo se enciende con una luz dorada y se queda brillando.';
+    this.abrir({ lineas, pregunta: { texto: '¿Pones la mano sobre el glifo?' }, siPorDefecto: true, efecto: { glifo: `${puzle}:${glifo}` }, tras: [{ texto: tras }] }, id);
+  }
+
+  /**
+   * El permafrost (Hieltitan): solo lo funde una criatura del equipo de su tipo, con fuerzas, y desde que
+   * se sabe que se puede (`con`). Al fundirlo se cumple su condición, que empieza la escena.
+   */
+  private tocarPermafrost(pf: { tipo: string; funde: Condicion; con?: Condicion }, id: string): void {
+    const lineas = [{ texto: 'Una pared de hielo azul, tan vieja que nunca se ha derretido: permafrost. Dentro se adivina una sombra enorme, encogida.' }];
+    if (pf.con && !this.estado.condiciones.includes(pf.con))
+      return this.abrir({ lineas: [...lineas, { texto: 'Pones la mano y el frío te muerde los dedos. El hielo está duro como el basalto.' }] }, id);
+    lineas.push({ texto: 'La sombra se ha movido desde la última vez. Los neveros decían que este hielo no lo abre ningún pico: solo el fuego de una criatura.' });
+    const fuego = this.equipo.find((c) => c.vida > 0 && DATOS.especies[c.especie]?.tipos.includes(pf.tipo));
+    if (!fuego) {
+      const tipo = TIPOS.find((t) => t.id === pf.tipo)?.nombre ?? pf.tipo;
+      return this.abrir({ lineas: [...lineas, { texto: `Haría falta una criatura de tipo ${tipo} en tu equipo, y con fuerzas.` }] }, id);
+    }
+    const nombre = nombreDe(fuego, DATOS);
+    this.abrir(
+      { lineas, pregunta: { texto: `¿Le pides a ${nombre} que funda el hielo?` }, efecto: { condicion: pf.funde }, tras: [{ texto: `${nombre} respira hondo y lanza su fuego contra el permafrost.` }] },
+      id,
+    );
+  }
+
   private aplicar(e: Efecto): void {
     if (e.condicion) cumplir(this.estado, e.condicion);
+    if (e.glifo) {
+      const [puzle = '', glifo = ''] = e.glifo.split(':');
+      const def = this.datos.glifos?.[puzle];
+      if (def) {
+        const r = tocarGlifo(def, this.estado.condiciones, glifo);
+        this.estado.condiciones = r.condiciones;
+        this.ctx.eventos.emit('sonido:tocar', { nombre: r.resultado === 'mal' ? 'glifosApagan' : 'glifo' });
+        this.guardar();
+      }
+    }
     if (e.viaje !== undefined && ISLAS[e.viaje]) this.viajePendiente = e.viaje;
     if (e.regata && this.datos.regatas?.[e.regata]) this.regataPendiente = e.regata;
     if (e.silbo && this.datos.silbos?.[e.silbo]) this.silboPendiente = e.silbo;

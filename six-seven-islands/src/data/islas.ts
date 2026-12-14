@@ -5,11 +5,13 @@
 import type { Campo } from '../core/combate';
 import type { DefRegata } from '../core/regata';
 import type { DefSilbo } from '../core/silbo';
+import type { DefGlifos } from '../core/glifos';
 import { RECADOS_ISLA1 } from './recados-isla1';
 import type { DefRecado } from '../core/recados';
 import type { Condicion, DefInterior, DefIsla, Direccion } from '../core/mundo';
 import type { DefEscena, Encuadre, Penumbra } from '../core/drama';
 import { ENCUADRES_TENERIFE, ESCENAS_TENERIFE, PENUMBRAS_TENERIFE } from './escenas';
+import { GLIFOS_QUETZAON } from './glifos';
 import type { Guion } from '../core/guion';
 import type { EntradaEncuentro, TablaEncuentros } from '../core/encuentros';
 import type { DefEntrenador } from './entrenadores-isla1';
@@ -97,6 +99,8 @@ export interface DatosIsla {
   recados?: Readonly<Record<string, DefRecado>>;
   /** Las regatas de su gimnasio (Tenerife), por el id del tramo (core/regata.ts). */
   regatas?: Readonly<Record<string, DefRegata>>;
+  /** Los puzles de glifos (las estelas del cráter del Teide), por su id (core/glifos.ts). */
+  glifos?: Readonly<Record<string, DefGlifos>>;
   /** Los silbos de su gimnasio (La Gomera), por su id (core/silbo.ts). */
   silbos?: Readonly<Record<string, DefSilbo>>;
   /**
@@ -244,6 +248,7 @@ export const TENERIFE: DatosIsla = {
   // antes con su enfermera, acababas en el refugio de Santa Cruz, al pie de la isla).
   refugioAlPerder: Object.fromEntries(SALAS_LIGA.map((s) => [s.id, 'liga-vestibulo'])),
   escenas: ESCENAS_TENERIFE,
+  glifos: { quetzaon: GLIFOS_QUETZAON },
   penumbras: PENUMBRAS_TENERIFE,
   encuadres: ENCUADRES_TENERIFE,
   marDeNubes: ['cumbre'],

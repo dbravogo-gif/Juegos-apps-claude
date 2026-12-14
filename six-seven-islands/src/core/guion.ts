@@ -40,6 +40,8 @@ export interface Efecto {
   servicio?: Servicio;
   /** Al acabar, el combate con esa leyenda (el id de su personaje, que lleva `leyenda`). */
   leyenda?: string;
+  /** Tocar un glifo (`<puzle>:<glifo>`; core/glifos.ts): se enciende o, fuera de orden, se apagan todos. */
+  glifo?: string;
 }
 
 export type Servicio = 'motes' | 'recordar' | 'barco';
