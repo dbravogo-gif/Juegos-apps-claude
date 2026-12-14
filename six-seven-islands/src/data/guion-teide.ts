@@ -93,6 +93,19 @@ export const GUION_TEIDE: Guion = {
     { dialogo: { lineas: [{ quien: 'Tendero', texto: 'Los operarios dejaron provisiones para todo un invierno. Llévate lo que necesites para la cumbre.' }] } },
   ],
   'operario-teleferico': [
+    // Tras la huida de Chano, la cabina vuelve: sube a la cumbre (guion-liga.ts).
+    {
+      con: 'chano-huye',
+      dialogo: {
+        lineas: [
+          { quien: 'Operario', texto: 'La cabina acaba de volver. Ese señor ha subido a la cumbre: decía que lo esperaban en la torre de la Liga.' },
+        ],
+        pregunta: { quien: 'Operario', texto: '¿Subes a la cumbre?' },
+        siPorDefecto: true,
+        efecto: { guagua: 'cumbre' },
+        tras: [{ quien: 'Operario', texto: 'Agárrate fuerte, que arriba sopla el viento.' }],
+      },
+    },
     {
       dialogo: {
         lineas: [

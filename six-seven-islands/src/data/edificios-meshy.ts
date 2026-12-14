@@ -52,6 +52,12 @@ export const AZOTEA_PLANA: Readonly<Record<string, AzoteaPlana>> = {
   'tienda-teja': { alto: 0.15, x: [-0.43, 0.43], z: [-0.38, 0.25] },
 };
 
+/**
+ * Los edificios con puerta que tienen modelo propio, por la sala a la que llevan: la torre de la Liga, en
+ * la cumbre del Teide (TEIDE-Y-LIGA.md; autor, 2026-12-14: «la torre debe estar bastante guapa»).
+ */
+export const SALAS_MESHY: Readonly<Record<string, string>> = { 'liga-vestibulo': 'torre-liga' };
+
 /** El refugio de todas las islas: el centro de salud del autor (2026-12-08). */
 export const REFUGIO_MESHY = 'centro-salud';
 
@@ -71,4 +77,8 @@ export const EDIFICIOS_MESHY: Readonly<Record<string, EdificioMeshy>> = {
   [claveEdificio('santacruz', 18, 20)]: { modelo: 'auditorio', nombre: 'Auditorio de Tenerife' },
   [claveEdificio('laguna', 10, 2)]: { modelo: 'catedral-la-laguna', nombre: 'Catedral de La Laguna' },
   [claveEdificio('puerto', 29, 7)]: { modelo: 'castillo-san-felipe', nombre: 'Castillo de San Felipe' },
+  // Las dos estaciones del teleférico del Teide (TEIDE-Y-LIGA.md): la de Las Cañadas y la de la cumbre.
+  // Sin los cables de Meshy, que subían hacia la cámara (herramientas/recortar-glb.py).
+  [claveEdificio('canadas', 31, 8)]: { modelo: 'teleferico', nombre: 'Estación del teleférico' },
+  [claveEdificio('cumbre', 4, 12)]: { modelo: 'teleferico', nombre: 'Estación de la cumbre' },
 };

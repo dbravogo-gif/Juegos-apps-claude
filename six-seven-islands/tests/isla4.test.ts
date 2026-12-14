@@ -15,6 +15,7 @@ import { GIMNASIO_AGUA } from '../src/data/gimnasio-agua';
 import { MEDALLAS } from '../src/data/medallas';
 import { ENTRENADORES_TEIDE } from '../src/data/guion-teide';
 import { SALAS_TEIDE } from '../src/data/cueva-teide';
+import { ENTRENADORES_LIGA } from '../src/data/guion-liga';
 
 const m = construirMundo(ISLA_4);
 const zona = (id: string) => m.zonas.get(id)!;
@@ -55,7 +56,7 @@ describe('Tenerife (isla 4), fases 1 y 2', () => {
     for (const z of ['laguna', 'anaga']) expect([...r].some((k) => m.casillas.get(k)?.zona === z), z).toBe(true);
     for (const z of ['puerto', 'matanza', 'tegueste', 'radazul', 'abades', 'buzanada', 'cristianos', 'gigantes', 'canadas']) expect([...r].some((k) => m.casillas.get(k)?.zona === z), z).toBe(true);
     // Y a nada más: no hay huecos que den fuera de las zonas.
-    for (const k of r) expect(m.casillas.get(k)?.zona, `${deClave(k)}`).toMatch(/^(santacruz|laguna|anaga|puerto|matanza|tegueste|radazul|abades|buzanada|cristianos|gigantes|canadas)$/);
+    for (const k of r) expect(m.casillas.get(k)?.zona, `${deClave(k)}`).toMatch(/^(santacruz|laguna|anaga|puerto|matanza|tegueste|radazul|abades|buzanada|cristianos|gigantes|canadas|cumbre)$/);
     // Andando desde el muelle no se llega al sur: solo en guagua.
     expect([...alcanzables(m, [llegada])].some((k) => m.casillas.get(k)?.zona === 'radazul')).toBe(false);
     for (const [z, puertas] of Object.entries(PUERTAS_ISLA4)) {
@@ -86,8 +87,9 @@ describe('Tenerife (isla 4), fases 1 y 2', () => {
     }
     for (const [id, def] of Object.entries(TENERIFE.entrenadores)) {
       expect(quienEs(id), id).toBeDefined();
-      // Los del Teide por dentro se juegan tras La Palma: sus niveles, en tests/teide.test.ts.
-      if (id in ENTRENADORES_TEIDE) continue;
+      // Los del Teide por dentro y los de la Liga se juegan tras La Palma: sus niveles, en
+      // tests/teide.test.ts y tests/liga.test.ts.
+      if (id in ENTRENADORES_TEIDE || id in ENTRENADORES_LIGA) continue;
       expect(def.equipo.length, id).toBeGreaterThan(0);
       for (const e of def.equipo) {
         expect(DATOS.especies[e.especie], e.especie).toBeDefined();
@@ -104,7 +106,8 @@ describe('Tenerife (isla 4), fases 1 y 2', () => {
 
   it('sus salvajes existen, van del nivel 26 al 40 y ninguna sale evolucionada antes de tiempo', () => {
     for (const [z, t] of Object.entries(TENERIFE.encuentros)) {
-      if (SALAS_TEIDE.some((s) => s.id === z)) continue;
+      // El Teide por dentro y la cumbre, tras La Palma (tests/teide.test.ts y tests/liga.test.ts).
+      if (SALAS_TEIDE.some((s) => s.id === z) || z === 'cumbre') continue;
       expect(zona(z), z).toBeDefined();
       // Cada zona con tabla tiene hierba, y cada zona con hierba, tabla.
       expect([...m.casillas.values()].some((c) => c.zona === z && DE_ENCUENTROS.has(c.c)), z).toBe(true);
@@ -293,7 +296,7 @@ describe('Tenerife, fase 3: la guagua 111 al sur', () => {
   });
 
   it('cada parada se pisa y te deja mirando a su conductor, para volver a hablarle', () => {
-    const conductor: Record<string, string> = { santacruz: 'conductor-guagua', radazul: 'conductor-radazul', abades: 'conductor-abades', buzanada: 'conductor-buzanada', cristianos: 'conductor-cristianos', canadas: 'conductor-canadas' };
+    const conductor: Record<string, string> = { santacruz: 'conductor-guagua', radazul: 'conductor-radazul', abades: 'conductor-abades', buzanada: 'conductor-buzanada', cristianos: 'conductor-cristianos', canadas: 'conductor-canadas', 'canadas-teleferico': 'operario-canadas', cumbre: 'operario-cumbre' };
     for (const [id, p] of Object.entries(TENERIFE.paradas ?? {})) {
       const z = zona(p.zona);
       expect(transitable(m, z.origen.x + p.x, z.origen.y + p.y), id).toBe(true);

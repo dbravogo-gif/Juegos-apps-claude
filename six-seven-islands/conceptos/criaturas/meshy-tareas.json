@@ -213,5 +213,30 @@
   "id": "01a2583b-b957-7657-9108-f2dfa286df68",
   "base": "Pok86. Quantum",
   "modo": "dificil"
+ },
+ "edificio:torre-liga:imagen-1": {
+  "id": "01a273e1-4df3-7532-a847-96250553ac94",
+  "prompt": "A tall, elegant original fantasy tower that houses a creature-battle league, standing on dark volcanic rock at the summit of a volcano. Five stacked floors, each one a different style band: a base of red-black basalt with glowing lava cracks and a large arched entrance door at the front; a second floor of white stone with balconies and cloud swirls; a third floor of old carved sandstone with geometric seal patterns made of triangles and circles; a fourth floor of deep night blue with small star-shaped windows; and a golden crown on top with a bright beacon. Stylized toy-like 3D game asset, clean chunky shapes, warm saturated colours, seen from the front and slightly above, the whole building in frame, single object on a plain white background, no text, no people.",
+  "creditos": 9
+ },
+ "edificio:teleferico:imagen-1": {
+  "id": "01a273e1-4e67-70a6-81eb-1ae130b92026",
+  "prompt": "A small original mountain cable car station for the top of a volcano: a compact concrete and red-painted steel building with a large wheel housing on the roof, one cable going up out of frame, and a cheerful red cable car cabin with big windows docked at the platform on its side. Stylized toy-like 3D game asset, clean chunky shapes, warm colours, seen from the front and slightly above, whole building in frame, single object on a plain white background, no text, no people.",
+  "creditos": 9
+ },
+ "edificio:torre-liga:imagen-2": {
+  "id": "01a273e1-c8e7-75d9-a7f9-d0aa9077b9fa",
+  "prompt": "A tall, elegant original fantasy tower that houses a creature-battle league, standing on dark volcanic rock at the summit of a volcano. Five stacked floors, each one a different style band: a base of red-black basalt with glowing lava cracks and a large arched entrance door at the front; a second floor of white stone with balconies and cloud swirls; a third floor of old carved sandstone with geometric seal patterns made of triangles and circles; a fourth floor of deep night blue with small star-shaped windows; and a golden crown on top with a bright beacon. Stylized toy-like 3D game asset, clean chunky shapes, warm saturated colours, seen from the front and slightly above, the whole building in frame, single object on a plain white background, no text, no people.",
+  "creditos": 9
+ },
+ "edificio:teleferico:modelo": {
+  "id": "01a273e2-6ed6-736e-975e-42ef944ad205",
+  "imagen": 1,
+  "creditos": 30
+ },
+ "edificio:torre-liga:modelo": {
+  "id": "01a273e2-6ee0-75e5-8ba5-9d28c857563d",
+  "imagen": 1,
+  "creditos": 30
  }
 }

@@ -385,9 +385,31 @@ def h_canadas(x, y, c):
     if c == '#' and d < 13: return max(4, min(9, int(9 - d * 0.4)))
     return 3
 z.p(7, 21, 'Z'); z.r(4, 22, 3, 1, '&')                          # la parada de la guagua del Teide
+# La estación de abajo del teleférico (TEIDE-Y-LIGA.md), al este de la falda: sube a la cumbre cuando
+# Chano ha huido por dentro del Teide. El modelo es de Meshy (data/edificios-meshy.ts).
+z.r(31, 8, 5, 4, 'M')
 alt = alturas(z, h_canadas)
 zonas['canadas'] = dict(nombre='Las Cañadas del Teide', origen=(-90, 50), z=z, alturas=alt, hierba=False, flora='humeda',
                         suelo="{ _: '#B98E6A', ',': '#C9B08A' }", nota_suelo='Piedras de colores: picón ocre y la senda clara. El malpaís, con su rojizo de siempre: oscurecido, no se distinguía de las coladas, que no se pisan.')
+
+# 13. La cumbre del Teide (26 × 22, TEIDE-Y-LIGA.md): solo se llega en teleférico, desde la estación vieja
+# (dentro del Teide) o desde Las Cañadas. Una meseta de picón por encima del mar de nubes (`x`), con la
+# estación de arriba al suroeste, el cráter con sus fumarolas al este (malpaís con criaturas y conos) y, en
+# lo más alto, la torre de la Liga (`G`, modelo de Meshy). Un aspirante a la Liga vigila la explanada de la
+# torre. Tras ganar la Liga, Quetzaón se posa en el borde del cráter y Chano espera, arrepentido.
+z = Z(26, 22, '_'); z.borde('x')
+z.r(0, 18, 26, 4, 'x'); z.r(0, 0, 3, 18, 'x'); z.r(23, 0, 3, 18, 'x'); z.r(0, 0, 26, 1, 'x')   # el mar de nubes, alrededor
+z.r(4, 12, 5, 4, 'M')                                           # la estación de arriba del teleférico
+z.camino([(4,16),(13,16)], ancho=2); z.camino([(12,16),(12,10)], ancho=2)   # de la estación a la explanada de la torre
+z.r(9, 0, 7, 4, '#')                                            # el pico, detrás de la torre
+z.edificio(10, 4, 5, 5, 'G', 12, 'liga-vestibulo')              # la torre de la Liga, con la puerta al sur
+z.r(16, 3, 6, 6, ';')                                           # el cráter: picón caliente con criaturas
+for x, y in ((17, 4), (20, 5), (18, 7)): z.p(x, y, 'Q')         # las fumarolas
+for x, y in ((5, 4), (16, 15), (21, 12), (11, 9), (13, 9)): z.p(x, y, 'I')   # dos, a los lados de la puerta
+z.p(3, 8, 'g')                                                  # el mirador del oeste: las otras islas
+alt = alturas(z, lambda x, y, c: 2 if c == 'x' else 9 if c == '#' else 8 if y <= 10 else 7)
+zonas['cumbre'] = dict(nombre='La cumbre del Teide', origen=(-90, 24), z=z, alturas=alt, hierba=False, flora='volcan',
+                       suelo="{ _: '#A8876A', ',': '#CDBFA8' }", nota_suelo='Picón claro de la cumbre y la senda de lajas; el malpaís del cráter, rojizo.')
 
 # Toda la isla, desplazada para que no haya coordenadas negativas (la silueta entera cabe). Las fases
 # siguientes crecen al oeste y al sur: si cambia, las partidas guardadas se reubican (reubicar).
@@ -400,10 +422,11 @@ for v in zonas.values(): v['origen'] = (v['origen'][0] + DESPLAZAMIENTO, v['orig
 # quedan fuera. Al sur de La Matanza y al norte de Tegueste, tierra: los dos están tierra adentro
 # (con el mar justo detrás, parecían de costa; 2026-12-02).
 # Al sur de Santa Cruz, Radazul y Abades (fase 3) y Los Cristianos (fase 4), con su mar fuera; al
-# oeste, Los Gigantes, con el mar al pie de los acantilados, y Las Cañadas, en el centro.
+# oeste, Los Gigantes, con el mar al pie de los acantilados, y Las Cañadas, en el centro. Al norte de Las
+# Cañadas, la cumbre del Teide, entre pinares.
 SILUETA = [(-63.5,-26.5),(-26.5,-26.5),(-26.5,-57.5),(4.5,-57.5),(4.5,-27.5),(39.5,-27.5),(39.5,-2.5),
            (27.5,-2.5),(27.5,27.5),(21.5,33.5),(21.5,84.5),(-16.5,84.5),(-16.5,105.5),(-51.5,105.5),
-           (-51.5,103.5),(-78.5,103.5),(-78.5,79.5),(-91.5,79.5),(-91.5,49.5),(-63.5,49.5)]
+           (-51.5,103.5),(-78.5,103.5),(-78.5,79.5),(-91.5,79.5),(-91.5,19.5),(-63.5,19.5)]
 mover = lambda pts: [(x + DESPLAZAMIENTO, y + DESPLAZAMIENTO_Y) for x, y in pts]
 SILUETA = mover(SILUETA)
 
@@ -533,6 +556,17 @@ PERSONAJES['canadas'] = [
    "{ id: 'lider-agua-teide', x: 19, y: 12, mira: 'e', con: 'gimnasio4-vencido' }",
    # Y la silueta, que vuelve a aparecer junto a la puerta y se va al verte (HISTORIA.md).
    "{ id: 'silueta-teide', x: 21, y: 12, mira: 'o', escena: { vision: 1 }, sin: 'sello-visto', silueta: true }",
+   # El teleférico, abajo: parado hasta que Chano huye por dentro del Teide (guion-teide.ts).
+   "{ id: 'operario-canadas', x: 33, y: 12, mira: 's', frase: 'El teleférico sube a la cumbre del Teide.' }",
+]
+PERSONAJES['cumbre'] = [
+   "{ id: 'operario-cumbre', x: 6, y: 16, mira: 's', frase: 'La cabina baja a Las Cañadas cuando quieras.' }",
+   # Quien vigila la explanada de la torre: no se llega a la puerta sin pasar por su vista (fila 10).
+   "{ id: 'aspirante-cumbre-1', x: 8, y: 10, mira: 'e', entrenador: { vision: 6, obligatorio: true }, frase: 'Tres veces he subido a la torre y tres veces me han bajado. ¡Antes de entrar, pasa por mí!' }",
+   "{ id: 'aspirante-cumbre-2', x: 16, y: 11, mira: 's', entrenador: { vision: 2, obligatorio: false }, frase: 'Entreno junto a las fumarolas: el calor del cráter curte a cualquiera.' }",
+   # Tras la Liga (TEIDE-Y-LIGA.md): Quetzaón, en el borde del cráter, y Chano, arrepentido.
+   "{ id: 'leyenda-quetzaon', x: 19, y: 2, mira: 's', leyenda: { especie: 'c101', nivel: 65 }, con: 'liga-vencida', sin: 'vencido:leyenda-quetzaon' }",
+   "{ id: 'chano-cumbre', x: 15, y: 10, mira: 'o', uniforme: 'tuyo', con: 'liga-vencida' }",
 ]
 OBJETOS = {'santacruz': ["{ id: 'superpocion-sanabria', x: 23, y: 1, objeto: 'superpocion' }"],
            'laguna': ["{ id: 'pocion-vega', x: 6, y: 24, objeto: 'pocion' }"],
@@ -545,13 +579,15 @@ OBJETOS = {'santacruz': ["{ id: 'superpocion-sanabria', x: 23, y: 1, objeto: 'su
            'buzanada': ["{ id: 'superpocion-tomateros', x: 23, y: 17, objeto: 'superpocion' }"],
            'cristianos': ["{ id: 'superpocion-playa', x: 30, y: 16, objeto: 'superpocion' }"],
            'gigantes': ["{ id: 'superpocion-acantilado', x: 4, y: 21, objeto: 'superpocion' }"],
-           'canadas': ["{ id: 'superpocion-canadas', x: 3, y: 27, objeto: 'superpocion' }"]}
+           'canadas': ["{ id: 'superpocion-canadas', x: 3, y: 27, objeto: 'superpocion' }"],
+           'cumbre': ["{ id: 'superpocion-cumbre', x: 21, y: 15, objeto: 'superpocion' }"]}
 LETREROS = {'santacruz': {'14,2': 'Un reloj hecho de flores, en medio del parque.\nY marca la hora de verdad.',
                           '19,15': 'La fuente del lago de la plaza de España.\nCuando el agua está quieta, refleja la ciudad y el cielo.'},
             'laguna': {'13,18': 'La fuente de la plaza del Adelantado.\nLas calles de La Laguna se trazaron rectas hace más de quinientos años, y así siguen.',
                        '30,8': 'La puerta del monte, donde empieza el camino viejo a Anaga.\nLos que suben a la niebla pasan la mano por el aro para volver con bien.'},
             'anaga': {'15,5': 'Mirador. Desde aquí se ven las dos costas de Anaga.\nY al sur, por encima de las nubes, el Teide.'},
             'canadas': {'20,11': 'Una puerta enorme de piedra, al pie del Teide, sellada. En el centro, trece círculos grabados:\nuno en medio, seis alrededor y seis más afuera. Algunos huecos esperan una pieza.'},
+            'cumbre': {'3,8': 'Mirador de la cumbre. Por encima del mar de nubes asoman La Gomera, La Palma y, muy al fondo,\nuna isla pequeña que casi nadie nombra: El Hierro.'},
             'abades': {'11,19': 'Una placa junto a la iglesia: «Este lugar se levantó para cuidar.\nQue se recuerde con respeto».'},
             'puerto': {'6,15': 'La plaza del Charco. Dicen que, con la marea alta, el mar llegaba hasta aquí\ny dejaba un charco lleno de camarones.'}}
 

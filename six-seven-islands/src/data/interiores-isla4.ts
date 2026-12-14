@@ -6,6 +6,7 @@ import { ISLA_4, PUERTAS_ISLA4 } from './isla4';
 import { generarInteriores, vive, type DefSala } from './interiores-isla1';
 import { GIMNASIO_AGUA } from './gimnasio-agua';
 import { SALAS_TEIDE } from './cueva-teide';
+import { SALAS_LIGA } from './liga';
 
 const SALAS: Record<string, DefSala> = {
   'refugio-santacruz': { nombre: 'Refugio de Santa Cruz', gente: vive('enfermera-santacruz') },
@@ -61,4 +62,4 @@ const SALAS: Record<string, DefSala> = {
 };
 
 // El corazón del Teide (cueva-teide.ts): el vestíbulo, por la puerta del Sello; las demás salas, por sus escaleras.
-export const INTERIORES_ISLA4: readonly DefInterior[] = [...generarInteriores(ISLA_4, PUERTAS_ISLA4, SALAS, [GIMNASIO_AGUA]), ...SALAS_TEIDE];
+export const INTERIORES_ISLA4: readonly DefInterior[] = [...generarInteriores(ISLA_4, PUERTAS_ISLA4, SALAS, [GIMNASIO_AGUA]), ...SALAS_TEIDE, ...SALAS_LIGA];
