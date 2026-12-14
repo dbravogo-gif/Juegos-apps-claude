@@ -3,7 +3,7 @@
 // guardián por piso, con su escalera cerrada por una reja hasta vencerle; arriba, el campeón, tu amigo.
 import { describe, expect, it } from 'vitest';
 import { alcanzables, clave, construirInterior, construirMundo, deClave, transitable, vision, type Condicion, type DefInterior, type Mundo } from '../src/core/mundo';
-import { SALAS_LIGA } from '../src/data/liga';
+import { SALAS_LIGA, TIPOS_GUARDIAN } from '../src/data/liga';
 import { ENTRENADORES_LIGA, GUION_LIGA } from '../src/data/guion-liga';
 import { GUION_TEIDE } from '../src/data/guion-teide';
 import { TENERIFE } from '../src/data/islas';
@@ -16,16 +16,7 @@ const mundo = (id: string): Mundo => construirInterior(sala(id), { x: 0, y: 0 })
 const k = (x: number, y: number) => clave(x, y);
 const PISOS = ['liga-volcan', 'liga-tormenta', 'liga-laurisilva', 'liga-nubes', 'liga-antiguos', 'liga-terrero', 'liga-estrellas'] as const;
 const GUARDIANES = ['guardiana-volcan', 'guardian-tormenta', 'guardiana-laurisilva', 'guardian-nubes', 'guardiana-antiguos', 'guardian-terrero', 'guardian-estrellas'] as const;
-/** Los dos tipos de cada guardián (autor, 2026-12-14: «que cada entrenador tenga 2 tipos»). */
-const TIPOS: Record<(typeof GUARDIANES)[number], readonly [string, string]> = {
-  'guardiana-volcan': ['infernal', 'roca'],
-  'guardian-tormenta': ['agua', 'electrico'],
-  'guardiana-laurisilva': ['planta', 'veneno'],
-  'guardian-nubes': ['aire', 'hielo'],
-  'guardiana-antiguos': ['espectral', 'tierra'],
-  'guardian-terrero': ['acero', 'lucha'],
-  'guardian-estrellas': ['mental', 'oscuridad'],
-};
+const TIPOS = TIPOS_GUARDIAN as Record<(typeof GUARDIANES)[number], readonly [string, string]>;
 const vencidos = (...ids: string[]) => ids.map((id) => `vencido:${id}` as Condicion);
 const TODO = new Set<Condicion>([...vencidos(...Object.keys(ENTRENADORES_LIGA)), 'chano-huye', 'liga-vencida']);
 
@@ -197,10 +188,34 @@ describe('el teleférico y la cumbre', () => {
     for (const e of TENERIFE.encuentros.cumbre!) expect(e.nivel[0]).toBeGreaterThanOrEqual(56), expect(e.nivel[1]).toBeLessThanOrEqual(58);
     const q = z.personajes.find((x) => x.leyenda)!;
     expect(q.id).toBe('leyenda-quetzaon');
-    expect(q.con).toBe('liga-vencida');
+    // Aparece en su escena (el temblor; data/escenas.ts), que solo salta tras ganar la Liga.
+    expect(q.con).toBe('escena:quetzaon');
     expect(q.sin).toBe(`vencido:${q.id}`);
     expect(DATOS.especies[q.leyenda!.especie]?.legendaria).toBe(true);
     expect(GUION_LIGA[q.id]!.some((e) => e.dialogo.efecto?.leyenda === q.id)).toBe(true);
     expect(z.personajes.find((x) => x.id === 'chano-cumbre')?.con).toBe('liga-vencida');
+  });
+});
+
+describe('arreglos del probador (2026-12-14)', () => {
+  it('perder en cualquier piso de la Liga te devuelve a su vestíbulo, hayas hablado o no con la enfermera', async () => {
+    const { refugioTrasPerder } = await import('../src/core/guardado');
+    const { ISLAS } = await import('../src/data/islas');
+    const tf = ISLAS[4]!;
+    for (const s of SALAS_LIGA) expect(refugioTrasPerder(s.id, 'refugio-santacruz', tf.refugioAlPerder), s.id).toBe('liga-vestibulo');
+    expect(refugioTrasPerder('cumbre', 'refugio-canadas', tf.refugioAlPerder)).toBe('refugio-canadas');
+  });
+
+  it('en combate se dice quién saca: la guardiana, el guardián o tu amigo por su nombre', async () => {
+    const { quienSaca } = await import('../src/sistemas/combate/quien-saca');
+    expect(quienSaca('guardiana-volcan', {})).toBe('La guardiana');
+    expect(quienSaca('guardian-estrellas', {})).toBe('El guardián');
+    expect(quienSaca('amigo-liga', { amigo: 'Pepe' })).toBe('Pepe');
+    expect(quienSaca('lider-agua', {})).toBe('El líder');
+    expect(quienSaca('aspirante-cumbre-1', {})).toBe('El entrenador');
+  });
+
+  it('cada guardián tiene sus dos tipos apuntados (tiñen su ropa)', () => {
+    for (const id of GUARDIANES) expect(TIPOS_GUARDIAN[id], id).toHaveLength(2);
   });
 });

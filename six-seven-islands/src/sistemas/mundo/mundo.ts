@@ -4,7 +4,7 @@
 // estado de «partida» para abrir los pasos y quitar los objetos recogidos; no lo cambia.
 
 import { AGUA_BARCO, SUELTOS, sitioBarco, type Suelto } from '../../arte/sueltos';
-import { AnimationMixer, Box3, BoxGeometry, ConeGeometry, CylinderGeometry, InstancedMesh, LoopRepeat, Matrix4, Mesh, PlaneGeometry, Quaternion, SphereGeometry, Vector3, type BufferGeometry, type Material, type Object3D } from 'three/webgpu';
+import { AnimationMixer, Box3, BoxGeometry, ConeGeometry, CylinderGeometry, IcosahedronGeometry, InstancedMesh, LoopRepeat, Matrix4, Mesh, PlaneGeometry, Quaternion, SphereGeometry, Vector3, type BufferGeometry, type Material, type Object3D } from 'three/webgpu';
 import { attribute } from 'three/tsl';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { clone as clonarConEsqueleto } from 'three/addons/utils/SkeletonUtils.js';
@@ -168,6 +168,12 @@ export class Mundo implements Subsistema {
     for (const [k, cm] of m.casillas) this.tapas.set(k, alturaCara(cm, undefined));
     for (const [k, h] of cumbre) this.tapas.set(k, alturaSuelo(h));
 
+    // El mar de nubes alrededor de las cumbres que lo tienen (la del Teide): un suelo blanco por debajo
+    // de la casilla más baja de la zona, con nubes encima, que tapa el mar y los pueblos de abajo. Solo
+    // se ve estando en esa zona (probador, 2026-12-14: «la cumbre no parece una cumbre», con mar y
+    // barcas al norte).
+    for (const id of this.partida.datos.marDeNubes ?? []) this.marDeNubes(id, m);
+
     // El mar, bajo toda la isla y alrededor.
     const mar = new Mesh(new PlaneGeometry(m.ancho + 160, m.alto + 160), this.liso(COLORES.aguaTurquesa, { rebote: 0 }));
     mar.rotation.x = -Math.PI / 2;
@@ -231,6 +237,49 @@ export class Mundo implements Subsistema {
       this.geometrias.push(g);
     }
     return g;
+  }
+
+  /** Los mares de nubes, por zona: se enseñan solo estando en ella. */
+  private mares: { zona: string; malla: Mesh }[] = [];
+
+  private marDeNubes(zona: string, m: Partida['mundo']): void {
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, bajo = Infinity;
+    for (const [k, cm] of m.casillas) {
+      if (cm.zona !== zona) continue;
+      const [x, y] = deClave(k);
+      x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+      if (TRANSITABLES.has(cm.c)) bajo = Math.min(bajo, alturaCara(cm, undefined));
+    }
+    if (!Number.isFinite(bajo)) return;
+    const cx = (x0 + x1) / 2;
+    const cz = (y0 + y1) / 2;
+    const alto = bajo - 0.45;
+    // El suelo de nubes y, encima, bolas de nube achatadas por tríos, repartidas sin azar en un anillo.
+    const suelo = new CylinderGeometry(95, 95, 0.2, 48).translate(0, -0.1, 0);
+    const piezas: BufferGeometry[] = [];
+    for (let i = 0; i < 70; i++) {
+      const r = pseudo(i * 7919 + 13);
+      const ang = (i / 70) * Math.PI * 2 + r * 0.6;
+      const dist = 15 + ((i * 37) % 50) + r * 6;
+      const px = Math.cos(ang) * dist;
+      const pz = Math.sin(ang) * dist;
+      // Lejos del jugador (en el borde de la zona) más grandes: se leen como un mar ondulado.
+      const t = 1.2 + (dist / 60) * 2.2 + r;
+      for (let j = 0; j < 3; j++) {
+        const g = new IcosahedronGeometry(t * (1 - j * 0.22), 1).scale(1.5, 0.62, 1);
+        piezas.push(g.translate(px + (j - 1) * t * 1.1, 0.15 + j * 0.05, pz + ((i + j) % 3) * 0.4 - 0.4));
+      }
+    }
+    const geo = mergeGeometries(piezas.map((g) => g.toNonIndexed().deleteAttribute('uv') as BufferGeometry))!;
+    for (const g of piezas) g.dispose();
+    // El suelo, algo más azul y en sombra; las nubes, blancas y con luz: si no, no se distinguían.
+    for (const [g, color] of [[suelo, '#C9D6E0'], [geo, '#FFFFFF']] as const) {
+      const malla = new Mesh(g, this.liso(color, { rebote: 0.35, especular: 0.02 }));
+      malla.position.set(cx, alto, cz);
+      malla.visible = false;
+      this.anadir(malla, false);
+      this.mares.push({ zona, malla });
+    }
   }
 
   private liso(color: string, op: ConstructorParameters<typeof MaterialDiorama>[0] = {}): MaterialDiorama {
@@ -711,6 +760,7 @@ export class Mundo implements Subsistema {
 
   actualizar(dt: number): void {
     this.sincronizar();
+    for (const n of this.mares) n.malla.visible = this.partida.estado.zona === n.zona;
     for (const m of this.mezcladores) m.update(dt);
     if (!this.objetos.length) return;
     this.reloj += dt;

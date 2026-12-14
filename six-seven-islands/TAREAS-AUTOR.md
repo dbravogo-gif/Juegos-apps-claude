@@ -123,6 +123,21 @@ portátiles.
 
 En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a otra isla»).
 
+**Nuevo (2026-12-14, 2.ª tanda): el drama antes de cada revelación.** Tu petición: «especiales, épicos, con
+drama o incertidumbre antes de ver lo que hay».
+- **Cada piso de la Liga** se entra a media luz, con el guardián bajo un foco; al avanzar se encienden las luces
+  con el sonido de su piso y sale su rótulo grande («Guardiana del volcán · Infernal · Roca»). Luego te reta.
+- **La cima**, a oscuras, con alguien de espaldas al fondo. Al avanzar, los focos se encienden por parejas; el
+  último, sobre él. Se da la vuelta: tu amigo, con su nombre en grande. Nadie te dice antes quién es.
+- **Quetzaón** (tras ganar la Liga, al acercarte al borde del cráter): tiembla la montaña, una sombra tapa el
+  sol y baja del cielo con un temblor enorme. Antes no se le ve.
+- **La cumbre** ahora flota sobre un mar de nubes (no se ven el mar ni el pueblo), y ante la torre la cámara se
+  aleja para que quepa entera.
+- **Arreglos del probador:** perder en la Liga te deja en su vestíbulo; el campeón tiene la figura de tu amigo;
+  cada guardián va de su color; reja de hierro; un fondo de combate por piso.
+- Puntúa de 1 a 5: ¿te da intriga la cima antes de saber quién es? ¿La bajada de Quetzaón impresiona? ¿Los
+  rótulos son demasiado grandes o están bien?
+
 **Nuevo (2026-12-14): la cumbre del Teide y la Liga.** Modo desarrollador → Viajar a otra isla → Tenerife →
 Viajar a una zona → La cumbre del Teide (de verdad se sube en el teleférico, cuando Chano huye por dentro).
 - **La cumbre:** la estación de arriba, dos aspirantes, el cráter con salvajes (56-58) y la torre de Meshy.

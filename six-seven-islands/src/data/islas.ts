@@ -8,6 +8,8 @@ import type { DefSilbo } from '../core/silbo';
 import { RECADOS_ISLA1 } from './recados-isla1';
 import type { DefRecado } from '../core/recados';
 import type { Condicion, DefInterior, DefIsla, Direccion } from '../core/mundo';
+import type { DefEscena, Encuadre, Penumbra } from '../core/drama';
+import { ENCUADRES_TENERIFE, ESCENAS_TENERIFE, PENUMBRAS_TENERIFE } from './escenas';
 import type { Guion } from '../core/guion';
 import type { EntradaEncuentro, TablaEncuentros } from '../core/encuentros';
 import type { DefEntrenador } from './entrenadores-isla1';
@@ -30,6 +32,7 @@ import { GUION_ISLA3 } from './guion-isla3';
 import { ISLA_4, PUERTAS_ISLA4 } from './isla4';
 import { ENTRENADORES_TEIDE, GUION_TEIDE } from './guion-teide';
 import { ENTRENADORES_LIGA, GUION_LIGA } from './guion-liga';
+import { SALAS_LIGA } from './liga';
 import { INTERIORES_ISLA4 } from './interiores-isla4';
 import { ENCUENTROS_ISLA4, PESCA_ISLA4 } from './encuentros-isla4';
 import { ENTRENADORES_ISLA4 } from './entrenadores-isla4';
@@ -69,6 +72,14 @@ export interface DatosIsla {
   tiendasDiscos?: ReadonlySet<string>;
   /** El refugio al que se vuelve al perder si aún no te han curado en esta isla. */
   refugio: string;
+  /** Las escenas de revelación (core/drama.ts) y la penumbra de las salas hasta su escena. */
+  escenas?: readonly DefEscena[];
+  penumbras?: readonly Penumbra[];
+  encuadres?: readonly Encuadre[];
+  /** Las zonas con mar de nubes alrededor (la cumbre del Teide): tapa lo de abajo estando en ellas. */
+  marDeNubes?: readonly string[];
+  /** Las salas en las que perder te lleva a un refugio fijo, hayas hablado o no con su curandero (la Liga). */
+  refugioAlPerder?: Readonly<Record<string, string>>;
   /** Dónde se aparece al llegar en barco: zona y casilla (de la zona) junto al muelle. */
   llegada: { zona: string; x: number; y: number };
   /** Si se llega desde otra isla por otro muelle: por el número de la isla de la que se viene. */
@@ -229,6 +240,13 @@ export const TENERIFE: DatosIsla = {
   tenderos: new Set(['tendero-santacruz', 'tendero-laguna', 'tendero-puerto', 'tendero-radazul', 'tendero-buzanada', 'tendero-cristianos', 'tendero-teide', 'tendero-liga']),
   tiendasDiscos: new Set(['dependienta-discos']),
   refugio: 'refugio-santacruz',
+  // Perder en cualquier piso de la Liga te devuelve a su vestíbulo (probador, 2026-12-14: sin hablar
+  // antes con su enfermera, acababas en el refugio de Santa Cruz, al pie de la isla).
+  refugioAlPerder: Object.fromEntries(SALAS_LIGA.map((s) => [s.id, 'liga-vestibulo'])),
+  escenas: ESCENAS_TENERIFE,
+  penumbras: PENUMBRAS_TENERIFE,
+  encuadres: ENCUADRES_TENERIFE,
+  marDeNubes: ['cumbre'],
   llegada: { zona: 'santacruz', x: 29, y: 11 },
   // De vuelta de La Gomera, al muelle de Los Cristianos.
   llegadas: { 5: { zona: 'cristianos', x: 4, y: 14 }, 6: { zona: 'cristianos', x: 4, y: 14 } },
@@ -238,7 +256,10 @@ export const TENERIFE: DatosIsla = {
     // El corazón del Teide, con el de la cueva de Fuerteventura hasta que tenga el suyo.
     'teide-vestibulo': 'fv-cueva', 'teide-galerias': 'fv-cueva', 'teide-lago': 'fv-cueva', 'teide-hielo': 'fv-cueva', 'teide-camara': 'fv-cueva', 'teide-estacion': 'fv-cueva',
     // La cumbre, con el de Las Cañadas; la Liga, con el del gimnasio de Agua hasta que tenga el suyo.
-    cumbre: 'tf-canadas', 'liga-vestibulo': 'tf-gimnasio-agua', 'liga-volcan': 'tf-gimnasio-agua', 'liga-tormenta': 'tf-gimnasio-agua', 'liga-laurisilva': 'tf-gimnasio-agua', 'liga-nubes': 'tf-gimnasio-agua', 'liga-antiguos': 'tf-gimnasio-agua', 'liga-terrero': 'tf-gimnasio-agua', 'liga-estrellas': 'tf-gimnasio-agua', 'liga-cima': 'tf-gimnasio-agua' },
+    cumbre: 'tf-canadas', 
+    // Los pisos de la Liga, con el fondo que más se parece a cada uno (probador, 2026-12-14: todos
+    // llevaban la piscina del gimnasio de Agua).
+    'liga-vestibulo': 'combate-gimnasio', 'liga-volcan': 'fv-cueva', 'liga-tormenta': 'gc-gimnasio-electrico', 'liga-laurisilva': 'tf-laurisilva', 'liga-nubes': 'gc-cumbres', 'liga-antiguos': 'fv-cueva', 'liga-terrero': 'gc-terrero', 'liga-estrellas': 'tf-canadas', 'liga-cima': 'tf-canadas' },
   regatas: REGATAS_AGUA,
   // La guagua 111 al sur (fase 3): se coge en Santa Cruz y para en cada zona del sur.
   paradas: {

@@ -33,7 +33,8 @@ import { lanzar, PAUSA_PESCADO, pasoPesca, terminada, textoPesca, type EstadoPes
 import { perdidaPorDerrota } from '../../core/economia';
 import { crearRng, elegir } from '../../core/rng';
 import { claveGuardado, esCodigoDesarrollador } from '../../core/desarrollador';
-import { VERSION_GUARDADO, cambiarRetiradas, deserializar, refugiosAlViajar, reubicar, serializar, type Guardado, type Origenes } from '../../core/guardado';
+import { avanzarEscena, empezar, escenaEn, vista, type EnCurso } from '../../core/drama';
+import { VERSION_GUARDADO, cambiarRetiradas, deserializar, refugioTrasPerder, refugiosAlViajar, reubicar, serializar, type Guardado, type Origenes } from '../../core/guardado';
 import type { Criatura } from '../../core/modelo';
 import { DATOS_COMBATE_PRUEBA as DATOS, ESPECIE_INICIAL, ESPECIES_RETIRADAS, MOCHILA_INICIAL } from '../../data/combate-prueba';
 import type { Ctx, Subsistema } from '../../motor/motor';
@@ -45,7 +46,7 @@ const SIEMPRE_BRILLANTES = typeof location !== 'undefined' && new URLSearchParam
 /** El id del diálogo con el que un amigo se presenta antes de ponerle nombre. */
 const PRESENTARSE = 'presentarse';
 
-export type Modo = 'titulo' | 'explorar' | 'dialogo' | 'fundido' | 'combate' | 'menu' | 'viaje' | 'nombrar' | 'regata' | 'pesca' | 'silbo';
+export type Modo = 'titulo' | 'explorar' | 'dialogo' | 'fundido' | 'combate' | 'menu' | 'viaje' | 'nombrar' | 'regata' | 'pesca' | 'silbo' | 'escena';
 
 /** Pasos fijos de cada mitad del fundido al cruzar una puerta: 0,2 s a negro y 0,2 s de vuelta. */
 export const PASOS_FUNDIDO = 12;
@@ -154,6 +155,8 @@ export class Partida implements Subsistema {
   private guaguaPendiente: string | null = null;
   /** La leyenda con la que se va a luchar al cerrar el diálogo, y con la que se está luchando. */
   private leyendaPendiente: string | null = null;
+  /** La escena de revelación en marcha (core/drama.ts): mientras dura, el jugador no se mueve. */
+  private escena: EnCurso | null = null;
   private leyendaEnCombate: string | null = null;
   /** Pasos fijos del fundido del viaje. */
   private pasosViaje = 0;
@@ -551,6 +554,7 @@ export class Partida implements Subsistema {
     if (this.modo === 'fundido') return this.pasoFundido();
     if (this.modo === 'dialogo') return this.pasoDialogo();
     if (this.modo === 'pesca') return this.pasoPesca();
+    if (this.modo === 'escena') return this.pasoEscena();
     if (this.espera > 0) {
       this.espera--;
       this.entrada.consumir('confirmar');
@@ -564,6 +568,9 @@ export class Partida implements Subsistema {
         this.ctx.eventos.emit('entrenador:visto', { id: quien.personaje });
       }
     }
+    // Parado en la casilla que dispara una escena (core/drama.ts), empieza: al acabar un paso, al
+    // llegar a la sala o al cerrar un diálogo (las runas de hielo).
+    if (!this.alerta && this.estado.paso === 0 && this.empezarEscenaAqui()) return;
     if (this.alerta) {
       // Quieto mientras sale la exclamación; luego, el entrenador habla y reta.
       this.entrada.olvidar();
@@ -608,6 +615,8 @@ export class Partida implements Subsistema {
         this.guardar();
       }
     }
+    // Al terminar un paso, primero las escenas (el guardián del piso enciende las luces antes de retarte).
+    if (this.modo === 'explorar' && antes > 0 && this.estado.paso === 0 && this.empezarEscenaAqui()) return;
     // Al terminar un paso, ¿le ve algún entrenador? También dentro (los aprendices del gimnasio).
     // Sin criaturas en pie, no retan.
     if (this.modo === 'explorar' && antes > 0 && this.estado.paso === 0 && this.equipo.some((c) => c.vida > 0)) {
@@ -633,6 +642,49 @@ export class Partida implements Subsistema {
     const quien = quienEs(id);
     this.trasCombate = def.alVencer?.length ? { lineas: [...def.alVencer], quien, medalla: def.medalla, luego: def.luego } : { lineas: [def.tras], quien, luego: def.luego };
     return { premio: def.premio };
+  }
+
+  /** Si la casilla del jugador dispara una escena aún no vista, la empieza. */
+  private empezarEscenaAqui(): boolean {
+    const escenas = this.datos.escenas;
+    if (!escenas?.length) return false;
+    const z = this.activo().zonas.get(this.estado.zona);
+    if (!z) return false;
+    const e = escenaEn(escenas, this.estado.zona, this.estado.x - z.origen.x, this.estado.y - z.origen.y, this.estado.condiciones);
+    if (!e) return false;
+    this.escena = empezar(e);
+    this.modo = 'escena';
+    this.entrada.olvidar();
+    this.ctx.eventos.emit('drama:empieza', { id: e.id, zona: e.zona });
+    return true;
+  }
+
+  /** Un paso fijo de la escena: lanza sus pasos y, al acabar, habla quien espera o te ve el guardián. */
+  private pasoEscena(): void {
+    const en = this.escena!;
+    this.entrada.olvidar();
+    const { empiezan, fin } = avanzarEscena(en);
+    for (const paso of empiezan) {
+      // Quien surge, ya está: su condición es haber visto la escena.
+      if (paso.tipo === 'aparecer') cumplir(this.estado, vista(en.escena.id));
+      this.ctx.eventos.emit('drama:paso', { paso, zona: en.escena.zona });
+    }
+    if (!fin) return;
+    const e = en.escena;
+    cumplir(this.estado, vista(e.id));
+    this.escena = null;
+    this.modo = 'explorar';
+    this.ctx.eventos.emit('drama:fin', { id: e.id });
+    this.guardar();
+    if (e.luego) return this.atender({ tipo: 'hablar', zona: e.zona, personaje: e.luego.hablar });
+    // Sin nadie que hable: si te ve un entrenador (el guardián del piso), viene a retarte.
+    if (this.equipo.some((c) => c.vida > 0)) {
+      const quien = entrenadorQueVe(this.activo(), this.estado.x, this.estado.y, this.vencidos, this.estado.condiciones);
+      if (quien) {
+        this.alerta = { ...quien, pasos: PASOS_ALERTA };
+        this.ctx.eventos.emit('entrenador:visto', { id: quien.personaje });
+      }
+    }
   }
 
   /** Un paso fijo con la caña echada: A tira; X la recoge. Al acabar, el combate o un aviso. */
@@ -1200,6 +1252,7 @@ export class Partida implements Subsistema {
   volverAlRefugio(): void {
     this.dinero -= perdidaPorDerrota(this.dinero);
     this.curarEquipo();
+    this.ultimoRefugio = refugioTrasPerder(this.estado.zona, this.ultimoRefugio, this.datos.refugioAlPerder);
     this.poner({ zona: this.ultimoRefugio });
   }
 

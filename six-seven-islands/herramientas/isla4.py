@@ -565,7 +565,7 @@ PERSONAJES['cumbre'] = [
    "{ id: 'aspirante-cumbre-1', x: 8, y: 10, mira: 'e', entrenador: { vision: 6, obligatorio: true }, frase: 'Tres veces he subido a la torre y tres veces me han bajado. ¡Antes de entrar, pasa por mí!' }",
    "{ id: 'aspirante-cumbre-2', x: 16, y: 11, mira: 's', entrenador: { vision: 2, obligatorio: false }, frase: 'Entreno junto a las fumarolas: el calor del cráter curte a cualquiera.' }",
    # Tras la Liga (TEIDE-Y-LIGA.md): Quetzaón, en el borde del cráter, y Chano, arrepentido.
-   "{ id: 'leyenda-quetzaon', x: 19, y: 2, mira: 's', leyenda: { especie: 'c101', nivel: 65 }, con: 'liga-vencida', sin: 'vencido:leyenda-quetzaon' }",
+   "{ id: 'leyenda-quetzaon', x: 19, y: 2, mira: 's', leyenda: { especie: 'c101', nivel: 65 }, con: 'escena:quetzaon', sin: 'vencido:leyenda-quetzaon' }",
    "{ id: 'chano-cumbre', x: 15, y: 10, mira: 'o', uniforme: 'tuyo', con: 'liga-vencida' }",
 ]
 OBJETOS = {'santacruz': ["{ id: 'superpocion-sanabria', x: 23, y: 1, objeto: 'superpocion' }"],

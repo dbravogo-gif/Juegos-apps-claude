@@ -43,6 +43,7 @@ import { Suavizado } from './suavizado';
 import { DE_ENCUENTROS, clave, deClave, enIsla, presente, vision, type CasillaMundo, type Direccion, type Mundo as MundoLogico, type Personaje as DefPersonaje } from '../../core/mundo';
 import { TIPOS } from '../../data/tipos';
 import { colorUniforme, inicialesDeAmigos, puebloQueTePersigue, type TipoInicial } from '../../data/pueblos';
+import { TIPOS_GUARDIAN } from '../../data/liga';
 import { AMIGOS } from '../../data/textos-isla1';
 import { COLORES } from '../../arte/paleta';
 import { NIVEL_MAR, alturaSuelo, mezclaBisel } from '../../arte/escala';
@@ -157,6 +158,8 @@ function modeloDe(p: DefPersonaje): string {
   // La de Lucha, con la figura del luchador (los dos líderes del terrero eran iguales; probador,
   // 2026-11-23); todas, además, teñidas del color de su tipo (abajo).
   if (esLider(p)) return p.id === 'lider-lucha' ? 'Barbarian' : 'Mage';
+  // Los guardianes de la Liga, como los líderes: ellas de maga y ellos de luchador, del color de su tipo.
+  if (TIPOS_GUARDIAN[p.id]) return p.id.startsWith('guardiana-') ? 'Mage' : 'Barbarian';
   // La silueta del jefe tiene la figura de Chano, en negro: una pista sutil (HISTORIA.md).
   if (p.silueta) return 'Barbarian';
   // El viejo que te vigila: capucha, con ropa del color de tu pueblo (no se confunde con el farero).
@@ -195,10 +198,25 @@ export class Personaje implements Subsistema {
   private porId = new Map<string, { figura: Figura; giro: number; tumbado?: boolean }>();
   /** Todos los personajes con figura, por id: para saber si su vista se dibuja. */
   private defs = new Map<string, DefPersonaje>();
+  /** Las leyendas, por id, con la altura de su suelo (para las escenas). */
+  private leyendas = new Map<string, { raiz: Object3D; suelo: number }>();
+  /** Las que están apareciendo en una escena. */
+  private apariciones = new Map<Object3D, { como: 'surgir' | 'crecer' | 'bajar'; t: number; segundos: number; y: number }>();
   /** Los que solo están con ciertas condiciones (soldados, siluetas): se enseñan o se esconden. */
   private condicionados: { p: DefPersonaje; raiz: Object3D }[] = [];
   /** Los de uniforme, por hacer hasta saber de qué color va (el del pueblo que te persigue). */
   private uniformados: { p: DefPersonaje; mapa: MundoLogico; zona: string; hecho?: boolean }[] = [];
+  /**
+   * Dónde está cada figura: '' en la isla o el id de su sala. Solo se ven las del sitio en que estás: las
+   * salas van en fila, a 24 casillas, y las figuras de las vecinas se dibujaban detrás de las paredes
+   * (unos 300 000 triángulos de más dentro de la Liga; medido con `triangulosPorGrupo`, 2026-12-14).
+   */
+  private lugarDe = new Map<Object3D, string>();
+  private condicionadas = new Set<Object3D>();
+  /** El sitio de una zona: '' si es de la isla, o el id de la sala. */
+  private lugar(zona: string): string {
+    return this.partida.interiores.has(zona) ? zona : '';
+  }
   private giro = 0;
   /** Segundos que lleva el jugador sin moverse: entre casilla y casilla hay un instante parado. */
   private quieto = 0;
@@ -302,9 +320,11 @@ export class Personaje implements Subsistema {
               void figuraCriatura(modelo, 'color', ALTO_LEYENDA).then((f) => {
                 f.position.set(x, suelo, y);
                 f.rotation.y = GIRO[p.mira];
+                this.leyendas.set(p.id, { raiz: f, suelo });
                 ctx.escena.add(f);
                 this.objetos.push(f);
                 this.condicionados.push({ p, raiz: f });
+                this.lugarDe.set(f, this.lugar(z.id));
                 f.visible = presente(p, this.partida.estado.condiciones);
               });
             continue;
@@ -317,7 +337,8 @@ export class Personaje implements Subsistema {
           // Las siluetas y los quemados, con la figura teñida de siempre: la persona va con su color.
           const persona = p.silueta || p.quemado ? undefined : personaDe(p.id);
           const nombre = modeloDe(p);
-          const tipoLider = esLider(p) ? TIPOS.find((t) => `lider-${t.id}` === p.id) : undefined;
+          const tipoGuardian = TIPOS_GUARDIAN[p.id]?.[0];
+          const tipoLider = esLider(p) ? TIPOS.find((t) => `lider-${t.id}` === p.id) : tipoGuardian ? TIPOS.find((t) => t.id === tipoGuardian) : undefined;
           // Los vecinos, del color de su oficio (eran todos la misma figura de capucha verde: la
           // madre, el camarero y el tendero parecían la misma persona; probador, 2026-11-24).
           const vecino = !persona && !p.entrenador && nombre === 'Rogue_Hooded' && !p.id.startsWith('viejo-');
@@ -333,10 +354,12 @@ export class Personaje implements Subsistema {
           const f = persona ? await this.figuraPersona(persona) : this.figura(await cargar(nombre), nombre, tinte, op);
           this.defs.set(p.id, p);
           if (p.con || p.sin) this.condicionados.push({ p, raiz: f.raiz });
+          this.lugarDe.set(f.raiz, this.lugar(z.id));
           const k = enIsla(mapa, z.id, p.x, p.y);
           const [x, y] = deClave(k);
           f.raiz.position.set(x, pies(mapa.casillas.get(k)), y);
           if (esLider(p)) f.raiz.scale.setScalar(1.25);
+          else if (tipoGuardian) f.raiz.scale.setScalar(1.15);
           const baile = BAILAN.test(p.id) ? f.acciones.get('Cheer') : undefined;
           if (baile) {
             f.parado = 'Cheer';
@@ -564,7 +587,55 @@ export class Personaje implements Subsistema {
 
   /** Dónde está un personaje (no el jugador), o null si no tiene figura. */
   posicionDe(id: string): Vector3 | null {
-    return this.porId.get(id)?.figura.raiz.position ?? null;
+    return this.porId.get(id)?.figura.raiz.position ?? this.leyendas.get(id)?.raiz.position ?? null;
+  }
+
+  /**
+   * Dónde está o va a estar alguien en el suelo: una leyenda que baja del cielo, ya posada. La cámara
+   * de las escenas mira ahí y la leyenda entra en cuadro (si la siguiera, acababa mirando al mar).
+   */
+  destinoDe(id: string): Vector3 | null {
+    const l = this.leyendas.get(id);
+    if (l) return this.destino.set(l.raiz.position.x, l.suelo, l.raiz.position.z);
+    return this.posicionDe(id);
+  }
+  private destino = new Vector3();
+
+  /** La figura de alguien (persona o leyenda), para las escenas. */
+  private raizDe(id: string): Object3D | null {
+    return this.porId.get(id)?.figura.raiz ?? this.leyendas.get(id)?.raiz ?? null;
+  }
+
+  /** Gira a alguien hacia `mira` (solo se ve: las escenas; el campeón, de espaldas hasta que te acercas). */
+  orientar(id: string, mira: Direccion): void {
+    const r = this.raizDe(id);
+    if (r) r.rotation.y = GIRO[mira];
+  }
+
+  /**
+   * Alguien aparece en una escena (core/drama.ts): surge del suelo, crece desde nada o baja del cielo,
+   * en `segundos`. Antes de su escena no está (su condición es haberla visto).
+   */
+  aparecer(id: string, como: 'surgir' | 'crecer' | 'bajar', segundos: number): void {
+    const r = this.raizDe(id);
+    if (r) this.apariciones.set(r, { como, t: 0, segundos, y: this.leyendas.get(id)?.suelo ?? r.position.y });
+  }
+
+  /** Avanza las apariciones: la curva sale de golpe y frena al final (con un pequeño rebote al crecer). */
+  private animarApariciones(dt: number): void {
+    for (const [r, a] of this.apariciones) {
+      a.t += dt;
+      const k = Math.min(1, a.t / a.segundos);
+      const suave = 1 - (1 - k) ** 3;
+      if (a.como === 'surgir') r.position.y = a.y - ALTO_LEYENDA * 1.1 * (1 - suave);
+      else if (a.como === 'bajar') r.position.y = a.y + 14 * (1 - suave);
+      else r.scale.setScalar(Math.max(0.02, suave + 0.12 * Math.sin(k * Math.PI)));
+      if (k >= 1) {
+        r.position.y = a.y;
+        r.scale.setScalar(1);
+        this.apariciones.delete(r);
+      }
+    }
   }
 
   /** Una figurita: copia del modelo con su esqueleto, sin armas, a escala y con sus animaciones. */
@@ -747,6 +818,12 @@ export class Personaje implements Subsistema {
   private presentes(ctx: Ctx): void {
     const cond = this.partida.estado.condiciones;
     for (const c of this.condicionados) c.raiz.visible = presente(c.p, cond);
+    if (this.condicionadas.size !== this.condicionados.length) this.condicionadas = new Set(this.condicionados.map((c) => c.raiz));
+    const aqui = this.lugar(this.partida.estado.zona);
+    for (const [raiz, lugar] of this.lugarDe) {
+      if (lugar !== aqui) raiz.visible = false;
+      else if (!this.condicionadas.has(raiz)) raiz.visible = true;
+    }
     const inicial = this.partida.estado.inicial as TipoInicial | null;
     if (!inicial) return;
     for (const u of this.uniformados) {
@@ -778,6 +855,7 @@ export class Personaje implements Subsistema {
     ctx.escena.add(f.raiz);
     this.objetos.push(f.raiz);
     this.condicionados.push({ p: u.p, raiz: f.raiz });
+    this.lugarDe.set(f.raiz, this.lugar(u.zona));
     f.raiz.visible = presente(u.p, this.partida.estado.condiciones);
   }
 
@@ -802,6 +880,7 @@ export class Personaje implements Subsistema {
     this.colocar(dt, ctx.tiempo.alfa);
     this.ocultarVisionesVencidas();
     this.presentes(ctx);
+    if (this.apariciones.size) this.animarApariciones(dt);
     this.reloj += dt;
     if (this.tExclamacion >= 0) {
       // Salta y se queda un momento; dura lo mismo que la espera de «partida» (0,75 s).

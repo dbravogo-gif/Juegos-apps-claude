@@ -69,6 +69,16 @@ Cada guardián lleva seis criaturas finales, todas de uno de sus dos tipos (`tes
 Cueva: salvajes 53-56 y soldados 55-57. Legendarias tras la Liga, a nivel 65 (Magecora, 70). Los niveles
 dejan sitio a El Hierro (52-56), que va entre La Palma y el Teide.
 
+## El drama antes de cada revelación (hecho en parte, 2026-12-14)
+
+Autor: «la liga, la cueva y los lugares de los legendarios deben ser especiales, épicos, y mejor si conseguimos
+dar algo de drama o incertidumbre al momento antes de ver lo que hay». Herramienta común: las escenas
+(`core/drama.ts`, datos en `data/escenas.ts`, se pintan en el subsistema «drama»): luz que baja o sube,
+focos, temblor, cámara hacia alguien, figura que surge, crece o baja del cielo, y rótulo grande. Cada
+legendaria, distinta (autor): Quetzaón, el temblor (hecho); Hieltitan, descifrar unas runas; Soulbiter, las
+luces que se apagan en un cementerio, tras El Hierro y antes de la Liga, con alguien que avisa de que algo ha
+despertado. La Liga: pisos a media luz y la cima con el campeón sorpresa (hecho).
+
 ## Meshy (hasta 1000 créditos; saldo al empezar: 3240)
 
 | Qué | Cómo | Créditos |

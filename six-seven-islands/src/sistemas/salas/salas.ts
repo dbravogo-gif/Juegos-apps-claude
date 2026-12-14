@@ -681,7 +681,10 @@ export class Salas implements Subsistema {
     const aspaMental = new MeshBasicNodeMaterial({ color: '#7E5BC7' });
     // El grabado de las pintaderas del Teide, dorado y sin luz: brilla en la cueva.
     const oro = new MeshBasicNodeMaterial({ color: '#FFC94A' });
-    this.materialesExtra.push(piedra, lava, agua, viento, piedraCompuerta, maderaCompuerta, aspaAgua, aspaMental, oro);
+    // La reja de cada piso de la Liga: hierro forjado con puntas doradas.
+    const hierro = new MaterialDiorama({ color: '#2F343B', bordes: [-0.1, 0.4], especular: 0.35, dureza: 24, rebote: 0.1 });
+    const oroReja = new MaterialDiorama({ color: '#D9A93A', bordes: [-0.1, 0.4], especular: 0.5, dureza: 32, rebote: 0.12 });
+    this.materialesExtra.push(piedra, lava, agua, viento, piedraCompuerta, maderaCompuerta, aspaAgua, aspaMental, oro, hierro, oroReja);
     // Las aspas de cada molino, de su color (probador, 2026-12-05).
     const lona = new Map<string, MaterialDiorama>();
     const lonaDe = (id: string): MaterialDiorama | null => {
@@ -763,6 +766,31 @@ export class Salas implements Subsistema {
           // se ve de lejos que corta el paso. La de basalto oscuro se confundía con las baldosas
           // (autor, 2026-11-19).
           const losa = new Group();
+          if (id.startsWith('liga-')) {
+            // Una reja de hierro forjado con puntas de oro (probador, 2026-12-14: era la caja de madera con
+            // aspa de los gimnasios y el texto hablaba de hierro). Se hunde igual al vencer al guardián.
+            const barra = new BoxGeometry(0.07, ALTO_COMPUERTA, 0.07).translate(0, ALTO_COMPUERTA / 2, 0);
+            const punta = new ConeGeometry(0.07, 0.2, 4).translate(0, ALTO_COMPUERTA + 0.1, 0);
+            const travesano = new BoxGeometry(0.98, 0.07, 0.09);
+            for (let i = -2; i <= 2; i++) {
+              const b = new Mesh(barra, hierro);
+              b.position.x = i * 0.2;
+              b.castShadow = true;
+              const pt = new Mesh(punta, oroReja);
+              pt.position.x = i * 0.2;
+              losa.add(b, pt);
+            }
+            for (const h of [0.3, 1.2]) {
+              const t = new Mesh(travesano, hierro);
+              t.position.y = h;
+              losa.add(t);
+            }
+            this.geometrias.push(barra, punta, travesano);
+            losa.position.set(x, SUELO, y);
+            grupo.add(losa);
+            this.compuertas.push({ malla: losa, condicion: cierre.condicion, abierta: partida.estado.condiciones.includes(cierre.condicion) ? 1 : 0 });
+            continue;
+          }
           const tagoror = id === 'gimnasio-chipude';
           const deAgua = id === 'gimnasio-agua' || tagoror;
           const g = new BoxGeometry(0.98, ALTO_COMPUERTA, 0.5).translate(0, ALTO_COMPUERTA / 2, 0);

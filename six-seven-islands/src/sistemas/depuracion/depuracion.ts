@@ -2,6 +2,7 @@
 // El panel sale en desarrollo y, en la web publicada, con ?depurar: así el autor puede medir
 // los FPS en su iPhone, que es donde valen.
 
+import { Frustum, Matrix4, type InstancedMesh, type Mesh, type Object3D } from 'three';
 import { crearCriatura } from '../../core/criatura';
 import { crearRng } from '../../core/rng';
 import { DATOS_COMBATE_PRUEBA } from '../../data/combate-prueba';
@@ -42,6 +43,8 @@ export interface GanchosJuego {
   /** Los últimos efectos de sonido pedidos, del más viejo al más nuevo. */
   sonidos(): string[];
   contadores(): Contadores;
+  /** Triángulos visibles por grupo de la escena (los hijos directos, por nombre o tipo): para buscar qué pesa. */
+  triangulosPorGrupo(soloEnCamara?: boolean): Record<string, number>;
   calidad(nivel: NivelCalidad): void;
 }
 
@@ -126,6 +129,24 @@ export class Depuracion implements Subsistema {
         e.aprende.push({ nivel, movimiento });
       },
       contadores: () => this.render.contadores(),
+      triangulosPorGrupo: (soloEnCamara = false) => {
+        const r: Record<string, number> = {};
+        const cam = ctx.camara;
+        cam.updateMatrixWorld();
+        const vista = new Frustum().setFromProjectionMatrix(new Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+        const visible = (o: Object3D): boolean => o.visible && (!o.parent || visible(o.parent));
+        for (const hijo of ctx.escena.children) {
+          let t = 0;
+          hijo.traverse((o) => {
+            const g = (o as Mesh).isMesh && visible(o) && (!soloEnCamara || !o.frustumCulled || vista.intersectsObject(o)) ? (o as Mesh).geometry : null;
+            if (!g) return;
+            const n = g.index ? g.index.count / 3 : (g.getAttribute('position')?.count ?? 0) / 3;
+            t += n * ((o as InstancedMesh).isInstancedMesh ? (o as InstancedMesh).count : 1);
+          });
+          if (t) r[`${hijo.name || hijo.type}#${hijo.id}`] = Math.round(t);
+        }
+        return r;
+      },
       calidad: cambiarCalidad,
     };
 

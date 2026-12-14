@@ -61,6 +61,15 @@ export function refugiosAlViajar(
   return { refugios: r, ultimo: r[String(hacia)] ?? porDefecto };
 }
 
+/**
+ * El refugio al que se vuelve al perder estando en `zona`: el de esa sala si lo tiene (la Liga: perder
+ * en un piso te devuelve a su vestíbulo aunque no hayas hablado con su enfermera; probador, 2026-12-14)
+ * y, si no, el último en el que te curaron.
+ */
+export function refugioTrasPerder(zona: string, ultimo: string, porSala: Readonly<Record<string, string>> | undefined): string {
+  return porSala?.[zona] ?? ultimo;
+}
+
 export interface Punto {
   x: number;
   y: number;

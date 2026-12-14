@@ -1,0 +1,132 @@
+// Las escenas de revelación (core/drama.ts y data/escenas.ts; autor, 2026-12-14).
+import { describe, expect, it } from 'vitest';
+import { avanzarEscena, duracion, empezar, encuadreEn, escenaEn, oscuridadDe, vista, type DefEscena } from '../src/core/drama';
+import { ESCENAS_TENERIFE, GUARDIANES_DE_PISO, PENUMBRAS_TENERIFE, ENCUADRES_TENERIFE } from '../src/data/escenas';
+import { TENERIFE } from '../src/data/islas';
+import { EFECTOS } from '../src/sistemas/sonido/sonido';
+import type { Personaje as DefPersonaje } from '../src/core/mundo';
+
+const prueba: DefEscena = {
+  id: 'p',
+  zona: 'z',
+  x: [2, 4],
+  y: [1, 1],
+  pasos: [
+    { tipo: 'sonido', nombre: 'foco' },
+    { tipo: 'luz', nivel: 0, segundos: 1, tras: 0.5 },
+    { tipo: 'esperar', segundos: 1 },
+    { tipo: 'sonido', nombre: 'foco' },
+  ],
+};
+
+describe('el reloj de una escena', () => {
+  it('lanza a la vez los pasos sin espera y para en el que la tiene', () => {
+    const e = empezar(prueba);
+    expect(avanzarEscena(e).empiezan.map((p) => p.tipo)).toEqual(['sonido', 'luz']);
+    let tics = 1;
+    let r = avanzarEscena(e);
+    while (!r.empiezan.length) {
+      tics++;
+      r = avanzarEscena(e);
+    }
+    // Medio segundo (30 pasos fijos) tras la luz, empieza la espera.
+    expect(tics).toBe(30);
+    expect(r.empiezan[0]!.tipo).toBe('esperar');
+    let fin = false;
+    let n = 0;
+    while (!fin) {
+      const a = avanzarEscena(e);
+      fin = a.fin;
+      n++;
+    }
+    expect(n).toBe(60);
+    expect(duracion(prueba)).toBe(1.5);
+  });
+
+  it('salta al pisar su rectángulo, solo con su condición y una sola vez', () => {
+    expect(escenaEn([prueba], 'z', 3, 1, [])).toBe(prueba);
+    expect(escenaEn([prueba], 'z', 5, 1, [])).toBeNull();
+    expect(escenaEn([prueba], 'otra', 3, 1, [])).toBeNull();
+    expect(escenaEn([prueba], 'z', 3, 1, [vista('p')])).toBeNull();
+    const conCondicion = { ...prueba, con: 'liga-vencida' as const };
+    expect(escenaEn([conCondicion], 'z', 3, 1, [])).toBeNull();
+    expect(escenaEn([conCondicion], 'z', 3, 1, ['liga-vencida'])).toBe(conCondicion);
+  });
+
+  it('la penumbra se va al cumplirse su condición', () => {
+    expect(oscuridadDe(PENUMBRAS_TENERIFE, 'liga-cima', [])).toBeGreaterThan(0.9);
+    expect(oscuridadDe(PENUMBRAS_TENERIFE, 'liga-cima', [vista('liga-cima')])).toBe(0);
+    expect(oscuridadDe(PENUMBRAS_TENERIFE, undefined, [])).toBe(0);
+  });
+
+  it('ante la torre de la Liga, la cámara se aleja', () => {
+    expect(encuadreEn(ENCUADRES_TENERIFE, 'cumbre', 12, 12)?.distancia).toBeGreaterThan(30);
+    expect(encuadreEn(ENCUADRES_TENERIFE, 'cumbre', 12, 2)).toBeNull();
+  });
+});
+
+/** Los personajes de una zona o sala de Tenerife. */
+function personajesDe(zona: string): DefPersonaje[] {
+  const z = TENERIFE.def.zonas.find((q) => q.id === zona);
+  if (z) return [...z.personajes];
+  const s = TENERIFE.interiores.find((q) => q.id === zona);
+  return [...(s?.personajes ?? [])];
+}
+
+describe('las escenas de Tenerife', () => {
+  for (const e of ESCENAS_TENERIFE) {
+    it(`${e.id}: sus personajes están en su zona, sus sonidos existen y no se hace larga`, () => {
+      const ids = new Set(personajesDe(e.zona).map((p) => p.id));
+      expect(ids.size, `zona ${e.zona}`).toBeGreaterThan(0);
+      const nombrados = [
+        ...e.pasos.flatMap((p) => (p.tipo === 'camara' && p.personaje ? [p.personaje] : p.tipo === 'aparecer' || p.tipo === 'girar' ? [p.personaje] : [])),
+        ...(e.antes ?? []).map((a) => a.personaje),
+        ...(e.luego ? [e.luego.hablar] : []),
+      ];
+      for (const id of nombrados) expect(ids.has(id), `${id} en ${e.zona}`).toBe(true);
+      for (const p of e.pasos) if (p.tipo === 'sonido') expect(p.nombre in EFECTOS, p.nombre).toBe(true);
+      // Drama sí, pero sin aburrir: ninguna pasa de 12 segundos.
+      expect(duracion(e)).toBeLessThanOrEqual(12);
+      // La cámara vuelve al jugador antes de acabar.
+      const camaras = e.pasos.filter((p) => p.tipo === 'camara');
+      if (camaras.length) expect(camaras.at(-1)).toEqual({ tipo: 'camara' });
+    });
+  }
+
+  it('quien surge en una escena solo está tras verla (y no se puede ver antes de llegar a ella)', () => {
+    for (const e of ESCENAS_TENERIFE) {
+      for (const p of e.pasos) {
+        if (p.tipo !== 'aparecer') continue;
+        const def = personajesDe(e.zona).find((q) => q.id === p.personaje)!;
+        expect(def.con, p.personaje).toBe(vista(e.id));
+      }
+    }
+  });
+
+  it('Quetzaón: su escena (y él) solo tras ganar la Liga', () => {
+    const q = ESCENAS_TENERIFE.find((e) => e.id === 'quetzaon')!;
+    expect(q.con).toBe('liga-vencida');
+    expect(q.luego?.hablar).toBe('leyenda-quetzaon');
+  });
+
+  it('cada piso de la Liga: se entra a media luz (la casilla de llegada no dispara la escena) y su guardián te ve tras ella', () => {
+    for (const [sala, guardian] of Object.entries(GUARDIANES_DE_PISO)) {
+      const s = TENERIFE.interiores.find((q) => q.id === sala)!;
+      const e = ESCENAS_TENERIFE.find((q) => q.id === sala)!;
+      expect(escenaEn([e], sala, s.entrada.x, s.entrada.y, [])).toBeNull();
+      expect(escenaEn([e], sala, s.entrada.x, s.entrada.y - 1, [])).toBe(e);
+      expect(oscuridadDe(PENUMBRAS_TENERIFE, sala, [])).toBeGreaterThan(0);
+      expect(s.personajes!.some((p) => p.id === guardian && p.entrenador)).toBe(true);
+    }
+  });
+
+  it('la cima: el campeón espera de espaldas y se gira; tras la escena, reta', () => {
+    const e = ESCENAS_TENERIFE.find((q) => q.id === 'liga-cima')!;
+    expect(e.antes).toEqual([{ personaje: 'amigo-liga', mira: 'n' }]);
+    expect(e.pasos.some((p) => p.tipo === 'girar' && p.mira === 's')).toBe(true);
+    expect(e.luego?.hablar).toBe('amigo-liga');
+    // Antes no se dice quién es: el rótulo lleva su nombre, que sale al darse la vuelta.
+    const i = e.pasos.findIndex((p) => p.tipo === 'girar');
+    expect(e.pasos.findIndex((p) => p.tipo === 'rotulo')).toBeGreaterThan(i);
+  });
+});
