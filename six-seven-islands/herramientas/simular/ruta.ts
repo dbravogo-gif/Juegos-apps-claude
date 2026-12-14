@@ -131,12 +131,15 @@ export const RECORRIDOS: readonly Recorrido[] = [
       // El teleférico a la cumbre y la Liga, un guardián por piso y el campeón arriba.
       { zona: 'cumbre', entrenadores: [f('aspirante-cumbre-1'), o('aspirante-cumbre-2')] },
       { zona: 'liga-volcan', entrenadores: [f('guardiana-volcan')] },
+      { zona: 'liga-tormenta', entrenadores: [f('guardian-tormenta')] },
+      { zona: 'liga-laurisilva', entrenadores: [f('guardiana-laurisilva')] },
       { zona: 'liga-nubes', entrenadores: [f('guardian-nubes')] },
       { zona: 'liga-antiguos', entrenadores: [f('guardiana-antiguos')] },
+      { zona: 'liga-terrero', entrenadores: [f('guardian-terrero')] },
       { zona: 'liga-estrellas', entrenadores: [f('guardian-estrellas')] },
       { zona: 'liga-cima', entrenadores: [f('amigo-liga')] },
     ],
-    jefes: ['chano-sello', 'guardiana-volcan', 'guardian-estrellas', 'amigo-liga'],
+    jefes: ['chano-sello', 'guardiana-volcan', 'guardiana-antiguos', 'guardian-estrellas', 'amigo-liga'],
   },
 ];
 

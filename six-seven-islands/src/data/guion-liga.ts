@@ -53,7 +53,7 @@ export const GUION_LIGA: Guion = {
       sin: 'liga-vencida',
       dialogo: {
         lineas: [
-          { quien: 'Recepcionista', texto: '¡Te damos la bienvenida a la Liga de las islas! Arriba esperan cuatro guardianes, uno por piso, y el campeón en la cima.' },
+          { quien: 'Recepcionista', texto: '¡Te damos la bienvenida a la Liga de las islas! Arriba esperan siete guardianes, uno por piso y cada uno con dos tipos, y el campeón en la cima.' },
           { quien: 'Recepcionista', texto: 'Cada guardián cierra su escalera con una reja que solo se abre al vencerle. Puedes bajar a curarte cuando quieras.' },
           { quien: 'Recepcionista', texto: 'Y no le hagas caso a ese señor de ahí: quiso subir sin ganar a nadie.' },
         ],
@@ -128,7 +128,7 @@ export const GUION_LIGA: Guion = {
   ],
 };
 
-/** Los aspirantes de la cumbre, los cuatro guardianes y el campeón (niveles en TEIDE-Y-LIGA.md). */
+/** Los aspirantes de la cumbre, los siete guardianes (dos tipos cada uno, seis criaturas finales) y el campeón. */
 export const ENTRENADORES_LIGA: Readonly<Record<string, DefEntrenador>> = {
   'aspirante-cumbre-1': {
     equipo: [{ especie: 'c004-3', nivel: 56 }, { especie: 'c083', nivel: 57 }, { especie: 'c015-3', nivel: 57 }],
@@ -140,34 +140,60 @@ export const ENTRENADORES_LIGA: Readonly<Record<string, DefEntrenador>> = {
     premio: 2200,
     tras: 'El calor de las fumarolas no me ha curtido tanto como creía.',
   },
+  // Infernal y Roca.
   'guardiana-volcan': {
-    equipo: [{ especie: 'c083', nivel: 57 }, { especie: 'c012-3', nivel: 57 }, { especie: 'c013-3', nivel: 58 }, { especie: 'c048-2', nivel: 58 }],
+    equipo: [{ especie: 'c062-2', nivel: 57 }, { especie: 'c061-2', nivel: 57 }, { especie: 'c012-3', nivel: 57 }, { especie: 'c083', nivel: 58 }, { especie: 'c048-2', nivel: 58 }, { especie: 'c013-3', nivel: 58 }],
     premio: 8000,
-    tras: 'Sube, que arriba refresca. El guardián de las nubes te espera.',
+    tras: 'Sube, que arriba truena. El guardián de la tormenta te espera.',
     alVencer: ['¡Me has apagado el volcán!', '(La reja de la escalera se abre con un chirrido.)'],
   },
-  'guardian-nubes': {
-    equipo: [{ especie: 'c035-2', nivel: 58 }, { especie: 'c058-2', nivel: 58 }, { especie: 'c044-2', nivel: 58 }, { especie: 'c018-3', nivel: 59 }, { especie: 'c032-2', nivel: 59 }],
+  // Agua y Eléctrico.
+  'guardian-tormenta': {
+    equipo: [{ especie: 'c059-2', nivel: 58 }, { especie: 'c057-2', nivel: 58 }, { especie: 'c067-2', nivel: 58 }, { especie: 'c020-3', nivel: 58 }, { especie: 'c042-2', nivel: 59 }, { especie: 'c041-2', nivel: 59 }],
     premio: 8500,
+    tras: 'Más arriba huele a bosque mojado. Mira bien dónde pisas.',
+    alVencer: ['¡Me has dejado sin tormenta! Ni una nube en el cielo.', '(La reja de la escalera se abre con un chirrido.)'],
+  },
+  // Planta y Veneno.
+  'guardiana-laurisilva': {
+    equipo: [{ especie: 'c052-2', nivel: 58 }, { especie: 'c053-2', nivel: 58 }, { especie: 'c050-2', nivel: 58 }, { especie: 'c005-3', nivel: 59 }, { especie: 'c007-3', nivel: 59 }, { especie: 'c019-3', nivel: 59 }],
+    premio: 9000,
+    tras: 'Sube a las nubes, que allí arriba hace frío de verdad.',
+    alVencer: ['El bosque te deja pasar. Pocos salen de él sin un rasguño.', '(La reja de la escalera se abre con un chirrido.)'],
+  },
+  // Aire y Hielo.
+  'guardian-nubes': {
+    equipo: [{ especie: 'c035-2', nivel: 59 }, { especie: 'c058-2', nivel: 59 }, { especie: 'c004-3', nivel: 59 }, { especie: 'c018-3', nivel: 60 }, { especie: 'c017-3', nivel: 60 }, { especie: 'c009-3', nivel: 60 }],
+    premio: 9500,
     tras: 'Más arriba, la piedra es más vieja que las nubes. Ve con respeto.',
     alVencer: ['Has volado más alto que mis criaturas. No me lo esperaba.', '(La reja de la escalera se abre con un chirrido.)'],
   },
+  // Espectral y Tierra.
   'guardiana-antiguos': {
-    equipo: [{ especie: 'c062-2', nivel: 59 }, { especie: 'c065-2', nivel: 59 }, { especie: 'c014-3', nivel: 60 }, { especie: 'c046-2', nivel: 60 }, { especie: 'c080', nivel: 60 }],
-    premio: 9000,
-    tras: 'Lee las piedras antes de subir: cuentan lo que pasó hace cincuenta años.',
+    equipo: [{ especie: 'c037-2', nivel: 60 }, { especie: 'c046-2', nivel: 60 }, { especie: 'c014-3', nivel: 60 }, { especie: 'c065-2', nivel: 60 }, { especie: 'c010-3', nivel: 60 }, { especie: 'c080', nivel: 60 }],
+    premio: 10000,
+    tras: 'Lee las piedras antes de subir. Y arriba, en el terrero, agárrate fuerte.',
     alVencer: ['Los antiguos te dan paso. Hacía mucho que no lo hacían.', '(La reja de la escalera se abre con un chirrido.)'],
   },
+  // Acero y Lucha.
+  'guardian-terrero': {
+    equipo: [{ especie: 'c033-2', nivel: 60 }, { especie: 'c077', nivel: 60 }, { especie: 'c056-2', nivel: 61 }, { especie: 'c063-2', nivel: 61 }, { especie: 'c068-2', nivel: 61 }, { especie: 'c025-3', nivel: 61 }],
+    premio: 10500,
+    tras: 'Te has ganado subir. Arriba, las estrellas; y después, la cima.',
+    alVencer: ['¡Me has tumbado en mi propio terrero! Eso es lucha de la buena.', '(La reja de la escalera se abre con un chirrido.)'],
+  },
+  // Mental y Oscuridad.
   'guardian-estrellas': {
-    equipo: [{ especie: 'c082', nivel: 60 }, { especie: 'c071', nivel: 60 }, { especie: 'c049-2', nivel: 60 }, { especie: 'c030-2', nivel: 61 }, { especie: 'c006-3', nivel: 61 }],
-    premio: 9500,
+    equipo: [{ especie: 'c047-2', nivel: 61 }, { especie: 'c082', nivel: 61 }, { especie: 'c049-2', nivel: 61 }, { especie: 'c015-3', nivel: 62 }, { especie: 'c051-2', nivel: 62 }, { especie: 'c006-3', nivel: 62 }],
+    premio: 11000,
     tras: 'Las estrellas se equivocaron contigo. Arriba te espera el campeón.',
     alVencer: ['Las estrellas no me avisaron de esto…', '(La reja de la escalera se abre con un chirrido.)'],
   },
-  // El campeón: tu amigo, con su inicial a 64 y cinco más (HISTORIA.md: la del pueblo al que ataca el tuyo).
+  // El campeón: tu amigo, con su inicial a 64 y cinco más de tipos variados (HISTORIA.md: la inicial, la del pueblo al
+  // que ataca el tuyo). Lleva el Koloi ya evolucionado, el que sacó en el muelle de Lanzarote (amigo-muelle).
   'amigo-liga': {
     equipo: [],
-    rival: { nivel: 64, extra: [{ especie: 'c090', nivel: 62 }, { especie: 'cx1-3', nivel: 62 }, { especie: 'c068-2', nivel: 63 }, { especie: 'c078', nivel: 63 }, { especie: 'c001-3', nivel: 63 }] },
+    rival: { nivel: 64, extra: [{ especie: 'c078', nivel: 62 }, { especie: 'c011-3', nivel: 62 }, { especie: 'c090', nivel: 63 }, { especie: 'c043-2', nivel: 63 }, { especie: 'cx1-3', nivel: 63 }] },
     premio: 15000,
     tras: '¡Campeón! Me alegro, de verdad. Pero la ventana del barco sigue siendo mía.',
     condicion: 'liga-vencida',

@@ -238,7 +238,7 @@ export const TENERIFE: DatosIsla = {
     // El corazón del Teide, con el de la cueva de Fuerteventura hasta que tenga el suyo.
     'teide-vestibulo': 'fv-cueva', 'teide-galerias': 'fv-cueva', 'teide-lago': 'fv-cueva', 'teide-hielo': 'fv-cueva', 'teide-camara': 'fv-cueva', 'teide-estacion': 'fv-cueva',
     // La cumbre, con el de Las Cañadas; la Liga, con el del gimnasio de Agua hasta que tenga el suyo.
-    cumbre: 'tf-canadas', 'liga-vestibulo': 'tf-gimnasio-agua', 'liga-volcan': 'tf-gimnasio-agua', 'liga-nubes': 'tf-gimnasio-agua', 'liga-antiguos': 'tf-gimnasio-agua', 'liga-estrellas': 'tf-gimnasio-agua', 'liga-cima': 'tf-gimnasio-agua' },
+    cumbre: 'tf-canadas', 'liga-vestibulo': 'tf-gimnasio-agua', 'liga-volcan': 'tf-gimnasio-agua', 'liga-tormenta': 'tf-gimnasio-agua', 'liga-laurisilva': 'tf-gimnasio-agua', 'liga-nubes': 'tf-gimnasio-agua', 'liga-antiguos': 'tf-gimnasio-agua', 'liga-terrero': 'tf-gimnasio-agua', 'liga-estrellas': 'tf-gimnasio-agua', 'liga-cima': 'tf-gimnasio-agua' },
   regatas: REGATAS_AGUA,
   // La guagua 111 al sur (fase 3): se coge en Santa Cruz y para en cada zona del sur.
   paradas: {

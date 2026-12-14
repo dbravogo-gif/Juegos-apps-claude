@@ -292,6 +292,11 @@ function tunel(M: Montaje, x: number, z: number, sube: boolean, hielo: boolean):
  */
 const TEMAS_LIGA: Readonly<Record<string, { suelo: [string, string]; pared: string; zocalo: string; remate: string; columna: string }>> = {
   'liga-vestibulo': { suelo: ['#E2D9C6', '#D9CFBB'], pared: '#F1EADB', zocalo: '#8C2F2A', remate: '#C9A24A', columna: '#E8DFCB' },
+  // La tormenta: pizarra mojada y remates amarillos, de rayo; la laurisilva: musgo, troncos y tierra; el terrero:
+  // arena de lucha canaria entre muros de hierro.
+  'liga-tormenta': { suelo: ['#5E6A75', '#56626D'], pared: '#4A5663', zocalo: '#2C3640', remate: '#F2C94C', columna: '#6F7C89' },
+  'liga-laurisilva': { suelo: ['#5F7B45', '#587340'], pared: '#4E6A3C', zocalo: '#3A2E22', remate: '#8DB368', columna: '#6B4F35' },
+  'liga-terrero': { suelo: ['#D9BD8C', '#D2B583'], pared: '#6E747B', zocalo: '#3E4349', remate: '#B8BEC6', columna: '#8A9098' },
   'liga-nubes': { suelo: ['#EEF3F7', '#E5ECF2'], pared: '#F8FAFC', zocalo: '#9DB7CC', remate: '#FFFFFF', columna: '#FFFFFF' },
   'liga-antiguos': { suelo: ['#CDB18A', '#C5A880'], pared: '#BFA27A', zocalo: '#7A5E40', remate: '#D9C29A', columna: '#B39570' },
   'liga-estrellas': { suelo: ['#1E2A4A', '#1A2543'], pared: '#243158', zocalo: '#141C36', remate: '#C9A24A', columna: '#2E3C6A' },
@@ -323,7 +328,9 @@ export function geometriaSala(sala: Mundo, id: string): BufferGeometry {
   // El gimnasio de Agua (gimnasio-agua.ts): piscinas naturales en una nave encalada, con suelo de
   // basalto claro y pasarelas de madera. Por tener agua salía como una cueva oscura (probador,
   // 2026-12-02).
+  // El piso de la tormenta de la Liga (liga.ts) tiene pozas de mar, pero es una sala, no una cueva.
   const piscinas = id === 'gimnasio-agua';
+  const tormenta = id === 'liga-tormenta';
   // El claro del pinar de la Caldera (gimnasio-caldera.ts): pinocha en el suelo, paredes de risco,
   // setos y pinos, y cauces de agua con tierra negra donde brotan los puentes (los pone `Salas`).
   const caldera = id === 'gimnasio-caldera';
@@ -334,14 +341,14 @@ export function geometriaSala(sala: Mundo, id: string): BufferGeometry {
   const estacion = id === 'teide-estacion';
   const roca = teide && !estacion;
   const tema = TEMAS_LIGA[id];
-  const volcanica = !piscinas && !caldera && [...sala.casillas.values()].some((c) => c.c === 'L' || c.c === '~');
+  const volcanica = !piscinas && !caldera && !tormenta && [...sala.casillas.values()].some((c) => c.c === 'L' || c.c === '~');
   // La cueva marina (pozas y sin lava): roca vieja y húmeda, sin cuadros ni paredes lisas, que
   // parecían tablas de madera (probador, 2026-11-13).
   const cueva = volcanica && ![...sala.casillas.values()].some((c) => c.c === 'L');
   // El gimnasio Eléctrico (gimnasio-electrico.ts): suelo de chapa en dos tonos, sin madera.
   const electrico = id === 'gimnasio-electrico';
   // El terrero de Agaete (gimnasio-lucha.ts): arena en dos tonos, y gradas de madera.
-  const terrero = id === 'gimnasio-lucha';
+  const terrero = id === 'gimnasio-lucha' || id === 'liga-terrero';
   // La nave de molino de Morro Jable (gimnasio-aire.ts): sus muros bajos, pretiles encalados.
   const molino = id === 'gimnasio-aire';
   // El tagoror de Chipude (gimnasio-chipude.ts): piedra de toba en el suelo, muros de piedra y
@@ -440,6 +447,10 @@ export function geometriaSala(sala: Mundo, id: string): BufferGeometry {
       M.caja(t * 2, 0.006, t * 0.4, ex, SUELO + 0.004, ez, '#FFE9A8');
       M.caja(t * 0.4, 0.006, t * 2, ex, SUELO + 0.004, ez, '#FFE9A8');
     }
+    if (id === 'liga-laurisilva' && cm.c === 'm' && grano === 2) {
+      // Helechos bajos por el suelo, para no tapar a nadie.
+      for (const r of [0, 2.1, 4.2]) M.pon(new ConeGeometry(0.05, 0.42, 4).rotateZ(0.9).rotateY(r).translate(x + 0.2, SUELO + 0.09, y - 0.15), '#3F6B35');
+    }
     if (id === 'liga-nubes' && cm.c === 'm' && grano === 0) {
       // Jirones de nube por el suelo, bajos para no tapar a nadie.
       M.pon(abollar(new SphereGeometry(0.5, 8, 5), 0.2, x * 7 + y).scale(0.5, 0.1, 0.38).translate(x + 0.15, SUELO + 0.02, y - 0.12), '#FFFFFF', 0.98);
@@ -453,6 +464,15 @@ export function geometriaSala(sala: Mundo, id: string): BufferGeometry {
         for (const [dx, dz, t] of [[-0.2, 0.15, 0.45], [0.22, -0.1, 0.4], [0.05, 0.25, 0.35]] as const) M.pon(abollar(new SphereGeometry(0.5, 8, 6), 0.18, x * 3 + dx * 10 + y).scale(t, t * 0.6, t).translate(x + dx, SUELO + 0.12, y + dz), '#FFFFFF');
       }
       if (id === 'liga-antiguos') M.pon(new CircleGeometry(0.13, 3).rotateZ(Math.PI / 2).translate(x, SUELO + 1.3, y + 0.285), '#7A5E40');
+      // La tormenta: un rayo amarillo que baja por la columna, de dos trozos.
+      if (tormenta) for (const [dy, dx] of [[1.5, 0.04], [1.05, -0.04]] as const) M.caja(0.08, 0.5, 0.02, x + dx, SUELO + dy, y + 0.285, '#F2C94C');
+      // La laurisilva: el tronco con musgo al pie y una copa de laurel arriba, por encima de las cabezas.
+      if (id === 'liga-laurisilva') {
+        M.pon(abollar(new SphereGeometry(0.5, 8, 5), 0.15, x * 5 + y).scale(0.42, 0.14, 0.42).translate(x, SUELO + 0.05, y), '#6E9A4A');
+        M.pon(abollar(new SphereGeometry(0.5, 9, 6), 0.2, x * 3 + y * 7).scale(1.05, 0.6, 1.05).translate(x, SUELO + 2.35, y), n % 2 ? '#3F6B35' : '#4A7A3C');
+      }
+      // El terrero: remaches en la columna de hierro.
+      if (terrero) for (const dy of [0.5, 1.0, 1.5]) M.caja(0.07, 0.07, 0.03, x, SUELO + dy, y + 0.29, '#4A4F55');
     } else if (cm.c === '#' && hielo) {
       // Un pilar de hielo de cinco caras, con dos cristales al pie.
       const alto = 1.4 + ((x * 5 + y * 3) % 3) * 0.3;
@@ -533,7 +553,7 @@ export function geometriaSala(sala: Mundo, id: string): BufferGeometry {
     } else if (cm.c === 'X') {
       // La compuerta la pone `Salas`, que la hunde al abrirse.
     } else if (cm.c === '|') {
-      if (y === minY && !volcanica && !casaCueva && !caldera && !teide && id !== 'liga-estrellas') {
+      if (y === minY && !volcanica && !casaCueva && !caldera && !teide && id !== 'liga-estrellas' && id !== 'liga-laurisilva' && id !== 'liga-terrero') {
         // Ventanas en la pared del fondo, una de cada tres casillas (en la roca, ninguna).
         if ((x - minX) % 3 === 2 && x < maxX) {
           M.caja(0.62, 0.72, 0.06, x, SUELO + 0.95, y + 0.5, COLORES.canteria);

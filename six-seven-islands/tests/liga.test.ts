@@ -14,8 +14,18 @@ const LADOS = [[1, 0], [-1, 0], [0, 1], [0, -1]] as const;
 const sala = (id: string): DefInterior => SALAS_LIGA.find((s) => s.id === id)!;
 const mundo = (id: string): Mundo => construirInterior(sala(id), { x: 0, y: 0 });
 const k = (x: number, y: number) => clave(x, y);
-const PISOS = ['liga-volcan', 'liga-nubes', 'liga-antiguos', 'liga-estrellas'] as const;
-const GUARDIANES = ['guardiana-volcan', 'guardian-nubes', 'guardiana-antiguos', 'guardian-estrellas'] as const;
+const PISOS = ['liga-volcan', 'liga-tormenta', 'liga-laurisilva', 'liga-nubes', 'liga-antiguos', 'liga-terrero', 'liga-estrellas'] as const;
+const GUARDIANES = ['guardiana-volcan', 'guardian-tormenta', 'guardiana-laurisilva', 'guardian-nubes', 'guardiana-antiguos', 'guardian-terrero', 'guardian-estrellas'] as const;
+/** Los dos tipos de cada guardián (autor, 2026-12-14: «que cada entrenador tenga 2 tipos»). */
+const TIPOS: Record<(typeof GUARDIANES)[number], readonly [string, string]> = {
+  'guardiana-volcan': ['infernal', 'roca'],
+  'guardian-tormenta': ['agua', 'electrico'],
+  'guardiana-laurisilva': ['planta', 'veneno'],
+  'guardian-nubes': ['aire', 'hielo'],
+  'guardiana-antiguos': ['espectral', 'tierra'],
+  'guardian-terrero': ['acero', 'lucha'],
+  'guardian-estrellas': ['mental', 'oscuridad'],
+};
 const vencidos = (...ids: string[]) => ids.map((id) => `vencido:${id}` as Condicion);
 const TODO = new Set<Condicion>([...vencidos(...Object.keys(ENTRENADORES_LIGA)), 'chano-huye', 'liga-vencida']);
 
@@ -106,12 +116,33 @@ describe('la Liga: la torre por dentro', () => {
 
 describe('la Liga: niveles', () => {
   const niveles = (id: string) => ENTRENADORES_LIGA[id]!.equipo.map((e) => e.nivel);
-  it('los guardianes suben de piso en piso, del 57 al 61; los aspirantes, 56 y 57; el campeón, hasta el 64', () => {
+  it('siete guardianes y el campeón: ocho combates en la torre', () => {
+    const enTorre = SALAS_LIGA.flatMap((s) => s.personajes.filter((p) => p.entrenador).map((p) => p.id));
+    expect(enTorre).toEqual([...GUARDIANES, 'amigo-liga']);
+  });
+
+  it('cada guardián lleva seis criaturas finales, y cada una es de uno de sus dos tipos', () => {
+    for (const id of GUARDIANES) {
+      const equipo = ENTRENADORES_LIGA[id]!.equipo;
+      expect(equipo.length, id).toBe(6);
+      const vistos = new Set<string>();
+      for (const e of equipo) {
+        const s = DATOS.especies[e.especie]!;
+        expect(s.evoluciona?.length ?? 0, `${id}: ${e.especie} no es la forma final`).toBe(0);
+        expect(s.legendaria ?? false, `${id}: ${e.especie}`).toBe(false);
+        expect(s.tipos.some((t) => TIPOS[id].includes(t)), `${id}: ${e.especie} (${s.tipos.join('/')})`).toBe(true);
+        s.tipos.forEach((t) => vistos.add(t));
+      }
+      for (const t of TIPOS[id]) expect(vistos.has(t), `${id} sin ${t}`).toBe(true);
+    }
+  });
+
+  it('los guardianes suben de piso en piso, del 57 al 62; los aspirantes, 56 y 57; el campeón, hasta el 64', () => {
     let antes = 0;
     for (const id of GUARDIANES) {
       const n = niveles(id);
       expect(Math.min(...n), id).toBeGreaterThanOrEqual(57);
-      expect(Math.max(...n), id).toBeLessThanOrEqual(61);
+      expect(Math.max(...n), id).toBeLessThanOrEqual(62);
       expect(Math.min(...n), id).toBeGreaterThanOrEqual(antes);
       antes = Math.min(...n);
     }

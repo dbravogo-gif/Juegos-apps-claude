@@ -40,7 +40,8 @@ corta el paso, y con soldados que vigilan la salida de una boca.
   faltan las leyendas. Chano, furioso, rompe el suelo y huye por el teleférico.
 - **En la cumbre:** el operario del teleférico vio subir a Chano. La Liga lo ha retenido en la torre: los
   guardianes no dejan pasar a nadie que no les gane.
-- **La Liga:** cuatro guardianes, uno por piso, y el campeón arriba. El campeón es **tu rival**, el
+- **La Liga:** siete guardianes de dos tipos, uno por piso, y el campeón arriba (autor, 2026-12-14: «mínimo 7
+  peleas y que cada entrenador tenga 2 tipos»; la dificultad ya no cuenta). El campeón es **tu rival**, el
   amigo, que llegó antes; ganarle cierra la historia de los dos (como el rival de la primera generación
   de Pokémon: la idea, no la obra). Alternativa: un campeón nuevo, y el rival, antes del primer piso.
 - **Tras la Liga:** el pacto se renueva en lo alto de la torre, y despiertan las leyendas que faltan: la
@@ -50,15 +51,20 @@ corta el paso, y con soldados que vigilan la salida de una boca.
 **Mientras no exista El Hierro,** la puerta se abre con la pintadera de La Palma (`gimnasio6-vencido`)
 y la escena del señor (`isla6-completada`). Al hacer El Hierro se cambia por su condición.
 
-## Los cuatro guardianes y el campeón (propuesta)
+## Los siete guardianes y el campeón (hecho, 2026-12-14)
 
-| Piso | Guardián | Tipo | Sala | Niveles |
+Cada guardián lleva seis criaturas finales, todas de uno de sus dos tipos (`tests/liga.test.ts`).
+
+| Piso | Guardián | Tipos | Sala | Niveles |
 | --- | --- | --- | --- | --- |
-| 1 | La guardiana del volcán | Infernal | lava y basalto | 57-58 |
-| 2 | El guardián del mar de nubes | Aire y Hielo | nubes por el suelo | 58-59 |
-| 3 | La guardiana de los antiguos | Ancestral y Espectral | pintaderas y estatuas | 59-60 |
-| 4 | El guardián de las estrellas | Mental y Oscuridad | a oscuras, con estrellas | 60-61 |
-| 5 | El campeón | Variado | la cima de la torre | 62-64 |
+| 1 | La guardiana del volcán | Infernal y Roca | ríos de lava y basalto | 57-58 |
+| 2 | El guardián de la tormenta | Agua y Eléctrico | pozas de mar, columnas con rayos | 58-59 |
+| 3 | La guardiana de la laurisilva | Planta y Veneno | bosque de laureles con helechos | 58-59 |
+| 4 | El guardián del mar de nubes | Aire y Hielo | nubes por el suelo | 59-60 |
+| 5 | La guardiana de los antiguos | Espectral y Tierra | piedras grabadas | 60 |
+| 6 | El guardián del terrero | Acero y Lucha | círculo de lucha canaria, muros de hierro | 60-61 |
+| 7 | El guardián de las estrellas | Mental y Oscuridad | a oscuras, suelo estrellado | 61-62 |
+| Cima | El campeón, tu amigo | Variado (su inicial y el Koloi del muelle) | dorada, alfombra roja | 62-64 |
 
 Cueva: salvajes 53-56 y soldados 55-57. Legendarias tras la Liga, a nivel 65 (Magecora, 70). Los niveles
 dejan sitio a El Hierro (52-56), que va entre La Palma y el Teide.
@@ -81,7 +87,7 @@ Total previsto: unos 300. Cada tarea se apunta en `conceptos/criaturas/meshy-tar
    (⚠️ excepción a la regla de elegir: el autor no podía).
 2. **La puerta del Sello y el corazón del Teide**, con las bocas del Sello y las salas de las leyendas.
 3. **El teleférico, la cumbre y la torre**, con los modelos de Meshy.
-4. **La Liga por dentro**, con los cuatro guardianes, el campeón y las leyendas tras ganarla.
+4. **La Liga por dentro**, con los siete guardianes, el campeón y las leyendas tras ganarla. Hecho.
 5. **La revisión completa** (`REVISION-2026-12.md`): código, rendimiento, casillas y herramientas
    gratis de IA.
 
