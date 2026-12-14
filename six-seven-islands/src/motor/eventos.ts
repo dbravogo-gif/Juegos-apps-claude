@@ -52,6 +52,8 @@ export interface MapaEventos {
   'regata:empezar': { tramo: string };
   /** El silbador del gimnasio de Chipude silba: se escucha y se repite (sistemas/silbo). */
   'silbo:empezar': { id: string };
+  /** Se ha cruzado una boca del Sello: de la casilla `desde` a la `hasta` (claves de la sala). */
+  'boca:cruzada': { desde: number; hasta: number };
   /** Empieza un combate (o una evolución fuera de combate): la música se elige por el rival. */
   'combate:rival': { entrenador: string | null; soloEvolucion?: boolean };
   /** Que suene un efecto de la tabla EFECTOS de «sonido». */

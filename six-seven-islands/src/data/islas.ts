@@ -28,6 +28,7 @@ import { ENCUENTROS_ISLA3, PESCA_ISLA3 } from './encuentros-isla3';
 import { ENTRENADORES_ISLA3 } from './entrenadores-isla3';
 import { GUION_ISLA3 } from './guion-isla3';
 import { ISLA_4, PUERTAS_ISLA4 } from './isla4';
+import { ENTRENADORES_TEIDE, GUION_TEIDE } from './guion-teide';
 import { INTERIORES_ISLA4 } from './interiores-isla4';
 import { ENCUENTROS_ISLA4, PESCA_ISLA4 } from './encuentros-isla4';
 import { ENTRENADORES_ISLA4 } from './entrenadores-isla4';
@@ -198,8 +199,9 @@ export const TENERIFE: DatosIsla = {
   interiores: INTERIORES_ISLA4,
   encuentros: ENCUENTROS_ISLA4,
   pesca: PESCA_ISLA4,
-  entrenadores: ENTRENADORES_ISLA4,
-  guion: GUION_ISLA4,
+  // Con el corazón del Teide (guion-teide.ts): Chano, sus soldados y quien vive dentro.
+  entrenadores: { ...ENTRENADORES_ISLA4, ...ENTRENADORES_TEIDE },
+  guion: { ...GUION_ISLA4, ...GUION_TEIDE },
   objetivos: [
     { hasta: 'vencido:guarda-anaga', texto: 'Sube a La Laguna y cruza los montes de Anaga hasta la playa de Benijo' },
     { hasta: 'gimnasio4-vencido', texto: 'Ve por la carretera del oeste al Puerto de la Cruz y gana las regatas del gimnasio de Agua' },
@@ -210,19 +212,27 @@ export const TENERIFE: DatosIsla = {
     { hasta: 'vencido:pastor-buzanada', texto: 'Sigue en guagua hasta Buzanada, en el interior de Arona' },
     { hasta: 'sello-visto', texto: 'Baja a Los Cristianos y sube al Teide por Los Gigantes y Las Cañadas' },
     { hasta: 'isla4-completada', texto: 'Toma el barco a La Gomera en el muelle de Los Cristianos' },
+    // De vuelta de La Palma, con seis pintaderas (TEIDE-Y-LIGA.md).
+    { hasta: 'sello-abierto', texto: 'Con las seis pintaderas, sube a la puerta del Sello, en Las Cañadas' },
+    { hasta: 'chano-huye', texto: 'Sigue a Chano por dentro del Teide: cruza las bocas del Sello hasta la cámara de Magecora' },
+    { hasta: 'liga-vencida', texto: 'Sube en el teleférico a la cumbre del Teide y gana la Liga, en la torre' },
   ],
   curanderos: { 'enfermera-santacruz': 'refugio-santacruz', 'enfermera-laguna': 'refugio-laguna', 'enfermera-puerto': 'refugio-puerto', 'enfermera-radazul': 'refugio-radazul', 'enfermera-buzanada': 'refugio-buzanada', 'enfermera-cristianos': 'refugio-cristianos', 'enfermera-canadas': 'refugio-canadas',
     // La aguadora de Anaga cura a mitad del monte; si después pierdes, vuelves al refugio de La Laguna.
-    'aguadora-anaga': 'refugio-laguna' },
-  tenderos: new Set(['tendero-santacruz', 'tendero-laguna', 'tendero-puerto', 'tendero-radazul', 'tendero-buzanada', 'tendero-cristianos']),
+    'aguadora-anaga': 'refugio-laguna',
+    // La de la estación vieja, dentro del Teide: si después pierdes, vuelves al de Las Cañadas.
+    'enfermera-teide': 'refugio-canadas' },
+  tenderos: new Set(['tendero-santacruz', 'tendero-laguna', 'tendero-puerto', 'tendero-radazul', 'tendero-buzanada', 'tendero-cristianos', 'tendero-teide']),
   tiendasDiscos: new Set(['dependienta-discos']),
   refugio: 'refugio-santacruz',
   llegada: { zona: 'santacruz', x: 29, y: 11 },
   // De vuelta de La Gomera, al muelle de Los Cristianos.
-  llegadas: { 5: { zona: 'cristianos', x: 4, y: 14 } },
+  llegadas: { 5: { zona: 'cristianos', x: 4, y: 14 }, 6: { zona: 'cristianos', x: 4, y: 14 } },
   // Los fondos de Tenerife del autor (2026-12-10). Santa Cruz, con la costa norte (ciudad junto al
   // mar, con el Teide); el gimnasio de Agua, también (sus piscinas); Buzanada, seca, con Fuerteventura.
-  fondos: { santacruz: 'tf-ciudad', laguna: 'tf-medianias', anaga: 'tf-laurisilva', puerto: 'tf-costa-norte', matanza: 'tf-medianias', tegueste: 'tf-medianias', 'gimnasio-agua': 'tf-gimnasio-agua', radazul: 'tf-costa-norte', abades: 'tf-costa-sur', buzanada: 'fv-interior', cristianos: 'tf-costa-sur', gigantes: 'tf-costa-sur', canadas: 'tf-canadas' },
+  fondos: { santacruz: 'tf-ciudad', laguna: 'tf-medianias', anaga: 'tf-laurisilva', puerto: 'tf-costa-norte', matanza: 'tf-medianias', tegueste: 'tf-medianias', 'gimnasio-agua': 'tf-gimnasio-agua', radazul: 'tf-costa-norte', abades: 'tf-costa-sur', buzanada: 'fv-interior', cristianos: 'tf-costa-sur', gigantes: 'tf-costa-sur', canadas: 'tf-canadas',
+    // El corazón del Teide, con el de la cueva de Fuerteventura hasta que tenga el suyo.
+    'teide-vestibulo': 'fv-cueva', 'teide-galerias': 'fv-cueva', 'teide-lago': 'fv-cueva', 'teide-hielo': 'fv-cueva', 'teide-camara': 'fv-cueva', 'teide-estacion': 'fv-cueva' },
   regatas: REGATAS_AGUA,
   // La guagua 111 al sur (fase 3): se coge en Santa Cruz y para en cada zona del sur.
   paradas: {
@@ -292,6 +302,8 @@ export const LA_PALMA: DatosIsla = {
     // El gimnasio de la Caldera espera su mecánica (ISLA-6.md): hasta entonces, el Roque sigue cerrado.
     { hasta: 'gimnasio6-vencido', texto: 'Haz brotar los puentes del gimnasio de la Caldera y vence a su líder' },
     { hasta: 'senor-roque', texto: 'Sube al Roque de los Muchachos: alguien te espera en el mirador, sobre las nubes' },
+    // Mientras El Hierro no exista, las seis pintaderas ya abren la puerta del Sello (TEIDE-Y-LIGA.md).
+    { hasta: 'sello-abierto', texto: 'Vuelve en barco a Tenerife y sube a la puerta del Sello, en Las Cañadas' },
     // El Hierro (isla 7) aún no existe: la barca del señor espera.
     { hasta: 'isla6-completada', texto: 'La barca del señor saldrá hacia El Hierro cuando se abra el mar de nubes' },
   ],

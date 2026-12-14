@@ -152,6 +152,9 @@ export class Partida implements Subsistema {
   private juezRegata = '';
   /** La parada a la que lleva la guagua al acabar el diálogo del conductor (Tenerife). */
   private guaguaPendiente: string | null = null;
+  /** La leyenda con la que se va a luchar al cerrar el diálogo, y con la que se está luchando. */
+  private leyendaPendiente: string | null = null;
+  private leyendaEnCombate: string | null = null;
   /** Pasos fijos del fundido del viaje. */
   private pasosViaje = 0;
   /** Lo que dice el entrenador recién vencido, al volver del combate (compuertas, pintadera). */
@@ -710,6 +713,15 @@ export class Partida implements Subsistema {
         this.ctx.eventos.emit('sonido:tocar', { nombre: 'salida' });
         this.cruce = { paso: 0, destino: null, salto: { zona: p.zona, x: z.origen.x + p.x, y: z.origen.y + p.y, mira: p.mira } };
         this.modo = 'fundido';
+      } else if (this.leyendaPendiente !== null) {
+        // La leyenda: un combate como con una salvaje, a su nivel y nunca brillante.
+        const id = this.leyendaPendiente;
+        this.leyendaPendiente = null;
+        const p = [...this.activo().zonas.values()].flatMap((z) => z.personajes).find((q) => q.id === id);
+        if (p?.leyenda && this.equipo.some((c) => c.vida > 0)) {
+          this.leyendaEnCombate = id;
+          this.ctx.eventos.emit('encuentro:inicio', { salvajes: [crearCriatura(DATOS, p.leyenda.especie, p.leyenda.nivel, this.ctx.rng)], visible: true });
+        }
       } else if (this.viajePendiente !== null) {
         this.viajar(this.viajePendiente);
       } else if (this.servicioPendiente !== null) {
@@ -786,7 +798,10 @@ export class Partida implements Subsistema {
         break;
       case 'puerta': {
         const destino = this.puertas.get(clave(ev.x, ev.y));
-        if (destino) this.cruzar(destino);
+        // Una puerta que no se abre hasta cumplir algo (la del Sello): se lee su aviso.
+        const cerrada = destino ? this.datos.interiores.find((d) => d.id === destino)?.cerrada : undefined;
+        if (cerrada && !this.estado.condiciones.includes(cerrada.condicion)) this.abrir({ lineas: [{ texto: cerrada.aviso }] }, 'puerta');
+        else if (destino) this.cruzar(destino);
         else this.abrir({ lineas: [{ texto: 'La puerta está cerrada.' }] }, 'puerta');
         break;
       }
@@ -794,7 +809,12 @@ export class Partida implements Subsistema {
         this.cruzar(null);
         break;
       case 'escalera':
-        this.usarEscalera(ev.sube);
+        this.usarEscalera(ev.sube, ev.x, ev.y);
+        break;
+      case 'boca':
+        // Una boca del Sello: un destello y apareces en su pareja (el corazón del Teide).
+        this.ctx.eventos.emit('sonido:tocar', { nombre: 'brilloLargo' });
+        this.ctx.eventos.emit('boca:cruzada', { desde: ev.desde, hasta: ev.hasta });
         break;
       case 'hablar': {
         // Quien tiene escena (te para al verte) solo te para una vez: luego se le habla sin más.
@@ -1052,6 +1072,21 @@ export class Partida implements Subsistema {
     }
   }
 
+  /**
+   * Al acabar un combate (lo llama «combate»): si era con una leyenda y se ha capturado, ya no está
+   * (`vencido:<id>`); si no, se dice que sigue esperando, para volver a intentarlo.
+   */
+  acabarLeyenda(capturada: boolean, derrota: boolean): void {
+    const id = this.leyendaEnCombate;
+    this.leyendaEnCombate = null;
+    if (!id) return;
+    if (capturada) this.vencerA(id);
+    else if (!derrota) {
+      const nombre = DATOS.especies[[...this.activo().zonas.values()].flatMap((z) => z.personajes).find((q) => q.id === id)?.leyenda?.especie ?? '']?.nombre ?? 'La leyenda';
+      this.trasCombate = { lineas: [`(${nombre} se retira despacio, pero no se va. Sigue ahí, esperando: puedes volver a intentarlo.)`], quien: '' };
+    }
+  }
+
   /** Lo llama «combate» al empezar (ya en negro) y al terminar. */
   empezarCombate(): void {
     this.modo = 'combate';
@@ -1083,9 +1118,19 @@ export class Partida implements Subsistema {
    * (autor, 2026-11-19). Arriba se aparece en su entrada, mirando al norte; abajo, delante de la
    * escalera, mirando al sur: así, si se sigue pulsando la flecha, no se vuelve a cambiar de piso.
    */
-  private usarEscalera(sube: boolean): void {
+  private usarEscalera(sube: boolean, x: number, y: number): void {
     const aqui = this.estado.dentro;
     if (!aqui) return;
+    // Las salas encadenadas (el corazón del Teide): cada escalera dice a qué sala y a qué casilla lleva.
+    const enlaces = this.datos.interiores.find((d) => d.id === aqui)?.enlaces;
+    const zonaAqui = this.interiores.get(aqui)?.zonas.get(aqui);
+    const enlace = enlaces && zonaAqui ? enlaces[`${x - zonaAqui.origen.x},${y - zonaAqui.origen.y}`] : undefined;
+    if (enlace && this.interiores.has(enlace.sala)) {
+      this.ctx.eventos.emit('sonido:tocar', { nombre: 'puerta' });
+      this.cruce = { paso: 0, destino: enlace.sala, piso: { id: enlace.sala, punto: { x: enlace.x, y: enlace.y }, mira: enlace.mira } };
+      this.modo = 'fundido';
+      return;
+    }
     const id = sube ? `${aqui}-arriba` : aqui.replace(/-arriba$/, '');
     const sala = this.interiores.get(id);
     if (!sala || id === aqui) {
@@ -1120,6 +1165,7 @@ export class Partida implements Subsistema {
     if (e.silbo && this.datos.silbos?.[e.silbo]) this.silboPendiente = e.silbo;
     if (e.servicio) this.servicioPendiente = e.servicio;
     if (e.guagua && this.datos.paradas?.[e.guagua]) this.guaguaPendiente = e.guagua;
+    if (e.leyenda) this.leyendaPendiente = e.leyenda;
     if (e.aspas) {
       const cond: Condicion = `aspas:${e.aspas}`;
       if (this.estado.condiciones.includes(cond)) this.estado.condiciones = this.estado.condiciones.filter((c) => c !== cond);

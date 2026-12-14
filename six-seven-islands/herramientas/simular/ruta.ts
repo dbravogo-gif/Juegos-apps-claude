@@ -120,7 +120,18 @@ export const RECORRIDOS: readonly Recorrido[] = [
     ],
     jefes: ['lider-planta'],
   },
+  // De vuelta en Tenerife (TEIDE-Y-LIGA.md): la puerta del Sello y el corazón del Teide.
+  {
+    isla: 4,
+    tramos: [
+      { zona: 'canadas', entrenadores: [f('chano-sello')] },
+      { zona: 'teide-galerias', entrenadores: [f('soldado-galerias-1'), f('soldado-galerias-2'), f('soldado-galerias-3')] },
+      { zona: 'teide-lago', entrenadores: [f('soldado-lago')] },
+      { zona: 'teide-camara', entrenadores: [o('soldado-camara-1'), f('soldado-camara-2')] },
+    ],
+    jefes: ['chano-sello'],
+  },
 ];
 
 /** Los entrenadores que no se luchan por separado (van con otro en un dos contra dos). */
-export const SOLO_EN_PAREJA: ReadonlySet<string> = new Set(['lider-electrico']);
+export const SOLO_EN_PAREJA: ReadonlySet<string> = new Set(['lider-electrico', 'comandante-sello']);

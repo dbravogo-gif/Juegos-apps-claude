@@ -48,13 +48,16 @@ import { COLORES } from '../../arte/paleta';
 import { NIVEL_MAR, alturaSuelo, mezclaBisel } from '../../arte/escala';
 import { biselado } from '../mundo/terreno';
 import { aMaterialDelJuego, cargarModelo, rutaModelo } from '../../arte/modelos';
-import { materialColor } from '../../arte/criaturas3d';
+import { figuraCriatura, materialColor } from '../../arte/criaturas3d';
+import { MODELO_DE } from '../../data/combate-prueba';
 import { PERSONAS, PERSONA_JUGADOR, personaDe, type DefPersona, type NombrePersona } from '../../arte/personas';
 import type { Ctx, Subsistema } from '../../motor/motor';
 import type { Partida } from '../partida/partida';
 import type { Mundo } from '../mundo/mundo';
 
 const GIRO: Record<Direccion, number> = { s: 0, e: Math.PI / 2, n: Math.PI, o: -Math.PI / 2 };
+/** Lo que mide una leyenda en el mapa: casi el doble que una persona, para que imponga. */
+const ALTO_LEYENDA = 2.6;
 /** Alto de las figuritas en el mundo (la casilla mide 1). */
 const ALTO = 1.25;
 /** Lo que sube la línea de vista hacia la cámara por cada casilla hacia el sur (cámara a 50°). */
@@ -288,6 +291,24 @@ export class Personaje implements Subsistema {
       for (const z of mapa.zonas.values()) {
         for (const p of z.personajes) {
           if (p.id.startsWith('estatua-')) continue;
+          // Las leyendas (TEIDE-Y-LIGA.md), con el modelo de su especie, grandes y quietas. Se cargan
+          // aparte, sin esperar: solo hay unas pocas y no hacen falta para empezar.
+          if (p.leyenda) {
+            const modelo = MODELO_DE[p.leyenda.especie];
+            const k = enIsla(mapa, z.id, p.x, p.y);
+            const [x, y] = deClave(k);
+            const suelo = pies(mapa.casillas.get(k));
+            if (modelo)
+              void figuraCriatura(modelo, 'color', ALTO_LEYENDA).then((f) => {
+                f.position.set(x, suelo, y);
+                f.rotation.y = GIRO[p.mira];
+                ctx.escena.add(f);
+                this.objetos.push(f);
+                this.condicionados.push({ p, raiz: f });
+                f.visible = presente(p, this.partida.estado.condiciones);
+              });
+            continue;
+          }
           // Los de uniforme se hacen al saber qué pueblo te persigue (al elegir inicial).
           if (p.uniforme) {
             this.uniformados.push({ p, mapa, zona: z.id });

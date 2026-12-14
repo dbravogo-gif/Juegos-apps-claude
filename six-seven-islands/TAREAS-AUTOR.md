@@ -4,7 +4,7 @@ Lo único que hay que mirar: todo lo que le falta al autor está aquí, y Claude
 añade al surgir. Enlace fijo, que va en cada mensaje:
 https://github.com/dbravogo-gif/Juegos-apps-claude/blob/main/six-seven-islands/TAREAS-AUTOR.md
 
-Actualizado: 2026-12-13.
+Actualizado: 2026-12-14.
 
 ## 1. Decidir
 
@@ -20,6 +20,12 @@ Actualizado: 2026-12-13.
     una lleva al aprendiz y otra a un rincón con premio (hay que volver a por otra semilla).
   - Para probarlos sin jugar todo: Modo desarrollador → Viajar a otra isla → La Gomera o La Palma.
     Puntúa de 1 a 5: ¿se entiende sin explicación? ¿Es divertido o se hace pesado?
+- **El Teide por dentro (2026-12-14), primera parte hecha** (`TEIDE-Y-LIGA.md`): la puerta del Sello con
+  Chano y su comandante (2 contra 2) y una cueva de seis salas con la mecánica nueva, **las bocas del
+  Sello**: anillos de colores por parejas; al pisar uno apareces en el otro, y algunos están apagados
+  hasta vencer a su soldado. La historia es mi propuesta. Para probarla: Modo desarrollador → Viajar a
+  otra isla → Tenerife, y en Las Cañadas, a la puerta del Sello. Puntúa de 1 a 5: ¿se entienden las
+  bocas sin explicación? ¿La cueva se hace larga o corta?
 - **La historia: lo que queda por cuadrar** (2026-12-13), en `HISTORIA-DUDAS.md`: 5 contradicciones, 9 huecos
   y los fósiles, cada uno con opciones y mi recomendación. Arriba lleva un resumen para pegar en ChatGPT.
   Cuando lo tengáis, pásamelo tal cual.

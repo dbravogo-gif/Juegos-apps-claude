@@ -8,13 +8,35 @@ import { formaAlNivel } from '../core/progreso';
 import type { EstadoRng } from '../core/rng';
 import { DATOS_COMBATE_PRUEBA as DATOS, ESPECIE_INICIAL } from './combate-prueba';
 import type { DefEntrenador } from './entrenadores-isla1';
-import { ESPECIE_RAMA, RAMA_SIN_EVOLUCIONAR, inicialDelRival, inicialesDeAmigos, puebloQueTePersigue, type TipoInicial } from './pueblos';
+import { eficacia } from '../core/tipos';
+import { TABLA_TIPOS } from './tipos';
+import { ESPECIE_RAMA, inicialDelRival, inicialesDeAmigos, puebloQueTePersigue, type TipoInicial } from './pueblos';
 
 export interface EquipoRival {
   /** Las criaturas del entrenador. */
   rivales: Criatura[];
   /** Los dos líderes juntos (el terrero de Agaete): las del otro líder y las de tu aliado. */
   pareja?: { delOtro: Criatura[]; aliado: Criatura[] };
+}
+
+/**
+ * La forma de los soldados de la rama que persigue a esta inicial, a ese nivel: evolucionan como
+ * cualquiera, pero solo a formas que sigan siendo débiles (×2) contra tu inicial y sin un tipo que
+ * te haga ×2 (HISTORIA.md). Barrera (R6, 2026-12-14): Plasmon (Eléctrico/Agua) le ganaba a la Tierra
+ * y Sierpajable (Agua/Tierra) no recibe daño Eléctrico; antes se apuntaba rama por rama.
+ */
+export function formaDeRama(inicial: TipoInicial, nivel: number): string {
+  let actual = ESPECIE_RAMA[puebloQueTePersigue(inicial)];
+  for (let i = 0; i < 5; i++) {
+    const siguiente = formaAlNivel(DATOS, actual, nivel);
+    const ev = DATOS.especies[actual]?.evoluciona?.[0];
+    if (!ev || siguiente === actual) break;
+    const tipos = DATOS.especies[ev.a]!.tipos;
+    const sigueDebil = eficacia(TABLA_TIPOS, inicial, tipos) >= 2 && tipos.every((t) => eficacia(TABLA_TIPOS, t, [inicial]) <= 1);
+    if (!sigueDebil) break;
+    actual = ev.a;
+  }
+  return actual;
 }
 
 /**
@@ -27,11 +49,9 @@ export function equipoDeEntrenador(id: string, entrenadores: Readonly<Record<str
   const def = entrenadores[id];
   if (!def) throw new Error(`No hay entrenador «${id}»`);
   const crear = (especie: string, nivel: number) => crearCriatura(DATOS, especie, nivel, rng);
-  const rama = puebloQueTePersigue(inicial);
-  const formaRama = (nivel: number) => (RAMA_SIN_EVOLUCIONAR.has(rama) ? ESPECIE_RAMA[rama] : formaAlNivel(DATOS, ESPECIE_RAMA[rama], nivel));
   const rivales =
     def.rama
-      ? def.rama.niveles.map((nivel) => crear(formaRama(nivel), nivel))
+      ? def.rama.niveles.map((nivel) => crear(formaDeRama(inicial, nivel), nivel))
       : def.rival
         ? [crear(formaAlNivel(DATOS, ESPECIE_INICIAL[inicialDelRival(inicial)]!, def.rival.nivel), def.rival.nivel), ...(def.rival.extra ?? []).map((e) => crear(e.especie, e.nivel))]
         : def.equipo.map((e) => crear(e.especie, e.nivel));

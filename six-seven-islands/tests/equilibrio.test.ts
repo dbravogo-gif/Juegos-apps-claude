@@ -43,12 +43,13 @@ describe('el simulador de partida', () => {
     for (const r of RECORRIDOS) {
       const isla = ISLAS[r.isla]!;
       const zonas = new Set([...isla.def.zonas.map((z) => z.id), ...isla.interiores.map((s) => s.id)]);
-      const enRuta = r.tramos.flatMap((t) => t.entrenadores.map((e) => e.id));
+      // Una isla puede tener más de un recorrido (Tenerife: el de su historia y, tras La Palma, la cueva del Teide).
+      const enRuta = RECORRIDOS.filter((o) => o.isla === r.isla).flatMap((o) => o.tramos.flatMap((t) => t.entrenadores.map((e) => e.id)));
       for (const t of r.tramos) expect(zonas.has(t.zona), `${r.isla}: zona ${t.zona}`).toBe(true);
       for (const id of enRuta) expect(isla.entrenadores[id], `${r.isla}: ${id}`).toBeDefined();
       // Un entrenador nuevo sin sitio en el recorrido falsearía el equilibrio: hay que ponerlo.
       for (const id of Object.keys(isla.entrenadores)) if (!SOLO_EN_PAREJA.has(id)) expect(enRuta, `${r.isla}: falta ${id} en herramientas/simular/ruta.ts`).toContain(id);
-      for (const j of r.jefes) expect(enRuta).toContain(j);
+      for (const j of r.jefes) expect(r.tramos.flatMap((t) => t.entrenadores.map((e) => e.id))).toContain(j);
     }
   });
 
