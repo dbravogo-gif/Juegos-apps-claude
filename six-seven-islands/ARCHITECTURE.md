@@ -174,6 +174,9 @@ export class Sistema implements Subsistema {
 | `dialogo:cerrar` | `{ guionId, eleccion? }` | `partida` |
 | `guardado:hecho` | `{}` | `partida` |
 | `entrenador:visto` | `{ id }` | `partida` |
+| `drama:empieza` | `{ id, zona }` | `partida` (empieza una escena de revelación, `core/drama.ts`) |
+| `drama:paso` | `{ paso, zona }` | `partida` (cada paso de la escena: luz, foco, temblor, cámara, rótulo…) |
+| `drama:fin` | `{ id }` | `partida` |
 | `entrenador:acercarse` | `{ id, camino }`: las casillas por las que anda hasta tu lado | `partida` |
 | `menu:abrir` | `{}` | `partida` |
 | `jugador:viaja` | `{ isla }` | `partida` (justo antes de recargar en la otra isla) |

@@ -903,7 +903,7 @@ export const ISLA_4: DefIsla = {
         { id: 'operario-cumbre', x: 6, y: 16, mira: 's', frase: 'La cabina baja a Las Cañadas cuando quieras.' },
         { id: 'aspirante-cumbre-1', x: 8, y: 10, mira: 'e', entrenador: { vision: 6, obligatorio: true }, frase: 'Tres veces he subido a la torre y tres veces me han bajado. ¡Antes de entrar, pasa por mí!' },
         { id: 'aspirante-cumbre-2', x: 16, y: 11, mira: 's', entrenador: { vision: 2, obligatorio: false }, frase: 'Entreno junto a las fumarolas: el calor del cráter curte a cualquiera.' },
-        { id: 'leyenda-quetzaon', x: 19, y: 2, mira: 's', leyenda: { especie: 'c101', nivel: 65 }, con: 'liga-vencida', sin: 'vencido:leyenda-quetzaon' },
+        { id: 'leyenda-quetzaon', x: 19, y: 2, mira: 's', leyenda: { especie: 'c101', nivel: 65 }, con: 'escena:quetzaon', sin: 'vencido:leyenda-quetzaon' },
         { id: 'chano-cumbre', x: 15, y: 10, mira: 'o', uniforme: 'tuyo', con: 'liga-vencida' },
       ],
       objetos: [{ id: 'superpocion-cumbre', x: 21, y: 15, objeto: 'superpocion' }],

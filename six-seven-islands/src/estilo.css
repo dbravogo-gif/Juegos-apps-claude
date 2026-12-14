@@ -2086,6 +2086,84 @@ body {
   vertical-align: -3px;
 }
 
+/* Las escenas de revelación (subsistema «drama»): el velo oscuro con agujeros de luz, como la
+   oscuridad, y el rótulo grande con el nombre de quien espera, por encima de casi todo. */
+.drama-velo {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.rotulo {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 26%;
+  text-align: center;
+  pointer-events: none;
+  z-index: 9;
+  opacity: 0;
+}
+
+.rotulo.visible {
+  animation: rotulo-entra 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.rotulo.saliendo {
+  animation: rotulo-sale 0.6s ease-in forwards;
+}
+
+.rotulo-titulo {
+  font-size: clamp(40px, 7vw, 84px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff7e2;
+  text-shadow: 0 0 28px rgba(255, 186, 72, 0.75), 0 4px 0 #3b2304, 0 0 2px #000;
+}
+
+.rotulo-sub {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 6px 22px;
+  border-top: 2px solid #d9a93a;
+  border-bottom: 2px solid #d9a93a;
+  font-size: clamp(16px, 2.2vw, 24px);
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #f4d589;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+@keyframes rotulo-entra {
+  from {
+    opacity: 0;
+    transform: scale(1.25);
+    letter-spacing: 0.4em;
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes rotulo-sale {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
 /* Las salas a oscuras (subsistema «oscuridad»): por debajo de la interfaz (4) y del combate. */
 .oscuridad {
   position: fixed;

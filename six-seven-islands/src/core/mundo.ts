@@ -134,6 +134,8 @@ export type Condicion =
   | 'isla1-completada'
   | 'gimnasio2-vencido'
   | `vencido:${string}`
+  /** Ya se ha visto una escena de revelación (core/drama.ts): `escena:<id>`. */
+  | `escena:${string}`
   | `palanca:${string}`
   | `aspas:${string}`
   /** Un recado cumplido (HISTORIA.md): `recado:<id>`. */

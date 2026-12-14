@@ -8,6 +8,8 @@ import type { DefSilbo } from '../core/silbo';
 import { RECADOS_ISLA1 } from './recados-isla1';
 import type { DefRecado } from '../core/recados';
 import type { Condicion, DefInterior, DefIsla, Direccion } from '../core/mundo';
+import type { DefEscena, Encuadre, Penumbra } from '../core/drama';
+import { ENCUADRES_TENERIFE, ESCENAS_TENERIFE, PENUMBRAS_TENERIFE } from './escenas';
 import type { Guion } from '../core/guion';
 import type { EntradaEncuentro, TablaEncuentros } from '../core/encuentros';
 import type { DefEntrenador } from './entrenadores-isla1';
@@ -70,6 +72,12 @@ export interface DatosIsla {
   tiendasDiscos?: ReadonlySet<string>;
   /** El refugio al que se vuelve al perder si aún no te han curado en esta isla. */
   refugio: string;
+  /** Las escenas de revelación (core/drama.ts) y la penumbra de las salas hasta su escena. */
+  escenas?: readonly DefEscena[];
+  penumbras?: readonly Penumbra[];
+  encuadres?: readonly Encuadre[];
+  /** Las zonas con mar de nubes alrededor (la cumbre del Teide): tapa lo de abajo estando en ellas. */
+  marDeNubes?: readonly string[];
   /** Las salas en las que perder te lleva a un refugio fijo, hayas hablado o no con su curandero (la Liga). */
   refugioAlPerder?: Readonly<Record<string, string>>;
   /** Dónde se aparece al llegar en barco: zona y casilla (de la zona) junto al muelle. */
@@ -235,6 +243,10 @@ export const TENERIFE: DatosIsla = {
   // Perder en cualquier piso de la Liga te devuelve a su vestíbulo (probador, 2026-12-14: sin hablar
   // antes con su enfermera, acababas en el refugio de Santa Cruz, al pie de la isla).
   refugioAlPerder: Object.fromEntries(SALAS_LIGA.map((s) => [s.id, 'liga-vestibulo'])),
+  escenas: ESCENAS_TENERIFE,
+  penumbras: PENUMBRAS_TENERIFE,
+  encuadres: ENCUADRES_TENERIFE,
+  marDeNubes: ['cumbre'],
   llegada: { zona: 'santacruz', x: 29, y: 11 },
   // De vuelta de La Gomera, al muelle de Los Cristianos.
   llegadas: { 5: { zona: 'cristianos', x: 4, y: 14 }, 6: { zona: 'cristianos', x: 4, y: 14 } },
@@ -259,7 +271,7 @@ export const TENERIFE: DatosIsla = {
     canadas: { zona: 'canadas', x: 8, y: 22, mira: 'o' },
     // El teleférico del Teide (TEIDE-Y-LIGA.md): la estación de Las Cañadas y la de la cumbre.
     'canadas-teleferico': { zona: 'canadas', x: 33, y: 13, mira: 'n' },
-    cumbre: { zona: 'cumbre', x: 6, y: 17, mira: 'e' }, // Mirando a la senda, no al operario (probador, 2026-12-14: un A de más te ofrecía bajar).
+    cumbre: { zona: 'cumbre', x: 6, y: 17, mira: 'n' },
   },
 };
 

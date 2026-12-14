@@ -1,6 +1,7 @@
 // Bus de eventos entre subsistemas. Los nombres y sus datos son los de la tabla de
 // ARCHITECTURE.md: un evento nuevo se añade aquí y allí en el mismo commit.
 
+import type { PasoEscena } from '../core/drama';
 import type { NivelCalidad } from './calidad';
 
 export interface MapaEventos {
@@ -26,6 +27,10 @@ export interface MapaEventos {
   'inicial:elegida': { tipo: string };
   /** Un entrenador ha visto al jugador: sale la exclamación y luego habla (F16). */
   'entrenador:visto': { id: string };
+  /** Las escenas de revelación (core/drama.ts): empieza una, empieza un paso, acaba. */
+  'drama:empieza': { id: string; zona: string };
+  'drama:paso': { paso: PasoEscena; zona: string };
+  'drama:fin': { id: string };
   /** Tras la exclamación, el entrenador anda hasta tu lado por estas casillas (claves), y luego habla. */
   'entrenador:acercarse': { id: string; camino: number[] };
   /** La pesca (core/pesca.ts): se echa la caña, pica algo y se acaba (con o sin presa). */

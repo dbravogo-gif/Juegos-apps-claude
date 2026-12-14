@@ -103,6 +103,19 @@ export const EFECTOS = {
   // La de Eléctrico: el rayo, un restallido agudo con un retumbo debajo.
   rayo: { onda: 'ruido', desde: 3800, hasta: 900, duracion: 0.22, volumen: 0.16, filtro: 'bandpass', q: 0.6, granos: 3, separacion: 0.025, con: 'retumbo' },
   retumbo: { onda: 'ruido', desde: 180, hasta: 60, duracion: 0.7, volumen: 0.2, filtro: 'lowpass', q: 0.8, ataque: 0.04 },
+  // Las escenas de revelación (core/drama.ts). El foco: un golpe seco de interruptor grande y el zumbido
+  // del arco al prender; el grande, más grave y con un retumbo. El campeón: un acorde mayor de metal
+  // que crece. El terremoto: un ruido muy grave y largo que sube y baja. El rugido: una sierra grave
+  // que cae, con un gruñido de ruido encima. La ventolera: un soplo largo. El susurro: un siseo que va y viene.
+  foco: { onda: 'square', desde: 110, hasta: 60, duracion: 0.09, volumen: 0.16, con: 'zumbidoFoco' },
+  zumbidoFoco: { onda: 'sawtooth', desde: 98, hasta: 100, duracion: 0.5, volumen: 0.035, ataque: 0.05, retraso: 0.05 },
+  focoGrande: { onda: 'square', desde: 80, hasta: 40, duracion: 0.16, volumen: 0.2, con: ['zumbidoFoco', 'retumbo'] },
+  campeon: { onda: 'sawtooth', desde: 220, hasta: 220, duracion: 1.6, volumen: 0.06, acorde: [1, 1.26, 1.498, 2], ataque: 0.5, con: ['redoble', 'campana'] },
+  terremoto: { onda: 'ruido', desde: 120, hasta: 45, duracion: 2.4, volumen: 0.32, filtro: 'lowpass', q: 1.2, ataque: 0.5 },
+  rugido: { onda: 'sawtooth', desde: 190, hasta: 70, duracion: 1.5, volumen: 0.11, acorde: [1, 1.5, 2.03], ataque: 0.12, con: ['gruñido', 'retumbo'] },
+  'gruñido': { onda: 'ruido', desde: 700, hasta: 260, duracion: 1.3, volumen: 0.13, filtro: 'bandpass', q: 2.5, ataque: 0.1 },
+  ventolera: { onda: 'ruido', desde: 900, hasta: 500, duracion: 1.8, volumen: 0.1, filtro: 'bandpass', q: 0.9, ataque: 0.7 },
+  susurro: { onda: 'ruido', desde: 2400, hasta: 1500, duracion: 1.4, volumen: 0.07, filtro: 'bandpass', q: 3, granos: 3, separacion: 0.4, ataque: 0.3 },
   // Por rango (autor, 2026-11-27: «más épico cuanto mejor sea, además de un sonido para
   // legendarios»). Cada rango añade algo al anterior, todo en La: el 1, un barrido corto; el 2, el
   // barrido de siempre; el 3, un arpegio mayor encima; el 4, un arpegio más alto y un redoble; el 5,

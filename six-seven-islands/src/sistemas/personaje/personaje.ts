@@ -198,6 +198,10 @@ export class Personaje implements Subsistema {
   private porId = new Map<string, { figura: Figura; giro: number; tumbado?: boolean }>();
   /** Todos los personajes con figura, por id: para saber si su vista se dibuja. */
   private defs = new Map<string, DefPersonaje>();
+  /** Las leyendas, por id, con la altura de su suelo (para las escenas). */
+  private leyendas = new Map<string, { raiz: Object3D; suelo: number }>();
+  /** Las que están apareciendo en una escena. */
+  private apariciones = new Map<Object3D, { como: 'surgir' | 'crecer' | 'bajar'; t: number; segundos: number; y: number }>();
   /** Los que solo están con ciertas condiciones (soldados, siluetas): se enseñan o se esconden. */
   private condicionados: { p: DefPersonaje; raiz: Object3D }[] = [];
   /** Los de uniforme, por hacer hasta saber de qué color va (el del pueblo que te persigue). */
@@ -316,6 +320,7 @@ export class Personaje implements Subsistema {
               void figuraCriatura(modelo, 'color', ALTO_LEYENDA).then((f) => {
                 f.position.set(x, suelo, y);
                 f.rotation.y = GIRO[p.mira];
+                this.leyendas.set(p.id, { raiz: f, suelo });
                 ctx.escena.add(f);
                 this.objetos.push(f);
                 this.condicionados.push({ p, raiz: f });
@@ -582,7 +587,55 @@ export class Personaje implements Subsistema {
 
   /** Dónde está un personaje (no el jugador), o null si no tiene figura. */
   posicionDe(id: string): Vector3 | null {
-    return this.porId.get(id)?.figura.raiz.position ?? null;
+    return this.porId.get(id)?.figura.raiz.position ?? this.leyendas.get(id)?.raiz.position ?? null;
+  }
+
+  /**
+   * Dónde está o va a estar alguien en el suelo: una leyenda que baja del cielo, ya posada. La cámara
+   * de las escenas mira ahí y la leyenda entra en cuadro (si la siguiera, acababa mirando al mar).
+   */
+  destinoDe(id: string): Vector3 | null {
+    const l = this.leyendas.get(id);
+    if (l) return this.destino.set(l.raiz.position.x, l.suelo, l.raiz.position.z);
+    return this.posicionDe(id);
+  }
+  private destino = new Vector3();
+
+  /** La figura de alguien (persona o leyenda), para las escenas. */
+  private raizDe(id: string): Object3D | null {
+    return this.porId.get(id)?.figura.raiz ?? this.leyendas.get(id)?.raiz ?? null;
+  }
+
+  /** Gira a alguien hacia `mira` (solo se ve: las escenas; el campeón, de espaldas hasta que te acercas). */
+  orientar(id: string, mira: Direccion): void {
+    const r = this.raizDe(id);
+    if (r) r.rotation.y = GIRO[mira];
+  }
+
+  /**
+   * Alguien aparece en una escena (core/drama.ts): surge del suelo, crece desde nada o baja del cielo,
+   * en `segundos`. Antes de su escena no está (su condición es haberla visto).
+   */
+  aparecer(id: string, como: 'surgir' | 'crecer' | 'bajar', segundos: number): void {
+    const r = this.raizDe(id);
+    if (r) this.apariciones.set(r, { como, t: 0, segundos, y: this.leyendas.get(id)?.suelo ?? r.position.y });
+  }
+
+  /** Avanza las apariciones: la curva sale de golpe y frena al final (con un pequeño rebote al crecer). */
+  private animarApariciones(dt: number): void {
+    for (const [r, a] of this.apariciones) {
+      a.t += dt;
+      const k = Math.min(1, a.t / a.segundos);
+      const suave = 1 - (1 - k) ** 3;
+      if (a.como === 'surgir') r.position.y = a.y - ALTO_LEYENDA * 1.1 * (1 - suave);
+      else if (a.como === 'bajar') r.position.y = a.y + 14 * (1 - suave);
+      else r.scale.setScalar(Math.max(0.02, suave + 0.12 * Math.sin(k * Math.PI)));
+      if (k >= 1) {
+        r.position.y = a.y;
+        r.scale.setScalar(1);
+        this.apariciones.delete(r);
+      }
+    }
   }
 
   /** Una figurita: copia del modelo con su esqueleto, sin armas, a escala y con sus animaciones. */
@@ -827,6 +880,7 @@ export class Personaje implements Subsistema {
     this.colocar(dt, ctx.tiempo.alfa);
     this.ocultarVisionesVencidas();
     this.presentes(ctx);
+    if (this.apariciones.size) this.animarApariciones(dt);
     this.reloj += dt;
     if (this.tExclamacion >= 0) {
       // Salta y se queda un momento; dura lo mismo que la espera de «partida» (0,75 s).

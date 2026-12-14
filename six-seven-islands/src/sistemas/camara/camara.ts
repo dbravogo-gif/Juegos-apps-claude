@@ -12,6 +12,7 @@
 // va y viene despacio alrededor de ella, con la sala girando detrás. Es la única vez que gira, y sola:
 // el jugador sigue sin girarla. No sale de la sala: el arco se acorta junto a las paredes.
 
+import { encuadreEn, type Encuadre } from '../../core/drama';
 import { Vector3 } from 'three/webgpu';
 import { lineaActual } from '../../core/guion';
 import { deClave } from '../../core/mundo';
@@ -79,6 +80,11 @@ export class Camara implements Subsistema {
   private partida!: Partida;
   private render!: Render;
   private mira = new Vector3();
+  /** El temblor en marcha y lo que se aparta este fotograma. */
+  private temblor: { fuerza: number; t: number; segundos: number } | null = null;
+  private sacudida = new Vector3();
+  /** En una escena, a quién mira la cámara, de cerca o de lejos y con qué altura. */
+  private plano: { id: string; distancia: number; elevacion: number } | null = null;
   private objetivo = new Vector3();
   private elevacion = ELEVACION;
   private distancia = DISTANCIA;
@@ -140,9 +146,24 @@ export class Camara implements Subsistema {
         this.visor = null;
       }),
     );
+    this.quitar.push(
+      ctx.eventos.on('drama:paso', ({ paso }) => {
+        if (paso.tipo === 'temblor') this.temblor = { fuerza: paso.fuerza, t: 0, segundos: paso.segundos };
+        if (paso.tipo === 'camara') this.plano = paso.personaje ? { id: paso.personaje, distancia: paso.distancia ?? DISTANCIA_DIALOGO, elevacion: (paso.elevacion ?? 40) * GRADO } : null;
+      }),
+      ctx.eventos.on('drama:fin', () => (this.plano = null)),
+    );
     this.apuntar();
     this.mira.copy(this.objetivo);
     this.colocar(ctx);
+  }
+
+  /** El encuadre del sitio donde está el jugador (la torre de la Liga), o null. */
+  private encuadre(): Encuadre | null {
+    if (this.partida.estado.dentro) return null;
+    const zona = this.partida.estado.zona;
+    const z = this.partida.activo().zonas.get(zona);
+    return z ? encuadreEn(this.partida.datos.encuadres, zona, this.partida.estado.x - z.origen.x, this.partida.estado.y - z.origen.y) : null;
   }
 
   /**
@@ -174,16 +195,45 @@ export class Camara implements Subsistema {
       this.objetivo.copy(this.visor.centro);
       return;
     }
+    // En una escena, hacia quien aparece (un poco por encima de sus pies: las leyendas son grandes).
+    const plano = this.plano ? this.personaje.destinoDe(this.plano.id) : null;
+    if (plano) {
+      this.objetivo.copy(plano).setY(plano.y + 1.2);
+      return;
+    }
     const quien = this.hablante ? this.personaje.posicionDe(this.hablante) : null;
     const dentro = this.partida.estado.dentro;
+    const encuadre = quien ? null : this.encuadre();
+    if (encuadre) {
+      this.objetivo.copy(this.personaje.posicion);
+      this.objetivo.y += encuadre.subir;
+      this.objetivo.z += encuadre.adelantar;
+      return;
+    }
     if (quien) this.objetivo.copy(this.personaje.posicion).add(quien).multiplyScalar(0.5);
     else if (dentro) this.objetivo.copy(this.centros.get(dentro)!);
     else this.objetivo.copy(this.personaje.posicion);
   }
 
-  private colocar(ctx: Ctx): void {
+  private colocar(ctx: Ctx, dt = 0): void {
     const plano = Math.cos(this.elevacion) * this.distancia;
     ctx.camara.position.set(this.mira.x + Math.sin(this.azimut) * plano, this.mira.y + Math.sin(this.elevacion) * this.distancia, this.mira.z + Math.cos(this.azimut) * plano);
+    // El temblor (core/drama.ts): la cámara y su punto de mira se sacuden juntos, sin azar (senos de
+    // frecuencias que no casan), y se apaga poco a poco.
+    const t = this.temblor;
+    if (t) {
+      t.t += dt;
+      const queda = 1 - t.t / t.segundos;
+      if (queda <= 0) this.temblor = null;
+      else {
+        const f = t.fuerza * queda;
+        this.sacudida.set(Math.sin(t.t * 47) * f, Math.sin(t.t * 61 + 1.3) * f * 0.6, Math.sin(t.t * 53 + 2.1) * f);
+        ctx.camara.position.add(this.sacudida);
+        ctx.camara.lookAt(this.sacudida.add(this.mira));
+        this.render.enfocar(this.mira.x, this.mira.y, this.mira.z);
+        return;
+      }
+    }
     ctx.camara.lookAt(this.mira);
     this.render.enfocar(this.mira.x, this.mira.y, this.mira.z);
   }
@@ -194,26 +244,31 @@ export class Camara implements Subsistema {
     this.apuntar();
     const k = 1 - Math.exp(-dt * 8);
     // Un salto largo (entrar en un interior, que está lejos de la isla) no se recorre: se corta.
-    if (this.mira.distanceTo(this.objetivo) > SALTO) this.mira.copy(this.objetivo);
-    else this.mira.lerp(this.objetivo, k);
+    // En una escena no se corta nunca: el viaje de la cámara hacia lo que aparece es parte del drama.
+    if (!this.plano && this.mira.distanceTo(this.objetivo) > SALTO) this.mira.copy(this.objetivo);
+    else this.mira.lerp(this.objetivo, this.plano ? 1 - Math.exp(-dt * 2.2) : k);
     const hablando = this.hablante !== null;
     const dentro = this.partida.estado.dentro;
     if (!!dentro !== this.fondoDentro) {
       this.fondoDentro = !!dentro;
       this.render.fondo(ctx, this.fondoDentro);
     }
-    const lejos = dentro ? (this.distancias.get(dentro) ?? DISTANCIA) : DISTANCIA;
+    const encuadre = dentro || hablando ? null : this.encuadre();
+    const lejos = dentro ? (this.distancias.get(dentro) ?? DISTANCIA) : (encuadre?.distancia ?? DISTANCIA);
     // Al elegir, la cría aparece junto al jugador: se deja la estatua.
     if (this.gesto) this.visor = null;
     const v = this.visor;
     if (v) v.t += dt;
     const azimut = v ? giroVisor(v, v.t) : 0;
     this.azimut += (azimut - this.azimut) * k;
-    const elevacion = this.gesto ? ELEVACION_GESTO : v ? ELEVACION_VISOR : hablando ? ELEVACION_DIALOGO : ELEVACION;
-    const distancia = this.gesto ? DISTANCIA_GESTO : v ? DISTANCIA_VISOR : hablando ? DISTANCIA_DIALOGO : lejos;
-    this.elevacion += (elevacion - this.elevacion) * k;
-    this.distancia += (distancia - this.distancia) * k;
-    this.colocar(ctx);
+    const p = this.plano;
+    const elevacion = p ? p.elevacion : this.gesto ? ELEVACION_GESTO : v ? ELEVACION_VISOR : hablando ? ELEVACION_DIALOGO : encuadre ? encuadre.elevacion * GRADO : ELEVACION;
+    const distancia = p ? p.distancia : this.gesto ? DISTANCIA_GESTO : v ? DISTANCIA_VISOR : hablando ? DISTANCIA_DIALOGO : lejos;
+    // En una escena y ante la torre, la cámara va más despacio: se nota que se mueve.
+    const kk = p || encuadre ? 1 - Math.exp(-dt * 2.5) : k;
+    this.elevacion += (elevacion - this.elevacion) * kk;
+    this.distancia += (distancia - this.distancia) * kk;
+    this.colocar(ctx, dt);
   }
 
   dispose(): void {

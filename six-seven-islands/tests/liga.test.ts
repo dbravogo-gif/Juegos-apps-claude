@@ -188,7 +188,8 @@ describe('el teleférico y la cumbre', () => {
     for (const e of TENERIFE.encuentros.cumbre!) expect(e.nivel[0]).toBeGreaterThanOrEqual(56), expect(e.nivel[1]).toBeLessThanOrEqual(58);
     const q = z.personajes.find((x) => x.leyenda)!;
     expect(q.id).toBe('leyenda-quetzaon');
-    expect(q.con).toBe('liga-vencida');
+    // Aparece en su escena (el temblor; data/escenas.ts), que solo salta tras ganar la Liga.
+    expect(q.con).toBe('escena:quetzaon');
     expect(q.sin).toBe(`vencido:${q.id}`);
     expect(DATOS.especies[q.leyenda!.especie]?.legendaria).toBe(true);
     expect(GUION_LIGA[q.id]!.some((e) => e.dialogo.efecto?.leyenda === q.id)).toBe(true);
