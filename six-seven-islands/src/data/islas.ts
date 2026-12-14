@@ -4,6 +4,7 @@
 
 import type { Campo } from '../core/combate';
 import type { DefRegata } from '../core/regata';
+import type { DefSilbo } from '../core/silbo';
 import { RECADOS_ISLA1 } from './recados-isla1';
 import type { DefRecado } from '../core/recados';
 import type { Condicion, DefInterior, DefIsla, Direccion } from '../core/mundo';
@@ -42,6 +43,7 @@ import { ENCUENTROS_ISLA6, PESCA_ISLA6 } from './encuentros-isla6';
 import { ENTRENADORES_ISLA6 } from './entrenadores-isla6';
 import { GUION_ISLA6 } from './guion-isla6';
 import { REGATAS_AGUA } from './gimnasio-agua';
+import { SILBOS_CHIPUDE } from './gimnasio-chipude';
 
 export interface DatosIsla {
   numero: number;
@@ -82,6 +84,8 @@ export interface DatosIsla {
   recados?: Readonly<Record<string, DefRecado>>;
   /** Las regatas de su gimnasio (Tenerife), por el id del tramo (core/regata.ts). */
   regatas?: Readonly<Record<string, DefRegata>>;
+  /** Los silbos de su gimnasio (La Gomera), por su id (core/silbo.ts). */
+  silbos?: Readonly<Record<string, DefSilbo>>;
   /**
    * Las paradas de la guagua (Tenerife, la 111 al sur): dónde te deja, en coordenadas de su zona. Se
    * va de una a otra con un fundido, sin andar: las zonas del sur no se tocan con las del norte.
@@ -237,6 +241,7 @@ export const LA_GOMERA: DatosIsla = {
   nombre: 'La Gomera',
   def: ISLA_5,
   puertas: PUERTAS_ISLA5,
+  silbos: SILBOS_CHIPUDE,
   interiores: INTERIORES_ISLA5,
   encuentros: ENCUENTROS_ISLA5,
   pesca: PESCA_ISLA5,
@@ -249,7 +254,7 @@ export const LA_GOMERA: DatosIsla = {
     { hasta: 'zona:chipude', texto: 'La niebla se ha abierto: baja por el sur hacia el Roque de Agando' },
     { hasta: 'vencido:escaladora-agando', texto: 'Cruza el malpaís de los Roques hasta el mirador y baja por la vereda a Chipude' },
     // El gimnasio, de momento solo la sala (el autor elige su mecánica): el derrumbe de la carretera sur sigue.
-    { hasta: 'gimnasio5-vencido', texto: 'El gimnasio de Chipude está cerrado: su líder volverá pronto' },
+    { hasta: 'gimnasio5-vencido', texto: 'Repite los silbos del gimnasio de Chipude y vence a su líder' },
     { hasta: 'zona:vallegranrey', texto: 'Baja por la carretera del sur, ya despejada, a Valle Gran Rey' },
     { hasta: 'isla5-completada', texto: 'Cruza el valle hasta el puerto de Vueltas y toma el barco a La Palma' },
   ],

@@ -92,7 +92,7 @@ export const RECORRIDOS: readonly Recorrido[] = [
     ],
     jefes: ['lider-agua'],
   },
-  // La Gomera (ISLA-5.md), fases 1 y 2: San Sebastián, Hermigua y Agulo, Garajonay, y Agando y Chipude.
+  // La Gomera (ISLA-5.md): San Sebastián, Hermigua y Agulo, Garajonay, Agando y Chipude con su gimnasio, y Valle Gran Rey.
   {
     isla: 5,
     tramos: [
@@ -100,9 +100,10 @@ export const RECORRIDOS: readonly Recorrido[] = [
       { zona: 'hermigua', entrenadores: [o('senderista-hermigua'), o('platanero-hermigua'), o('pescadora-hermigua'), o('silbador-agulo')] },
       { zona: 'garajonay', entrenadores: [o('buscador-garajonay'), o('excursionista-garajonay'), o('guarda-garajonay')] },
       { zona: 'chipude', entrenadores: [o('pastor-agando'), o('geologo-agando'), o('escaladora-agando'), o('pastora-bancales'), o('alfarera-chipude')] },
+      { zona: 'gimnasio-chipude', entrenadores: [f('aprendiz-mental-1'), f('aprendiz-mental-2'), f('aprendiz-mental-3'), f('lider-mental')] },
       { zona: 'vallegranrey', entrenadores: [o('guarda-barranco'), o('palmero-borbalan'), o('surfista-playa'), o('pescador-vueltas')] },
     ],
-    jefes: [],
+    jefes: ['lider-mental'],
   },
   // La Palma (ISLA-6.md): Santa Cruz, Los Tilos, Garafía, Los Llanos, la Caldera, Fuencaliente y el Roque (tras el gimnasio).
   {

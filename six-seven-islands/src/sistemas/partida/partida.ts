@@ -44,7 +44,7 @@ const SIEMPRE_BRILLANTES = typeof location !== 'undefined' && new URLSearchParam
 /** El id del diálogo con el que un amigo se presenta antes de ponerle nombre. */
 const PRESENTARSE = 'presentarse';
 
-export type Modo = 'titulo' | 'explorar' | 'dialogo' | 'fundido' | 'combate' | 'menu' | 'viaje' | 'nombrar' | 'regata' | 'pesca';
+export type Modo = 'titulo' | 'explorar' | 'dialogo' | 'fundido' | 'combate' | 'menu' | 'viaje' | 'nombrar' | 'regata' | 'pesca' | 'silbo';
 
 /** Pasos fijos de cada mitad del fundido al cruzar una puerta: 0,2 s a negro y 0,2 s de vuelta. */
 export const PASOS_FUNDIDO = 12;
@@ -136,6 +136,9 @@ export class Partida implements Subsistema {
   private viajePendiente: number | null = null;
   /** La regata que empieza al acabar el diálogo del juez (el gimnasio de Agua). */
   private regataPendiente: string | null = null;
+  /** El silbo que empieza al acabar el diálogo del silbador (el gimnasio de Chipude). */
+  private silboPendiente: string | null = null;
+  private silbador = '';
   /** El servicio de la casa que se abre al acabar el diálogo (motes o recordar ataques). */
   private servicioPendiente: 'motes' | 'recordar' | 'barco' | null = null;
   /** Cuándo fue lo último que te dio la compañera al acariciarla (en segundos de reloj; no se guarda). */
@@ -534,7 +537,7 @@ export class Partida implements Subsistema {
     if (this.modo !== 'explorar') this.menuPendiente = false;
     // En combate manda el subsistema «combate»; en el menú, «menu», y en la portada y el final, «inicio».
     // Mientras se escribe el nombre de un amigo, manda la «interfaz».
-    if (this.modo === 'combate' || this.modo === 'menu' || this.modo === 'titulo' || this.modo === 'nombrar' || this.modo === 'regata') return;
+    if (this.modo === 'combate' || this.modo === 'menu' || this.modo === 'titulo' || this.modo === 'nombrar' || this.modo === 'regata' || this.modo === 'silbo') return;
     if (this.modo === 'viaje') return this.pasoViaje();
     if (this.modo === 'fundido') return this.pasoFundido();
     if (this.modo === 'dialogo') return this.pasoDialogo();
@@ -678,6 +681,14 @@ export class Partida implements Subsistema {
         this.modo = 'regata';
         this.entrada.olvidar();
         this.ctx.eventos.emit('regata:empezar', { tramo });
+      } else if (this.silboPendiente !== null) {
+        // El silbador silba: se escucha y se repite en el subsistema «silbo».
+        const id = this.silboPendiente;
+        this.silboPendiente = null;
+        this.silbador = this.hablando;
+        this.modo = 'silbo';
+        this.entrada.olvidar();
+        this.ctx.eventos.emit('silbo:empezar', { id });
       } else if (this.guaguaPendiente !== null) {
         // La guagua: fundido a negro y, en negro, a la parada de destino (core: `salto`).
         const p = this.datos.paradas![this.guaguaPendiente]!;
@@ -973,6 +984,23 @@ export class Partida implements Subsistema {
   }
 
   /**
+   * Lo llama «silbo» al acabar. Si sale bien, el portillo de ese silbo se abre (y lo dice el
+   * silbador); si no, se puede volver a pedir.
+   */
+  terminarSilbo(id: string, bien: boolean): void {
+    this.modo = 'explorar';
+    this.espera = ESPERA_TRAS_DIALOGO;
+    this.entrada.olvidar();
+    if (bien) {
+      cumplir(this.estado, `silbo:${id}`);
+      this.ctx.eventos.emit('sonido:tocar', { nombre: 'nivel' });
+      this.guardar();
+    }
+    const texto = bien ? '¡Eso es, igualito! El portillo ya se abre.' : 'Casi… Pídemelo otra vez cuando quieras: silbaré lo mismo.';
+    this.abrir({ lineas: [{ quien: 'Silbador', texto }] }, this.silbador || 'silbo');
+  }
+
+  /**
    * Lo llama «regata» al acabar. Si ganas, llegas a la roca del aprendiz, que te ve y te reta (no
    * ahorra combates); si pierdes, sigues en la orilla, junto al juez, para volver a intentarlo.
    */
@@ -1063,6 +1091,7 @@ export class Partida implements Subsistema {
     if (e.condicion) cumplir(this.estado, e.condicion);
     if (e.viaje !== undefined && ISLAS[e.viaje]) this.viajePendiente = e.viaje;
     if (e.regata && this.datos.regatas?.[e.regata]) this.regataPendiente = e.regata;
+    if (e.silbo && this.datos.silbos?.[e.silbo]) this.silboPendiente = e.silbo;
     if (e.servicio) this.servicioPendiente = e.servicio;
     if (e.guagua && this.datos.paradas?.[e.guagua]) this.guaguaPendiente = e.guagua;
     if (e.aspas) {

@@ -1,7 +1,8 @@
 // Los interiores de la isla 5, La Gomera (2026-12-09): como en las otras, uno por edificio, generado a
-// partir de su exterior. El gimnasio de Chipude (fase 2), de momento solo con la sala.
+// partir de su exterior. El gimnasio de Chipude, hecho a mano (gimnasio-chipude.ts).
 
 import type { DefInterior } from '../core/mundo';
+import { GIMNASIO_CHIPUDE } from './gimnasio-chipude';
 import { ISLA_5, PUERTAS_ISLA5 } from './isla5';
 import { generarInteriores, vive, type DefSala } from './interiores-isla1';
 
@@ -27,9 +28,6 @@ const SALAS: Record<string, DefSala> = {
   'casa-calera': { nombre: 'Casa de La Calera', gente: vive('vecina-calera-1', 'Esta casa la hizo mi abuelo con piedra del barranco. Cuando llueve fuerte, el barranco se oye desde la cama.') },
   'casa-vueltas-1': { nombre: 'Casa de Vueltas', gente: vive('pescador-vueltas-2', 'Mi marido sale al amanecer y vuelve con el barco lleno. Dice que el mar de aquí es el más hondo de las islas.') },
   'casa-vueltas-2': { nombre: 'Casa de Vueltas', juguetes: true, gente: vive('nina-vueltas', '¡Desde mi ventana veo los barcos! El que sale hacia La Palma tiene una bandera azul.') },
-  // El gimnasio, de momento solo la sala (autor, 2026-12-11): su tipo y su mecánica, más adelante.
-  // Solo el suelo hasta que el autor elija su mecánica (ISLA-5.md): sin sofás ni macetas.
-  'gimnasio-chipude': { nombre: 'Gimnasio de Chipude', vacia: true, gente: vive('cuidadora-gimnasio-chipude', 'La líder de Chipude está de viaje. Cuando vuelva, el gimnasio abrirá sus pruebas: vuelve entonces.') },
 };
 
-export const INTERIORES_ISLA5: readonly DefInterior[] = generarInteriores(ISLA_5, PUERTAS_ISLA5, SALAS, []);
+export const INTERIORES_ISLA5: readonly DefInterior[] = generarInteriores(ISLA_5, PUERTAS_ISLA5, SALAS, [GIMNASIO_CHIPUDE]);

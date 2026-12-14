@@ -10,18 +10,12 @@ Actualizado: 2026-12-13.
 
 - **D3, la dificultad:** se verá más adelante.
 - **Lanzarote:** qué entrenadores y zonas de captura hay que mejorar.
-- **Los dos gimnasios que faltan: el de Chipude (La Gomera) y el de la Caldera (La Palma).** Sin ellos,
-  La Palma no se juega de verdad: Valle Gran Rey sigue cortado por un derrumbe hasta vencer al de
-  Chipude. Tu regla (2026-11-22): cada gimnasio, una mecánica nueva. Mi recomendación va primero:
-  - **Chipude (tipo Mental, efecto: mente nublada):** **A, el silbo** (cada aprendiz silba una secuencia
-    de direcciones; la repites con las flechas y se abre el paso; Garajonay ya la enseña sin riesgo).
-    B, las ilusiones (parte del suelo es falso; una lente te lo enseña unos segundos). C, las salas
-    que se repiten (pasillos que te devuelven al principio si no coges las salidas en el orden de unos
-    grabados). Detalle en `ISLA-5.md`.
-  - **La Caldera (tipo Planta, líder 50 a 51):** **A, los brotes** (plantas semillas en tierra negra y a
-    los tres pasos crecen en puente o en muro). B, el reloj de sol (el suelo florece o se marchita con la
-    luz; una tecla adelanta el sol). C, el invernadero (plantas que giran hacia una luz que mueves).
-    Detalle en `ISLA-6.md`.
+- **Los dos gimnasios que faltaban (2026-12-14): los he hecho con mi recomendación,** porque no podías
+  elegir y me pediste avanzar (⚠️ excepción a tu regla del 2026-11-22). Si prefieres otra mecánica, se
+  cambia: las opciones siguen en `ISLA-5.md` e `ISLA-6.md`.
+  - **Chipude (Mental): el silbo, hecho.** Tres portillos; en cada uno, un silbador silba 3, 5 y 7 notas
+    (cada vez más deprisa) y las repites con las flechas.
+  - **La Caldera (Planta): los brotes**, el siguiente paso.
 - **La historia: lo que queda por cuadrar** (2026-12-13), en `HISTORIA-DUDAS.md`: 5 contradicciones, 9 huecos
   y los fósiles, cada uno con opciones y mi recomendación. Arriba lleva un resumen para pegar en ChatGPT.
   Cuando lo tengáis, pásamelo tal cual.

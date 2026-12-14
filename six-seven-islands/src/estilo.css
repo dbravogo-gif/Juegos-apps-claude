@@ -2158,3 +2158,83 @@ body {
   text-shadow: 0 4px 18px rgb(0 0 0 / 0.55);
   pointer-events: none;
 }
+
+/* El silbo del gimnasio de Chipude (sistemas/silbo): una cruz de flechas sobre el juego. */
+.silbo {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 18px 28px 20px;
+  border-radius: 18px;
+  background: rgb(46 43 41 / 0.86);
+  color: #fff6ea;
+  box-shadow: 0 10px 40px rgb(0 0 0 / 0.4);
+}
+.silbo[hidden] {
+  display: none;
+}
+.silbo-titulo {
+  font-size: 17px;
+  font-weight: 600;
+}
+.silbo-cruz {
+  display: grid;
+  grid-template: 'a n b' 'o c e' 'd s f' / 74px 74px 74px;
+  grid-template-rows: 74px 74px 74px;
+}
+.silbo-flecha {
+  display: grid;
+  place-items: center;
+  margin: 4px;
+  border-radius: 14px;
+  background: rgb(255 246 234 / 0.12);
+  border: 2px solid rgb(255 246 234 / 0.3);
+  font-size: 38px;
+  font-weight: 800;
+  transition: transform 0.08s, background 0.08s;
+}
+.silbo-n { grid-area: n; }
+.silbo-s { grid-area: s; }
+.silbo-e { grid-area: e; }
+.silbo-o { grid-area: o; }
+.silbo-encendida {
+  background: #9b7be0;
+  border-color: #e7dcff;
+  transform: scale(1.12);
+}
+.silbo-mal {
+  background: #d9483b;
+  border-color: #ffd2cc;
+}
+.silbo-puntos {
+  display: flex;
+  gap: 8px;
+  min-height: 14px;
+}
+.silbo-punto {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid rgb(255 246 234 / 0.6);
+}
+.silbo-hecho {
+  background: #9b7be0;
+  border-color: #e7dcff;
+}
+.silbo-fallo {
+  background: #d9483b;
+  border-color: #ffd2cc;
+}
+.silbo-aviso {
+  font-size: 26px;
+  font-weight: 800;
+  min-height: 32px;
+}
+.silbo-bien .silbo-aviso {
+  color: #c9f2b4;
+}

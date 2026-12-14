@@ -280,11 +280,14 @@ export function geometriaSala(sala: Mundo, id: string): BufferGeometry {
   const terrero = id === 'gimnasio-lucha';
   // La nave de molino de Morro Jable (gimnasio-aire.ts): sus muros bajos, pretiles encalados.
   const molino = id === 'gimnasio-aire';
+  // El tagoror de Chipude (gimnasio-chipude.ts): piedra de toba en el suelo, muros de piedra y
+  // paredes de piedra seca entre tramos, con roques sueltos.
+  const tagoror = id === 'gimnasio-chipude';
   // Las casas cueva de Gran Canaria: excavadas en la roca y encaladas por dentro, sin ventanas
   // (solo la puerta da a la calle) y con suelo de barro. Antes eran una casa más, con ventanas
   // (probador, 2026-11-23).
   const casaCueva = !volcanica && /(^|-)cueva(-|$)/.test(id);
-  const suelo = volcanica ? [COLORES.basalto, COLORES.lavaNegra] : piscinas ? ['#9A948D', '#8E8881'] : electrico ? ['#8E98A2', '#7C8690'] : terrero ? ['#D9BD8C', '#D2B583'] : casaCueva ? ['#B4704A', '#AA6743'] : [COLORES.maderaSuelo, COLORES.maderaSueloOscura];
+  const suelo = volcanica ? [COLORES.basalto, COLORES.lavaNegra] : piscinas ? ['#9A948D', '#8E8881'] : electrico ? ['#8E98A2', '#7C8690'] : tagoror ? ['#A9A190', '#A09886'] : terrero ? ['#D9BD8C', '#D2B583'] : casaCueva ? ['#B4704A', '#AA6743'] : [COLORES.maderaSuelo, COLORES.maderaSueloOscura];
   // La arena del terrero y el barro de la cueva, con grano en vez de cuadros: en dos tonos
   // alternos parecían un damero (probador, 2026-11-23).
   const granulado = terrero || casaCueva;
@@ -310,10 +313,10 @@ export function geometriaSala(sala: Mundo, id: string): BufferGeometry {
       }
       continue;
     }
-    M.caja(an, alto, fo, cx, SUELO, cz, volcanica ? COLORES.lavaParda : COLORES.cal);
+    M.caja(an, alto, fo, cx, SUELO, cz, volcanica ? COLORES.lavaParda : tagoror ? '#877D6E' : COLORES.cal);
     // El zócalo sobresale solo hacia los lados de la pared; en las columnas se queda 1 cm corto
     // por cada punta para no solaparse con el de la fila en la esquina.
-    if (alto > ALTO_DELANTE) M.caja(fila ? an - 0.02 : 1.02, 0.45, fila ? 1.02 : fo - 0.02, cx, SUELO, cz, volcanica ? COLORES.escoriaHonda : piscinas ? '#1F6FA6' : COLORES.zocaloOcre);
+    if (alto > ALTO_DELANTE) M.caja(fila ? an - 0.02 : 1.02, 0.45, fila ? 1.02 : fo - 0.02, cx, SUELO, cz, volcanica ? COLORES.escoriaHonda : piscinas ? '#1F6FA6' : tagoror ? '#6B6256' : COLORES.zocaloOcre);
     // El remate, 1 cm más alto que la pared: con la cara de arriba a la misma altura, las dos
     // se peleaban por cada píxel.
     if (t.y0 === minY && fila) M.caja(an + 0.02, 0.13, 1.02, cx, SUELO + alto - 0.12, cz, volcanica ? COLORES.basalto : COLORES.balcon);
@@ -359,6 +362,10 @@ export function geometriaSala(sala: Mundo, id: string): BufferGeometry {
       const alto = 1.2 + ((x * 5 + y * 3) % 4) * 0.25;
       M.pon(new CylinderGeometry(0.4, 0.44, alto, 6).translate(x, SUELO + alto / 2, y), COLORES.basalto, 0.95 + (n % 3) * 0.04);
       M.pon(new CylinderGeometry(0.4, 0.4, 0.04, 6).translate(x, SUELO + alto + 0.02, y), COLORES.basaltoClaro);
+    } else if (cm.c === '#' && tagoror) {
+      // Un roque de piedra, abollado, como los de La Fortaleza.
+      const alto = 0.9 + (n % 3) * 0.2;
+      M.pon(abollar(new SphereGeometry(0.5, 9, 7), 0.18, x * 13 + y).scale(0.9, alto, 0.85).translate(x, SUELO + alto * 0.42, y), '#6F675B', 0.94 + (n % 3) * 0.04);
     } else if (cm.c === '#') {
       // Fuera de las cuevas (el gimnasio de Aire), un tabique blanco y bajo, con su zócalo: no tapa
       // la sala ni parece una cueva.
@@ -380,7 +387,10 @@ export function geometriaSala(sala: Mundo, id: string): BufferGeometry {
     } else if (cm.c === '=') {
       // Muro bajo de chapa, con una franja amarilla arriba (el laberinto del gimnasio Eléctrico):
       // deja ver por encima, con la cámara quieta, lo que hay detrás.
-      if (terrero) {
+      if (tagoror) {
+        // Pared de piedra seca: piedras abolladas de dos tonos, sin argamasa.
+        M.pon(abollar(new BoxGeometry(1.04, 0.62, 0.9, 3, 2, 2), 0.09, x * 17 + y * 5).translate(x, SUELO + 0.31, y), n % 2 ? '#7D7466' : '#8A8173', 0.94 + (n % 3) * 0.04);
+      } else if (terrero) {
         // La grada del terrero: un banco de madera, más bajo.
         M.caja(1, 0.42, 1, x, SUELO, y, COLORES.maderaTostada, 0.94 + (n % 3) * 0.04);
         M.caja(1, 0.05, 1, x, SUELO + 0.42, y, COLORES.balcon);
@@ -514,7 +524,9 @@ export class Salas implements Subsistema {
     // En el gimnasio de Agua, la pasarela cerrada es una barrera de madera con un aspa azul.
     const maderaCompuerta = new MaterialDiorama({ color: COLORES.maderaTostada, bordes: [-0.1, 0.4], especular: 0.05, rebote: 0.12 });
     const aspaAgua = new MeshBasicNodeMaterial({ color: '#1F6FA6' });
-    this.materialesExtra.push(piedra, lava, agua, viento, piedraCompuerta, maderaCompuerta, aspaAgua);
+    // En el de Chipude, un portillo de madera con el aspa morada de Mental.
+    const aspaMental = new MeshBasicNodeMaterial({ color: '#7E5BC7' });
+    this.materialesExtra.push(piedra, lava, agua, viento, piedraCompuerta, maderaCompuerta, aspaAgua, aspaMental);
     // Las aspas de cada molino, de su color (probador, 2026-12-05).
     const lona = new Map<string, MaterialDiorama>();
     const lonaDe = (id: string): MaterialDiorama | null => {
@@ -575,14 +587,15 @@ export class Salas implements Subsistema {
           // se ve de lejos que corta el paso. La de basalto oscuro se confundía con las baldosas
           // (autor, 2026-11-19).
           const losa = new Group();
-          const deAgua = id === 'gimnasio-agua';
+          const tagoror = id === 'gimnasio-chipude';
+          const deAgua = id === 'gimnasio-agua' || tagoror;
           const g = new BoxGeometry(0.98, ALTO_COMPUERTA, 0.5).translate(0, ALTO_COMPUERTA / 2, 0);
           const cuerpo = new Mesh(g, deAgua ? maderaCompuerta : piedraCompuerta);
           cuerpo.castShadow = true;
           losa.add(cuerpo);
           for (const giro of [-0.62, 0.62]) {
             const v = new BoxGeometry(0.09, 1.25, 0.03).rotateZ(giro).translate(0, ALTO_COMPUERTA / 2, 0.26);
-            losa.add(new Mesh(v, deAgua ? aspaAgua : lava));
+            losa.add(new Mesh(v, tagoror ? aspaMental : deAgua ? aspaAgua : lava));
             this.geometrias.push(v);
           }
           losa.position.set(x, SUELO, y);

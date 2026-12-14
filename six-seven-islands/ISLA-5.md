@@ -49,11 +49,14 @@ El barco de Los Cristianos llega a **San Sebastián**, al este, como el de verda
 
 **Fuera del recorrido:** Vallehermoso y el Roque Cano, Alajeró y la Playa de Santiago.
 
-## El gimnasio (lo elige el autor)
+## El gimnasio
 
-**Decidido (autor, 2026-12-10 y 2026-12-11):** el tipo y la mecánica se deciden más adelante, con
-los demás gimnasios. El interior del
-gimnasio, de momento, solo con el suelo base en toda la sala; el resto se meterá después.
+**Hecho el 2026-12-14 con la opción A, el silbo** (la recomendada; el autor no podía elegir y pidió
+avanzar, así que se le avisó de la excepción). Tipo Mental. Un tagoror de piedra seca en tres tramos,
+cada uno cerrado con un portillo; su silbador silba 3, 5 y 7 notas, cada vez más deprisa
+(`src/data/gimnasio-chipude.ts`, `src/core/silbo.ts`, `src/sistemas/silbo/`). La líder lleva Mentug,
+Petrowstal, Extravious y Glacient (45 a 47): de Mental solo hay cuatro criaturas a estos niveles. Si
+el autor prefiere otra mecánica, estas eran las opciones:
 
 Tiene que ser distinto de los cuatro que hay: palanca y compuertas (Roca), corrientes y aspas
 (Aire), laberinto a oscuras (Eléctrico) y regatas por rumbo (Agua). Opciones:

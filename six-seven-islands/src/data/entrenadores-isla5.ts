@@ -79,7 +79,38 @@ export const ENTRENADORES_ISLA5: Readonly<Record<string, DefEntrenador>> = {
     premio: 2250,
     tras: 'Del mejor barro. Se nota en cómo pegan tus criaturas.',
   },
-  // Valle Gran Rey (fase 3): del 43 al 44, justo por encima de Chipude.
+  // El gimnasio de Mental de Chipude (gimnasio-chipude.ts): un aprendiz tras cada portillo del silbo y
+  // la líder. Solo criaturas de Mental, del 42 al 47 (ISLA-5.md: líder 44 a 46). De Mental, a estos
+  // niveles, solo valen cuatro sin saltarse su nivel de evolución; la de la líder, Glacient, llega al
+  // 47, uno más que el plan.
+  'aprendiz-mental-1': {
+    equipo: [{ especie: 'c049-1', nivel: 42 }, { especie: 'c006-1', nivel: 43 }],
+    premio: 2250,
+    tras: 'El siguiente silbo tiene cinco notas. No las cuentes: cántalas por dentro.',
+  },
+  'aprendiz-mental-2': {
+    equipo: [{ especie: 'c082', nivel: 43 }, { especie: 'c006-2', nivel: 44 }],
+    premio: 2300,
+    tras: 'El último silbador va muy deprisa. Fíjate en el dibujo que hacen las flechas, no en cada una.',
+  },
+  'aprendiz-mental-3': {
+    equipo: [{ especie: 'c049-1', nivel: 44 }, { especie: 'c082', nivel: 44 }, { especie: 'c006-2', nivel: 44 }],
+    premio: 2350,
+    tras: 'La líder te espera. Dicen que oye los silbos de todo el valle a la vez.',
+  },
+  'lider-mental': {
+    equipo: [{ especie: 'c049-1', nivel: 45 }, { especie: 'c082', nivel: 45 }, { especie: 'c006-2', nivel: 46 }, { especie: 'c015-3', nivel: 47 }],
+    premio: 3000,
+    tras: 'La carretera de Valle Gran Rey ya está despejada. Baja hasta el mar y toma el barco a La Palma.',
+    condicion: 'gimnasio5-vencido',
+    medalla: 5,
+    alVencer: [
+      'Has oído lo que mis criaturas pensaban antes de que lo pensaran. Eso no se enseña.',
+      'Toma la pintadera de La Gomera, la de Mental.',
+      'Y baja a Valle Gran Rey: los del barranco ya han despejado la carretera. Desde su puerto sale el barco a La Palma.',
+    ],
+  },
+  // Valle Gran Rey (fase 3): del 43 al 44, tras el gimnasio.
   'guarda-barranco': {
     equipo: [{ especie: 'c010-3', nivel: 43 }, { especie: 'c012-3', nivel: 44 }],
     premio: 2300,

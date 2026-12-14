@@ -25,13 +25,14 @@ import { Render } from './sistemas/render/render';
 import { Salas } from './sistemas/salas/salas';
 import { Oscuridad } from './sistemas/oscuridad/oscuridad';
 import { Regata } from './sistemas/regata/regata';
+import { Silbo } from './sistemas/silbo/silbo';
 import { mostrarMapa } from './sistemas/mapa/vista';
 import './estilo.css';
 
 // El juego: la isla 1 para explorar. Con ?vitrina, la vitrina de criaturas de la prueba de arte;
 // con ?catalogo, las piezas propias del mundo en fila para revisarlas; con ?mapa, el plano en 2D;
 // con ?animaciones, la prueba de animar criaturas con esqueleto.
-const JUEGO: ClaseSubsistema[] = [Render, Entrada, Partida, Mundo, Salas, Personaje, Oscuridad, Companera, Camara, Combate, Interfaz, Menu, Estudio, Inicio, Sonido, Regata, Depuracion];
+const JUEGO: ClaseSubsistema[] = [Render, Entrada, Partida, Mundo, Salas, Personaje, Oscuridad, Companera, Camara, Combate, Interfaz, Menu, Estudio, Inicio, Sonido, Regata, Silbo, Depuracion];
 const VITRINA: ClaseSubsistema[] = [Render, Criaturas, Prueba, Depuracion];
 const CATALOGO: ClaseSubsistema[] = [Render, Catalogo, Depuracion];
 const ANIMACIONES: ClaseSubsistema[] = [Render, Animaciones, Depuracion];

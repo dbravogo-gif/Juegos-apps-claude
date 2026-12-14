@@ -86,4 +86,54 @@ export const GUION_ISLA5: Guion = {
       },
     },
   ],
+  // El gimnasio de Mental (gimnasio-chipude.ts): el vigilante y los silbadores de cada portillo.
+  'vigilante-chipude': [
+    {
+      sin: 'gimnasio5-vencido',
+      dialogo: {
+        lineas: [
+          { quien: 'Vigilante', texto: '¡Bienvenido al gimnasio de Chipude! Aquí no se pasa a empujones: se pasa escuchando.' },
+          { quien: 'Vigilante', texto: 'Cada portillo lo guarda un silbador. Silba unas notas, cada una hacia un lado; tú las repites igual y en el mismo orden.' },
+          { quien: 'Vigilante', texto: 'Si fallas, no pasa nada: vuelve a pedírselo. A lo de Mental le hacen daño lo Bicho, lo Espectral y la Oscuridad.' },
+        ],
+      },
+    },
+    { dialogo: { lineas: [{ quien: 'Vigilante', texto: '¡Campeón de Chipude! Ya silbas mejor que muchos gomeros.' }] } },
+  ],
+  'silbador-chipude-1': [
+    {
+      sin: 'silbo:chipude-1',
+      dialogo: {
+        lineas: [{ quien: 'Silbador', texto: 'Este es el silbo más corto: tres notas, despacio.' }],
+        pregunta: { quien: 'Silbador', texto: '¿Escuchas? Luego lo repites tú con las flechas.' },
+        siPorDefecto: true,
+        efecto: { silbo: 'chipude-1' },
+      },
+    },
+    { dialogo: { lineas: [{ quien: 'Silbador', texto: 'El portillo ya está abierto. ¡Silbas como si hubieras nacido en el barranco!' }] } },
+  ],
+  'silbador-chipude-2': [
+    {
+      sin: 'silbo:chipude-2',
+      dialogo: {
+        lineas: [{ quien: 'Silbador', texto: 'Este tiene cinco notas, y alguna se repite.' }],
+        pregunta: { quien: 'Silbador', texto: '¿Escuchas? Luego lo repites tú con las flechas.' },
+        siPorDefecto: true,
+        efecto: { silbo: 'chipude-2' },
+      },
+    },
+    { dialogo: { lineas: [{ quien: 'Silbador', texto: 'Abierto está. Cinco notas a la primera… o casi.' }] } },
+  ],
+  'silbador-chipude-3': [
+    {
+      sin: 'silbo:chipude-3',
+      dialogo: {
+        lineas: [{ quien: 'Silbador', texto: 'El último: siete notas, y deprisa. Como se silba de verdad de un lado a otro del barranco.' }],
+        pregunta: { quien: 'Silbador', texto: '¿Escuchas? Luego lo repites tú con las flechas.' },
+        siPorDefecto: true,
+        efecto: { silbo: 'chipude-3' },
+      },
+    },
+    { dialogo: { lineas: [{ quien: 'Silbador', texto: 'Ya pasaste. Pocos repiten este silbo entero.' }] } },
+  ],
 };

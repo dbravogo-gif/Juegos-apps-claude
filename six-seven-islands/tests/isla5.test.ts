@@ -97,9 +97,9 @@ describe('La Gomera (isla 5), fases 1 a 3', () => {
       expect(quienEs(id), id).toBeDefined();
       for (const e of def.equipo) {
         expect(DATOS.especies[e.especie], e.especie).toBeDefined();
-        // Por encima de los últimos de Tenerife y hasta el líder (44 a 46; ISLA-5.md); Valle Gran Rey, 43 y 44.
+        // Por encima de los últimos de Tenerife y hasta el líder (44 a 46; ISLA-5.md, y su Glacient, 47); Valle Gran Rey, 43 y 44.
         expect(e.nivel, `${id}: ${e.especie}`).toBeGreaterThanOrEqual(38);
-        expect(e.nivel, `${id}: ${e.especie}`).toBeLessThanOrEqual(46);
+        expect(e.nivel, `${id}: ${e.especie}`).toBeLessThanOrEqual(id === 'lider-mental' ? 47 : 46);
         const previa = Object.values(DATOS.especies).find((s) => s.evoluciona?.some((ev) => ev.a === e.especie));
         expect(e.nivel, `${id}: ${e.especie}`).toBeGreaterThanOrEqual(previa?.evoluciona?.find((ev) => ev.a === e.especie)?.nivel ?? 0);
       }
@@ -121,9 +121,9 @@ describe('La Gomera (isla 5), fases 1 a 3', () => {
       const prohibidas = new Set([...vision(m, 'chipude', p), enIsla('chipude', p.x, p.y)]);
       expect(alcanzables(m, [llegada], { condiciones: SILBO, prohibidas }).has(pueblo), id).toBe(false);
     }
-    // El gimnasio, de momento solo la sala, con quien explica que la líder está de viaje.
+    // El gimnasio, con su líder (gimnasio-chipude.test.ts).
     const gimnasio = LA_GOMERA.interiores.find((d) => d.id === 'gimnasio-chipude')!;
-    expect(gimnasio.personajes.length).toBeGreaterThan(0);
+    expect(gimnasio.personajes.some((p) => p.id === 'lider-mental')).toBe(true);
   });
 
   it('Valle Gran Rey: el barco a La Palma sale de su puerto, y al puerto solo se entra por el pescador', () => {
