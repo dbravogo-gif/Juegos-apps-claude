@@ -4,7 +4,7 @@ import { avanzarEscena, duracion, empezar, encuadreEn, escenaEn, oscuridadDe, vi
 import { ESCENAS_TENERIFE, GUARDIANES_DE_PISO, PENUMBRAS_TENERIFE, ENCUADRES_TENERIFE } from '../src/data/escenas';
 import { TENERIFE } from '../src/data/islas';
 import { EFECTOS } from '../src/sistemas/sonido/sonido';
-import type { DefPersonaje } from '../src/core/mundo';
+import type { Personaje as DefPersonaje } from '../src/core/mundo';
 
 const prueba: DefEscena = {
   id: 'p',

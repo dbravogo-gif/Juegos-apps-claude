@@ -207,7 +207,7 @@ describe('arreglos del probador (2026-12-14)', () => {
   });
 
   it('en combate se dice quién saca: la guardiana, el guardián o tu amigo por su nombre', async () => {
-    const { quienSaca } = await import('../src/sistemas/combate/combate');
+    const { quienSaca } = await import('../src/sistemas/combate/quien-saca');
     expect(quienSaca('guardiana-volcan', {})).toBe('La guardiana');
     expect(quienSaca('guardian-estrellas', {})).toBe('El guardián');
     expect(quienSaca('amigo-liga', { amigo: 'Pepe' })).toBe('Pepe');

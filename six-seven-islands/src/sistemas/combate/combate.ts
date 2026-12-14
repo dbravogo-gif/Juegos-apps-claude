@@ -7,7 +7,7 @@
 // experiencia. Con teclado: flechas para elegir, E, Enter o Espacio para confirmar y Esc para volver.
 
 import { brilloDe } from '../../arte/brillo';
-import { AMIGOS } from '../../data/textos-isla1';
+import { quienSaca } from './quien-saca';
 import type { Brillo } from '../../core/brillo';
 import {
   AdditiveBlending,
@@ -232,26 +232,6 @@ interface Luchador {
   alto: number;
   /** Cuánto se aparta de su sitio por ser grande: la tuya, hacia el centro, para no salirse por la izquierda. */
   ajuste: Vector3;
-}
-
-/**
- * Los líderes que son hombres (los demás son mujeres: Roca, Aire y Lucha). Antes salía «La líder»
- * para todos (probador, 2026-12-02: «¡La líder saca a Polisilla!» con el líder de Agua).
- */
-const LIDERES_EL: ReadonlySet<string> = new Set(['lider-electrico', 'lider-agua']);
-
-/**
- * Quién saca a las criaturas del rival, para «¡… saca a …!»: el líder, la guardiana de la Liga o tu
- * amigo por su nombre (probador, 2026-12-14: con todos salía «El entrenador»).
- */
-export function quienSaca(entrenador: string | null | undefined, amigos: Readonly<Record<string, string>>): string {
-  if (!entrenador) return 'El entrenador';
-  if (entrenador.startsWith('lider')) return LIDERES_EL.has(entrenador) ? 'El líder' : 'La líder';
-  if (entrenador.startsWith('guardiana-')) return 'La guardiana';
-  if (entrenador.startsWith('guardian-')) return 'El guardián';
-  const amigo = AMIGOS.get(entrenador);
-  if (amigo) return amigos[amigo] ?? 'Tu amigo';
-  return 'El entrenador';
 }
 
 export class Combate implements Subsistema {
@@ -951,9 +931,9 @@ export class Combate implements Subsistema {
     this.seguir(r);
   }
 
-  /** Cómo se llama el rival en los mensajes de un uno contra uno: el líder, la líder o el entrenador. */
+  /** Cómo se llama el rival en los mensajes de un uno contra uno: el líder, la guardiana, tu amigo… */
   private quienRival(): string {
-    return this.entrenador?.startsWith('lider') ? (LIDERES_EL.has(this.entrenador) ? 'El líder' : 'La líder') : 'El entrenador';
+    return quienSaca(this.entrenador, this.partida.amigos);
   }
 
   private seguir(r: Resultado): void {
