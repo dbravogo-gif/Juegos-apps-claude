@@ -253,4 +253,18 @@ export const CIMA_LIGA: DefInterior = {
 };
 
 /** Las salas de la Liga, de abajo arriba. */
+/**
+ * Los dos tipos de cada guardián (autor, 2026-12-14: «que cada entrenador tenga 2 tipos»). El primero
+ * tiñe su ropa: antes los siete eran el caballero gris de los soldados de Chano (probador, 2026-12-14).
+ */
+export const TIPOS_GUARDIAN: Readonly<Record<string, readonly [string, string]>> = {
+  'guardiana-volcan': ['infernal', 'roca'],
+  'guardian-tormenta': ['electrico', 'agua'],
+  'guardiana-laurisilva': ['planta', 'veneno'],
+  'guardian-nubes': ['aire', 'hielo'],
+  'guardiana-antiguos': ['espectral', 'tierra'],
+  'guardian-terrero': ['lucha', 'acero'],
+  'guardian-estrellas': ['mental', 'oscuridad'],
+};
+
 export const SALAS_LIGA: readonly DefInterior[] = [VESTIBULO_LIGA, PISO_VOLCAN, PISO_TORMENTA, PISO_LAURISILVA, PISO_NUBES, PISO_ANTIGUOS, PISO_TERRERO, PISO_ESTRELLAS, CIMA_LIGA];

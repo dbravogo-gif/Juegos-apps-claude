@@ -65,7 +65,7 @@ export const GUION_LIGA: Guion = {
     { dialogo: { lineas: [{ quien: 'Enfermera', texto: 'Aquí curamos a todas las criaturas que suben a la torre. Descansa antes de cada piso.' }] } },
   ],
   'tendero-liga': [
-    { dialogo: { lineas: [{ quien: 'Tendero', texto: 'Lo mejor de las seis islas, aquí arriba. ¿Qué te llevas para los guardianes?' }] } },
+    { dialogo: { lineas: [{ quien: 'Tendero', texto: 'Lo mismo que abajo, pero a la puerta de los guardianes. Cúrate bien antes de cada piso.' }] } },
   ],
   'chano-liga': [
     {

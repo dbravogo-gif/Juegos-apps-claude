@@ -7,6 +7,7 @@
 // experiencia. Con teclado: flechas para elegir, E, Enter o Espacio para confirmar y Esc para volver.
 
 import { brilloDe } from '../../arte/brillo';
+import { AMIGOS } from '../../data/textos-isla1';
 import type { Brillo } from '../../core/brillo';
 import {
   AdditiveBlending,
@@ -239,9 +240,27 @@ interface Luchador {
  */
 const LIDERES_EL: ReadonlySet<string> = new Set(['lider-electrico', 'lider-agua']);
 
+/**
+ * Quién saca a las criaturas del rival, para «¡… saca a …!»: el líder, la guardiana de la Liga o tu
+ * amigo por su nombre (probador, 2026-12-14: con todos salía «El entrenador»).
+ */
+export function quienSaca(entrenador: string | null | undefined, amigos: Readonly<Record<string, string>>): string {
+  if (!entrenador) return 'El entrenador';
+  if (entrenador.startsWith('lider')) return LIDERES_EL.has(entrenador) ? 'El líder' : 'La líder';
+  if (entrenador.startsWith('guardiana-')) return 'La guardiana';
+  if (entrenador.startsWith('guardian-')) return 'El guardián';
+  const amigo = AMIGOS.get(entrenador);
+  if (amigo) return amigos[amigo] ?? 'Tu amigo';
+  return 'El entrenador';
+}
+
 export class Combate implements Subsistema {
   static readonly id = 'combate';
   static readonly deps: readonly string[] = ['render', 'entrada', 'partida'];
+
+  private quienSaca(): string {
+    return quienSaca(this.entrenador, this.partida.amigos);
+  }
 
   private ctx!: Ctx;
   private partida!: Partida;
@@ -1130,7 +1149,7 @@ export class Combate implements Subsistema {
                 : this.formato === 2 && this.esDelAliado(uid)
                   ? `¡${this.nombreAliado} saca a ${ev.ficha.nombre}!`
                   : lado === 1
-                    ? `¡${this.entrenador?.startsWith('lider') ? (LIDERES_EL.has(this.entrenador) ? 'El líder' : 'La líder') : 'El entrenador'} saca a ${ev.ficha.nombre}!`
+                    ? `¡${this.quienSaca()} saca a ${ev.ficha.nombre}!`
                     : `¡Adelante, ${ev.ficha.nombre}!`,
             // Más épico cuanto mejor es la criatura (core/rango.ts).
             sonido: sonidoDe('salida', ev.ficha.especie),

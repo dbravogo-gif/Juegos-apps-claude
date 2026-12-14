@@ -43,6 +43,7 @@ import { Suavizado } from './suavizado';
 import { DE_ENCUENTROS, clave, deClave, enIsla, presente, vision, type CasillaMundo, type Direccion, type Mundo as MundoLogico, type Personaje as DefPersonaje } from '../../core/mundo';
 import { TIPOS } from '../../data/tipos';
 import { colorUniforme, inicialesDeAmigos, puebloQueTePersigue, type TipoInicial } from '../../data/pueblos';
+import { TIPOS_GUARDIAN } from '../../data/liga';
 import { AMIGOS } from '../../data/textos-isla1';
 import { COLORES } from '../../arte/paleta';
 import { NIVEL_MAR, alturaSuelo, mezclaBisel } from '../../arte/escala';
@@ -157,6 +158,8 @@ function modeloDe(p: DefPersonaje): string {
   // La de Lucha, con la figura del luchador (los dos líderes del terrero eran iguales; probador,
   // 2026-11-23); todas, además, teñidas del color de su tipo (abajo).
   if (esLider(p)) return p.id === 'lider-lucha' ? 'Barbarian' : 'Mage';
+  // Los guardianes de la Liga, como los líderes: ellas de maga y ellos de luchador, del color de su tipo.
+  if (TIPOS_GUARDIAN[p.id]) return p.id.startsWith('guardiana-') ? 'Mage' : 'Barbarian';
   // La silueta del jefe tiene la figura de Chano, en negro: una pista sutil (HISTORIA.md).
   if (p.silueta) return 'Barbarian';
   // El viejo que te vigila: capucha, con ropa del color de tu pueblo (no se confunde con el farero).
@@ -329,7 +332,8 @@ export class Personaje implements Subsistema {
           // Las siluetas y los quemados, con la figura teñida de siempre: la persona va con su color.
           const persona = p.silueta || p.quemado ? undefined : personaDe(p.id);
           const nombre = modeloDe(p);
-          const tipoLider = esLider(p) ? TIPOS.find((t) => `lider-${t.id}` === p.id) : undefined;
+          const tipoGuardian = TIPOS_GUARDIAN[p.id]?.[0];
+          const tipoLider = esLider(p) ? TIPOS.find((t) => `lider-${t.id}` === p.id) : tipoGuardian ? TIPOS.find((t) => t.id === tipoGuardian) : undefined;
           // Los vecinos, del color de su oficio (eran todos la misma figura de capucha verde: la
           // madre, el camarero y el tendero parecían la misma persona; probador, 2026-11-24).
           const vecino = !persona && !p.entrenador && nombre === 'Rogue_Hooded' && !p.id.startsWith('viejo-');
@@ -350,6 +354,7 @@ export class Personaje implements Subsistema {
           const [x, y] = deClave(k);
           f.raiz.position.set(x, pies(mapa.casillas.get(k)), y);
           if (esLider(p)) f.raiz.scale.setScalar(1.25);
+          else if (tipoGuardian) f.raiz.scale.setScalar(1.15);
           const baile = BAILAN.test(p.id) ? f.acciones.get('Cheer') : undefined;
           if (baile) {
             f.parado = 'Cheer';

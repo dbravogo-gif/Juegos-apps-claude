@@ -33,7 +33,7 @@ import { lanzar, PAUSA_PESCADO, pasoPesca, terminada, textoPesca, type EstadoPes
 import { perdidaPorDerrota } from '../../core/economia';
 import { crearRng, elegir } from '../../core/rng';
 import { claveGuardado, esCodigoDesarrollador } from '../../core/desarrollador';
-import { VERSION_GUARDADO, cambiarRetiradas, deserializar, refugiosAlViajar, reubicar, serializar, type Guardado, type Origenes } from '../../core/guardado';
+import { VERSION_GUARDADO, cambiarRetiradas, deserializar, refugioTrasPerder, refugiosAlViajar, reubicar, serializar, type Guardado, type Origenes } from '../../core/guardado';
 import type { Criatura } from '../../core/modelo';
 import { DATOS_COMBATE_PRUEBA as DATOS, ESPECIE_INICIAL, ESPECIES_RETIRADAS, MOCHILA_INICIAL } from '../../data/combate-prueba';
 import type { Ctx, Subsistema } from '../../motor/motor';
@@ -1200,6 +1200,7 @@ export class Partida implements Subsistema {
   volverAlRefugio(): void {
     this.dinero -= perdidaPorDerrota(this.dinero);
     this.curarEquipo();
+    this.ultimoRefugio = refugioTrasPerder(this.estado.zona, this.ultimoRefugio, this.datos.refugioAlPerder);
     this.poner({ zona: this.ultimoRefugio });
   }
 

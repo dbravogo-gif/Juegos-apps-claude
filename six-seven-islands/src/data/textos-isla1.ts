@@ -25,6 +25,8 @@ export const NOMBRE_OBJETO: Record<string, string> = {
 export const AMIGOS: ReadonlyMap<string, string> = new Map([
   ['amigo', 'amigo'],
   ['amigo-muelle', 'amigo'],
+  // Y el campeón de la Liga: tu amigo, con su misma figura (probador, 2026-12-14: salía de caballero).
+  ['amigo-liga', 'amigo'],
   // El segundo amigo, al que conoces en el Roque Nublo (Gran Canaria).
   ['amigo2-nublo', 'amigo2'],
 ]);
