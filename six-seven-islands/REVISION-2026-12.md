@@ -29,8 +29,12 @@ Un subagente simuló las seis islas con el núcleo (`alcanzables` con las condic
   combate nuevo descarga casi 1 MB.
   - Herramienta gratis: `gltf-transform` (licencia MIT; por npm). Puede simplificar la malla, comprimirla
     con meshopt y pasar las texturas a WebP.
-  - [S] El ahorro no está medido. Paso siguiente: probarlo con 3 criaturas, comparar el peso y la foto del
-    combate (`herramientas/combate.mjs`) y, si no se nota, aplicarlo a todas.
+  - [C] Medido con 2 criaturas (`optimize --compress meshopt --texture-compress webp --texture-size 1024
+    --simplify-ratio 0.5`): Rabijable, de 1,98 MB a 566 KB; Petrowstal, de 1,5 MB a 413 KB (un 71-73 %
+    menos). En la foto del combate no se nota la diferencia, y cargan sin errores. El cargador ya lee meshopt
+    (`src/arte/modelos.ts`).
+  - Paso siguiente (coste medio): aplicarlo a todas dentro de `herramientas/criaturas/juego.py`, para que las
+    nuevas salgan ya comprimidas. Las criaturas con esqueleto, sin simplificar y mirándolas una a una.
 - [S] Lo que queda por medir: los FPS en el iPhone del autor. Aquí no hay GPU y los FPS no valen.
 
 ## 3. Herramientas e IA gratis

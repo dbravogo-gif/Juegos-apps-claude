@@ -4,11 +4,13 @@
 
 import { type Material, type Mesh, type Object3D, type Texture } from 'three/webgpu';
 import { GLTFLoader, type GLTF } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { clamp, max, mix, texture, vec3 } from 'three/tsl';
 import { MaterialDiorama, type OpcionesMaterial } from './material';
 
 const cache = new Map<string, Promise<GLTF>>();
-const cargador = new GLTFLoader();
+// Con el descodificador de meshopt, para los modelos comprimidos con gltf-transform (REVISION-2026-12.md, §2).
+const cargador = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 
 /** Ruta de un modelo dentro de public/modelos. */
 export const rutaModelo = (nombre: string): string => `${import.meta.env.BASE_URL}modelos/${nombre}`;
