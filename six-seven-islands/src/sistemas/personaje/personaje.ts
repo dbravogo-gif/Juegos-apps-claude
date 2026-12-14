@@ -199,6 +199,17 @@ export class Personaje implements Subsistema {
   private condicionados: { p: DefPersonaje; raiz: Object3D }[] = [];
   /** Los de uniforme, por hacer hasta saber de qué color va (el del pueblo que te persigue). */
   private uniformados: { p: DefPersonaje; mapa: MundoLogico; zona: string; hecho?: boolean }[] = [];
+  /**
+   * Dónde está cada figura: '' en la isla o el id de su sala. Solo se ven las del sitio en que estás: las
+   * salas van en fila, a 24 casillas, y las figuras de las vecinas se dibujaban detrás de las paredes
+   * (unos 300 000 triángulos de más dentro de la Liga; medido con `triangulosPorGrupo`, 2026-12-14).
+   */
+  private lugarDe = new Map<Object3D, string>();
+  private condicionadas = new Set<Object3D>();
+  /** El sitio de una zona: '' si es de la isla, o el id de la sala. */
+  private lugar(zona: string): string {
+    return this.partida.interiores.has(zona) ? zona : '';
+  }
   private giro = 0;
   /** Segundos que lleva el jugador sin moverse: entre casilla y casilla hay un instante parado. */
   private quieto = 0;
@@ -305,6 +316,7 @@ export class Personaje implements Subsistema {
                 ctx.escena.add(f);
                 this.objetos.push(f);
                 this.condicionados.push({ p, raiz: f });
+                this.lugarDe.set(f, this.lugar(z.id));
                 f.visible = presente(p, this.partida.estado.condiciones);
               });
             continue;
@@ -333,6 +345,7 @@ export class Personaje implements Subsistema {
           const f = persona ? await this.figuraPersona(persona) : this.figura(await cargar(nombre), nombre, tinte, op);
           this.defs.set(p.id, p);
           if (p.con || p.sin) this.condicionados.push({ p, raiz: f.raiz });
+          this.lugarDe.set(f.raiz, this.lugar(z.id));
           const k = enIsla(mapa, z.id, p.x, p.y);
           const [x, y] = deClave(k);
           f.raiz.position.set(x, pies(mapa.casillas.get(k)), y);
@@ -747,6 +760,12 @@ export class Personaje implements Subsistema {
   private presentes(ctx: Ctx): void {
     const cond = this.partida.estado.condiciones;
     for (const c of this.condicionados) c.raiz.visible = presente(c.p, cond);
+    if (this.condicionadas.size !== this.condicionados.length) this.condicionadas = new Set(this.condicionados.map((c) => c.raiz));
+    const aqui = this.lugar(this.partida.estado.zona);
+    for (const [raiz, lugar] of this.lugarDe) {
+      if (lugar !== aqui) raiz.visible = false;
+      else if (!this.condicionadas.has(raiz)) raiz.visible = true;
+    }
     const inicial = this.partida.estado.inicial as TipoInicial | null;
     if (!inicial) return;
     for (const u of this.uniformados) {
@@ -778,6 +797,7 @@ export class Personaje implements Subsistema {
     ctx.escena.add(f.raiz);
     this.objetos.push(f.raiz);
     this.condicionados.push({ p: u.p, raiz: f.raiz });
+    this.lugarDe.set(f.raiz, this.lugar(u.zona));
     f.raiz.visible = presente(u.p, this.partida.estado.condiciones);
   }
 
