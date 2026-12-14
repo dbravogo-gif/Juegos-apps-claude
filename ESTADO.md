@@ -21,8 +21,7 @@ Gasto pequeño aprobado por el autor para Meshy (arte de criaturas). Concepto y 
 
 ## Decidido
 
-- **Concepto A**, por fases.
-- **Con amigos:** verlos en la misma zona, retarlos 1 contra 1 y unirse en combates
+- **Concepto A**, por fases. **Con amigos:** verlos en la misma zona, retarlos 1 contra 1 y unirse en combates
   cooperativos 2 contra 2. El motor admite 2 contra 2 desde el principio.
 - **Six-seven islands** (`six-seven-islands/`): diseño aprobado. Diorama, archipiélago de
   6 islas + 1 secreta, 200 criaturas, los 15 tipos de Leyendas. Detalle en su `DISENO.md`.
@@ -31,10 +30,10 @@ Gasto pequeño aprobado por el autor para Meshy (arte de criaturas). Concepto y 
 
 ## Siguiente paso
 
-1. Andamiaje, núcleo y combate 2 contra 2 hechos (`F01` a `F03`). De Leyendas, solo reglas.
-2. Arte de criaturas con Meshy (imagen 2D y después 3D). Islas de este a oeste: de Lanzarote a
-   La Gomera se juegan enteras; La Palma, entera con su gimnasio (2026-12-14). En marcha: el Teide por dentro
-   y la Liga (`six-seven-islands/TEIDE-Y-LIGA.md`).
+1. Hechas: de Lanzarote a La Palma enteras, el Teide por dentro, la cumbre y la Liga (7 guardianes
+   de dos tipos y el campeón; `six-seven-islands/TEIDE-Y-LIGA.md`). Arte de criaturas con Meshy.
+2. Objetos clave: propuesta en `six-seven-islands/OBJETOS-CLAVE.md`, pendiente del sí del autor.
+   Después, El Hierro y la revisión completa.
 
 ## Pendiente del autor
 
