@@ -163,7 +163,7 @@ export type Condicion =
   | 'gimnasio5-vencido'
   /** Has tomado el barco de Valle Gran Rey a La Palma (isla 5, ISLA-5.md). */
   | 'isla5-completada'
-  /** Has vencido al gimnasio de la Caldera de Taburiente (La Palma). Aún no se cumple: el autor elige su mecánica (ISLA-6.md). Abre el camino al Roque de los Muchachos. */
+  /** Has vencido al gimnasio de Planta de la Caldera de Taburiente (La Palma, gimnasio-caldera.ts). Abre el camino al Roque de los Muchachos. */
   | 'gimnasio6-vencido'
   /** El señor que te vigila se ha presentado en el mirador del Roque de los Muchachos y te ha contado la leyenda del Sello (La Palma). */
   | 'senor-roque'
@@ -172,7 +172,12 @@ export type Condicion =
   /** Has dicho que sí a luchar ya con un entrenador que lo pregunta (el terrero de Agaete). */
   | `listo:${string}`
   /** Has repetido bien el silbo de ese portillo (el gimnasio de Chipude, core/silbo.ts). */
-  | `silbo:${string}`;
+  | `silbo:${string}`
+  /** Llevas una semilla de la Caldera (el gimnasio de Planta, core/brotes.ts): se gasta al plantarla. */
+  | 'semilla'
+  /** Has plantado una semilla en esa tierra negra, y ha crecido el puente (core/brotes.ts). */
+  | `sembrado:${string}`
+  | `brote:${string}`;
 export const TODAS_LAS_CONDICIONES: ReadonlySet<Condicion> = new Set(['inicial-elegida', 'anciano', 'gimnasio-vencido', 'mensaje-rival', 'soldados-fuego']);
 
 export interface Personaje {

@@ -88,9 +88,9 @@ describe('La Palma (isla 6)', () => {
       expect(quienEs(id), id).toBeDefined();
       for (const e of def.equipo) {
         expect(DATOS.especies[e.especie], e.especie).toBeDefined();
-        // Por encima de los de Valle Gran Rey (43 y 44) y por debajo del líder (50 y 51; ISLA-6.md).
+        // Por encima de los de Valle Gran Rey (43 y 44) y por debajo del líder (50 y 51; ISLA-6.md), que llega al 51.
         expect(e.nivel, `${id}: ${e.especie}`).toBeGreaterThanOrEqual(43);
-        expect(e.nivel, `${id}: ${e.especie}`).toBeLessThanOrEqual(49);
+        expect(e.nivel, `${id}: ${e.especie}`).toBeLessThanOrEqual(id === 'lider-planta' ? 51 : 49);
         const previa = Object.values(DATOS.especies).find((s) => s.evoluciona?.some((ev) => ev.a === e.especie));
         expect(e.nivel, `${id}: ${e.especie}`).toBeGreaterThanOrEqual(previa?.evoluciona?.find((ev) => ev.a === e.especie)?.nivel ?? 0);
       }
@@ -149,9 +149,9 @@ describe('La Palma (isla 6)', () => {
     }
     // Tazacorte tiene barco de vuelta, como Santa Cruz.
     expect(GUION_ISLA6['marinero-llanos']!.some((e) => e.dialogo.efecto?.servicio === 'barco')).toBe(true);
-    // El gimnasio de la Caldera, de momento, es una sala vacía con su cuidadora.
+    // El gimnasio de la Caldera, con su líder (gimnasio-caldera.test.ts).
     const gimnasio = LA_PALMA.interiores.find((d) => d.id === 'gimnasio-caldera')!;
-    expect(gimnasio.personajes.map((p) => p.id)).toEqual(['cuidadora-gimnasio-caldera']);
+    expect(gimnasio.personajes.some((p) => p.id === 'lider-planta')).toBe(true);
   });
 
   it('el Roque de los Muchachos está cerrado hasta vencer al gimnasio, y en su mirador el señor cuenta la leyenda', () => {

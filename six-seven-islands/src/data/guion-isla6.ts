@@ -84,4 +84,54 @@ export const GUION_ISLA6: Guion = {
       },
     },
   ],
+  // El gimnasio de Planta (gimnasio-caldera.ts): el vigilante y los jardineros que dan las semillas.
+  'vigilante-caldera': [
+    {
+      sin: 'gimnasio6-vencido',
+      dialogo: {
+        lineas: [
+          { quien: 'Vigilante', texto: '¡Bienvenido al gimnasio de la Caldera! Aquí los cauces no se saltan: se cruzan por puentes de raíces.' },
+          { quien: 'Vigilante', texto: 'Los jardineros te dan semillas, de una en una. En cada cauce hay dos tierras negras: una sigue adelante y la otra lleva a un rincón.' },
+          { quien: 'Vigilante', texto: 'A lo de Planta le hacen daño lo Infernal, lo Aire, el Hielo, lo Bicho y el Veneno.' },
+        ],
+      },
+    },
+    { dialogo: { lineas: [{ quien: 'Vigilante', texto: '¡Campeón de la Caldera! Hasta los pinos se apartan a tu paso.' }] } },
+  ],
+  'jardinero-caldera-1': [
+    { con: 'semilla', dialogo: { lineas: [{ quien: 'Jardinero', texto: 'Ya llevas una semilla. Ponte delante de la tierra negra del cauce y plántala.' }] } },
+    {
+      dialogo: {
+        lineas: [
+          { quien: 'Jardinero', texto: 'Este cauce baja de las cumbres. Mira las dos tierras negras de enfrente: una te lleva al aprendiz; la otra, a un rincón.' },
+          { quien: 'Jardinero', texto: 'Toma una semilla. Plántala en la tierra negra y, a los tres pasos, brotará un puente de raíces.' },
+        ],
+        efecto: { condicion: 'semilla' },
+      },
+    },
+  ],
+  'jardinero-caldera-2': [
+    { con: 'semilla', dialogo: { lineas: [{ quien: 'Jardinero', texto: 'Ya llevas una semilla. Ponte delante de la tierra negra del cauce y plántala.' }] } },
+    {
+      dialogo: {
+        lineas: [
+          { quien: 'Jardinero', texto: 'Más arriba, otro cauce. Si te equivocas de tierra, vuelve: semillas no me faltan.' },
+          { quien: 'Jardinero', texto: 'Toma una semilla. Plántala en la tierra negra y, a los tres pasos, brotará un puente de raíces.' },
+        ],
+        efecto: { condicion: 'semilla' },
+      },
+    },
+  ],
+  'jardinero-caldera-3': [
+    { con: 'semilla', dialogo: { lineas: [{ quien: 'Jardinero', texto: 'Ya llevas una semilla. Ponte delante de la tierra negra del cauce y plántala.' }] } },
+    {
+      dialogo: {
+        lineas: [
+          { quien: 'Jardinero', texto: 'El último cauce. Al otro lado esperan el último aprendiz y la líder.' },
+          { quien: 'Jardinero', texto: 'Toma una semilla. Plántala en la tierra negra y, a los tres pasos, brotará un puente de raíces.' },
+        ],
+        efecto: { condicion: 'semilla' },
+      },
+    },
+  ],
 };

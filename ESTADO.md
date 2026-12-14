@@ -33,8 +33,8 @@ Gasto pequeño aprobado por el autor para Meshy (arte de criaturas). Concepto y 
 
 1. Andamiaje, núcleo y combate 2 contra 2 hechos (`F01` a `F03`). De Leyendas, solo reglas.
 2. Arte de criaturas con Meshy (imagen 2D y después 3D). Islas de este a oeste: de Lanzarote a
-   La Gomera se juegan enteras; La Palma, entera salvo su gimnasio (2026-12-14). En marcha: el gimnasio
-   de la Caldera, el Teide y la Liga (`six-seven-islands/TEIDE-Y-LIGA.md`).
+   La Gomera se juegan enteras; La Palma, entera con su gimnasio (2026-12-14). En marcha: el Teide por dentro
+   y la Liga (`six-seven-islands/TEIDE-Y-LIGA.md`).
 
 ## Pendiente del autor
 

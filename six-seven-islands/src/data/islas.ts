@@ -290,7 +290,7 @@ export const LA_PALMA: DatosIsla = {
     { hasta: 'zona:llanos', texto: 'Baja por el pinar de Garafía, pasando al guarda, hasta Los Llanos' },
     { hasta: 'zona:caldera', texto: 'Sigue la calle mayor de Los Llanos hacia el este, hasta la Caldera de Taburiente' },
     // El gimnasio de la Caldera espera su mecánica (ISLA-6.md): hasta entonces, el Roque sigue cerrado.
-    { hasta: 'gimnasio6-vencido', texto: 'El gimnasio de la Caldera está cerrado: su líder volverá pronto' },
+    { hasta: 'gimnasio6-vencido', texto: 'Haz brotar los puentes del gimnasio de la Caldera y vence a su líder' },
     { hasta: 'senor-roque', texto: 'Sube al Roque de los Muchachos: alguien te espera en el mirador, sobre las nubes' },
     // El Hierro (isla 7) aún no existe: la barca del señor espera.
     { hasta: 'isla6-completada', texto: 'La barca del señor saldrá hacia El Hierro cuando se abra el mar de nubes' },

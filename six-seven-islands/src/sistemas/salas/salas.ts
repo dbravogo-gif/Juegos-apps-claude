@@ -15,6 +15,7 @@ import { alturaSuelo } from '../../arte/escala';
 import { Montaje, abollar } from '../../arte/montaje';
 import { COLOR_CRIATURA } from '../../data/tipos';
 import { MOLINOS } from '../../data/gimnasio-aire';
+import { idBrote } from '../../core/brotes';
 import { tunera } from '../mundo/kit';
 import type { Ctx, Subsistema } from '../../motor/motor';
 import type { Partida } from '../partida/partida';
@@ -270,7 +271,10 @@ export function geometriaSala(sala: Mundo, id: string): BufferGeometry {
   // basalto claro y pasarelas de madera. Por tener agua salía como una cueva oscura (probador,
   // 2026-12-02).
   const piscinas = id === 'gimnasio-agua';
-  const volcanica = !piscinas && [...sala.casillas.values()].some((c) => c.c === 'L' || c.c === '~');
+  // El claro del pinar de la Caldera (gimnasio-caldera.ts): pinocha en el suelo, paredes de risco,
+  // setos y pinos, y cauces de agua con tierra negra donde brotan los puentes (los pone `Salas`).
+  const caldera = id === 'gimnasio-caldera';
+  const volcanica = !piscinas && !caldera && [...sala.casillas.values()].some((c) => c.c === 'L' || c.c === '~');
   // La cueva marina (pozas y sin lava): roca vieja y húmeda, sin cuadros ni paredes lisas, que
   // parecían tablas de madera (probador, 2026-11-13).
   const cueva = volcanica && ![...sala.casillas.values()].some((c) => c.c === 'L');
@@ -287,10 +291,10 @@ export function geometriaSala(sala: Mundo, id: string): BufferGeometry {
   // (solo la puerta da a la calle) y con suelo de barro. Antes eran una casa más, con ventanas
   // (probador, 2026-11-23).
   const casaCueva = !volcanica && /(^|-)cueva(-|$)/.test(id);
-  const suelo = volcanica ? [COLORES.basalto, COLORES.lavaNegra] : piscinas ? ['#9A948D', '#8E8881'] : electrico ? ['#8E98A2', '#7C8690'] : tagoror ? ['#A9A190', '#A09886'] : terrero ? ['#D9BD8C', '#D2B583'] : casaCueva ? ['#B4704A', '#AA6743'] : [COLORES.maderaSuelo, COLORES.maderaSueloOscura];
+  const suelo = volcanica ? [COLORES.basalto, COLORES.lavaNegra] : piscinas ? ['#9A948D', '#8E8881'] : electrico ? ['#8E98A2', '#7C8690'] : tagoror ? ['#A9A190', '#A09886'] : caldera ? ['#7B6142', '#745B3D'] : terrero ? ['#D9BD8C', '#D2B583'] : casaCueva ? ['#B4704A', '#AA6743'] : [COLORES.maderaSuelo, COLORES.maderaSueloOscura];
   // La arena del terrero y el barro de la cueva, con grano en vez de cuadros: en dos tonos
   // alternos parecían un damero (probador, 2026-11-23).
-  const granulado = terrero || casaCueva;
+  const granulado = terrero || casaCueva || caldera;
   M.caja(maxX - minX + 1, 0.1, maxY - minY + 1, centroX, SUELO - 0.1, centroY, volcanica ? COLORES.lavaNegra : COLORES.maderaSueloOscura, 0.8);
   // Paredes por tramos, lisas: un solo color, sin juntas entre casillas.
   for (const t of tramosDePared(sala)) {
@@ -313,10 +317,10 @@ export function geometriaSala(sala: Mundo, id: string): BufferGeometry {
       }
       continue;
     }
-    M.caja(an, alto, fo, cx, SUELO, cz, volcanica ? COLORES.lavaParda : tagoror ? '#877D6E' : COLORES.cal);
+    M.caja(an, alto, fo, cx, SUELO, cz, volcanica ? COLORES.lavaParda : tagoror ? '#877D6E' : caldera ? '#5E5048' : COLORES.cal);
     // El zócalo sobresale solo hacia los lados de la pared; en las columnas se queda 1 cm corto
     // por cada punta para no solaparse con el de la fila en la esquina.
-    if (alto > ALTO_DELANTE) M.caja(fila ? an - 0.02 : 1.02, 0.45, fila ? 1.02 : fo - 0.02, cx, SUELO, cz, volcanica ? COLORES.escoriaHonda : piscinas ? '#1F6FA6' : tagoror ? '#6B6256' : COLORES.zocaloOcre);
+    if (alto > ALTO_DELANTE) M.caja(fila ? an - 0.02 : 1.02, 0.45, fila ? 1.02 : fo - 0.02, cx, SUELO, cz, volcanica ? COLORES.escoriaHonda : piscinas ? '#1F6FA6' : tagoror ? '#6B6256' : caldera ? '#4A3F38' : COLORES.zocaloOcre);
     // El remate, 1 cm más alto que la pared: con la cara de arriba a la misma altura, las dos
     // se peleaban por cada píxel.
     if (t.y0 === minY && fila) M.caja(an + 0.02, 0.13, 1.02, cx, SUELO + alto - 0.12, cz, volcanica ? COLORES.basalto : COLORES.balcon);
@@ -347,6 +351,8 @@ export function geometriaSala(sala: Mundo, id: string): BufferGeometry {
     // Bajo las compuertas y en los puentes, basalto más claro sobre la colada.
     // En la cueva, arena húmeda y oscura de un solo tono, con alguna piedra: nada de cuadros.
     // Las pasarelas del gimnasio de Agua, de tablas sobre el agua: abiertas, se distinguen del suelo.
+    // La tierra negra del cauce de la Caldera: ni suelo ni losa; el agua, el montículo y el puente los pone `Salas`.
+    if (caldera && cm.c === 'X') continue;
     if (piscinas && cm.c === 'X') {
       M.pon(new PlaneGeometry(1, 1).rotateX(-Math.PI / 2).translate(x, SUELO + 0.002, y), '#2E7F9A');
       for (let i = 0; i < 4; i++) M.caja(0.94, 0.07, 0.2, x, SUELO + 0.02, y - 0.36 + i * 0.24, COLORES.maderaTostada, 0.92 + (i % 2) * 0.08);
@@ -362,6 +368,12 @@ export function geometriaSala(sala: Mundo, id: string): BufferGeometry {
       const alto = 1.2 + ((x * 5 + y * 3) % 4) * 0.25;
       M.pon(new CylinderGeometry(0.4, 0.44, alto, 6).translate(x, SUELO + alto / 2, y), COLORES.basalto, 0.95 + (n % 3) * 0.04);
       M.pon(new CylinderGeometry(0.4, 0.4, 0.04, 6).translate(x, SUELO + alto + 0.02, y), COLORES.basaltoClaro);
+    } else if (cm.c === '#' && caldera) {
+      // Un pino canario: tronco pardo y dos copas, de altura algo distinta.
+      const alto = 1.5 + (n % 3) * 0.25;
+      M.pon(new CylinderGeometry(0.09, 0.13, alto * 0.55, 7).translate(x, SUELO + alto * 0.27, y), '#6B4A2E');
+      M.pon(abollar(new ConeGeometry(0.5, alto * 0.55, 8), 0.06, x + y * 3).translate(x, SUELO + alto * 0.62, y), '#3E6B33', 0.94 + (n % 3) * 0.04);
+      M.pon(abollar(new ConeGeometry(0.36, alto * 0.4, 8), 0.05, x * 3 + y).translate(x, SUELO + alto * 0.92, y), '#4C7D3C');
     } else if (cm.c === '#' && tagoror) {
       // Un roque de piedra, abollado, como los de La Fortaleza.
       const alto = 0.9 + (n % 3) * 0.2;
@@ -387,7 +399,10 @@ export function geometriaSala(sala: Mundo, id: string): BufferGeometry {
     } else if (cm.c === '=') {
       // Muro bajo de chapa, con una franja amarilla arriba (el laberinto del gimnasio Eléctrico):
       // deja ver por encima, con la cámara quieta, lo que hay detrás.
-      if (tagoror) {
+      if (caldera) {
+        // Seto del pinar: matorral verde y abollado, más alto que la rodilla.
+        M.pon(abollar(new BoxGeometry(1.02, 0.8, 0.92, 3, 2, 2), 0.12, x * 11 + y * 7).translate(x, SUELO + 0.4, y), n % 2 ? '#3F6B35' : '#4A7A3C', 0.94 + (n % 3) * 0.04);
+      } else if (tagoror) {
         // Pared de piedra seca: piedras abolladas de dos tonos, sin argamasa.
         M.pon(abollar(new BoxGeometry(1.04, 0.62, 0.9, 3, 2, 2), 0.09, x * 17 + y * 5).translate(x, SUELO + 0.31, y), n % 2 ? '#7D7466' : '#8A8173', 0.94 + (n % 3) * 0.04);
       } else if (terrero) {
@@ -413,7 +428,7 @@ export function geometriaSala(sala: Mundo, id: string): BufferGeometry {
     } else if (cm.c === 'X') {
       // La compuerta la pone `Salas`, que la hunde al abrirse.
     } else if (cm.c === '|') {
-      if (y === minY && !volcanica && !casaCueva) {
+      if (y === minY && !volcanica && !casaCueva && !caldera) {
         // Ventanas en la pared del fondo, una de cada tres casillas (en la roca, ninguna).
         if ((x - minX) % 3 === 2 && x < maxX) {
           M.caja(0.62, 0.72, 0.06, x, SUELO + 0.95, y + 0.5, COLORES.canteria);
@@ -507,6 +522,9 @@ export class Salas implements Subsistema {
   private flechas: { malla: Mesh; sala: Mundo; k: number; x: number; y: number }[] = [];
   /** Las aspas de los molinos: giran siempre; su eje se enciende cuando están giradas. */
   private molinos: { aspas: Group; eje: Mesh; condicion: Condicion }[] = [];
+  /** Los brotes de la Caldera: el tallo crece mientras se anda y, a los tres pasos, sale el puente. */
+  private brotes: { id: string; tallo: Group; puente: Group; visto: number }[] = [];
+  private materialesBrote: Record<'tierra' | 'tallo' | 'hoja' | 'raiz', MaterialDiorama> | null = null;
   private reloj = 0;
   private geometrias: BufferGeometry[] = [];
   private materialesExtra: { dispose(): void }[] = [];
@@ -567,7 +585,7 @@ export class Salas implements Subsistema {
         this.mallas.push(m);
       }
       // Las pozas de agua de las cuevas, igual: sin luz, sobre la losa (en el hueco del suelo).
-      const pozas = [...sala.casillas].filter(([, c]) => c.c === '~').map(([k]) => {
+      const pozas = [...sala.casillas].filter(([, c]) => c.c === '~' || (id === 'gimnasio-caldera' && c.c === 'X')).map(([k]) => {
         const [x, y] = deClave(k);
         return new PlaneGeometry(1, 1).rotateX(-Math.PI / 2).translate(x, SUELO + 0.003, y);
       });
@@ -583,6 +601,11 @@ export class Salas implements Subsistema {
         if (c.c === 'X') {
           const cierre = cierreEn(sala, k);
           if (!cierre) continue;
+          const brote = idBrote(cierre.condicion);
+          if (brote) {
+            grupo.add(this.montarBrote(brote, x, y));
+            continue;
+          }
           // Una losa de cantería clara, más alta que todo, con un aspa de lava encendida al frente:
           // se ve de lejos que corta el paso. La de basalto oscuro se confundía con las baldosas
           // (autor, 2026-11-19).
@@ -672,8 +695,50 @@ export class Salas implements Subsistema {
   private piedraMaterial: MaterialDiorama | null = null;
 
   /** Las compuertas se hunden en la lava y las palancas bajan, poco a poco, al cumplirse lo suyo. */
+  /** La tierra negra de un cauce de la Caldera, con su tallo (escondido) y su puente de raíces (escondido). */
+  private montarBrote(id: string, x: number, y: number): Group {
+    if (!this.materialesBrote) {
+      const mat = (color: string) => new MaterialDiorama({ color, bordes: [-0.1, 0.4], especular: 0.04, rebote: 0.12 });
+      this.materialesBrote = { tierra: mat('#2E2520'), tallo: mat('#4E7A34'), hoja: mat('#78B84A'), raiz: mat('#7A5634') };
+      this.materialesExtra.push(...Object.values(this.materialesBrote));
+    }
+    const M = this.materialesBrote;
+    const g = new Group();
+    g.position.set(x, SUELO, y);
+    const pon = (geo: BufferGeometry, mat: MaterialDiorama, padre: Group) => {
+      this.geometrias.push(geo);
+      const malla = new Mesh(geo, mat);
+      malla.castShadow = true;
+      padre.add(malla);
+      return malla;
+    };
+    pon(abollar(new SphereGeometry(0.5, 10, 6), 0.12, x * 7 + y).scale(0.82, 0.16, 0.82), M.tierra, g);
+    const tallo = new Group();
+    pon(new CylinderGeometry(0.035, 0.05, 0.5, 6).translate(0, 0.25, 0), M.tallo, tallo);
+    for (const s of [-1, 1]) pon(new SphereGeometry(0.5, 8, 5).scale(0.2, 0.05, 0.1).rotateZ(s * 0.5).translate(s * 0.1, 0.42, 0), M.hoja, tallo);
+    tallo.scale.setScalar(0.001);
+    g.add(tallo);
+    // El puente: tres raíces gruesas de orilla a orilla (de norte a sur) y matas en los bordes.
+    const puente = new Group();
+    for (const dx of [-0.3, 0, 0.3]) pon(abollar(new CylinderGeometry(0.13, 0.15, 1.15, 7, 3), 0.03, x + dx * 10).rotateX(Math.PI / 2).translate(dx, 0.08, 0), M.raiz, puente);
+    for (const [dx, dz] of [[-0.42, -0.35], [0.42, 0.3], [-0.4, 0.38], [0.4, -0.4]] as const) pon(new SphereGeometry(0.14, 7, 5).scale(1, 0.7, 1).translate(dx, 0.2, dz), M.hoja, puente);
+    puente.visible = false;
+    g.add(puente);
+    this.brotes.push({ id, tallo, puente, visto: 0 });
+    return g;
+  }
+
   actualizar(dt: number): void {
     const hechas = this.partida.estado.condiciones;
+    // Los brotes: el tallo sigue a lo que ha crecido, suave; hecho puente, el tallo se va.
+    for (const b of this.brotes) {
+      const p = this.partida.progresoBrote(b.id);
+      b.visto += Math.sign(p - b.visto) * Math.min(Math.abs(p - b.visto), dt * 1.5);
+      b.tallo.scale.setScalar(p >= 1 ? 0.001 : Math.max(0.001, b.visto * 1.6));
+      b.puente.visible = p >= 1;
+      if (p >= 1) b.puente.scale.set(1, Math.min(1, b.puente.scale.y + dt * 2), 1);
+      else b.puente.scale.set(1, 0.001, 1);
+    }
     const dentro = this.partida.estado.dentro;
     for (const [id, g] of this.grupos) g.visible = id === dentro;
     this.reloj += dt;

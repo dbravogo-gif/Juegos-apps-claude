@@ -168,4 +168,33 @@ export const ENTRENADORES_ISLA6: Readonly<Record<string, DefEntrenador>> = {
     premio: 2850,
     tras: 'Me has tapado la foto… y encima me has ganado.',
   },
+  // El gimnasio de Planta de la Caldera (gimnasio-caldera.ts): un aprendiz tras cada puente de raíces y
+  // la líder. Solo criaturas de Planta, del 47 al 51 (ISLA-6.md: líder 50 a 51).
+  'aprendiz-planta-1': {
+    equipo: [{ especie: 'c019-2', nivel: 47 }, { especie: 'c033-2', nivel: 48 }],
+    premio: 2500,
+    tras: 'En el siguiente cauce hay dos tierras negras. Una lleva adelante; la otra, a un rincón. Tú eliges.',
+  },
+  'aprendiz-planta-2': {
+    equipo: [{ especie: 'c039-2', nivel: 48 }, { especie: 'c050-2', nivel: 49 }],
+    premio: 2550,
+    tras: 'Si plantas donde no es, no pasa nada: el jardinero siempre tiene otra semilla.',
+  },
+  'aprendiz-planta-3': {
+    equipo: [{ especie: 'c007-3', nivel: 49 }, { especie: 'c019-2', nivel: 49 }, { especie: 'c033-2', nivel: 49 }],
+    premio: 2600,
+    tras: 'La líder te espera junto a los pinos más viejos de la Caldera. Dicen que los plantó ella.',
+  },
+  'lider-planta': {
+    equipo: [{ especie: 'c039-2', nivel: 49 }, { especie: 'c050-2', nivel: 50 }, { especie: 'c007-3', nivel: 50 }, { especie: 'c019-3', nivel: 51 }],
+    premio: 3200,
+    tras: 'El sendero a la cumbre ya está abierto. Sube al Roque de los Muchachos: alguien te espera en el mirador.',
+    condicion: 'gimnasio6-vencido',
+    medalla: 6,
+    alVencer: [
+      'Has hecho crecer tres puentes y has tumbado a mi equipo. La Caldera te reconoce.',
+      'Toma la pintadera de La Palma, la de Planta.',
+      'Ya puedes subir por el sendero del este al Roque de los Muchachos. Arriba, entre las nubes, alguien pregunta por ti.',
+    ],
+  },
 };

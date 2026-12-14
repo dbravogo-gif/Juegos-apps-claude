@@ -15,7 +15,11 @@ Actualizado: 2026-12-13.
   cambia: las opciones siguen en `ISLA-5.md` e `ISLA-6.md`.
   - **Chipude (Mental): el silbo, hecho.** Tres portillos; en cada uno, un silbador silba 3, 5 y 7 notas
     (cada vez más deprisa) y las repites con las flechas.
-  - **La Caldera (Planta): los brotes**, el siguiente paso.
+  - **La Caldera (Planta): los brotes, hecho.** Tres ríos; un jardinero en cada tramo te da una semilla,
+    la plantas en la tierra negra y a los tres pasos crece un puente de raíces. En cada río hay dos tierras:
+    una lleva al aprendiz y otra a un rincón con premio (hay que volver a por otra semilla).
+  - Para probarlos sin jugar todo: Modo desarrollador → Viajar a otra isla → La Gomera o La Palma.
+    Puntúa de 1 a 5: ¿se entiende sin explicación? ¿Es divertido o se hace pesado?
 - **La historia: lo que queda por cuadrar** (2026-12-13), en `HISTORIA-DUDAS.md`: 5 contradicciones, 9 huecos
   y los fósiles, cada uno con opciones y mi recomendación. Arriba lleva un resumen para pegar en ChatGPT.
   Cuando lo tengáis, pásamelo tal cual.
@@ -146,8 +150,8 @@ mientras tanto se llega en barco desde La Palma (marinero de Santa Cruz → La G
    sobre el mar de nubes, tras una montañera. Allí, **el señor** (el pescador de Arrecife) te cuenta la leyenda
    del Sello y te enseña El Hierro. El texto es provisional hasta que cerréis `HISTORIA-DUDAS.md`. ¿Se lee
    como una cumbre por encima de las nubes? ¿La escena emociona o se hace larga?
-0. **Qué falta de La Palma** (`ISLA-6.md`): solo el gimnasio de la Caldera, cuando elijas su mecánica. Las
-   criaturas son provisionales (las que ya tienen modelo).
+0. **La Palma, entera** (`ISLA-6.md`), gimnasio incluido (2026-12-14). Las criaturas son provisionales (las que
+   ya tienen modelo).
 
 **Nuevo (2026-12-11, última hora):**
 
