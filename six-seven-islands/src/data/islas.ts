@@ -29,6 +29,7 @@ import { ENTRENADORES_ISLA3 } from './entrenadores-isla3';
 import { GUION_ISLA3 } from './guion-isla3';
 import { ISLA_4, PUERTAS_ISLA4 } from './isla4';
 import { ENTRENADORES_TEIDE, GUION_TEIDE } from './guion-teide';
+import { ENTRENADORES_LIGA, GUION_LIGA } from './guion-liga';
 import { INTERIORES_ISLA4 } from './interiores-isla4';
 import { ENCUENTROS_ISLA4, PESCA_ISLA4 } from './encuentros-isla4';
 import { ENTRENADORES_ISLA4 } from './entrenadores-isla4';
@@ -199,9 +200,10 @@ export const TENERIFE: DatosIsla = {
   interiores: INTERIORES_ISLA4,
   encuentros: ENCUENTROS_ISLA4,
   pesca: PESCA_ISLA4,
-  // Con el corazón del Teide (guion-teide.ts): Chano, sus soldados y quien vive dentro.
-  entrenadores: { ...ENTRENADORES_ISLA4, ...ENTRENADORES_TEIDE },
-  guion: { ...GUION_ISLA4, ...GUION_TEIDE },
+  // Con el corazón del Teide (guion-teide.ts): Chano, sus soldados y quien vive dentro; y la cumbre con la
+  // Liga (guion-liga.ts).
+  entrenadores: { ...ENTRENADORES_ISLA4, ...ENTRENADORES_TEIDE, ...ENTRENADORES_LIGA },
+  guion: { ...GUION_ISLA4, ...GUION_TEIDE, ...GUION_LIGA },
   objetivos: [
     { hasta: 'vencido:guarda-anaga', texto: 'Sube a La Laguna y cruza los montes de Anaga hasta la playa de Benijo' },
     { hasta: 'gimnasio4-vencido', texto: 'Ve por la carretera del oeste al Puerto de la Cruz y gana las regatas del gimnasio de Agua' },
@@ -221,8 +223,10 @@ export const TENERIFE: DatosIsla = {
     // La aguadora de Anaga cura a mitad del monte; si después pierdes, vuelves al refugio de La Laguna.
     'aguadora-anaga': 'refugio-laguna',
     // La de la estación vieja, dentro del Teide: si después pierdes, vuelves al de Las Cañadas.
-    'enfermera-teide': 'refugio-canadas' },
-  tenderos: new Set(['tendero-santacruz', 'tendero-laguna', 'tendero-puerto', 'tendero-radazul', 'tendero-buzanada', 'tendero-cristianos', 'tendero-teide']),
+    'enfermera-teide': 'refugio-canadas',
+    // La de la Liga: si pierdes en un piso, vuelves al vestíbulo.
+    'enfermera-liga': 'liga-vestibulo' },
+  tenderos: new Set(['tendero-santacruz', 'tendero-laguna', 'tendero-puerto', 'tendero-radazul', 'tendero-buzanada', 'tendero-cristianos', 'tendero-teide', 'tendero-liga']),
   tiendasDiscos: new Set(['dependienta-discos']),
   refugio: 'refugio-santacruz',
   llegada: { zona: 'santacruz', x: 29, y: 11 },
@@ -232,7 +236,9 @@ export const TENERIFE: DatosIsla = {
   // mar, con el Teide); el gimnasio de Agua, también (sus piscinas); Buzanada, seca, con Fuerteventura.
   fondos: { santacruz: 'tf-ciudad', laguna: 'tf-medianias', anaga: 'tf-laurisilva', puerto: 'tf-costa-norte', matanza: 'tf-medianias', tegueste: 'tf-medianias', 'gimnasio-agua': 'tf-gimnasio-agua', radazul: 'tf-costa-norte', abades: 'tf-costa-sur', buzanada: 'fv-interior', cristianos: 'tf-costa-sur', gigantes: 'tf-costa-sur', canadas: 'tf-canadas',
     // El corazón del Teide, con el de la cueva de Fuerteventura hasta que tenga el suyo.
-    'teide-vestibulo': 'fv-cueva', 'teide-galerias': 'fv-cueva', 'teide-lago': 'fv-cueva', 'teide-hielo': 'fv-cueva', 'teide-camara': 'fv-cueva', 'teide-estacion': 'fv-cueva' },
+    'teide-vestibulo': 'fv-cueva', 'teide-galerias': 'fv-cueva', 'teide-lago': 'fv-cueva', 'teide-hielo': 'fv-cueva', 'teide-camara': 'fv-cueva', 'teide-estacion': 'fv-cueva',
+    // La cumbre, con el de Las Cañadas; la Liga, con el del gimnasio de Agua hasta que tenga el suyo.
+    cumbre: 'tf-canadas', 'liga-vestibulo': 'tf-gimnasio-agua', 'liga-volcan': 'tf-gimnasio-agua', 'liga-tormenta': 'tf-gimnasio-agua', 'liga-laurisilva': 'tf-gimnasio-agua', 'liga-nubes': 'tf-gimnasio-agua', 'liga-antiguos': 'tf-gimnasio-agua', 'liga-terrero': 'tf-gimnasio-agua', 'liga-estrellas': 'tf-gimnasio-agua', 'liga-cima': 'tf-gimnasio-agua' },
   regatas: REGATAS_AGUA,
   // La guagua 111 al sur (fase 3): se coge en Santa Cruz y para en cada zona del sur.
   paradas: {
@@ -242,6 +248,9 @@ export const TENERIFE: DatosIsla = {
     buzanada: { zona: 'buzanada', x: 3, y: 2, mira: 'o' },
     cristianos: { zona: 'cristianos', x: 3, y: 2, mira: 'o' },
     canadas: { zona: 'canadas', x: 8, y: 22, mira: 'o' },
+    // El teleférico del Teide (TEIDE-Y-LIGA.md): la estación de Las Cañadas y la de la cumbre.
+    'canadas-teleferico': { zona: 'canadas', x: 33, y: 13, mira: 'n' },
+    cumbre: { zona: 'cumbre', x: 6, y: 17, mira: 'n' },
   },
 };
 

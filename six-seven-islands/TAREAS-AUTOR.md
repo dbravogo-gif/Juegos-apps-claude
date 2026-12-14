@@ -26,15 +26,22 @@ Actualizado: 2026-12-14.
   hasta vencer a su soldado. La historia es mi propuesta. Para probarla: Modo desarrollador → Viajar a
   otra isla → Tenerife, y en Las Cañadas, a la puerta del Sello. Puntúa de 1 a 5: ¿se entienden las
   bocas sin explicación? ¿La cueva se hace larga o corta?
+- **Objetos clave (2026-12-14), propuesta en `OBJETOS-CLAVE.md`.** He revisado todas las islas: no hay saltos
+  graves (el de la inicial sin el amigo ya está arreglado, y sin inicial no se sale de Playa Blanca). Propongo
+  13 objetos clave que se ven en la mochila y abren pasos. Decide tres cosas: **¿los hacemos así?** (recomiendo
+  sí); **¿el gimnasio Eléctrico de Las Palmas, obligatorio?** (recomiendo sí); **¿dos cierres nuevos en
+  Fuerteventura?** (recomiendo solo el de la arqueóloga).
+- **Gimnasios, cómo hacerlos mejor (2026-12-14), estudio en `../investigacion/13-gimnasios-herramientas.md`.**
+  Recomiendo, gratis: una ficha de una página por gimnasio (mecánica, qué enseña cada aprendiz, giro y examen)
+  y una prueba que resuelva cada puzle sola (dice si tiene solución, cuántos pasos pide y si hay atajos). Los
+  editores de niveles (Tiled, LDtk) no compensan con salas tan pequeñas. Dime si lo aplico a los siguientes.
 - **La historia: lo que queda por cuadrar** (2026-12-13), en `HISTORIA-DUDAS.md`: 5 contradicciones, 9 huecos
   y los fósiles, cada uno con opciones y mi recomendación. Arriba lleva un resumen para pegar en ChatGPT.
   Cuando lo tengáis, pásamelo tal cual.
-- **Las leyendas que ya tienen modelo y aún no tienen sitio:** Quetzaón (la cima del Teide), Hieltitan
-  (la Cueva del Hielo), Abisnoon (lo más hondo de la Cueva del Viento, que quedó fuera) y Soulbiter (La
-  Palma). Mi propuesta: Quetzaón y Hieltitan, un encuentro fijo cada una al fondo de Las Cañadas
-  cuando se abra el Sello; Abisnoon, en lo más hondo del buceo de Radazul; Soulbiter, en el fondo de la
-  Caldera de Taburiente tras vencer al gimnasio (el guía ya dice que «allí duerme algo muy antiguo»).
-  Dime sí, o dónde las quieres.
+- **Las leyendas que aún no tienen sitio:** Quetzaón ya está (en el cráter de la cumbre, tras ganar la Liga)
+  y Hieltitan, en la gruta de hielo del Teide. Faltan Abisnoon y Soulbiter. Mi propuesta: Abisnoon, en lo
+  más hondo del buceo de Radazul; Soulbiter, en el fondo de la Caldera de Taburiente tras vencer al gimnasio
+  (el guía ya dice que «allí duerme algo muy antiguo»). Dime sí, o dónde las quieres.
 
 ## 2. Subir
 
@@ -115,6 +122,21 @@ portátiles.
 ## 6. Probar y puntuar de 1 a 5
 
 En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a otra isla»).
+
+**Nuevo (2026-12-14): la cumbre del Teide y la Liga.** Modo desarrollador → Viajar a otra isla → Tenerife →
+Viajar a una zona → La cumbre del Teide (de verdad se sube en el teleférico, cuando Chano huye por dentro).
+- **La cumbre:** la estación de arriba, dos aspirantes, el cráter con salvajes (56-58) y la torre de Meshy.
+- **La torre:** vestíbulo con enfermera y tienda; siete pisos, cada uno con su sala y un guardián de dos tipos
+  que cierra la escalera con una reja hasta vencerle: el volcán (Infernal y Roca), la tormenta (Agua y
+  Eléctrico), la laurisilva (Planta y Veneno), las nubes (Aire y Hielo), los antiguos (Espectral y Tierra),
+  el terrero de lucha canaria (Acero y Lucha) y las estrellas (Mental y Oscuridad). En la cima, el campeón:
+  tu amigo. Puedes bajar a curarte cuando quieras; los vencidos no vuelven a luchar.
+- **Tras ganarla:** Chano arrepentido en la cumbre y Quetzaón en el borde del cráter.
+- Puntúa de 1 a 5: ¿la torre se ve «bastante guapa» por fuera? ¿Cada piso se distingue? ¿Ocho combates
+  seguidos se hacen largos o bien? ¿La historia (Chano, el Sello, tu amigo campeón) te convence?
+
+**Nuevo (2026-12-14): elegir compañera pide desayunar antes con tu amigo** (y ponerle nombre). Empieza una
+partida y ve directo al museo: la doctora y las estatuas te mandan al bar. ¿Se entiende?
 
 **Nuevo (2026-12-13): ciudades grises, bosques con su suelo y bichos en los bosques** (lo que pediste).
 - **Ciudades:** Arrecife, Puerto del Rosario, Las Palmas, Santa Cruz, La Laguna, Puerto de la Cruz, Los

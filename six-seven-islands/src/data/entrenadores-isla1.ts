@@ -41,6 +41,7 @@ export interface DefEntrenador {
 /** Cómo se presenta cada clase de entrenador en el diálogo, por el principio de su id. */
 const OFICIO: Readonly<Record<string, string>> = {
   aprendiz: 'Aprendiz',
+  aspirante: 'Aspirante',
   estudiante: 'Estudiante',
   comandante: '{comandante}',
   luchador: 'Luchador',
@@ -97,6 +98,7 @@ const OFICIO: Readonly<Record<string, string>> = {
   soldado: 'Soldado de {rama}',
   // El corazón del Teide (guion-teide.ts).
   chano: 'Chano',
+  guardian: 'Guardián',
   guardiana: 'Guardiana',
   operario: 'Operario',
   geologo: 'Geólogo',

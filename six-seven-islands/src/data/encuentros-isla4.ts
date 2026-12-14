@@ -36,6 +36,15 @@ export const ENCUENTROS_ISLA4: TablaEncuentros = {
     { especie: 'c014-3', nivel: [55, 57], peso: 20 },
     { especie: 'c080', nivel: [55, 57], peso: 20 },
   ],
+  // La cumbre del Teide (56 a 58): lo que vuela por encima del mar de nubes y lo que vive en el cráter.
+  cumbre: [
+    { especie: 'c004-3', nivel: [56, 58], peso: 20 },
+    { especie: 'c009-3', nivel: [56, 58], peso: 20 },
+    { especie: 'c003-3', nivel: [56, 58], peso: 15 },
+    { especie: 'c083', nivel: [56, 58], peso: 15 },
+    { especie: 'c015-3', nivel: [56, 58], peso: 15 },
+    { especie: 'c032-2', nivel: [56, 58], peso: 15 },
+  ],
   // La Cueva del Hielo, tras la Liga.
   'teide-hielo': [
     { especie: 'c058-2', nivel: [58, 60], peso: 35 },

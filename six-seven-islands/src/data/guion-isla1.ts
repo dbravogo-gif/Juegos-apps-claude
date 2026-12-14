@@ -61,7 +61,16 @@ function estatua(tipo: string): Guion[string] {
       { texto: 'Ya puedes salir de Playa Blanca.' },
     ],
   };
-  return [{ sin: 'inicial-elegida', dialogo: elegir }, { dialogo: { lineas: HISTORIA[tipo] } }];
+  // Sin haber desayunado con tu amigo (y haberle puesto nombre), no se elige: la doctora te manda al bar
+  // (autor, 2026-12-14: «el protagonista puede elegir el inicial sin hablar con su colega y ponerle nombre»).
+  const antes: Dialogo = {
+    lineas: [...HISTORIA[tipo], { quien: DOCTORA, texto: '¡Eh, sin prisas! ¿Y tu amigo? Id a desayunar primero al bar de la plaza: las compañeras se eligen con calma.' }],
+  };
+  return [
+    { sin: 'inicial-elegida', con: 'amigo-conocido', dialogo: elegir },
+    { sin: 'inicial-elegida', dialogo: antes },
+    { dialogo: { lineas: HISTORIA[tipo] } },
+  ];
 }
 
 /** Lo que el anciano cuenta de la abuela de cada inicial. */
@@ -117,6 +126,22 @@ export const GUION_ISLA1: Guion = {
     },
   ],
   doctora: [
+    // Tras elegir, lo primero: las partidas guardadas de antes no tienen «amigo-conocido».
+    {
+      con: 'inicial-elegida',
+      dialogo: {
+        lineas: [{ quien: DOCTORA, texto: 'Cuida bien de tu compañera. Si no te hace caso, no te enfades: el anciano del pueblo conoce su historia mejor que nadie.' }],
+      },
+    },
+    {
+      sin: 'amigo-conocido',
+      dialogo: {
+        lineas: [
+          { quien: DOCTORA, texto: '¡Buenos días! Tú debes de ser {nombre}. ¿Y tu amigo? Me dijeron que veníais los dos.' },
+          { quien: DOCTORA, texto: 'Id a desayunar primero al bar de la plaza. Las seis compañeras no se van a mover de aquí.' },
+        ],
+      },
+    },
     {
       sin: 'inicial-elegida',
       dialogo: {
@@ -127,11 +152,6 @@ export const GUION_ISLA1: Guion = {
           { quien: DOCTORA, texto: 'Bajo las estatuas hay una inscripción antigua: «Siete pintaderas y seis leyendas: así se abre la montaña».' },
           { quien: DOCTORA, texto: 'Nadie sabe qué significa. Acércate a las estatuas, lee su historia y elige. Tómate tu tiempo.' },
         ],
-      },
-    },
-    {
-      dialogo: {
-        lineas: [{ quien: DOCTORA, texto: 'Cuida bien de tu compañera. Si no te hace caso, no te enfades: el anciano del pueblo conoce su historia mejor que nadie.' }],
       },
     },
   ],
@@ -233,6 +253,7 @@ export const GUION_ISLA1: Guion = {
           { quien: '{amigo}', texto: 'Mi abuela dice que en mi familia siempre se elige la misma leyenda. Ya veremos. Yo elijo lo que me dé la gana.' },
           { quien: '{amigo}', texto: 'Venga, termina el barraquito, que la doctora nos espera. Ve tú delante, que yo pago.' },
         ],
+        efecto: { condicion: 'amigo-conocido' },
       },
     },
     {

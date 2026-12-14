@@ -86,6 +86,20 @@ describe('historia: el bar y tu amigo', () => {
     expect(antes.lineas.every((l) => l.quien === '{amigo}')).toBe(true);
   });
 
+  it('no se elige compañera sin haber desayunado antes con tu amigo (y haberle puesto nombre)', () => {
+    // El desayuno con él, al que se le pone nombre antes (partida.ts, AMIGOS), cumple «amigo-conocido».
+    expect(elegirDialogo(LANZAROTE.guion, 'amigo', [], null)!.efecto?.condicion).toBe('amigo-conocido');
+    for (const tipo of ['planta', 'agua', 'infernal', 'roca', 'tierra', 'electrico']) {
+      const id = `estatua-${tipo}`;
+      expect(elegirDialogo(LANZAROTE.guion, id, [], null)!.efecto, `${id} sin el amigo`).toBeUndefined();
+      expect(elegirDialogo(LANZAROTE.guion, id, ['amigo-conocido'], null)!.efecto?.inicial, `${id} con el amigo`).toBe(tipo);
+      // Y ya elegida, ni con partidas guardadas de antes de la condición nueva se vuelve a elegir.
+      expect(elegirDialogo(LANZAROTE.guion, id, ['inicial-elegida'], tipo)!.efecto).toBeUndefined();
+    }
+    expect(elegirDialogo(LANZAROTE.guion, 'doctora', [], null)!.lineas.map((l) => l.texto).join(' ')).toContain('bar');
+    expect(elegirDialogo(LANZAROTE.guion, 'doctora', ['inicial-elegida'], 'agua')!.lineas[0]!.texto).toContain('Cuida bien');
+  });
+
   it('al salir del museo te llega su mensaje, con su nombre y su inicial', () => {
     const m = elegirDialogo(LANZAROTE.guion, 'mensaje-rival', ['inicial-elegida'], 'roca')!;
     expect(m.lineas[0].quien).toContain('{amigo}');

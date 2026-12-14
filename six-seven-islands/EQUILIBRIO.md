@@ -43,6 +43,10 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | Líder de Mental (Chipude) | 45/45/46/47 | 64 / 51 (81) | 100 | 111 | 128980 | 100 % | 100 % |
 | Líder de Planta (la Caldera) | 49/50/50/51 | 75 / 60 (95) | 122 | 146 | 219530 | 100 % | 100 % |
 | Chano y su comandante, 2 contra 2 (la puerta del Sello) | 57/58/59/56/57 | 77 / 61 (97) | 128 | 151 | 234230 | 100 % | 100 % |
+| Guardiana del volcán, Infernal y Roca (1.er piso de la Liga) | 57/57/57/58/58/58 | 80 / 64 (100) | 140 | 160 | 254430 | 100 % | 100 % |
+| Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga) | 60/60/60/60/60/60 | 83 / 66 (100) | 140 | 164 | 289430 | 87 % | 100 % |
+| Guardián de las estrellas, Mental y Oscuridad (7.º piso de la Liga) | 61/61/61/62/62/62 | 85 / 67 (100) | 140 | 166 | 309930 | 100 % | 100 % |
+| Tu amigo, campeón de la Liga (la cima) | 64/62/62/63/63/63 | 85 / 68 (100) | 140 | 167 | 320930 | 46 % | 100 % |
 
 ### Inicial de planta
 
@@ -58,6 +62,10 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | Líder de Mental (Chipude) | 45/45/46/47 | 64 / 51 (81) | 100 | 111 | 128980 | 100 % | 100 % |
 | Líder de Planta (la Caldera) | 49/50/50/51 | 75 / 60 (95) | 122 | 146 | 219530 | 100 % | 100 % |
 | Chano y su comandante, 2 contra 2 (la puerta del Sello) | 57/58/59/56/57 | 77 / 61 (97) | 128 | 151 | 234230 | 96 % | 99 % |
+| Guardiana del volcán, Infernal y Roca (1.er piso de la Liga) | 57/57/57/58/58/58 | 80 / 64 (100) | 140 | 160 | 254430 | 83 % | 98 % |
+| Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga) | 60/60/60/60/60/60 | 83 / 66 (100) | 140 | 164 | 289430 | 15 % | 93 % |
+| Guardián de las estrellas, Mental y Oscuridad (7.º piso de la Liga) | 61/61/61/62/62/62 | 85 / 67 (100) | 140 | 166 | 309930 | 82 % | 93 % |
+| Tu amigo, campeón de la Liga (la cima) | 64/62/62/63/63/63 | 85 / 68 (100) | 140 | 167 | 320930 | 43 % | 91 % |
 
 ### Inicial de infernal
 
@@ -73,6 +81,10 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | Líder de Mental (Chipude) | 45/45/46/47 | 64 / 51 (81) | 100 | 111 | 128980 | 100 % | 100 % |
 | Líder de Planta (la Caldera) | 49/50/50/51 | 75 / 60 (95) | 122 | 146 | 219530 | 100 % | 100 % |
 | Chano y su comandante, 2 contra 2 (la puerta del Sello) | 57/58/59/56/57 | 77 / 61 (97) | 128 | 151 | 234230 | 100 % | 100 % |
+| Guardiana del volcán, Infernal y Roca (1.er piso de la Liga) | 57/57/57/58/58/58 | 80 / 64 (100) | 140 | 160 | 254430 | 100 % | 100 % |
+| Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga) | 60/60/60/60/60/60 | 83 / 66 (100) | 140 | 164 | 289430 | 23 % | 99 % |
+| Guardián de las estrellas, Mental y Oscuridad (7.º piso de la Liga) | 61/61/61/62/62/62 | 85 / 67 (100) | 140 | 166 | 309930 | 99 % | 99 % |
+| Tu amigo, campeón de la Liga (la cima) | 64/62/62/63/63/63 | 85 / 68 (100) | 140 | 167 | 320930 | 87 % | 100 % |
 
 ### Inicial de roca
 
@@ -88,6 +100,10 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | Líder de Mental (Chipude) | 45/45/46/47 | 64 / 51 (81) | 100 | 111 | 128980 | 97 % | 98 % |
 | Líder de Planta (la Caldera) | 49/50/50/51 | 75 / 60 (95) | 122 | 146 | 219530 | 100 % | 100 % |
 | Chano y su comandante, 2 contra 2 (la puerta del Sello) | 57/58/59/56/57 | 77 / 61 (97) | 128 | 151 | 234230 | 99 % | 100 % |
+| Guardiana del volcán, Infernal y Roca (1.er piso de la Liga) | 57/57/57/58/58/58 | 80 / 64 (100) | 140 | 160 | 254430 | 99 % | 100 % |
+| Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga) | 60/60/60/60/60/60 | 83 / 66 (100) | 140 | 164 | 289430 | 53 % | 92 % |
+| Guardián de las estrellas, Mental y Oscuridad (7.º piso de la Liga) | 61/61/61/62/62/62 | 85 / 67 (100) | 140 | 166 | 309930 | 26 % | 93 % |
+| Tu amigo, campeón de la Liga (la cima) | 64/62/62/63/63/63 | 85 / 68 (100) | 140 | 167 | 320930 | 75 % | 97 % |
 
 ### Inicial de tierra
 
@@ -103,6 +119,10 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | Líder de Mental (Chipude) | 45/45/46/47 | 64 / 51 (81) | 100 | 111 | 128980 | 100 % | 100 % |
 | Líder de Planta (la Caldera) | 49/50/50/51 | 75 / 60 (95) | 122 | 146 | 219530 | 100 % | 100 % |
 | Chano y su comandante, 2 contra 2 (la puerta del Sello) | 57/58/59/56/57 | 77 / 61 (97) | 128 | 151 | 234230 | 100 % | 100 % |
+| Guardiana del volcán, Infernal y Roca (1.er piso de la Liga) | 57/57/57/58/58/58 | 79 / 63 (100) | 140 | 160 | 254430 | 100 % | 100 % |
+| Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga) | 60/60/60/60/60/60 | 82 / 65 (100) | 140 | 164 | 289430 | 50 % | 100 % |
+| Guardián de las estrellas, Mental y Oscuridad (7.º piso de la Liga) | 61/61/61/62/62/62 | 84 / 67 (100) | 140 | 166 | 309930 | 100 % | 100 % |
+| Tu amigo, campeón de la Liga (la cima) | 64/62/62/63/63/63 | 85 / 67 (100) | 140 | 167 | 320930 | 94 % | 100 % |
 
 ### Inicial de electrico
 
@@ -118,6 +138,10 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | Líder de Mental (Chipude) | 45/45/46/47 | 64 / 51 (81) | 100 | 111 | 128980 | 100 % | 100 % |
 | Líder de Planta (la Caldera) | 49/50/50/51 | 75 / 60 (95) | 122 | 146 | 219530 | 100 % | 100 % |
 | Chano y su comandante, 2 contra 2 (la puerta del Sello) | 57/58/59/56/57 | 77 / 61 (97) | 128 | 151 | 234230 | 99 % | 100 % |
+| Guardiana del volcán, Infernal y Roca (1.er piso de la Liga) | 57/57/57/58/58/58 | 79 / 63 (100) | 140 | 160 | 254430 | 95 % | 100 % |
+| Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga) | 60/60/60/60/60/60 | 82 / 65 (100) | 140 | 164 | 289430 | 100 % | 100 % |
+| Guardián de las estrellas, Mental y Oscuridad (7.º piso de la Liga) | 61/61/61/62/62/62 | 84 / 66 (100) | 140 | 166 | 309930 | 98 % | 100 % |
+| Tu amigo, campeón de la Liga (la cima) | 64/62/62/63/63/63 | 84 / 67 (100) | 140 | 167 | 320930 | 89 % | 97 % |
 
 ## Golpes contra cada jefe (skill `rpg`)
 
@@ -136,6 +160,10 @@ Tu inicial al nivel con que llegas (perfil «normal») contra cada criatura del 
 | Líder de Mental (Chipude) | Krantacor 64 (530) | Mentug 45 (330): 1 · 7; Petrowstal 45 (460): 1 · 4; Extravious 46 (278): 1 · 6; Glacient 47 (490): 2 · 4 |
 | Líder de Planta (la Caldera) | Krantacor 75 (530) | Floralmia 49 (450): 2 · 4; Euphoraz 50 (475): 2 · 3; Dragalis 50 (480): 2 · 4; Lizatox 51 (515): 2 · 3 |
 | Chano y su comandante, 2 contra 2 (la puerta del Sello) | Krantacor 77 (530) | Quimfernum 57 (519): 1 · 7; Rockflare 58 (460): 1 · 5; Tibicena 59 (465): 1 · 5; Malpax 56 (460): 1 · 8; Nictorite 57 (380): 1 · 6 |
+| Guardiana del volcán, Infernal y Roca (1.er piso de la Liga) | Krantacor 80 (530) | Ishiradon 57 (495): 1 · 4; Beetlex 57 (495): 1 · 5; Colossoreps 57 (515): 1 · 4; Rockflare 58 (460): 1 · 7; Malpax 58 (460): 1 · 7; Quimfernum 58 (519): 1 · 7 |
+| Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga) | Krantacor 83 (530) | Sierpajable 60 (468): 2 · 6; Mormentus 60 (487): 2 · 4; Deadyard 60 (490): 1 · 3; Ironplasm 60 (500): 2 · 6; Terracán 60 (523): 1 · 6; Quantum 60 (600): 1 · 2 |
+| Guardián de las estrellas, Mental y Oscuridad (7.º piso de la Liga) | Krantacor 85 (530) | Burnet 61 (460): 2 · 5; Petrowstal 61 (460): 1 · 6; Psitug 61 (470): 1 · 6; Glacient 62 (490): 1 · 4; Seabrune 62 (468): 2 · 5; Extrasion 62 (518): 1 · 4 |
+| Tu amigo, campeón de la Liga (la cima) | Krantacor 85 (530) | Umbrayo 64 (530): 2 · 2; Tibicena 62 (465): 1 · 5; Presarox 62 (500): 2 · 5; Squititan 63 (535): 3 · 5; Koloi 63 (525): 2 · 3; Estratojet 63 (540): 1 · 8 |
 
 ### Inicial de planta
 
@@ -150,6 +178,10 @@ Tu inicial al nivel con que llegas (perfil «normal») contra cada criatura del 
 | Líder de Mental (Chipude) | Transcecko 64 (547) | Mentug 45 (330): 1 · 8; Petrowstal 45 (460): 1 · 4; Extravious 46 (278): 1 · 14; Glacient 47 (490): 2 · 2 |
 | Líder de Planta (la Caldera) | Transcecko 75 (547) | Floralmia 49 (450): 1 · 10; Euphoraz 50 (475): 1 · 2; Dragalis 50 (480): 2 · 12; Lizatox 51 (515): 1 · 3 |
 | Chano y su comandante, 2 contra 2 (la puerta del Sello) | Transcecko 77 (547) | Quimfernum 57 (519): 2 · 2; Rockflare 58 (460): 1 · 3; Tibicena 59 (465): 1 · 2; Malpax 56 (460): 1 · 2; Nictorite 57 (380): 1 · 3 |
+| Guardiana del volcán, Infernal y Roca (1.er piso de la Liga) | Transcecko 80 (547) | Ishiradon 57 (495): 1 · 3; Beetlex 57 (495): 1 · 3; Colossoreps 57 (515): 1 · 3; Rockflare 58 (460): 1 · 3; Malpax 58 (460): 1 · 2; Quimfernum 58 (519): 1 · 2 |
+| Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga) | Transcecko 83 (547) | Sierpajable 60 (468): 1 · 8; Mormentus 60 (487): 2 · 3; Deadyard 60 (490): 2 · 3; Ironplasm 60 (500): 2 · 3; Terracán 60 (523): 1 · 2; Quantum 60 (600): 1 · 3 |
+| Guardián de las estrellas, Mental y Oscuridad (7.º piso de la Liga) | Transcecko 85 (547) | Burnet 61 (460): 1 · 2; Petrowstal 61 (460): 1 · 5; Psitug 61 (470): 2 · 8; Glacient 62 (490): 2 · 2; Seabrune 62 (468): 1 · 2; Extrasion 62 (518): 2 · 7 |
+| Tu amigo, campeón de la Liga (la cima) | Transcecko 85 (547) | Mimiflam 64 (538): 2 · 2; Tibicena 62 (465): 1 · 2; Presarox 62 (500): 2 · 3; Squititan 63 (535): 1 · 2; Koloi 63 (525): 1 · 4; Estratojet 63 (540): 1 · 3 |
 
 ### Inicial de infernal
 
@@ -164,6 +196,10 @@ Tu inicial al nivel con que llegas (perfil «normal») contra cada criatura del 
 | Líder de Mental (Chipude) | Mimiflam 64 (538) | Mentug 45 (330): 1 · 9; Petrowstal 45 (460): 1 · 6; Extravious 46 (278): 1 · 12; Glacient 47 (490): 1 · 6 |
 | Líder de Planta (la Caldera) | Mimiflam 75 (538) | Floralmia 49 (450): 1 · 15; Euphoraz 50 (475): 1 · 9; Dragalis 50 (480): 1 · 12; Lizatox 51 (515): 1 · 12 |
 | Chano y su comandante, 2 contra 2 (la puerta del Sello) | Mimiflam 77 (538) | Quimfernum 57 (519): 2 · 3; Rockflare 58 (460): 1 · 3; Tibicena 59 (465): 1 · 3; Malpax 56 (460): 1 · 4; Nictorite 57 (380): 1 · 5 |
+| Guardiana del volcán, Infernal y Roca (1.er piso de la Liga) | Mimiflam 80 (538) | Ishiradon 57 (495): 1 · 3; Beetlex 57 (495): 1 · 4; Colossoreps 57 (515): 1 · 3; Rockflare 58 (460): 1 · 4; Malpax 58 (460): 2 · 4; Quimfernum 58 (519): 2 · 3 |
+| Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga) | Mimiflam 83 (538) | Sierpajable 60 (468): 2 · 2; Mormentus 60 (487): 2 · 6; Deadyard 60 (490): 1 · 6; Ironplasm 60 (500): 1 · 8; Terracán 60 (523): 1 · 2; Quantum 60 (600): 2 · 5 |
+| Guardián de las estrellas, Mental y Oscuridad (7.º piso de la Liga) | Mimiflam 85 (538) | Burnet 61 (460): 1 · 2; Petrowstal 61 (460): 1 · 6; Psitug 61 (470): 2 · 8; Glacient 62 (490): 1 · 5; Seabrune 62 (468): 1 · 2; Extrasion 62 (518): 2 · 5 |
+| Tu amigo, campeón de la Liga (la cima) | Mimiflam 85 (538) | Reactolito 64 (548): 1 · 3; Tibicena 62 (465): 1 · 4; Presarox 62 (500): 2 · 3; Squititan 63 (535): 1 · 3; Koloi 63 (525): 1 · 2; Estratojet 63 (540): 1 · 8 |
 
 ### Inicial de roca
 
@@ -178,6 +214,10 @@ Tu inicial al nivel con que llegas (perfil «normal») contra cada criatura del 
 | Líder de Mental (Chipude) | Reactolito 64 (548) | Mentug 45 (330): 1 · 5; Petrowstal 45 (460): 1 · 4; Extravious 46 (278): 1 · 7; Glacient 47 (490): 1 · 3 |
 | Líder de Planta (la Caldera) | Reactolito 75 (548) | Floralmia 49 (450): 1 · 8; Euphoraz 50 (475): 1 · 8; Dragalis 50 (480): 1 · 7; Lizatox 51 (515): 1 · 7 |
 | Chano y su comandante, 2 contra 2 (la puerta del Sello) | Reactolito 77 (548) | Quimfernum 57 (519): 1 · 10; Rockflare 58 (460): 1 · 8; Tibicena 59 (465): 1 · 5; Malpax 56 (460): 1 · 16; Nictorite 57 (380): 1 · 8 |
+| Guardiana del volcán, Infernal y Roca (1.er piso de la Liga) | Reactolito 80 (548) | Ishiradon 57 (495): 1 · 4; Beetlex 57 (495): 1 · 7; Colossoreps 57 (515): 2 · 7; Rockflare 58 (460): 1 · 8; Malpax 58 (460): 1 · 16; Quimfernum 58 (519): 1 · 11 |
+| Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga) | Reactolito 83 (548) | Sierpajable 60 (468): 3 · 3; Mormentus 60 (487): 1 · 6; Deadyard 60 (490): 2 · 6; Ironplasm 60 (500): 3 · 5; Terracán 60 (523): 2 · 2; Quantum 60 (600): 1 · 5 |
+| Guardián de las estrellas, Mental y Oscuridad (7.º piso de la Liga) | Reactolito 85 (548) | Burnet 61 (460): 1 · 4; Petrowstal 61 (460): 1 · 4; Psitug 61 (470): 1 · 4; Glacient 62 (490): 1 · 3; Seabrune 62 (468): 2 · 4; Extrasion 62 (518): 1 · 3 |
+| Tu amigo, campeón de la Liga (la cima) | Reactolito 85 (548) | Krantacor 64 (530): 2 · 3; Tibicena 62 (465): 1 · 5; Presarox 62 (500): 1 · 11; Squititan 63 (535): 1 · 5; Koloi 63 (525): 1 · 5; Estratojet 63 (540): 1 · 14 |
 
 ### Inicial de tierra
 
@@ -192,6 +232,10 @@ Tu inicial al nivel con que llegas (perfil «normal») contra cada criatura del 
 | Líder de Mental (Chipude) | Sunaiki 64 (530) | Mentug 45 (330): 1 · 8; Petrowstal 45 (460): 1 · 5; Extravious 46 (278): 1 · 6; Glacient 47 (490): 1 · 2 |
 | Líder de Planta (la Caldera) | Sunaiki 75 (530) | Floralmia 49 (450): 1 · 4; Euphoraz 50 (475): 1 · 3; Dragalis 50 (480): 2 · 4; Lizatox 51 (515): 2 · 3 |
 | Chano y su comandante, 2 contra 2 (la puerta del Sello) | Sunaiki 77 (530) | Quimfernum 57 (519): 1 · 4; Rockflare 58 (460): 1 · 5; Tibicena 59 (465): 1 · 2; Malpax 56 (460): 1 · 5; Nictorite 57 (380): 1 · 3 |
+| Guardiana del volcán, Infernal y Roca (1.er piso de la Liga) | Sunaiki 79 (530) | Ishiradon 57 (495): 1 · 4; Beetlex 57 (495): 2 · 8; Colossoreps 57 (515): 1 · 6; Rockflare 58 (460): 1 · 6; Malpax 58 (460): 1 · 4; Quimfernum 58 (519): 1 · 4 |
+| Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga) | Sunaiki 82 (530) | Sierpajable 60 (468): 2 · 3; Mormentus 60 (487): 1 · 3; Deadyard 60 (490): 1 · 3; Ironplasm 60 (500): 1 · 4; Terracán 60 (523): 2 · 3; Quantum 60 (600): 1 · 3 |
+| Guardián de las estrellas, Mental y Oscuridad (7.º piso de la Liga) | Sunaiki 84 (530) | Burnet 61 (460): 1 · 2; Petrowstal 61 (460): 1 · 5; Psitug 61 (470): 1 · 6; Glacient 62 (490): 1 · 2; Seabrune 62 (468): 2 · 2; Extrasion 62 (518): 1 · 4 |
+| Tu amigo, campeón de la Liga (la cima) | Sunaiki 85 (530) | Transcecko 64 (547): 1 · 2; Tibicena 62 (465): 1 · 2; Presarox 62 (500): 2 · 253; Squititan 63 (535): 3 · 3; Koloi 63 (525): 2 · 7; Estratojet 63 (540): 2 · 9 |
 
 ### Inicial de electrico
 
@@ -206,6 +250,10 @@ Tu inicial al nivel con que llegas (perfil «normal») contra cada criatura del 
 | Líder de Mental (Chipude) | Umbrayo 64 (530) | Mentug 45 (330): 1 · 9; Petrowstal 45 (460): 1 · 5; Extravious 46 (278): 1 · 10; Glacient 47 (490): 1 · 4 |
 | Líder de Planta (la Caldera) | Umbrayo 75 (530) | Floralmia 49 (450): 1 · 7; Euphoraz 50 (475): 1 · 5; Dragalis 50 (480): 1 · 6; Lizatox 51 (515): 1 · 6 |
 | Chano y su comandante, 2 contra 2 (la puerta del Sello) | Umbrayo 77 (530) | Quimfernum 57 (519): 1 · 4; Rockflare 58 (460): 2 · 4; Tibicena 59 (465): 1 · 6; Malpax 56 (460): 1 · 4; Nictorite 57 (380): 1 · 5 |
+| Guardiana del volcán, Infernal y Roca (1.er piso de la Liga) | Umbrayo 79 (530) | Ishiradon 57 (495): 2 · 3; Beetlex 57 (495): 2 · 5; Colossoreps 57 (515): 2 · 3; Rockflare 58 (460): 2 · 5; Malpax 58 (460): 2 · 5; Quimfernum 58 (519): 2 · 4 |
+| Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga) | Umbrayo 82 (530) | Sierpajable 60 (468): 2 · 3; Mormentus 60 (487): 1 · 8; Deadyard 60 (490): 1 · 4; Ironplasm 60 (500): 1 · 12; Terracán 60 (523): 2 · 3; Quantum 60 (600): 1 · 7 |
+| Guardián de las estrellas, Mental y Oscuridad (7.º piso de la Liga) | Umbrayo 84 (530) | Burnet 61 (460): 1 · 4; Petrowstal 61 (460): 1 · 5; Psitug 61 (470): 1 · 7; Glacient 62 (490): 1 · 4; Seabrune 62 (468): 1 · 4; Extrasion 62 (518): 1 · 6 |
+| Tu amigo, campeón de la Liga (la cima) | Umbrayo 84 (530) | Sunaiki 64 (530): 1 · 2; Tibicena 62 (465): 1 · 7; Presarox 62 (500): 2 · 3; Squititan 63 (535): 1 · 5; Koloi 63 (525): 2 · 2; Estratojet 63 (540): 1 · 15 |
 
 ## Los tres perfiles (inicial de agua)
 
@@ -223,6 +271,10 @@ Nivel de la inicial al llegar a cada jefe; entre paréntesis, si toda la experie
 | Líder de Mental (Chipude) | 35 (44) | 64 (81) | 65 (82) |
 | Líder de Planta (la Caldera) | 40 (50) | 75 (95) | 76 (96) |
 | Chano y su comandante, 2 contra 2 (la puerta del Sello) | 41 (52) | 77 (97) | 77 (98) |
+| Guardiana del volcán, Infernal y Roca (1.er piso de la Liga) | 48 (61) | 80 (100) | 81 (100) |
+| Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga) | 55 (70) | 83 (100) | 84 (100) |
+| Guardián de las estrellas, Mental y Oscuridad (7.º piso de la Liga) | 59 (74) | 85 (100) | 85 (100) |
+| Tu amigo, campeón de la Liga (la cima) | 60 (76) | 85 (100) | 86 (100) |
 
 ## El dinero que hay en cada isla
 
@@ -231,6 +283,6 @@ Nivel de la inicial al llegar a cada jefe; entre paréntesis, si toda la experie
 | Lanzarote | 3650 |
 | Fuerteventura | 9190 |
 | Gran Canaria | 19500 |
-| Tenerife | 82080 |
+| Tenerife | 168180 |
 | La Gomera | 47680 |
 | La Palma | 93000 |

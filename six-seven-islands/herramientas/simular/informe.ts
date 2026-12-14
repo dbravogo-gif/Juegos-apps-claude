@@ -16,6 +16,10 @@ const NOMBRE_JEFE: Record<string, string> = {
   'lider-mental': 'Líder de Mental (Chipude)',
   'lider-planta': 'Líder de Planta (la Caldera)',
   'chano-sello': 'Chano y su comandante, 2 contra 2 (la puerta del Sello)',
+  'guardiana-volcan': 'Guardiana del volcán, Infernal y Roca (1.er piso de la Liga)',
+  'guardiana-antiguos': 'Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga)',
+  'guardian-estrellas': 'Guardián de las estrellas, Mental y Oscuridad (7.º piso de la Liga)',
+  'amigo-liga': 'Tu amigo, campeón de la Liga (la cima)',
 };
 
 export function informe(fecha: string): string {

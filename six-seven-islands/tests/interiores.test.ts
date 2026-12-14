@@ -176,7 +176,7 @@ describe('diálogos', () => {
   });
 
   it('a la pregunta, decir que no (o cancelar) no aplica el efecto', () => {
-    const d = elegirDialogo(GUION_ISLA1, 'estatua-agua', [], null)!;
+    const d = elegirDialogo(GUION_ISLA1, 'estatua-agua', ['amigo-conocido'], null)!;
     expect(leer(abrirDialogo(d), false).efectos).toEqual([]);
     const s = abrirDialogo(d);
     while (s.tramo !== 'pregunta') {
@@ -189,7 +189,7 @@ describe('diálogos', () => {
   });
 
   it('machacar la tecla de interactuar ante una estatua no elige nada sin querer', () => {
-    const s = abrirDialogo(elegirDialogo(GUION_ISLA1, 'estatua-planta', [], null)!);
+    const s = abrirDialogo(elegirDialogo(GUION_ISLA1, 'estatua-planta', ['amigo-conocido'], null)!);
     const efectos: Efecto[] = [];
     for (let i = 0; i < 60; i++) {
       pasoDialogo(s);
@@ -208,7 +208,7 @@ describe('diálogos', () => {
 
   it('elegir una estatua elige la inicial y abre el paso; después solo cuenta su historia', () => {
     for (const tipo of ['planta', 'agua', 'infernal', 'roca', 'tierra']) {
-      const { efectos } = leer(abrirDialogo(elegirDialogo(GUION_ISLA1, `estatua-${tipo}`, [], null)!), true);
+      const { efectos } = leer(abrirDialogo(elegirDialogo(GUION_ISLA1, `estatua-${tipo}`, ['amigo-conocido'], null)!), true);
       expect(efectos).toEqual([{ condicion: 'inicial-elegida', inicial: tipo }]);
       const luego = elegirDialogo(GUION_ISLA1, `estatua-${tipo}`, ['inicial-elegida'], tipo)!;
       expect(luego.pregunta).toBeUndefined();

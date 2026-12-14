@@ -275,6 +275,8 @@ export const AMBIENTE: Record<string, { mar?: number; viento?: number; volcan?: 
   cristianos: { mar: 0.8, pajaros: 0.3, viento: 0.2 },
   gigantes: { mar: 0.9, viento: 0.5 },
   canadas: { viento: 0.9 },
+  // La cumbre del Teide: solo viento, más fuerte que en Las Cañadas.
+  cumbre: { viento: 1 },
   // La Gomera.
   sansebastian: { mar: 0.8, pajaros: 0.3, viento: 0.2 },
   hermigua: { mar: 0.5, pajaros: 0.7, viento: 0.3 },

@@ -120,7 +120,7 @@ export const RECORRIDOS: readonly Recorrido[] = [
     ],
     jefes: ['lider-planta'],
   },
-  // De vuelta en Tenerife (TEIDE-Y-LIGA.md): la puerta del Sello y el corazón del Teide.
+  // De vuelta en Tenerife (TEIDE-Y-LIGA.md): la puerta del Sello, el corazón del Teide, la cumbre y la Liga.
   {
     isla: 4,
     tramos: [
@@ -128,8 +128,18 @@ export const RECORRIDOS: readonly Recorrido[] = [
       { zona: 'teide-galerias', entrenadores: [f('soldado-galerias-1'), f('soldado-galerias-2'), f('soldado-galerias-3')] },
       { zona: 'teide-lago', entrenadores: [f('soldado-lago')] },
       { zona: 'teide-camara', entrenadores: [o('soldado-camara-1'), f('soldado-camara-2')] },
+      // El teleférico a la cumbre y la Liga, un guardián por piso y el campeón arriba.
+      { zona: 'cumbre', entrenadores: [f('aspirante-cumbre-1'), o('aspirante-cumbre-2')] },
+      { zona: 'liga-volcan', entrenadores: [f('guardiana-volcan')] },
+      { zona: 'liga-tormenta', entrenadores: [f('guardian-tormenta')] },
+      { zona: 'liga-laurisilva', entrenadores: [f('guardiana-laurisilva')] },
+      { zona: 'liga-nubes', entrenadores: [f('guardian-nubes')] },
+      { zona: 'liga-antiguos', entrenadores: [f('guardiana-antiguos')] },
+      { zona: 'liga-terrero', entrenadores: [f('guardian-terrero')] },
+      { zona: 'liga-estrellas', entrenadores: [f('guardian-estrellas')] },
+      { zona: 'liga-cima', entrenadores: [f('amigo-liga')] },
     ],
-    jefes: ['chano-sello'],
+    jefes: ['chano-sello', 'guardiana-volcan', 'guardiana-antiguos', 'guardian-estrellas', 'amigo-liga'],
   },
 ];
 

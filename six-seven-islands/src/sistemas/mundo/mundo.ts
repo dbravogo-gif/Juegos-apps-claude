@@ -21,7 +21,7 @@ import { bocaCueva } from './kit';
 import { VARIANTES, piezaKit, type PiezaKit } from './kit';
 import { geometriaEspuma, geometriaPiezasMar, planMar } from './mar';
 import { DATOS_COMBATE_PRUEBA } from '../../data/combate-prueba';
-import { AZOTEA_PLANA, EDIFICIOS_MESHY, ESTIRAR, GIMNASIOS_MESHY, REFUGIO_MESHY, TIENDAS_MESHY, TIENDAS_PROPIAS, claveEdificio } from '../../data/edificios-meshy';
+import { AZOTEA_PLANA, EDIFICIOS_MESHY, ESTIRAR, GIMNASIOS_MESHY, REFUGIO_MESHY, SALAS_MESHY, TIENDAS_MESHY, TIENDAS_PROPIAS, claveEdificio } from '../../data/edificios-meshy';
 import { aMaterialDelJuego, cargarModelo, rutaModelo } from '../../arte/modelos';
 
 const OCULTA = new Matrix4().makeScale(0, 0, 0);
@@ -302,13 +302,14 @@ export class Mundo implements Subsistema {
           // Tiendas, refugios y gimnasios de Meshy (EDIFICIOS.md), con la puerta pintada en el centro
           // de la fachada.
           const modelo =
-            uso === 'tienda'
+            (sala && SALAS_MESHY[sala]) ??
+            (uso === 'tienda'
               ? ((sala && TIENDAS_PROPIAS[sala]) ?? TIENDAS_MESHY[pseudo(e.casillas[0]) % TIENDAS_MESHY.length])
               : uso === 'refugio'
                 ? REFUGIO_MESHY
                 : uso === 'gimnasio'
                   ? GIMNASIOS_MESHY[m.zonas.get(zona)!.gimnasio ?? m.isla.gimnasio ?? '']
-                  : undefined;
+                  : undefined);
           if (modelo) {
             this.colocarMeshy(modelo, e, cx, cz, base, puerta);
             continue;
