@@ -11,6 +11,7 @@
 
 import { compactarCaja, enCaja, type Hueco } from '../../core/caja';
 import { marcarBrillo } from '../../core/brillo';
+import { crecer, crecerTodo, progresoBrote, sembrar } from '../../core/brotes';
 import { PASOS_POR_CASILLA, avanzar, cambiarDePiso, crearExploracion, cumplir, entrar, interactuar, salir, type EstadoExplorar, type EventoExplorar } from '../../core/explorar';
 import { abrirDialogo, elegirDialogo, lineaActual, objetivoActual, pasoDialogo, pulsar, type Dialogo, type Efecto, type EstadoDialogo, type Tecla } from '../../core/guion';
 import { destinosBarco } from '../../core/barco';
@@ -136,6 +137,8 @@ export class Partida implements Subsistema {
   private viajePendiente: number | null = null;
   /** La regata que empieza al acabar el diálogo del juez (el gimnasio de Agua). */
   private regataPendiente: string | null = null;
+  /** Lo plantado en el gimnasio de la Caldera que aún crece: los pasos que le faltan (core/brotes.ts). */
+  private readonly brotando = new Map<string, number>();
   /** El silbo que empieza al acabar el diálogo del silbador (el gimnasio de Chipude). */
   private silboPendiente: string | null = null;
   private silbador = '';
@@ -500,6 +503,9 @@ export class Partida implements Subsistema {
       this.estado.recogidos = [...e.recogidos];
       this.estado.inicial = e.inicial;
     }
+    // Lo plantado en la Caldera que no llegó a crecer, crece ya: los pasos que faltaban no se guardan.
+    this.brotando.clear();
+    crecerTodo(this.estado.condiciones);
     this.equipo = cambiarRetiradas(g.equipo, ESPECIES_RETIRADAS, DATOS);
     this.caja = cambiarRetiradas(g.caja ?? [], ESPECIES_RETIRADAS, DATOS);
     this.capturadas.clear();
@@ -591,6 +597,13 @@ export class Partida implements Subsistema {
     for (const ev of eventos) {
       this.atender(ev);
       if (this.modo !== 'explorar') break;
+    }
+    // Al terminar un paso crece lo plantado en la Caldera (a los tres pasos, un puente de raíces).
+    if (antes > 0 && this.estado.paso === 0 && this.brotando.size > 0) {
+      for (const _ of crecer(this.estado.condiciones, this.brotando)) {
+        this.ctx.eventos.emit('sonido:tocar', { nombre: 'brilloLargo' });
+        this.guardar();
+      }
     }
     // Al terminar un paso, ¿le ve algún entrenador? También dentro (los aprendices del gimnasio).
     // Sin criaturas en pie, no retan.
@@ -874,6 +887,14 @@ export class Partida implements Subsistema {
           this.guardar();
         }
         break;
+      case 'sembrar':
+        if (ev.sembrado) this.abrir({ lineas: [{ texto: 'La semilla ya está plantada. Da unos pasos y verás cómo brota.' }] }, 'brote');
+        else if (sembrar(this.estado.condiciones, this.brotando, ev.id)) {
+          this.ctx.eventos.emit('sonido:tocar', { nombre: 'objeto' });
+          this.abrir({ lineas: [{ texto: 'Plantas la semilla en la tierra negra. Algo se mueve bajo el barro…' }] }, 'brote');
+          this.guardar();
+        } else this.abrir({ lineas: [{ texto: 'Tierra negra y húmeda en mitad del cauce. Con una semilla de los jardineros, aquí brotaría algo.' }] }, 'brote');
+        break;
       case 'pescar':
         // Sin una criatura en pie no se lucha: mejor no sacar nada del agua.
         if (!this.equipo.some((c) => c.vida > 0)) {
@@ -981,6 +1002,11 @@ export class Partida implements Subsistema {
     this.espera = ESPERA_TRAS_DIALOGO;
     this.entrada.olvidar();
     this.guardar();
+  }
+
+  /** Cuánto ha crecido el brote `id` de la Caldera (para dibujarlo): de 0, sin plantar, a 1, puente. */
+  progresoBrote(id: string): number {
+    return progresoBrote(this.estado.condiciones, this.brotando, id);
   }
 
   /**

@@ -33,7 +33,7 @@ export const MEDALLAS: readonly DefMedalla[] = [
   { isla: 3, nombre: 'Gran Canaria', gimnasio: 'Eléctrico y Lucha', condicion: 'gimnasio3-vencido' },
   { isla: 4, nombre: 'Tenerife', gimnasio: 'Agua', condicion: 'gimnasio4-vencido' },
   { isla: 5, nombre: 'La Gomera', gimnasio: 'Mental', condicion: 'gimnasio5-vencido' },
-  { isla: 6, nombre: 'La Palma', gimnasio: null, condicion: null },
+  { isla: 6, nombre: 'La Palma', gimnasio: 'Planta', condicion: 'gimnasio6-vencido' },
   // La última, en la isla escondida (autor, 2026-11-15): siete en total. La de Gran Canaria es una
   // sola pintadera partida a la mitad, una por cada uno de sus dos gimnasios.
   { isla: 7, nombre: 'El Hierro', gimnasio: null, condicion: null, secreta: true },

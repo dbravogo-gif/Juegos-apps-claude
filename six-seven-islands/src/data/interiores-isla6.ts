@@ -3,6 +3,7 @@
 // Fuencaliente.
 
 import type { DefInterior } from '../core/mundo';
+import { GIMNASIO_CALDERA } from './gimnasio-caldera';
 import { ISLA_6, PUERTAS_ISLA6 } from './isla6';
 import { generarInteriores, vive, type DefSala } from './interiores-isla1';
 
@@ -26,10 +27,9 @@ const SALAS: Record<string, DefSala> = {
   'casa-llanos-2': { nombre: 'Casa de Los Llanos', gente: vive('vecino-llanos-2', 'Trabajo en las plataneras desde los doce años. Un racimo bueno pesa más que mi sobrino.') },
   'refugio-caldera': { nombre: 'Refugio de la Caldera', gente: vive('enfermera-caldera') },
   'tienda-caldera': { nombre: 'Tienda de la Caldera', gente: vive('tendero-caldera') },
-  'gimnasio-caldera': { nombre: 'Gimnasio de la Caldera', vacia: true, gente: vive('cuidadora-gimnasio-caldera', 'El líder de la Caldera ha subido a la cumbre y no ha vuelto. Cuando baje, el gimnasio abrirá sus pruebas: vuelve entonces.') },
   'refugio-fuencaliente': { nombre: 'Refugio de Fuencaliente', gente: vive('enfermera-fuencaliente') },
   'casa-fuencaliente-1': { nombre: 'Casa de Fuencaliente', gente: vive('vecina-fuencaliente-1', 'Cuando reventó el Teneguía yo era una niña. El cielo se puso rojo y el suelo temblaba bajo la cama.') },
   'casa-fuencaliente-2': { nombre: 'Casa de Fuencaliente', juguetes: true, gente: vive('nino-fuencaliente', '¡Mi tío trabaja en las salinas! Me trae sal en un bote, y yo se la echo a todo. Hasta al chocolate.') },
 };
 
-export const INTERIORES_ISLA6: readonly DefInterior[] = generarInteriores(ISLA_6, PUERTAS_ISLA6, SALAS, []);
+export const INTERIORES_ISLA6: readonly DefInterior[] = generarInteriores(ISLA_6, PUERTAS_ISLA6, SALAS, [GIMNASIO_CALDERA]);

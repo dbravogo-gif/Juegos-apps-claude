@@ -14,6 +14,7 @@ const NOMBRE_JEFE: Record<string, string> = {
   'lider-lucha': 'Los dos líderes, 2 contra 2 (Agaete)',
   'lider-agua': 'Líder de Agua (Puerto de la Cruz)',
   'lider-mental': 'Líder de Mental (Chipude)',
+  'lider-planta': 'Líder de Planta (la Caldera)',
 };
 
 export function informe(fecha: string): string {

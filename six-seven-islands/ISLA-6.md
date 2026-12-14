@@ -7,7 +7,7 @@ Fuerteventura). Lo antiguo de `LA-PALMA.md` es la isla 1 que fue y solo vale de 
 
 ⚠️ Excepción R1 (anunciada): es una tarea grande y el autor pidió construirla sin plan previo, así que
 este documento es el plan y se construye por fases. Lo que es suyo según su regla del 2026-11-22
-(la **mecánica del gimnasio**) no se construye hasta que elija: la sala queda vacía, como la de Chipude.
+(la **mecánica del gimnasio**) no se construía hasta que eligiera; el 2026-12-14 se hizo con la recomendada (fase 4).
 
 ## El recorrido (propuesta de Claude; geografía de memoria, confianza media, simplificada)
 
@@ -112,4 +112,16 @@ montañera (obligatoria).
 - Entrenadores: 31 en la isla, 13 obligatorios (42 %). La prueba de obligatorios abre ahora las X de cada isla,
   porque una X también es una entrada de su zona.
 
-Fase 4 (el gimnasio, cuando el autor elija su mecánica, y la revisión del probador): pendiente.
+**Fase 4, el gimnasio, hecho (2026-12-14) con la opción A, los brotes** (⚠️ excepción a la regla del
+2026-11-22: el autor no podía elegir y pidió avanzar; se cambia si prefiere otra). Sala de 19 × 23
+(`gimnasio-caldera.ts`) cruzada por tres ríos. Cada río tiene dos montones de tierra negra (X): uno lleva al
+aprendiz de su tramo y el otro a un rincón con un premio. Un jardinero en cada tramo te da **una semilla**
+(condición `semilla`; solo se lleva una). La plantas mirando a la tierra negra y, **a los tres pasos**, crece un
+puente de raíces (`brote:<id>`; núcleo en `core/brotes.ts`). Así eliges qué orilla abrir primero, y para el
+rincón hay que volver a por otra semilla. Setos (`=`) y pinos (`#`) separan los tramos.
+- Aprendices obligatorios a 47-49 y líder de Planta a 49/50/50/51 (Floralmia, Euphoraz, Dragalis y Lizatox),
+  con 3200 de premio y la medalla 6. Vencerlo cumple `gimnasio6-vencido`, que abre el Roque.
+- Comprobado en el navegador: se recibe la semilla, se planta, a los tres pasos crece el puente, se cruza y
+  el aprendiz te ve. Sin errores de consola.
+
+Pendiente: la revisión del probador.

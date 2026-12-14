@@ -105,7 +105,7 @@ export const RECORRIDOS: readonly Recorrido[] = [
     ],
     jefes: ['lider-mental'],
   },
-  // La Palma (ISLA-6.md): Santa Cruz, Los Tilos, Garafía, Los Llanos, la Caldera, Fuencaliente y el Roque (tras el gimnasio).
+  // La Palma (ISLA-6.md): Santa Cruz, Los Tilos, Garafía, Los Llanos, la Caldera, Fuencaliente, el gimnasio y el Roque.
   {
     isla: 6,
     tramos: [
@@ -115,9 +115,10 @@ export const RECORRIDOS: readonly Recorrido[] = [
       { zona: 'llanos', entrenadores: [o('platanero-plantacion'), o('agricultor-tuneras'), o('pescador-tazacorte'), o('surfista-tazacorte'), o('platanero-llanos'), o('senderista-cumbre')] },
       { zona: 'caldera', entrenadores: [o('guarda-caldera'), o('senderista-caldera'), o('botanica-caldera'), o('escaladora-caldera'), o('montanero-caldera')] },
       { zona: 'fuencaliente', entrenadores: [o('bodeguero-fuencaliente'), o('geologo-fuencaliente'), o('vendimiadora-fuencaliente'), o('salinero-fuencaliente'), o('farero-fuencaliente')] },
+      { zona: 'gimnasio-caldera', entrenadores: [f('aprendiz-planta-1'), f('aprendiz-planta-2'), f('aprendiz-planta-3'), f('lider-planta')] },
       { zona: 'roque', entrenadores: [o('astronomo-roque'), o('fotografo-roque'), o('excursionista-roque'), o('montanera-roque')] },
     ],
-    jefes: [],
+    jefes: ['lider-planta'],
   },
 ];
 

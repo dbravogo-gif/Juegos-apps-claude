@@ -9,6 +9,7 @@ import { DE_ENCUENTROS, EDIFICIOS, aspasEn, cierreEn, clave, corrienteEn, letrer
 import { sitioCompanera } from './companera';
 import { GIRO_PASOS } from './mimo';
 import { CON_CANA } from './pesca';
+import { idBrote } from './brotes';
 
 /** Pasos fijos que se tarda en cruzar una casilla: 11 a 60 Hz, unos 0,18 s. */
 export const PASOS_POR_CASILLA = 11;
@@ -64,6 +65,8 @@ export type EventoExplorar =
   | { tipo: 'hablar'; zona: string; personaje: string }
   /** Usar la palanca que se tiene delante (`ya`: estaba bajada). */
   | { tipo: 'palanca'; id: string; ya: boolean }
+  /** La tierra negra del cauce que se tiene delante (core/brotes.ts): plantar, si se lleva semilla. */
+  | { tipo: 'sembrar'; id: string; sembrado: boolean }
   /** Girar las aspas que se tienen delante (`activas`: estaban giradas). */
   | { tipo: 'aspas'; id: string; activas: boolean }
   | { tipo: 'letrero'; texto: string }
@@ -279,6 +282,10 @@ export function interactuar(m: Mundo, e: EstadoExplorar): EventoExplorar[] {
   if (letrero) return [{ tipo: 'letrero', texto: letrero }];
   const palanca = palancaEn(m, clave(e.x + dx, e.y + dy));
   if (palanca) return [{ tipo: 'palanca', id: palanca, ya: e.condiciones.includes(`palanca:${palanca}`) }];
+  // La tierra negra del cauce, aún sin puente (el gimnasio de la Caldera).
+  const delante = clave(e.x + dx, e.y + dy);
+  const brote = m.casillas.get(delante)?.c === 'X' ? idBrote(cierreEn(m, delante)?.condicion ?? '') : null;
+  if (brote && !e.condiciones.includes(`brote:${brote}`)) return [{ tipo: 'sembrar', id: brote, sembrado: e.condiciones.includes(`sembrado:${brote}`) }];
   // Un mueble que se registra: su objeto la primera vez y, después, lo que se lee en él.
   const mueble = muebleEn(m, clave(e.x + dx, e.y + dy));
   if (mueble) {
