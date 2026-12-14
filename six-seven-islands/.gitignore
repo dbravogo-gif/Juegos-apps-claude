@@ -1,3 +1,6 @@
 node_modules/
 dist/
 __pycache__/
+
+# Pruebas temporales de cálculo (de Claude o de sus subagentes): nunca al repositorio.
+tests/zz-*
