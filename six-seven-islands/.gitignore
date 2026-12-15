@@ -5,3 +5,6 @@ __pycache__/
 # Pruebas temporales de cálculo (de Claude o de sus subagentes): nunca al repositorio.
 tests/zz-*
 conceptos/criaturas/meshy-tareas.json.cerrojo
+
+# Registros de los emuladores de Firebase (pruebas-red/).
+*-debug.log

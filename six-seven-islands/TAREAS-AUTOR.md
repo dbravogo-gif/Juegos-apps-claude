@@ -11,9 +11,7 @@ Actualizado: 2026-12-15.
 - **Los ataques especiales (2026-12-15): en el juego** (`ATAQUES-ESPECIALES.md`). Son 80 de poder, 10 PP y su efecto al
   40 %. Las cuatro iniciales nuevas lo aprenden al evolucionar a la final (34); Roca y Eléctrico conservan
   Lixiviación (32) y Espolón voltaico (22), ya con la regla. Hieltitan trae Permafrost y Quetzaón, Glifo alado.
-  - **Te falta aprobar un nombre:** el de fuego (Mimiflam) es ahora **«Eco de brasas»**: sus orejas oyen dónde
-    está el rival y por eso no falla. Si no te gusta, otras opciones: «Flecha de eco», «Ecolocación ígnea» u
-    otro tuyo.
+  - El de fuego (Mimiflam) es **«Eco de brasas»** (aprobado): sus orejas oyen dónde está el rival y no falla.
   - **Cambiado sin preguntarte:** el de la leyenda verde pasa a **«Sangre de drago»**, porque «Savia de drago»
     ya es un ataque de Planta.
   - **Pruébalo (1 a 5), cuando tu inicial llegue al 34:** mira si el especial se nota distinto de los
@@ -35,22 +33,21 @@ Actualizado: 2026-12-15.
   - **En duda, de mi lado:** los de estado que ponen un estado alterado (Sopor, Calambre, Tizne…) van como
     «interacción» sobre el rival, sin nada que viaje. Si en el laboratorio quedan pobres, les añadiré una chispa
     que cruce; lo verás en la entrega 2.
-- **El online (2026-12-15): decidido** (`ONLINE.md`, «Lo que decidió el autor»): Firebase; retos al nivel 50,
-  30 segundos por turno y solo se apuntan las victorias; tres 2 contra 2 antes de la Liga (Agaete, Anaga contra
-  la rama y el volcán de Fuencaliente), con un amigo o con una pareja floja de la máquina; los duros, en el
-  posjuego.
-  - **Lo único que falta para O2, en este orden:**
-    1. Authentication → Método de acceso → **Anónimo → Habilitar**.
-    2. **Realtime Database** (no Firestore) → Crear base de datos → **Bélgica (`europe-west1`)**: Madrid no
-       existe para este producto; si te lo ofrece, estás en Firestore → **modo bloqueado**.
-    3. La rueda → Configuración del proyecto → «Tus apps» → `</>` → apodo `juego`, sin Hosting → Registrar →
-       «Configuración del SDK», opción «Configuración».
-    4. Pega en el chat el bloque `const firebaseConfig = { … }`. No es secreto. Debe tener `databaseURL` con
-       `europe-west1`.
-    - No actives Firestore, Hosting ni Analytics, ni pases al plan Blaze. Las reglas de la base de datos te las
-      paso yo para pegarlas.
-  - **En duda, de mi lado:** Firebase anuncia cambios de precios desde septiembre de 2026; lo que gasta de
-    verdad se mide en O2. La vista de espectador (O6) espera la entrega 1 del combate visual.
+- **El online (2026-12-15): la presencia ya está hecha (O2).** Se ve andar, con su nombre, a todos los que
+  juegan en tu isla (dentro de un edificio, a los del mismo), sin códigos. En el menú, «En línea» dice quién
+  juega y dónde, y en Opciones puedes jugar sin conexión. Lo decidido está en `ONLINE.md`.
+  - **Lo único que falta, 2 minutos: pegar las reglas de la base de datos.** Ahora está en modo bloqueado y no
+    deja leer ni escribir a nadie:
+    1. Abre este archivo y pulsa el botón de copiar (los dos cuadraditos, arriba a la derecha):
+       https://github.com/dbravogo-gif/Juegos-apps-claude/blob/main/six-seven-islands/database.rules.json
+    2. En Firebase: **Realtime Database → pestaña Reglas**, borra todo lo que hay, pega y pulsa **Publicar**.
+    3. Comprueba que **Authentication → Método de acceso → Anónimo** está **Habilitado**.
+  - **Pruébalo (1 a 5) con un amigo:** abrid el juego los dos y estad en la misma isla. Debéis veros andar,
+    cada uno con su nombre encima, y en Menú → En línea, la lista. Si no conecta, esa pantalla dice por qué.
+  - **Un aviso:** os ve cualquiera que juegue, con el nombre de la partida. Usad un apodo si preferís.
+  - **En duda, de mi lado:** cuánto gasta de verdad (en Firebase, «Uso»); el plan gratuito admite 100
+    conectados a la vez y, si se pasa, se apaga hasta el mes siguiente sin cobrar. La vista de espectador (O6)
+    espera la entrega 1 del combate visual. Lo siguiente es O3: los retos 1 contra 1.
 - **Los pueblos, con tus matices (2026-12-15), hecho.** Nadie que te busque está en un pueblo ni mira dentro; las
   playas de las ciudades, más lejos, no cuentan. Una casa suelta, lo mismo a **8 casillas**: con 10, once
   entrenadores no cabían en su zona sin dejar de cortar el paso. Los que esperan a que les hables y los de la

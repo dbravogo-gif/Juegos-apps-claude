@@ -13,6 +13,7 @@
     "equilibrio": "EQUILIBRIO=1 vitest run tests/equilibrio.test.ts"
   },
   "dependencies": {
+    "firebase": "13.4.0",
     "three": "0.187.0"
   },
   "devDependencies": {

@@ -28,23 +28,21 @@ Cada punto dice de dónde sale, qué falta y la recomendación de Claude, que va
 Las dudas 1 a 8, 10, 11 y 14 y los fósiles los cerró el autor en el chat: están en `HISTORIA.md` («El
 2026-12-15, en el chat») y, los fósiles, en `REVISION-CRIATURAS.md` §5. Queda esto:
 
+## Cerrado después (autor, 2026-12-15)
+
+- **El señor se llama Don Tanausú.**
+- **El líder de El Hierro:** como la propuesta. Cuando las ancestrales escondieron la isla, los herreños se
+  quedaron solos 50 años. Chano, el último elegido que llegó, quiso llevarse la reliquia de la isla, y el padre
+  del líder se negó: desde entonces el gimnasio solo se abre para un elegido de verdad. La reliquia está junto al
+  Garoé, y te la da tras la subida a La Dehesa.
+- **Las seis reliquias:**
+  - Sol: una lágrima de drago endurecida.
+  - Volcanes: un cuchillo de obsidiana (tabona).
+  - Estratos: un molino de mano aborigen.
+  - Marea: un bucio.
+  - Rayo: una piedra vidriada por un relámpago.
+  - Calima: un cuenco de barro con arena del Sáhara.
+
 ## Lo que falta
 
-1. **El nombre del señor** (antes duda 9). Los jefes llevan nombres normales, alguno canario. Ya se sabe que
-   vuelve al final, con las palabras guanches que abren la cueva.
-2. **Qué cuenta el líder de El Hierro** (antes 13). **Propuesta de Claude**, falta el sí:
-   - Cuando las ancestrales escondieron la isla tras el mar de nubes, los herreños se quedaron solos 50 años.
-   - El último elegido que llegó antes de cerrarse fue Chano, que quiso llevarse la reliquia de la isla; el
-     padre del líder se negó, y desde entonces el gimnasio solo se abriría para un elegido de verdad.
-   - Por eso cerró: sin otras islas no venía nadie a retarle, y no se fiaba de quien llegara.
-   - La reliquia sigue escondida junto al Garoé, el árbol que da agua; él te lleva y te la da tras la subida
-     a La Dehesa.
-3. **Las seis reliquias, qué son.** **Propuesta de Claude**, una por pueblo y de su elemento, sin objetos de
-   otras obras; falta el sí o los tuyos:
-   - Hijos del Sol (Planta): una lágrima de drago endurecida.
-   - De los Volcanes (Fuego): un cuchillo de obsidiana (tabona).
-   - De los Estratos (Roca): un molino de mano aborigen, de piedra.
-   - De la Marea (Agua): un bucio (caracola que suena).
-   - Del Rayo (Eléctrico): una piedra de rayo, vidriada por un relámpago.
-   - De la Calima (Tierra): un cuenco de barro con arena del Sáhara.
-4. **La Liga** (antes 12): ya está en el juego (`TEIDE-Y-LIGA.md`); se revisa al jugarla.
+1. **La Liga** (antes 12): ya está en el juego (`TEIDE-Y-LIGA.md`); se revisa al jugarla.

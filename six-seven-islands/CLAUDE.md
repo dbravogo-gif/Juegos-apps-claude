@@ -32,6 +32,9 @@ Vitest.
   para revisar el diseño de nivel; con `la-palma-casillas.svg la-palma`, el de La Palma.
 - `?mapa` (o `?mapa=12`) en el juego: el plano en 2D de la isla 1, el mismo del mapa del juego.
   Para sacarlo en imagen: `capturar.mjs` con `--consulta "mapa=12" --ancho 1320 --alto 1512`.
+- El online (`ONLINE.md`): en `pruebas-red/`, `npm test` prueba `database.rules.json` en el emulador de Firebase
+  (necesita Java). Con `npm run emulador` ahí y `npx vite --port 5179`, `node dos-navegadores.mjs` juega con dos
+  navegadores contra el emulador (el juego, con `?emulador`). Las reglas se pegan a mano en la consola.
 - `python3 herramientas/miniaturas.py`: rehace las miniaturas del Equipo desde las imágenes de las
   criaturas (lo llama `herramientas/criaturas/juego.py`; una prueba exige la de cada especie).
 - `python3 herramientas/brillo.py`: el color de las brillantes de las líneas nuevas (`src/data/brillo.ts`),

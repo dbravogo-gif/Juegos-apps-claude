@@ -1,0 +1,33 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "quien": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['n', 'p', 'l', 'd', 'v'])",
+        "n": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 16" },
+        "p": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40" },
+        "l": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40" },
+        "d": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60" },
+        "v": { ".validate": "newData.isNumber()" },
+        "$otro": { ".validate": false }
+      }
+    },
+    "pos": {
+      ".read": "auth != null",
+      ".indexOn": ["l"],
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['l', 'z', 'x', 'y', 'm'])",
+        "l": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40" },
+        "z": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40" },
+        "x": { ".validate": "newData.isNumber() && newData.val() >= -1000 && newData.val() <= 5000" },
+        "y": { ".validate": "newData.isNumber() && newData.val() >= -1000 && newData.val() <= 5000" },
+        "m": { ".validate": "newData.isString() && newData.val().matches(/^[nseo]$/)" },
+        "$otro": { ".validate": false }
+      }
+    }
+  }
+}
