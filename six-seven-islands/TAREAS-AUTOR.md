@@ -8,6 +8,9 @@ Actualizado: 2026-12-15.
 
 ## 1. Decidir
 
+- **Lo más flojo del juego, para ChatGPT (2026-12-15): `PUNTOS-FLOJOS.md`.** Copia el bloque de texto
+  entero en ChatGPT y pégame su respuesta: la reviso con el código delante y te la paso como plan con
+  opciones.
 - **Las criaturas, revisadas (2026-12-15), informe en `REVISION-CRIATURAS.md`.** No va a haber demasiados
   bichos (13 de 208, tu objetivo); lo flojo son dos líneas de relleno en La Gomera y La Palma. El fuego/agua es
   el Guardián del Tagoro (El Hierro, por hacer). Y sin pedirlo: Gorstoll (670 de total) está muy roto. Te dejo

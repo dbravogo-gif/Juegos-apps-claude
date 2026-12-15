@@ -182,7 +182,7 @@ lo da la arqueóloga en Las Dunas al salvarla, y no se reviven hasta más tarde,
 | # | Leyenda | Tipos · referencia · total | Papel | Sitio | Estado |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Hieltitan | Hielo · Regice · 580 | guardián | Cueva del Hielo del Teide (fuego contra el permafrost) | Hecho |
-| 2 | Quetzaón | Ancestral/Aire · Rayquaza · 680 | guardián | jeroglíficos; pasa a la cueva antes del teleférico | Hecho; falta moverlo |
+| 2 | Quetzaón | Ancestral/Aire · Rayquaza · 680 | guardián | jeroglíficos en la sima de los glifos, junto a la estación vieja del teleférico | Hecho |
 | 3 | Magecora (Pok44; en el plan, «Guayota») | Infernal/Mental · Reshiram · 680 | leyenda de los Volcanes | cámara de lava del Teide | Decidido; faltan datos y el .glb |
 | 4 | Soulbiter | Tierra/Espectral · Groudon · 670 | leyenda de la Calima | cementerio de Taganana, tras El Hierro, con un vecino que avisa | Decidido; sin hacer |
 | 5 | Abisnoon | Agua/Oscuridad · Kyogre · 670 | leyenda de la Marea | **sin sitio** | Propuesta abajo |
