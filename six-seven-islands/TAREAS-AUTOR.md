@@ -4,10 +4,18 @@ Lo único que hay que mirar: todo lo que le falta al autor está aquí, y Claude
 añade al surgir. Enlace fijo, que va en cada mensaje:
 https://github.com/dbravogo-gif/Juegos-apps-claude/blob/main/six-seven-islands/TAREAS-AUTOR.md
 
-Actualizado: 2026-12-14.
+Actualizado: 2026-12-15.
 
 ## 1. Decidir
 
+- **Las criaturas, revisadas (2026-12-15), informe en `REVISION-CRIATURAS.md`.** No va a haber demasiados
+  bichos (13 de 208, tu objetivo); lo flojo son dos líneas de relleno en La Gomera y La Palma. El fuego/agua es
+  el Guardián del Tagoro (El Hierro, por hacer). Y sin pedirlo: Gorstoll (670 de total) está muy roto. Te dejo
+  cuatro preguntas en el chat; abajo del informe, las leyendas sin sitio con una propuesta para cada una, los
+  fósiles y 16 puntos de historia por cerrar.
+- **Animaciones de los ataques (2026-12-15), propuesta en `ANIMACIONES-ATAQUE.md`:** un motor con cinco formas
+  (contacto, proyectil, chorro, desde arriba o el suelo, aura) que cada tipo viste con su partícula: de 35 a 45
+  animaciones sin hacer una por ataque. Gratis (partículas propias y texturas CC0). Dime si lo hacemos y cuándo.
 - **D3, la dificultad:** se verá más adelante.
 - **Lanzarote:** qué entrenadores y zonas de captura hay que mejorar.
 - **Los dos gimnasios que faltaban (2026-12-14): los he hecho con mi recomendación,** porque no podías
@@ -38,8 +46,8 @@ Actualizado: 2026-12-14.
 - **La historia: lo que queda por cuadrar** (2026-12-13), en `HISTORIA-DUDAS.md`: 5 contradicciones, 9 huecos
   y los fósiles, cada uno con opciones y mi recomendación. Arriba lleva un resumen para pegar en ChatGPT.
   Cuando lo tengáis, pásamelo tal cual.
-- **Las leyendas que aún no tienen sitio:** Quetzaón ya está (en el cráter de la cumbre, tras ganar la Liga)
-  y Hieltitan, en la gruta de hielo del Teide. Faltan Abisnoon y Soulbiter. Mi propuesta: Abisnoon, en lo
+- **Las leyendas que aún no tienen sitio:** Quetzaón ya está (en la sima de los glifos, junto a la estación
+  vieja del teleférico, tras ganar la Liga) y Hieltitan, en la gruta de hielo del Teide. Faltan Abisnoon y Soulbiter. Mi propuesta: Abisnoon, en lo
   más hondo del buceo de Radazul; Soulbiter, en el fondo de la Caldera de Taburiente tras vencer al gimnasio
   (el guía ya dice que «allí duerme algo muy antiguo»). Dime sí, o dónde las quieres.
 
@@ -123,9 +131,23 @@ portátiles.
 
 En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a otra isla»).
 
+**Nuevo (2026-12-15): la torre enorme, la cumbre grande, la lava y el hielo de Meshy, y Quetzaón en la sima.**
+Modo desarrollador → Viajar a otra isla → Tenerife → Viajar a una zona.
+- **La torre** (la cumbre): entrada y un piso de Meshy por guardián, cada uno más estrecho que el de abajo,
+  hasta una corona de oro: se sale por arriba de la pantalla.
+- **La cumbre**, casi el doble: laderas que se hunden en el mar de nubes, dos coladas de lava que se mueve,
+  un lago de lava en el cráter y, a lo lejos, La Palma, La Gomera y Gran Canaria.
+- **La lava de Meshy:** en la cámara de Magecora (el corazón y dos cascadas al fondo) y en el piso del
+  volcán de la Liga; en todas las salas, la lava ahora corre.
+- **El hielo de Meshy:** cristales y la pared de permafrost de la Cueva del Hielo.
+- **Quetzaón** ya no está en el cráter: en la estación vieja del teleférico (dentro del Teide), sube por la
+  puerta del fondo a la izquierda a la sima de los glifos, con un chorro de luz en medio.
+- Puntúa de 1 a 5: ¿la torre ya no tiene pisos que sobresalgan? ¿Es lo bastante alta? ¿La cumbre sigue
+  pareciendo pequeña o vacía? ¿La lava y el hielo quedan mejor que antes? ¿La sima te gusta para Quetzaón?
+
 **Nuevo (2026-12-14, 3.ª tanda): las dos legendarias como pediste.** Modo desarrollador → Tenerife.
-- **Quetzaón, los jeroglíficos** (la cumbre, tras ganar la Liga): lee la piedra ancha al sur del cráter; es un
-  acertijo. Luego toca las cinco estelas en el orden que dice (cada una te cuenta lo que tiene tallado). Bien, se
+- **Quetzaón, los jeroglíficos** (desde el 2026-12-15, en la sima de los glifos, tras ganar la Liga): lee la
+  piedra ancha de la entrada; es un acertijo. Luego toca las cinco estelas en el orden que dice (cada una te cuenta lo que tiene tallado). Bien, se
   encienden en oro; mal, se apagan todas. Con las cinco, baja Quetzaón. Pista si te atascas: sol, montaña,
   serpiente, viento, luna.
 - **Hieltitan, el permafrost** (Cueva del Hielo, más allá del lago de la guardiana, tras ganar la Liga): lleva
@@ -153,7 +175,7 @@ Viajar a una zona → La cumbre del Teide (de verdad se sube en el teleférico, 
   Eléctrico), la laurisilva (Planta y Veneno), las nubes (Aire y Hielo), los antiguos (Espectral y Tierra),
   el terrero de lucha canaria (Acero y Lucha) y las estrellas (Mental y Oscuridad). En la cima, el campeón:
   tu amigo. Puedes bajar a curarte cuando quieras; los vencidos no vuelven a luchar.
-- **Tras ganarla:** Chano arrepentido en la cumbre; las estelas del cráter y el permafrost despiertan.
+- **Tras ganarla:** Chano arrepentido en la cumbre; las estelas de la sima y el permafrost despiertan.
 - Puntúa de 1 a 5: ¿la torre se ve «bastante guapa» por fuera? ¿Cada piso se distingue? ¿Ocho combates
   seguidos se hacen largos o bien? ¿La historia (Chano, el Sello, tu amigo campeón) te convence?
 
