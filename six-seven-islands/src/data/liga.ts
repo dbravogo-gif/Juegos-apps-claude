@@ -4,7 +4,8 @@
 // de dos tipos, uno por piso, y el campeón en la cima: el volcán (Infernal y Roca), la tormenta (Agua y
 // Eléctrico), la laurisilva (Planta y Veneno), las nubes (Aire y Hielo), los antiguos (Espectral y Tierra), el
 // terrero (Acero y Lucha) y las estrellas (Mental y Oscuridad).
-// Cada guardián espera delante de su escalera, que una reja (`X`) cierra hasta vencerle. Los vencidos no
+// Cada guardián espera delante de su escalera, que una reja (`X`) cierra hasta vencerle. No te busca ni
+// viene hacia ti: lucha cuando le hablas (visión 0; autor, 2026-12-15). Los vencidos no
 // vuelven a luchar y se puede bajar al vestíbulo a curarse (decisión de Claude, más amable que la Liga de
 // Pokémon, que no deja salir: TEIDE-Y-LIGA.md, «Decisiones»).
 //
@@ -62,7 +63,7 @@ export const PISO_VOLCAN: DefInterior = {
     '6,8': { sala: 'liga-vestibulo', x: 7, y: 1, mira: 's' },
   },
   personajes: [
-    { id: 'guardiana-volcan', x: 6, y: 3, mira: 's', entrenador: { vision: 3, obligatorio: true }, frase: 'Te doy la bienvenida a la Liga. Soy la guardiana del volcán: mis criaturas nacieron de la lava y de la roca del Teide. ¡Arde conmigo!' },
+    { id: 'guardiana-volcan', x: 6, y: 3, mira: 's', entrenador: { vision: 0, obligatorio: true }, frase: 'Te doy la bienvenida a la Liga. Soy la guardiana del volcán: mis criaturas nacieron de la lava y de la roca del Teide. ¡Arde conmigo!' },
   ],
 };
 
@@ -88,7 +89,7 @@ export const PISO_TORMENTA: DefInterior = {
     '7,8': { sala: 'liga-volcan', x: 6, y: 1, mira: 's' },
   },
   personajes: [
-    { id: 'guardian-tormenta', x: 7, y: 3, mira: 's', entrenador: { vision: 3, obligatorio: true }, frase: 'Abajo, el mar; encima, la tormenta. Mis criaturas nadan entre relámpagos. ¿Te mojas?' },
+    { id: 'guardian-tormenta', x: 7, y: 3, mira: 's', entrenador: { vision: 0, obligatorio: true }, frase: 'Abajo, el mar; encima, la tormenta. Mis criaturas nadan entre relámpagos. ¿Te mojas?' },
   ],
 };
 
@@ -114,7 +115,7 @@ export const PISO_LAURISILVA: DefInterior = {
     '6,8': { sala: 'liga-tormenta', x: 7, y: 1, mira: 's' },
   },
   personajes: [
-    { id: 'guardiana-laurisilva', x: 6, y: 3, mira: 's', entrenador: { vision: 3, obligatorio: true }, frase: 'Esto es la laurisilva, el bosque de la niebla. Huele de maravilla, pero aquí casi todo pica, muerde o envenena.' },
+    { id: 'guardiana-laurisilva', x: 6, y: 3, mira: 's', entrenador: { vision: 0, obligatorio: true }, frase: 'Esto es la laurisilva, el bosque de la niebla. Huele de maravilla, pero aquí casi todo pica, muerde o envenena.' },
   ],
 };
 
@@ -140,7 +141,7 @@ export const PISO_NUBES: DefInterior = {
     '7,8': { sala: 'liga-laurisilva', x: 6, y: 1, mira: 's' },
   },
   personajes: [
-    { id: 'guardian-nubes', x: 7, y: 3, mira: 's', entrenador: { vision: 3, obligatorio: true }, frase: 'Aquí arriba solo hay viento, hielo y nubes. Mis criaturas vuelan por encima de todas ellas. ¿Y las tuyas?' },
+    { id: 'guardian-nubes', x: 7, y: 3, mira: 's', entrenador: { vision: 0, obligatorio: true }, frase: 'Aquí arriba solo hay viento, hielo y nubes. Mis criaturas vuelan por encima de todas ellas. ¿Y las tuyas?' },
   ],
 };
 
@@ -172,7 +173,7 @@ export const PISO_ANTIGUOS: DefInterior = {
     '6,8': { sala: 'liga-nubes', x: 7, y: 1, mira: 's' },
   },
   personajes: [
-    { id: 'guardiana-antiguos', x: 6, y: 3, mira: 's', entrenador: { vision: 3, obligatorio: true }, frase: 'Estas piedras cuentan el pacto de los seis pueblos. Mis criaturas son tan viejas como ellas: fantasmas y huesos de piedra.' },
+    { id: 'guardiana-antiguos', x: 6, y: 3, mira: 's', entrenador: { vision: 0, obligatorio: true }, frase: 'Estas piedras cuentan el pacto de los seis pueblos. Mis criaturas son tan viejas como ellas: fantasmas y huesos de piedra.' },
   ],
 };
 
@@ -198,7 +199,7 @@ export const PISO_TERRERO: DefInterior = {
     '7,8': { sala: 'liga-antiguos', x: 6, y: 1, mira: 's' },
   },
   personajes: [
-    { id: 'guardian-terrero', x: 7, y: 3, mira: 's', entrenador: { vision: 3, obligatorio: true }, frase: 'Bienvenido al terrero. Aquí se lucha a la canaria: cara a cara, con nobleza y sin trampas. ¡Agárrate!' },
+    { id: 'guardian-terrero', x: 7, y: 3, mira: 's', entrenador: { vision: 0, obligatorio: true }, frase: 'Bienvenido al terrero. Aquí se lucha a la canaria: cara a cara, con nobleza y sin trampas. ¡Agárrate!' },
   ],
 };
 
@@ -224,7 +225,7 @@ export const PISO_ESTRELLAS: DefInterior = {
     '7,8': { sala: 'liga-terrero', x: 7, y: 1, mira: 's' },
   },
   personajes: [
-    { id: 'guardian-estrellas', x: 7, y: 3, mira: 's', entrenador: { vision: 3, obligatorio: true }, frase: 'Desde el Teide se ven más estrellas que desde ningún sitio. Mis criaturas leen el futuro en ellas… y el tuyo no es la cima.' },
+    { id: 'guardian-estrellas', x: 7, y: 3, mira: 's', entrenador: { vision: 0, obligatorio: true }, frase: 'Desde el Teide se ven más estrellas que desde ningún sitio. Mis criaturas leen el futuro en ellas… y el tuyo no es la cima.' },
   ],
 };
 
@@ -247,7 +248,7 @@ export const CIMA_LIGA: DefInterior = {
   entrada: { x: 7, y: 8 },
   enlaces: { '7,9': { sala: 'liga-estrellas', x: 7, y: 1, mira: 's' } },
   personajes: [
-    { id: 'amigo-liga', x: 7, y: 2, mira: 's', entrenador: { vision: 4, obligatorio: true } },
+    { id: 'amigo-liga', x: 7, y: 2, mira: 's', entrenador: { vision: 0, obligatorio: true } },
     { id: 'guardiana-cima', x: 4, y: 1, mira: 's', con: 'liga-vencida' },
   ],
 };

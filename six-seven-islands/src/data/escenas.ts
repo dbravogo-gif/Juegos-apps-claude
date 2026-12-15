@@ -20,8 +20,8 @@ const PISOS: readonly { sala: string; guardian: string; x: number; titulo: strin
 
 /**
  * Un piso de la Liga: entras a media luz, con el guardián al fondo bajo un foco. Al dar el primer paso
- * hacia él se encienden las luces de golpe, con el sonido de su piso, y sale su rótulo; luego te ve y
- * viene a retarte, como siempre.
+ * hacia él se encienden las luces de golpe, con el sonido de su piso, y sale su rótulo. Luego espera a que
+ * le hables (autor, 2026-12-15: los de la Liga no vienen hacia ti).
  */
 function piso(p: (typeof PISOS)[number]): DefEscena {
   const pasos: PasoEscena[] = [
@@ -31,12 +31,13 @@ function piso(p: (typeof PISOS)[number]): DefEscena {
     { tipo: 'luz', nivel: 0, segundos: 0.5, tras: 0.5 },
     { tipo: 'rotulo', titulo: p.titulo, subtitulo: p.tipos, segundos: 2.2, tras: 2.0 },
   ];
-  return { id: p.sala, zona: p.sala, x: [0, 20], y: [1, 6], pasos, luego: { reta: p.guardian } };
+  return { id: p.sala, zona: p.sala, x: [0, 20], y: [1, 6], pasos };
 }
 
 /**
  * La cima: a oscuras, con alguien de espaldas al fondo. Al avanzar por la alfombra, los focos se
- * encienden por parejas, de la escalera al fondo; el último, sobre él. Se da la vuelta y es tu amigo.
+ * encienden por parejas, de la escalera al fondo; el último, sobre él. Se da la vuelta y es tu amigo, que
+ * espera a que te acerques a hablarle.
  */
 const CIMA: DefEscena = {
   id: 'liga-cima',
@@ -63,7 +64,6 @@ const CIMA: DefEscena = {
     { tipo: 'rotulo', titulo: '{amigo}', subtitulo: 'Campeón de la Liga', segundos: 2.8, tras: 2.6 },
     { tipo: 'camara' },
   ],
-  luego: { hablar: 'amigo-liga' },
 };
 
 /**

@@ -133,7 +133,7 @@ export const GUION_LIGA: Guion = {
   ],
 };
 
-/** Los aspirantes de la cumbre, los siete guardianes (dos tipos cada uno, seis criaturas finales) y el campeón. */
+/** Los aspirantes de la estación vieja, los siete guardianes (dos tipos cada uno, seis criaturas finales) y el campeón. */
 export const ENTRENADORES_LIGA: Readonly<Record<string, DefEntrenador>> = {
   'aspirante-cumbre-1': {
     equipo: [{ especie: 'c004-3', nivel: 56 }, { especie: 'c083', nivel: 57 }, { especie: 'c015-3', nivel: 57 }],
@@ -143,7 +143,7 @@ export const ENTRENADORES_LIGA: Readonly<Record<string, DefEntrenador>> = {
   'aspirante-cumbre-2': {
     equipo: [{ especie: 'c009-3', nivel: 56 }, { especie: 'c071', nivel: 57 }],
     premio: 2200,
-    tras: 'El calor de las fumarolas no me ha curtido tanto como creía.',
+    tras: 'El calor del volcán no me ha curtido tanto como creía.',
   },
   // Infernal y Roca.
   'guardiana-volcan': {

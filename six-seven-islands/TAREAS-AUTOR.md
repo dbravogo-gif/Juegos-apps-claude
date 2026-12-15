@@ -8,10 +8,16 @@ Actualizado: 2026-12-15.
 
 ## 1. Decidir
 
-- **El combate visual (2026-12-15): `ANIMACIONES-ATAQUE.md`.** El plan junta tu análisis de ChatGPT, corregido
-  contra el código. Antes de que empiece:
-  - abre el juego con `?animaciones` y puntúa de 1 a 5 si los esqueletos de Meshy se ven bien;
-  - mira la tabla de formas por tipo y corrige lo que no te guste.
+- **El combate visual (2026-12-15): `ANIMACIONES-ATAQUE.md`.** Lo he revisado punto por punto contra el
+  análisis de ChatGPT: de 18 procesos cumplen 2, están a medias 10 y no cumplen 6. La tabla de arriba del archivo
+  dice qué cambia. Lo que puedes hacer tú, y me ahorra créditos:
+  - **la segunda opinión de ChatGPT:** pégale el archivo y la foto del combate que te pasé en el chat (es lo que
+    pidió), y pásame lo que conteste antes de la entrega 1;
+  - **`?animaciones`, de 1 a 5:** ya solo decide si pones esqueleto a unas pocas especiales, porque ninguna de
+    las 163 criaturas lo tiene;
+  - corrige la tabla de formas por tipo si algo no te gusta;
+  - **14 sonidos cortos de ataque** (la lista está en el archivo), subidos aquí:
+    https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/sonidos/ataques
 - **Las criaturas, revisadas (2026-12-15), informe en `REVISION-CRIATURAS.md`.** No va a haber demasiados
   bichos (13 de 208, tu objetivo); lo flojo son dos líneas de relleno en La Gomera y La Palma. El fuego/agua es
   el Guardián del Tagoro (El Hierro, por hacer). Y sin pedirlo: Gorstoll (670 de total) está muy roto. Te dejo
@@ -143,6 +149,10 @@ Modo desarrollador → Viajar a otra isla → Tenerife → Viajar a una zona.
 - **El hielo de Meshy:** cristales y la pared de permafrost de la Cueva del Hielo.
 - **Quetzaón** ya no está en el cráter: en la estación vieja del teleférico (dentro del Teide), sube por la
   puerta del fondo a la izquierda a la sima de los glifos, con un chorro de luz en medio.
+- **Tus reglas del 2026-12-15:** los guardianes de la Liga y tu amigo ya no te ven ni vienen hacia ti:
+  esperan a que les hables (y la reja del piso sigue cerrada hasta vencerlos). En la cumbre ya no hay
+  entrenadores: los dos aspirantes esperan ahora en la estación vieja, y el primero guarda el paso al operario,
+  por encima del refugio y la tienda (te curas antes de luchar).
 - Puntúa de 1 a 5: ¿la torre ya no tiene pisos que sobresalgan? ¿Es lo bastante alta? ¿La cumbre sigue
   pareciendo pequeña o vacía? ¿La lava y el hielo quedan mejor que antes? ¿La sima te gusta para Quetzaón?
 

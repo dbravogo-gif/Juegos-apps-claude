@@ -15,7 +15,7 @@ import { crecer, crecerTodo, progresoBrote, sembrar } from '../../core/brotes';
 import { PASOS_POR_CASILLA, avanzar, cambiarDePiso, crearExploracion, cumplir, entrar, interactuar, salir, type EstadoExplorar, type EventoExplorar } from '../../core/explorar';
 import { abrirDialogo, elegirDialogo, lineaActual, objetivoActual, pasoDialogo, pulsar, type Dialogo, type Efecto, type EstadoDialogo, type Tecla } from '../../core/guion';
 import { destinosBarco } from '../../core/barco';
-import { TODAS_LAS_CONDICIONES, caminoHasta, caminoHastaTi, clave, construirInterior, construirMundo, deClave, enIsla, entrenadorQueVe, quienRetaAlCargar, transitable, type Condicion, type Direccion, type Mundo } from '../../core/mundo';
+import { TODAS_LAS_CONDICIONES, caminoHastaTi, clave, construirInterior, construirMundo, deClave, enIsla, entrenadorQueVe, quienRetaAlCargar, transitable, type Condicion, type Direccion, type Mundo } from '../../core/mundo';
 import { PERSONA_JUGADOR, PERSONAS } from '../../arte/personas';
 import { ISLAS, LANZAROTE, type DatosIsla } from '../../data/islas';
 import { NOMBRE_OBJETO } from '../../data/textos-isla1';
@@ -167,7 +167,7 @@ export class Partida implements Subsistema {
   /** Quien habla al acabar lo que dice el vencido (`luego` de su entrenador). */
   private hablaLuego: string | null = null;
   /** Un entrenador acaba de ver al jugador: cuando pase la exclamación, habla. */
-  private alerta: { zona: string; personaje: string; pasos: number; acercado?: true; aunqueNoVea?: true } | null = null;
+  private alerta: { zona: string; personaje: string; pasos: number; acercado?: true } | null = null;
   /** Si ya se ha mirado, al cargar, si te ve alguien (core/mundo.ts, `quienRetaAlCargar`). */
   private vistaAlCargar = false;
   private pasosSinGuardar = 0;
@@ -581,9 +581,7 @@ export class Partida implements Subsistema {
       this.alerta = null;
       // Tras la exclamación, se acerca andando hasta tu lado, y entonces habla.
       const p = a.acercado ? undefined : this.activo().zonas.get(a.zona)?.personajes.find((q) => q.id === a.personaje);
-      const camino = !p ? [] : a.aunqueNoVea
-        ? caminoHasta(this.activo(), a.zona, p, this.estado.x, this.estado.y, this.estado.condiciones)
-        : caminoHastaTi(this.activo(), a.zona, p, this.estado.x, this.estado.y, this.estado.condiciones);
+      const camino = !p ? [] : caminoHastaTi(this.activo(), a.zona, p, this.estado.x, this.estado.y, this.estado.condiciones);
       if (camino.length) {
         this.alerta = { ...a, pasos: camino.length * PASOS_POR_CASILLA, acercado: true };
         this.ctx.eventos.emit('entrenador:acercarse', { id: a.personaje, camino });
@@ -680,15 +678,7 @@ export class Partida implements Subsistema {
     this.modo = 'explorar';
     this.ctx.eventos.emit('drama:fin', { id: e.id });
     this.guardar();
-    if (e.luego && 'hablar' in e.luego) return this.atender({ tipo: 'hablar', zona: e.zona, personaje: e.luego.hablar });
-    // El guardián del piso viene a retarte aunque hayas entrado de lado y no te vea.
-    if (e.luego && 'reta' in e.luego) {
-      if (!this.vencidos.includes(e.luego.reta) && this.equipo.some((c) => c.vida > 0)) {
-        this.alerta = { zona: e.zona, personaje: e.luego.reta, pasos: PASOS_ALERTA, aunqueNoVea: true };
-        this.ctx.eventos.emit('entrenador:visto', { id: e.luego.reta });
-      }
-      return;
-    }
+    if (e.luego) return this.atender({ tipo: 'hablar', zona: e.zona, personaje: e.luego.hablar });
     // Sin nadie que hable: si te ve un entrenador, viene a retarte.
     if (this.equipo.some((c) => c.vida > 0)) {
       const quien = entrenadorQueVe(this.activo(), this.estado.x, this.estado.y, this.vencidos, this.estado.condiciones);

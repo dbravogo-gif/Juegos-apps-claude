@@ -206,16 +206,19 @@ export const ESTACION_VIEJA: DefInterior = {
   id: 'teide-estacion',
   nombre: 'Estación vieja del teleférico',
   // El túnel de servicio del teleférico, con un refugio y una tienda de los operarios, antes de subir. Por
-  // la puerta del fondo, a la izquierda, se sube a la sima de los glifos (Quetzaón).
+  // la puerta del fondo, a la izquierda, se sube a la sima de los glifos (Quetzaón). Los aspirantes a la Liga
+  // esperan aquí la cabina (autor, 2026-12-15: ningún entrenador en la cumbre). El primero vigila el paso
+  // entre las columnas (fila 2), por encima del refugio y la tienda: te curas antes y no se sube sin pasar
+  // por él.
   mapa: [
     '|||||e|||||||||||',
+    '|mmmmmmmmmmmmmmm|',
+    '|####mmmmmmm####|',
     '|hhmmmmmmmmmmmhh|',
     '|mmmmmmmmmmmmmmm|',
     '|mccmmmmmmmmmccm|',
     '|mmmmmmmmmmmmmmm|',
     '|#mmmmmmmmmmmmm#|',
-    '|mmmmmmmmmmmmmmm|',
-    '|mmmmmmmmmmmmmmm|',
     '|##mmmmmmmmmmm##|',
     '||||||||z||||||||',
   ],
@@ -225,9 +228,11 @@ export const ESTACION_VIEJA: DefInterior = {
     '5,0': { sala: 'teide-glifos', x: 7, y: 10, mira: 'n' },
   },
   personajes: [
-    { id: 'enfermera-teide', x: 2, y: 2, mira: 's' },
-    { id: 'tendero-teide', x: 13, y: 2, mira: 's' },
+    { id: 'enfermera-teide', x: 2, y: 4, mira: 's' },
+    { id: 'tendero-teide', x: 13, y: 4, mira: 's' },
     { id: 'operario-teleferico', x: 8, y: 1, mira: 's' },
+    { id: 'aspirante-cumbre-1', x: 5, y: 2, mira: 'e', entrenador: { vision: 6, obligatorio: true }, frase: 'Tres veces he subido a la torre y tres veces me han bajado. ¡Antes de coger la cabina, pasa por mí!' },
+    { id: 'aspirante-cumbre-2', x: 2, y: 7, mira: 'e', entrenador: { vision: 2, obligatorio: false }, frase: 'Aquí abajo el calor del volcán curte a cualquiera. ¿Te atreves?' },
   ],
 };
 

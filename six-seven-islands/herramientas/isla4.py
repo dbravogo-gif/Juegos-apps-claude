@@ -585,9 +585,7 @@ PERSONAJES['canadas'] = [
 ]
 PERSONAJES['cumbre'] = [
    "{ id: 'operario-cumbre', x: 6, y: 16, mira: 's', frase: 'La cabina baja a Las Cañadas cuando quieras.' }",
-   # Quien vigila la explanada de la torre: no se llega a la puerta sin pasar por su vista (fila 10).
-   "{ id: 'aspirante-cumbre-1', x: 8, y: 10, mira: 'e', entrenador: { vision: 6, obligatorio: true }, frase: 'Tres veces he subido a la torre y tres veces me han bajado. ¡Antes de entrar, pasa por mí!' }",
-   "{ id: 'aspirante-cumbre-2', x: 16, y: 11, mira: 's', entrenador: { vision: 2, obligatorio: false }, frase: 'Entreno junto a las fumarolas: el calor del cráter curte a cualquiera.' }",
+   # Sin entrenadores en la cumbre (autor, 2026-12-15): los aspirantes esperan en la estación vieja.
    # Tras la Liga (TEIDE-Y-LIGA.md), Chano, arrepentido. Quetzaón y sus glifos están en la sima de la cueva
    # (data/cueva-teide.ts; autor, 2026-12-15).
    "{ id: 'chano-cumbre', x: 15, y: 10, mira: 'o', uniforme: 'tuyo', con: 'liga-vencida' }",
