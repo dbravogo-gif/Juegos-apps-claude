@@ -137,7 +137,7 @@ Gimnasio de **Agua**, en el Puerto de la Cruz, líder 36-38; la Liga, en el Teid
 | Los Gigantes (costa) | 32-35 | «Tortuga boba» · **«Delfín»** · **«Morena»** · **«Calamar gigante»** (rara) |
 | Las Cañadas | 33-36 | **Magmín → Lavtún → Teidrón** · **«Neverita»** · **«Escarcha»** · **«Tajinaste»** |
 | El Teide, la cima (leyenda) | tras la Liga | **«Guardián del Sello»** |
-| El Teide, por dentro (leyenda; al abrir el Sello) | tras la Liga | **Magecora** |
+| El Teide, por dentro (leyenda; al abrir el Sello) | tras la Liga | **Guayota** |
 | Cueva del Viento, lo más hondo (leyenda) | tras la Liga | **«Leyenda del agua»** |
 | Cueva del Hielo del Teide (leyenda) | tras la Liga | **«Guardián del hielo»** |
 

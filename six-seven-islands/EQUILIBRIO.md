@@ -41,7 +41,7 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 36 / 28 (45) | 53 | 49 | 25470 | 91 % | 96 % |
 | Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 44 / 35 (56) | 62 | 65 | 43870 | 94 % | 100 % |
 | Líder de Mental (Chipude) | 45/45/46/47 | 64 / 51 (81) | 100 | 111 | 128980 | 100 % | 100 % |
-| Líder de Planta (la Caldera) | 49/50/50/51 | 75 / 60 (95) | 122 | 146 | 219530 | 100 % | 100 % |
+| Líder de Planta (la Caldera) | 49/50/50/51 | 75 / 59 (95) | 122 | 146 | 219530 | 100 % | 100 % |
 | Chano y su comandante, 2 contra 2 (la puerta del Sello) | 57/58/59/56/57 | 77 / 61 (97) | 128 | 151 | 234230 | 100 % | 100 % |
 | Guardiana del volcán, Infernal y Roca (1.er piso de la Liga) | 57/57/57/58/58/58 | 80 / 64 (100) | 137 | 160 | 254430 | 100 % | 100 % |
 | Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga) | 60/60/60/60/60/60 | 83 / 66 (100) | 137 | 164 | 289430 | 87 % | 100 % |
@@ -58,7 +58,7 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | 3.er aprendiz Eléctrico (llegada a Gran Canaria) | 24/25 | 24 / 19 (31) | 31 | 31 | 12190 | 2 % | 58 % |
 | Comandante (Roque Nublo) | 24/25/26 | 30 / 24 (38) | 44 | 39 | 17250 | 100 % | 100 % |
 | Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 36 / 29 (46) | 53 | 49 | 25470 | 83 % | 93 % |
-| Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 45 / 35 (56) | 62 | 65 | 43870 | 100 % | 99 % |
+| Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 44 / 35 (56) | 62 | 65 | 43870 | 100 % | 99 % |
 | Líder de Mental (Chipude) | 45/45/46/47 | 64 / 51 (81) | 100 | 111 | 128980 | 100 % | 100 % |
 | Líder de Planta (la Caldera) | 49/50/50/51 | 75 / 60 (95) | 122 | 146 | 219530 | 100 % | 100 % |
 | Chano y su comandante, 2 contra 2 (la puerta del Sello) | 57/58/59/56/57 | 77 / 61 (97) | 128 | 151 | 234230 | 96 % | 99 % |
@@ -79,7 +79,7 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 36 / 28 (45) | 53 | 49 | 25470 | 62 % | 86 % |
 | Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 44 / 35 (56) | 62 | 65 | 43870 | 85 % | 100 % |
 | Líder de Mental (Chipude) | 45/45/46/47 | 64 / 51 (81) | 100 | 111 | 128980 | 100 % | 100 % |
-| Líder de Planta (la Caldera) | 49/50/50/51 | 75 / 60 (95) | 122 | 146 | 219530 | 100 % | 100 % |
+| Líder de Planta (la Caldera) | 49/50/50/51 | 75 / 59 (95) | 122 | 146 | 219530 | 100 % | 100 % |
 | Chano y su comandante, 2 contra 2 (la puerta del Sello) | 57/58/59/56/57 | 77 / 61 (97) | 128 | 151 | 234230 | 100 % | 100 % |
 | Guardiana del volcán, Infernal y Roca (1.er piso de la Liga) | 57/57/57/58/58/58 | 80 / 64 (100) | 137 | 160 | 254430 | 100 % | 100 % |
 | Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga) | 60/60/60/60/60/60 | 83 / 66 (100) | 137 | 164 | 289430 | 23 % | 99 % |
@@ -98,7 +98,7 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 36 / 28 (45) | 53 | 49 | 25470 | 54 % | 88 % |
 | Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 44 / 35 (56) | 62 | 65 | 43870 | 56 % | 98 % |
 | Líder de Mental (Chipude) | 45/45/46/47 | 64 / 51 (81) | 100 | 111 | 128980 | 97 % | 98 % |
-| Líder de Planta (la Caldera) | 49/50/50/51 | 75 / 60 (95) | 122 | 146 | 219530 | 100 % | 100 % |
+| Líder de Planta (la Caldera) | 49/50/50/51 | 75 / 59 (95) | 122 | 146 | 219530 | 100 % | 100 % |
 | Chano y su comandante, 2 contra 2 (la puerta del Sello) | 57/58/59/56/57 | 77 / 61 (97) | 128 | 151 | 234230 | 99 % | 100 % |
 | Guardiana del volcán, Infernal y Roca (1.er piso de la Liga) | 57/57/57/58/58/58 | 80 / 64 (100) | 137 | 160 | 254430 | 99 % | 100 % |
 | Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga) | 60/60/60/60/60/60 | 83 / 66 (100) | 137 | 164 | 289430 | 53 % | 92 % |
@@ -117,7 +117,7 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 36 / 28 (45) | 53 | 49 | 25470 | 94 % | 99 % |
 | Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 44 / 35 (56) | 62 | 65 | 43870 | 97 % | 100 % |
 | Líder de Mental (Chipude) | 45/45/46/47 | 64 / 51 (81) | 100 | 111 | 128980 | 100 % | 100 % |
-| Líder de Planta (la Caldera) | 49/50/50/51 | 75 / 60 (95) | 122 | 146 | 219530 | 100 % | 100 % |
+| Líder de Planta (la Caldera) | 49/50/50/51 | 75 / 59 (95) | 122 | 146 | 219530 | 100 % | 100 % |
 | Chano y su comandante, 2 contra 2 (la puerta del Sello) | 57/58/59/56/57 | 77 / 61 (97) | 128 | 151 | 234230 | 100 % | 100 % |
 | Guardiana del volcán, Infernal y Roca (1.er piso de la Liga) | 57/57/57/58/58/58 | 79 / 63 (100) | 137 | 160 | 254430 | 100 % | 100 % |
 | Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga) | 60/60/60/60/60/60 | 82 / 65 (100) | 137 | 164 | 289430 | 50 % | 100 % |
@@ -136,7 +136,7 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 36 / 28 (45) | 53 | 49 | 25470 | 60 % | 97 % |
 | Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 44 / 35 (56) | 62 | 65 | 43870 | 100 % | 100 % |
 | Líder de Mental (Chipude) | 45/45/46/47 | 64 / 51 (81) | 100 | 111 | 128980 | 100 % | 100 % |
-| Líder de Planta (la Caldera) | 49/50/50/51 | 75 / 60 (95) | 122 | 146 | 219530 | 100 % | 100 % |
+| Líder de Planta (la Caldera) | 49/50/50/51 | 75 / 59 (95) | 122 | 146 | 219530 | 100 % | 100 % |
 | Chano y su comandante, 2 contra 2 (la puerta del Sello) | 57/58/59/56/57 | 77 / 61 (97) | 128 | 151 | 234230 | 99 % | 100 % |
 | Guardiana del volcán, Infernal y Roca (1.er piso de la Liga) | 57/57/57/58/58/58 | 79 / 63 (100) | 137 | 160 | 254430 | 95 % | 100 % |
 | Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga) | 60/60/60/60/60/60 | 82 / 65 (100) | 137 | 164 | 289430 | 100 % | 100 % |
@@ -174,7 +174,7 @@ Tu inicial al nivel con que llegas (perfil «normal») contra cada criatura del 
 | 3.er aprendiz Eléctrico (llegada a Gran Canaria) | Sporecko 24 (409) | Tailsan 24 (480): 3 · 2; Seaglide 25 (440): 3 · 2 |
 | Comandante (Roque Nublo) | Sporecko 30 (409) | Kurokin 24 (474): 1 · 5; Kurokin 25 (474): 2 · 4; Kurokin 26 (474): 2 · 4 |
 | Los dos líderes, 2 contra 2 (Agaete) | Transcecko 36 (547) | Koloi 29 (525): 1 · 3; Kurokin 28 (474): 1 · 6; Mineps 29 (390): 1 · 3; Tailsan 29 (480): 2 · 3; Seaglide 30 (440): 2 · 3 |
-| Líder de Agua (Puerto de la Cruz) | Transcecko 45 (547) | Polisilla 34 (475): 1 · 2; Seabrune 35 (468): 1 · 2; Sierpajable 35 (468): 1 · 8; Salmastar 36 (410): 1 · 8 |
+| Líder de Agua (Puerto de la Cruz) | Transcecko 44 (547) | Polisilla 34 (475): 1 · 2; Seabrune 35 (468): 1 · 2; Sierpajable 35 (468): 1 · 8; Salmastar 36 (410): 1 · 7 |
 | Líder de Mental (Chipude) | Transcecko 64 (547) | Mentug 45 (330): 1 · 8; Petrowstal 45 (460): 1 · 4; Extravious 46 (278): 1 · 14; Glacient 47 (490): 2 · 2 |
 | Líder de Planta (la Caldera) | Transcecko 75 (547) | Floralmia 49 (450): 1 · 10; Euphoraz 50 (475): 1 · 2; Dragalis 50 (480): 2 · 12; Lizatox 51 (515): 1 · 3 |
 | Chano y su comandante, 2 contra 2 (la puerta del Sello) | Transcecko 77 (547) | Quimfernum 57 (519): 2 · 2; Rockflare 58 (460): 1 · 3; Tibicena 59 (465): 1 · 2; Malpax 56 (460): 1 · 2; Nictorite 57 (380): 1 · 3 |

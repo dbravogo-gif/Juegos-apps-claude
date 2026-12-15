@@ -73,7 +73,7 @@ export const GUION_LIGA: Guion = {
       dialogo: {
         lineas: [
           { quien: 'Chano', texto: '¿Tú otra vez? Estos guardianes no me dejan subir: dicen que no he ganado a nadie.' },
-          { quien: 'Chano', texto: 'Sube tú, si puedes. Cuando el Sello se renueve en lo alto… ya veremos de quién es Magecora.' },
+          { quien: 'Chano', texto: 'Sube tú, si puedes. Cuando el Sello se renueve en lo alto… ya veremos de quién es Guayota.' },
         ],
       },
     },

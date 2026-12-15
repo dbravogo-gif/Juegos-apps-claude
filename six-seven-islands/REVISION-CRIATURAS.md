@@ -183,7 +183,7 @@ lo da la arqueóloga en Las Dunas al salvarla, y no se reviven hasta más tarde,
 | --- | --- | --- | --- | --- | --- |
 | 1 | Hieltitan | Hielo · Regice · 580 | guardián | Cueva del Hielo del Teide (fuego contra el permafrost) | Hecho |
 | 2 | Quetzaón | Ancestral/Aire · Rayquaza · 680 | guardián | jeroglíficos en la sima de los glifos, junto a la estación vieja del teleférico | Hecho |
-| 3 | Magecora (Pok44; en el plan, «Guayota») | Infernal/Mental · Reshiram · 680 | leyenda de los Volcanes | cámara de lava del Teide | Decidido; faltan datos y el .glb |
+| 3 | Guayota (Pok44) | Infernal/Mental · Reshiram · 680 | leyenda de los Volcanes | cámara de lava del Teide | Decidido; faltan datos y el .glb |
 | 4 | Soulbiter | Tierra/Espectral · Groudon · 670 | leyenda de la Calima | cementerio de Taganana, tras El Hierro, con un vecino que avisa | Decidido; sin hacer |
 | 5 | Abisnoon | Agua/Oscuridad · Kyogre · 670 | leyenda de la Marea | **sin sitio** | Propuesta abajo |
 | 6 | Leyenda verde (Pok43) | Planta/Tierra · Dialga · 680 | leyenda del Sol | Garajonay (plan) | Sin hacer |
@@ -224,11 +224,11 @@ Los puntos 1 a 13 vienen de `HISTORIA-DUDAS.md` (D1 a D13), que sigue pendiente 
 | --- | --- | --- |
 | 1 | De qué pueblo es Chano (D1) | De otro pueblo: era su elegido y lo echaron tras la traición |
 | 2 | Cuántos elegidos de entonces siguen vivos (D2) | «Alguno sigue vivo… y no todos son de fiar» |
-| 3 | Qué enciende los seis círculos de las leyendas (D3). Contradicción nueva: `TEIDE-Y-LIGA.md` dice que al Sello «le faltan las leyendas», pero estas despiertan después de la Liga | La historia principal se abre con 7 pintaderas y 6 iniciales. **El objetivo de después de la Liga es encender los 6 círculos con las 6 leyendas de los pueblos**, y con eso llega el final verdadero: el pacto renovado y Magecora en calma |
+| 3 | Qué enciende los seis círculos de las leyendas (D3). Contradicción nueva: `TEIDE-Y-LIGA.md` dice que al Sello «le faltan las leyendas», pero estas despiertan después de la Liga | La historia principal se abre con 7 pintaderas y 6 iniciales. **El objetivo de después de la Liga es encender los 6 círculos con las 6 leyendas de los pueblos**, y con eso llega el final verdadero: el pacto renovado y Guayota en calma |
 | 4 | De qué pueblo es el segundo amigo (D4) | De uno de los otros tres; duda porque la rama de su pueblo le llama |
 | 5 | Dónde está el gimnasio de El Hierro (D5) | El líder habla en el Garoé; el gimnasio está en Valverde, donde acaba la Bajada |
 | 6 | Quiénes son los seis elegidos de hoy (D6) | Tú, tu rival, el segundo amigo y tres comandantes arrepentidos |
-| 7 | Qué quiere Chano (D7) | Ya propuesto en `TEIDE-Y-LIGA.md`: despertar a Magecora y atarla a él. Falta el sí del autor |
+| 7 | Qué quiere Chano (D7) | Ya propuesto en `TEIDE-Y-LIGA.md`: despertar a Guayota y atarla a él. Falta el sí del autor |
 | 8 | «¿Sabes de quién desciende?» (D8) | Tu compañera desciende de la criatura del señor; te lo dice en el Roque |
 | 9 | El señor: nombre y si vuelve (D9) | Vuelve en la cima de la Liga, para el pacto |
 | 10 | Las ancestrales y cómo cruza la barca el mar de nubes (D10) | La Guardiana te reconoce y deja pasar la barca (apartado 6) |

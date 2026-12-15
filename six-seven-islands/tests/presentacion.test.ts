@@ -33,10 +33,14 @@ function tabla(): string {
     '',
     `**Los ${filas.length}, por forma:** ${cuenta((p) => FORMA[p.forma])}.`,
     '',
-    `### Los ${dudas.length} dudosos (decides tú)`,
-    '',
-    ...dudas.map(({ m, p }) => `- **${m.nombre}** (${NOMBRE_TIPO[m.tipo]}, ${CATEGORIA[m.categoria].toLowerCase()}): ${p.duda}`),
-    '',
+    ...(dudas.length
+      ? [
+          `### Los ${dudas.length} dudosos (decides tú)`,
+          '',
+          ...dudas.map(({ m, p }) => `- **${m.nombre}** (${NOMBRE_TIPO[m.tipo]}, ${CATEGORIA[m.categoria].toLowerCase()}): ${p.duda}`),
+          '',
+        ]
+      : []),
     '### Todos',
     '',
     'Gesto: lo que hace quien ataca. Int.: intensidad de 1 a 3. Sobre: a quién alcanza. ⚠️: dudoso.',

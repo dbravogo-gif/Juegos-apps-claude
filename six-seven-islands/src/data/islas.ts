@@ -231,7 +231,7 @@ export const TENERIFE: DatosIsla = {
     { hasta: 'isla4-completada', texto: 'Toma el barco a La Gomera en el muelle de Los Cristianos' },
     // De vuelta de La Palma, con seis pintaderas (TEIDE-Y-LIGA.md).
     { hasta: 'sello-abierto', texto: 'Con las seis pintaderas, sube a la puerta del Sello, en Las Cañadas' },
-    { hasta: 'chano-huye', texto: 'Sigue a Chano por dentro del Teide: cruza las bocas del Sello hasta la cámara de Magecora' },
+    { hasta: 'chano-huye', texto: 'Sigue a Chano por dentro del Teide: cruza las bocas del Sello hasta la cámara de Guayota' },
     { hasta: 'liga-vencida', texto: 'Sube en el teleférico a la cumbre del Teide y gana la Liga, en la torre' },
   ],
   curanderos: { 'enfermera-santacruz': 'refugio-santacruz', 'enfermera-laguna': 'refugio-laguna', 'enfermera-puerto': 'refugio-puerto', 'enfermera-radazul': 'refugio-radazul', 'enfermera-buzanada': 'refugio-buzanada', 'enfermera-cristianos': 'refugio-cristianos', 'enfermera-canadas': 'refugio-canadas',

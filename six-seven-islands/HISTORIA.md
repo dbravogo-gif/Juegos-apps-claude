@@ -88,7 +88,7 @@ allí, ni antes de la mitad del viaje. Cada una despierta cuando llegas a su esc
 
 | Leyenda | Pueblo | Escondite | De dónde viene |
 | --- | --- | --- | --- |
-| infernal (Magecora) | la Colada | dentro del Teide | encerrada como Guayota en el mito: por eso el Teide está cerrado y retumba; se la encuentra al abrir el Sello |
+| infernal (Guayota) | la Colada | dentro del Teide | encerrada como en el mito: por eso el Teide está cerrado y retumba; se la encuentra al abrir el Sello |
 | del agua | el Jameo | lo más hondo de la Cueva del Viento (Tenerife) | criatura blanca y ciega de los tubos de lava, primos de los jameos |
 | verde | el Hoyo | Garajonay (La Gomera) | el jardín de las Hespérides de los antiguos: frutos de oro y savia de drago |
 | de tierra | el Llano | el fondo de La Caldera de Taburiente (La Palma) | duerme donde la isla se hundió en sí misma |

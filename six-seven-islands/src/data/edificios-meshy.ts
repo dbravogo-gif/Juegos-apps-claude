@@ -144,7 +144,7 @@ export interface PiezaLava {
 
 /**
  * Las piezas de lava (autor, 2026-12-15: «para las salas de la liga, las zonas de legendarios y… los
- * gimnasios, haz alguna imagen de lava 3D con Meshy»): el corazón de la cámara de Magecora y el lago del
+ * gimnasios, haz alguna imagen de lava 3D con Meshy»): el corazón de la cámara de Guayota y el lago del
  * cráter de la cumbre, charcos con costra; las cascadas, al fondo del piso del volcán y de la cámara.
  */
 export const PIEZAS_LAVA: readonly PiezaLava[] = [

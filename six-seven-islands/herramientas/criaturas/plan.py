@@ -149,8 +149,8 @@ ESPECIES = [
     # despierta al llegar a su escondite. Los pueblos siguen siendo de Lanzarote.
     (94, None, ['Planta/Tierra'], 'lg-hesperides', [],
      'La leyenda verde, del pueblo del Hoyo: escondida en la laurisilva de Garajonay, el jardín de las Hespérides de los antiguos; guarda frutos de oro y sangra savia de drago.'),
-    (95, 'Magecora', ['Infernal/Mental'], 'tf-teide', [],
-     'Lámina del autor: la leyenda infernal, del pueblo de la Colada. Encerrada dentro del Teide, como Guayota en el mito: por eso el Teide está cerrado y retumba; se la encuentra al abrir el Sello.'),
+    (95, 'Guayota', ['Infernal/Mental'], 'tf-teide', [],
+     'Lámina del autor: la leyenda infernal, del pueblo de la Colada. Encerrada dentro del Teide, como en el mito: por eso el Teide está cerrado y retumba; se la encuentra al abrir el Sello.'),
     (92, None, ['Roca/Aire'], 'eh-risco', [],
      'La leyenda de roca, del pueblo del Risco: de basalto y viento, escondida en el risco de Tibataje, en la isla que ocultaron las ancestrales.'),
     (91, None, ['Tierra/Espectral'], 'lp-caldera-fondo', [],

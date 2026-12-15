@@ -168,7 +168,7 @@ export const CUEVA_HIELO: DefInterior = {
 
 export const CAMARA_MAGECORA: DefInterior = {
   id: 'teide-camara',
-  nombre: 'Cámara de Magecora',
+  nombre: 'Cámara de Guayota',
   // En medio, el corazón de lava (`LLL`, con el charco de Meshy) dentro de un anillo de lava con una sola
   // entrada; al fondo, dos cascadas de lava de Meshy que caen de la pared. Ahí está
   // Chano. La salida de arriba, un paso estrecho, la tapa una costra hasta que él huye; la guarda un
@@ -198,7 +198,7 @@ export const CAMARA_MAGECORA: DefInterior = {
   personajes: [
     { id: 'chano-camara', x: 9, y: 7, mira: 's', uniforme: 'tuyo', escena: { vision: 4 }, con: 'sello-abierto', sin: 'chano-huye' },
     { id: 'soldado-camara-1', x: 1, y: 8, mira: 'e', uniforme: 'perseguidor', entrenador: { vision: 4, obligatorio: false }, frase: 'El jefe está hablando con la leyenda. No se le molesta.' },
-    { id: 'soldado-camara-2', x: 2, y: 2, mira: 'e', uniforme: 'perseguidor', entrenador: { vision: 8, obligatorio: true }, frase: '¿Oyes cómo retumba? Es Magecora. Cuando despierte, se acabó tu viaje.' },
+    { id: 'soldado-camara-2', x: 2, y: 2, mira: 'e', uniforme: 'perseguidor', entrenador: { vision: 8, obligatorio: true }, frase: '¿Oyes cómo retumba? Es Guayota. Cuando despierte, se acabó tu viaje.' },
   ],
 };
 
