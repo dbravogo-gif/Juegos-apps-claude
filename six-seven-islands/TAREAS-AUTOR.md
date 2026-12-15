@@ -8,6 +8,17 @@ Actualizado: 2026-12-15.
 
 ## 1. Decidir
 
+- **Los ataques especiales (2026-12-15): en el juego** (`ATAQUES-ESPECIALES.md`). Son 80 de poder, 10 PP y su efecto al
+  40 %. Las cuatro iniciales nuevas lo aprenden al evolucionar a la final (34); Roca y Eléctrico conservan
+  Lixiviación (32) y Espolón voltaico (22), ya con la regla. Hieltitan trae Permafrost y Quetzaón, Glifo alado.
+  - **Te falta aprobar un nombre:** el de fuego (Mimiflam) es ahora **«Eco de brasas»**: sus orejas oyen dónde
+    está el rival y por eso no falla. Si no te gusta, otras opciones: «Flecha de eco», «Ecolocación ígnea» u
+    otro tuyo.
+  - **Cambiado sin preguntarte:** el de la leyenda verde pasa a **«Sangre de drago»**, porque «Savia de drago»
+    ya es un ataque de Planta.
+  - **Pruébalo (1 a 5), cuando tu inicial llegue al 34:** mira si el especial se nota distinto de los
+    normales. Su aspecto propio llega con la entrega 2 del combate visual.
+
 - **El combate visual (2026-12-15): `ANIMACIONES-ATAQUE.md`.** Lo he revisado punto por punto contra el
   análisis de ChatGPT: de 18 procesos cumplen 2, están a medias 10 y no cumplen 6. La tabla de arriba del archivo
   dice qué cambia. Lo que puedes hacer tú, y me ahorra créditos:
@@ -18,7 +29,7 @@ Actualizado: 2026-12-15.
   - corrige la tabla de formas por tipo si algo no te gusta;
   - **14 sonidos cortos de ataque** (la lista está en el archivo), subidos aquí:
     https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/sonidos/ataques
-  - **La entrega 0 está hecha** (la tabla de los 156 ataques, al final de `ANIMACIONES-ATAQUE.md`) y **los 13
+  - **La entrega 0 está hecha** (la tabla de los 156 ataques; ya son 162 con los especiales, al final de `ANIMACIONES-ATAQUE.md`) y **los 13
     dudosos, decididos** (2026-12-15): Pálpito se concentra con un destello mental antes de embestir y Tagoror es
     una onda dorada; los otros 11, como estaban. Corrige cualquier fila que no te cuadre, por su nombre.
   - **En duda, de mi lado:** los de estado que ponen un estado alterado (Sopor, Calambre, Tizne…) van como
@@ -28,10 +39,16 @@ Actualizado: 2026-12-15.
   30 segundos por turno y solo se apuntan las victorias; tres 2 contra 2 antes de la Liga (Agaete, Anaga contra
   la rama y el volcán de Fuencaliente), con un amigo o con una pareja floja de la máquina; los duros, en el
   posjuego.
-  - **Lo único que falta para O2:** pégame en el chat el bloque `firebaseConfig` (la rueda → Configuración del
-    proyecto → «Tus apps» → el icono `</>` → apodo `juego` → Registrar). No es secreto. Y dime si hiciste los
-    pasos de Authentication → **Anónimo → Habilitar** y Realtime Database en **Bélgica (`europe-west1`), modo
-    bloqueado**.
+  - **Lo único que falta para O2, en este orden:**
+    1. Authentication → Método de acceso → **Anónimo → Habilitar**.
+    2. **Realtime Database** (no Firestore) → Crear base de datos → **Bélgica (`europe-west1`)**: Madrid no
+       existe para este producto; si te lo ofrece, estás en Firestore → **modo bloqueado**.
+    3. La rueda → Configuración del proyecto → «Tus apps» → `</>` → apodo `juego`, sin Hosting → Registrar →
+       «Configuración del SDK», opción «Configuración».
+    4. Pega en el chat el bloque `const firebaseConfig = { … }`. No es secreto. Debe tener `databaseURL` con
+       `europe-west1`.
+    - No actives Firestore, Hosting ni Analytics, ni pases al plan Blaze. Las reglas de la base de datos te las
+      paso yo para pegarlas.
   - **En duda, de mi lado:** Firebase anuncia cambios de precios desde septiembre de 2026; lo que gasta de
     verdad se mide en O2. La vista de espectador (O6) espera la entrega 1 del combate visual.
 - **Los pueblos, con tus matices (2026-12-15), hecho.** Nadie que te busque está en un pueblo ni mira dentro; las

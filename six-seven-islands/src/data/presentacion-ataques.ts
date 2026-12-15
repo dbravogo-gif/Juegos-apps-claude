@@ -109,6 +109,9 @@ const RETOQUES: Readonly<Record<string, Retoque>> = {
   'marea-toxica': { forma: 'chorro' },
   'espina-de-tunera': { forma: 'proyectil' },
   lixiviacion: { forma: 'chorro' },
+  // Los especiales nuevos (ATAQUES-ESPECIALES.md); los demás salen bien de la regla.
+  'eco-de-brasas': { forma: 'proyectil' }, // una flecha de fuego, no un chorro
+  permafrost: { forma: 'vertical' }, // el suelo que se congela bajo el rival
 };
 
 export const PRESENTACION_ATAQUES: DatosPresentacion = { formaMagica: FORMA_MAGICA, sonidoTipo: SONIDO_TIPO, retoques: RETOQUES };

@@ -4,7 +4,8 @@
 // las iniciales está en ataques.test.ts. La línea que se transforma queda fuera: la define el autor.
 import { describe, expect, it } from 'vitest';
 import type { Especie } from '../src/core/modelo';
-import { ATAQUES_EXCLUSIVOS, ESCALON_ATAQUE } from '../src/data/ataques';
+import { ATAQUES_DE_LEYENDA, ATAQUES_ESPECIALES, ATAQUES_EXCLUSIVOS, ESCALON_ATAQUE } from '../src/data/ataques';
+import { SALAS_TEIDE } from '../src/data/cueva-teide';
 import { ESPECIES_CRIATURAS } from '../src/data/criaturas';
 import { DATOS_COMBATE_PRUEBA as DATOS } from '../src/data/combate-prueba';
 
@@ -152,6 +153,43 @@ describe('qué aprende cada criatura', () => {
       const quien = especies.filter((e) => e.aprende.some((a) => a.movimiento === id)).map((e) => e.id);
       expect(quien.length, id).toBeGreaterThan(0);
       for (const e of quien) expect(e, `${id} lo aprende ${e}`).toMatch(new RegExp(`^inicial-${dueña}(-|$)`));
+    }
+  });
+
+  it('los especiales: 80 de potencia, 10 PP y el efecto al 40 % (autor, 2026-12-15)', () => {
+    expect(ATAQUES_ESPECIALES.length).toBeGreaterThanOrEqual(8);
+    for (const id of ATAQUES_ESPECIALES) {
+      const m = DATOS.movimientos[id]!;
+      expect([m.poder, m.pp], id).toEqual([80, 10]);
+      for (const f of m.efectos ?? []) if ('prob' in f) expect(f.prob, id).toBe(40);
+      expect(id in ATAQUES_EXCLUSIVOS || id in ATAQUES_DE_LEYENDA, `${id} sin dueña`).toBe(true);
+    }
+  });
+
+  it('cada inicial tiene su especial, y las nuevas lo aprenden solo en la forma final, al evolucionar', () => {
+    for (const p of primeras.filter((e) => e.id.startsWith('inicial-'))) {
+      const formas = linea(p);
+      const tipo = p.id.slice('inicial-'.length);
+      const suyos = ATAQUES_ESPECIALES.filter((id) => ATAQUES_EXCLUSIVOS[id] === tipo);
+      expect(suyos, p.id).toHaveLength(1);
+      if (tipo === 'roca' || tipo === 'electrico') continue; // ya lo tenían, con su nivel de antes
+      const enFormas = formas.map((e) => e.aprende.find((a) => a.movimiento === suyos[0]));
+      expect(enFormas.slice(0, -1), p.id).toEqual([undefined, undefined]);
+      expect(enFormas.at(-1)?.nivel, p.id).toBe(anterior.get(formas.at(-1)!.id)!.nivel);
+    }
+  });
+
+  it('el especial de una leyenda solo lo aprende ella, y lo trae al capturarla', () => {
+    const captura = new Map<string, number>();
+    for (const s of SALAS_TEIDE) for (const p of s.personajes ?? []) if (p.leyenda) captura.set(p.leyenda.especie, p.leyenda.nivel);
+    for (const [id, dueña] of Object.entries(ATAQUES_DE_LEYENDA)) {
+      const quien = especies.filter((e) => e.aprende.some((a) => a.movimiento === id)).map((e) => e.id);
+      expect(quien, id).toEqual([dueña]);
+      const nivel = captura.get(dueña);
+      expect(nivel, `${dueña}: ¿dónde se captura?`).toBeDefined();
+      // Entre los cuatro últimos que sabe a ese nivel: los que trae puestos.
+      const ultimos = DATOS.especies[dueña]!.aprende.filter((a) => a.nivel <= nivel!).slice(-4).map((a) => a.movimiento);
+      expect(ultimos, dueña).toContain(id);
     }
   });
 

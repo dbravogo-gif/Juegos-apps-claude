@@ -314,6 +314,15 @@ def construir(formas, evoluciones):
                 if x[0] > o and es_danio(x[1]) and MOV[x[1]]['tipo'] in f['tipos']:
                     L.poner(k, x[0], x[1])
         reglas_forma(L, k, evoluciones)
+    for k, f in enumerate(formas):
+        if f['id'] in ESPECIAL_LEYENDA:
+            nivel, mid = ESPECIAL_LEYENDA[f['id']]
+            L.poner(k, nivel, mid)
+            if len(L.usados()) > MAX_POR_LINEA:
+                # Sobra el de estado más temprano que también aprendan otras: al nivel de captura no se ve.
+                viejo = next(x for x in sorted(L.listas[k]) if MOV[x[1]]['categoria'] == 'estado' and not MOV[x[1]]['exclusiva'])
+                L.listas[k].remove(viejo)
+            L.listas[k].sort(key=lambda x: x[0])
     reglas_linea(L, evoluciones)
     return L
 
@@ -489,6 +498,12 @@ FIRMA_INICIAL = {
     'roca': [(21, 'escudo-de-plomo'), (24, 'caja-radiactiva'), (32, 'lixiviacion')],
     'electrico': [(22, 'espolon-voltaico'), (28, 'latigazo-electrico'), (47, 'zambullida-electrica')],
 }
+# Los especiales nuevos (ATAQUES-ESPECIALES.md, autor 2026-12-15): solo la forma final, al evolucionar.
+# Los de Roca y del ornitorrinco ya estaban arriba y conservan su nivel.
+ESPECIAL_INICIAL = {'agua': 'mordida-montanera', 'planta': 'setas-del-delirio', 'infernal': 'eco-de-brasas',
+                    'tierra': 'torbellino-de-animas'}
+# El de cada leyenda, antes del nivel al que se captura (65, cueva-teide.ts), para que lo traiga puesto.
+ESPECIAL_LEYENDA = {'c099': (57, 'permafrost'), 'c101': (55, 'glifo-alado')}
 # Sin ataques de daño de la otra categoría: el ornitorrinco (autor, 2026-12-09: «debe tener suficientes
 # ataques físicos buenos para no tener que tener esos mágicos»). Las demás, no: marcadas todas, a la de
 # Roca y a la de fuego les entraba Respiro en sus cuatro últimos y perdían en Agaete (53 → 38 % y
@@ -564,7 +579,7 @@ def iniciales():
         marca = [0] if tipo in SOLO_SU_CATEGORIA else None
         L = Linea([tipo], [[tipo, COBERTURA_INICIAL[tipo]]], [CATEGORIA_INICIAL[tipo]], [True], marca)
         L.listas[0] = [[1, m] for m in hoy]  # lo de hoy (sus niveles reales están en combate-prueba.ts)
-        firma = FIRMA_INICIAL.get(tipo, [])
+        firma = FIRMA_INICIAL.get(tipo, []) + ([(EVOLUCION_INICIAL[-1], ESPECIAL_INICIAL[tipo])] if tipo in ESPECIAL_INICIAL else [])
         for nivel, m in firma:
             L.poner(0, nivel, m)
         for nivel, clase, x in curva:
@@ -591,7 +606,7 @@ def iniciales_ts(ruta):
     def ts(filtro):
         entradas = []
         for tipo, lista in iniciales().items():
-            pares = ', '.join(f"[{n}, '{m}']" for n, m in lista if filtro(MOV[m]['escalon'] == 'V'))
+            pares = ', '.join(f"[{n}, '{m}']" for n, m in lista if filtro(MOV[m]['escalon'] == 'V' or m in ESPECIAL_INICIAL.values()))
             entradas.append(f"  {tipo}: [{pares}],")
         return '\n'.join(entradas)
     tipo_ts = 'Readonly<Record<string, readonly (readonly [number, string])[]>>'
@@ -600,7 +615,7 @@ def iniciales_ts(ruta):
              "// iniciales de Platino. Lo de antes está en combate-prueba.ts y no se toca (D1).\n\n"
              "/** Las tres formas. */\n"
              f"export const APRENDE_INICIALES_DESPUES: {tipo_ts} = {{\n{ts(lambda v: not v)}\n}};\n\n"
-             "/** Solo la forma final: su ataque del escalón V. */\n"
+             "/** Solo la forma final: su ataque del escalón V y su especial (ATAQUES-ESPECIALES.md). */\n"
              f"export const APRENDE_INICIALES_FINAL: {tipo_ts} = {{\n{ts(lambda v: v)}\n}};\n")
     with open(ruta, 'w', encoding='utf-8') as f:
         f.write(texto)

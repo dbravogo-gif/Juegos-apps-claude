@@ -242,8 +242,8 @@ Tu inicial al nivel con que llegas (perfil «normal») contra cada criatura del 
 | Jefe | Tu inicial | Sus criaturas: tus golpes · los suyos |
 | --- | --- | --- |
 | Líder de Roca (Lanzarote) | Chispico 13 (314) | Kine 11 (237): 5 · 3; Ishiro 11 (350): 3 · 3; Ishiradon 12 (495): 4 · 2 |
-| Líder de Aire (Fuerteventura) | Voltorrinco 22 (405) | Gullit 20 (270): 1 · 9; Aerund 21 (280): 1 · 11; Azurvan 22 (455): 2 · 7 |
-| 3.er aprendiz Eléctrico (llegada a Gran Canaria) | Voltorrinco 24 (405) | Tailsan 24 (480): 7 · 2; Seaglide 25 (440): 2 · 3 |
+| Líder de Aire (Fuerteventura) | Voltorrinco 22 (405) | Gullit 20 (270): 1 · 9; Aerund 21 (280): 1 · 11; Azurvan 22 (455): 1 · 7 |
+| 3.er aprendiz Eléctrico (llegada a Gran Canaria) | Voltorrinco 24 (405) | Tailsan 24 (480): 7 · 2; Seaglide 25 (440): 1 · 3 |
 | Comandante (Roque Nublo) | Voltorrinco 30 (405) | Aculiso 24 (288): 1 · 5; Aculiso 25 (288): 1 · 5; Aculiso 26 (288): 1 · 5 |
 | Los dos líderes, 2 contra 2 (Agaete) | Umbrayo 36 (530) | Koloi 29 (525): 2 · 2; Kurokin 28 (474): 2 · 4; Mineps 29 (390): 2 · 5; Tailsan 29 (480): 2 · 4; Seaglide 30 (440): 1 · 7 |
 | Líder de Agua (Puerto de la Cruz) | Umbrayo 44 (530) | Polisilla 34 (475): 1 · 6; Seabrune 35 (468): 1 · 5; Sierpajable 35 (468): 2 · 4; Salmastar 36 (410): 1 · 5 |

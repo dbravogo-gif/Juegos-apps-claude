@@ -19,7 +19,7 @@ repartidos y estilo A, B (a dos tonos) o C al azar, sin los monocromos (2026-12-
 
 1. Cerrado con el autor el 2026-12-15: historia, online, objetos clave, fósiles y leyendas (en sus documentos).
    Hecho: Guayota en vez de Magecora (`tests/nombres.test.ts`), los 13 ataques dudosos, Beetlex fuera de la
-   hierba y la regla de pueblos con vista, casas sueltas a 8 y combates de historia libres (`core/pueblos.ts`).
+   hierba, la regla de pueblos (`core/pueblos.ts`) y los ataques especiales (`ATAQUES-ESPECIALES.md`).
 2. El online: O2 (Firebase y presencia) en cuanto el autor pegue el `firebaseConfig`.
 3. Construir lo decidido, por orden: objetos clave (núcleo y llaves visibles; luego los cierres de ayuda), los
    2 contra 2 de Anaga y Fuencaliente (O5 pide aliado humano en el motor), la entrega 1 del combate visual

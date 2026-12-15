@@ -12,12 +12,12 @@ export const APRENDE_INICIALES_DESPUES: Readonly<Record<string, readonly (readon
   electrico: [[17, 'emboscada'], [22, 'espolon-voltaico'], [28, 'latigazo-electrico'], [29, 'respiro'], [30, 'colmillo-sombrio']],
 };
 
-/** Solo la forma final: su ataque del escalón V. */
+/** Solo la forma final: su ataque del escalón V y su especial (ATAQUES-ESPECIALES.md). */
 export const APRENDE_INICIALES_FINAL: Readonly<Record<string, readonly (readonly [number, string])[]>> = {
-  agua: [[47, 'mar-de-fondo']],
-  planta: [[47, 'laurisilva']],
-  infernal: [[47, 'lluvia-de-lava']],
-  tierra: [[47, 'socavon']],
+  agua: [[34, 'mordida-montanera'], [47, 'mar-de-fondo']],
+  planta: [[34, 'setas-del-delirio'], [47, 'laurisilva']],
+  infernal: [[34, 'eco-de-brasas'], [47, 'lluvia-de-lava']],
+  tierra: [[34, 'torbellino-de-animas'], [47, 'socavon']],
   roca: [[47, 'caida-de-roque']],
   electrico: [[47, 'zambullida-electrica']],
 };

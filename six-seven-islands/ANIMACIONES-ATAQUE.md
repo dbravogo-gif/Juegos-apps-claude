@@ -206,7 +206,7 @@ cuadra al verla, dime su nombre y lo que quieres.
 
 <!-- tabla de ataques: la escribe tests/presentacion.test.ts -->
 
-**Los 156, por forma:** contacto 44, aura 25, interacción 16, proyectil 23, chorro 17, vertical 26, campo 5.
+**Los 162, por forma:** contacto 46, aura 25, interacción 16, proyectil 25, chorro 17, vertical 28, campo 5.
 
 ### Todos
 
@@ -370,5 +370,11 @@ Gesto: lo que hace quien ataca. Int.: intensidad de 1 a 3. Sobre: a quién alcan
 | Lixiviación | Veneno | Físico | chorro | preparación | 2 | uno | veneno |
 | Espolón voltaico | Eléctrico | Físico | contacto | embestida | 2 | uno | golpe |
 | Zambullida eléctrica | Eléctrico | Físico | contacto | salto | 3 | uno | golpe |
+| Mordida montañera | Agua | Físico | contacto | embestida | 2 | uno | golpe |
+| Setas del delirio | Planta | Mágico | proyectil | preparación | 2 | uno | proyectil |
+| Eco de brasas | Infernal | Mágico | proyectil | preparación | 2 | uno | fuego |
+| Torbellino de ánimas | Tierra | Mágico | vertical | preparación | 2 | uno | vertical |
+| Permafrost | Hielo | Mágico | vertical | preparación | 2 | uno | hielo |
+| Glifo alado | Ancestral | Físico | contacto | embestida | 2 | uno | golpe |
 
 <!-- fin de la tabla de ataques -->
