@@ -75,7 +75,8 @@ cambia el plan de abajo.
 Correcciones que siguen en pie:
 
 - **Los tipos son 17, no 15.**
-- **Los ataques son 161, no 151:** 156 normales y 5 exclusivos (60 físicos, 66 mágicos y 30 de estado).
+- **Los ataques son 156, no 151:** 151 normales y 5 exclusivos (60 físicos, 66 mágicos y 30 de estado). Antes
+  ponía 161: conté dos veces los exclusivos (corregido el 2026-12-15, al hacer la tabla).
 - **Programo yo.** Las «3 o 4 semanas con tus 7 horas» mezclan tu tiempo con el mío: el límite real es el uso
   del plan, unas 3 o 4 sesiones.
 
@@ -107,7 +108,7 @@ Cada entrega se publica y tú la puntúas.
 
 | # | Qué | Coste |
 | --- | --- | --- |
-| 0 | La tabla de los 161 ataques, sacada de los datos: forma, intensidad y sonido, con los dudosos marcados para ti | bajo |
+| 0 | La tabla de los 156 ataques, sacada de los datos: forma, intensidad y sonido, con los dudosos marcados para ti | bajo |
 | 1 | Sacar la presentación de `combate.ts` (misma foto antes y después). El laboratorio (`?laboratorio`). Los 8 movimientos con deformación en el vértice, probados en Camwee, Punchemo y Pitohui | medio |
 | 2 | El motor de efectos con partículas instanciadas y un tope, las 5 formas y los 2 añadidos, y una lista de objetivos | medio |
 | 3 | Las 17 formas de tipo. La pausa del golpe con su mínimo, el acercamiento y el desplazamiento de cámara y el destello. El sonido por forma y el volumen en Opciones | medio |
@@ -142,7 +143,7 @@ src/arte/efectos/
   particulas.ts    bloque instanciado con tope, un material por tipo
   formas.ts        contacto, proyectil, chorro, vertical, aura, campo e interacción
   tipos.ts         la forma y el color de los 17 tipos
-src/data/presentacion-ataques.ts   la tabla de los 161 (entrega 0)
+src/data/presentacion-ataques.ts   los retoques de la tabla de los 156 (entrega 0; la regla, en src/core/presentacion.ts)
 src/sistemas/laboratorio/          ?laboratorio, cargado aparte
 ```
 
@@ -176,3 +177,213 @@ src/sistemas/laboratorio/          ?laboratorio, cargado aparte
    Súbelos aquí: https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/sonidos/ataques,
    cada uno con el nombre de su cosa (`proyectil.mp3`…). Sin ellos, uso sonidos hechos por código.
 5. **Tras la entrega 0:** revisa los ataques marcados como dudosos.
+
+## Entrega 0: la tabla de los 156 (2026-12-15)
+
+Hecha. La presentación sale de una regla (`src/core/presentacion.ts`) y solo se escribe a mano lo que el
+nombre pide y la regla no da (`src/data/presentacion-ataques.ts`, 55 retoques). La prueba
+`tests/presentacion.test.ts` comprueba que ninguno se queda sin nada y que esta tabla es la de los datos.
+
+**La regla:**
+
+- **Forma.** Los climas son campo. Los físicos, contacto. Los mágicos, la forma de su tipo (agua, aire,
+  eléctrico, hielo e infernal, chorro; tierra, vertical; común, lucha, mental, oscuridad, acero y ancestral,
+  aura; el resto, proyectil). Los de estado: curar, protegerse y escudos son interacción; subirse algo, aura;
+  un estado alterado al rival, interacción, y bajarle algo, un aura que intimida.
+- **Gesto de quien ataca.** Contacto, embestida; vertical físico, salto; sobre sí mismo, sacudida; lo demás,
+  preparación.
+- **Intensidad.** Poder de 110 o más, 3; de 60 a 109, 2; el resto y los de estado, 1; los climas, 2. De ella
+  salen el tamaño, la sacudida, la pausa del golpe y lo largo de cada uno de los cinco tiempos.
+- **Sonido.** Lo de contacto, los golpes grabados. Curar, su sonido. Los tipos con sonido propio (fuego, agua,
+  eléctrico, hielo, viento, veneno y roca), el suyo. Lo demás, el de su forma. Son los 14 de «Lo que puedes
+  hacer tú»; sin ellos, hechos por código.
+- **A quién alcanza** sale de la mecánica: uno, los rivales (un solo efecto de área), sí mismo o el campo.
+- **Drenar** no cambia la forma: la entrega 2 le añade la vuelta de la vida a quien ataca, como capa aparte.
+
+**Lo que puedes hacer tú:** contesta los dudosos de abajo («así está» es lo que hay ahora) y corrige cualquier
+fila que no te cuadre. Basta con decirme el nombre y lo que quieres.
+
+<!-- tabla de ataques: la escribe tests/presentacion.test.ts -->
+
+**Los 156, por forma:** contacto 44, aura 24, interacción 16, proyectil 23, chorro 17, vertical 27, campo 5.
+
+### Los 13 dudosos (decides tú)
+
+- **Peso muerto** (Común, físico): ¿Cae encima del rival de un salto (así está) o es una embestida?
+- **Pleamar** (Agua, mágico): ¿Una ola que se levanta y cae sobre el rival (así está) o un chorro?
+- **Piñazo** (Planta, físico): ¿Lanza una piña (así está) o golpea con ella?
+- **Monteverde** (Planta, mágico): ¿Niebla y hojas que brotan alrededor del rival (así está) o una lluvia de hojas lanzadas?
+- **Colada** (Infernal, físico): ¿Un río de lava que corre por el suelo hasta el rival (así está) o una embestida envuelta en lava?
+- **Pálpito** (Mental, físico): Es físico: un golpe guiado por una corazonada. ¿Embestida normal (así está) o algo que se vea mental?
+- **Mano de bruma** (Espectral, físico): ¿Una mano de niebla que sale del suelo y agarra (así está) o un zarpazo de cerca?
+- **Más allá** (Espectral, mágico): ¿Un portal que se abre bajo el rival (así está) o una onda que sale de quien ataca?
+- **Yunque** (Acero, físico): ¿Quien ataca salta y cae como un yunque (así está) o le cae un yunque al rival?
+- **Tagoror** (Ancestral, mágico): ¿Un círculo de piedras que se levanta alrededor del rival (así está) o una onda dorada?
+- **Plaga de langosta** (Bicho, físico): Es físico: ¿un enjambre que pasa sobre el rival como un chorro (así está) o una embestida rodeada de langostas?
+- **Caja radiactiva** (Veneno, estado): Exclusivo: ¿una caja que cae junto al rival y suelta un brillo verde (así está)?
+- **Lixiviación** (Veneno, físico): Exclusivo, físico y drena: ¿un chorro ácido que disuelve y te devuelve vida (así está)? No sé cómo lo imaginas.
+
+### Todos
+
+Gesto: lo que hace quien ataca. Int.: intensidad de 1 a 3. Sobre: a quién alcanza. ⚠️: dudoso.
+
+| Ataque | Tipo | Categoría | Forma | Gesto | Int. | Sobre | Sonido |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Topetazo | Común | Físico | contacto | embestida | 1 | uno | golpe |
+| Dentellada | Común | Físico | contacto | embestida | 1 | uno | golpe |
+| Silbo | Común | Mágico | aura | preparación | 1 | uno | aura |
+| Testarazo | Común | Físico | contacto | embestida | 2 | uno | golpe |
+| ⚠️ Peso muerto | Común | Físico | contacto | salto | 2 | uno | golpe |
+| Algarabía | Común | Mágico | aura | preparación | 2 | uno | aura |
+| Arremetida | Común | Físico | contacto | embestida | 3 | uno | golpe |
+| Estruendo | Común | Mágico | aura | preparación | 3 | uno | aura |
+| Arrancada | Común | Físico | contacto | embestida | 1 | uno | golpe |
+| Mirada fija | Común | Estado | aura | preparación | 1 | los rivales | aura |
+| Barrito | Común | Estado | aura | preparación | 1 | los rivales | aura |
+| Caparazón | Común | Estado | interacción | sacudida | 1 | sí | aura |
+| Rodela | Común | Estado | interacción | sacudida | 1 | sí | aura |
+| Respiro | Común | Estado | interacción | sacudida | 1 | sí | curar |
+| Chapoteo | Agua | Físico | contacto | embestida | 1 | uno | golpe |
+| Remojón | Agua | Mágico | proyectil | preparación | 1 | uno | agua |
+| Ola de cresta | Agua | Físico | contacto | embestida | 1 | uno | golpe |
+| Marejada | Agua | Mágico | chorro | preparación | 1 | uno | agua |
+| Golpe de mar | Agua | Físico | contacto | embestida | 2 | uno | golpe |
+| Resaca | Agua | Físico | contacto | embestida | 2 | uno | golpe |
+| ⚠️ Pleamar | Agua | Mágico | vertical | preparación | 2 | uno | agua |
+| Mar de fondo | Agua | Mágico | vertical | preparación | 3 | uno | agua |
+| Remanso | Agua | Estado | interacción | sacudida | 1 | sí | curar |
+| Aguacero | Agua | Estado | campo | preparación | 2 | el campo | agua |
+| Arenazo | Tierra | Mágico | proyectil | preparación | 1 | uno | proyectil |
+| Pisotón | Tierra | Físico | vertical | salto | 1 | uno | vertical |
+| Polvareda | Tierra | Mágico | proyectil | preparación | 1 | uno | proyectil |
+| Terronazo | Tierra | Físico | proyectil | preparación | 2 | uno | proyectil |
+| Molienda | Tierra | Físico | contacto | embestida | 2 | uno | golpe |
+| Temblor | Tierra | Mágico | vertical | preparación | 2 | los rivales | vertical |
+| Socavón | Tierra | Físico | vertical | salto | 3 | uno | vertical |
+| Compactar | Tierra | Estado | interacción | sacudida | 1 | sí | aura |
+| Calima | Tierra | Estado | campo | preparación | 2 | el campo | campo |
+| Latigazo de musgo | Planta | Físico | contacto | embestida | 1 | uno | golpe |
+| Varazo | Planta | Físico | contacto | embestida | 2 | uno | golpe |
+| Esporas de hoja | Planta | Mágico | proyectil | preparación | 1 | uno | proyectil |
+| Savia de drago | Planta | Mágico | chorro | preparación | 2 | uno | chorro |
+| ⚠️ Piñazo | Planta | Físico | proyectil | preparación | 2 | uno | proyectil |
+| ⚠️ Monteverde | Planta | Mágico | vertical | preparación | 2 | uno | vertical |
+| Laurisilva | Planta | Mágico | vertical | preparación | 3 | uno | vertical |
+| Sopor | Planta | Estado | interacción | preparación | 1 | uno | aura |
+| Ráfaga | Aire | Mágico | chorro | preparación | 1 | uno | viento |
+| Picado | Aire | Físico | contacto | salto | 1 | uno | golpe |
+| Ventolera | Aire | Mágico | chorro | preparación | 1 | uno | viento |
+| Hoz de viento | Aire | Físico | proyectil | preparación | 2 | uno | viento |
+| Caída del guirre | Aire | Físico | contacto | salto | 2 | uno | golpe |
+| Alisio | Aire | Mágico | chorro | preparación | 2 | uno | viento |
+| Picado en barrena | Aire | Físico | contacto | salto | 3 | uno | golpe |
+| Aletazo | Aire | Físico | contacto | embestida | 1 | uno | golpe |
+| Revoloteo | Aire | Estado | aura | sacudida | 1 | sí | viento |
+| Chispa | Eléctrico | Mágico | proyectil | preparación | 1 | uno | electrico |
+| Calambrazo | Eléctrico | Físico | contacto | embestida | 1 | uno | golpe |
+| Descarga | Eléctrico | Mágico | chorro | preparación | 1 | uno | electrico |
+| Arco voltaico | Eléctrico | Mágico | chorro | preparación | 2 | uno | electrico |
+| Latigazo eléctrico | Eléctrico | Físico | contacto | embestida | 2 | uno | golpe |
+| Tormenta seca | Eléctrico | Mágico | vertical | preparación | 2 | uno | electrico |
+| Relámpago | Eléctrico | Mágico | vertical | preparación | 3 | uno | electrico |
+| Calambre | Eléctrico | Estado | interacción | preparación | 1 | uno | electrico |
+| Electrizarse | Eléctrico | Estado | aura | sacudida | 1 | sí | electrico |
+| Escarcha | Hielo | Mágico | chorro | preparación | 1 | uno | hielo |
+| Carámbano | Hielo | Físico | vertical | preparación | 1 | uno | hielo |
+| Aliento gélido | Hielo | Mágico | chorro | preparación | 1 | uno | hielo |
+| Granizada | Hielo | Mágico | vertical | preparación | 2 | uno | hielo |
+| Alud | Hielo | Físico | vertical | preparación | 2 | uno | hielo |
+| Helada negra | Hielo | Mágico | vertical | preparación | 2 | uno | hielo |
+| Glaciación | Hielo | Mágico | vertical | preparación | 3 | uno | hielo |
+| Pedrisco | Hielo | Estado | campo | preparación | 2 | el campo | hielo |
+| Soplo de brasas | Infernal | Mágico | chorro | preparación | 1 | uno | fuego |
+| Orejazo ardiente | Infernal | Físico | contacto | embestida | 1 | uno | golpe |
+| Rescoldo | Infernal | Mágico | proyectil | preparación | 1 | uno | fuego |
+| Cornada ardiente | Infernal | Físico | contacto | embestida | 2 | uno | golpe |
+| ⚠️ Colada | Infernal | Físico | chorro | preparación | 2 | uno | fuego |
+| Hoguera | Infernal | Mágico | vertical | preparación | 2 | uno | fuego |
+| Lluvia de lava | Infernal | Mágico | vertical | preparación | 3 | uno | fuego |
+| Tizne | Infernal | Estado | interacción | preparación | 1 | uno | fuego |
+| Encorajinar | Infernal | Estado | interacción | preparación | 1 | uno | fuego |
+| Solajero | Infernal | Estado | campo | preparación | 2 | el campo | fuego |
+| Manotazo | Lucha | Físico | contacto | embestida | 1 | uno | golpe |
+| Agarrón | Lucha | Físico | contacto | embestida | 1 | uno | golpe |
+| Desafío | Lucha | Mágico | aura | preparación | 1 | uno | aura |
+| Garabato | Lucha | Físico | contacto | embestida | 2 | uno | golpe |
+| Cogida de cadera | Lucha | Físico | contacto | embestida | 2 | uno | golpe |
+| Pique | Lucha | Mágico | aura | preparación | 2 | uno | aura |
+| Levantada | Lucha | Físico | contacto | embestida | 3 | uno | golpe |
+| Saludo del terrero | Lucha | Estado | aura | sacudida | 1 | sí | aura |
+| Ensueño | Mental | Mágico | proyectil | preparación | 1 | uno | proyectil |
+| ⚠️ Pálpito | Mental | Físico | contacto | embestida | 1 | uno | golpe |
+| Alarido | Mental | Mágico | aura | preparación | 1 | uno | aura |
+| Tarantela | Mental | Mágico | aura | preparación | 2 | uno | aura |
+| Corte de ilusión | Mental | Físico | contacto | embestida | 2 | uno | golpe |
+| Ofuscación | Mental | Mágico | aura | preparación | 2 | uno | aura |
+| Trance | Mental | Mágico | aura | preparación | 3 | uno | aura |
+| Arrullo | Mental | Estado | interacción | preparación | 1 | uno | aura |
+| Plegaria | Mental | Estado | aura | sacudida | 1 | sí | aura |
+| Trastada | Oscuridad | Físico | contacto | embestida | 1 | uno | golpe |
+| Emboscada | Oscuridad | Físico | contacto | embestida | 1 | uno | golpe |
+| Mal de ojo | Oscuridad | Mágico | chorro | preparación | 1 | uno | chorro |
+| Noche cerrada | Oscuridad | Mágico | aura | preparación | 2 | uno | aura |
+| Colmillo sombrío | Oscuridad | Físico | contacto | embestida | 2 | uno | golpe |
+| Penumbra | Oscuridad | Mágico | aura | preparación | 2 | uno | aura |
+| Eclipse | Oscuridad | Mágico | vertical | preparación | 3 | uno | vertical |
+| Chinchar | Oscuridad | Estado | interacción | preparación | 1 | uno | aura |
+| Tiniebla | Oscuridad | Estado | interacción | preparación | 1 | uno | aura |
+| Estela fantasma | Espectral | Mágico | proyectil | preparación | 1 | uno | proyectil |
+| Zarpa de bruma | Espectral | Físico | contacto | embestida | 1 | uno | golpe |
+| Lamento | Espectral | Mágico | aura | preparación | 1 | uno | aura |
+| Alma en pena | Espectral | Mágico | proyectil | preparación | 2 | uno | proyectil |
+| ⚠️ Mano de bruma | Espectral | Físico | vertical | preparación | 2 | uno | vertical |
+| Aparecido | Espectral | Mágico | vertical | preparación | 2 | uno | vertical |
+| ⚠️ Más allá | Espectral | Mágico | vertical | preparación | 3 | uno | vertical |
+| Poseer | Espectral | Estado | interacción | preparación | 1 | uno | aura |
+| Manotazo de hierro | Acero | Físico | contacto | embestida | 1 | uno | golpe |
+| Tajo | Acero | Físico | contacto | embestida | 1 | uno | golpe |
+| Tañido | Acero | Mágico | aura | preparación | 1 | uno | aura |
+| Naife | Acero | Físico | contacto | embestida | 2 | uno | golpe |
+| Tapazo | Acero | Físico | contacto | embestida | 2 | uno | golpe |
+| Fragua | Acero | Mágico | chorro | preparación | 2 | uno | chorro |
+| ⚠️ Yunque | Acero | Físico | vertical | salto | 3 | uno | vertical |
+| Coraza | Acero | Estado | interacción | sacudida | 1 | sí | aura |
+| Polvo de picón | Roca | Mágico | proyectil | preparación | 1 | uno | roca |
+| Rodada de piedra | Roca | Físico | contacto | embestida | 1 | uno | golpe |
+| Lapillo | Roca | Mágico | proyectil | preparación | 1 | uno | roca |
+| Cantazo | Roca | Físico | proyectil | preparación | 2 | uno | roca |
+| Columna de basalto | Roca | Físico | vertical | preparación | 2 | uno | roca |
+| Bomba volcánica | Roca | Mágico | vertical | preparación | 2 | uno | roca |
+| Caída de roque | Roca | Físico | vertical | preparación | 3 | uno | roca |
+| Desprendimiento | Roca | Estado | campo | preparación | 2 | el campo | roca |
+| Eco antiguo | Ancestral | Mágico | aura | preparación | 1 | uno | aura |
+| Tabona | Ancestral | Físico | contacto | embestida | 1 | uno | golpe |
+| Petroglifo | Ancestral | Mágico | proyectil | preparación | 1 | uno | proyectil |
+| Ira ancestral | Ancestral | Mágico | aura | preparación | 2 | uno | aura |
+| Magado | Ancestral | Físico | contacto | embestida | 2 | uno | golpe |
+| ⚠️ Tagoror | Ancestral | Mágico | vertical | preparación | 2 | uno | vertical |
+| Voz de los antiguos | Ancestral | Mágico | aura | preparación | 3 | uno | aura |
+| Rito | Ancestral | Estado | aura | sacudida | 1 | sí | aura |
+| Chirrido de élitros | Bicho | Mágico | aura | preparación | 1 | uno | aura |
+| Tenaza de quitina | Bicho | Físico | contacto | embestida | 1 | uno | golpe |
+| Enjambre | Bicho | Mágico | proyectil | preparación | 1 | uno | proyectil |
+| Jején | Bicho | Mágico | proyectil | preparación | 2 | uno | proyectil |
+| Mandíbula de escarabajo | Bicho | Físico | contacto | embestida | 2 | uno | golpe |
+| Cochinilla | Bicho | Mágico | proyectil | preparación | 2 | uno | proyectil |
+| ⚠️ Plaga de langosta | Bicho | Físico | chorro | preparación | 3 | uno | chorro |
+| Hilo de seda | Bicho | Estado | proyectil | preparación | 1 | uno | proyectil |
+| Savia tóxica | Veneno | Mágico | proyectil | preparación | 1 | uno | veneno |
+| Espina de tunera | Veneno | Físico | proyectil | preparación | 1 | uno | veneno |
+| Leche de tabaiba | Veneno | Mágico | chorro | preparación | 1 | uno | veneno |
+| Ponzoña | Veneno | Mágico | proyectil | preparación | 2 | uno | veneno |
+| Colmillo venenoso | Veneno | Físico | contacto | embestida | 2 | uno | golpe |
+| Ciénaga tóxica | Veneno | Mágico | vertical | preparación | 2 | uno | veneno |
+| Marea tóxica | Veneno | Mágico | chorro | preparación | 3 | uno | veneno |
+| Toxina | Veneno | Estado | interacción | preparación | 1 | uno | veneno |
+| ⚠️ Caja radiactiva | Veneno | Estado | vertical | preparación | 1 | uno | veneno |
+| Escudo de plomo | Roca | Estado | interacción | sacudida | 1 | sí | roca |
+| ⚠️ Lixiviación | Veneno | Físico | chorro | preparación | 2 | uno | veneno |
+| Espolón voltaico | Eléctrico | Físico | contacto | embestida | 2 | uno | golpe |
+| Zambullida eléctrica | Eléctrico | Físico | contacto | salto | 3 | uno | golpe |
+
+<!-- fin de la tabla de ataques -->

@@ -19,7 +19,8 @@ repartidos y estilo A, B (a dos tonos) o C al azar, sin los monocromos (2026-12-
 
 1. Hecho lo corto (2026-12-15): ningún entrenador dentro de los pueblos (`tests/pueblos.test.ts`) y el
    permafrost de la Cueva del Hielo, delante de la boca y entero (dudas en `TAREAS-AUTOR.md`).
-2. El combate visual, aprobado: `ANIMACIONES-ATAQUE.md`, revisado contra el análisis de ChatGPT; entregas 0 a 4.
+2. El combate visual, aprobado: `ANIMACIONES-ATAQUE.md`. Entrega 0 hecha (tabla de los 156 ataques, 13 dudosos
+   para el autor); la 1 espera la segunda opinión de ChatGPT, salvo sacar la presentación de `combate.ts`.
 3. El online (`DISENO.md`): mismo motor y semilla en los dos lados, solo se envían acciones.
 4. Después: Soulbiter (la Liga pide El Hierro), El Hierro y la revisión completa. Al final, «Reglas de la
    partida» (reto, semilla, tope de nivel; autor, 2026-12-10).
