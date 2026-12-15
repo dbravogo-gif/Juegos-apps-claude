@@ -18,6 +18,14 @@ Actualizado: 2026-12-15.
   - corrige la tabla de formas por tipo si algo no te gusta;
   - **14 sonidos cortos de ataque** (la lista está en el archivo), subidos aquí:
     https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/sonidos/ataques
+  - **Nuevo: la entrega 0 está hecha.** Al final de `ANIMACIONES-ATAQUE.md` tienes la tabla de los 156 ataques
+    (eran 156, no 161: conté dos veces los exclusivos) con su forma, gesto, intensidad y sonido. **Contesta los
+    13 dudosos** (Peso muerto, Pleamar, Piñazo, Monteverde, Colada, Pálpito, Más allá, Mano de bruma, Yunque,
+    Caja radiactiva, Tagoror, Plaga de langosta y Lixiviación): cada uno trae dos opciones y la que está puesta.
+    Si no contestas, se quedan como están. Corrige también cualquier fila que no te cuadre, por su nombre.
+  - **En duda, de mi lado:** los de estado que ponen un estado alterado (Sopor, Calambre, Tizne…) van como
+    «interacción» sobre el rival, sin nada que viaje. Si en el laboratorio quedan pobres, les añadiré una chispa
+    que cruce; lo verás en la entrega 2.
 - **Ningún entrenador en los pueblos (2026-12-15), hecho, con dos dudas tuyas:**
   - **Qué cuenta como pueblo.** He puesto: tres o más edificios y lo que queda a 4 casillas de ellos. Así, los
     parques y playas de las ciudades que quedan más lejos de las casas cuentan como fuera: el parque de Santa
