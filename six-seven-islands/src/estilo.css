@@ -173,6 +173,11 @@ body {
   transform: translate(-50%, 0);
 }
 
+/* El rótulo del drama ya anuncia el sitio: los dos juntos se montaban arriba (2026-12-15). */
+body:has(.rotulo.visible) .zona-cartel.visible {
+  opacity: 0;
+}
+
 .dialogo {
   position: absolute;
   left: 50%;
