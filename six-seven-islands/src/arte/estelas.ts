@@ -218,7 +218,11 @@ export function figuraPermafrost(): Permafrost {
   raiz.add(sombra, bloque);
   provisional.push(sombra, bloque);
   // La de Meshy tapa el paso entero (la boca de la gruta y algo de las paredes) y trae la sombra pintada.
+  // Va delante de la boca, no dentro: centrada en su casilla, 1,9 de ancho en un pasillo de 1 dejaba los
+  // lados metidos en las paredes y solo asomaba la parte de arriba (autor, 2026-12-15: «no se ve entera»).
   void piezaHielo(HIELO_MESHY.permafrost, 2.5, 1.9).then((p) => {
+    p.raiz.scale.z = 0.72;
+    p.raiz.position.z = 0.42;
     raiz.remove(...provisional);
     for (const m of p.materiales) {
       m.transparent = true;

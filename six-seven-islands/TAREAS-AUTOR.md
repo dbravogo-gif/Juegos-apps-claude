@@ -31,6 +31,11 @@ Actualizado: 2026-12-15.
     y el guarda del barranco (Valle Gran Rey). Pasa a obligatorio el bodeguero de La Matanza. La estudiante de La
     Laguna espera ahora a la entrada de Anaga, y hay un laurel nuevo a la salida sur de Tegueste. Los obligatorios
     siguen entre el 35 y el 47 % en cada isla.
+- **La puerta de la Cueva del Hielo (2026-12-15), arreglada, con una duda tuya.** He entendido que era la
+  pared de permafrost de Hieltitan: medía 1,9 de ancho en un pasillo de 1, así que los lados quedaban metidos
+  en las paredes y solo asomaba la parte de arriba, como una «T». Ahora va delante de la boca y se ve entera.
+  **Duda:** si te referías a otra (la boca de la sala del lago que lleva a la cueva, o las escaleras de salida
+  de abajo, medio tapadas por la barra de abajo), dime cuál. Puntúa de 1 a 5 cómo se ve ahora.
 - **Las criaturas, revisadas (2026-12-15), informe en `REVISION-CRIATURAS.md`.** No va a haber demasiados
   bichos (13 de 208, tu objetivo); lo flojo son dos líneas de relleno en La Gomera y La Palma. El fuego/agua es
   el Guardián del Tagoro (El Hierro, por hacer). Y sin pedirlo: Gorstoll (670 de total) está muy roto. Te dejo
