@@ -99,7 +99,7 @@ export interface DatosIsla {
   recados?: Readonly<Record<string, DefRecado>>;
   /** Las regatas de su gimnasio (Tenerife), por el id del tramo (core/regata.ts). */
   regatas?: Readonly<Record<string, DefRegata>>;
-  /** Los puzles de glifos (las estelas del cráter del Teide), por su id (core/glifos.ts). */
+  /** Los puzles de glifos (las estelas de la sima del Teide), por su id (core/glifos.ts). */
   glifos?: Readonly<Record<string, DefGlifos>>;
   /** Los silbos de su gimnasio (La Gomera), por su id (core/silbo.ts). */
   silbos?: Readonly<Record<string, DefSilbo>>;

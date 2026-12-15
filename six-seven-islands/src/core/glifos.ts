@@ -1,4 +1,4 @@
-// Los glifos del cráter (Quetzaón; autor, 2026-12-14: «que sean los jeroglíficos, pega más»). Unas
+// Los glifos de la sima del Teide (Quetzaón; autor, 2026-12-14: «que sean los jeroglíficos, pega más»). Unas
 // estelas con un glifo cada una y una inscripción que cuenta, con acertijos, en qué orden tocarlos.
 // Cada glifo bien tocado se enciende; uno fuera de orden apaga todos. Con todos encendidos, el puzle
 // queda resuelto (`glifos:<puzle>`) y empieza la escena. Puro: devuelve las condiciones nuevas.

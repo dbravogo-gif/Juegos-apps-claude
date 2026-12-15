@@ -169,17 +169,18 @@ export const CUEVA_HIELO: DefInterior = {
 export const CAMARA_MAGECORA: DefInterior = {
   id: 'teide-camara',
   nombre: 'Cámara de Magecora',
-  // En medio, el corazón de lava (`###`) dentro de un anillo de lava con una sola entrada. Ahí está
+  // En medio, el corazón de lava (`LLL`, con el charco de Meshy) dentro de un anillo de lava con una sola
+  // entrada; al fondo, dos cascadas de lava de Meshy que caen de la pared. Ahí está
   // Chano. La salida de arriba, un paso estrecho, la tapa una costra hasta que él huye; la guarda un
   // soldado que ve todo el pasillo de delante (el del anillo, a la izquierda, se puede rodear).
   mapa: [
     '|||||||||e|||||||||',
-    '|#######mXm#######|',
+    '|##LL###mXm###LL##|',
     '|#mmmmmmmmmmmmmmm#|',
     '|mmmmmLLLLLLLmmmmm|',
     '|mmmmLLmmmmmLLmmmm|',
-    '|mmmmLmm###mmLmmmm|',
-    '|mmmmLmm###mmLmmmm|',
+    '|mmmmLmmLLLmmLmmmm|',
+    '|mmmmLmmLLLmmLmmmm|',
     '|mmmmLLmmmmmLLmmmm|',
     '|mmmmmLLLmLLLmmmmm|',
     '|m;;;mmmmmmmmm;;;m|',
@@ -204,9 +205,10 @@ export const CAMARA_MAGECORA: DefInterior = {
 export const ESTACION_VIEJA: DefInterior = {
   id: 'teide-estacion',
   nombre: 'Estación vieja del teleférico',
-  // El túnel de servicio del teleférico, con un refugio y una tienda de los operarios, antes de subir.
+  // El túnel de servicio del teleférico, con un refugio y una tienda de los operarios, antes de subir. Por
+  // la puerta del fondo, a la izquierda, se sube a la sima de los glifos (Quetzaón).
   mapa: [
-    '|||||||||||||||||',
+    '|||||e|||||||||||',
     '|hhmmmmmmmmmmmhh|',
     '|mmmmmmmmmmmmmmm|',
     '|mccmmmmmmmmmccm|',
@@ -218,7 +220,10 @@ export const ESTACION_VIEJA: DefInterior = {
     '||||||||z||||||||',
   ],
   entrada: { x: 8, y: 8 },
-  enlaces: { '8,9': { sala: 'teide-camara', x: 9, y: 1, mira: 's' } },
+  enlaces: {
+    '8,9': { sala: 'teide-camara', x: 9, y: 1, mira: 's' },
+    '5,0': { sala: 'teide-glifos', x: 7, y: 10, mira: 'n' },
+  },
   personajes: [
     { id: 'enfermera-teide', x: 2, y: 2, mira: 's' },
     { id: 'tendero-teide', x: 13, y: 2, mira: 's' },
@@ -227,4 +232,38 @@ export const ESTACION_VIEJA: DefInterior = {
 };
 
 /** Las salas del corazón del Teide, en orden de subida. */
-export const SALAS_TEIDE: readonly DefInterior[] = [VESTIBULO_SELLO, GALERIAS_LAVA, LAGO_GUARDIANA, CUEVA_HIELO, CAMARA_MAGECORA, ESTACION_VIEJA];
+export const SIMA_GLIFOS: DefInterior = {
+  id: 'teide-glifos',
+  nombre: 'Sima de los glifos',
+  // Quetzaón (autor, 2026-12-15: «la zona de quetzaon debe estar en otro lado, a lo mejor en la zona de cueva
+  // previa al teleférico»): una sima abierta al cielo junto a la estación vieja. Cinco estelas en corro y,
+  // a la entrada, la inscripción con el acertijo (data/glifos.ts). Antes de la Liga, las estelas callan; después,
+  // al despertarlas en su orden, la que vuela baja por el hueco de luz al centro del corro (data/escenas.ts).
+  mapa: [
+    '|||||||||||||||',
+    '|||||mmmmm|||||',
+    '|||mmmmmmmmm|||',
+    '||mmmmmmmmmmm||',
+    '||mmmmmmmmmmm||',
+    '|mmmmmmmmmmmmm|',
+    '|mmmmmmmmmmmmm|',
+    '||mmmmmmmmmmm||',
+    '|mmmmmmmmmmmmm|',
+    '|||mmmmmmmmm|||',
+    '|mmmmmmmmmmmmm|',
+    '|||||||z|||||||',
+  ],
+  entrada: { x: 7, y: 10 },
+  enlaces: { '7,11': { sala: 'teide-estacion', x: 5, y: 1, mira: 's' } },
+  personajes: [
+    { id: 'inscripcion-sima', x: 7, y: 8, mira: 's', estela: { puzle: 'quetzaon' } },
+    { id: 'estela-sol', x: 7, y: 2, mira: 's', estela: { puzle: 'quetzaon', glifo: 'sol' } },
+    { id: 'estela-montana', x: 10, y: 4, mira: 'o', estela: { puzle: 'quetzaon', glifo: 'montana' } },
+    { id: 'estela-serpiente', x: 9, y: 7, mira: 'n', estela: { puzle: 'quetzaon', glifo: 'serpiente' } },
+    { id: 'estela-viento', x: 5, y: 7, mira: 'n', estela: { puzle: 'quetzaon', glifo: 'viento' } },
+    { id: 'estela-luna', x: 4, y: 4, mira: 'e', estela: { puzle: 'quetzaon', glifo: 'luna' } },
+    { id: 'leyenda-quetzaon', x: 7, y: 5, mira: 's', leyenda: { especie: 'c101', nivel: 65 }, con: 'escena:quetzaon', sin: 'vencido:leyenda-quetzaon' },
+  ],
+};
+
+export const SALAS_TEIDE: readonly DefInterior[] = [VESTIBULO_SELLO, GALERIAS_LAVA, LAGO_GUARDIANA, CUEVA_HIELO, CAMARA_MAGECORA, ESTACION_VIEJA, SIMA_GLIFOS];

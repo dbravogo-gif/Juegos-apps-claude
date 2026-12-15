@@ -597,6 +597,8 @@ function decoracionDe(m: Mundo, claves: number[]): Record<NombreDeco, Matrix4[]>
         giro.setFromAxisAngle(arriba, ((r >>> 18) & 63) * 0.1);
         matas.push(new Matrix4().compose(v.set(x - j(4) * 2.2 + 0.25, base + 0.03, y - j(12) * 2.2 - 0.2), giro, new Vector3(0.45, 0.35, 0.45)));
       }
+    } else if (cm.c === 'L' && m.zonas.get(cm.zona)?.lava === 'viva') {
+      // La lava viva no lleva lajas: la pinta «mundo» con su material (arte/lava.ts).
     } else if (cm.c === ';' || cm.c === 'L' || (cm.c === 'Q' && bordeDe(m, x, y, 'Q'))) {
       // El malpaís (se pisa) y las coladas (no) llevan las mismas lajas de lava; también el borde
       // de los conos, que asoman por su falda como lava a su pie.

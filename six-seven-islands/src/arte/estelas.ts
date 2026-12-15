@@ -1,10 +1,12 @@
-// Las estelas del cráter (los glifos de Quetzaón) y el permafrost de Hieltitan (autor, 2026-12-14):
+// Las estelas de la sima (los glifos de Quetzaón) y el permafrost de Hieltitan (autor, 2026-12-14):
 // piedra y hielo con formas simples, sin modelo. Cada glifo es un dibujo en un lienzo, tallado en las
 // cuatro caras de su estela; al tocarlo bien se enciende en oro y echa un haz de luz al cielo.
 
 import { AdditiveBlending, BoxGeometry, CanvasTexture, Color, CylinderGeometry, Group, IcosahedronGeometry, Mesh, MeshBasicNodeMaterial, PlaneGeometry, SRGBColorSpace } from 'three/webgpu';
 import { float, uniform, uv } from 'three/tsl';
 import { MaterialDiorama } from './material';
+import { piezaHielo, type PiezaHielo } from './hielo';
+import { HIELO_MESHY } from '../data/edificios-meshy';
 import { COLORES } from './paleta';
 
 type Pincel = (c: CanvasRenderingContext2D, s: number) => void;
@@ -181,9 +183,14 @@ export interface Permafrost {
   fundir(k: number): void;
 }
 
-/** Una pared de hielo azul que no se derrite nunca, con una sombra enorme dentro. */
+/**
+ * Una pared de hielo azul que no se derrite nunca, con una sombra enorme dentro: la de Meshy en cuanto carga
+ * (data/edificios-meshy.ts); hasta entonces, un bloque translúcido hecho por código.
+ */
 export function figuraPermafrost(): Permafrost {
   const raiz = new Group();
+  let meshy: PiezaHielo | null = null;
+  const provisional: Mesh[] = [];
   const hielo = new MeshBasicNodeMaterial({ color: '#A9DDF2', transparent: true, opacity: 0.55, depthWrite: false });
   const bloque = new Mesh(new BoxGeometry(1.7, 2.3, 0.9), hielo);
   bloque.position.y = 1.15;
@@ -202,13 +209,26 @@ export function figuraPermafrost(): Permafrost {
     m.scale.set(e, e * 1.3, e * 0.7);
     m.renderOrder = 2;
     raiz.add(m);
+    provisional.push(m);
   }
   // La sombra de dentro: algo grande y encogido, que se ve a través del hielo.
   const sombra = new Mesh(new IcosahedronGeometry(0.62, 1), new MeshBasicNodeMaterial({ color: '#0E1820' }));
   sombra.position.set(0, 1.1, 0.05);
   sombra.scale.set(1.15, 1.45, 0.5);
   raiz.add(sombra, bloque);
+  provisional.push(sombra, bloque);
+  // La de Meshy tapa el paso entero (la boca de la gruta y algo de las paredes) y trae la sombra pintada.
+  void piezaHielo(HIELO_MESHY.permafrost, 2.5, 1.9).then((p) => {
+    raiz.remove(...provisional);
+    for (const m of p.materiales) {
+      m.transparent = true;
+      m.opacity = 0.94;
+    }
+    raiz.add(p.raiz);
+    meshy = p;
+  });
   const frio = new Color('#A9DDF2');
+  const blanco = new Color('#FFFFFF');
   const calor = new Color('#FFC08A');
   return {
     raiz,
@@ -216,6 +236,10 @@ export function figuraPermafrost(): Permafrost {
       const caliente = Math.sin(Math.min(1, k * 1.4) * Math.PI);
       hielo.color.copy(frio).lerp(calor, caliente * 0.8);
       hielo.opacity = 0.55 * (1 - k * k);
+      if (meshy) {
+        meshy.tinte.value.copy(blanco).lerp(calor, caliente * 0.8);
+        for (const m of meshy.materiales) m.opacity = 0.94 * (1 - k * k);
+      }
       raiz.scale.set(1 + 0.12 * k, Math.max(0.02, 1 - k), 1 + 0.12 * k);
       sombra.visible = k < 0.6;
     },

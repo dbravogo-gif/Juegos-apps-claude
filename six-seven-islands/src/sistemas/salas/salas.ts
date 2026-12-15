@@ -4,10 +4,13 @@
 // dentro. Los muebles salen de las letras del mapa (LEYENDA) y las estatuas del museo, de sus
 // personajes. Una malla por sala. Lee «partida»; no la cambia.
 
-import { BoxGeometry, BufferGeometry, CircleGeometry, ConeGeometry, CylinderGeometry, Float32BufferAttribute, Group, Mesh, MeshBasicNodeMaterial, PlaneGeometry, RingGeometry, SphereGeometry, type Object3D } from 'three/webgpu';
+import { AdditiveBlending, BoxGeometry, BufferGeometry, CircleGeometry, ConeGeometry, CylinderGeometry, Float32BufferAttribute, Group, Mesh, MeshBasicNodeMaterial, PlaneGeometry, RingGeometry, SphereGeometry, DoubleSide, type Object3D } from 'three/webgpu';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { MODELO_ESTATUA, MODELO_FINAL_INICIAL, MODELO_INICIAL, figuraCriatura } from '../../arte/criaturas3d';
-import { attribute } from 'three/tsl';
+import { attribute, float, uv } from 'three/tsl';
+import { materialLava, piezaLava } from '../../arte/lava';
+import { CRISTALES_HIELO, HIELO_MESHY, PIEZAS_LAVA } from '../../data/edificios-meshy';
+import { piezaHielo } from '../../arte/hielo';
 import { aspasDeCorriente, aspasEn, cierreEn, clave, corrienteEn, deClave, palancaEn, type Condicion, type Direccion, type Mundo } from '../../core/mundo';
 import { MaterialDiorama } from '../../arte/material';
 import { COLORES } from '../../arte/paleta';
@@ -474,10 +477,8 @@ export function geometriaSala(sala: Mundo, id: string): BufferGeometry {
       // El terrero: remaches en la columna de hierro.
       if (terrero) for (const dy of [0.5, 1.0, 1.5]) M.caja(0.07, 0.07, 0.03, x, SUELO + dy, y + 0.29, '#4A4F55');
     } else if (cm.c === '#' && hielo) {
-      // Un pilar de hielo de cinco caras, con dos cristales al pie.
-      const alto = 1.4 + ((x * 5 + y * 3) % 3) * 0.3;
-      M.pon(abollar(new CylinderGeometry(0.26, 0.4, alto, 5), 0.04, x * 7 + y).translate(x, SUELO + alto / 2, y), '#CDE7F1', 0.95 + (n % 3) * 0.04);
-      for (const s of [-1, 1]) M.pon(new ConeGeometry(0.1, 0.45, 5).rotateZ(s * 0.5).translate(x + s * 0.3, SUELO + 0.18, y + 0.15), '#E8F6FB');
+      // Los cristales de Meshy (Salas.init) sobre una mancha de escarcha.
+      M.pon(abollar(new SphereGeometry(0.5, 8, 5), 0.2, x * 7 + y).scale(0.95, 0.05, 0.9).translate(x, SUELO + 0.01, y), '#E8F6FB');
     } else if (cm.c === '#' && estacion) {
       // Un pilar de hormigón con su base.
       M.caja(0.5, 2.1, 0.5, x, SUELO, y, '#9A9893');
@@ -670,7 +671,8 @@ export class Salas implements Subsistema {
     this.partida = partida;
     this.material = new MaterialDiorama({ bordes: [-0.1, 0.4], especular: 0.06, rebote: 0.12 }, attribute('color', 'vec3'));
     const piedra = new MaterialDiorama({ color: COLORES.basalto, bordes: [-0.1, 0.4], especular: 0.05, rebote: 0.12 });
-    const lava = new MeshBasicNodeMaterial({ color: COLORES.lava });
+    // La lava de Meshy, que corre y late (arte/lava.ts).
+    const lava = materialLava();
     const agua = new MeshBasicNodeMaterial({ color: '#2E7F9A' });
     const viento = new MeshBasicNodeMaterial({ color: '#5BB8DE' });
     const piedraCompuerta = new MaterialDiorama({ color: COLORES.canteria, bordes: [-0.1, 0.4], especular: 0.05, rebote: 0.12 });
@@ -737,6 +739,7 @@ export class Salas implements Subsistema {
         this.mallas.push(m);
       }
       this.montarBocas(sala, grupo);
+      if (id === 'teide-glifos') this.montarHuecoDeLuz(sala, id, grupo);
       for (const [k, c] of sala.casillas) {
         const [x, y] = deClave(k);
         if (c.c === 'g' && (id.startsWith('teide-') || id === 'liga-antiguos')) {
@@ -867,6 +870,35 @@ export class Salas implements Subsistema {
           }),
         );
       }
+      // Los cristales de hielo de Meshy, en cada `#` de las salas de hielo: uno cargado y copiado, de alto distinto.
+      if (CRISTALES_HIELO.includes(id)) {
+        const columnas = [...sala.casillas].filter(([, c]) => c.c === '#').map(([k]) => deClave(k));
+        cargas.push(
+          piezaHielo(HIELO_MESHY.cristales, 1).then(({ raiz, materiales }) => {
+            this.materialesExtra.push(...materiales);
+            for (const [x, y] of columnas) {
+              const c = raiz.clone(true);
+              const alto = 1.5 + ((x * 5 + y * 3) % 3) * 0.3;
+              c.scale.setScalar(alto);
+              c.rotation.y = ((x * 7 + y * 13) % 6) * (Math.PI / 3);
+              c.position.set(x, SUELO, y);
+              grupo.add(c);
+            }
+          }),
+        );
+      }
+      // Las piezas de lava de Meshy de esta sala (data/edificios-meshy.ts): el charco de Magecora, las cascadas.
+      const origen = sala.zonas.get(id)?.origen;
+      for (const p of PIEZAS_LAVA) {
+        if (p.donde !== id || !origen) continue;
+        cargas.push(
+          piezaLava(p.modelo, p.ancho, p.fondo, p.giro).then(({ raiz, materiales }) => {
+            raiz.position.set(origen.x + p.x, SUELO, origen.y + p.y);
+            grupo.add(raiz);
+            this.materialesExtra.push(...materiales);
+          }),
+        );
+      }
     }
     await Promise.all(cargas);
     this.actualizar(0);
@@ -874,6 +906,24 @@ export class Salas implements Subsistema {
 
   private lavaMaterial: MeshBasicNodeMaterial | null = null;
   private piedraMaterial: MaterialDiorama | null = null;
+
+  /**
+   * La sima de los glifos (Quetzaón): el hueco abierto al cielo, un chorro de luz que cae en medio del corro
+   * de estelas, y su mancha en el suelo. Por ahí baja la que vuela (data/escenas.ts).
+   */
+  private montarHuecoDeLuz(sala: Mundo, id: string, grupo: Group): void {
+    const o = sala.zonas.get(id)?.origen;
+    if (!o) return;
+    const [x, y] = [o.x + 7, o.y + 5];
+    const luz = new MeshBasicNodeMaterial({ color: '#FFF1C4', transparent: true, depthWrite: false, blending: AdditiveBlending, side: DoubleSide });
+    luz.opacityNode = float(0.05).add(uv().y.mul(0.2));
+    const mancha = new MeshBasicNodeMaterial({ color: '#FFE7A3', transparent: true, opacity: 0.3, depthWrite: false, blending: AdditiveBlending });
+    this.materialesExtra.push(luz, mancha);
+    const chorro = new CylinderGeometry(1.5, 1.15, 11, 28, 1, true).translate(x, SUELO + 5.5, y);
+    const suelo = new CircleGeometry(1.25, 28).rotateX(-Math.PI / 2).translate(x, SUELO + 0.012, y);
+    this.geometrias.push(chorro, suelo);
+    grupo.add(new Mesh(chorro, luz), new Mesh(suelo, mancha));
+  }
 
   /** Las bocas del Teide de una sala: un aro de su color sobre una losa oscura, con un disco que late dentro. */
   private montarBocas(sala: Mundo, grupo: Group): void {

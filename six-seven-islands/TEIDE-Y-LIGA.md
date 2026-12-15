@@ -45,7 +45,7 @@ corta el paso, y con soldados que vigilan la salida de una boca.
   amigo, que llegó antes; ganarle cierra la historia de los dos (como el rival de la primera generación
   de Pokémon: la idea, no la obra). Alternativa: un campeón nuevo, y el rival, antes del primer piso.
 - **Tras la Liga:** el pacto se renueva en lo alto de la torre, y despiertan las leyendas que faltan: la
-  de la cima (Quetzaón), Hieltitan en la Cueva del Hielo y Magecora en su cámara. Chano, ya sin
+  de la sima de los glifos (Quetzaón), Hieltitan en la Cueva del Hielo y Magecora en su cámara. Chano, ya sin
   poder, se queda en la cumbre, arrepentido.
 
 **Mientras no exista El Hierro,** la puerta se abre con la pintadera de La Palma (`gimnasio6-vencido`)
@@ -78,12 +78,15 @@ focos, temblor, cámara hacia alguien, figura que surge, crece o baja del cielo,
 legendaria, distinta (autor). La Liga: pisos a media luz y la cima con el campeón sorpresa (hecho).
 
 - **Quetzaón, los jeroglíficos** (autor, 2026-12-14: «que sean los jeroglíficos, pega más»; hecho). Cinco
-  estelas con un glifo cada una rodean el cráter (sol, montaña, serpiente, viento, luna; `data/glifos.ts`) y
-  una inscripción al sur cuenta el orden con acertijos: «el ojo de fuego», «la que nunca se mueve», «la que no
-  tiene patas», «el que nadie ve», «el ojo de plata». Cada estela dice lo que tiene tallado, no su nombre: hay
-  que descifrarlo. Bien tocado, el glifo se enciende en oro y echa un haz al cielo; fuera de orden, se apagan
-  todos (`core/glifos.ts`). Antes de la Liga, la piedra está fría. Con los cinco, arden a la vez, se oscurece,
-  sopla el viento y Quetzaón baja entre los haces.
+  estelas con un glifo cada una (sol, montaña, serpiente, viento, luna; `data/glifos.ts`) y una inscripción
+  que cuenta el orden con acertijos: «el ojo de fuego», «la que nunca se mueve», «la que no tiene patas», «el
+  que nadie ve», «el ojo de plata». Cada estela dice lo que tiene tallado, no su nombre: hay que descifrarlo.
+  Bien tocado, el glifo se enciende en oro y echa un haz al cielo; fuera de orden, se apagan todos
+  (`core/glifos.ts`). Antes de la Liga, la piedra está fría. Con los cinco, arden a la vez, se oscurece, sopla
+  el viento y Quetzaón baja. **Dónde** (autor, 2026-12-15: «debe estar en otro lado, a lo mejor en la zona de
+  cueva previa al teleférico»): en la **sima de los glifos** (`teide-glifos`), una sala nueva por la puerta del
+  fondo de la estación vieja, abierta al cielo, con un chorro de luz en medio del corro de estelas por el que
+  baja. El cráter de la cumbre se queda con su lago de lava y las fumarolas.
 - **Hieltitan, el permafrost** (autor, 2026-12-14: «llevar un pokemon tipo fuego y usarlo para quemar un
   permafrost»; hecho). Al fondo de la Cueva del Hielo, una pared de hielo azul con una sombra dentro tapa una
   gruta. La historia: los neveros sacaban hielo de esa cueva para la isla, y contaban que esa pared no la abría
@@ -95,15 +98,21 @@ legendaria, distinta (autor). La Liga: pisos a media luz y la cima con el campe�
 
 ## Meshy (hasta 1000 créditos; saldo al empezar: 3240)
 
-| Qué | Cómo | Créditos |
-| --- | --- | --- |
-| Torre de la Liga | imagen (nano-banana-pro) + 3D con textura (meshy 7.5) | ≈ 40 (con un repaso, 80) |
-| Estación y cabina del teleférico | dos imágenes + dos 3D | ≈ 80 |
-| Cristales y bocas del Sello | una imagen + un 3D | ≈ 40 |
-| Magecora (de la lámina del autor) | imagen limpia + 3D + rig | ≈ 60 |
-| Fondos de combate: la Liga y la cueva | dos imágenes | ≈ 20 |
+Gastados, según `conceptos/criaturas/meshy-tareas.json`: **564** (2026-12-15). Imágenes con nano-banana-pro
+(9 créditos) y 3D con textura (30), aligerados con `herramientas/aligerar-glb.py` y, los que se repiten
+mucho, simplificados con `herramientas/simplificar-glb.mjs`.
 
-Total previsto: unos 300. Cada tarea se apunta en `conceptos/criaturas/meshy-tareas.json`.
+| Qué | Piezas | Dónde |
+| --- | --- | --- |
+| Teleférico | estación y cabina | cumbre y Las Cañadas |
+| Torre de la Liga | entrada y un piso por guardián (8) | cumbre; corona de oro por código |
+| Lava | textura que corre (`arte/lava.ts`), charco y cascada | salas con `L`, cámara de Magecora, piso del volcán, cráter |
+| Hielo | permafrost (9 000 triángulos) y cristales (3 500) | Cueva del Hielo |
+
+**La torre** (autor, 2026-12-15: «debe ser enorme… casi salirse de la visión»; «algunos que estén por encima
+sobresalen de los inferiores»): los pisos se apilan sobre el eje de su cuerpo (sin el porche de la entrada) y
+ninguno es más ancho que la cima del de abajo (`radiosTorre`, `tests/torre.test.ts`): se afila como una aguja de
+unas 20 casillas de alto. Las medidas, con `herramientas/medir-glb.py`.
 
 ## Fases
 
@@ -140,6 +149,6 @@ y la Liga sin jugar antes las islas.
 - **Pruebas:** `tests/teide.test.ts` (bocas, túneles con vuelta, subida con y sin cada condición, cada
   soldado obligatorio corta su sala, niveles y legendaria).
 
-**Pendiente de esta fase:** Magecora en la cámara (le faltan datos y modelo), Quetzaón en la cumbre,
-Soulbiter y Abisnoon (sin sitio aún), y «Abrirlo todo» en el modo desarrollador.
+**Pendiente de esta fase:** Magecora en la cámara (le faltan datos y modelo), Soulbiter y Abisnoon (sin
+sitio aún), y «Abrirlo todo» en el modo desarrollador.
 

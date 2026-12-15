@@ -1,6 +1,6 @@
 // Las escenas de revelación de Tenerife (core/drama.ts; autor, 2026-12-14: «especiales, épicos, y
 // mejor si conseguimos dar algo de drama o incertidumbre al momento antes de ver lo que hay»). Cada
-// legendaria, distinta: Quetzaón, el temblor de la cumbre; Hieltitan, las runas de hielo (después); la
+// legendaria, distinta: Quetzaón, los glifos de la sima; Hieltitan, las runas de hielo (después); la
 // Liga, cada piso a media luz hasta que su guardián te ve, y la cima, a oscuras, con el campeón de
 // espaldas: al acercarte se encienden los focos uno a uno y se da la vuelta (autor: «Sorpresa»).
 
@@ -68,13 +68,14 @@ const CIMA: DefEscena = {
 
 /**
  * Quetzaón (autor, 2026-12-14: «que sean los jeroglíficos, pega más»): tras ganar la Liga, las cinco
- * estelas del cráter responden (data/glifos.ts). Al encender la última en su orden, arden todas a la vez,
- * el cielo se oscurece, se levanta el viento y la que vuela baja a mirarte.
+ * estelas de la sima, junto a la estación vieja, responden (data/glifos.ts; autor, 2026-12-15: allí y no en
+ * el cráter). Al encender la última en su orden, arden todas a la vez, se apaga la luz, se levanta el
+ * viento y la que vuela baja por el hueco de la sima al centro del corro.
  */
 const QUETZAON: DefEscena = {
   id: 'quetzaon',
-  zona: 'cumbre',
-  x: [15, 22],
+  zona: 'teide-glifos',
+  x: [1, 13],
   y: [1, 10],
   con: 'glifos:quetzaon',
   pasos: [
@@ -82,7 +83,7 @@ const QUETZAON: DefEscena = {
     { tipo: 'sonido', nombre: 'brilloLargo', tras: 0.9 },
     { tipo: 'luz', nivel: 0.5, segundos: 1.6 },
     { tipo: 'sonido', nombre: 'ventolera', tras: 1.2 },
-    { tipo: 'camara', personaje: 'leyenda-quetzaon', distancia: 17, elevacion: 34, tras: 1.0 },
+    { tipo: 'camara', personaje: 'leyenda-quetzaon', distancia: 13, elevacion: 50, tras: 1.0 },
     { tipo: 'temblor', fuerza: 0.06, segundos: 2.4 },
     { tipo: 'aparecer', personaje: 'leyenda-quetzaon', como: 'bajar', segundos: 2.2 },
     { tipo: 'sonido', nombre: 'ventolera', tras: 2.2 },

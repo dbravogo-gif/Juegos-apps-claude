@@ -343,5 +343,25 @@
   "id": "01a27908-3eb1-755f-bac1-08d889702799",
   "imagen": 1,
   "creditos": 30
+ },
+ "edificio:hielo-permafrost:imagen-1": {
+  "id": "01a2791f-192b-7781-9c16-325e52eaced6",
+  "prompt": "A massive wall-shaped block of ancient glacier ice, translucent pale blue with deeper blue cracks and frosty white edges, jagged chunky facets on top and sides, with the dark curled silhouette of a huge sleeping creature faintly visible deep inside the ice. Stylized toy-like 3D game asset, clean chunky shapes, seen from the front and slightly above, whole object in frame, single object on a plain white background, no text.",
+  "creditos": 9
+ },
+ "edificio:hielo-cristales:imagen-1": {
+  "id": "01a2791f-1c1d-74ae-b080-f756aba3575f",
+  "prompt": "A cluster of tall pointed ice crystals and frozen stalagmites rising from a small frosty rock base, pale blue and white with glassy facets and soft inner glow, one tall central spike and several shorter ones around it. Stylized toy-like 3D game asset, clean chunky shapes, seen from the front and slightly above, whole object in frame, single object on a plain white background, no text.",
+  "creditos": 9
+ },
+ "edificio:hielo-permafrost:modelo": {
+  "id": "01a27921-23e0-74a2-bde8-4cf04a70278f",
+  "imagen": 1,
+  "creditos": 30
+ },
+ "edificio:hielo-cristales:modelo": {
+  "id": "01a27921-2415-7089-beca-cbf7e314222e",
+  "imagen": 1,
+  "creditos": 30
  }
 }

@@ -111,9 +111,10 @@ describe('las escenas de Tenerife', () => {
     expect(q.luego).toEqual({ hablar: 'leyenda-quetzaon' });
   });
 
-  it('Quetzaón: cada glifo del orden tiene su estela y su dibujo, se toca desde la senda (sin pisar el cráter) y la escena salta allí mismo', () => {
+  it('Quetzaón: cada glifo del orden tiene su estela y su dibujo en la sima, se toca desde el suelo y la escena salta allí mismo', () => {
     const def = TENERIFE.glifos!.quetzaon!;
-    const cumbre = TENERIFE.def.zonas.find((z) => z.id === 'cumbre')!;
+    const cumbre = TENERIFE.interiores.find((z) => z.id === 'teide-glifos')!;
+    expect(TENERIFE.def.zonas.find((z) => z.id === 'cumbre')!.personajes.some((p) => p.estela || p.leyenda)).toBe(false);
     const q = ESCENAS_TENERIFE.find((e) => e.id === 'quetzaon')!;
     const ocupadas = new Set(cumbre.personajes.map((p) => `${p.x},${p.y}`));
     for (const g of def.orden) {
@@ -122,7 +123,7 @@ describe('las escenas de Tenerife', () => {
       expect(def.dibujo[g], g).toBeTruthy();
       const desde = [[0, -1], [1, 0], [0, 1], [-1, 0]]
         .map(([dx, dy]) => [e.x + dx!, e.y + dy!] as const)
-        .filter(([x, y]) => cumbre.mapa[y]?.[x] === '_' && !ocupadas.has(`${x},${y}`));
+        .filter(([x, y]) => cumbre.mapa[y]?.[x] === 'm' && !ocupadas.has(`${x},${y}`));
       expect(desde.length, g).toBeGreaterThan(0);
       expect(desde.some(([x, y]) => x >= q.x[0] && x <= q.x[1] && y >= q.y[0] && y <= q.y[1]), g).toBe(true);
     }
