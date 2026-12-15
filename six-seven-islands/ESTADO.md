@@ -17,14 +17,15 @@ repartidos y estilo A, B (a dos tonos) o C al azar, sin los monocromos (2026-12-
 
 ## Siguiente
 
-1. Hecho lo corto (2026-12-15): ningún entrenador dentro de los pueblos (`tests/pueblos.test.ts`) y el
-   permafrost de la Cueva del Hielo, delante de la boca y entero (dudas en `TAREAS-AUTOR.md`).
-2. El combate visual, aprobado: `ANIMACIONES-ATAQUE.md`. Entrega 0 hecha (tabla de los 156 ataques, 13 dudosos
-   para el autor); la 1 espera la segunda opinión de ChatGPT, salvo sacar la presentación de `combate.ts`.
-3. El online, plan en `ONLINE.md` (espera el sí del autor y sus 5 respuestas). O1 hecho: combate en red
-   probado sin red (`core/reto.ts`). Sigue O2 (Firebase y presencia) cuando cree el proyecto.
-4. Después: Soulbiter (la Liga pide El Hierro), El Hierro y la revisión completa. Al final, «Reglas de la
-   partida» (reto, semilla, tope de nivel; autor, 2026-12-10).
+1. Cerrado con el autor el 2026-12-15: historia, online, objetos clave, fósiles y leyendas (en sus documentos).
+   Hecho: Guayota en vez de Magecora (`tests/nombres.test.ts`), los 13 ataques dudosos, Beetlex fuera de la
+   hierba y la regla de pueblos con vista, casas sueltas a 8 y combates de historia libres (`core/pueblos.ts`).
+2. El online: O2 (Firebase y presencia) en cuanto el autor pegue el `firebaseConfig`.
+3. Construir lo decidido, por orden: objetos clave (núcleo y llaves visibles; luego los cierres de ayuda), los
+   2 contra 2 de Anaga y Fuencaliente (O5 pide aliado humano en el motor), la entrega 1 del combate visual
+   (espera a ChatGPT, salvo sacar la presentación de `combate.ts`).
+4. Después: Soulbiter (la Liga pide El Hierro), El Hierro (subida a La Dehesa), Abisnoon con el buceo de
+   Radazul, fósiles (cuando el autor los suba) y la revisión completa.
 
 ## Pendiente del autor
 

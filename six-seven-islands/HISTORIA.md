@@ -59,6 +59,35 @@ No salen marcas: el móvil tiene una aplicación de mensajes sin nombre.
 - **Los nombres de los pueblos** son del autor (2026-12-09): los Hijos del Sol, de los Volcanes, de los
   Estratos, de la Marea, del Rayo y de la Calima.
 
+**El 2026-12-15, en el chat** (cierra casi todo `HISTORIA-DUDAS.md`):
+- **Chano** fue el elegido de otro pueblo: lo echaron tras la traición y se puso al frente de la rama que te
+  persigue. Quiere despertar a **Guayota**, la leyenda del Teide (el nombre es del autor; el plan la llamaba
+  «Magecora»), y atarla a él.
+- **El anciano de La Geria** dice: «Alguno sigue vivo… y no todos son de fiar».
+- **Los círculos de las leyendas** se encienden con seis **reliquias**, una por pueblo: objetos que dieron poder
+  a cada pueblo en su momento. Se consiguen en momentos importantes de la historia: venciendo a los de tu rama
+  que las están desenterrando, y una en un sitio importante de El Hierro. La primera te la da al principio el
+  viejo que te ayuda (fue de una rama) y te dice qué es; no encuentras otra hasta, como pronto, el final de
+  Tenerife.
+- **No hay seis elegidos de hoy:** solo los de hace 50 años. Tú vas con tu compañera. Las otras cinco ramas
+  solo se nombran; los que desentierran reliquias son de la tuya. (El autor no quiere cargar el juego.)
+- **El segundo amigo** es de otro pueblo: duda en La Gomera porque la rama de *su* pueblo le pide que se una.
+- **Tu compañera desciende de la criatura del señor;** te lo dice en el Roque de los Muchachos.
+- **El señor vuelve al final:** al poner las reliquias, los círculos se encienden, pero la puerta de la cueva de
+  antes de la Liga no se abre hasta que él llega y la abre con unas palabras mágicas guanches.
+- **Las ancestrales** son criaturas antiguas: la Guardiana deja pasar la barca porque te reconoce.
+- **El Hierro:** subes de Valverde a La Dehesa, la caminata ceremonial que se hace cada cuatro años (el camino
+  al revés que la Bajada), y el gimnasio está en La Dehesa, al acabar la subida.
+- **Abisnoon,** la legendaria del mar, en Radazul. La zona de buceo se abre al llegar a Radazul: te vistes de
+  buceador y bajas poco a poco, compensando los oídos y desinflando el chaleco (un minijuego sencillo); abajo,
+  solo ambiente, un fondo marino creíble. Tras la Liga, alguien te pide cerrar un pasadizo que se ha abierto y
+  que provoca corrientes muy fuertes; vuelves a bucear, y en la cueva del pasadizo está Abisnoon.
+- **Combates 2 contra 2 antes de la Liga, tres:** el de los líderes de Lucha y Eléctrico (Agaete), uno en
+  Tenerife, en Anaga, contra dos de tu rama que desentierran una reliquia, y otro en La Palma, en el volcán de
+  Fuencaliente, contra dos vulcanólogos. Con un amigo en línea o, si no, con una pareja de la máquina con
+  criaturas flojas: algo difícil, no imposible. Los duros, en el posjuego (una isla o zona tipo torre de
+  combates; se diseña al terminar el juego).
+
 ## 1. La premisa
 
 Hace siglos, seis pueblos peleaban en círculo por las islas, cada uno guiado por una leyenda.
@@ -320,5 +349,4 @@ rival; `{amigo}`, el nombre que le pones.
 
 ## Lo que falta decidir
 
-Lo que no cuadra o está sin escribir, con opciones y recomendación: `HISTORIA-DUDAS.md` (2026-12-13). El
-autor lo cierra con ChatGPT y se lo pasa a Claude. Los tipos de gimnasio ya están decididos (`DISENO.md`).
+Lo poco que queda, con opciones y recomendación: `HISTORIA-DUDAS.md` (casi todo se cerró el 2026-12-15). Los tipos de gimnasio ya están decididos (`DISENO.md`).

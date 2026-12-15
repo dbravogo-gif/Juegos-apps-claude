@@ -1,7 +1,7 @@
-# Objetos clave y saltos de secuencia (propuesta, 2026-12-14)
+# Objetos clave y saltos de secuencia (2026-12-14; decidido el 2026-12-15)
 
 El autor: «necesitamos meter más objetos clave que desbloqueen zonas… deberían bloquearse cosas futuras para
-que se haga algo importante». **Es una propuesta: no se construye nada hasta que el autor elija.**
+que se haga algo importante». **Decidido el 2026-12-15** (abajo, «Lo que decidió el autor»): se construye.
 
 ## Lo que hay hoy (auditoría de un subagente, comprobado con una simulación de las 6 islas)
 
@@ -48,9 +48,20 @@ bajo (unas decenas de líneas y una prueba).
 Orden recomendado: el núcleo y una prueba de orden más estricta; después las «visibles» (no tocan mapas);
 después S2 y S3 (#8 y #4); lo opcional (#5, #7), solo si el autor lo quiere.
 
-## Lo que decide el autor
+## Lo que decidió el autor (2026-12-15)
 
-1. **¿Hacemos los objetos clave así?** Recomiendo sí, con los 13.
-2. **¿El gimnasio Eléctrico de Las Palmas, obligatorio** (con el aval, #7)? Recomiendo sí: es lo único de
-   Gran Canaria que hoy se salta.
-3. **¿Nuevos cierres en Fuerteventura** (#4 y #5)? Recomiendo el #4 sí (es historia) y el #5 no (es nivel).
+1. **Sí a los objetos clave, pero no solo llaves que abren puertas.** Un paso puede cerrarse por un
+   derrumbe, y hay que salvar a la persona que lo despeja, o cosas así. Los que yo quiera, **sin cargar el
+   mapa** de estos cierres.
+2. **El gimnasio Eléctrico de Las Palmas, obligatorio:** el aval (#7) abre de Guayadeque a las cumbres.
+3. **Fuerteventura: solo el calco de la arqueóloga** (#4, de Betancuria a Ajuy). El de Cofete (#5), no.
+
+**Cómo lo aplico** (lo decido yo): de los 13, los visibles se quedan como llaves. Cambian dos para que no
+todo sea una puerta:
+- **#8, la guagua al sur:** no sale porque un desprendimiento corta la autopista, y el mago de Tegueste es
+  quien sabe despejarlo con sus criaturas: lo vences y te ayuda. El conductor lo dice. Arregla S2 igual.
+- **#7, el aval:** el paso de Guayadeque a las cumbres lo tapa un derrumbe en la cueva; el último aprendiz
+  del gimnasio Eléctrico lo abre con una descarga cuando le das la medalla a ver. Mismo cierre, otra forma.
+
+Así quedan dos cierres «de rescate o ayuda» y uno de historia (#4); el resto, llaves que ya existen como
+condiciones y solo se hacen visibles. Ningún cierre nuevo en zonas sin historia.

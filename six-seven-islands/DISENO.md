@@ -219,7 +219,10 @@ la zona siguiente**. El fallo **le devuelve al refugio con menos dinero**.
 3. **Combates cooperativos 2 contra 2** contra rivales difíciles.
 
 Cada combate es determinista con una semilla compartida: solo viajan las decisiones de cada
-turno. Servicio propuesto: Firebase Realtime Database, gratis (`ONLINE.md`, a falta del sí del autor).
+turno. Servicio: Firebase Realtime Database, gratis (decidido el 2026-12-15; `ONLINE.md`). Retos 1 contra 1
+al nivel 50, 30 segundos por turno y solo se apuntan las victorias. Tres cooperativos 2 contra 2 antes de la
+Liga (Agaete, Anaga y Fuencaliente), con un amigo o con una pareja floja de la máquina; los duros, en el
+posjuego.
 
 **Cómo se comparte el mundo** (autor, a través del análisis de ChatGPT, 2026-12-15):
 
