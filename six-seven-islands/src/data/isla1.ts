@@ -361,7 +361,7 @@ export const ISLA_1: DefIsla = {
         { id: 'vecina-rivales', x: 9, y: 11, mira: 's', frase: 'Unos tipos raros preguntaban en el puerto por la isla que desapareció...' },
         { id: 'marinero', x: 25, y: 13, mira: 'n', frase: 'El barco va a la isla siguiente, pero solo con quien ha vencido al gimnasio.' },
         { id: 'viejo-muelle', x: 25, y: 9, mira: 'e', uniforme: 'tuyo' },
-        { id: 'amigo-muelle', x: 24, y: 10, mira: 's', entrenador: { vision: 2, obligatorio: false }, con: 'gimnasio-vencido' },
+        { id: 'amigo-muelle', x: 24, y: 11, mira: 'o', entrenador: { vision: 2, obligatorio: false }, con: 'gimnasio-vencido' },
         { id: 'farero', x: 21, y: 13, mira: 'e' },
         { id: 'vecina-motes', x: 6, y: 17, mira: 'o', frase: 'La casa de la esquina es la del señor de los motes. Si quieres ponerle nombre a una criatura, llama y entra.' },
       ],

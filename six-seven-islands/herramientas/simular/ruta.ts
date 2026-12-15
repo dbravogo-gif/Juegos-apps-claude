@@ -77,8 +77,8 @@ export const RECORRIDOS: readonly Recorrido[] = [
     isla: 4,
     tramos: [
       { zona: 'santacruz', entrenadores: [o('paseante-rambla'), o('pescador-darsena')] },
-      { zona: 'laguna', entrenadores: [o('estudiante-laguna'), o('paseante-laguna'), o('tuno-laguna')] },
-      { zona: 'anaga', entrenadores: [o('excursionista-anaga'), o('buscador-anaga'), o('pastor-anaga'), o('guarda-anaga')] },
+      { zona: 'laguna', entrenadores: [o('paseante-laguna'), o('tuno-laguna')] },
+      { zona: 'anaga', entrenadores: [o('estudiante-laguna'), o('excursionista-anaga'), o('buscador-anaga'), o('pastor-anaga'), o('guarda-anaga')] },
       { zona: 'puerto', entrenadores: [o('surfista-jardin'), o('pescador-muelle'), o('paseante-charco')] },
       { zona: 'gimnasio-agua', entrenadores: [f('aprendiz-agua-1'), f('aprendiz-agua-2'), f('aprendiz-agua-3'), f('lider-agua')] },
       { zona: 'matanza', entrenadores: [o('vendimiadora-matanza'), o('bodeguero-matanza'), o('cantador-matanza'), o('cazador-matanza')] },

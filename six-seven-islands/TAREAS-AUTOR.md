@@ -18,6 +18,19 @@ Actualizado: 2026-12-15.
   - corrige la tabla de formas por tipo si algo no te gusta;
   - **14 sonidos cortos de ataque** (la lista está en el archivo), subidos aquí:
     https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/sonidos/ataques
+- **Ningún entrenador en los pueblos (2026-12-15), hecho, con dos dudas tuyas:**
+  - **Qué cuenta como pueblo.** He puesto: tres o más edificios y lo que queda a 4 casillas de ellos. Así, los
+    parques y playas de las ciudades que quedan más lejos de las casas cuentan como fuera: el parque de Santa
+    Cruz, Las Canteras, Playa Jardín, la playa de Los Cristianos y las plataneras de Los Llanos. ¿Te vale, o
+    quieres que la ciudad entera sea pueblo? Eso sacaría unos 15 entrenadores más de Santa Cruz, La Laguna, el
+    Puerto, Los Cristianos y Los Llanos.
+  - **Tu amigo en el muelle de Arrecife** (la revancha) es de la historia: lo he sacado igual, al borde del
+    muelle. ¿Los combates con tu amigo cuentan para esta regla?
+  - Lo que cambió, por si lo notas: 34 entrenadores se movieron unas casillas, a la salida de su pueblo. Pasan a
+    opcionales el pescador de la dársena (Santa Cruz, ahora en el paseo de arriba), la surfista de Los Cristianos
+    y el guarda del barranco (Valle Gran Rey). Pasa a obligatorio el bodeguero de La Matanza. La estudiante de La
+    Laguna espera ahora a la entrada de Anaga, y hay un laurel nuevo a la salida sur de Tegueste. Los obligatorios
+    siguen entre el 35 y el 47 % en cada isla.
 - **Las criaturas, revisadas (2026-12-15), informe en `REVISION-CRIATURAS.md`.** No va a haber demasiados
   bichos (13 de 208, tu objetivo); lo flojo son dos líneas de relleno en La Gomera y La Palma. El fuego/agua es
   el Guardián del Tagoro (El Hierro, por hacer). Y sin pedirlo: Gorstoll (670 de total) está muy roto. Te dejo

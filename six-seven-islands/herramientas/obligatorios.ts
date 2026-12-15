@@ -2,12 +2,15 @@
 // criterio que tests/obligatorios.test.ts: con lo que ve tapado, las entradas, puertas y gente de su
 // zona quedan partidas, y él solo, de pie, no tapa el camino. Se ejecuta con Node:
 //   node herramientas/obligatorios.ts [isla] [zona]
+// Con SOLO=id1,id2 mira solo esos, aunque ya sean obligatorios (para recolocar uno que dejó de cortar).
+// Nunca propone una casilla de pueblo (core/pueblos.ts; autor, 2026-12-15: ningún entrenador en los pueblos).
 // Para cada entrenador evitable da dos listas:
 //   - «sin obras»: girarlo, moverlo hasta 4 casillas o darle más vista (hasta 8);
 //   - «con obras»: 1 a 6 obstáculos (OBRAS=n para cambiarlo) (rocas, árboles, vallas) que, junto con lo que ve, cierran el
 //     paso. Primero los que ven más lejos, para no estrechar de más (sin mapas claustrofóbicos).
 // Las coordenadas son las de la zona, las mismas de herramientas/islaN.py.
 import { TODAS_LAS_CONDICIONES, clave, construirMundo, transitable, vision, type DefIsla, type Direccion, type Mundo, type Personaje } from '../src/core/mundo.ts';
+import { casillasDePueblo } from '../src/core/pueblos.ts';
 import { ISLA_1 } from '../src/data/isla1.ts';
 import { ISLA_2 } from '../src/data/isla2.ts';
 import { ISLA_3 } from '../src/data/isla3.ts';
@@ -17,6 +20,7 @@ import { ISLA_6 } from '../src/data/isla6.ts';
 
 const ISLAS: Record<number, DefIsla> = { 1: ISLA_1, 2: ISLA_2, 3: ISLA_3, 4: ISLA_4, 5: ISLA_5, 6: ISLA_6 };
 const LADOS = [[1, 0], [-1, 0], [0, 1], [0, -1]] as const;
+const SOLO = process.env.SOLO?.split(',');
 const DIRS: readonly Direccion[] = ['n', 's', 'e', 'o'];
 const X = (k: number) => k % 4096;
 const Y = (k: number) => Math.floor(k / 4096);
@@ -136,12 +140,13 @@ const soloZona = process.argv[3];
 for (const [n, def] of Object.entries(ISLAS)) {
   if (isla && Number(n) !== isla) continue;
   const m = construirMundo(def);
+  const pueblo = casillasDePueblo(m);
   const condiciones = new Set<string>(TODAS_LAS_CONDICIONES);
   const todos = [...m.zonas.values()].flatMap((z) => z.personajes.filter((p) => p.entrenador).map((p) => ({ zona: z.id, p })));
   const obligatorios = todos.filter((e) => e.p.entrenador!.obligatorio).length;
   console.log(`\n##### Isla ${n}: ${obligatorios} de ${todos.length} obligatorios; el 40 % son ${Math.round(todos.length * 0.4)}`);
   for (const { zona, p } of todos) {
-    if (p.entrenador!.obligatorio || (soloZona && zona !== soloZona)) continue;
+    if (SOLO ? !SOLO.includes(p.id) : p.entrenador!.obligatorio || (soloZona && zona !== soloZona)) continue;
     const z = m.zonas.get(zona)!;
     const propia = clave(z.origen.x + p.x, z.origen.y + p.y);
     const libre = (q: number) => transitableSin(m, q, condiciones, propia);
@@ -162,7 +167,7 @@ for (const [n, def] of Object.entries(ISLAS)) {
       const d = Math.abs(dx) + Math.abs(dy);
       if (d > 4) continue;
       const k = clave(z.origen.x + p.x + dx, z.origen.y + p.y + dy);
-      if (!libre(k) || puntosSet.has(k) || (k !== propia && m.ocupadas.has(k))) continue;
+      if (!libre(k) || pueblo.has(k) || puntosSet.has(k) || (k !== propia && m.ocupadas.has(k))) continue;
       for (const mira of DIRS) for (let v = 1; v <= 8; v++) {
         const q: Personaje = { ...p, x: p.x + dx, y: p.y + dy, mira, entrenador: { ...p.entrenador!, vision: v } };
         const ve = vision(m, zona, q).filter((c) => c !== propia);

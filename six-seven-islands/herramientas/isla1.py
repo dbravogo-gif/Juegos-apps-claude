@@ -223,7 +223,7 @@ PERSONAJES = {
              # La historia (HISTORIA.md, parte 3): el señor que te vigila, pescando junto al mar; tu
              # amigo, que te espera para la revancha al vencer al gimnasio; y el farero del recado.
              "{ id: 'viejo-muelle', x: 25, y: 9, mira: 'e', uniforme: 'tuyo' }",
-             "{ id: 'amigo-muelle', x: 24, y: 10, mira: 's', entrenador: { vision: 2, obligatorio: false }, con: 'gimnasio-vencido' }",
+             "{ id: 'amigo-muelle', x: 24, y: 11, mira: 'o', entrenador: { vision: 2, obligatorio: false }, con: 'gimnasio-vencido' }",
              "{ id: 'farero', x: 21, y: 13, mira: 'e' }",
              # Pista del servicio de motes (probador, 2026-12-10: nadie sabía qué casa era).
              "{ id: 'vecina-motes', x: 6, y: 17, mira: 'o', frase: 'La casa de la esquina es la del señor de los motes. Si quieres ponerle nombre a una criatura, llama y entra.' }"],

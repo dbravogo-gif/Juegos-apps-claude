@@ -295,8 +295,8 @@ PERSONAJES = {
    "{ id: 'marinero-palmas', x: 24, y: 5, mira: 'e', frase: 'Este barco va y viene de Morro Jable.' }",
    # Chano te espera en el muelle con el repartidor de experiencia (autor, 2026-11-26, D3).
    "{ id: 'chano-palmas', x: 26, y: 7, mira: 'n', escena: { vision: 3 }, uniforme: 'tuyo' }",
-   "{ id: 'surfista-canteras', x: 8, y: 6, mira: 'e', entrenador: { vision: 4, obligatorio: false }, frase: '¡Las Canteras tiene la mejor ola de la ciudad! Y yo, el mejor equipo de la playa.' }",
-   "{ id: 'estudiante-triana', x: 24, y: 13, mira: 'e', entrenador: { vision: 4, obligatorio: false }, frase: 'Estudio la electricidad de las criaturas. ¿Me dejas hacer un experimento contigo?' }",
+   "{ id: 'surfista-canteras', x: 8, y: 4, mira: 'e', entrenador: { vision: 4, obligatorio: false }, frase: '¡Las Canteras tiene la mejor ola de la ciudad! Y yo, el mejor equipo de la playa.' }",
+   "{ id: 'estudiante-triana', x: 27, y: 11, mira: 'n', entrenador: { vision: 4, obligatorio: false }, frase: 'Estudio la electricidad de las criaturas. ¿Me dejas hacer un experimento contigo?' }",
    "{ id: 'guia-vegueta', x: 18, y: 21, mira: 'e', frase: 'Esta es la catedral de Santa Ana. Tardaron casi cuatrocientos años en terminarla.' }",
    "{ id: 'vecina-palmas', x: 14, y: 13, mira: 's', frase: 'En el gimnasio de Triana hay chispazos todo el día. Dicen que el líder ni aparece.' }",
    "{ id: 'nino-palmas', x: 21, y: 8, mira: 'n', frase: '¡Mira las barcas! Dicen que el barco grande de Agaete va hasta Tenerife.' }",
@@ -312,7 +312,7 @@ PERSONAJES = {
  ],
 }
 PERSONAJES['guayadeque'] = [
-   "{ id: 'cabrero-guayadeque', x: 20, y: 5, mira: 's', entrenador: { vision: 4, obligatorio: true }, frase: 'Mis cabras suben por estas paredes como si nada. ¿Y tú, subes o luchas?' }",
+   "{ id: 'cabrero-guayadeque', x: 16, y: 1, mira: 'o', entrenador: { vision: 3, obligatorio: true }, frase: 'Mis cabras suben por estas paredes como si nada. ¿Y tú, subes o luchas?' }",
    "{ id: 'excursionista-guayadeque', x: 9, y: 15, mira: 'n', entrenador: { vision: 6, obligatorio: true }, frase: 'He bajado a comer a la cueva del restaurante. ¡Y ahora toca bajar la comida luchando!' }",
    "{ id: 'vecina-guayadeque', x: 7, y: 10, mira: 's', frase: 'Aquí vivimos dentro de la roca: fresquito en verano y calentito en invierno.' }",
 ]
@@ -333,7 +333,7 @@ PERSONAJES['nublo'] = [
    "{ id: 'amigo2-nublo', x: 14, y: 8, mira: 'e', con: 'vencido:comandante-nublo', uniforme: 'amigo2' }",
 ]
 PERSONAJES['tejeda'] = [
-   "{ id: 'paseante-tejeda', x: 26, y: 8, mira: 's', entrenador: { vision: 2, obligatorio: true }, frase: 'Vengo a por dulces de almendra todos los domingos. ¡Y a por un combate!' }",
+   "{ id: 'paseante-tejeda', x: 26, y: 9, mira: 's', entrenador: { vision: 2, obligatorio: true }, frase: 'Vengo a por dulces de almendra todos los domingos. ¡Y a por un combate!' }",
    "{ id: 'pastor-tejeda', x: 6, y: 5, mira: 'e', entrenador: { vision: 3, obligatorio: true }, frase: 'El camino del pinar sale de aquí, hacia el norte. Antes, a ver qué tal te defiendes.' }",
    "{ id: 'guia-tejeda', x: 23, y: 11, mira: 'e', frase: 'Ese roque de enfrente es el Bentayga. Los antiguos subían ahí a pedir lluvia.' }",
    "{ id: 'vecina-tejeda', x: 15, y: 16, mira: 's', frase: 'Prueba los bienmesabes: almendra, huevo y azúcar. Aquí se hacen como en ningún sitio.' }",
@@ -345,7 +345,7 @@ PERSONAJES['tamadaba'] = [
 ]
 PERSONAJES['agaete'] = [
    "{ id: 'marinero-agaete', x: 16, y: 6, mira: 'n', frase: 'Este barco va y viene de Santa Cruz de Tenerife.' }",
-   "{ id: 'pescador-agaete', x: 24, y: 5, mira: 's', entrenador: { vision: 2, obligatorio: false }, frase: 'De este muelle salen los barcos grandes. Y yo, a por criaturas. ¡Vamos!' }",
+   "{ id: 'pescador-agaete', x: 28, y: 5, mira: 's', entrenador: { vision: 2, obligatorio: false }, frase: 'De este muelle salen los barcos grandes. Y yo, a por criaturas. ¡Vamos!' }",
    "{ id: 'vecina-agaete', x: 10, y: 11, mira: 's', frase: 'Ese roque del agua es el Dedo de Dios. Lleva miles de años señalando al cielo.' }",
    # El segundo amigo te espera en la puerta del terrero (fase 3): entrará contigo al final.
    "{ id: 'amigo2-agaete', x: 28, y: 18, mira: 'o', con: 'amigo2-conocido', uniforme: 'amigo2' }",
