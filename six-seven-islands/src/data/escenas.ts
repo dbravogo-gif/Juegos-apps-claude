@@ -1,6 +1,6 @@
 // Las escenas de revelación de Tenerife (core/drama.ts; autor, 2026-12-14: «especiales, épicos, y
 // mejor si conseguimos dar algo de drama o incertidumbre al momento antes de ver lo que hay»). Cada
-// legendaria, distinta: Quetzaón, el temblor de la cumbre; Hieltitan, las runas de hielo (después); la
+// legendaria, distinta: Quetzaón, los glifos de la sima; Hieltitan, las runas de hielo (después); la
 // Liga, cada piso a media luz hasta que su guardián te ve, y la cima, a oscuras, con el campeón de
 // espaldas: al acercarte se encienden los focos uno a uno y se da la vuelta (autor: «Sorpresa»).
 
@@ -31,7 +31,7 @@ function piso(p: (typeof PISOS)[number]): DefEscena {
     { tipo: 'luz', nivel: 0, segundos: 0.5, tras: 0.5 },
     { tipo: 'rotulo', titulo: p.titulo, subtitulo: p.tipos, segundos: 2.2, tras: 2.0 },
   ];
-  return { id: p.sala, zona: p.sala, x: [0, 20], y: [1, 6], pasos };
+  return { id: p.sala, zona: p.sala, x: [0, 20], y: [1, 6], pasos, luego: { reta: p.guardian } };
 }
 
 /**
@@ -68,13 +68,14 @@ const CIMA: DefEscena = {
 
 /**
  * Quetzaón (autor, 2026-12-14: «que sean los jeroglíficos, pega más»): tras ganar la Liga, las cinco
- * estelas del cráter responden (data/glifos.ts). Al encender la última en su orden, arden todas a la vez,
- * el cielo se oscurece, se levanta el viento y la que vuela baja a mirarte.
+ * estelas de la sima, junto a la estación vieja, responden (data/glifos.ts; autor, 2026-12-15: allí y no en
+ * el cráter). Al encender la última en su orden, arden todas a la vez, se apaga la luz, se levanta el
+ * viento y la que vuela baja por el hueco de la sima al centro del corro.
  */
 const QUETZAON: DefEscena = {
   id: 'quetzaon',
-  zona: 'cumbre',
-  x: [15, 22],
+  zona: 'teide-glifos',
+  x: [1, 13],
   y: [1, 10],
   con: 'glifos:quetzaon',
   pasos: [
@@ -82,7 +83,7 @@ const QUETZAON: DefEscena = {
     { tipo: 'sonido', nombre: 'brilloLargo', tras: 0.9 },
     { tipo: 'luz', nivel: 0.5, segundos: 1.6 },
     { tipo: 'sonido', nombre: 'ventolera', tras: 1.2 },
-    { tipo: 'camara', personaje: 'leyenda-quetzaon', distancia: 17, elevacion: 34, tras: 1.0 },
+    { tipo: 'camara', personaje: 'leyenda-quetzaon', distancia: 13, elevacion: 50, tras: 1.0 },
     { tipo: 'temblor', fuerza: 0.06, segundos: 2.4 },
     { tipo: 'aparecer', personaje: 'leyenda-quetzaon', como: 'bajar', segundos: 2.2 },
     { tipo: 'sonido', nombre: 'ventolera', tras: 2.2 },
@@ -109,7 +110,8 @@ const HIELTITAN: DefEscena = {
   pasos: [
     { tipo: 'sonido', nombre: 'llamarada' },
     { tipo: 'luz', nivel: 0.35, segundos: 0.6, tras: 0.5 },
-    { tipo: 'camara', personaje: 'leyenda-hieltitan', distancia: 13, elevacion: 58, tras: 0.6 },
+    { tipo: 'camara', personaje: 'leyenda-hieltitan', distancia: 13, elevacion: 58 },
+    { tipo: 'aliento', de: 'infernal', hacia: 'permafrost-hieltitan', segundos: 2.8, tras: 0.7 },
     { tipo: 'fundir', personaje: 'permafrost-hieltitan', segundos: 2.6 },
     { tipo: 'temblor', fuerza: 0.04, segundos: 2.6 },
     { tipo: 'sonido', nombre: 'crujido', tras: 0.9 },
@@ -138,4 +140,4 @@ export const PENUMBRAS_TENERIFE: readonly Penumbra[] = [
 export const GUARDIANES_DE_PISO: Readonly<Record<string, string>> = Object.fromEntries(PISOS.map((p) => [p.sala, p.guardian]));
 
 /** Ante la torre de la Liga, la cámara se aleja y sube la vista para que quepa entera. */
-export const ENCUADRES_TENERIFE: readonly Encuadre[] = [{ zona: 'cumbre', x: [6, 19], y: [9, 17], distancia: 36, elevacion: 30, subir: 5, adelantar: -3 }];
+export const ENCUADRES_TENERIFE: readonly Encuadre[] = [{ zona: 'cumbre', x: [4, 14], y: [10, 17], distancia: 36, elevacion: 30, subir: 5, adelantar: -3 }];

@@ -2101,7 +2101,8 @@ body {
   position: fixed;
   left: 0;
   right: 0;
-  top: 26%;
+  /* Arriba del todo: más abajo tapaba al guardián de cada piso (probador, 2026-12-15). */
+  top: 5%;
   text-align: center;
   pointer-events: none;
   z-index: 9;
@@ -2117,7 +2118,7 @@ body {
 }
 
 .rotulo-titulo {
-  font-size: clamp(40px, 7vw, 84px);
+  font-size: clamp(34px, 5.2vw, 66px);
   font-weight: 800;
   line-height: 1;
   letter-spacing: 0.06em;

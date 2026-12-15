@@ -4,3 +4,4 @@ __pycache__/
 
 # Pruebas temporales de cálculo (de Claude o de sus subagentes): nunca al repositorio.
 tests/zz-*
+conceptos/criaturas/meshy-tareas.json.cerrojo

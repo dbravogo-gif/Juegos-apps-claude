@@ -31,6 +31,8 @@ export interface MapaEventos {
   'drama:empieza': { id: string; zona: string };
   'drama:paso': { paso: PasoEscena; zona: string };
   'drama:fin': { id: string };
+  /** Un glifo tocado fuera de orden: se enciende un momento antes de apagarse todos (core/glifos.ts). */
+  'glifos:destello': { puzle: string; glifo: string };
   /** Tras la exclamación, el entrenador anda hasta tu lado por estas casillas (claves), y luego habla. */
   'entrenador:acercarse': { id: string; camino: number[] };
   /** La pesca (core/pesca.ts): se echa la caña, pica algo y se acaba (con o sin presa). */

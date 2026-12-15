@@ -95,7 +95,7 @@ export const GUION_LIGA: Guion = {
       dialogo: {
         lineas: [
           { quien: 'Guardiana', texto: 'Hacía cincuenta años que nadie renovaba el pacto. Las leyendas que faltaban han despertado.' },
-          { quien: 'Guardiana', texto: 'Alrededor del cráter hay cinco estelas con glifos de los antiguos. Quien las despierte en su orden verá bajar a Quetzaón.' },
+          { quien: 'Guardiana', texto: 'Junto a la estación vieja del teleférico se abre una sima con cinco estelas de los antiguos. Quien las despierte en su orden verá bajar a Quetzaón.' },
           { quien: 'Guardiana', texto: 'Y Hieltitan respira detrás del permafrost de la Cueva del Hielo, más allá del lago. Ese hielo no lo abre ningún pico: solo el fuego de una criatura.' },
           { quien: 'Guardiana', texto: 'Tu nombre queda grabado en la piedra de la cima, junto al de los elegidos de antes.' },
         ],
@@ -116,16 +116,17 @@ export const GUION_LIGA: Guion = {
       },
     },
   ],
-  // La inscripción del cráter: el acertijo de los glifos (data/glifos.ts).
-  'inscripcion-crater': [{ dialogo: { lineas: INSCRIPCION_QUETZAON.map((texto) => ({ texto })) } }],
+  // La inscripción de la sima: el acertijo de los glifos (data/glifos.ts).
+  'inscripcion-sima': [{ dialogo: { lineas: INSCRIPCION_QUETZAON.map((texto) => ({ texto })) } }],
   'leyenda-quetzaon': [
     {
       dialogo: {
         lineas: [
-          { texto: 'Una sombra enorme cubre el cráter. Quetzaón, mitad ave y mitad serpiente, se posa en el borde.' },
+          { texto: 'Una sombra enorme tapa la luz de la sima. Quetzaón, mitad ave y mitad serpiente, se posa en medio del corro.' },
           { texto: 'Sus plumas brillan con los colores de las seis pintaderas.' },
         ],
         pregunta: { texto: '¿Te acercas?' },
+        siPorDefecto: true,
         efecto: { leyenda: 'leyenda-quetzaon' },
       },
     },

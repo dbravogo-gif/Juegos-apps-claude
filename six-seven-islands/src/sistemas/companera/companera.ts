@@ -54,6 +54,8 @@ export class Companera implements Subsistema {
   /** Cuánto manda el gesto sobre el seguir (0 a 1), para entrar y salir de él sin saltos. */
   private mezcla = 0;
   private hablante: string | null = null;
+  /** Ha salido a una escena (el aliento contra el permafrost): ahí la pinta «drama», no aquí. */
+  private enEscena = false;
   private quitar: (() => void)[] = [];
 
   init(ctx: Ctx): void {
@@ -64,6 +66,13 @@ export class Companera implements Subsistema {
       ctx.eventos.on('inicial:elegida', () => (this.porAparecer = true)),
       ctx.eventos.on('dialogo:abrir', ({ guionId }) => (this.hablante = guionId)),
       ctx.eventos.on('dialogo:cerrar', () => (this.gesto = null)),
+      ctx.eventos.on('drama:paso', ({ paso }) => {
+        if (paso.tipo !== 'aliento') return;
+        const inicial = this.partida.estado.inicial;
+        const sale = this.partida.criaturaDeTipo(paso.de);
+        this.enEscena = !!inicial && sale?.especie === this.especieQueSigue(inicial);
+      }),
+      ctx.eventos.on('drama:fin', () => (this.enEscena = false)),
     );
   }
 
@@ -131,7 +140,7 @@ export class Companera implements Subsistema {
     this.seguirGesto(dt);
     const f = this.figura;
     if (!f) return;
-    f.visible = !!especie && this.cargada === especie && this.partida.modo !== 'combate';
+    f.visible = !!especie && this.cargada === especie && this.partida.modo !== 'combate' && !this.enEscena;
     if (!f.visible) return;
 
     const p = this.personaje.posicion;

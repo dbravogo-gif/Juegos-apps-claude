@@ -1,5 +1,5 @@
-// Los glifos del cráter del Teide (Quetzaón; autor, 2026-12-14: «que sean los jeroglíficos, pega
-// más»). Cinco estelas rodean el cráter, cada una con un glifo; la inscripción del sur cuenta, con
+// Los glifos de la sima del Teide, junto a la estación vieja (Quetzaón; autor, 2026-12-14: «que sean los
+// jeroglíficos, pega más»). Cinco estelas en corro, cada una con un glifo; la inscripción de la entrada cuenta, con
 // acertijos, el orden en que despertarlos: el sol, la montaña, la serpiente, el viento y la luna. Es
 // la historia de la serpiente que pidió alas al viento para subir al cielo: Quetzaón.
 
@@ -18,7 +18,7 @@ export const GLIFOS_QUETZAON: DefGlifos = {
   },
 };
 
-/** Lo que dice la inscripción del cráter: el acertijo de los glifos, en renglones. */
+/** Lo que dice la inscripción de la sima: el acertijo de los glifos, en renglones. */
 export const INSCRIPCION_QUETZAON: readonly string[] = [
   'Una piedra ancha, cubierta de signos. Algunos se entienden todavía:',
   '«Cuando el ojo de fuego abre el día, la que nunca se mueve echa su sombra.»',

@@ -29,9 +29,10 @@ class Z:
         s.r(x, y, w, h, letra); s.p(puerta_x, y+h, 'd'); s.puertas.append((puerta_x, y+h, sala))
     def filas(s): return [''.join(f) for f in s.g]
 
+DIGITOS = '0123456789abcdefghijklmnopqrstuvwxyz'
 def alturas(z, f):
-    """Una fila de dígitos por fila del mapa: f(x, y, letra) da la altura de cada casilla."""
-    return [''.join(str(f(x, y, z.g[y][x])) for x in range(z.w)) for y in range(z.h)]
+    """Una fila de dígitos por fila del mapa: f(x, y, letra) da la altura de cada casilla (de 10 a 35, de la «a» a la «z»)."""
+    return [''.join(DIGITOS[f(x, y, z.g[y][x])] for x in range(z.w)) for y in range(z.h)]
 
 zonas = {}
 
@@ -392,23 +393,46 @@ alt = alturas(z, h_canadas)
 zonas['canadas'] = dict(nombre='Las Cañadas del Teide', origen=(-90, 50), z=z, alturas=alt, hierba=False, flora='humeda',
                         suelo="{ _: '#B98E6A', ',': '#C9B08A' }", nota_suelo='Piedras de colores: picón ocre y la senda clara. El malpaís, con su rojizo de siempre: oscurecido, no se distinguía de las coladas, que no se pisan.')
 
-# 13. La cumbre del Teide (26 × 22, TEIDE-Y-LIGA.md): solo se llega en teleférico, desde la estación vieja
-# (dentro del Teide) o desde Las Cañadas. Una meseta de picón por encima del mar de nubes (`x`), con la
-# estación de arriba al suroeste, el cráter con sus fumarolas al este (malpaís con criaturas y conos) y, en
-# lo más alto, la torre de la Liga (`G`, modelo de Meshy). Un aspirante a la Liga vigila la explanada de la
-# torre. Tras ganar la Liga, las estelas del cráter despiertan a Quetzaón y Chano espera, arrepentido.
-z = Z(26, 22, '_'); z.borde('x')
-z.r(0, 18, 26, 4, 'x'); z.r(0, 0, 3, 18, 'x'); z.r(23, 0, 3, 18, 'x'); z.r(0, 0, 26, 1, 'x')   # el mar de nubes, alrededor
+# 13. La cumbre del Teide (40 × 22, TEIDE-Y-LIGA.md): solo se llega en teleférico, desde la estación vieja
+# (dentro del Teide) o desde Las Cañadas. Una meseta de picón muy por encima del mar de nubes, con la
+# estación de arriba al suroeste, el cráter con sus fumarolas en el centro y, en lo más alto, la torre de la
+# Liga (`G`, ocho pisos de Meshy apilados). Del cráter salen dos coladas de lava (`L`) que cruzan las
+# coladas del este, malpaís con criaturas, y bajan por la ladera hasta perderse en las nubes. Alrededor, las
+# laderas de picón (`#`) bajan hasta el mar de nubes (`x`). Un aspirante vigila la explanada de la torre.
+# Tras ganar la Liga, Chano espera, arrepentido.
+# Autor, 2026-12-15: «la zona de la cumbre es muy pequeña… queda feo que el resto sea así blanco»: crece al
+# este (el origen no se mueve: las coordenadas de antes valen) y sube cuatro escalones, para que el mar de
+# nubes tape los tejados de abajo.
+z = Z(40, 22, '_')
+z.r(0, 0, 40, 22, 'x')                                          # el mar de nubes, alrededor
+z.r(1, 0, 34, 20, '#')                                          # las laderas de picón
+z.r(3, 1, 28, 17, '_')                                          # la meseta
 z.r(4, 12, 5, 4, 'M')                                           # la estación de arriba del teleférico
 z.camino([(4,16),(13,16)], ancho=2); z.camino([(12,16),(12,10)], ancho=2)   # de la estación a la explanada de la torre
 z.r(9, 0, 7, 4, '#')                                            # el pico, detrás de la torre
 z.edificio(10, 4, 5, 5, 'G', 12, 'liga-vestibulo')              # la torre de la Liga, con la puerta al sur
 z.r(16, 3, 6, 6, ';')                                           # el cráter: picón caliente con criaturas
 for x, y in ((17, 4), (20, 5), (18, 7)): z.p(x, y, 'Q')         # las fumarolas
+z.r(18, 5, 2, 2, 'L')                                           # el lago de lava del corazón del cráter (con el charco de Meshy)
 for x, y in ((5, 4), (16, 15), (21, 12), (11, 9), (13, 9)): z.p(x, y, 'I')   # dos, a los lados de la puerta
 z.p(3, 8, 'g')                                                  # el mirador del oeste: las otras islas
-alt = alturas(z, lambda x, y, c: 2 if c == 'x' else 9 if c == '#' else 8 if y <= 10 else 7)
-zonas['cumbre'] = dict(nombre='La cumbre del Teide', origen=(-90, 24), z=z, alturas=alt, hierba=False, flora='volcan',
+# Las coladas del este: dos lenguas de lava que salen del cráter y bajan por la ladera, con malpaís entre ellas.
+z.r(24, 9, 6, 6, ';')
+for x in range(23, 35): z.p(x, 4 + (x - 23) // 5, 'L')         # la colada del norte, que rebosa del cráter
+for x in range(23, 35): z.p(x, 7 + (x - 23) // 3, 'L')         # la del sur, que baja más
+z.camino([(21,15),(30,15)])                                     # la senda que bordea las coladas
+for x, y in ((26, 2), (29, 6), (27, 16)): z.p(x, y, 'I')        # roques
+z.p(28, 12, 'Q')                                                # un cono que humea
+def h_cumbre(x, y, c):
+    if c == 'x': return 6
+    if c == '#' and 9 <= x <= 15 and y <= 3: return 13          # el pico
+    if c in '#L':
+        # Las laderas: un escalón menos por casilla desde la meseta, hasta perderse en las nubes.
+        d = min(max(3 - x, x - 30, 1 - y, y - 17, 0), 3)
+        if d > 0: return 11 - d
+    return 12 if y <= 10 else 11
+alt = alturas(z, h_cumbre)
+zonas['cumbre'] = dict(nombre='La cumbre del Teide', origen=(-90, 24), z=z, alturas=alt, hierba=False, flora='volcan', lava='viva',
                        suelo="{ _: '#A8876A', ',': '#CDBFA8' }", nota_suelo='Picón claro de la cumbre y la senda de lajas; el malpaís del cráter, rojizo.')
 
 # Toda la isla, desplazada para que no haya coordenadas negativas (la silueta entera cabe). Las fases
@@ -564,17 +588,9 @@ PERSONAJES['cumbre'] = [
    # Quien vigila la explanada de la torre: no se llega a la puerta sin pasar por su vista (fila 10).
    "{ id: 'aspirante-cumbre-1', x: 8, y: 10, mira: 'e', entrenador: { vision: 6, obligatorio: true }, frase: 'Tres veces he subido a la torre y tres veces me han bajado. ¡Antes de entrar, pasa por mí!' }",
    "{ id: 'aspirante-cumbre-2', x: 16, y: 11, mira: 's', entrenador: { vision: 2, obligatorio: false }, frase: 'Entreno junto a las fumarolas: el calor del cráter curte a cualquiera.' }",
-   # Tras la Liga (TEIDE-Y-LIGA.md): Quetzaón, en el borde del cráter, y Chano, arrepentido.
-   "{ id: 'leyenda-quetzaon', x: 19, y: 2, mira: 's', leyenda: { especie: 'c101', nivel: 65 }, con: 'escena:quetzaon', sin: 'vencido:leyenda-quetzaon' }",
+   # Tras la Liga (TEIDE-Y-LIGA.md), Chano, arrepentido. Quetzaón y sus glifos están en la sima de la cueva
+   # (data/cueva-teide.ts; autor, 2026-12-15).
    "{ id: 'chano-cumbre', x: 15, y: 10, mira: 'o', uniforme: 'tuyo', con: 'liga-vencida' }",
-   # Los glifos del cráter (data/glifos.ts; autor, 2026-12-14): cinco estelas en el borde, que se tocan
-   # desde la senda (no tapan el paso alrededor), y la inscripción con el acertijo, al sur.
-   "{ id: 'inscripcion-crater', x: 19, y: 9, mira: 's', estela: { puzle: 'quetzaon' } }",
-   "{ id: 'estela-sol', x: 21, y: 7, mira: 'e', estela: { puzle: 'quetzaon', glifo: 'sol' } }",
-   "{ id: 'estela-montana', x: 16, y: 8, mira: 's', estela: { puzle: 'quetzaon', glifo: 'montana' } }",
-   "{ id: 'estela-serpiente', x: 21, y: 3, mira: 'e', estela: { puzle: 'quetzaon', glifo: 'serpiente' } }",
-   "{ id: 'estela-viento', x: 18, y: 3, mira: 'n', estela: { puzle: 'quetzaon', glifo: 'viento' } }",
-   "{ id: 'estela-luna', x: 16, y: 3, mira: 'n', estela: { puzle: 'quetzaon', glifo: 'luna' } }",
 ]
 OBJETOS = {'santacruz': ["{ id: 'superpocion-sanabria', x: 23, y: 1, objeto: 'superpocion' }"],
            'laguna': ["{ id: 'pocion-vega', x: 6, y: 24, objeto: 'pocion' }"],
@@ -610,6 +626,7 @@ for zid, v in zonas.items():
     t=f"    {{\n      id: '{zid}',\n      nombre: '{v['nombre']}',\n      origen: {{ x: {ox}, y: {oy} }},\n      hierbaObligatoria: {'true' if v.get('hierba') else 'false'},\n"
     if v.get('casas'): t+=f"      casas: '{v['casas']}',\n"
     if v.get('flora'): t+=f"      flora: '{v['flora']}',\n"
+    if v.get('lava'): t+=f"      lava: '{v['lava']}',\n"
     if v.get('clima'): t+=f"      clima: '{v['clima']}',\n"
     if v.get('suelo'): t+=f"      // {v.get('nota_suelo', 'La ciudad, adoquinada.')}\n      suelo: {v['suelo']},\n"
     if zid in LETREROS:

@@ -4,7 +4,7 @@ import { avanzarEscena, duracion, empezar, encuadreEn, escenaEn, oscuridadDe, vi
 import { ESCENAS_TENERIFE, GUARDIANES_DE_PISO, PENUMBRAS_TENERIFE, ENCUADRES_TENERIFE } from '../src/data/escenas';
 import { TENERIFE } from '../src/data/islas';
 import { EFECTOS } from '../src/sistemas/sonido/sonido';
-import type { Personaje as DefPersonaje } from '../src/core/mundo';
+import { caminoHasta, clave, construirInterior, deClave, transitable, type Personaje as DefPersonaje } from '../src/core/mundo';
 
 const prueba: DefEscena = {
   id: 'p',
@@ -79,9 +79,9 @@ describe('las escenas de Tenerife', () => {
       const ids = new Set(personajesDe(e.zona).map((p) => p.id));
       expect(ids.size, `zona ${e.zona}`).toBeGreaterThan(0);
       const nombrados = [
-        ...e.pasos.flatMap((p) => (p.tipo === 'camara' && p.personaje ? [p.personaje] : p.tipo === 'aparecer' || p.tipo === 'girar' ? [p.personaje] : [])),
+        ...e.pasos.flatMap((p) => (p.tipo === 'camara' && p.personaje ? [p.personaje] : p.tipo === 'aparecer' || p.tipo === 'girar' ? [p.personaje] : p.tipo === 'aliento' ? [p.hacia] : [])),
         ...(e.antes ?? []).map((a) => a.personaje),
-        ...(e.luego ? [e.luego.hablar] : []),
+        ...(e.luego ? ['hablar' in e.luego ? e.luego.hablar : e.luego.reta] : []),
       ];
       for (const id of nombrados) expect(ids.has(id), `${id} en ${e.zona}`).toBe(true);
       for (const p of e.pasos) if (p.tipo === 'sonido') expect(p.nombre in EFECTOS, p.nombre).toBe(true);
@@ -108,12 +108,13 @@ describe('las escenas de Tenerife', () => {
     expect(q.con).toBe('glifos:quetzaon');
     expect(TENERIFE.glifos?.quetzaon?.con).toBe('liga-vencida');
     expect(q.pasos[0]).toEqual({ tipo: 'glifos', puzle: 'quetzaon' });
-    expect(q.luego?.hablar).toBe('leyenda-quetzaon');
+    expect(q.luego).toEqual({ hablar: 'leyenda-quetzaon' });
   });
 
-  it('Quetzaón: cada glifo del orden tiene su estela y su dibujo, se toca desde la senda (sin pisar el cráter) y la escena salta allí mismo', () => {
+  it('Quetzaón: cada glifo del orden tiene su estela y su dibujo en la sima, se toca desde el suelo y la escena salta allí mismo', () => {
     const def = TENERIFE.glifos!.quetzaon!;
-    const cumbre = TENERIFE.def.zonas.find((z) => z.id === 'cumbre')!;
+    const cumbre = TENERIFE.interiores.find((z) => z.id === 'teide-glifos')!;
+    expect(TENERIFE.def.zonas.find((z) => z.id === 'cumbre')!.personajes.some((p) => p.estela || p.leyenda)).toBe(false);
     const q = ESCENAS_TENERIFE.find((e) => e.id === 'quetzaon')!;
     const ocupadas = new Set(cumbre.personajes.map((p) => `${p.x},${p.y}`));
     for (const g of def.orden) {
@@ -122,7 +123,7 @@ describe('las escenas de Tenerife', () => {
       expect(def.dibujo[g], g).toBeTruthy();
       const desde = [[0, -1], [1, 0], [0, 1], [-1, 0]]
         .map(([dx, dy]) => [e.x + dx!, e.y + dy!] as const)
-        .filter(([x, y]) => cumbre.mapa[y]?.[x] === '_' && !ocupadas.has(`${x},${y}`));
+        .filter(([x, y]) => cumbre.mapa[y]?.[x] === 'm' && !ocupadas.has(`${x},${y}`));
       expect(desde.length, g).toBeGreaterThan(0);
       expect(desde.some(([x, y]) => x >= q.x[0] && x <= q.x[1] && y >= q.y[0] && y <= q.y[1]), g).toBe(true);
     }
@@ -158,9 +159,38 @@ describe('las escenas de Tenerife', () => {
     const e = ESCENAS_TENERIFE.find((q) => q.id === 'liga-cima')!;
     expect(e.antes).toEqual([{ personaje: 'amigo-liga', mira: 'n' }]);
     expect(e.pasos.some((p) => p.tipo === 'girar' && p.mira === 's')).toBe(true);
-    expect(e.luego?.hablar).toBe('amigo-liga');
+    expect(e.luego).toEqual({ hablar: 'amigo-liga' });
     // Antes no se dice quién es: el rótulo lleva su nombre, que sale al darse la vuelta.
     const i = e.pasos.findIndex((p) => p.tipo === 'girar');
     expect(e.pasos.findIndex((p) => p.tipo === 'rotulo')).toBeGreaterThan(i);
   });
+});
+
+describe('el guardián de cada piso', () => {
+  // Probador, 2026-12-15: si entrabas de lado, la escena acababa y el guardián no venía.
+  for (const e of ESCENAS_TENERIFE.filter((q) => q.luego && 'reta' in q.luego)) {
+    it(`${e.id}: viene a retarte desde cualquier casilla que dispara la escena`, () => {
+      const def = TENERIFE.interiores.find((q) => q.id === e.zona)!;
+      const m = construirInterior(def, { x: 0, y: 0 });
+      const g = def.personajes.find((p) => p.id === (e.luego as { reta: string }).reta)!;
+      expect(g.entrenador, g.id).toBeTruthy();
+      let probadas = 0;
+      for (let y = e.y[0]; y <= e.y[1]; y++) {
+        for (let x = e.x[0]; x <= e.x[1]; x++) {
+          if (!transitable(m, x, y) || (x === g.x && y === g.y)) continue;
+          probadas++;
+          const junto = Math.abs(x - g.x) + Math.abs(y - g.y) === 1;
+          const camino = caminoHasta(m, e.zona, g, x, y);
+          expect(junto || camino.length > 0, `${g.id} hasta ${x},${y}`).toBe(true);
+          if (camino.length) {
+            // Acaba a tu lado, sin pisarte.
+            const [fx, fy] = deClave(camino.at(-1)!);
+            expect(Math.abs(fx - x) + Math.abs(fy - y)).toBe(1);
+            expect(camino).not.toContain(clave(x, y));
+          }
+        }
+      }
+      expect(probadas).toBeGreaterThan(5);
+    });
+  }
 });

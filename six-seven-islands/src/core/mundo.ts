@@ -268,7 +268,10 @@ export interface DefZona {
   mapa: readonly string[];
   /** Altura de toda la zona (0 = nivel del mar), si no lleva `alturas`. */
   altura?: number;
-  /** Altura de cada casilla, un dígito por casilla, con la forma de `mapa`. */
+  /**
+   * Altura de cada casilla, un dígito por casilla, con la forma de `mapa`: de 0 a 9 y, más arriba, de la «a»
+   * (10) a la «z» (35), como en base 36 (la cumbre del Teide pasa de 9; 2026-12-15).
+   */
   alturas?: readonly string[];
   objetos?: readonly ObjetoEnSuelo[];
   /** Una zona con hierba obligatoria no se cruza sin pisar terreno de encuentros. */
@@ -298,6 +301,11 @@ export interface DefZona {
   vid?: 'hoyo' | 'espaldera';
   /** Qué crece entre sus rocas: secano (por defecto), humedad, volcán o laurisilva (piedra con musgo, sin tajinastes). */
   flora?: 'seca' | 'humeda' | 'volcan' | 'laurisilva';
+  /**
+   * Sus coladas (`L`) son de lava viva, que corre y brilla (la cumbre del Teide; autor, 2026-12-15), y no
+   * de lava fría, negra y en lajas, como las de Las Cañadas. Solo se ve.
+   */
+  lava?: 'viva';
   /** El tiempo que hace: la calima de Las Dunas (unas partículas de polvo; solo se ve). */
   clima?: 'calima' | 'viento' | 'niebla';
   /** Colores propios del suelo de la zona, por letra; mandan sobre los de la isla. */
@@ -406,7 +414,7 @@ export function construirMundo(isla: DefIsla): Mundo {
     if (zonas.has(z.id)) throw new Error(`Zona repetida: «${z.id}»`);
     zonas.set(z.id, z);
     const w = z.mapa[0]?.length ?? 0;
-    if (z.alturas && (z.alturas.length !== z.mapa.length || z.alturas.some((f) => f.length !== w || !/^[0-9]+$/.test(f)))) {
+    if (z.alturas && (z.alturas.length !== z.mapa.length || z.alturas.some((f) => f.length !== w || !/^[0-9a-z]+$/.test(f)))) {
       throw new Error(`Zona «${z.id}»: las alturas no tienen la forma del mapa o no son dígitos`);
     }
     for (const [x1, y1, x2, y2] of z.guirnaldas ?? []) {
@@ -424,7 +432,7 @@ export function construirMundo(isla: DefIsla): Mundo {
         const k = clave(gx, gy);
         const otra = casillas.get(k);
         if (otra) throw new Error(`Las zonas «${otra.zona}» y «${z.id}» se pisan en ${gx},${gy}`);
-        const h = z.alturas ? Number(z.alturas[y][x]) : (z.altura ?? 0);
+        const h = z.alturas ? parseInt(z.alturas[y][x], 36) : (z.altura ?? 0);
         casillas.set(k, { c, zona: z.id, h });
         ancho = Math.max(ancho, gx + 1);
         alto = Math.max(alto, gy + 1);
@@ -768,6 +776,35 @@ export function caminoHastaTi(m: Mundo, zona: string, p: Personaje, x: number, y
   const vistas = vision(m, zona, p, condiciones);
   const i = vistas.indexOf(clave(x, y));
   return i > 0 ? vistas.slice(0, i) : [];
+}
+
+/**
+ * El camino más corto (sin cruzar a nadie) desde un personaje hasta una casilla junto a x, y, sin la suya.
+ * Para quien viene a por ti aunque no te vea en línea recta: el guardián de un piso al acabar su escena
+ * (probador, 2026-12-15: si entrabas de lado, no venía). Vacío si ya está a tu lado o no hay camino.
+ */
+export function caminoHasta(m: Mundo, zona: string, p: Personaje, x: number, y: number, condiciones?: readonly Condicion[]): number[] {
+  const desde = enIsla(m, zona, p.x, p.y);
+  const meta = clave(x, y);
+  const op: OpcionesPaso = { condiciones: new Set(condiciones ?? []) };
+  const previo = new Map<number, number>([[desde, desde]]);
+  const cola = [desde];
+  for (let i = 0; i < cola.length; i++) {
+    const k = cola[i];
+    const [cx, cy] = deClave(k);
+    if (VECINOS.some(([dx, dy]) => clave(cx + dx, cy + dy) === meta)) {
+      const camino: number[] = [];
+      for (let c = k; c !== desde; c = previo.get(c)!) camino.unshift(c);
+      return camino;
+    }
+    for (const [dx, dy] of VECINOS) {
+      const v = clave(cx + dx, cy + dy);
+      if (v === meta || previo.has(v) || !transitable(m, cx + dx, cy + dy, op)) continue;
+      previo.set(v, k);
+      cola.push(v);
+    }
+  }
+  return [];
 }
 
 /** Casillas pisables de la zona `a` que tocan una casilla pisable de la zona `b`. */

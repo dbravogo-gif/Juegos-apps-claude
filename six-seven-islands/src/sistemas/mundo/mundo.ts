@@ -4,7 +4,7 @@
 // estado de «partida» para abrir los pasos y quitar los objetos recogidos; no lo cambia.
 
 import { AGUA_BARCO, SUELTOS, sitioBarco, type Suelto } from '../../arte/sueltos';
-import { AnimationMixer, Box3, BoxGeometry, ConeGeometry, CylinderGeometry, IcosahedronGeometry, InstancedMesh, LoopRepeat, Matrix4, Mesh, PlaneGeometry, Quaternion, SphereGeometry, Vector3, type BufferGeometry, type Material, type Object3D } from 'three/webgpu';
+import { AdditiveBlending, AnimationMixer, Box3, BoxGeometry, BufferAttribute, Color, ConeGeometry, CylinderGeometry, IcosahedronGeometry, InstancedMesh, LoopRepeat, Matrix4, Mesh, MeshBasicNodeMaterial, PlaneGeometry, Quaternion, SphereGeometry, Vector3, type BufferGeometry, type Material, type Object3D } from 'three/webgpu';
 import { attribute } from 'three/tsl';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { clone as clonarConEsqueleto } from 'three/addons/utils/SkeletonUtils.js';
@@ -21,8 +21,9 @@ import { bocaCueva } from './kit';
 import { VARIANTES, piezaKit, type PiezaKit } from './kit';
 import { geometriaEspuma, geometriaPiezasMar, planMar } from './mar';
 import { DATOS_COMBATE_PRUEBA } from '../../data/combate-prueba';
-import { AZOTEA_PLANA, EDIFICIOS_MESHY, ESTIRAR, GIMNASIOS_MESHY, REFUGIO_MESHY, SALAS_MESHY, TIENDAS_MESHY, TIENDAS_PROPIAS, claveEdificio } from '../../data/edificios-meshy';
+import { AZOTEA_PLANA, EDIFICIOS_MESHY, ESTIRAR, GIMNASIOS_MESHY, REFUGIO_MESHY, SALAS_MESHY, TIENDAS_MESHY, TIENDAS_PROPIAS, PIEZAS_LAVA, TORRES_MESHY, TORRE_SOLAPE, claveEdificio, radiosTorre, type PisoTorre } from '../../data/edificios-meshy';
 import { aMaterialDelJuego, cargarModelo, rutaModelo } from '../../arte/modelos';
+import { materialLava, piezaLava } from '../../arte/lava';
 
 const OCULTA = new Matrix4().makeScale(0, 0, 0);
 /** Una gallotia en uno de cada tantos muros de piedra seca y de riscos sin plantas. */
@@ -243,47 +244,84 @@ export class Mundo implements Subsistema {
   private mares: { zona: string; malla: Mesh }[] = [];
 
   private marDeNubes(zona: string, m: Partida['mundo']): void {
-    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, bajo = Infinity;
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, bajo = Infinity, nube = Infinity;
     for (const [k, cm] of m.casillas) {
       if (cm.zona !== zona) continue;
       const [x, y] = deClave(k);
       x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
       if (TRANSITABLES.has(cm.c)) bajo = Math.min(bajo, alturaCara(cm, undefined));
+      if (cm.c === 'x') nube = Math.min(nube, alturaCara(cm, undefined));
     }
     if (!Number.isFinite(bajo)) return;
     const cx = (x0 + x1) / 2;
     const cz = (y0 + y1) / 2;
-    const alto = bajo - 0.45;
-    // El suelo de nubes y, encima, bolas de nube achatadas por tríos, repartidas sin azar en un anillo.
-    const suelo = new CylinderGeometry(95, 95, 0.2, 48).translate(0, -0.1, 0);
+    // A media altura entre las nubes del mapa y lo más bajo que se pisa: las laderas se hunden en él y tapa
+    // los tejados de abajo (autor, 2026-12-15: «queda feo que el resto sea así blanco»).
+    const alto = Number.isFinite(nube) ? (nube + bajo) / 2 : bajo - 0.45;
+    // La superficie: un disco grande con oleaje suave y color por vértice, blanco cerca, malva en las hondonadas
+    // y melocotón hacia el horizonte, donde se funde con la niebla del cielo.
+    const superficie = new PlaneGeometry(200, 200, 90, 90).rotateX(-Math.PI / 2);
+    const pos = superficie.getAttribute('position');
+    const colores = new Float32Array(pos.count * 3);
+    const blanco = new Color('#F7F4F2');
+    const malva = new Color('#C9C2DA');
+    const lejos = new Color('#F3D6C4');
+    const c = new Color();
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i);
+      const z = pos.getZ(i);
+      const ola = Math.sin(x * 0.21 + z * 0.13) * 0.32 + Math.sin(z * 0.37 - x * 0.11) * 0.22 + Math.sin((x + z) * 0.7) * 0.08;
+      pos.setY(i, ola - 0.15);
+      const d = Math.min(1, Math.hypot(x, z) / 95);
+      c.copy(blanco).lerp(malva, Math.max(0, -ola) * 0.9).lerp(lejos, d * d);
+      colores.set([c.r, c.g, c.b], i * 3);
+    }
+    superficie.setAttribute('color', new BufferAttribute(colores, 3));
+    superficie.computeVertexNormals();
+    // Encima, nubes de bolas achatadas por tríos: más juntas al pie de las laderas, donde se hunden.
     const piezas: BufferGeometry[] = [];
-    for (let i = 0; i < 70; i++) {
+    const radio = Math.hypot(x1 - x0, y1 - y0) / 2;
+    for (let i = 0; i < 110; i++) {
       const r = pseudo(i * 7919 + 13);
-      const ang = (i / 70) * Math.PI * 2 + r * 0.6;
-      const dist = 15 + ((i * 37) % 50) + r * 6;
-      const px = Math.cos(ang) * dist;
-      const pz = Math.sin(ang) * dist;
-      // Lejos del jugador (en el borde de la zona) más grandes: se leen como un mar ondulado.
-      const t = 1.2 + (dist / 60) * 2.2 + r;
+      const ang = (i / 110) * Math.PI * 2 * 3 + r * 0.6;
+      const dist = radio * 0.55 + ((i * 37) % 60) + r * 6;
+      const px = Math.cos(ang) * dist * ((x1 - x0) / (2 * radio) + 0.3);
+      const pz = Math.sin(ang) * dist * ((y1 - y0) / (2 * radio) + 0.3);
+      const t = 1.3 + (dist / 60) * 2.4 + r;
       for (let j = 0; j < 3; j++) {
-        const g = new IcosahedronGeometry(t * (1 - j * 0.22), 1).scale(1.5, 0.62, 1);
-        piezas.push(g.translate(px + (j - 1) * t * 1.1, 0.15 + j * 0.05, pz + ((i + j) % 3) * 0.4 - 0.4));
+        const g = new IcosahedronGeometry(t * (1 - j * 0.22), 1).scale(1.5, 0.6, 1);
+        piezas.push(g.translate(px + (j - 1) * t * 1.1, 0.1 + j * 0.06, pz + ((i + j) % 3) * 0.4 - 0.4));
       }
     }
-    const geo = mergeGeometries(piezas.map((g) => g.toNonIndexed().deleteAttribute('uv') as BufferGeometry))!;
+    const bolas = mergeGeometries(piezas.map((g) => g.toNonIndexed().deleteAttribute('uv') as BufferGeometry))!;
     for (const g of piezas) g.dispose();
-    // El suelo, algo más azul y en sombra; las nubes, blancas y con luz: si no, no se distinguían.
-    for (const [g, color] of [[suelo, '#C9D6E0'], [geo, '#FFFFFF']] as const) {
-      const malla = new Mesh(g, this.liso(color, { rebote: 0.35, especular: 0.02 }));
-      malla.position.set(cx, alto, cz);
+    const mallas: Mesh[] = [new Mesh(superficie, this.liso('#FFFFFF', { rebote: 0.4, especular: 0.02 }, attribute('color', 'vec3'))), new Mesh(bolas, this.liso('#FFFFFF', { rebote: 0.35, especular: 0.02 }))];
+    // Las otras islas, asomando por encima de las nubes hacia el norte (la cámara mira al norte): La Palma,
+    // larga, al noroeste; La Gomera, redonda y baja, al oeste; Gran Canaria, al este. Las tiñe la niebla.
+    const islas: [x: number, z: number, ancho: number, alto: number, largo: number][] = [
+      [-62, -46, 13, 7, 2.4],
+      [-40, -30, 10, 4.2, 1.1],
+      [58, -42, 14, 5.5, 1.2],
+    ];
+    const rocas = this.liso('#8C93AE', { rebote: 0.25 });
+    for (const [ix, iz, ancho, altoIsla, largo] of islas) {
+      const g = new IcosahedronGeometry(1, 2).scale(ancho, altoIsla, ancho * largo).rotateY(0.4);
+      const isla = new Mesh(g, rocas);
+      isla.position.set(ix, -altoIsla * 0.35, iz);
+      mallas.push(isla);
+    }
+    for (const malla of mallas) {
+      malla.position.x += cx;
+      malla.position.y += alto;
+      malla.position.z += cz;
       malla.visible = false;
       this.anadir(malla, false);
       this.mares.push({ zona, malla });
     }
   }
 
-  private liso(color: string, op: ConstructorParameters<typeof MaterialDiorama>[0] = {}): MaterialDiorama {
-    const mat = new MaterialDiorama({ color, bordes: [-0.02, 0.32], rebote: 0.1, ...op });
+  private liso(color: string, op: ConstructorParameters<typeof MaterialDiorama>[0] = {}, colorNodo?: ConstructorParameters<typeof MaterialDiorama>[1]): MaterialDiorama {
+    const mat = new MaterialDiorama({ color, bordes: [-0.02, 0.32], rebote: 0.1, ...op }, colorNodo);
     this.materiales.push(mat);
     return mat;
   }
@@ -348,6 +386,12 @@ export class Mundo implements Subsistema {
           const xsPuerta = e.puertas.map((k) => deClave(k)[0]);
           const puerta = xsPuerta.length ? (Math.min(...xsPuerta) + Math.max(...xsPuerta)) / 2 - cx : 0;
           const huecosPuerta = xsPuerta.length ? Math.max(...xsPuerta) - Math.min(...xsPuerta) + 1 : 1;
+          // La torre de la Liga: sus pisos apilados (data/edificios-meshy.ts).
+          const torre = sala && TORRES_MESHY[sala];
+          if (torre) {
+            this.colocarTorre(torre, e, cx, cz, base);
+            continue;
+          }
           // Tiendas, refugios y gimnasios de Meshy (EDIFICIOS.md), con la puerta pintada en el centro
           // de la fachada.
           const modelo =
@@ -434,6 +478,8 @@ export class Mundo implements Subsistema {
     };
 
     const sueltos: { animal: Suelto; x: number; z: number; y: number; giro: number; r: number }[] = [];
+    /** Las casillas de lava viva (la cumbre del Teide): una malla con la lava de Meshy, que corre. */
+    const lavaViva: BufferGeometry[] = [];
     for (const [k, cm] of m.casillas) {
       const [x, y] = deClave(k);
       const r = pseudo(k);
@@ -518,6 +564,8 @@ export class Mundo implements Subsistema {
         this.subirTapa(k, colocarKit('duna', r, x, y, suelo, new Vector3(ex, 0.8 + ((r >>> 4) & 3) * 0.06, ez), 0));
       } else if (cm.c === 'U') {
         this.subirTapa(k, colocarKit('tunera', r, x + dx, y + dz, suelo, 1 + ((r >>> 4) & 3) * 0.1, giro));
+      } else if (cm.c === 'L' && zona.lava === 'viva') {
+        lavaViva.push(new PlaneGeometry(1, 1).rotateX(-Math.PI / 2).translate(x, alturaCara(cm, undefined) + 0.01, y));
       } else if (cm.c === 'L' && r % 6 === 0) {
         // En las coladas, alguna escoria o roca suelta sobre las lajas.
         colocarKit(r & 64 ? 'escoria' : 'roca', r >>> 5, x + dx, y + dz, alturaCara(cm, undefined), 0.8, giro);
@@ -581,6 +629,26 @@ export class Mundo implements Subsistema {
       sueltos.push({ animal: 'guagua', x: cx, z: cz, y: suelo, giro: fondo > ancho ? -Math.PI / 2 : 0, r: pseudo(grupo[0]) });
     }
     this.colocarSueltos(sueltos);
+    if (lavaViva.length) {
+      const g = mergeGeometries(lavaViva);
+      for (const c of lavaViva) c.dispose();
+      const lava = materialLava();
+      this.materiales.push(lava);
+      this.anadir(new Mesh(g, lava), false);
+    }
+    // Las piezas de lava de Meshy de las zonas (el lago del cráter de la cumbre), sobre su casilla.
+    for (const p of PIEZAS_LAVA) {
+      const z = m.zonas.get(p.donde);
+      const cm = z && m.casillas.get(clave(z.origen.x + Math.floor(p.x), z.origen.y + Math.floor(p.y)));
+      if (!z || !cm) continue;
+      void piezaLava(p.modelo, p.ancho, p.fondo, p.giro).then(({ raiz, materiales }) => {
+        if (this.desmontado) return;
+        raiz.position.set(z.origen.x + p.x, alturaCara(cm, undefined), z.origen.y + p.y);
+        this.ctx.escena.add(raiz);
+        this.modelos.push(raiz);
+        this.materiales.push(...materiales);
+      });
+    }
     for (const grupo of gruposDe(m, 'Q')) {
       const xs = grupo.map((k) => deClave(k)[0]);
       const ys = grupo.map((k) => deClave(k)[1]);
@@ -814,6 +882,77 @@ export class Mundo implements Subsistema {
       this.modelos.push(raiz);
       for (const k of e.casillas) this.subirTapa(k, base + tam.y * s * ey);
     });
+  }
+
+  /**
+   * La torre de la Liga: la entrada, que llena el solar con su puerta al frente, y encima los pisos, todos
+   * con el mismo eje y cada uno un poco más estrecho; arriba, la corona de oro y el faro.
+   */
+  private colocarTorre(pisos: readonly PisoTorre[], e: { ancho: number; fondo: number; casillas: readonly number[] }, cx: number, cz: number, base: number): void {
+    void Promise.all(pisos.map((p) => cargarModelo(rutaModelo(`edificios/${p.modelo}.glb`)))).then((gltfs) => {
+      if (this.desmontado) return;
+      let y = base;
+      let radios: number[] = [];
+      let [ejeX, ejeZ] = [cx, cz];
+      gltfs.forEach((gltf, i) => {
+        const raiz = gltf.scene.clone(true);
+        this.materiales.push(...aMaterialDelJuego(raiz));
+        const caja = new Box3().setFromObject(raiz);
+        const tam = caja.getSize(new Vector3());
+        // El eje del cuerpo de cada piso (sin el porche de la entrada), en unidades del modelo.
+        const [dx, dz] = pisos[i].centro ?? [0, 0];
+        const centroX = (caja.min.x + caja.max.x) / 2 + dx;
+        const centroZ = (caja.min.z + caja.max.z) / 2 + dz;
+        let s: number;
+        if (i === 0) {
+          // La entrada cabe en el solar, con la fachada (y su puerta) en el borde de delante; los demás
+          // pisos van sobre el eje de su cuerpo.
+          s = Math.min(e.ancho / tam.x, e.fondo / tam.z);
+          radios = radiosTorre(pisos, pisos[0].radio * s);
+          ejeX = cx - ((caja.min.x + caja.max.x) / 2) * s + centroX * s;
+          ejeZ = cz + e.fondo / 2 - caja.max.z * s + centroZ * s;
+        } else s = radios[i] / pisos[i].radio;
+        raiz.scale.setScalar(s);
+        raiz.position.set(ejeX - centroX * s, y - caja.min.y * s, ejeZ - centroZ * s);
+        this.ctx.escena.add(raiz);
+        this.modelos.push(raiz);
+        y += tam.y * s * (1 - TORRE_SOLAPE);
+      });
+      y = this.coronaTorre(ejeX, y, ejeZ, (radios[pisos.length - 1] * pisos[pisos.length - 1].cima) / pisos[pisos.length - 1].radio);
+      for (const k of e.casillas) this.subirTapa(k, y);
+    });
+  }
+
+  /** La corona de la torre: tejado de oro de ocho lados, aguja y un faro que brilla. Devuelve dónde acaba. */
+  private coronaTorre(x: number, y: number, z: number, r: number): number {
+    const oro = this.liso('#D9A93A');
+    const piezas: [geo: BufferGeometry, mat: Material, alto: number][] = [
+      [new CylinderGeometry(r * 1.06, r * 1.06, r * 0.18, 8), oro, r * 0.18],
+      [new ConeGeometry(r * 1.02, r * 1.5, 8), this.liso('#2E3A6E'), r * 1.5],
+      [new CylinderGeometry(r * 0.08, r * 0.14, r * 0.9, 8), oro, r * 0.9],
+    ];
+    for (const [geo, mat, alto] of piezas) {
+      this.geometrias.push(geo);
+      const m = new Mesh(geo, mat);
+      m.position.set(x, y + alto / 2, z);
+      m.castShadow = true;
+      this.anadir(m);
+      y += alto * 0.96;
+    }
+    // El faro: una esfera que no se apaga y un halo sumado a la luz, que se ve desde toda la cumbre.
+    const faroGeo = new SphereGeometry(r * 0.22, 16, 12);
+    const haloGeo = new SphereGeometry(r * 0.6, 16, 12);
+    const faroMat = new MeshBasicNodeMaterial({ color: '#FFE9A0' });
+    const haloMat = new MeshBasicNodeMaterial({ color: '#FFC94A', transparent: true, opacity: 0.28, depthWrite: false, blending: AdditiveBlending });
+    this.geometrias.push(faroGeo, haloGeo);
+    this.materiales.push(faroMat, haloMat);
+    for (const [geo, mat] of [[faroGeo, faroMat], [haloGeo, haloMat]] as const) {
+      const m = new Mesh(geo, mat);
+      m.position.set(x, y + r * 0.2, z);
+      this.ctx.escena.add(m);
+      this.modelos.push(m);
+    }
+    return y + r * 0.8;
   }
 
   /**

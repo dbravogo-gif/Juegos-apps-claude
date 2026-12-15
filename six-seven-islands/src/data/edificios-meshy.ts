@@ -52,11 +52,55 @@ export const AZOTEA_PLANA: Readonly<Record<string, AzoteaPlana>> = {
   'tienda-teja': { alto: 0.15, x: [-0.43, 0.43], z: [-0.38, 0.25] },
 };
 
+/** Los edificios con puerta que tienen modelo propio, por la sala a la que llevan (ninguno ahora). */
+export const SALAS_MESHY: Readonly<Record<string, string>> = {};
+
 /**
- * Los edificios con puerta que tienen modelo propio, por la sala a la que llevan: la torre de la Liga, en
- * la cumbre del Teide (TEIDE-Y-LIGA.md; autor, 2026-12-14: «la torre debe estar bastante guapa»).
+ * Un piso de la torre: su modelo, el radio de su cuerpo en lo más ancho (`radio`) y arriba del todo (`cima`), y
+ * cuánto se aparta el eje del cuerpo del centro de su caja (`centro`, x y z; la entrada lleva el porche delante),
+ * en unidades del modelo, medidos con herramientas/medir-glb.py.
  */
-export const SALAS_MESHY: Readonly<Record<string, string>> = { 'liga-vestibulo': 'torre-liga' };
+export interface PisoTorre {
+  modelo: string;
+  radio: number;
+  cima: number;
+  centro?: readonly [number, number];
+}
+
+/**
+ * La torre de la Liga en la cumbre del Teide, por la sala a la que lleva su puerta (TEIDE-Y-LIGA.md; autor,
+ * 2026-12-15: «debe ser enorme… un piso de cada pareja de tipos de cada entrenador… casi salirse de la
+ * visión»). Abajo, la entrada de mármol; encima, un piso por guardián en el orden en que se suben, y arriba
+ * una corona de oro con su faro, hecha por código. Ningún piso es más ancho que la cima del de abajo (autor,
+ * 2026-12-15: «algunos que estén por encima sobresalen de los inferiores»): la torre se afila como una aguja.
+ */
+export const TORRES_MESHY: Readonly<Record<string, readonly PisoTorre[]>> = {
+  'liga-vestibulo': [
+    { modelo: 'torre-base', radio: 0.87, cima: 0.83, centro: [0, -0.08] },
+    { modelo: 'torre-volcan', radio: 0.95, cima: 0.71 },
+    { modelo: 'torre-tormenta', radio: 0.75, cima: 0.66 },
+    { modelo: 'torre-laurisilva', radio: 0.91, cima: 0.86 },
+    { modelo: 'torre-nubes', radio: 0.97, cima: 0.92 },
+    { modelo: 'torre-antiguos', radio: 0.95, cima: 0.81, centro: [0, 0.03] },
+    { modelo: 'torre-terrero', radio: 0.96, cima: 0.86 },
+    { modelo: 'torre-estrellas', radio: 0.8, cima: 0.8 },
+  ],
+};
+/** Lo que se estrecha, como poco, cada piso sobre el de abajo, y lo que se mete en él para que no se vea la junta. */
+export const TORRE_ESTRECHA = 0.97;
+export const TORRE_SOLAPE = 0.06;
+
+/** El radio (en casillas) de lo más ancho de cada piso, ya escalado: la entrada mide `radioBase`. */
+export function radiosTorre(pisos: readonly PisoTorre[], radioBase: number): number[] {
+  const radios = [radioBase];
+  let cima = (radioBase * pisos[0].cima) / pisos[0].radio;
+  for (let i = 1; i < pisos.length; i++) {
+    const r = Math.min(radios[i - 1] * TORRE_ESTRECHA, cima);
+    radios.push(r);
+    cima = (r * pisos[i].cima) / pisos[i].radio;
+  }
+  return radios;
+}
 
 /** El refugio de todas las islas: el centro de salud del autor (2026-12-08). */
 export const REFUGIO_MESHY = 'centro-salud';
@@ -82,3 +126,40 @@ export const EDIFICIOS_MESHY: Readonly<Record<string, EdificioMeshy>> = {
   [claveEdificio('canadas', 31, 8)]: { modelo: 'teleferico', nombre: 'Estación del teleférico' },
   [claveEdificio('cumbre', 4, 12)]: { modelo: 'teleferico', nombre: 'Estación de la cumbre' },
 };
+
+/**
+ * Una pieza de lava de Meshy: en qué sala o zona, dónde va su centro (en casillas de la zona), cuánto mide de
+ * ancho y de fondo (sin fondo, guarda sus proporciones) y girada. Se pone sobre casillas de lava (`L`), que no
+ * se pisan, y sin tapar el centro de las casillas de al lado.
+ */
+export interface PiezaLava {
+  donde: string;
+  modelo: 'lava-charco' | 'lava-cascada';
+  x: number;
+  y: number;
+  ancho: number;
+  fondo?: number;
+  giro?: number;
+}
+
+/**
+ * Las piezas de lava (autor, 2026-12-15: «para las salas de la liga, las zonas de legendarios y… los
+ * gimnasios, haz alguna imagen de lava 3D con Meshy»): el corazón de la cámara de Magecora y el lago del
+ * cráter de la cumbre, charcos con costra; las cascadas, al fondo del piso del volcán y de la cámara.
+ */
+export const PIEZAS_LAVA: readonly PiezaLava[] = [
+  { donde: 'teide-camara', modelo: 'lava-charco', x: 9, y: 5.5, ancho: 2.9, fondo: 2.1 },
+  { donde: 'teide-camara', modelo: 'lava-cascada', x: 3.5, y: 0.95, ancho: 1.7, fondo: 1.3 },
+  { donde: 'teide-camara', modelo: 'lava-cascada', x: 14.5, y: 0.95, ancho: 1.7, fondo: 1.3 },
+  { donde: 'liga-volcan', modelo: 'lava-cascada', x: 1.5, y: 1.4, ancho: 1.9, fondo: 1.9 },
+  { donde: 'liga-volcan', modelo: 'lava-cascada', x: 10.5, y: 1.4, ancho: 1.9, fondo: 1.9 },
+  { donde: 'cumbre', modelo: 'lava-charco', x: 18.5, y: 5.5, ancho: 2.1, fondo: 2.1 },
+];
+
+/**
+ * El hielo de Meshy de la Cueva del Hielo (autor, 2026-12-15: «el hielo que está en la zona de hieltitan podrías
+ * hacerlo por meshy también»): el permafrost de Hieltitan (arte/estelas.ts) y los cristales que hacen de columnas
+ * (`#`) en las salas de `CRISTALES_HIELO` (sistemas/salas).
+ */
+export const HIELO_MESHY = { permafrost: 'hielo-permafrost', cristales: 'hielo-cristales' } as const;
+export const CRISTALES_HIELO: readonly string[] = ['teide-hielo'];

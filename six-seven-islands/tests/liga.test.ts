@@ -184,11 +184,12 @@ describe('el teleférico y la cumbre', () => {
     }
   });
 
-  it('el cráter tiene sus salvajes (56 a 58), y Quetzaón llega tras la Liga y se combate desde su diálogo', () => {
+  it('el cráter tiene sus salvajes (56 a 58), y Quetzaón llega tras la Liga, en la sima, y se combate desde su diálogo', () => {
     for (const e of TENERIFE.encuentros.cumbre!) expect(e.nivel[0]).toBeGreaterThanOrEqual(56), expect(e.nivel[1]).toBeLessThanOrEqual(58);
-    const q = z.personajes.find((x) => x.leyenda)!;
+    const sima = TENERIFE.interiores.find((s) => s.id === 'teide-glifos')!;
+    const q = sima.personajes.find((x) => x.leyenda)!;
     expect(q.id).toBe('leyenda-quetzaon');
-    // Aparece en su escena (el temblor; data/escenas.ts), que solo salta tras ganar la Liga.
+    // Aparece en su escena (los glifos; data/escenas.ts), que solo salta tras ganar la Liga.
     expect(q.con).toBe('escena:quetzaon');
     expect(q.sin).toBe(`vencido:${q.id}`);
     expect(DATOS.especies[q.leyenda!.especie]?.legendaria).toBe(true);
