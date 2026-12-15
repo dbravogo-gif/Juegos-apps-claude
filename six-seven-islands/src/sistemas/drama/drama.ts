@@ -5,8 +5,13 @@
 // aquí también: se va sola al cumplirse su condición. El temblor y la cámara los lleva «camara»; quién
 // aparece y cómo se gira, «personaje». Las reglas y el reloj son de «partida».
 
-import { AdditiveBlending, CylinderGeometry, Mesh, MeshBasicNodeMaterial, Vector3 } from 'three/webgpu';
+import { AdditiveBlending, CylinderGeometry, Mesh, MeshBasicNodeMaterial, Vector3, type Group } from 'three/webgpu';
+import { crearAliento, type Aliento } from '../../arte/aliento';
+import { alturaDe } from '../../arte/alturas';
+import { figuraCriatura } from '../../arte/criaturas3d';
+import { altoCompanera } from '../../arte/escala-criaturas';
 import { oscuridadDe, vista, type PasoEscena } from '../../core/drama';
+import { MODELO_DE } from '../../data/combate-prueba';
 import type { Ctx, Subsistema } from '../../motor/motor';
 import type { Partida } from '../partida/partida';
 import type { Personaje } from '../personaje/personaje';
@@ -45,6 +50,8 @@ export class Drama implements Subsistema {
   private conoMat = new MeshBasicNodeMaterial({ color: '#FFE2A8', transparent: true, opacity: OPACIDAD_CONO, depthWrite: false, blending: AdditiveBlending });
   private tRotulo = -1;
   private punto = new Vector3();
+  /** Tu criatura que echa su aliento (Hieltitan): su figura, el efecto, de dónde a dónde y su reloj. */
+  private aliento: { fig: Group | null; efecto: Aliento; boca: Vector3; blanco: Vector3; dura: number; t: number; saliendo: number } | null = null;
 
   init(ctx: Ctx): void {
     this.partida = ctx.get<Partida>('partida');
@@ -64,11 +71,14 @@ export class Drama implements Subsistema {
       ctx.eventos.on('drama:fin', () => {
         this.enEscena = false;
         this.personaje.arderGlifos(this.glifos, false);
+        if (this.aliento) this.aliento.saliendo = 0;
         // Las luces de la sala suben despacio (en la cima, mientras habla el campeón).
         this.objetivo = this.penumbra();
         this.ritmo = Math.max(0.05, Math.abs(this.nivel - this.objetivo)) / SUBIR_LUCES;
       }),
       ctx.eventos.on('drama:paso', ({ paso, zona }) => this.paso(paso, zona, ctx)),
+      // El rótulo no se queda encima de lo que se habla (probador, 2026-12-15).
+      ctx.eventos.on('dialogo:abrir', () => this.quitarRotulo()),
     );
   }
 
@@ -120,6 +130,9 @@ export class Drama implements Subsistema {
       case 'fundir':
         this.personaje.fundir(p.personaje, p.segundos);
         break;
+      case 'aliento':
+        this.echarAliento(p.de, p.hacia, p.segundos, zona, ctx);
+        break;
       case 'glifos':
         this.glifos = p.puzle;
         this.personaje.arderGlifos(p.puzle, true);
@@ -141,7 +154,67 @@ export class Drama implements Subsistema {
     }
   }
 
+  /**
+   * Tu criatura de ese tipo sale junto al blanco, a tu lado, y le echa su aliento: primero
+   * aparece con un saltito y luego el chorro dura `segundos`.
+   */
+  private echarAliento(tipo: string, hacia: string, segundos: number, zona: string, ctx: Ctx): void {
+    const c = this.partida.criaturaDeTipo(tipo);
+    const m = this.partida.interiores.get(zona) ?? this.partida.activo();
+    const def = m.zonas.get(zona)?.personajes.find((q) => q.id === hacia);
+    const modelo = c && MODELO_DE[c.especie];
+    const blanco = def && this.enMundo(zona, def.x, def.y, new Vector3());
+    if (!c || !modelo || !blanco) return;
+    const jugador = this.personaje.posicionJugador();
+    const dx = jugador.x - blanco.x;
+    const dz = jugador.z - blanco.z;
+    const [ux, uz] = Math.abs(dx) >= Math.abs(dz) ? [Math.sign(dx) || 1, 0] : [0, Math.sign(dz) || 1];
+    // En diagonal delante del blanco, a tu lado: justo delante quedaba detrás de ti o encima.
+    const sitio = new Vector3(blanco.x + ux + Math.abs(uz), jugador.y, blanco.z + uz + Math.abs(ux));
+    const alto = altoCompanera(alturaDe(c.especie));
+    const efecto = crearAliento();
+    ctx.escena.add(efecto.raiz);
+    const haciaBlanco = new Vector3(blanco.x - sitio.x, 0, blanco.z - sitio.z).normalize();
+    const boca = sitio.clone().addScaledVector(haciaBlanco, 0.45).setY(sitio.y + alto * 0.55);
+    blanco.y += 1.1;
+    const a = { fig: null as Group | null, efecto, boca, blanco, dura: segundos, t: 0, saliendo: -1 };
+    this.aliento = a;
+    void figuraCriatura(modelo, 'color', alto).then((f) => {
+      if (this.aliento !== a) return;
+      f.position.copy(sitio);
+      f.rotation.y = Math.atan2(haciaBlanco.x, haciaBlanco.z);
+      f.scale.setScalar(0.01);
+      ctx.escena.add(f);
+      a.fig = f;
+    });
+  }
+
+  /** El aliento avanza: la criatura aparece, echa el chorro, y al acabar la escena se encoge y se va. */
+  private avanzarAliento(dt: number, ctx: Ctx): void {
+    const a = this.aliento!;
+    a.t += dt;
+    const APARECE = 0.35;
+    const echa = a.saliendo < 0 && a.t > APARECE && a.t < APARECE + a.dura;
+    a.efecto.actualizar(dt, a.boca, a.blanco, echa);
+    if (a.fig) {
+      const k = Math.min(1, a.t / APARECE);
+      let s = Math.max(0.01, 1 - (1 - k) ** 3 + 0.15 * Math.sin(k * Math.PI));
+      if (a.saliendo >= 0) {
+        a.saliendo += dt;
+        s *= Math.max(0, 1 - a.saliendo / 0.3);
+      }
+      a.fig.scale.setScalar(Math.max(0.01, s));
+    }
+    if (a.saliendo >= 0.3) {
+      a.fig?.removeFromParent();
+      ctx.escena.remove(a.efecto.raiz);
+      a.efecto.dispose();
+      this.aliento = null;
+    }
+  }
+
   actualizar(dt: number, ctx: Ctx): void {
+    if (this.aliento) this.avanzarAliento(dt, ctx);
     const zona = this.partida.estado.zona;
     if (zona !== this.zona) {
       // En otra zona, sin focos ni escena: la penumbra de la nueva, de golpe (se entra a oscuras).
@@ -165,10 +238,7 @@ export class Drama implements Subsistema {
     // El rótulo: dura lo suyo y se va.
     if (this.tRotulo >= 0) {
       this.tRotulo -= dt;
-      if (this.tRotulo < 0) {
-        this.rotulo.classList.remove('visible');
-        this.rotulo.classList.add('saliendo');
-      }
+      if (this.tRotulo < 0) this.quitarRotulo();
     }
     const modo = this.partida.modo;
     const visible = this.nivel > 0.01 && modo !== 'combate' && modo !== 'titulo';
@@ -177,6 +247,13 @@ export class Drama implements Subsistema {
     this.conoMat.opacity = OPACIDAD_CONO * Math.min(1, this.nivel / 0.5);
     for (const c of this.conos) c.visible = visible;
     if (visible) this.pintar(ctx);
+  }
+
+  private quitarRotulo(): void {
+    if (!this.rotulo.classList.contains('visible')) return;
+    this.tRotulo = -1;
+    this.rotulo.classList.remove('visible');
+    this.rotulo.classList.add('saliendo');
   }
 
   /** El velo: negro con agujeros suaves alrededor del jugador y de cada foco, que además da algo de calor. */

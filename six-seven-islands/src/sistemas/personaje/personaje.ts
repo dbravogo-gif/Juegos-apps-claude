@@ -53,11 +53,14 @@ import { figuraCriatura, materialColor } from '../../arte/criaturas3d';
 import { MODELO_DE } from '../../data/combate-prueba';
 import { figuraEstela, figuraPermafrost, type Estela, type Permafrost } from '../../arte/estelas';
 import { glifoEncendido } from '../../core/glifos';
+
 import { PERSONAS, PERSONA_JUGADOR, personaDe, type DefPersona, type NombrePersona } from '../../arte/personas';
 import type { Ctx, Subsistema } from '../../motor/motor';
 import type { Partida } from '../partida/partida';
 import type { Mundo } from '../mundo/mundo';
 
+/** Lo que dura encendido un glifo tocado fuera de orden antes de apagarse (segundos). */
+const DESTELLO_GLIFO = 0.9;
 const GIRO: Record<Direccion, number> = { s: 0, e: Math.PI / 2, n: Math.PI, o: -Math.PI / 2 };
 /** Lo que mide una leyenda en el mapa: casi el doble que una persona, para que imponga. */
 const ALTO_LEYENDA = 2.6;
@@ -208,6 +211,8 @@ export class Personaje implements Subsistema {
   private estelas: { p: DefPersonaje; e: Estela; estado: number }[] = [];
   /** Los puzles de glifos que arden en su escena (los haces más fuertes, hasta que acaba). */
   private ardiendo = new Set<string>();
+  /** El glifo tocado fuera de orden se enciende un momento (segundos que le quedan) antes de apagarse. */
+  private destellos = new Map<string, number>();
   /** El permafrost de cada sala, por id, y los que se están fundiendo (segundos que llevan y que duran). */
   private permafrosts = new Map<string, Permafrost>();
   private fusiones = new Map<string, { t: number; segundos: number }>();
@@ -439,6 +444,7 @@ export class Personaje implements Subsistema {
     ctx.escena.add(this.exclamacion);
     this.objetos.push(this.exclamacion);
     this.quitar.push(
+      ctx.eventos.on('glifos:destello', ({ puzle, glifo }) => this.destellos.set(glifoEncendido(puzle, glifo), DESTELLO_GLIFO)),
       ctx.eventos.on('entrenador:visto', ({ id }) => {
         const q = this.porId.get(id);
         if (!q) return;
@@ -670,7 +676,11 @@ export class Personaje implements Subsistema {
     for (const s of this.estelas) {
       const { puzle, glifo } = s.p.estela!;
       if (!glifo) continue;
-      const estado = cond.includes(glifoEncendido(puzle, glifo)) ? (this.ardiendo.has(puzle) ? 2 : 1) : 0;
+      const clave = glifoEncendido(puzle, glifo);
+      const destello = this.destellos.get(clave) ?? 0;
+      if (destello > 0) this.destellos.set(clave, destello - dt);
+      else this.destellos.delete(clave);
+      const estado = cond.includes(clave) || destello > 0 ? (this.ardiendo.has(puzle) ? 2 : 1) : 0;
       if (estado !== s.estado) {
         s.estado = estado;
         s.e.encender(estado > 0, estado === 2);

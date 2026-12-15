@@ -126,6 +126,7 @@ export const GUION_LIGA: Guion = {
           { texto: 'Sus plumas brillan con los colores de las seis pintaderas.' },
         ],
         pregunta: { texto: '¿Te acercas?' },
+        siPorDefecto: true,
         efecto: { leyenda: 'leyenda-quetzaon' },
       },
     },

@@ -8,9 +8,11 @@
 # apunta en conceptos/criaturas/meshy-tareas.json para no pagar dos veces si algo se corta.
 #
 # Uso:
-#   python3 herramientas/meshy-edificio.py imagen <nombre> <n> "<prompt>"   # n imágenes (3:4)
-#   python3 herramientas/meshy-edificio.py modelo <nombre> <i>              # 3D de la imagen i
+#   python3 herramientas/meshy-edificio.py imagen <nombre> <n> "<prompt>" [aspecto]   # n imágenes (3:4 si no se dice)
+#   python3 herramientas/meshy-edificio.py modelo <nombre> <i> [polígonos]            # 3D de la imagen i (40000 si no se dice)
+# Los pisos de la torre de la Liga (2026-12-15) van en 1:1 y con 15000 polígonos: son ocho, apilados.
 # Las imágenes quedan en conceptos/edificios/<nombre>-<i>.png.
+import fcntl
 import json
 import os
 import ssl
@@ -41,9 +43,14 @@ def bajar(url, destino):
 
 
 def apuntar(clave, valor):
-    tareas = json.load(open(TAREAS)) if os.path.exists(TAREAS) else {}
-    tareas[clave] = valor
-    json.dump(tareas, open(TAREAS, 'w'), indent=1, ensure_ascii=False)
+    # Con cerrojo y cambio atómico: varios modelos se piden a la vez y ninguno debe perder la tarea de otro.
+    with open(TAREAS + '.cerrojo', 'w') as c:
+        fcntl.flock(c, fcntl.LOCK_EX)
+        tareas = json.load(open(TAREAS)) if os.path.exists(TAREAS) else {}
+        tareas[clave] = valor
+        with open(TAREAS + '.tmp', 'w') as f:
+            json.dump(tareas, f, indent=1, ensure_ascii=False)
+        os.replace(TAREAS + '.tmp', TAREAS)
 
 
 def esperar(ruta):
@@ -54,7 +61,7 @@ def esperar(ruta):
         time.sleep(10)
 
 
-def imagen(nombre, n, prompt):
+def imagen(nombre, n, prompt, aspecto='3:4'):
     os.makedirs(CARPETA, exist_ok=True)
     tareas = json.load(open(TAREAS)) if os.path.exists(TAREAS) else {}
     for i in range(1, n + 1):
@@ -65,7 +72,7 @@ def imagen(nombre, n, prompt):
             continue
         id_ = tareas.get(clave, {}).get('id')
         if not id_:
-            id_ = pedir('POST', '/text-to-image', {'ai_model': 'nano-banana-pro', 'prompt': prompt, 'aspect_ratio': '3:4'})['result']
+            id_ = pedir('POST', '/text-to-image', {'ai_model': 'nano-banana-pro', 'prompt': prompt, 'aspect_ratio': aspecto})['result']
             apuntar(clave, {'id': id_, 'prompt': prompt, 'creditos': 9})
         t = esperar(f'/text-to-image/{id_}')
         if t['status'] != 'SUCCEEDED':
@@ -75,13 +82,13 @@ def imagen(nombre, n, prompt):
         print(f'{destino}: hecha')
 
 
-def modelo(nombre, i):
+def modelo(nombre, i, poligonos=40000):
     tareas = json.load(open(TAREAS))
     img = tareas[f'edificio:{nombre}:imagen-{i}']['id']
     clave = f'edificio:{nombre}:modelo'
     id_ = tareas.get(clave, {}).get('id')
     if not id_:
-        cuerpo = {'input_task_id': img, 'ai_model': 'meshy-7.5', 'should_remesh': True, 'target_polycount': 40000, 'should_texture': True, 'target_formats': ['glb']}
+        cuerpo = {'input_task_id': img, 'ai_model': 'meshy-7.5', 'should_remesh': True, 'target_polycount': poligonos, 'should_texture': True, 'target_formats': ['glb']}
         id_ = pedir('POST', '/image-to-3d', cuerpo)['result']
         apuntar(clave, {'id': id_, 'imagen': i, 'creditos': 30})
     t = esperar(f'/image-to-3d/{id_}')
@@ -96,8 +103,8 @@ def modelo(nombre, i):
 
 if __name__ == '__main__':
     if sys.argv[1] == 'imagen':
-        imagen(sys.argv[2], int(sys.argv[3]), sys.argv[4])
+        imagen(sys.argv[2], int(sys.argv[3]), sys.argv[4], *sys.argv[5:6])
     elif sys.argv[1] == 'modelo':
-        modelo(sys.argv[2], int(sys.argv[3]))
+        modelo(sys.argv[2], int(sys.argv[3]), *(int(a) for a in sys.argv[4:5]))
     else:
         sys.exit(__doc__)

@@ -238,5 +238,110 @@
   "id": "01a273e2-6ee0-75e5-8ba5-9d28c857563d",
   "imagen": 1,
   "creditos": 30
+ },
+ "edificio:torre-base:imagen-1": {
+  "id": "01a27904-6bae-7048-ab3f-5a51c661c17d",
+  "prompt": "One single floor segment of a tall original fantasy tower: a wide octagonal drum, exactly as wide at the top as at the bottom, with a perfectly flat top and a perfectly flat bottom so it can be stacked on other floors, a ring of small arched windows around it. Theme: the grand entrance hall of a creature-battle league: polished white and gold marble, a large arched double door at the front with a golden emblem above it, wide stone steps and two flaming braziers beside the door. Stylized toy-like 3D game asset, clean chunky shapes, saturated colours, seen from the front and slightly above, whole object in frame, single object on a plain white background, no ground, no text, no people.",
+  "creditos": 9
+ },
+ "edificio:torre-volcan:imagen-1": {
+  "id": "01a27904-bf40-7687-8ade-2743bf1e2ab1",
+  "prompt": "One single floor segment of a tall original fantasy tower: a wide octagonal drum, exactly as wide at the top as at the bottom, with a perfectly flat top and a perfectly flat bottom so it can be stacked on other floors, a ring of small arched windows around it. Theme: fire and rock: red-black basalt blocks with glowing orange lava cracks, small lava falls pouring over its rim, jagged rock spikes. Stylized toy-like 3D game asset, clean chunky shapes, saturated colours, seen from the front and slightly above, whole object in frame, single object on a plain white background, no ground, no text, no people.",
+  "creditos": 9
+ },
+ "edificio:torre-tormenta:imagen-1": {
+  "id": "01a27905-12d6-74e9-9ea5-0883c2a8940e",
+  "prompt": "One single floor segment of a tall original fantasy tower: a wide octagonal drum, exactly as wide at the top as at the bottom, with a perfectly flat top and a perfectly flat bottom so it can be stacked on other floors, a ring of small arched windows around it. Theme: electricity and water: deep blue stone with water channels and little waterfalls, yellow lightning-bolt metal ornaments and copper rods with sparks. Stylized toy-like 3D game asset, clean chunky shapes, saturated colours, seen from the front and slightly above, whole object in frame, single object on a plain white background, no ground, no text, no people.",
+  "creditos": 9
+ },
+ "edificio:torre-laurisilva:imagen-1": {
+  "id": "01a27905-66de-7740-a75b-9e25b30a9362",
+  "prompt": "One single floor segment of a tall original fantasy tower: a wide octagonal drum, exactly as wide at the top as at the bottom, with a perfectly flat top and a perfectly flat bottom so it can be stacked on other floors, a ring of small arched windows around it. Theme: plants and poison: mossy green stone wrapped in laurel branches and leaves, purple poisonous flowers and dripping violet vines. Stylized toy-like 3D game asset, clean chunky shapes, saturated colours, seen from the front and slightly above, whole object in frame, single object on a plain white background, no ground, no text, no people.",
+  "creditos": 9
+ },
+ "edificio:torre-nubes:imagen-1": {
+  "id": "01a27905-ba35-76e5-bdca-228b258d17f3",
+  "prompt": "One single floor segment of a tall original fantasy tower: a wide octagonal drum, exactly as wide at the top as at the bottom, with a perfectly flat top and a perfectly flat bottom so it can be stacked on other floors, a ring of small arched windows around it. Theme: wind and ice: pale white and icy blue stone covered in frost, icicles hanging from the rim, swirling cloud and wind ornaments. Stylized toy-like 3D game asset, clean chunky shapes, saturated colours, seen from the front and slightly above, whole object in frame, single object on a plain white background, no ground, no text, no people.",
+  "creditos": 9
+ },
+ "edificio:torre-antiguos:imagen-1": {
+  "id": "01a27906-0de6-7245-a7a3-c1035a1c3458",
+  "prompt": "One single floor segment of a tall original fantasy tower: a wide octagonal drum, exactly as wide at the top as at the bottom, with a perfectly flat top and a perfectly flat bottom so it can be stacked on other floors, a ring of small arched windows around it. Theme: ghosts and earth: ancient carved sandstone with triangle and circle seal patterns, pale green glowing runes and ghostly wisps. Stylized toy-like 3D game asset, clean chunky shapes, saturated colours, seen from the front and slightly above, whole object in frame, single object on a plain white background, no ground, no text, no people.",
+  "creditos": 9
+ },
+ "edificio:torre-terrero:imagen-1": {
+  "id": "01a27906-623c-7273-853e-5623e1d5aa94",
+  "prompt": "One single floor segment of a tall original fantasy tower: a wide octagonal drum, exactly as wide at the top as at the bottom, with a perfectly flat top and a perfectly flat bottom so it can be stacked on other floors, a ring of small arched windows around it. Theme: fighting and steel: steel plates with big rivets over a sand-coloured base like a wrestling ring, crossed steel beams and red banners. Stylized toy-like 3D game asset, clean chunky shapes, saturated colours, seen from the front and slightly above, whole object in frame, single object on a plain white background, no ground, no text, no people.",
+  "creditos": 9
+ },
+ "edificio:torre-estrellas:imagen-1": {
+  "id": "01a27906-b5cc-7781-9d80-8166da05ad4b",
+  "prompt": "One single floor segment of a tall original fantasy tower: a wide octagonal drum, exactly as wide at the top as at the bottom, with a perfectly flat top and a perfectly flat bottom so it can be stacked on other floors, a ring of small arched windows around it. Theme: mind and darkness: deep night-blue and black stone with small glowing star-shaped windows, a silver crescent moon and a glowing violet eye symbol. Stylized toy-like 3D game asset, clean chunky shapes, saturated colours, seen from the front and slightly above, whole object in frame, single object on a plain white background, no ground, no text, no people.",
+  "creditos": 9
+ },
+ "edificio:lava-textura:imagen-1": {
+  "id": "01a27907-097c-7758-ae2e-11cff2f3537b",
+  "prompt": "Seamless tileable texture of molten lava seen from directly above: glowing orange and yellow lava flowing between dark cooled black crust plates, top-down orthographic view, even lighting, no perspective, no horizon, the pattern fills the whole frame edge to edge.",
+  "creditos": 9
+ },
+ "edificio:torre-base:modelo": {
+  "id": "01a27907-2560-7467-8a06-c2be37f68450",
+  "imagen": 1,
+  "creditos": 30
+ },
+ "edificio:torre-volcan:modelo": {
+  "id": "01a27907-311d-7652-adfa-7955d075ab25",
+  "imagen": 1,
+  "creditos": 30
+ },
+ "edificio:torre-tormenta:modelo": {
+  "id": "01a27907-3f05-76b5-aef8-983e74ec4ce3",
+  "imagen": 1,
+  "creditos": 30
+ },
+ "edificio:torre-laurisilva:modelo": {
+  "id": "01a27907-49ae-700d-9625-1ca87bb5d209",
+  "imagen": 1,
+  "creditos": 30
+ },
+ "edificio:torre-nubes:modelo": {
+  "id": "01a27907-544d-77e4-86d3-461bffd696ac",
+  "imagen": 1,
+  "creditos": 30
+ },
+ "edificio:lava-charco:imagen-1": {
+  "id": "01a27907-5e89-737b-9b57-525db4245001",
+  "prompt": "A round pool of glowing molten lava surrounded by dark cooled basalt crust and chunky rocks, low and flat. Stylized toy-like 3D game asset, clean chunky shapes, seen from the front and slightly above, whole object in frame, single object on a plain white background, no text.",
+  "creditos": 9
+ },
+ "edificio:torre-antiguos:modelo": {
+  "id": "01a27907-5ffe-73eb-87ec-f195906a3e94",
+  "imagen": 1,
+  "creditos": 30
+ },
+ "edificio:torre-terrero:modelo": {
+  "id": "01a27907-6bc3-75cc-8461-6d4ce15909df",
+  "imagen": 1,
+  "creditos": 30
+ },
+ "edificio:torre-estrellas:modelo": {
+  "id": "01a27907-7766-72a3-89d6-84c603027559",
+  "imagen": 1,
+  "creditos": 30
+ },
+ "edificio:lava-cascada:imagen-1": {
+  "id": "01a27907-b234-7241-907c-a4faa2f8de6c",
+  "prompt": "A small lava fall: glowing molten lava pouring down the front of a jagged black volcanic rock outcrop into a small glowing pool at its base. Stylized toy-like 3D game asset, clean chunky shapes, seen from the front and slightly above, whole object in frame, single object on a plain white background, no text.",
+  "creditos": 9
+ },
+ "edificio:lava-charco:modelo": {
+  "id": "01a27907-bdc5-729d-b6a3-5219adc802f9",
+  "imagen": 1,
+  "creditos": 30
+ },
+ "edificio:lava-cascada:modelo": {
+  "id": "01a27908-3eb1-755f-bac1-08d889702799",
+  "imagen": 1,
+  "creditos": 30
  }
 }

@@ -31,6 +31,11 @@ export type PasoEscena = (
   | { tipo: 'fundir'; personaje: string; segundos: number }
   /** Las estelas de un puzle de glifos arden a la vez (core/glifos.ts), antes de lo que despiertan. */
   | { tipo: 'glifos'; puzle: string }
+  /**
+   * Tu primera criatura de un tipo (`de`) sale junto a algo (`hacia`, un personaje) y le echa su aliento
+   * durante `segundos`: el fuego contra el permafrost, con vapor (probador, 2026-12-15: no se veía quién lo fundía).
+   */
+  | { tipo: 'aliento'; de: string; hacia: string; segundos: number }
 ) & {
   /** Segundos que se espera tras empezar este paso antes de seguir (0 si no se dice: van a la vez). */
   tras?: number;
@@ -47,8 +52,11 @@ export interface DefEscena {
   /** Cómo mira alguien mientras no se ha visto la escena (el campeón, de espaldas). Solo se ve. */
   antes?: readonly { personaje: string; mira: Direccion }[];
   pasos: readonly PasoEscena[];
-  /** Al acabar: hablar con alguien (la leyenda, el campeón), que lleva a su combate. */
-  luego?: { hablar: string };
+  /**
+   * Al acabar: hablar con alguien (la leyenda, el campeón), que lleva a su combate; o que un entrenador
+   * venga a retarte aunque no te vea (el guardián de cada piso).
+   */
+  luego?: { hablar: string } | { reta: string };
 }
 
 /** La condición que se cumple al ver una escena (y que hace aparecer a quien surge en ella). */

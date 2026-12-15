@@ -177,6 +177,7 @@ export class Sistema implements Subsistema {
 | `drama:empieza` | `{ id, zona }` | `partida` (empieza una escena de revelación, `core/drama.ts`) |
 | `drama:paso` | `{ paso, zona }` | `partida` (cada paso de la escena: luz, foco, temblor, cámara, rótulo…) |
 | `drama:fin` | `{ id }` | `partida` |
+| `glifos:destello` | `{ puzle, glifo }` | `partida` |
 | `entrenador:acercarse` | `{ id, camino }`: las casillas por las que anda hasta tu lado | `partida` |
 | `menu:abrir` | `{}` | `partida` |
 | `jugador:viaja` | `{ isla }` | `partida` (justo antes de recargar en la otra isla) |

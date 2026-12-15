@@ -123,6 +123,7 @@ export const GUION_TEIDE: Guion = {
           { texto: 'Hieltitan mira el vapor que sube y luego te mira a ti, como si te hubiera estado esperando cincuenta años.' },
         ],
         pregunta: { texto: '¿Te acercas?' },
+        siPorDefecto: true,
         efecto: { leyenda: 'leyenda-hieltitan' },
       },
     },

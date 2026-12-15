@@ -31,7 +31,7 @@ function piso(p: (typeof PISOS)[number]): DefEscena {
     { tipo: 'luz', nivel: 0, segundos: 0.5, tras: 0.5 },
     { tipo: 'rotulo', titulo: p.titulo, subtitulo: p.tipos, segundos: 2.2, tras: 2.0 },
   ];
-  return { id: p.sala, zona: p.sala, x: [0, 20], y: [1, 6], pasos };
+  return { id: p.sala, zona: p.sala, x: [0, 20], y: [1, 6], pasos, luego: { reta: p.guardian } };
 }
 
 /**
@@ -109,7 +109,8 @@ const HIELTITAN: DefEscena = {
   pasos: [
     { tipo: 'sonido', nombre: 'llamarada' },
     { tipo: 'luz', nivel: 0.35, segundos: 0.6, tras: 0.5 },
-    { tipo: 'camara', personaje: 'leyenda-hieltitan', distancia: 13, elevacion: 58, tras: 0.6 },
+    { tipo: 'camara', personaje: 'leyenda-hieltitan', distancia: 13, elevacion: 58 },
+    { tipo: 'aliento', de: 'infernal', hacia: 'permafrost-hieltitan', segundos: 2.8, tras: 0.7 },
     { tipo: 'fundir', personaje: 'permafrost-hieltitan', segundos: 2.6 },
     { tipo: 'temblor', fuerza: 0.04, segundos: 2.6 },
     { tipo: 'sonido', nombre: 'crujido', tras: 0.9 },
@@ -138,4 +139,4 @@ export const PENUMBRAS_TENERIFE: readonly Penumbra[] = [
 export const GUARDIANES_DE_PISO: Readonly<Record<string, string>> = Object.fromEntries(PISOS.map((p) => [p.sala, p.guardian]));
 
 /** Ante la torre de la Liga, la cámara se aleja y sube la vista para que quepa entera. */
-export const ENCUADRES_TENERIFE: readonly Encuadre[] = [{ zona: 'cumbre', x: [6, 19], y: [9, 17], distancia: 36, elevacion: 30, subir: 5, adelantar: -3 }];
+export const ENCUADRES_TENERIFE: readonly Encuadre[] = [{ zona: 'cumbre', x: [4, 14], y: [10, 17], distancia: 36, elevacion: 30, subir: 5, adelantar: -3 }];

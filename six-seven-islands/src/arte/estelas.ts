@@ -3,6 +3,7 @@
 // cuatro caras de su estela; al tocarlo bien se enciende en oro y echa un haz de luz al cielo.
 
 import { AdditiveBlending, BoxGeometry, CanvasTexture, Color, CylinderGeometry, Group, IcosahedronGeometry, Mesh, MeshBasicNodeMaterial, PlaneGeometry, SRGBColorSpace } from 'three/webgpu';
+import { float, uniform, uv } from 'three/tsl';
 import { MaterialDiorama } from './material';
 import { COLORES } from './paleta';
 
@@ -153,23 +154,23 @@ export function figuraEstela(glifo: string | undefined): Estela {
     cara.rotation.y = giro;
     raiz.add(cara);
   }
-  // El haz que sube al cielo cuando el glifo arde.
-  const haz = new Mesh(
-    new CylinderGeometry(0.16, 0.3, 9, 10, 1, true),
-    new MeshBasicNodeMaterial({ color: '#FFD978', transparent: true, opacity: 0.2, blending: AdditiveBlending, depthWrite: false }),
-  );
-  haz.position.y = al + 4.5;
+  // El haz que sube al cielo cuando el glifo arde: fino y desvanecido hacia arriba, sin corte plano
+  // (probador, 2026-12-15: los cinco a la vez tapaban un tercio de la pantalla).
+  const brillo = uniform(0.16);
+  const materialHaz = new MeshBasicNodeMaterial({ color: '#FFD978', transparent: true, blending: AdditiveBlending, depthWrite: false });
+  materialHaz.opacityNode = brillo.mul(float(1).sub(uv().y).pow(1.6));
+  const haz = new Mesh(new CylinderGeometry(0.07, 0.2, 10, 10, 1, true), materialHaz);
+  haz.position.y = al + 5;
   haz.visible = false;
   raiz.add(haz);
-  const materialHaz = haz.material as MeshBasicNodeMaterial;
   return {
     raiz,
     encender(si, arder = false) {
       mat.color.copy(si ? ENCENDIDO : TALLADO);
       haz.visible = si && !inscripcion;
       // Ardiendo, más intenso pero apenas más ancho: con la cámara cerca, tapaban media pantalla.
-      materialHaz.opacity = arder ? 0.32 : 0.16;
-      haz.scale.set(arder ? 1.2 : 1, 1, arder ? 1.2 : 1);
+      brillo.value = arder ? 0.5 : 0.3;
+      haz.scale.set(arder ? 1.4 : 1, 1, arder ? 1.4 : 1);
     },
   };
 }

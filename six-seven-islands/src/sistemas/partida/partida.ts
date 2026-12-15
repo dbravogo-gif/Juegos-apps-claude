@@ -15,7 +15,7 @@ import { crecer, crecerTodo, progresoBrote, sembrar } from '../../core/brotes';
 import { PASOS_POR_CASILLA, avanzar, cambiarDePiso, crearExploracion, cumplir, entrar, interactuar, salir, type EstadoExplorar, type EventoExplorar } from '../../core/explorar';
 import { abrirDialogo, elegirDialogo, lineaActual, objetivoActual, pasoDialogo, pulsar, type Dialogo, type Efecto, type EstadoDialogo, type Tecla } from '../../core/guion';
 import { destinosBarco } from '../../core/barco';
-import { TODAS_LAS_CONDICIONES, caminoHastaTi, clave, construirInterior, construirMundo, deClave, enIsla, entrenadorQueVe, quienRetaAlCargar, transitable, type Condicion, type Direccion, type Mundo } from '../../core/mundo';
+import { TODAS_LAS_CONDICIONES, caminoHasta, caminoHastaTi, clave, construirInterior, construirMundo, deClave, enIsla, entrenadorQueVe, quienRetaAlCargar, transitable, type Condicion, type Direccion, type Mundo } from '../../core/mundo';
 import { PERSONA_JUGADOR, PERSONAS } from '../../arte/personas';
 import { ISLAS, LANZAROTE, type DatosIsla } from '../../data/islas';
 import { NOMBRE_OBJETO } from '../../data/textos-isla1';
@@ -167,7 +167,7 @@ export class Partida implements Subsistema {
   /** Quien habla al acabar lo que dice el vencido (`luego` de su entrenador). */
   private hablaLuego: string | null = null;
   /** Un entrenador acaba de ver al jugador: cuando pase la exclamación, habla. */
-  private alerta: { zona: string; personaje: string; pasos: number; acercado?: true } | null = null;
+  private alerta: { zona: string; personaje: string; pasos: number; acercado?: true; aunqueNoVea?: true } | null = null;
   /** Si ya se ha mirado, al cargar, si te ve alguien (core/mundo.ts, `quienRetaAlCargar`). */
   private vistaAlCargar = false;
   private pasosSinGuardar = 0;
@@ -581,7 +581,9 @@ export class Partida implements Subsistema {
       this.alerta = null;
       // Tras la exclamación, se acerca andando hasta tu lado, y entonces habla.
       const p = a.acercado ? undefined : this.activo().zonas.get(a.zona)?.personajes.find((q) => q.id === a.personaje);
-      const camino = p ? caminoHastaTi(this.activo(), a.zona, p, this.estado.x, this.estado.y, this.estado.condiciones) : [];
+      const camino = !p ? [] : a.aunqueNoVea
+        ? caminoHasta(this.activo(), a.zona, p, this.estado.x, this.estado.y, this.estado.condiciones)
+        : caminoHastaTi(this.activo(), a.zona, p, this.estado.x, this.estado.y, this.estado.condiciones);
       if (camino.length) {
         this.alerta = { ...a, pasos: camino.length * PASOS_POR_CASILLA, acercado: true };
         this.ctx.eventos.emit('entrenador:acercarse', { id: a.personaje, camino });
@@ -678,8 +680,16 @@ export class Partida implements Subsistema {
     this.modo = 'explorar';
     this.ctx.eventos.emit('drama:fin', { id: e.id });
     this.guardar();
-    if (e.luego) return this.atender({ tipo: 'hablar', zona: e.zona, personaje: e.luego.hablar });
-    // Sin nadie que hable: si te ve un entrenador (el guardián del piso), viene a retarte.
+    if (e.luego && 'hablar' in e.luego) return this.atender({ tipo: 'hablar', zona: e.zona, personaje: e.luego.hablar });
+    // El guardián del piso viene a retarte aunque hayas entrado de lado y no te vea.
+    if (e.luego && 'reta' in e.luego) {
+      if (!this.vencidos.includes(e.luego.reta) && this.equipo.some((c) => c.vida > 0)) {
+        this.alerta = { zona: e.zona, personaje: e.luego.reta, pasos: PASOS_ALERTA, aunqueNoVea: true };
+        this.ctx.eventos.emit('entrenador:visto', { id: e.luego.reta });
+      }
+      return;
+    }
+    // Sin nadie que hable: si te ve un entrenador, viene a retarte.
     if (this.equipo.some((c) => c.vida > 0)) {
       const quien = entrenadorQueVe(this.activo(), this.estado.x, this.estado.y, this.vencidos, this.estado.condiciones);
       if (quien) {
@@ -1256,8 +1266,8 @@ export class Partida implements Subsistema {
     const lineas = [{ texto: 'Una pared de hielo azul, tan vieja que nunca se ha derretido: permafrost. Dentro se adivina una sombra enorme, encogida.' }];
     if (pf.con && !this.estado.condiciones.includes(pf.con))
       return this.abrir({ lineas: [...lineas, { texto: 'Pones la mano y el frío te muerde los dedos. El hielo está duro como el basalto.' }] }, id);
-    lineas.push({ texto: 'La sombra se ha movido desde la última vez. Los neveros decían que este hielo no lo abre ningún pico: solo el fuego de una criatura.' });
-    const fuego = this.equipo.find((c) => c.vida > 0 && DATOS.especies[c.especie]?.tipos.includes(pf.tipo));
+    lineas.push({ texto: 'La sombra se mueve muy despacio, como si respirara. Los neveros decían que este hielo no lo abre ningún pico: solo el fuego de una criatura.' });
+    const fuego = this.criaturaDeTipo(pf.tipo);
     if (!fuego) {
       const tipo = TIPOS.find((t) => t.id === pf.tipo)?.nombre ?? pf.tipo;
       return this.abrir({ lineas: [...lineas, { texto: `Haría falta una criatura de tipo ${tipo} en tu equipo, y con fuerzas.` }] }, id);
@@ -1269,6 +1279,11 @@ export class Partida implements Subsistema {
     );
   }
 
+  /** La primera criatura del equipo con fuerzas y de ese tipo (la que funde el permafrost). */
+  criaturaDeTipo(tipo: string): Criatura | undefined {
+    return this.equipo.find((c) => c.vida > 0 && DATOS.especies[c.especie]?.tipos.includes(tipo));
+  }
+
   private aplicar(e: Efecto): void {
     if (e.condicion) cumplir(this.estado, e.condicion);
     if (e.glifo) {
@@ -1278,6 +1293,7 @@ export class Partida implements Subsistema {
         const r = tocarGlifo(def, this.estado.condiciones, glifo);
         this.estado.condiciones = r.condiciones;
         this.ctx.eventos.emit('sonido:tocar', { nombre: r.resultado === 'mal' ? 'glifosApagan' : 'glifo' });
+        if (r.resultado === 'mal') this.ctx.eventos.emit('glifos:destello', { puzle, glifo });
         this.guardar();
       }
     }
