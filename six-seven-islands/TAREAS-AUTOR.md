@@ -8,17 +8,15 @@ Actualizado: 2026-12-15.
 
 ## 1. Decidir
 
-- **Lo más flojo del juego, para ChatGPT (2026-12-15): `PUNTOS-FLOJOS.md`.** Copia el bloque de texto
-  entero en ChatGPT y pégame su respuesta: la reviso con el código delante y te la paso como plan con
-  opciones.
+- **El combate visual (2026-12-15): `ANIMACIONES-ATAQUE.md`.** El plan junta tu análisis de ChatGPT, corregido
+  contra el código. Antes de que empiece:
+  - abre el juego con `?animaciones` y puntúa de 1 a 5 si los esqueletos de Meshy se ven bien;
+  - mira la tabla de formas por tipo y corrige lo que no te guste.
 - **Las criaturas, revisadas (2026-12-15), informe en `REVISION-CRIATURAS.md`.** No va a haber demasiados
   bichos (13 de 208, tu objetivo); lo flojo son dos líneas de relleno en La Gomera y La Palma. El fuego/agua es
   el Guardián del Tagoro (El Hierro, por hacer). Y sin pedirlo: Gorstoll (670 de total) está muy roto. Te dejo
   cuatro preguntas en el chat; abajo del informe, las leyendas sin sitio con una propuesta para cada una, los
   fósiles y 16 puntos de historia por cerrar.
-- **Animaciones de los ataques (2026-12-15), propuesta en `ANIMACIONES-ATAQUE.md`:** un motor con cinco formas
-  (contacto, proyectil, chorro, desde arriba o el suelo, aura) que cada tipo viste con su partícula: de 35 a 45
-  animaciones sin hacer una por ataque. Gratis (partículas propias y texturas CC0). Dime si lo hacemos y cuándo.
 - **D3, la dificultad:** se verá más adelante.
 - **Lanzarote:** qué entrenadores y zonas de captura hay que mejorar.
 - **Los dos gimnasios que faltaban (2026-12-14): los he hecho con mi recomendación,** porque no podías

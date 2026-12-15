@@ -221,6 +221,15 @@ la zona siguiente**. El fallo **le devuelve al refugio con menos dinero**.
 Cada combate es determinista con una semilla compartida: solo viajan las decisiones de cada
 turno. El servicio de tiempo real gratuito se elige al llegar a esa fase.
 
+**Cómo se comparte el mundo** (autor, a través del análisis de ChatGPT, 2026-12-15):
+
+- Cada uno tiene su mundo y su progreso.
+- A los amigos se les ve andar por él, pero no tocan nada tuyo: ni objetos, ni entrenadores, ni
+  encuentros, ni escenas.
+- Si un amigo lucha con una salvaje, ves a sus dos criaturas luchar, como espectador.
+- Los retos 1 contra 1 y los cooperativos 2 contra 2 son sesiones aparte de la exploración.
+- Por la red solo viajan identificadores, posiciones y eventos; cada navegador carga sus modelos.
+
 ## Primera versión: la isla 1, para un jugador
 
 - **Recorrido:**
