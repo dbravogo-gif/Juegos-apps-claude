@@ -17,8 +17,8 @@ repartidos y estilo A, B (a dos tonos) o C al azar, sin los monocromos (2026-12-
 
 ## Siguiente
 
-1. Lo corto (autor, 2026-12-15): ningún entrenador dentro de los pueblos (regla y prueba) y la puerta de la
-   cueva de hielo, que no se ve entera.
+1. Hecho lo corto (2026-12-15): ningún entrenador dentro de los pueblos (`tests/pueblos.test.ts`) y el
+   permafrost de la Cueva del Hielo, delante de la boca y entero (dudas en `TAREAS-AUTOR.md`).
 2. El combate visual, aprobado: `ANIMACIONES-ATAQUE.md`, revisado contra el análisis de ChatGPT; entregas 0 a 4.
 3. El online (`DISENO.md`): mismo motor y semilla en los dos lados, solo se envían acciones.
 4. Después: Soulbiter (la Liga pide El Hierro), El Hierro y la revisión completa. Al final, «Reglas de la
