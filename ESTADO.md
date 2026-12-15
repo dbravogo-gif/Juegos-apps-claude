@@ -1,14 +1,13 @@
 # Estado
 
-Actualizado: 2026-12-14. Solo el presente; el historial está en git. Máximo 40 líneas.
+Actualizado: 2026-12-15. Solo el presente; el historial está en git. Máximo 40 líneas.
 
 **Modo de gasto vigente: normal.**
 
 ## Foco
 
 Un juego de criaturas en 3D, original y para jugar con amigos: explorar, capturar y combatir
-por turnos. Solo ordenador y solo teclado, sin ratón ni mando (portátiles, algunos Mac; 2026-11-08).
-Gasto pequeño aprobado por el autor para Meshy (arte de criaturas). Concepto y decisiones en
+por turnos. Solo ordenador y teclado (2026-11-08). Meshy aprobado para el arte. Concepto y decisiones en
 `investigacion/11-conceptos-criaturas.md`.
 
 ## Datos del autor
@@ -30,10 +29,11 @@ Gasto pequeño aprobado por el autor para Meshy (arte de criaturas). Concepto y 
 
 ## Siguiente paso
 
-1. Hechas: de Lanzarote a La Palma enteras, el Teide por dentro, la cumbre y la Liga (7 guardianes
-   de dos tipos y el campeón; `six-seven-islands/TEIDE-Y-LIGA.md`). Arte de criaturas con Meshy.
-2. Objetos clave: propuesta en `six-seven-islands/OBJETOS-CLAVE.md`, pendiente del sí del autor.
-   Después, El Hierro y la revisión completa.
+1. Hechas: de Lanzarote a La Palma, el Teide por dentro, la cumbre y la Liga. Del 2026-12-15: torre enorme sin
+   vuelos, cumbre ampliada, lava y hielo de Meshy, y Quetzaón en la sima (`six-seven-islands/TEIDE-Y-LIGA.md`).
+   Meshy: 564 de los 1000 créditos.
+2. Esperan al autor (en `six-seven-islands/`): `REVISION-CRIATURAS.md`, `ANIMACIONES-ATAQUE.md` y `OBJETOS-CLAVE.md`.
+3. Después: Soulbiter (la Liga pide El Hierro; cementerio de Taganana), El Hierro y la revisión completa.
 
 ## Pendiente del autor
 

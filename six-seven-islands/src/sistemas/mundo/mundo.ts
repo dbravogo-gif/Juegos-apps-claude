@@ -4,7 +4,7 @@
 // estado de «partida» para abrir los pasos y quitar los objetos recogidos; no lo cambia.
 
 import { AGUA_BARCO, SUELTOS, sitioBarco, type Suelto } from '../../arte/sueltos';
-import { AdditiveBlending, AnimationMixer, Box3, BoxGeometry, BufferAttribute, Color, ConeGeometry, CylinderGeometry, IcosahedronGeometry, InstancedMesh, LoopRepeat, Matrix4, Mesh, MeshBasicNodeMaterial, PlaneGeometry, Quaternion, SphereGeometry, Vector3, type BufferGeometry, type Material, type Object3D } from 'three/webgpu';
+import { AdditiveBlending, AnimationMixer, Box3, BoxGeometry, BufferAttribute, Color, ConeGeometry, CylinderGeometry, Fog, IcosahedronGeometry, InstancedMesh, LoopRepeat, Matrix4, Mesh, MeshBasicNodeMaterial, PlaneGeometry, Quaternion, SphereGeometry, Vector3, type BufferGeometry, type Material, type Object3D } from 'three/webgpu';
 import { attribute } from 'three/tsl';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { clone as clonarConEsqueleto } from 'three/addons/utils/SkeletonUtils.js';
@@ -242,6 +242,13 @@ export class Mundo implements Subsistema {
 
   /** Los mares de nubes, por zona: se enseñan solo estando en ella. */
   private mares: { zona: string; malla: Mesh }[] = [];
+  /**
+   * Lo de otras zonas que asomaba por encima del mar de nubes (los tejados de Las Cañadas desde la cumbre):
+   * se esconde mientras se está en la zona de las nubes, y vuelve al salir.
+   */
+  private escondidas: Object3D[] = [];
+  private zonaNubes: string | null = null;
+  private nieblaNormal: [number, number] | null = null;
 
   private marDeNubes(zona: string, m: Partida['mundo']): void {
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, bajo = Infinity, nube = Infinity;
@@ -293,6 +300,24 @@ export class Mundo implements Subsistema {
         piezas.push(g.translate(px + (j - 1) * t * 1.1, 0.1 + j * 0.06, pz + ((i + j) % 3) * 0.4 - 0.4));
       }
     }
+    // Y una orla de nubes pegada a las laderas, en las casillas de nubes (`x`) que tocan tierra: desde arriba,
+    // el mar liso solo no se leía como nubes (capturas, 2026-12-15).
+    let n = 0;
+    for (const [k, cm] of m.casillas) {
+      if (cm.zona !== zona || cm.c !== 'x') continue;
+      const [x, y] = deClave(k);
+      const orilla = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => {
+        const v = m.casillas.get(clave(x + dx, y + dy));
+        return v && v.zona === zona && v.c !== 'x';
+      });
+      if (!orilla || n++ % 2) continue;
+      const r = pseudo(k);
+      const t = 0.9 + ((r >>> 3) % 5) * 0.18;
+      for (let j = 0; j < 2; j++) {
+        const g = new IcosahedronGeometry(t * (1 - j * 0.25), 1).scale(1.4, 0.55, 1.1);
+        piezas.push(g.translate(x - cx + (j - 0.5) * t * 0.9 + ((r >>> 8) % 3) * 0.2 - 0.2, 0.15 + j * 0.1, y - cz + ((r >>> 11) % 3) * 0.25 - 0.25));
+      }
+    }
     const bolas = mergeGeometries(piezas.map((g) => g.toNonIndexed().deleteAttribute('uv') as BufferGeometry))!;
     for (const g of piezas) g.dispose();
     const mallas: Mesh[] = [new Mesh(superficie, this.liso('#FFFFFF', { rebote: 0.4, especular: 0.02 }, attribute('color', 'vec3'))), new Mesh(bolas, this.liso('#FFFFFF', { rebote: 0.35, especular: 0.02 }))];
@@ -304,12 +329,23 @@ export class Mundo implements Subsistema {
       [58, -42, 14, 5.5, 1.2],
     ];
     const rocas = this.liso('#8C93AE', { rebote: 0.25 });
+    const pies: BufferGeometry[] = [];
     for (const [ix, iz, ancho, altoIsla, largo] of islas) {
       const g = new IcosahedronGeometry(1, 2).scale(ancho, altoIsla, ancho * largo).rotateY(0.4);
       const isla = new Mesh(g, rocas);
       isla.position.set(ix, -altoIsla * 0.35, iz);
       mallas.push(isla);
+      // Un corro de nubes al pie, para que no parezca que flota (probador y capturas, 2026-12-15).
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2 + 0.4;
+        const t = ancho * (0.32 + (i % 3) * 0.08);
+        const [ex, ez] = [Math.cos(a) * ancho * 0.95, Math.sin(a) * ancho * largo * 0.95];
+        pies.push(new IcosahedronGeometry(t, 1).scale(1.5, 0.5, 1).translate(ix + ex * Math.cos(0.4) + ez * Math.sin(0.4), 0.2, iz - ex * Math.sin(0.4) + ez * Math.cos(0.4)));
+      }
     }
+    const corro = mergeGeometries(pies.map((g) => g.toNonIndexed().deleteAttribute('uv') as BufferGeometry))!;
+    for (const g of pies) g.dispose();
+    mallas.push(new Mesh(corro, this.liso('#FFFFFF', { rebote: 0.35, especular: 0.02 })));
     for (const malla of mallas) {
       malla.position.x += cx;
       malla.position.y += alto;
@@ -826,9 +862,43 @@ export class Mundo implements Subsistema {
     }
   }
 
+  /** Al entrar en una zona con mar de nubes, esconde lo que queda fuera de ella; al salir, lo devuelve. */
+  private esconderBajoLasNubes(): void {
+    const zona = this.partida.estado.zona;
+    const nubes = this.mares.some((n) => n.zona === zona) ? zona : null;
+    if (nubes === this.zonaNubes) return;
+    for (const o of this.escondidas) o.visible = true;
+    this.escondidas = [];
+    this.zonaNubes = nubes;
+    // La niebla, más lejos sobre las nubes: a la distancia normal, el mar de nubes era una bruma melocotón.
+    const niebla = this.ctx.escena.fog as Fog | null;
+    if (niebla) {
+      this.nieblaNormal ??= [niebla.near, niebla.far];
+      [niebla.near, niebla.far] = nubes ? [this.nieblaNormal[0] * 1.8, this.nieblaNormal[1] * 1.8] : this.nieblaNormal;
+    }
+    const z = nubes ? this.partida.mundo.zonas.get(nubes) : undefined;
+    if (!z) return;
+    const ancho = Math.max(...z.mapa.map((f) => f.length));
+    const dentro = new Box3(new Vector3(z.origen.x - 1, -100, z.origen.y - 1), new Vector3(z.origen.x + ancho, 100, z.origen.y + z.mapa.length));
+    const mares = new Set<Object3D>(this.mares.map((n) => n.malla));
+    const caja = new Box3();
+    for (const o of [...this.mallas, ...this.modelos]) {
+      if (!o.visible || mares.has(o)) continue;
+      const im = o as InstancedMesh;
+      if (im.isInstancedMesh) {
+        im.computeBoundingBox();
+        caja.copy(im.boundingBox!).applyMatrix4(im.matrixWorld);
+      } else caja.setFromObject(o);
+      if (caja.isEmpty() || caja.intersectsBox(dentro)) continue;
+      o.visible = false;
+      this.escondidas.push(o);
+    }
+  }
+
   actualizar(dt: number): void {
     this.sincronizar();
     for (const n of this.mares) n.malla.visible = this.partida.estado.zona === n.zona;
+    this.esconderBajoLasNubes();
     for (const m of this.mezcladores) m.update(dt);
     if (!this.objetos.length) return;
     this.reloj += dt;
