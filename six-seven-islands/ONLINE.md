@@ -11,7 +11,7 @@ Por este orden, cada paso publicado y probado con amigos antes del siguiente:
 | # | Qué | Coste | Necesita del autor |
 | --- | --- | --- | --- |
 | O1 | **Hecho (2026-12-15).** El combate en red, sin red: la huella del estado y dos jugadores simulados que solo se pasan sus acciones (`src/core/reto.ts`, `tests/reto.test.ts`) | bajo | nada |
-| O2 | La conexión: Firebase, un código de grupo y ver a los amigos andar por tu misma zona | medio | pegar el `firebaseConfig` (el proyecto ya está creado) |
+| O2 | **Hecho (2026-12-15).** La conexión: Firebase y ver andar a los que juegan en tu isla, con su nombre; «En línea» en el menú | medio | pegar las reglas de la base de datos (`TAREAS-AUTOR.md`) |
 | O3 | Retos 1 contra 1 | medio | nada (decidido) |
 | O4 | Intercambios | bajo | — |
 | O5 | Cooperativo 2 contra 2: los tres combates de antes de la Liga, con un amigo o con la pareja floja de la máquina | medio | nada (decidido) |
@@ -46,8 +46,8 @@ cambiar de casilla y cada uno solo escucha su zona.
   descarga. Dependencia nueva (R8): el SDK modular de Firebase (app, auth y database). Hace falta porque la
   presencia, la desconexión y la sesión sin servidor propio no se pueden hacer bien a mano. Su peso, a medir en
   O2.
-- **Sin contraseñas:** sesión anónima de Firebase y el nombre y la persona de tu partida. Los amigos entran
-  con un **código de grupo** de 6 letras; todo vive bajo `grupos/<código>/`. Las reglas de Firebase solo dejan
+- **Sin contraseñas:** sesión anónima de Firebase y el nombre y la persona de tu partida. **Sin códigos de
+  grupo:** se ve a todos los que juegan (autor, 2026-12-15). Las reglas de Firebase solo dejan
   escribir a cada uno lo suyo.
 - **La configuración web de Firebase no es secreta** (va en el código de todas las webs que lo usan). La
   seguridad la ponen las reglas y, más adelante, App Check, como en Beep Run Club.
@@ -86,3 +86,27 @@ cambiar de casilla y cada uno solo escucha su zona.
    imposible.
 6. **Los 2 contra 2 duros, en el posjuego:** una isla o zona tipo torre de combates. Se diseña al terminar el
    juego.
+
+## O2, cómo quedó (2026-12-15)
+
+- **Qué se ve** (autor): a todos los que juegan y están en tu isla; dentro de un edificio, solo a los del mismo.
+  Con su persona y su nombre encima. Se conecta solo al empezar a jugar; en Opciones (o en «En línea») se puede
+  jugar sin conexión, y se recuerda en el navegador. «En línea», en el menú, dice quién juega y dónde.
+- **Los datos:** `quien/<uid>` (nombre, persona, sitio y «Lanzarote · Arrecife»; cambia al cambiar de zona) y
+  `pos/<uid>` (sitio, zona, casilla relativa a la zona y hacia dónde mira; cambia al pisar otra casilla). Cada
+  uno escucha solo las `pos` de su sitio (`orderByChild('l')`, con su índice en las reglas). Al cerrar la pestaña
+  se borran solas (`onDisconnect`), y se vuelven a pedir al reconectar.
+- **Código:** `src/core/presencia.ts` (puro: qué se envía y qué se acepta de otro; `tests/presencia.test.ts`),
+  `src/sistemas/red/` (la conexión, cargada aparte: 69 KB comprimidos, solo al conectarse) y las figuras de los
+  demás en «personaje» (`ponerOtro`), que andan hacia su casilla y saltan si están a más de 4.
+- **Reglas:** `database.rules.json`. Cada uno escribe solo lo suyo y con la forma del juego; sin sesión no se
+  lee nada. Probadas en el emulador (`pruebas-red/`, `npm test` allí: 4 pruebas).
+- **Prueba con dos navegadores** (`pruebas-red/dos-navegadores.mjs`, contra el emulador): los dos se conectan,
+  cada uno ve al otro y, al cerrar uno, el otro deja de verlo.
+- **En duda:** el gasto real, a medir con el uso (la consola de Firebase, «Uso»); y si muchos desconocidos
+  encontraran la web, el plan gratuito admite 100 conexiones a la vez (al pasarse, se apaga hasta el mes siguiente,
+  sin cobrar). Si hiciera falta, se vuelve a los códigos de grupo.
+- **Avisos de `npm audit` (2026-12-15):** 4 «altos» en `@grpc/grpc-js`, que solo usa Firestore en Node. El juego
+  no lo carga (en el trozo publicado solo aparece su nombre). Se arreglan con `firebase` 13.5.1, de un día de vida:
+  se queda la 13.4.0 y se sube cuando tenga dos semanas.
+

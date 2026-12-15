@@ -21,6 +21,8 @@ export interface MapaEventos {
   'dialogo:abrir': { guionId: string };
   'dialogo:cerrar': { guionId: string; eleccion?: number };
   'guardado:hecho': Record<string, never>;
+  /** La lista de quién juega en línea ha cambiado (sistemas/red): el menú la repinta si está abierta. */
+  'red:cambio': Record<string, never>;
   'calidad:cambio': { nivel: NivelCalidad };
   'objeto:recogido': { id: string; objeto: string };
   /** Se acaba de elegir la inicial en el museo. */

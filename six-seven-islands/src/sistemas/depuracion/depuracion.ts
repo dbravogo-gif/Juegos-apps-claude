@@ -27,6 +27,8 @@ export interface EstadoVisible {
 
 export interface GanchosJuego {
   estado(): EstadoVisible;
+  /** La presencia en línea (sistemas/red): cómo va la conexión, quién juega y a quién se ve. */
+  enLinea(): { estado: string; fallo: string; lista: { nombre: string; donde: string; yo: boolean }[]; vistos: string[] } | null;
   semilla(n: number | string): void;
   poner(estado: unknown): void;
   /** Viaja en barco a otra isla, como al decir que sí al marinero (recarga la página). */
@@ -95,6 +97,12 @@ export class Depuracion implements Subsistema {
           backend: this.render.backend,
           partida: p,
         };
+      },
+      enLinea: () => {
+        if (!ctx.tiene('red')) return null;
+        const red = ctx.get<Subsistema & { estado: string; fallo: string; lista(): { nombre: string; donde: string; yo: boolean }[] }>('red');
+        const vistos = ctx.tiene('personaje') ? ctx.get<Subsistema & { otrosPresentes(): string[] }>('personaje').otrosPresentes() : [];
+        return { estado: red.estado, fallo: red.fallo, lista: red.lista(), vistos };
       },
       semilla: (n) => {
         ctx.rng.s = crearRng(n).s;

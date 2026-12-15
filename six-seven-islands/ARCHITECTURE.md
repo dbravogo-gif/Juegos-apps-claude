@@ -157,7 +157,7 @@ export class Sistema implements Subsistema {
 | `animaciones` | `src/sistemas/animaciones/` | Herramienta, no juego: con `?animaciones`, la prueba de animar criaturas con los esqueletos de Meshy (`src/arte/huesos.ts`), con huesos y sin ellos, repitiendo lo que hacen en combate |
 | `prueba` | `src/sistemas/prueba/` | **Temporal:** la vitrina de la prueba de arte (`F04`), con `?vitrina`. Se queda para probar los modelos de Meshy; se borra cuando las criaturas entren en el juego |
 | `audio` | `src/sistemas/audio/` | El sonido generado por código. Llegará después |
-| `red` | `src/sistemas/red/` | Presencia, retos y cooperativo. Llegará en la fase online |
+| `red` | `src/sistemas/red/` | El online (ONLINE.md). Hoy, la presencia (O2): sesión anónima de Firebase (`firebase.ts`, cargado aparte), publica tu casilla al cambiar y escucha las de tu isla o edificio; las figuras las pone «personaje» (`ponerOtro`). Lo puro, en `core/presencia.ts`; las reglas, en `database.rules.json`. Después, retos y cooperativo |
 
 ## Eventos entre subsistemas
 
@@ -173,6 +173,7 @@ export class Sistema implements Subsistema {
 | `dialogo:abrir` | `{ guionId }`: el id del personaje, o `aviso`, `objeto` o `puerta` | `partida` |
 | `dialogo:cerrar` | `{ guionId, eleccion? }` | `partida` |
 | `guardado:hecho` | `{}` | `partida` |
+| `red:cambio` | `{}`: la lista de quién juega ha cambiado | `red` |
 | `entrenador:visto` | `{ id }` | `partida` |
 | `drama:empieza` | `{ id, zona }` | `partida` (empieza una escena de revelación, `core/drama.ts`) |
 | `drama:paso` | `{ paso, zona }` | `partida` (cada paso de la escena: luz, foco, temblor, cámara, rótulo…) |

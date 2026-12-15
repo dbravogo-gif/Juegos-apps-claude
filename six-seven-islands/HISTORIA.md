@@ -72,6 +72,8 @@ No salen marcas: el móvil tiene una aplicación de mensajes sin nombre.
 - **No hay seis elegidos de hoy:** solo los de hace 50 años. Tú vas con tu compañera. Las otras cinco ramas
   solo se nombran; los que desentierran reliquias son de la tuya. (El autor no quiere cargar el juego.)
 - **El segundo amigo** es de otro pueblo: duda en La Gomera porque la rama de *su* pueblo le pide que se una.
+- **El señor se llama Don Tanausú** (autor, 2026-12-15). Las reliquias y la historia del líder de El Hierro,
+  como en `HISTORIA-DUDAS.md` («Cerrado después»).
 - **Tu compañera desciende de la criatura del señor;** te lo dice en el Roque de los Muchachos.
 - **El señor vuelve al final:** al poner las reliquias, los círculos se encienden, pero la puerta de la cueva de
   antes de la Liga no se abre hasta que él llega y la abre con unas palabras mágicas guanches.

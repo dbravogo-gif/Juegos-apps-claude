@@ -46,6 +46,7 @@ import { planoIsla, type Plano } from '../mapa/plano';
 import type { Ctx, Subsistema } from '../../motor/motor';
 import type { Entrada } from '../entrada/entrada';
 import type { Partida } from '../partida/partida';
+import type { Red } from '../red/red';
 import { EFECTOS, sonidoActivo, type NombreEfecto } from '../sonido/sonido';
 import { EFECTOS_CANDIDATOS, candidatos } from '../sonido/efectos-grabados';
 
@@ -62,6 +63,8 @@ type Pantalla =
   | 'medallero'
   | 'mapa'
   | 'opciones'
+  // Quién juega en línea y dónde (ONLINE.md, O2).
+  | 'enlinea'
   | 'exportar'
   | 'importar'
   | 'sonidos'
@@ -113,6 +116,7 @@ const ATRAS: Partial<Record<Pantalla, Pantalla>> = {
   medallero: 'principal',
   mapa: 'principal',
   opciones: 'principal',
+  enlinea: 'principal',
   exportar: 'opciones',
   importar: 'opciones',
   sonidos: 'opciones',
@@ -441,6 +445,14 @@ export class Menu implements Subsistema {
     };
     this.quitar.push(
       ctx.eventos.on('menu:abrir', abrirDesdeFuera('principal')),
+      // La lista de quién juega cambia sola: se repinta si está a la vista, sin mover la elección.
+      ctx.eventos.on('red:cambio', () => {
+        if (this.pantalla !== 'enlinea' && this.pantalla !== 'principal') return;
+        const e = this.eleccion;
+        this.abrir(this.pantalla);
+        this.eleccion = Math.min(e, this.opciones.length - 1);
+        this.pintar();
+      }),
       ctx.eventos.on('tienda:abrir', ({ discos }) => {
         this.discos = !!discos;
         abrirDesdeFuera('tienda')();
@@ -550,7 +562,8 @@ export class Menu implements Subsistema {
           },
           { texto: 'Medallero', detalle: `${ganadas} de ${MEDALLAS.length} pintaderas. Se gana una en el gimnasio de cada isla.`, activa: true, elegir: () => this.abrir('medallero') },
           { texto: 'Mapa', detalle: `${this.partida.datos.nombre}, con tu posición.`, activa: true, elegir: () => this.abrir('mapa') },
-          { texto: 'Opciones', detalle: 'Sonido, velocidad, controles, exportar o importar la partida y empezar otra.', activa: true, elegir: () => this.abrir('opciones') },
+          { texto: 'En línea', detalle: this.detalleRed(), activa: true, elegir: () => this.abrir('enlinea') },
+          { texto: 'Opciones', detalle: 'Sonido, velocidad, en línea, controles, exportar o importar la partida y empezar otra.', activa: true, elegir: () => this.abrir('opciones') },
           ...(this.partida.desarrollador
             ? [{ texto: 'Desarrollador', detalle: 'Viajar a una zona, añadir criaturas, almendrados para subir de nivel…', activa: true, elegir: () => this.abrir('desarrollador') }]
             : []),
@@ -704,9 +717,21 @@ export class Menu implements Subsistema {
         this.opciones = [{ texto: 'Volver', activa: true, elegir: () => this.abrir('principal') }];
         this.pintarMapa();
         break;
+      case 'enlinea': {
+        this.titulo.textContent = 'En línea';
+        const red = this.red();
+        const quienes = red?.lista() ?? [];
+        this.opciones = [
+          ...quienes.map((q) => ({ texto: q.yo ? `${q.nombre} (tú)` : q.nombre, detalle: q.donde, activa: true, elegir: () => undefined })),
+          this.opcionEnLinea('enlinea'),
+          { texto: 'Volver', detalle: 'Al menú.', activa: true, elegir: () => this.abrir('principal') },
+        ];
+        break;
+      }
       case 'opciones':
         this.titulo.textContent = 'Opciones';
         this.opciones = [
+          this.opcionEnLinea('opciones'),
           {
             texto: `Sonido: ${sonidoActivo() ? 'activado' : 'silenciado'}`,
             detalle: 'Actívalo o siléncialo. Se recuerda en este navegador.',
@@ -1442,6 +1467,42 @@ export class Menu implements Subsistema {
   }
 
   /** La columna de opciones y, en el menú de pausa, el panel de la izquierda. */
+  private red(): Red | null {
+    return this.ctx.tiene('red') ? this.ctx.get<Red>('red') : null;
+  }
+
+  /** Lo que dice «En línea» en el menú: si estás conectado y cuántos juegan. */
+  private detalleRed(): string {
+    const red = this.red();
+    if (!red || !red.enLinea) return 'Juegas sin conexión. Actívalo aquí para ver a los demás que juegan.';
+    if (red.estado === 'conectado') {
+      const otros = red.lista().filter((q) => !q.yo).length;
+      return otros ? `${otros === 1 ? 'Juega 1 más' : `Juegan ${otros} más`}: quién y dónde. A los de tu isla los ves andar.` : 'Conectado. Ahora no juega nadie más.';
+    }
+    if (red.estado === 'error') return `No se pudo conectar (se vuelve a probar solo): ${red.fallo}`;
+    return 'Conectando…';
+  }
+
+  /** Jugar en línea o sin conexión: en Opciones y en «En línea». */
+  private opcionEnLinea(vuelta: 'opciones' | 'enlinea'): Opcion {
+    const red = this.red();
+    const si = red?.enLinea ?? false;
+    return {
+      texto: `En línea: ${si ? 'sí' : 'no'}`,
+      detalle: si
+        ? 'Te ven los que juegan en tu isla, con tu nombre, y tú a ellos. Elígelo para jugar sin conexión. Se recuerda en este navegador.'
+        : 'Juegas sin conexión: nadie te ve. Elígelo para volver a jugar en línea.',
+      activa: Boolean(red),
+      elegir: () => {
+        red?.alternar();
+        const e = this.eleccion;
+        this.abrir(vuelta);
+        this.eleccion = Math.min(e, this.opciones.length - 1);
+        this.pintar();
+      },
+    };
+  }
+
   private pintar(): void {
     const tienda = ESTILO_TIENDA.has(this.pantalla);
     if (REJILLA.has(this.pantalla)) {

@@ -53,6 +53,7 @@ import { figuraCriatura, materialColor } from '../../arte/criaturas3d';
 import { MODELO_DE } from '../../data/combate-prueba';
 import { figuraEstela, figuraPermafrost, type Estela, type Permafrost } from '../../arte/estelas';
 import { glifoEncendido } from '../../core/glifos';
+import { acercar } from '../../core/presencia';
 
 import { PERSONAS, PERSONA_JUGADOR, personaDe, type DefPersona, type NombrePersona } from '../../arte/personas';
 import type { Ctx, Subsistema } from '../../motor/motor';
@@ -181,6 +182,19 @@ function modeloDe(p: DefPersonaje): string {
   return 'Rogue_Hooded';
 }
 
+/** Otro jugador en línea, tal como se dibuja. */
+interface Otro {
+  persona: NombrePersona;
+  nombre: string;
+  figura: Figura | null;
+  etiqueta: Sprite | null;
+  /** Dónde se dibuja ahora y adónde va (casillas del mundo, con decimales mientras anda). */
+  actual: { x: number; y: number } | null;
+  objetivo: { x: number; y: number };
+  mira: Direccion;
+  giro: number;
+}
+
 export class Personaje implements Subsistema {
   static readonly id = 'personaje';
   static readonly deps: readonly string[] = ['render', 'partida', 'mundo'];
@@ -201,6 +215,12 @@ export class Personaje implements Subsistema {
   private figuras: Figura[] = [];
   /** Los personajes por id, con hacia dónde miran normalmente, para girarlos al hablar. */
   private porId = new Map<string, { figura: Figura; giro: number; tumbado?: boolean }>();
+  /**
+   * Los demás jugadores en línea (sistemas/red, ONLINE.md O2), por su id: solo los de tu mismo sitio.
+   * Andan hacia la casilla que anuncian, con su nombre encima; no chocan con nada.
+   */
+  private otros = new Map<string, Otro>();
+  private escena!: Object3D;
   /** Todos los personajes con figura, por id: para saber si su vista se dibuja. */
   private defs = new Map<string, DefPersonaje>();
   /** Las leyendas, por id, con la altura de su suelo (para las escenas). */
@@ -268,6 +288,7 @@ export class Personaje implements Subsistema {
   async init(ctx: Ctx): Promise<void> {
     this.partida = ctx.get<Partida>('partida');
     this.mundo = ctx.get<Mundo>('mundo');
+    this.escena = ctx.escena;
     const m = this.partida.mundo;
     const modelos = new Map<string, GLTF>();
     const cargar = async (nombre: string) => {
@@ -979,6 +1000,7 @@ export class Personaje implements Subsistema {
       pos.needsUpdate = true;
     }
     this.andarCaminatas(dt);
+    if (this.otros.size) this.moverOtros(dt);
     for (const f of this.figuras) {
       f.mezclador.update(dt);
       // Respirar: un 1,2 % de alto, sin tocar los pies (la base está en el origen).
@@ -1012,7 +1034,117 @@ export class Personaje implements Subsistema {
     }
   }
 
+  /**
+   * Otro jugador en tu sitio (lo llama «red»): dónde está, en casillas del mundo, con su persona y su
+   * nombre. La primera vez se carga su figura; si cambia de persona, se rehace.
+   */
+  ponerOtro(id: string, persona: string, nombre: string, x: number, y: number, mira: Direccion): void {
+    const p = (persona in PERSONAS ? persona : PERSONA_JUGADOR) as NombrePersona;
+    let o = this.otros.get(id);
+    if (o && o.persona !== p) {
+      this.quitarOtro(id);
+      o = undefined;
+    }
+    if (!o) {
+      const nuevo: Otro = { persona: p, nombre: '', figura: null, etiqueta: null, actual: null, objetivo: { x, y }, mira, giro: GIRO[mira] };
+      this.otros.set(id, nuevo);
+      void this.figuraPersona(p).then((f) => {
+        if (this.otros.get(id) !== nuevo) {
+          this.figuras = this.figuras.filter((g) => g !== f);
+          return;
+        }
+        nuevo.figura = f;
+        this.escena.add(f.raiz);
+        if (nuevo.etiqueta) f.raiz.add(nuevo.etiqueta);
+      });
+      o = nuevo;
+    }
+    o.objetivo = { x, y };
+    o.mira = mira;
+    if (o.nombre !== nombre) {
+      o.nombre = nombre;
+      this.ponerEtiqueta(o);
+    }
+  }
+
+  /** Se va (cambió de sitio, se desconectó o apagaste el online). */
+  quitarOtro(id: string): void {
+    const o = this.otros.get(id);
+    if (!o) return;
+    this.otros.delete(id);
+    if (o.figura) {
+      o.figura.mezclador.stopAllAction();
+      o.figura.raiz.removeFromParent();
+      this.figuras = this.figuras.filter((f) => f !== o.figura);
+    }
+    this.quitarEtiqueta(o);
+  }
+
+  /** Los ids de los que se ven ahora. */
+  otrosPresentes(): string[] {
+    return [...this.otros.keys()];
+  }
+
+  /** El nombre encima de la cabeza: texto en un lienzo, siempre delante (como la exclamación). */
+  private ponerEtiqueta(o: Otro): void {
+    this.quitarEtiqueta(o);
+    const lienzo = document.createElement('canvas');
+    lienzo.width = 256;
+    lienzo.height = 64;
+    const g = lienzo.getContext('2d')!;
+    g.font = '700 34px system-ui, sans-serif';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    const ancho = Math.min(248, g.measureText(o.nombre).width + 28);
+    g.fillStyle = 'rgba(43, 35, 64, 0.78)';
+    g.beginPath();
+    g.roundRect(128 - ancho / 2, 8, ancho, 48, 24);
+    g.fill();
+    g.fillStyle = '#fffaf2';
+    g.fillText(o.nombre, 128, 33, 232);
+    const t = new CanvasTexture(lienzo);
+    t.colorSpace = SRGBColorSpace;
+    const m = new SpriteNodeMaterial({ map: t, transparent: true, depthTest: false });
+    const s = new Sprite(m);
+    s.scale.set(1.6, 0.4, 1);
+    s.position.y = ALTO + 0.35;
+    s.renderOrder = 19;
+    o.etiqueta = s;
+    o.figura?.raiz.add(s);
+  }
+
+  private quitarEtiqueta(o: Otro): void {
+    if (!o.etiqueta) return;
+    o.etiqueta.removeFromParent();
+    const m = o.etiqueta.material as SpriteNodeMaterial;
+    m.map?.dispose();
+    m.dispose();
+    o.etiqueta = null;
+  }
+
+  /** Cada uno anda hacia su casilla a la velocidad del jugador, sobre el suelo, y mira a donde va. */
+  private moverOtros(dt: number): void {
+    const m = this.partida.activo();
+    for (const o of this.otros.values()) {
+      const f = o.figura;
+      if (!f) continue;
+      const antes = o.actual ?? o.objetivo;
+      const ahora = acercar(antes, o.objetivo, VELOCIDAD * dt);
+      o.actual = ahora;
+      const anda = ahora.x !== antes.x || ahora.y !== antes.y;
+      const suelo = pies(m.casillas.get(clave(Math.round(ahora.x), Math.round(ahora.y))));
+      f.raiz.position.set(ahora.x, suelo, ahora.y);
+      let objetivo = anda ? Math.atan2(ahora.x - antes.x, ahora.y - antes.y) : GIRO[o.mira];
+      while (objetivo - o.giro > Math.PI) objetivo -= Math.PI * 2;
+      while (objetivo - o.giro < -Math.PI) objetivo += Math.PI * 2;
+      o.giro += (objetivo - o.giro) * Math.min(1, dt * 18 || 1);
+      f.raiz.rotation.y = o.giro;
+      this.animar(f, anda ? f.andar || f.parado : f.parado);
+    }
+  }
+
   dispose(): void {
+    for (const id of [...this.otros.keys()]) this.quitarOtro(id);
     for (const q of this.quitar) q();
     for (const f of this.figuras) f.mezclador.stopAllAction();
     for (const o of this.objetos) o.removeFromParent();
