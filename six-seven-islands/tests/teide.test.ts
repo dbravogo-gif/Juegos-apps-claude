@@ -114,7 +114,7 @@ describe('el Teide por dentro: las salas', () => {
 
   it('cada soldado obligatorio corta su sala: sin pasar por lo que ve, no se sube', () => {
     const todo = new Set<Condicion>([...vencidos(...Object.keys(ENTRENADORES_TEIDE)), 'sello-abierto', 'chano-huye']);
-    const arriba: Record<string, string> = { 'teide-galerias': '10,0', 'teide-lago': '17,0', 'teide-camara': '9,0' };
+    const arriba: Record<string, string> = { 'teide-galerias': '10,0', 'teide-lago': '17,0', 'teide-camara': '9,0', 'teide-estacion': '8,1' };
     let n = 0;
     for (const s of SALAS_TEIDE) {
       const m = mundo(s.id);
@@ -127,7 +127,7 @@ describe('el Teide por dentro: las salas', () => {
         expect(corta, `${p.id} se esquiva`).toBe(true);
       }
     }
-    expect(n).toBe(5);
+    expect(n).toBe(6);
   });
 
   it('cada sala tiene gente u objetos, y quien cura o vende existe', () => {

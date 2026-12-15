@@ -128,8 +128,8 @@ export const RECORRIDOS: readonly Recorrido[] = [
       { zona: 'teide-galerias', entrenadores: [f('soldado-galerias-1'), f('soldado-galerias-2'), f('soldado-galerias-3')] },
       { zona: 'teide-lago', entrenadores: [f('soldado-lago')] },
       { zona: 'teide-camara', entrenadores: [o('soldado-camara-1'), f('soldado-camara-2')] },
-      // El teleférico a la cumbre y la Liga, un guardián por piso y el campeón arriba.
-      { zona: 'cumbre', entrenadores: [f('aspirante-cumbre-1'), o('aspirante-cumbre-2')] },
+      // Los aspirantes de la estación vieja; luego el teleférico a la cumbre y la Liga, un guardián por piso y el campeón arriba.
+      { zona: 'teide-estacion', entrenadores: [f('aspirante-cumbre-1'), o('aspirante-cumbre-2')] },
       { zona: 'liga-volcan', entrenadores: [f('guardiana-volcan')] },
       { zona: 'liga-tormenta', entrenadores: [f('guardian-tormenta')] },
       { zona: 'liga-laurisilva', entrenadores: [f('guardiana-laurisilva')] },

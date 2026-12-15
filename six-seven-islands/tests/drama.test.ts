@@ -4,7 +4,7 @@ import { avanzarEscena, duracion, empezar, encuadreEn, escenaEn, oscuridadDe, vi
 import { ESCENAS_TENERIFE, GUARDIANES_DE_PISO, PENUMBRAS_TENERIFE, ENCUADRES_TENERIFE } from '../src/data/escenas';
 import { TENERIFE } from '../src/data/islas';
 import { EFECTOS } from '../src/sistemas/sonido/sonido';
-import { caminoHasta, clave, construirInterior, deClave, transitable, type Personaje as DefPersonaje } from '../src/core/mundo';
+import type { Personaje as DefPersonaje } from '../src/core/mundo';
 
 const prueba: DefEscena = {
   id: 'p',
@@ -81,7 +81,7 @@ describe('las escenas de Tenerife', () => {
       const nombrados = [
         ...e.pasos.flatMap((p) => (p.tipo === 'camara' && p.personaje ? [p.personaje] : p.tipo === 'aparecer' || p.tipo === 'girar' ? [p.personaje] : p.tipo === 'aliento' ? [p.hacia] : [])),
         ...(e.antes ?? []).map((a) => a.personaje),
-        ...(e.luego ? ['hablar' in e.luego ? e.luego.hablar : e.luego.reta] : []),
+        ...(e.luego ? [e.luego.hablar] : []),
       ];
       for (const id of nombrados) expect(ids.has(id), `${id} en ${e.zona}`).toBe(true);
       for (const p of e.pasos) if (p.tipo === 'sonido') expect(p.nombre in EFECTOS, p.nombre).toBe(true);
@@ -155,42 +155,27 @@ describe('las escenas de Tenerife', () => {
     }
   });
 
-  it('la cima: el campeón espera de espaldas y se gira; tras la escena, reta', () => {
+  it('la cima: el campeón espera de espaldas y se gira; tras la escena, espera a que le hables', () => {
     const e = ESCENAS_TENERIFE.find((q) => q.id === 'liga-cima')!;
     expect(e.antes).toEqual([{ personaje: 'amigo-liga', mira: 'n' }]);
     expect(e.pasos.some((p) => p.tipo === 'girar' && p.mira === 's')).toBe(true);
-    expect(e.luego).toEqual({ hablar: 'amigo-liga' });
+    expect(e.luego).toBeUndefined();
     // Antes no se dice quién es: el rótulo lleva su nombre, que sale al darse la vuelta.
     const i = e.pasos.findIndex((p) => p.tipo === 'girar');
     expect(e.pasos.findIndex((p) => p.tipo === 'rotulo')).toBeGreaterThan(i);
   });
 });
 
-describe('el guardián de cada piso', () => {
-  // Probador, 2026-12-15: si entrabas de lado, la escena acababa y el guardián no venía.
-  for (const e of ESCENAS_TENERIFE.filter((q) => q.luego && 'reta' in q.luego)) {
-    it(`${e.id}: viene a retarte desde cualquier casilla que dispara la escena`, () => {
-      const def = TENERIFE.interiores.find((q) => q.id === e.zona)!;
-      const m = construirInterior(def, { x: 0, y: 0 });
-      const g = def.personajes.find((p) => p.id === (e.luego as { reta: string }).reta)!;
-      expect(g.entrenador, g.id).toBeTruthy();
-      let probadas = 0;
-      for (let y = e.y[0]; y <= e.y[1]; y++) {
-        for (let x = e.x[0]; x <= e.x[1]; x++) {
-          if (!transitable(m, x, y) || (x === g.x && y === g.y)) continue;
-          probadas++;
-          const junto = Math.abs(x - g.x) + Math.abs(y - g.y) === 1;
-          const camino = caminoHasta(m, e.zona, g, x, y);
-          expect(junto || camino.length > 0, `${g.id} hasta ${x},${y}`).toBe(true);
-          if (camino.length) {
-            // Acaba a tu lado, sin pisarte.
-            const [fx, fy] = deClave(camino.at(-1)!);
-            expect(Math.abs(fx - x) + Math.abs(fy - y)).toBe(1);
-            expect(camino).not.toContain(clave(x, y));
-          }
-        }
-      }
-      expect(probadas).toBeGreaterThan(5);
-    });
-  }
+describe('los de la Liga no te buscan', () => {
+  // Autor, 2026-12-15: «no deben detectarte y caminar hacia ti; solo esperar a que hables con ellos».
+  // Hablarles lleva a su combate (sistemas/combate, al cerrar el diálogo con un entrenador no vencido).
+  const salas = TENERIFE.interiores.filter((s) => s.id.startsWith('liga-'));
+  it('ninguno ve: visión 0', () => {
+    const entrenadores = salas.flatMap((s) => (s.personajes ?? []).filter((p) => p.entrenador));
+    expect(entrenadores.length).toBe(8);
+    for (const p of entrenadores) expect(p.entrenador!.vision, p.id).toBe(0);
+  });
+  it('ninguna escena de la Liga les hace venir ni hablar solos', () => {
+    for (const e of ESCENAS_TENERIFE.filter((q) => q.zona.startsWith('liga-'))) expect(e.luego, e.id).toBeUndefined();
+  });
 });

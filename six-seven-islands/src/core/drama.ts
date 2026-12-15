@@ -52,11 +52,8 @@ export interface DefEscena {
   /** Cómo mira alguien mientras no se ha visto la escena (el campeón, de espaldas). Solo se ve. */
   antes?: readonly { personaje: string; mira: Direccion }[];
   pasos: readonly PasoEscena[];
-  /**
-   * Al acabar: hablar con alguien (la leyenda, el campeón), que lleva a su combate; o que un entrenador
-   * venga a retarte aunque no te vea (el guardián de cada piso).
-   */
-  luego?: { hablar: string } | { reta: string };
+  /** Al acabar: hablar con alguien (la leyenda), que lleva a su combate. */
+  luego?: { hablar: string };
 }
 
 /** La condición que se cumple al ver una escena (y que hace aparecer a quien surge en ella). */

@@ -778,35 +778,6 @@ export function caminoHastaTi(m: Mundo, zona: string, p: Personaje, x: number, y
   return i > 0 ? vistas.slice(0, i) : [];
 }
 
-/**
- * El camino más corto (sin cruzar a nadie) desde un personaje hasta una casilla junto a x, y, sin la suya.
- * Para quien viene a por ti aunque no te vea en línea recta: el guardián de un piso al acabar su escena
- * (probador, 2026-12-15: si entrabas de lado, no venía). Vacío si ya está a tu lado o no hay camino.
- */
-export function caminoHasta(m: Mundo, zona: string, p: Personaje, x: number, y: number, condiciones?: readonly Condicion[]): number[] {
-  const desde = enIsla(m, zona, p.x, p.y);
-  const meta = clave(x, y);
-  const op: OpcionesPaso = { condiciones: new Set(condiciones ?? []) };
-  const previo = new Map<number, number>([[desde, desde]]);
-  const cola = [desde];
-  for (let i = 0; i < cola.length; i++) {
-    const k = cola[i];
-    const [cx, cy] = deClave(k);
-    if (VECINOS.some(([dx, dy]) => clave(cx + dx, cy + dy) === meta)) {
-      const camino: number[] = [];
-      for (let c = k; c !== desde; c = previo.get(c)!) camino.unshift(c);
-      return camino;
-    }
-    for (const [dx, dy] of VECINOS) {
-      const v = clave(cx + dx, cy + dy);
-      if (v === meta || previo.has(v) || !transitable(m, cx + dx, cy + dy, op)) continue;
-      previo.set(v, k);
-      cola.push(v);
-    }
-  }
-  return [];
-}
-
 /** Casillas pisables de la zona `a` que tocan una casilla pisable de la zona `b`. */
 export function conexiones(m: Mundo, a: string, b: string): number[] {
   const res: number[] = [];

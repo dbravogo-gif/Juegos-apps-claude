@@ -6,6 +6,7 @@ import { alcanzables, clave, construirInterior, construirMundo, deClave, transit
 import { SALAS_LIGA, TIPOS_GUARDIAN } from '../src/data/liga';
 import { ENTRENADORES_LIGA, GUION_LIGA } from '../src/data/guion-liga';
 import { GUION_TEIDE } from '../src/data/guion-teide';
+import { ESTACION_VIEJA } from '../src/data/cueva-teide';
 import { TENERIFE } from '../src/data/islas';
 import { ISLA_4, PUERTAS_ISLA4 } from '../src/data/isla4';
 import { DATOS_COMBATE_PRUEBA as DATOS } from '../src/data/combate-prueba';
@@ -78,9 +79,9 @@ describe('la Liga: la torre por dentro', () => {
       expect(alPie(llega(m, desde, TODO), arriba), `${id}: vencido, se sube`).toBe(true);
       const sin = new Set([...TODO].filter((c) => c !== `vencido:${GUARDIANES[i]}`));
       expect(alPie(llega(m, desde, sin), arriba), `${id}: sin vencerle, no`).toBe(false);
-      // Y te ve en cuanto das un paso hacia él.
-      const ve = vision(m, id, guardian[0]!);
-      expect(LADOS.some(([dx, dy]) => ve.includes(k(s.entrada.x + dx, s.entrada.y + dy))), `${id}: te ve al llegar`).toBe(true);
+      // No te busca (autor, 2026-12-15): se llega a su lado sin vencerle, para hablarle.
+      expect(vision(m, id, guardian[0]!), `${id}: no ve`).toEqual([]);
+      expect(alPie(llega(m, desde, sin), `${guardian[0]!.x},${guardian[0]!.y}`), `${id}: se llega a hablarle`).toBe(true);
     });
   });
 
@@ -90,7 +91,9 @@ describe('la Liga: la torre por dentro', () => {
     expect(campeon.entrenador?.obligatorio).toBe(true);
     expect(ENTRENADORES_LIGA['amigo-liga']!.rival?.nivel).toBe(64);
     expect(ENTRENADORES_LIGA['amigo-liga']!.condicion).toBe('liga-vencida');
-    expect(vision(mundo('liga-cima'), 'liga-cima', campeon)).toContain(k(cima.entrada.x, cima.entrada.y - 2));
+    // Espera a que le hables (autor, 2026-12-15): no ve, y se llega a su lado desde la escalera.
+    expect(vision(mundo('liga-cima'), 'liga-cima', campeon)).toEqual([]);
+    expect(alPie(llega(mundo('liga-cima'), k(cima.entrada.x, cima.entrada.y), TODO), `${campeon.x},${campeon.y}`)).toBe(true);
     expect(cima.personajes.find((p) => p.id === 'guardiana-cima')?.con).toBe('liga-vencida');
     expect(GUION_LIGA['guardiana-cima']!.some((e) => e.dialogo.efecto?.guagua === 'cumbre')).toBe(true);
     // Chano espera en el vestíbulo hasta entonces, y después, en la cumbre.
@@ -166,22 +169,31 @@ describe('el teleférico y la cumbre', () => {
     expect(TENERIFE.paradas?.cumbre?.zona).toBe('cumbre');
   });
 
-  it('de la estación de arriba se llega a la puerta de la torre, pero no sin pasar por el aspirante', () => {
+  it('la cumbre no tiene entrenadores (autor, 2026-12-15), y de la estación de arriba se llega a la torre', () => {
+    expect(z.personajes.filter((x) => x.entrenador).map((x) => x.id)).toEqual([]);
     const p = TENERIFE.paradas!.cumbre!;
     const desde = enCumbre(p.x, p.y);
     const [px, py] = Object.entries(PUERTAS_ISLA4.cumbre!).find(([, s]) => s === 'liga-vestibulo')![0].split(',').map(Number) as [number, number];
-    const delante = enCumbre(px, py + 1);
-    expect(alcanzables(m, [desde]).has(delante)).toBe(true);
-    const aspirante = z.personajes.find((x) => x.id === 'aspirante-cumbre-1')!;
-    const ve = new Set([enCumbre(aspirante.x, aspirante.y), ...vision(m, 'cumbre', aspirante)]);
-    const r = alcanzables(m, [desde], { prohibidas: ve });
+    expect(alcanzables(m, [desde]).has(enCumbre(px, py + 1))).toBe(true);
     // A la puerta solo se entra desde su casilla de delante (a los lados, dos roques).
-    expect([...LADOS].some(([dx, dy]) => r.has(enCumbre(px + dx, py + dy)))).toBe(false);
     for (const [dx, dy] of LADOS) {
       if (dx === 0 && dy === 1) continue;
       const [x, y] = deClave(enCumbre(px + dx, py + dy));
       expect(transitable(m, x, y), `${dx},${dy}`).toBe(false);
     }
+  });
+
+  it('los aspirantes esperan en la estación vieja: al operario no se llega sin pasar por el primero, y al refugio sí', () => {
+    const e = ESTACION_VIEJA;
+    const me = construirInterior(e, { x: 0, y: 0 });
+    const aspirante = e.personajes.find((x) => x.id === 'aspirante-cumbre-1')!;
+    expect(aspirante.entrenador?.obligatorio).toBe(true);
+    const ve = new Set([k(aspirante.x, aspirante.y), ...vision(me, e.id, aspirante)]);
+    const r = llega(me, k(e.entrada.x, e.entrada.y), new Set(), ve);
+    const pie = (id: string) => { const q = e.personajes.find((x) => x.id === id)!; return alPie(r, `${q.x},${q.y}`); };
+    expect(pie('operario-teleferico')).toBe(false);
+    expect(pie('enfermera-teide')).toBe(true);
+    expect(pie('tendero-teide')).toBe(true);
   });
 
   it('el cráter tiene sus salvajes (56 a 58), y Quetzaón llega tras la Liga, en la sima, y se combate desde su diálogo', () => {

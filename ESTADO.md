@@ -22,8 +22,7 @@ por turnos. Solo ordenador y teclado (2026-11-08). Meshy aprobado para el arte. 
 
 - **Concepto A**, por fases. **Con amigos:** verlos en la misma zona, retarlos 1 contra 1 y unirse en combates
   cooperativos 2 contra 2. El motor admite 2 contra 2 desde el principio.
-- **Six-seven islands** (`six-seven-islands/`): diseño aprobado. Diorama, archipiélago de
-  6 islas + 1 secreta, 200 criaturas, los 15 tipos de Leyendas. Detalle en su `DISENO.md`.
+- **Six-seven islands** (`six-seven-islands/`): 6 islas + 1 secreta, 200 criaturas, 17 tipos (su `DISENO.md`).
 - **Beep Run Club** (`beep-run-club/`): app del club de running de un amigo. Atleta y panel
   del entrenador en modo demo, publicada en `/beep-run-club/`. Sigue Firebase (su `ESTADO.md`).
 
@@ -32,7 +31,8 @@ por turnos. Solo ordenador y teclado (2026-11-08). Meshy aprobado para el arte. 
 1. Hechas: de Lanzarote a La Palma, el Teide por dentro, la cumbre y la Liga. Del 2026-12-15: torre enorme sin
    vuelos, cumbre ampliada, lava y hielo de Meshy, y Quetzaón en la sima (`six-seven-islands/TEIDE-Y-LIGA.md`).
    Meshy: 564 de los 1000 créditos.
-2. Esperan al autor (en `six-seven-islands/`): `REVISION-CRIATURAS.md`, `ANIMACIONES-ATAQUE.md` y `OBJETOS-CLAVE.md`.
+2. Esperan al autor (en `six-seven-islands/`): `ANIMACIONES-ATAQUE.md` (revisado contra ChatGPT, con lo que puede hacer él),
+   `REVISION-CRIATURAS.md` y `OBJETOS-CLAVE.md`. Lo corto: pueblos sin entrenadores y la puerta del hielo.
 3. Después: Soulbiter (la Liga pide El Hierro; cementerio de Taganana), El Hierro y la revisión completa.
 
 ## Pendiente del autor
