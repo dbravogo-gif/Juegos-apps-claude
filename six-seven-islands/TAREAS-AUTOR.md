@@ -26,6 +26,30 @@ Actualizado: 2026-12-15.
   - **En duda, de mi lado:** los de estado que ponen un estado alterado (Sopor, Calambre, Tizne…) van como
     «interacción» sobre el rival, sin nada que viaje. Si en el laboratorio quedan pobres, les añadiré una chispa
     que cruce; lo verás en la entrega 2.
+- **El online (2026-12-15): plan en `ONLINE.md`, espera tu visto bueno.** Empiezo ya por lo que no depende de
+  ti (O1: el combate en red probado sin red). Contesta lo que quieras; lo que no contestes queda como recomiendo:
+  1. **Servicio: Firebase** (recomendado: ya tienes cuenta por Beep Run Club, es gratis y al pasarse del límite
+     se apaga hasta el mes siguiente en vez de cobrar). La alternativa, Supabase, se pausa a los 7 días sin uso.
+  2. **Nivel en los retos:** (a, recomendado) todas al 50, para que gane quien combina mejor y no quien más ha
+     jugado; (b) el nivel real de cada una; (c) todas al de la más baja de los dos equipos.
+  3. **Tiempo para elegir en cada turno:** (a, recomendado) 60 segundos; si se acaba, va el primer ataque con
+     PP; (b) sin límite; (c) 30 segundos.
+  4. **Qué dan los retos:** (a, recomendado) ni experiencia ni dinero, pero se apuntan las victorias entre
+     vosotros; (b) experiencia como un combate normal; (c) nada.
+  5. **Contra quién es el 2 contra 2:** (a, recomendado) seis parejas nuevas y duras, una por isla, que solo
+     luchan en cooperativo; (b) las parejas que ya hay en el mapa, reforzadas; (c) una sala de desafío por rondas.
+  - **Cuando puedas (antes de O2, unos 10 minutos):** crea el proyecto de Firebase. En
+    https://console.firebase.google.com:
+    1. «Crear un proyecto» con el nombre `six-seven-islands`, sin Google Analytics. Uno nuevo, no el del club,
+       para que no compartan límites.
+    2. Authentication → Comenzar → Anónimo → Habilitar.
+    3. Realtime Database → Crear base de datos → Bélgica (`europe-west1`) → Modo bloqueado.
+    4. La rueda → Configuración del proyecto → «Tus apps» → el icono `</>` → apodo `juego` → Registrar. Copia el
+       bloque `firebaseConfig` y pégamelo en el chat. No es secreto: va en el código de todas las webs con
+       Firebase.
+  - **En duda, de mi lado:** Firebase anuncia cambios de precios desde septiembre de 2026, así que los límites
+    se miran otra vez al crear el proyecto. Lo que gasta de verdad se mide en O2. La vista de espectador (O6)
+    espera la entrega 1 del combate visual.
 - **Ningún entrenador en los pueblos (2026-12-15), hecho, con dos dudas tuyas:**
   - **Qué cuenta como pueblo.** He puesto: tres o más edificios y lo que queda a 4 casillas de ellos. Así, los
     parques y playas de las ciudades que quedan más lejos de las casas cuentan como fuera: el parque de Santa

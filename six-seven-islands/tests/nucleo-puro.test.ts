@@ -25,6 +25,15 @@ const PROHIBIDO: [RegExp, string][] = [
   [/from\s+['"]three/, 'Three.js'],
 ];
 
+/**
+ * Lo que puede dar otro resultado en otro navegador (ONLINE.md: los combates en red se resuelven en cada uno
+ * y tienen que salir iguales). Sumar, restar, multiplicar, dividir y la raíz cuadrada son exactos en todos;
+ * las potencias y las funciones trigonométricas o logarítmicas no lo garantiza el estándar.
+ */
+const INEXACTO: RegExp = /\*\*|Math\.(pow|exp|expm1|log\w*|sin|cos|tan|asin|acos|atan2?|sinh|cosh|tanh|cbrt|hypot)\b/;
+/** Solo color de las brillantes: no entra en ningún combate. */
+const SIN_COMBATE = new Set(['brillo.ts']);
+
 describe('núcleo puro', () => {
   const archivos = Object.keys(FUENTES);
 
@@ -37,6 +46,7 @@ describe('núcleo puro', () => {
       // Se quitan los comentarios: pueden nombrar lo prohibido para explicarlo.
       const codigo = FUENTES[archivo].replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
       for (const [patron, que] of PROHIBIDO) expect(codigo, `usa ${que}`).not.toMatch(patron);
+      if (!SIN_COMBATE.has(archivo.slice(RAIZ.length))) expect(codigo, 'usa una potencia o una función que no da igual en todos los navegadores').not.toMatch(INEXACTO);
       for (const [, ruta] of codigo.matchAll(/from\s+['"]([^'"]+)['"]/g)) {
         expect(ruta.startsWith('.'), `importa el paquete «${ruta}»`).toBe(true);
         expect(resolver(archivo, ruta).startsWith(RAIZ), `importa «${ruta}», fuera de src/core`).toBe(true);

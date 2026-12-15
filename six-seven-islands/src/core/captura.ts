@@ -60,7 +60,8 @@ function umbralSacudida(a: number): number {
 export function probabilidadCaptura(d: DatosCaptura): number {
   const a = valorCaptura(d);
   if (a >= 255) return 1;
-  return (umbralSacudida(a) / 65536) ** 4;
+  const p = umbralSacudida(a) / 65536;
+  return p * p * (p * p);
 }
 
 /** Cuatro comprobaciones; `sacudidas` (0–3) es para la animación. */

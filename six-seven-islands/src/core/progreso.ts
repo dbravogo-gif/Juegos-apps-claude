@@ -8,7 +8,7 @@ export const MAX_MOVIMIENTOS = 4;
 
 /** Curva de experiencia media: el nivel al cubo. */
 export function expParaNivel(nivel: number): number {
-  return nivel <= 1 ? 0 : nivel ** 3;
+  return nivel <= 1 ? 0 : nivel * nivel * nivel;
 }
 
 /**

@@ -799,8 +799,10 @@ function ejecutarMovimiento(
   const efectos = mov.efectos ?? [];
 
   if (efectos.some((f) => f.tipo === 'proteger')) {
-    // Seguido sale cada vez peor: 1, 1/3, 1/9…
-    if (probabilidad(e.rng, 100 / 3 ** vol.usosProteger)) {
+    // Seguido sale cada vez peor: 1, 1/3, 1/9… (multiplicando, no con `**`: igual en todos los navegadores, ONLINE.md).
+    let divisor = 1;
+    for (let i = 0; i < vol.usosProteger; i++) divisor *= 3;
+    if (probabilidad(e.rng, 100 / divisor)) {
       vol.protegido = true;
       vol.usosProteger += 1;
       ev.push({ tipo: 'protege', ref, nombre });

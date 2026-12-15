@@ -219,7 +219,7 @@ la zona siguiente**. El fallo **le devuelve al refugio con menos dinero**.
 3. **Combates cooperativos 2 contra 2** contra rivales difíciles.
 
 Cada combate es determinista con una semilla compartida: solo viajan las decisiones de cada
-turno. El servicio de tiempo real gratuito se elige al llegar a esa fase.
+turno. Servicio propuesto: Firebase Realtime Database, gratis (`ONLINE.md`, a falta del sí del autor).
 
 **Cómo se comparte el mundo** (autor, a través del análisis de ChatGPT, 2026-12-15):
 
