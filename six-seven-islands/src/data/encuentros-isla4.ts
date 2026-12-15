@@ -27,7 +27,7 @@ export const ENCUENTROS_ISLA4: TablaEncuentros = {
     { especie: 'c074', nivel: [54, 56], peso: 15 },
     { especie: 'c002-3', nivel: [54, 56], peso: 15 },
   ],
-  // La cámara de Magecora: lo oscuro y lo espectral que atrae el corazón de lava. Tibicena, el perro
+  // La cámara de Guayota: lo oscuro y lo espectral que atrae el corazón de lava. Tibicena, el perro
   // demonio del Teide de las leyendas guanches, tiene aquí su casa.
   'teide-camara': [
     { especie: 'c078', nivel: [55, 57], peso: 20 },
@@ -59,13 +59,13 @@ export const ENCUENTROS_ISLA4: TablaEncuentros = {
     { especie: 'c031-2', nivel: [26, 28], peso: 20 },
     { especie: 'c072', nivel: [28, 28], peso: 5 },
   ],
-  // La laurisilva de Anaga: bichos, sombras y lo que vuela entre la niebla.
+  // La laurisilva de Anaga: bichos, sombras y lo que vuela entre la niebla. Sin Beetlex: es la evolución de
+  // un fósil, Geods (autor, 2026-12-15).
   anaga: [
     { especie: 'c001-1', nivel: [27, 30], peso: 30 },
     { especie: 'c030-1', nivel: [27, 30], peso: 25 },
     { especie: 'c032-2', nivel: [28, 30], peso: 15 },
     { especie: 'c007-2', nivel: [27, 30], peso: 15 },
-    { especie: 'c061-2', nivel: [27, 30], peso: 15 },
     // Bichos del bosque (autor, 2026-12-13: los bichos, en parte en los bosques, si cuadran por nivel).
     { especie: 'c005-2', nivel: [27, 29], peso: 15 },
   ],

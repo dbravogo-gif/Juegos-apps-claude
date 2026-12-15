@@ -189,7 +189,7 @@ export type Condicion =
   | `brote:${string}`
   /** Has abierto la puerta del Sello (Las Cañadas) venciendo a Chano: se entra al corazón del Teide (TEIDE-Y-LIGA.md). */
   | 'sello-abierto'
-  /** Has visto a Chano fallar ante la cámara de Magecora y huir por el teleférico (el corazón del Teide). */
+  /** Has visto a Chano fallar ante la cámara de Guayota y huir por el teleférico (el corazón del Teide). */
   | 'chano-huye'
   /** Has ganado la Liga, en la torre de la cumbre del Teide: despiertan las leyendas que faltan. */
   | 'liga-vencida';

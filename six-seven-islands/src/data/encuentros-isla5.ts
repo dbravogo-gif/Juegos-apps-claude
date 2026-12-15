@@ -14,11 +14,11 @@ export const ENCUENTROS_ISLA5: TablaEncuentros = {
     // Silbador, su primera forma (evoluciona a los 44; autor, 2026-12-13: llegó el lote de La Gomera).
     { especie: 'c006-1', nivel: [38, 40], peso: 15 },
   ],
-  // La laurisilva de Garajonay, con niebla: plantas, bichos y lo que vuela entre los laureles.
+  // La laurisilva de Garajonay, con niebla: plantas, bichos y lo que vuela entre los laureles. Sin Beetlex, que
+  // es de fósil (autor, 2026-12-15).
   garajonay: [
     { especie: 'c007-3', nivel: [39, 41], peso: 20 },
     { especie: 'c029-2', nivel: [39, 41], peso: 20 },
-    { especie: 'c061-2', nivel: [39, 41], peso: 20 },
     { especie: 'c032-2', nivel: [39, 41], peso: 20 },
     { especie: 'c038-2', nivel: [40, 41], peso: 20 },
     // El duende y la bruma de la laurisilva, sus primeras formas (evolucionan a los 44).

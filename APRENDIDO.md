@@ -367,3 +367,9 @@ nivel: de nota a regla, y de regla a prueba o hook.
   justo de espaldas. Se arregla con `giro` en `RETOQUE` (`src/arte/criaturas3d.ts`).
   - Barrera: `herramientas/combate.mjs`, la foto de un combate real con la criatura en cada lado,
     y en el CLAUDE.md del juego, mirarla así con cada modelo nuevo.
+- **2026-12-15 · Un nombre de criatura del plan que no era el del autor** (Six-seven islands; lo vio el
+  autor). El plan llamaba «Magecora» a la leyenda del Teide cuando su archivo ya decía `Pok 44. Guayota`,
+  y el nombre viejo llegó a la cueva, los guiones y la Liga. Los nombres los decide el autor en sus
+  archivos de `conceptos/criaturas/meshy/`; el plan solo propone.
+  - Barrera: `tests/nombres.test.ts`: cada criatura con lámina se llama como su archivo, y cada archivo
+    tiene su criatura o está apuntado como pendiente.

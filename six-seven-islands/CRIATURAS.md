@@ -132,7 +132,7 @@ se usa otra palabra (R8).
 | Aculiso → Sierpajable | Agua · Agua/Tierra | Barboach → Whiscash (Q1) | Imagen y modelo (Pok20-21) |
 | Aerund → Marwen | Aire · Aire/Agua | Wingull → Pelipper (Q1) | Lámina |
 | Tibicán | Oscuridad | Absol (Q3) | Lámina |
-| Magecora | Infernal/Mental | Reshiram (Q5, legendaria) | Lámina |
+| Guayota | Infernal/Mental | Reshiram (Q5, legendaria) | Lámina |
 | Dragosil → Dragombo → Dragalis | Planta | Propuesta: Lotad → Lombre → Ludicolo (Q1) | Lámina |
 | Briso → Alisor → Alisior | Eléctrico | Propuesta: Tynamo → Eelektrik → Eelektross (Q1) | Lámina |
 | Guanchín → Menceyor → Achamán | Infernal · Infernal/Ancestral · Infernal/Ancestral | Propuesta: Bagon → Shelgon → Salamence (Q2) | Lámina |

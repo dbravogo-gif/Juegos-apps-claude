@@ -887,7 +887,7 @@ export class Salas implements Subsistema {
           }),
         );
       }
-      // Las piezas de lava de Meshy de esta sala (data/edificios-meshy.ts): el charco de Magecora, las cascadas.
+      // Las piezas de lava de Meshy de esta sala (data/edificios-meshy.ts): el charco de Guayota, las cascadas.
       const origen = sala.zonas.get(id)?.origen;
       for (const p of PIEZAS_LAVA) {
         if (p.donde !== id || !origen) continue;

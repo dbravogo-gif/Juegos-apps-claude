@@ -15,7 +15,7 @@ Pedido por el autor el 2026-12-14. No podía aprobar el plan, así que se constr
    - **Las galerías de lava:** ríos de lava, las bocas del Sello por parejas y los soldados de Chano.
    - **El lago de la Guardiana:** un lago subterráneo con un objeto y criaturas de agua y de hielo.
    - **La Cueva del Hielo,** un ramal: la sala de Hieltitan, cerrada hasta ganar la Liga.
-   - **La cámara de Magecora,** al fondo: la leyenda encerrada, que retumba; se abre tras la Liga.
+   - **La cámara de Guayota,** al fondo: la leyenda encerrada, que retumba; se abre tras la Liga.
    - **La estación vieja:** el túnel de servicio del teleférico, con refugio y tienda antes del pico.
 4. **El teleférico:** de la estación vieja a La Rambleta, con un fundido como la guagua.
 5. **La cumbre:** el cráter con sus fumarolas, el mar de nubes alrededor, la estación de arriba y la
@@ -33,10 +33,10 @@ corta el paso, y con soldados que vigilan la salida de una boca.
 
 ## La historia (propuesta)
 
-- **Qué quiere Chano** (duda 7): despertar a Magecora, la leyenda infernal encerrada, y atarla a él con
+- **Qué quiere Chano** (duda 7): despertar a Guayota, la leyenda infernal encerrada, y atarla a él con
   el Sello. Con ella, su pueblo mandaría sobre los otros cinco, como antes del pacto.
 - **En la puerta:** «Gracias por juntarlas todas». Pierde y se mete en el Teide antes de que se cierre.
-- **En la cueva:** sus soldados te cierran el paso. En la cámara de Magecora el Sello no se completa: le
+- **En la cueva:** sus soldados te cierran el paso. En la cámara de Guayota el Sello no se completa: le
   faltan las leyendas. Chano, furioso, rompe el suelo y huye por el teleférico.
 - **En la cumbre:** el operario del teleférico vio subir a Chano. La Liga lo ha retenido en la torre: los
   guardianes no dejan pasar a nadie que no les gane.
@@ -45,7 +45,7 @@ corta el paso, y con soldados que vigilan la salida de una boca.
   amigo, que llegó antes; ganarle cierra la historia de los dos (como el rival de la primera generación
   de Pokémon: la idea, no la obra). Alternativa: un campeón nuevo, y el rival, antes del primer piso.
 - **Tras la Liga:** el pacto se renueva en lo alto de la torre, y despiertan las leyendas que faltan: la
-  de la sima de los glifos (Quetzaón), Hieltitan en la Cueva del Hielo y Magecora en su cámara. Chano, ya sin
+  de la sima de los glifos (Quetzaón), Hieltitan en la Cueva del Hielo y Guayota en su cámara. Chano, ya sin
   poder, se queda en la cumbre, arrepentido.
 
 **Mientras no exista El Hierro,** la puerta se abre con la pintadera de La Palma (`gimnasio6-vencido`)
@@ -66,7 +66,7 @@ Cada guardián lleva seis criaturas finales, todas de uno de sus dos tipos (`tes
 | 7 | El guardián de las estrellas | Mental y Oscuridad | a oscuras, suelo estrellado | 61-62 |
 | Cima | El campeón, tu amigo | Variado (su inicial y el Koloi del muelle) | dorada, alfombra roja | 62-64 |
 
-Cueva: salvajes 53-56 y soldados 55-57. Legendarias tras la Liga, a nivel 65 (Magecora, 70). Los niveles
+Cueva: salvajes 53-56 y soldados 55-57. Legendarias tras la Liga, a nivel 65 (Guayota, 70). Los niveles
 dejan sitio a El Hierro (52-56), que va entre La Palma y el Teide.
 
 ## El drama antes de cada revelación (hecho salvo Soulbiter, 2026-12-14)
@@ -106,7 +106,7 @@ mucho, simplificados con `herramientas/simplificar-glb.mjs`.
 | --- | --- | --- |
 | Teleférico | estación y cabina | cumbre y Las Cañadas |
 | Torre de la Liga | entrada y un piso por guardián (8) | cumbre; corona de oro por código |
-| Lava | textura que corre (`arte/lava.ts`), charco y cascada | salas con `L`, cámara de Magecora, piso del volcán, cráter |
+| Lava | textura que corre (`arte/lava.ts`), charco y cascada | salas con `L`, cámara de Guayota, piso del volcán, cráter |
 | Hielo | permafrost (9 000 triángulos) y cristales (3 500) | Cueva del Hielo |
 
 **La torre** (autor, 2026-12-15: «debe ser enorme… casi salirse de la visión»; «algunos que estén por encima
@@ -137,7 +137,7 @@ y la Liga sin jugar antes las islas.
 - **Seis salas** (`src/data/cueva-teide.ts`), unidas por túneles (`enlaces`: cada escalera lleva a otra
   sala y casilla): vestíbulo (una boca roja que cruza la lava, sin riesgo), galerías de lava (seis
   parejas; la blanca, apagada hasta vencer a su soldado), lago de la Guardiana (una boca a la isla del
-  lago), Cueva del Hielo (Hieltitan, nivel 65, tras la Liga), cámara de Magecora (Chano huye por la
+  lago), Cueva del Hielo (Hieltitan, nivel 65, tras la Liga), cámara de Guayota (Chano huye por la
   costra y la abre) y estación vieja (enfermera, tienda y el operario, aún sin cabina).
 - **Las bocas** (`DefBoca`, `bocaEn` en `core/mundo.ts`): por parejas, con `con` para las apagadas; las
   tiene en cuenta `alcanzables`, y `construirMundo` exige parejas de dos sobre suelo.
@@ -149,6 +149,6 @@ y la Liga sin jugar antes las islas.
 - **Pruebas:** `tests/teide.test.ts` (bocas, túneles con vuelta, subida con y sin cada condición, cada
   soldado obligatorio corta su sala, niveles y legendaria).
 
-**Pendiente de esta fase:** Magecora en la cámara (le faltan datos y modelo), Soulbiter y Abisnoon (sin
+**Pendiente de esta fase:** Guayota en la cámara (le faltan datos y modelo), Soulbiter y Abisnoon (sin
 sitio aún), y «Abrirlo todo» en el modo desarrollador.
 

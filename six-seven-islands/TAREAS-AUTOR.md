@@ -194,7 +194,7 @@ Modo desarrollador → Viajar a otra isla → Tenerife → Viajar a una zona.
   hasta una corona de oro: se sale por arriba de la pantalla.
 - **La cumbre**, casi el doble: laderas que se hunden en el mar de nubes, dos coladas de lava que se mueve,
   un lago de lava en el cráter y, a lo lejos, La Palma, La Gomera y Gran Canaria.
-- **La lava de Meshy:** en la cámara de Magecora (el corazón y dos cascadas al fondo) y en el piso del
+- **La lava de Meshy:** en la cámara de Guayota (el corazón y dos cascadas al fondo) y en el piso del
   volcán de la Liga; en todas las salas, la lava ahora corre.
 - **El hielo de Meshy:** cristales y la pared de permafrost de la Cueva del Hielo.
 - **Quetzaón** ya no está en el cráter: en la estación vieja del teleférico (dentro del Teide), sube por la

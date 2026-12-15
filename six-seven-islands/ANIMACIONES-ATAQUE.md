@@ -200,28 +200,13 @@ nombre pide y la regla no da (`src/data/presentacion-ataques.ts`, 55 retoques). 
 - **A quién alcanza** sale de la mecánica: uno, los rivales (un solo efecto de área), sí mismo o el campo.
 - **Drenar** no cambia la forma: la entrega 2 le añade la vuelta de la vida a quien ataca, como capa aparte.
 
-**Lo que puedes hacer tú:** contesta los dudosos de abajo («así está» es lo que hay ahora) y corrige cualquier
-fila que no te cuadre. Basta con decirme el nombre y lo que quieres.
+**Los 13 dudosos, decididos (autor, 2026-12-15):** Pálpito se concentra con un destello mental antes de embestir,
+y Tagoror pasa a una onda dorada (el aura de Ancestral). Los otros 11 se quedan como estaban. Si alguna fila no te
+cuadra al verla, dime su nombre y lo que quieres.
 
 <!-- tabla de ataques: la escribe tests/presentacion.test.ts -->
 
-**Los 156, por forma:** contacto 44, aura 24, interacción 16, proyectil 23, chorro 17, vertical 27, campo 5.
-
-### Los 13 dudosos (decides tú)
-
-- **Peso muerto** (Común, físico): ¿Cae encima del rival de un salto (así está) o es una embestida?
-- **Pleamar** (Agua, mágico): ¿Una ola que se levanta y cae sobre el rival (así está) o un chorro?
-- **Piñazo** (Planta, físico): ¿Lanza una piña (así está) o golpea con ella?
-- **Monteverde** (Planta, mágico): ¿Niebla y hojas que brotan alrededor del rival (así está) o una lluvia de hojas lanzadas?
-- **Colada** (Infernal, físico): ¿Un río de lava que corre por el suelo hasta el rival (así está) o una embestida envuelta en lava?
-- **Pálpito** (Mental, físico): Es físico: un golpe guiado por una corazonada. ¿Embestida normal (así está) o algo que se vea mental?
-- **Mano de bruma** (Espectral, físico): ¿Una mano de niebla que sale del suelo y agarra (así está) o un zarpazo de cerca?
-- **Más allá** (Espectral, mágico): ¿Un portal que se abre bajo el rival (así está) o una onda que sale de quien ataca?
-- **Yunque** (Acero, físico): ¿Quien ataca salta y cae como un yunque (así está) o le cae un yunque al rival?
-- **Tagoror** (Ancestral, mágico): ¿Un círculo de piedras que se levanta alrededor del rival (así está) o una onda dorada?
-- **Plaga de langosta** (Bicho, físico): Es físico: ¿un enjambre que pasa sobre el rival como un chorro (así está) o una embestida rodeada de langostas?
-- **Caja radiactiva** (Veneno, estado): Exclusivo: ¿una caja que cae junto al rival y suelta un brillo verde (así está)?
-- **Lixiviación** (Veneno, físico): Exclusivo, físico y drena: ¿un chorro ácido que disuelve y te devuelve vida (así está)? No sé cómo lo imaginas.
+**Los 156, por forma:** contacto 44, aura 25, interacción 16, proyectil 23, chorro 17, vertical 26, campo 5.
 
 ### Todos
 
@@ -233,7 +218,7 @@ Gesto: lo que hace quien ataca. Int.: intensidad de 1 a 3. Sobre: a quién alcan
 | Dentellada | Común | Físico | contacto | embestida | 1 | uno | golpe |
 | Silbo | Común | Mágico | aura | preparación | 1 | uno | aura |
 | Testarazo | Común | Físico | contacto | embestida | 2 | uno | golpe |
-| ⚠️ Peso muerto | Común | Físico | contacto | salto | 2 | uno | golpe |
+| Peso muerto | Común | Físico | contacto | salto | 2 | uno | golpe |
 | Algarabía | Común | Mágico | aura | preparación | 2 | uno | aura |
 | Arremetida | Común | Físico | contacto | embestida | 3 | uno | golpe |
 | Estruendo | Común | Mágico | aura | preparación | 3 | uno | aura |
@@ -249,7 +234,7 @@ Gesto: lo que hace quien ataca. Int.: intensidad de 1 a 3. Sobre: a quién alcan
 | Marejada | Agua | Mágico | chorro | preparación | 1 | uno | agua |
 | Golpe de mar | Agua | Físico | contacto | embestida | 2 | uno | golpe |
 | Resaca | Agua | Físico | contacto | embestida | 2 | uno | golpe |
-| ⚠️ Pleamar | Agua | Mágico | vertical | preparación | 2 | uno | agua |
+| Pleamar | Agua | Mágico | vertical | preparación | 2 | uno | agua |
 | Mar de fondo | Agua | Mágico | vertical | preparación | 3 | uno | agua |
 | Remanso | Agua | Estado | interacción | sacudida | 1 | sí | curar |
 | Aguacero | Agua | Estado | campo | preparación | 2 | el campo | agua |
@@ -266,8 +251,8 @@ Gesto: lo que hace quien ataca. Int.: intensidad de 1 a 3. Sobre: a quién alcan
 | Varazo | Planta | Físico | contacto | embestida | 2 | uno | golpe |
 | Esporas de hoja | Planta | Mágico | proyectil | preparación | 1 | uno | proyectil |
 | Savia de drago | Planta | Mágico | chorro | preparación | 2 | uno | chorro |
-| ⚠️ Piñazo | Planta | Físico | proyectil | preparación | 2 | uno | proyectil |
-| ⚠️ Monteverde | Planta | Mágico | vertical | preparación | 2 | uno | vertical |
+| Piñazo | Planta | Físico | proyectil | preparación | 2 | uno | proyectil |
+| Monteverde | Planta | Mágico | vertical | preparación | 2 | uno | vertical |
 | Laurisilva | Planta | Mágico | vertical | preparación | 3 | uno | vertical |
 | Sopor | Planta | Estado | interacción | preparación | 1 | uno | aura |
 | Ráfaga | Aire | Mágico | chorro | preparación | 1 | uno | viento |
@@ -300,7 +285,7 @@ Gesto: lo que hace quien ataca. Int.: intensidad de 1 a 3. Sobre: a quién alcan
 | Orejazo ardiente | Infernal | Físico | contacto | embestida | 1 | uno | golpe |
 | Rescoldo | Infernal | Mágico | proyectil | preparación | 1 | uno | fuego |
 | Cornada ardiente | Infernal | Físico | contacto | embestida | 2 | uno | golpe |
-| ⚠️ Colada | Infernal | Físico | chorro | preparación | 2 | uno | fuego |
+| Colada | Infernal | Físico | chorro | preparación | 2 | uno | fuego |
 | Hoguera | Infernal | Mágico | vertical | preparación | 2 | uno | fuego |
 | Lluvia de lava | Infernal | Mágico | vertical | preparación | 3 | uno | fuego |
 | Tizne | Infernal | Estado | interacción | preparación | 1 | uno | fuego |
@@ -315,7 +300,7 @@ Gesto: lo que hace quien ataca. Int.: intensidad de 1 a 3. Sobre: a quién alcan
 | Levantada | Lucha | Físico | contacto | embestida | 3 | uno | golpe |
 | Saludo del terrero | Lucha | Estado | aura | sacudida | 1 | sí | aura |
 | Ensueño | Mental | Mágico | proyectil | preparación | 1 | uno | proyectil |
-| ⚠️ Pálpito | Mental | Físico | contacto | embestida | 1 | uno | golpe |
+| Pálpito | Mental | Físico | contacto | preparación | 1 | uno | golpe |
 | Alarido | Mental | Mágico | aura | preparación | 1 | uno | aura |
 | Tarantela | Mental | Mágico | aura | preparación | 2 | uno | aura |
 | Corte de ilusión | Mental | Físico | contacto | embestida | 2 | uno | golpe |
@@ -336,9 +321,9 @@ Gesto: lo que hace quien ataca. Int.: intensidad de 1 a 3. Sobre: a quién alcan
 | Zarpa de bruma | Espectral | Físico | contacto | embestida | 1 | uno | golpe |
 | Lamento | Espectral | Mágico | aura | preparación | 1 | uno | aura |
 | Alma en pena | Espectral | Mágico | proyectil | preparación | 2 | uno | proyectil |
-| ⚠️ Mano de bruma | Espectral | Físico | vertical | preparación | 2 | uno | vertical |
+| Mano de bruma | Espectral | Físico | vertical | preparación | 2 | uno | vertical |
 | Aparecido | Espectral | Mágico | vertical | preparación | 2 | uno | vertical |
-| ⚠️ Más allá | Espectral | Mágico | vertical | preparación | 3 | uno | vertical |
+| Más allá | Espectral | Mágico | vertical | preparación | 3 | uno | vertical |
 | Poseer | Espectral | Estado | interacción | preparación | 1 | uno | aura |
 | Manotazo de hierro | Acero | Físico | contacto | embestida | 1 | uno | golpe |
 | Tajo | Acero | Físico | contacto | embestida | 1 | uno | golpe |
@@ -346,7 +331,7 @@ Gesto: lo que hace quien ataca. Int.: intensidad de 1 a 3. Sobre: a quién alcan
 | Naife | Acero | Físico | contacto | embestida | 2 | uno | golpe |
 | Tapazo | Acero | Físico | contacto | embestida | 2 | uno | golpe |
 | Fragua | Acero | Mágico | chorro | preparación | 2 | uno | chorro |
-| ⚠️ Yunque | Acero | Físico | vertical | salto | 3 | uno | vertical |
+| Yunque | Acero | Físico | vertical | salto | 3 | uno | vertical |
 | Coraza | Acero | Estado | interacción | sacudida | 1 | sí | aura |
 | Polvo de picón | Roca | Mágico | proyectil | preparación | 1 | uno | roca |
 | Rodada de piedra | Roca | Físico | contacto | embestida | 1 | uno | golpe |
@@ -361,7 +346,7 @@ Gesto: lo que hace quien ataca. Int.: intensidad de 1 a 3. Sobre: a quién alcan
 | Petroglifo | Ancestral | Mágico | proyectil | preparación | 1 | uno | proyectil |
 | Ira ancestral | Ancestral | Mágico | aura | preparación | 2 | uno | aura |
 | Magado | Ancestral | Físico | contacto | embestida | 2 | uno | golpe |
-| ⚠️ Tagoror | Ancestral | Mágico | vertical | preparación | 2 | uno | vertical |
+| Tagoror | Ancestral | Mágico | aura | preparación | 2 | uno | aura |
 | Voz de los antiguos | Ancestral | Mágico | aura | preparación | 3 | uno | aura |
 | Rito | Ancestral | Estado | aura | sacudida | 1 | sí | aura |
 | Chirrido de élitros | Bicho | Mágico | aura | preparación | 1 | uno | aura |
@@ -370,7 +355,7 @@ Gesto: lo que hace quien ataca. Int.: intensidad de 1 a 3. Sobre: a quién alcan
 | Jején | Bicho | Mágico | proyectil | preparación | 2 | uno | proyectil |
 | Mandíbula de escarabajo | Bicho | Físico | contacto | embestida | 2 | uno | golpe |
 | Cochinilla | Bicho | Mágico | proyectil | preparación | 2 | uno | proyectil |
-| ⚠️ Plaga de langosta | Bicho | Físico | chorro | preparación | 3 | uno | chorro |
+| Plaga de langosta | Bicho | Físico | chorro | preparación | 3 | uno | chorro |
 | Hilo de seda | Bicho | Estado | proyectil | preparación | 1 | uno | proyectil |
 | Savia tóxica | Veneno | Mágico | proyectil | preparación | 1 | uno | veneno |
 | Espina de tunera | Veneno | Físico | proyectil | preparación | 1 | uno | veneno |
@@ -380,9 +365,9 @@ Gesto: lo que hace quien ataca. Int.: intensidad de 1 a 3. Sobre: a quién alcan
 | Ciénaga tóxica | Veneno | Mágico | vertical | preparación | 2 | uno | veneno |
 | Marea tóxica | Veneno | Mágico | chorro | preparación | 3 | uno | veneno |
 | Toxina | Veneno | Estado | interacción | preparación | 1 | uno | veneno |
-| ⚠️ Caja radiactiva | Veneno | Estado | vertical | preparación | 1 | uno | veneno |
+| Caja radiactiva | Veneno | Estado | vertical | preparación | 1 | uno | veneno |
 | Escudo de plomo | Roca | Estado | interacción | sacudida | 1 | sí | roca |
-| ⚠️ Lixiviación | Veneno | Físico | chorro | preparación | 2 | uno | veneno |
+| Lixiviación | Veneno | Físico | chorro | preparación | 2 | uno | veneno |
 | Espolón voltaico | Eléctrico | Físico | contacto | embestida | 2 | uno | golpe |
 | Zambullida eléctrica | Eléctrico | Físico | contacto | salto | 3 | uno | golpe |
 
