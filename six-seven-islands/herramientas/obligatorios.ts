@@ -1,16 +1,16 @@
 // Busca cómo hacer obligatorios a más entrenadores (regla del 40 %, autor, 2026-12-10), con el mismo
 // criterio que tests/obligatorios.test.ts: con lo que ve tapado, las entradas, puertas y gente de su
 // zona quedan partidas, y él solo, de pie, no tapa el camino. Se ejecuta con Node:
-//   node herramientas/obligatorios.ts [isla] [zona]
+//   npx tsx herramientas/obligatorios.ts [isla] [zona]   (con node a secas no: el núcleo importa sin extensión)
 // Con SOLO=id1,id2 mira solo esos, aunque ya sean obligatorios (para recolocar uno que dejó de cortar).
-// Nunca propone una casilla de pueblo (core/pueblos.ts; autor, 2026-12-15: ningún entrenador en los pueblos).
+// Nunca propone nada que incumpla la regla de pueblos (core/pueblos.ts, `reglaPueblos`; autor, 2026-12-15).
 // Para cada entrenador evitable da dos listas:
 //   - «sin obras»: girarlo, moverlo hasta 4 casillas o darle más vista (hasta 8);
 //   - «con obras»: 1 a 6 obstáculos (OBRAS=n para cambiarlo) (rocas, árboles, vallas) que, junto con lo que ve, cierran el
 //     paso. Primero los que ven más lejos, para no estrechar de más (sin mapas claustrofóbicos).
 // Las coordenadas son las de la zona, las mismas de herramientas/islaN.py.
 import { TODAS_LAS_CONDICIONES, clave, construirMundo, transitable, vision, type DefIsla, type Direccion, type Mundo, type Personaje } from '../src/core/mundo.ts';
-import { casillasDePueblo } from '../src/core/pueblos.ts';
+import { reglaPueblos } from '../src/core/pueblos.ts';
 import { ISLA_1 } from '../src/data/isla1.ts';
 import { ISLA_2 } from '../src/data/isla2.ts';
 import { ISLA_3 } from '../src/data/isla3.ts';
@@ -140,7 +140,8 @@ const soloZona = process.argv[3];
 for (const [n, def] of Object.entries(ISLAS)) {
   if (isla && Number(n) !== isla) continue;
   const m = construirMundo(def);
-  const pueblo = casillasDePueblo(m);
+  const regla = reglaPueblos(m);
+  const pueblo = regla.pueblo;
   const condiciones = new Set<string>(TODAS_LAS_CONDICIONES);
   const todos = [...m.zonas.values()].flatMap((z) => z.personajes.filter((p) => p.entrenador).map((p) => ({ zona: z.id, p })));
   const obligatorios = todos.filter((e) => e.p.entrenador!.obligatorio).length;
@@ -172,6 +173,7 @@ for (const [n, def] of Object.entries(ISLAS)) {
         const q: Personaje = { ...p, x: p.x + dx, y: p.y + dy, mira, entrenador: { ...p.entrenador!, vision: v } };
         const ve = vision(m, zona, q).filter((c) => c !== propia);
         if (ve.length < v) break; // más vista no ve más
+        if (regla.incumple(zona, q)) continue;
         const tapa = new Set([k, ...ve]);
         // ¿Él solo, de pie, tapa algo? Entonces no sirve en esta casilla.
         if (grupos(m, zona, libre, new Set([k]), pts) > base) break;

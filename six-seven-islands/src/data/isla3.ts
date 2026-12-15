@@ -112,8 +112,8 @@ export const ISLA_3: DefIsla = {
       casas: 'lanzarote',
       flora: 'volcan',
       personajes: [
-        { id: 'pescador-isleta', x: 24, y: 13, mira: 'o', entrenador: { vision: 4, obligatorio: false }, frase: 'En esta cala se pesca desde antes de que hubiera ciudad. ¿Echamos un combate?' },
-        { id: 'excursionista-isleta', x: 10, y: 13, mira: 'n', entrenador: { vision: 3, obligatorio: false }, frase: 'Estos volcanes están dormidos. ¡Mis criaturas, no!' },
+        { id: 'pescador-isleta', x: 24, y: 6, mira: 'o', entrenador: { vision: 4, obligatorio: false }, frase: 'En esta cala se pesca desde antes de que hubiera ciudad. ¿Echamos un combate?' },
+        { id: 'excursionista-isleta', x: 6, y: 13, mira: 'n', entrenador: { vision: 3, obligatorio: false }, frase: 'Estos volcanes están dormidos. ¡Mis criaturas, no!' },
         { id: 'buscador-isleta', x: 7, y: 4, mira: 'o', entrenador: { vision: 2, obligatorio: false }, frase: 'Nadie llega al faro sin pasar por mí. Es tradición. Bueno, es mi tradición.' },
         { id: 'farera-isleta', x: 4, y: 5, mira: 's', frase: 'Desde lo alto del faro se ven Tenerife y el Teide. Y algunas mañanas, algo más allá…' },
         { id: 'vecino-isleta', x: 17, y: 17, mira: 's', frase: 'El barrio entero es de pescadores. Huele a mar y a pescado frito todo el día.' },
@@ -154,8 +154,8 @@ export const ISLA_3: DefIsla = {
       origen: { x: 72, y: 61 },
       hierbaObligatoria: true,
       personajes: [
-        { id: 'cabrero-guayadeque', x: 16, y: 1, mira: 'o', entrenador: { vision: 3, obligatorio: true }, frase: 'Mis cabras suben por estas paredes como si nada. ¿Y tú, subes o luchas?' },
-        { id: 'excursionista-guayadeque', x: 9, y: 15, mira: 'n', entrenador: { vision: 6, obligatorio: true }, frase: 'He bajado a comer a la cueva del restaurante. ¡Y ahora toca bajar la comida luchando!' },
+        { id: 'cabrero-guayadeque', x: 9, y: 16, mira: 's', entrenador: { vision: 6, obligatorio: true }, frase: 'Mis cabras suben por estas paredes como si nada. ¿Y tú, subes o luchas?' },
+        { id: 'excursionista-guayadeque', x: 8, y: 16, mira: 's', entrenador: { vision: 6, obligatorio: true }, frase: 'He bajado a comer a la cueva del restaurante. ¡Y ahora toca bajar la comida luchando!' },
         { id: 'vecina-guayadeque', x: 7, y: 10, mira: 's', frase: 'Aquí vivimos dentro de la roca: fresquito en verano y calentito en invierno.' },
       ],
       objetos: [{ id: 'pocion-barranco', x: 9, y: 19, objeto: 'pocion' }],
@@ -402,7 +402,7 @@ export const ISLA_3: DefIsla = {
       },
       personajes: [
         { id: 'paseante-tejeda', x: 26, y: 9, mira: 's', entrenador: { vision: 2, obligatorio: true }, frase: 'Vengo a por dulces de almendra todos los domingos. ¡Y a por un combate!' },
-        { id: 'pastor-tejeda', x: 6, y: 5, mira: 'e', entrenador: { vision: 3, obligatorio: true }, frase: 'El camino del pinar sale de aquí, hacia el norte. Antes, a ver qué tal te defiendes.' },
+        { id: 'pastor-tejeda', x: 6, y: 5, mira: 'n', entrenador: { vision: 3, obligatorio: false }, frase: 'El camino del pinar sale de aquí, hacia el norte. Antes, a ver qué tal te defiendes.' },
         { id: 'guia-tejeda', x: 23, y: 11, mira: 'e', frase: 'Ese roque de enfrente es el Bentayga. Los antiguos subían ahí a pedir lluvia.' },
         { id: 'vecina-tejeda', x: 15, y: 16, mira: 's', frase: 'Prueba los bienmesabes: almendra, huevo y azúcar. Aquí se hacen como en ningún sitio.' },
       ],

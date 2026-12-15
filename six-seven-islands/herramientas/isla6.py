@@ -223,7 +223,7 @@ PERSONAJES = {
  'tilos': [
    # El excursionista de la entrada: ocupa media vereda y ve la otra; no se esquiva.
    "{ id: 'excursionista-tilos', x: 31, y: 14, mira: 's', entrenador: { vision: 1, obligatorio: true }, frase: 'He subido a ver la cascada y no me deja pasar nadie. ¿Tú sí? Primero, lo que me enseñas.' }",
-   "{ id: 'guarda-tilos', x: 14, y: 9, mira: 'e', entrenador: { vision: 1, obligatorio: true }, frase: 'Soy el guarda de la reserva. Aquí crece el último bosque de laurisilva de verdad: quien lo pisa, que lo respete.' }",
+   "{ id: 'guarda-tilos', x: 16, y: 6, mira: 'n', entrenador: { vision: 1, obligatorio: true }, frase: 'Soy el guarda de la reserva. Aquí crece el último bosque de laurisilva de verdad: quien lo pisa, que lo respete.' }",
    "{ id: 'botanica-tilos', x: 33, y: 10, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'Llevo un año catalogando estas plantas y aún no he llegado a las criaturas. ¡Empiezo por ti!' }",
    "{ id: 'entomologo-tilos', x: 20, y: 2, mira: 's', entrenador: { vision: 2, obligatorio: false }, frase: 'Las mariposas de la laurisilva solo salen con niebla. Las he visto, y a ti también te veo.' }",
    "{ id: 'fotografo-tilos', x: 26, y: 26, mira: 'e', entrenador: { vision: 3, obligatorio: false }, frase: 'La cascada sale mejor en las fotos que en persona, pero hay que verla. Y luego, a combatir.' }",
@@ -246,7 +246,7 @@ PERSONAJES = {
    "{ id: 'senderista-cumbre', x: 30, y: 26, mira: 'e', entrenador: { vision: 1, obligatorio: true }, frase: 'Este camino baja a Fuencaliente, al volcán. Es duro: si no me ganas a mí, allí no duras nada.' }",
    "{ id: 'platanero-plantacion', x: 20, y: 5, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'Entre las plataneras siempre se esconde algo. Hoy, yo.' }",
    "{ id: 'agricultor-tuneras', x: 33, y: 5, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'Las tuneras pinchan, pero dan higos. Mis criaturas pinchan y no dan nada.' }",
-   "{ id: 'pescador-tazacorte', x: 11, y: 25, mira: 'n', entrenador: { vision: 3, obligatorio: false }, frase: 'En Tazacorte se pesca desde que hay barcos. ¿Y tú, qué sabes pescar?' }",
+   "{ id: 'pescador-tazacorte', x: 11, y: 25, mira: 's', entrenador: { vision: 3, obligatorio: false }, frase: 'En Tazacorte se pesca desde que hay barcos. ¿Y tú, qué sabes pescar?' }",
    "{ id: 'surfista-tazacorte', x: 11, y: 5, mira: 'e', entrenador: { vision: 3, obligatorio: false }, frase: 'Las olas de aquí son de arena negra. ¡Igual que mis criaturas: duras!' }",
    "{ id: 'guia-llanos', x: 20, y: 16, mira: 'n', frase: 'Los Llanos es el pueblo más grande del oeste. Arriba, la Caldera; abajo, el volcán; y al mar, Tazacorte.' }",
    "{ id: 'vecina-llanos', x: 25, y: 16, mira: 'o', frase: 'Los laureles de la plaza dan sombra a todo el pueblo. Hay quien dice que son más viejos que la iglesia.' }",
@@ -255,9 +255,9 @@ PERSONAJES = {
  ],
  'caldera': [
    "{ id: 'guarda-caldera', x: 5, y: 14, mira: 's', entrenador: { vision: 1, obligatorio: true }, frase: 'Esto es la Caldera de Taburiente, parque protegido. Para entrar, demuestra que cuidas a tus criaturas.' }",
-   "{ id: 'senderista-caldera', x: 19, y: 17, mira: 'n', entrenador: { vision: 3, obligatorio: true }, frase: 'El río solo se vadea por aquí, y el agua está fría. ¡Antes de mojarte, un combate!' }",
+   "{ id: 'senderista-caldera', x: 3, y: 15, mira: 'e', entrenador: { vision: 3, obligatorio: true }, frase: 'El río solo se vadea por aquí, y el agua está fría. ¡Antes de mojarte, un combate!' }",
    "{ id: 'botanica-caldera', x: 14, y: 20, mira: 'e', entrenador: { vision: 3, obligatorio: false }, frase: 'Aquí crecen plantas que no hay en ningún otro sitio del mundo. Y criaturas también.' }",
-   "{ id: 'escaladora-caldera', x: 30, y: 4, mira: 's', entrenador: { vision: 3, obligatorio: false }, frase: 'He subido a todos los picos de la Caldera. Ahora quiero subirte a ti el nivel… ¡perdiendo!' }",
+   "{ id: 'escaladora-caldera', x: 30, y: 4, mira: 'n', entrenador: { vision: 3, obligatorio: false }, frase: 'He subido a todos los picos de la Caldera. Ahora quiero subirte a ti el nivel… ¡perdiendo!' }",
    "{ id: 'montanero-caldera', x: 28, y: 22, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'Del fondo de la Caldera a la cumbre hay casi dos mil metros. Yo los subo con mis criaturas.' }",
    "{ id: 'guia-caldera', x: 13, y: 16, mira: 'n', frase: 'Dicen que en el fondo de la Caldera duerme algo muy antiguo. Yo solo he visto pinos… y el gimnasio, cerrado.' }",
    "{ id: 'vecino-caldera', x: 25, y: 16, mira: 'n', frase: 'El líder del gimnasio se fue a buscar semillas a la cumbre. Dicen que vuelve pronto.' }",
@@ -273,7 +273,7 @@ PERSONAJES = {
    "{ id: 'viejo-roque', x: 25, y: 21, mira: 's', uniforme: 'tuyo', frase: 'Mira al sur, entre las nubes.' }",
  ],
  'fuencaliente': [
-   "{ id: 'bodeguero-fuencaliente', x: 9, y: 4, mira: 'e', entrenador: { vision: 2, obligatorio: true }, frase: 'Bajas a Fuencaliente, tierra de volcanes y de vino. Para pasar, a ver qué cosecha traes.' }",
+   "{ id: 'bodeguero-fuencaliente', x: 13, y: 11, mira: 'e', entrenador: { vision: 8, obligatorio: true }, frase: 'Bajas a Fuencaliente, tierra de volcanes y de vino. Para pasar, a ver qué cosecha traes.' }",
    "{ id: 'geologo-fuencaliente', x: 20, y: 12, mira: 'e', entrenador: { vision: 1, obligatorio: true }, frase: 'Al otro lado está el Teneguía, el volcán más joven de la isla. Ahí las criaturas queman.' }",
    "{ id: 'vendimiadora-fuencaliente', x: 30, y: 17, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'Las viñas de aquí crecen en el picón, cada una en su hoyo. ¡Y mis criaturas, en la lava!' }",
    "{ id: 'salinero-fuencaliente', x: 14, y: 19, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'La sal de estas salinas la hace el sol y el viento. Lo mío lo hacen mis criaturas.' }",

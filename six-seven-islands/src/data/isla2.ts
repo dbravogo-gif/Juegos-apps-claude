@@ -261,7 +261,7 @@ export const ISLA_2: DefIsla = {
       // Arena negra, como la playa de Ajuy.
       suelo: { a: '#3E3638' },
       personajes: [
-        { id: 'pescador-ajuy', x: 8, y: 18, mira: 'e', entrenador: { vision: 4, obligatorio: false }, frase: 'Estas rocas son las más viejas de Canarias. ¡Y yo, el pescador más viejo de Ajuy!' },
+        { id: 'pescador-ajuy', x: 8, y: 17, mira: 'e', entrenador: { vision: 4, obligatorio: false }, frase: 'Estas rocas son las más viejas de Canarias. ¡Y yo, el pescador más viejo de Ajuy!' },
         { id: 'nino-ajuy', x: 12, y: 7, mira: 's', frase: 'Dentro de la cueva hay pozas con agua del mar. ¡Y algo que brilla al fondo!' },
       ],
       altura: 0,
@@ -451,7 +451,7 @@ export const ISLA_2: DefIsla = {
       hierbaObligatoria: true,
       casas: 'majorera',
       personajes: [
-        { id: 'pastor-jandia', x: 22, y: 8, mira: 'o', entrenador: { vision: 1, obligatorio: true }, frase: 'Por este paso no cruza nadie sin luchar. Ni las cabras.' },
+        { id: 'pastor-jandia', x: 18, y: 11, mira: 's', entrenador: { vision: 2, obligatorio: true }, frase: 'Por este paso no cruza nadie sin luchar. Ni las cabras.' },
         { id: 'surfista-cofete', x: 8, y: 12, mira: 'e', entrenador: { vision: 4, obligatorio: false }, frase: 'Aquí no viene nadie: el mar es demasiado bravo. ¡Justo lo que me gusta!' },
       ],
       objetos: [{ id: 'superpocion-cofete', x: 5, y: 16, objeto: 'superpocion' }],

@@ -135,7 +135,9 @@ describe('La Palma (isla 6)', () => {
       ['llanos', 'senderista-cumbre', 'fuencaliente', 15, 8],
       ['caldera', 'guarda-caldera', 'caldera', 12, 14],
       ['caldera', 'senderista-caldera', 'caldera', 29, 14],
-      ['fuencaliente', 'bodeguero-fuencaliente', 'fuencaliente', 15, 8],
+      // El pueblo de Fuencaliente solo tiene la entrada del norte, toda dentro del pueblo: la guarda la senderista
+      // de Los Llanos. El bodeguero guarda la bajada al volcán y las salinas (regla de pueblos, 2026-12-15).
+      ['fuencaliente', 'bodeguero-fuencaliente', 'fuencaliente', 3, 16],
       ['fuencaliente', 'geologo-fuencaliente', 'fuencaliente', 3, 16],
       ['roque', 'astronomo-roque', 'roque', 15, 14],
       ['roque', 'montanera-roque', 'roque', 25, 20],
