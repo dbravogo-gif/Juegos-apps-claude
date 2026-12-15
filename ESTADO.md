@@ -31,10 +31,10 @@ por turnos. Solo ordenador y teclado (2026-11-08). Meshy aprobado para el arte. 
 1. Hechas: de Lanzarote a La Palma, el Teide por dentro, la cumbre y la Liga. Del 2026-12-15: torre enorme sin
    vuelos, cumbre ampliada, lava y hielo de Meshy, y Quetzaón en la sima (`six-seven-islands/TEIDE-Y-LIGA.md`).
    Meshy: 564 de los 1000 créditos.
-2. Esperan al autor (en `six-seven-islands/`): `ANIMACIONES-ATAQUE.md` (revisado contra ChatGPT, con lo que puede hacer él),
-   `REVISION-CRIATURAS.md` y `OBJETOS-CLAVE.md`. Lo corto: pueblos sin entrenadores y la puerta del hielo.
-3. Después: Soulbiter (la Liga pide El Hierro; cementerio de Taganana), El Hierro y la revisión completa.
+2. Hechos lo corto (pueblos sin entrenadores, puerta del hielo), la entrega 0 del combate visual y O1 del online.
+   Esperan al autor (en `six-seven-islands/`): `ANIMACIONES-ATAQUE.md`, `ONLINE.md`, `REVISION-CRIATURAS.md` y
+   `OBJETOS-CLAVE.md`. Después: Soulbiter (cementerio de Taganana), El Hierro y la revisión completa.
 
 ## Pendiente del autor
 
-- En la fase online, crear una cuenta gratuita en el servicio de tiempo real que se elija.
+- Online: el sí a `six-seven-islands/ONLINE.md`, sus 5 preguntas y el proyecto de Firebase (pasos en TAREAS).

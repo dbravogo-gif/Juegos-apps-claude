@@ -21,7 +21,8 @@ repartidos y estilo A, B (a dos tonos) o C al azar, sin los monocromos (2026-12-
    permafrost de la Cueva del Hielo, delante de la boca y entero (dudas en `TAREAS-AUTOR.md`).
 2. El combate visual, aprobado: `ANIMACIONES-ATAQUE.md`. Entrega 0 hecha (tabla de los 156 ataques, 13 dudosos
    para el autor); la 1 espera la segunda opinión de ChatGPT, salvo sacar la presentación de `combate.ts`.
-3. El online (`DISENO.md`): mismo motor y semilla en los dos lados, solo se envían acciones.
+3. El online, plan en `ONLINE.md` (espera el sí del autor y sus 5 respuestas). O1 hecho: combate en red
+   probado sin red (`core/reto.ts`). Sigue O2 (Firebase y presencia) cuando cree el proyecto.
 4. Después: Soulbiter (la Liga pide El Hierro), El Hierro y la revisión completa. Al final, «Reglas de la
    partida» (reto, semilla, tope de nivel; autor, 2026-12-10).
 

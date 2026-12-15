@@ -127,8 +127,8 @@ propuesta de Claude y qué frena mientras siga abierto.
 
 ## Online
 
-16. **Servicio de tiempo real** para jugar con amigos. El autor creará una cuenta gratuita en el
-    que se elija, en la fase online.
+16. **Servicio de tiempo real** para jugar con amigos: propuesto Firebase (`ONLINE.md`). El autor crea el
+    proyecto gratuito con los pasos de `TAREAS-AUTOR.md` antes de O2.
 
 ## Tareas del autor
 
