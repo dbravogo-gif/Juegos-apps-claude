@@ -128,9 +128,10 @@ function formasDeInicial(primera: Especie, tipo: string): Especie[] {
     altura: f.alturas[0],
     evoluciona: [{ a: `${primera.id}-3`, nivel: NIVELES_EVOLUCION_INICIAL[1] }],
   };
-  // La final aprende además su ataque del escalón V (PLAN-ATAQUES, paso 4: solo las formas finales).
+  // La final aprende además su ataque del escalón V (PLAN-ATAQUES, paso 4: solo las formas finales) y su
+  // especial al evolucionar (ATAQUES-ESPECIALES.md), cada uno en su sitio por nivel.
   const final = enNiveles(...(APRENDE_INICIALES_FINAL[tipo] ?? []).map(([n, m]): [number, string] => [n, m]));
-  const tercera: Especie = { ...primera, id: `${primera.id}-3`, nombre: f.nombres[1], tipos: f.tipos[1], base: conAguante(f.bases[1], f.tipos[1]), expBase: 240, altura: f.alturas[1], aprende: [...primera.aprende, ...final] };
+  const tercera: Especie = { ...primera, id: `${primera.id}-3`, nombre: f.nombres[1], tipos: f.tipos[1], base: conAguante(f.bases[1], f.tipos[1]), expBase: 240, altura: f.alturas[1], aprende: [...primera.aprende, ...final].sort((a, b) => a.nivel - b.nivel) };
   delete tercera.evoluciona;
   return [{ ...primera, base: conAguante(primera.base, primera.tipos), evoluciona: [{ a: segunda.id, nivel: NIVELES_EVOLUCION_INICIAL[0] }] }, segunda, tercera];
 }

@@ -46,6 +46,7 @@ def at(tipo, esc, id_, nombre, cat, poder, prec, pp, efectos=(), origen='nuevo',
                   efectos=list(efectos), origen=origen, mt=mt, prioridad=prioridad, objetivo=objetivo, hoy=hoy,
                   exclusiva=exclusiva))
 
+INICIALES = ('agua', 'planta', 'infernal', 'tierra', 'roca', 'electrico')  # las claves de las líneas iniciales
 EX = 'existente'   # ya está en el juego: conserva id y nombre
 LY = 'Leyendas'    # nombre del autor en Leyendas de Iberia
 
@@ -242,18 +243,34 @@ at('veneno', 'estado', 'toxina', 'Toxina', 'estado', 0, 90, 10, [estado('intoxic
 # con la química, como una caja radiactiva»): intoxicar sin fallar, blindarse y curarse pegando.
 at('veneno', 'estado', 'caja-radiactiva', 'Caja radiactiva', 'estado', 0, None, 10, [estado('intoxicado', 100)], exclusiva='roca')
 at('roca', 'estado', 'escudo-de-plomo', 'Escudo de plomo', 'estado', 0, None, 15, [sube('escudo', 100), sube('resMagica', 100)], exclusiva='roca')
-at('veneno', 'III', 'lixiviacion', 'Lixiviación', 'fisico', 75, 100, 20, [drenar()], exclusiva='roca')
+at('veneno', 'especial', 'lixiviacion', 'Lixiviación', 'fisico', 80, 100, 10, [drenar()], exclusiva='roca')  # su especial (abajo)
 # El ornitorrinco (2026-12-09): es físico y el Eléctrico no tenía de su categoría entre el 55 y el
 # disco. El espolón venenoso de los machos de verdad.
-at('electrico', 'III', 'espolon-voltaico', 'Espolón voltaico', 'fisico', 70, 100, 20, [estado('envenenado', 30)], exclusiva='electrico')
+at('electrico', 'especial', 'espolon-voltaico', 'Espolón voltaico', 'fisico', 80, 100, 10, [estado('envenenado', 40)], exclusiva='electrico')  # su especial (abajo)
 # El V físico del ornitorrinco: no hay otro eléctrico físico de ese escalón (autor, 2026-12-09: que no
 # necesite los mágicos). Se lanza al agua cargado, como el ornitorrinco caza. Sin rebote: el autor
 # eligió solo dos (tests/lista-ataques.test.ts); falla como los demás del V.
 at('electrico', 'V', 'zambullida-electrica', 'Zambullida eléctrica', 'fisico', 120, 80, 5, exclusiva='electrico')
 
+# ── Los especiales: uno por inicial y uno por leyenda (ATAQUES-ESPECIALES.md) ───────────────────
+# El autor (2026-12-15): «que tengan algún efecto especial pero tengan algo menos de fuerza… 80 de
+# potencia con 10 PP y una probabilidad mayor de la normal de ejercer su efecto secundario,
+# relacionado con cómo es el personaje físicamente»; el efecto, al 40 %. Las iniciales lo aprenden al
+# llegar a su forma final; la de Roca y la del ornitorrinco ya tenían el suyo (Lixiviación y Espolón
+# voltaico, arriba), que pasa a la regla sin cambiar de nivel. `exclusiva`: la línea inicial o, en
+# las leyendas, el id de su especie.
+at('agua', 'especial', 'mordida-montanera', 'Mordida montañera', 'fisico', 80, 100, 10, [baja('escudo', 40)], exclusiva='agua')
+at('planta', 'especial', 'setas-del-delirio', 'Setas del delirio', 'magico', 80, 100, 10, [cegar(40)], exclusiva='planta')
+# Las orejas enormes de Mimiflam oyen dónde está el rival: no falla nunca.
+at('infernal', 'especial', 'eco-de-brasas', 'Eco de brasas', 'magico', 80, None, 10, [estado('quemado', 40)], exclusiva='infernal')
+at('tierra', 'especial', 'torbellino-de-animas', 'Torbellino de ánimas', 'magico', 80, 100, 10, [baja('celeridad', 40)], exclusiva='tierra')
+at('hielo', 'especial', 'permafrost', 'Permafrost', 'magico', 80, 100, 10, [baja('celeridad', 40)], exclusiva='c099')  # Hieltitan
+at('ancestral', 'especial', 'glifo-alado', 'Glifo alado', 'fisico', 80, 100, 10, [sube('celeridad', 40)], exclusiva='c101')  # Quetzaón
+ESPECIAL = (80, 10, 40)  # potencia, PP y probabilidad del efecto (comprobar)
+
 # ── La plantilla: el escalón decide la potencia, el PP y desde qué nivel se aprende ──────────────
 ESCALONES = {'I': (40, 40, 35), 'II': (55, 60, 25), 'III': (70, 75, 20), 'IV': (85, 90, 15), 'V': (110, 120, 5)}
-DESDE_NIVEL = {'I': 1, 'II': 9, 'III': 18, 'IV': 28, 'V': 40, 'esp': 1, 'estado': 1, 'clima': 18}
+DESDE_NIVEL = {'I': 1, 'II': 9, 'III': 18, 'IV': 28, 'V': 40, 'esp': 1, 'estado': 1, 'clima': 18, 'especial': 1}
 CLIMAS = {'lluvia': 'Lluvia: Agua ×1,5 e Infernal ×0,5', 'sol': 'Sol: Infernal ×1,5 y Agua ×0,5',
           'arena': 'Tormenta de arena: daña a quien no sea Tierra, Roca ni Acero y sube el Escudo de los de Tierra',
           'granizo': 'Granizo: daña a quien no sea Hielo',
@@ -320,6 +337,10 @@ def comprobar():
             tope = 150 if any(f['tipo'] == 'recarga' for f in a['efectos']) else hi
             if not (lo - (10 if con else 0) <= a['poder'] <= tope): errores.append(f"{a['id']}: potencia {a['poder']} fuera del escalón {a['escalon']}")
             if a['pp'] != pp: errores.append(f"{a['id']}: PP {a['pp']} (el escalón {a['escalon']} lleva {pp})")
+        if a['escalon'] == 'especial':
+            probs = [f['prob'] for f in a['efectos'] if 'prob' in f]
+            if (a['poder'], a['pp']) != ESPECIAL[:2] or any(p != ESPECIAL[2] for p in probs) or not a['exclusiva']:
+                errores.append(f"{a['id']}: un especial va a {ESPECIAL[0]} de potencia, {ESPECIAL[1]} PP, efecto al {ESPECIAL[2]} % y con dueña")
     for t in TIPOS:
         dano = [a for a in A if a['tipo'] == t and a['escalon'] in ESCALONES]
         cats = {a['categoria'] for a in dano if a['escalon'] in ('II', 'IV')}
@@ -380,7 +401,11 @@ def ts(ruta):
              '/** Los que se podrán comprar como MT (D4: en la tienda especial de Santa Cruz). */\n'
              'export const ATAQUES_MT: readonly string[] = ' + js(mt) + ';\n\n'
              '/** Los exclusivos de una línea inicial (su clave): nadie más los aprende (tests/aprendizaje.test.ts). */\n'
-             'export const ATAQUES_EXCLUSIVOS: Readonly<Record<string, string>> = ' + js({(a['id'] if a['id'].isidentifier() else f"'{a['id']}'"): a['exclusiva'] for a in A if a['exclusiva']}) + ';\n\n'
+             'export const ATAQUES_EXCLUSIVOS: Readonly<Record<string, string>> = ' + js({(a['id'] if a['id'].isidentifier() else f"'{a['id']}'"): a['exclusiva'] for a in A if a['exclusiva'] and a['exclusiva'] in INICIALES}) + ';\n\n'
+             '/** El especial de cada leyenda (ATAQUES-ESPECIALES.md): solo lo aprende esa especie (tests/aprendizaje.test.ts). */\n'
+             'export const ATAQUES_DE_LEYENDA: Readonly<Record<string, string>> = ' + js({(a['id'] if a['id'].isidentifier() else f"'{a['id']}'"): a['exclusiva'] for a in A if a['exclusiva'] and a['exclusiva'] not in INICIALES}) + ';\n\n'
+             '/** Los especiales: 80 de potencia, 10 PP y el efecto al 40 % (ATAQUES-ESPECIALES.md). */\n'
+             'export const ATAQUES_ESPECIALES: readonly string[] = ' + js([a['id'] for a in A if a['escalon'] == 'especial']) + ';\n\n'
              '/** El escalón de cada uno de daño (I a V): desde qué nivel se puede aprender (tests/aprendizaje.test.ts). */\n'
              'export const ESCALON_ATAQUE: Readonly<Record<string, string>> = ' + js({(a['id'] if a['id'].isidentifier() else f"'{a['id']}'"): a['escalon'] for a in A if a['escalon'] in ESCALONES}) + ';\n')
     with open(ruta, 'w', encoding='utf-8') as f: f.write(texto)
