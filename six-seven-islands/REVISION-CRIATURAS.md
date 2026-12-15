@@ -153,29 +153,24 @@ fuera de la lista, como la sexta inicial.
 
 ## 5. Fósiles
 
-**Decidido** (autor, 2026-12-13; `HISTORIA-DUDAS.md` §3): Geods (Roca → Beetlex) es fósil, y hay 4 nuevos
-(uno sin evolución, dos con una y uno con dos: 8 formas). Van en sitios con sentido arqueológico; el primero
-lo da la arqueóloga en Las Dunas al salvarla, y no se reviven hasta más tarde, a cambio de piezas.
-
-**Hecho en el juego: nada.** No hay datos ni código de fósiles. Geods ya no sale en la hierba; Beetlex sí.
+**Decidido** (autor, 2026-12-13 y 2026-12-15):
+- Geods (Roca → Beetlex) es fósil, y hay 4 nuevos (uno sin evolución, dos con una y uno con dos: 8 formas).
+- **Los diseña el autor** (nombres y láminas, como el resto de criaturas). La propuesta de fauna extinta queda
+  descartada.
+- **Los revive el informático del museo de Lanzarote, desde la cuarta medalla, con tres esquirlas de obsidiana
+  por fósil** (salen en cuevas y volcanes). El barco ya lleva a cualquier isla abierta.
+- El primero lo da la arqueóloga en Las Dunas al salvarla. Van en sitios con sentido arqueológico.
+- **Beetlex ya no sale salvaje** en Anaga ni en Garajonay (hecho el 2026-12-15); Geods tampoco.
 
 **Lo que falta, en orden:**
-
-1. **Que el autor cierre `HISTORIA-DUDAS.md` §3:** qué son, dónde, quién los revive y con qué piezas. La
-   propuesta es fauna canaria extinguida: ratón del malpaís, pardela de las dunas, codorniz de las cumbres
-   y rata gigante de Tenerife (de memoria, confianza media; se comprueba antes).
-2. **Los datos de las 8 formas.** La lista de 102 referencias está entera: van fuera, como la sexta inicial,
-   y el juego pasa de 209 a 217 formas. Referencias propuestas, solo para las estadísticas: para los de 2
-   formas, las de los fósiles clásicos de Q2 a Q4 (de 355-362 a 495-521); para el de 3, una línea de fuera
-   de unos 250 / 450 / 530; para el único, uno de Q4, rápido y físico. **Ancestral como segundo tipo de las
-   finales** (son «las que se creían extinguidas»): Ancestral pasa de 9 a unas 13 formas. Ninguno de Bicho.
-3. **Los modelos:** 8 formas de Meshy, unos 200 créditos (25 cada una, precio de `TAREAS-AUTOR.md`).
-4. **En el juego:** el objeto fósil y las piezas en la mochila; una función pura `revivir` en el núcleo, con
-   su prueba; quién revive (recomiendo el informático del museo de Lanzarote, desde la cuarta medalla: el
-   barco ya lleva a cualquier isla); el regalo en la escena de la arqueóloga, que ya existe, y los sitios:
-   Las Dunas, la playa de Ajuy (Geods), El Jable, una cueva de Tenerife (la del Viento no existe: las
-   galerías del Teide o Abades) y el Roque de los Muchachos.
-5. **Beetlex, fuera de Anaga y Garajonay**: es lo coherente con el fósil, y baja los bichos tardíos.
+1. Las láminas y los nombres de los 8, del autor (`TAREAS-AUTOR.md`).
+2. Sus datos, con referencias de estadísticas: para los de 2 formas, las de los fósiles clásicos de Q2 a Q4
+   (de 355-362 a 495-521); para el de 3, unos 250 / 450 / 530; para el único, uno de Q4, rápido y físico.
+   Ancestral, como segundo tipo de las finales (si el autor no dice otra cosa). El juego pasa de 209 a 217.
+3. Los modelos: 8 formas de Meshy, unos 200 créditos.
+4. En el juego: el fósil y las esquirlas en la mochila, una función pura `revivir` con su prueba, el
+   informático del museo, el regalo de la arqueóloga y los sitios (Las Dunas, la playa de Ajuy para Geods, El
+   Jable, una cueva de Tenerife y el Roque de los Muchachos).
 
 ## 6. Legendarios
 
@@ -185,7 +180,7 @@ lo da la arqueóloga en Las Dunas al salvarla, y no se reviven hasta más tarde,
 | 2 | Quetzaón | Ancestral/Aire · Rayquaza · 680 | guardián | jeroglíficos en la sima de los glifos, junto a la estación vieja del teleférico | Hecho |
 | 3 | Guayota (Pok44) | Infernal/Mental · Reshiram · 680 | leyenda de los Volcanes | cámara de lava del Teide | Decidido; faltan datos y el .glb |
 | 4 | Soulbiter | Tierra/Espectral · Groudon · 670 | leyenda de la Calima | cementerio de Taganana, tras El Hierro, con un vecino que avisa | Decidido; sin hacer |
-| 5 | Abisnoon | Agua/Oscuridad · Kyogre · 670 | leyenda de la Marea | **sin sitio** | Propuesta abajo |
+| 5 | Abisnoon | Agua/Oscuridad · Kyogre · 670 | leyenda de la Marea | Radazul, buceando: la cueva del pasadizo que abren las corrientes, tras la Liga (`HISTORIA.md`) | Decidido; sin hacer |
 | 6 | Leyenda verde (Pok43) | Planta/Tierra · Dialga · 680 | leyenda del Sol | Garajonay (plan) | Sin hacer |
 | 7 | Gara (Pok170) | Mental · Cresselia · 580 | guardiana | alto de Garajonay (plan) | Sin hacer |
 | 8 | Jonay (Pok171) | Aire/Agua · Latios · 600 | errante | entre Tenerife y La Gomera (plan) | Sin hacer |
@@ -202,7 +197,6 @@ permafrost y apagón):
 
 | Leyenda | Sitio | Drama antes de verla | Mecánica para despertarla |
 | --- | --- | --- | --- |
-| Abisnoon | Dos Aguas, el fondo de la Caldera de Taburiente (La Palma). El guía ya dice «en el fondo de la Caldera duerme algo muy antiguo» (`isla6.ts`) y hoy no lleva a nada | El río deja de sonar y la Cascada de Colores se vuelve negra | **La crecida:** al bajar el barranco, el agua sube una fila cada pocos pasos; hay que llegar a la poza por las piedras altas o vuelves arriba. Alternativa junto al mar: la Cueva Bonita de Tijarafe, en barca |
 | Leyenda verde | La Laguna Grande, el claro de Garajonay | La niebla se cierra, se callan los pájaros y cae el primer fruto de oro de un árbol que nadie había visto | **Los frutos de oro:** en la niebla solo se ven sus luces; si se apaga uno, el bosque te devuelve al borde |
 | Jonay, que pasa a ser la leyenda eléctrica (Eléctrico/Roca, mismas estadísticas) | Los Órganos, la salida en barca desde Valle Gran Rey que ya prevé `ISLA-5.md` | Una tormenta cruza el mar cada noche desde Tenerife, y sus rayos hacen sonar las columnas como un órgano | **Contar la tormenta:** tras cada relámpago, cuentas los golpes que tarda el trueno (también se ven en pantalla) y acercas la barca hasta que luz y trueno coinciden |
 | Gara | Los Chorros de Epina, la fuente de siete caños (en la leyenda, Gara vio en su agua un mal presagio; de memoria, confianza media) | El agua se enturbia y tu reflejo deja de imitarte | Solo aparece si llevas a Jonay en el equipo: eran los dos amantes |
@@ -218,28 +212,20 @@ permafrost y apagón):
 
 ## 7. Historia por concretar
 
-Los puntos 1 a 13 vienen de `HISTORIA-DUDAS.md` (D1 a D13), que sigue pendiente del autor.
+El autor cerró casi todo el 2026-12-15 (`HISTORIA.md`, «El 2026-12-15, en el chat»). Queda en
+`HISTORIA-DUDAS.md` el nombre del señor, qué cuenta el líder de El Hierro y qué son las seis reliquias, con
+propuesta. Y además:
 
 | # | Qué falta | Propuesta breve |
 | --- | --- | --- |
-| 1 | De qué pueblo es Chano (D1) | De otro pueblo: era su elegido y lo echaron tras la traición |
-| 2 | Cuántos elegidos de entonces siguen vivos (D2) | «Alguno sigue vivo… y no todos son de fiar» |
-| 3 | Qué enciende los seis círculos de las leyendas (D3). Contradicción nueva: `TEIDE-Y-LIGA.md` dice que al Sello «le faltan las leyendas», pero estas despiertan después de la Liga | La historia principal se abre con 7 pintaderas y 6 iniciales. **El objetivo de después de la Liga es encender los 6 círculos con las 6 leyendas de los pueblos**, y con eso llega el final verdadero: el pacto renovado y Guayota en calma |
-| 4 | De qué pueblo es el segundo amigo (D4) | De uno de los otros tres; duda porque la rama de su pueblo le llama |
-| 5 | Dónde está el gimnasio de El Hierro (D5) | El líder habla en el Garoé; el gimnasio está en Valverde, donde acaba la Bajada |
-| 6 | Quiénes son los seis elegidos de hoy (D6) | Tú, tu rival, el segundo amigo y tres comandantes arrepentidos |
-| 7 | Qué quiere Chano (D7) | Ya propuesto en `TEIDE-Y-LIGA.md`: despertar a Guayota y atarla a él. Falta el sí del autor |
-| 8 | «¿Sabes de quién desciende?» (D8) | Tu compañera desciende de la criatura del señor; te lo dice en el Roque |
-| 9 | El señor: nombre y si vuelve (D9) | Vuelve en la cima de la Liga, para el pacto |
-| 10 | Las ancestrales y cómo cruza la barca el mar de nubes (D10) | La Guardiana te reconoce y deja pasar la barca (apartado 6) |
-| 11 | Las otras cinco ramas (D11) | Cada una, donde duerme la leyenda de su pueblo: Guacimara en la Caldera, Domingo en Garajonay, Candelaria en Tibataje, Kevin en Taganana, Airam en Los Órganos y Yeray en el Teide. La que te persigue no sale en la suya: ya la has vencido |
-| 12 | La Liga (D12) | Hecha con la propuesta (siete guardianes y tu rival de campeón); falta darla por cerrada |
-| 13 | El Hierro entero (D13) | Qué cuenta el líder, las zonas, el gimnasio (una mecánica nueva que elige el autor, regla del 2026-11-22), la Bajada como recorrido en procesión y el Garoé |
-| 14 | La inicial robada: en los guiones no encuentro ni el robo ni la recuperación (búsqueda de texto) | Te la roban en La Gomera, cuando el amigo duda, y la recuperas de un soldado en la cueva del Teide |
-| 15 | El final | Qué pasa tras ganar al campeón, qué es de Chano («arrepentido», según la propuesta) y del señor, los créditos y la meta de después de la Liga (punto 3) |
-| 16 | Lo demás | La tabla de leyendas de `HISTORIA.md` está desfasada (la de tierra ya está en Taganana; la eléctrica, sin criatura); los fósiles en la historia (apartado 5); los amigos del autor dentro del juego (`PENDIENTES.md`) |
+| 1 | La inicial robada: en los guiones no encuentro ni el robo ni la recuperación (búsqueda de texto) | Te la roban en La Gomera, cuando el amigo duda, y la recuperas de un soldado en la cueva del Teide |
+| 2 | El final | Qué pasa tras ganar al campeón, qué es de Chano y del señor, y los créditos |
+| 3 | Lo demás | La tabla de leyendas de `HISTORIA.md` está desfasada (la de tierra ya está en Taganana; la eléctrica, sin criatura); los amigos del autor dentro del juego (`PENDIENTES.md`) |
 
 ## 8. Preguntas para el autor
+
+**Sin contestar** (2026-12-15: el autor siguió con otra cosa). **Si no dice lo contrario, vale la A** de cada
+una, y se aplica cuando toque cada zona.
 
 1. **El Guardián del Tagoro (fuego/agua):** **A, Infernal puro con un ataque de vapor (recomendada)**;
    B, Infernal/Roca; C, Infernal/Agua pero sin poder capturarlo.

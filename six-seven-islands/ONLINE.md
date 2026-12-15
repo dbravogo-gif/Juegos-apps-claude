@@ -1,7 +1,7 @@
 # El online: plan (2026-12-15)
 
-**Propuesto, espera el visto bueno del autor** (sus decisiones, en `TAREAS-AUTOR.md`, apartado 1). Lo pidió
-el 2026-12-15: «hay que empezar a meter el online (para peleas entre nosotros y para unirnos en las peleas
+**Aprobado por el autor el 2026-12-15**, con sus respuestas abajo («Lo que decidió el autor»). Creó el proyecto
+de Firebase el mismo día; O2 espera que pegue la configuración web. Lo pidió el 2026-12-15: «hay que empezar a meter el online (para peleas entre nosotros y para unirnos en las peleas
 2v2)». Las reglas del mundo compartido ya están en `DISENO.md` («Con amigos»); aquí, cómo se hace.
 
 ## Qué
@@ -11,10 +11,10 @@ Por este orden, cada paso publicado y probado con amigos antes del siguiente:
 | # | Qué | Coste | Necesita del autor |
 | --- | --- | --- | --- |
 | O1 | **Hecho (2026-12-15).** El combate en red, sin red: la huella del estado y dos jugadores simulados que solo se pasan sus acciones (`src/core/reto.ts`, `tests/reto.test.ts`) | bajo | nada |
-| O2 | La conexión: Firebase, un código de grupo y ver a los amigos andar por tu misma zona | medio | crear el proyecto (abajo) |
-| O3 | Retos 1 contra 1 | medio | sus 4 respuestas |
+| O2 | La conexión: Firebase, un código de grupo y ver a los amigos andar por tu misma zona | medio | pegar el `firebaseConfig` (el proyecto ya está creado) |
+| O3 | Retos 1 contra 1 | medio | nada (decidido) |
 | O4 | Intercambios | bajo | — |
-| O5 | Cooperativo 2 contra 2 contra rivales difíciles | medio | qué rivales |
+| O5 | Cooperativo 2 contra 2: los tres combates de antes de la Liga, con un amigo o con la pareja floja de la máquina | medio | nada (decidido) |
 | O6 | Ver como espectador el combate de un amigo con una salvaje | bajo | espera la entrega 1 del combate visual |
 
 ## El servicio: Firebase Realtime Database, plan gratuito (Spark)
@@ -70,12 +70,19 @@ cambiar de casilla y cada uno solo escucha su zona.
 - **Pruebas:** O1, con dos jugadores simulados en memoria. Desde O2, contra el emulador de Firebase, como en
   Beep Run Club, y por último con dos navegadores de verdad.
 
-## Lo que decides tú
+## Lo que decidió el autor (2026-12-15)
 
-Las preguntas, con mi recomendación, están en `TAREAS-AUTOR.md`. Lo que no contestes se queda como recomiendo.
+1. **El servicio:** Firebase, un proyecto nuevo (`six-seven-islands`), ya creado.
+2. **Retos 1 contra 1:** todas las criaturas al nivel 50.
+3. **Tiempo por turno: 30 segundos.** Si se acaba, se usa el primer ataque con PP (lo decido yo: es lo más
+   previsible y no necesita azar).
+4. **Premio:** solo se apuntan las victorias.
+5. **Cooperativo 2 contra 2,** tres combates antes de la Liga, ninguno obligatorio en línea:
+   - el de los líderes de Lucha y Eléctrico en el terrero de Agaete (ya existe);
+   - Tenerife: en Anaga, contra dos de tu rama que desentierran una reliquia;
+   - La Palma: en el volcán de Fuencaliente, contra dos vulcanólogos.
 
-1. El servicio: Firebase.
-2. El nivel en los retos.
-3. El tiempo para elegir en cada turno.
-4. Si los retos dan algo.
-5. Contra quién es el 2 contra 2.
+   Si no juegas con un amigo, te acompaña una pareja de la máquina con criaturas flojas: algo difícil, nunca
+   imposible.
+6. **Los 2 contra 2 duros, en el posjuego:** una isla o zona tipo torre de combates. Se diseña al terminar el
+   juego.

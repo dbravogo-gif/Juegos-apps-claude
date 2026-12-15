@@ -18,61 +18,48 @@ Actualizado: 2026-12-15.
   - corrige la tabla de formas por tipo si algo no te gusta;
   - **14 sonidos cortos de ataque** (la lista está en el archivo), subidos aquí:
     https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/sonidos/ataques
-  - **Nuevo: la entrega 0 está hecha.** Al final de `ANIMACIONES-ATAQUE.md` tienes la tabla de los 156 ataques
-    (eran 156, no 161: conté dos veces los exclusivos) con su forma, gesto, intensidad y sonido. **Contesta los
-    13 dudosos** (Peso muerto, Pleamar, Piñazo, Monteverde, Colada, Pálpito, Más allá, Mano de bruma, Yunque,
-    Caja radiactiva, Tagoror, Plaga de langosta y Lixiviación): cada uno trae dos opciones y la que está puesta.
-    Si no contestas, se quedan como están. Corrige también cualquier fila que no te cuadre, por su nombre.
+  - **La entrega 0 está hecha** (la tabla de los 156 ataques, al final de `ANIMACIONES-ATAQUE.md`) y **los 13
+    dudosos, decididos** (2026-12-15): Pálpito se concentra con un destello mental antes de embestir y Tagoror es
+    una onda dorada; los otros 11, como estaban. Corrige cualquier fila que no te cuadre, por su nombre.
   - **En duda, de mi lado:** los de estado que ponen un estado alterado (Sopor, Calambre, Tizne…) van como
     «interacción» sobre el rival, sin nada que viaje. Si en el laboratorio quedan pobres, les añadiré una chispa
     que cruce; lo verás en la entrega 2.
-- **El online (2026-12-15): plan en `ONLINE.md`, espera tu visto bueno.** Empiezo ya por lo que no depende de
-  ti (O1: el combate en red probado sin red). Contesta lo que quieras; lo que no contestes queda como recomiendo:
-  1. **Servicio: Firebase** (recomendado: ya tienes cuenta por Beep Run Club, es gratis y al pasarse del límite
-     se apaga hasta el mes siguiente en vez de cobrar). La alternativa, Supabase, se pausa a los 7 días sin uso.
-  2. **Nivel en los retos:** (a, recomendado) todas al 50, para que gane quien combina mejor y no quien más ha
-     jugado; (b) el nivel real de cada una; (c) todas al de la más baja de los dos equipos.
-  3. **Tiempo para elegir en cada turno:** (a, recomendado) 60 segundos; si se acaba, va el primer ataque con
-     PP; (b) sin límite; (c) 30 segundos.
-  4. **Qué dan los retos:** (a, recomendado) ni experiencia ni dinero, pero se apuntan las victorias entre
-     vosotros; (b) experiencia como un combate normal; (c) nada.
-  5. **Contra quién es el 2 contra 2:** (a, recomendado) seis parejas nuevas y duras, una por isla, que solo
-     luchan en cooperativo; (b) las parejas que ya hay en el mapa, reforzadas; (c) una sala de desafío por rondas.
-  - **Cuando puedas (antes de O2, unos 10 minutos):** crea el proyecto de Firebase. En
-    https://console.firebase.google.com:
-    1. «Crear un proyecto» con el nombre `six-seven-islands`, sin Google Analytics. Uno nuevo, no el del club,
-       para que no compartan límites.
-    2. Authentication → Comenzar → Anónimo → Habilitar.
-    3. Realtime Database → Crear base de datos → Bélgica (`europe-west1`) → Modo bloqueado.
-    4. La rueda → Configuración del proyecto → «Tus apps» → el icono `</>` → apodo `juego` → Registrar. Copia el
-       bloque `firebaseConfig` y pégamelo en el chat. No es secreto: va en el código de todas las webs con
-       Firebase.
-  - **En duda, de mi lado:** Firebase anuncia cambios de precios desde septiembre de 2026, así que los límites
-    se miran otra vez al crear el proyecto. Lo que gasta de verdad se mide en O2. La vista de espectador (O6)
-    espera la entrega 1 del combate visual.
-- **Ningún entrenador en los pueblos (2026-12-15), hecho, con dos dudas tuyas:**
-  - **Qué cuenta como pueblo.** He puesto: tres o más edificios y lo que queda a 4 casillas de ellos. Así, los
-    parques y playas de las ciudades que quedan más lejos de las casas cuentan como fuera: el parque de Santa
-    Cruz, Las Canteras, Playa Jardín, la playa de Los Cristianos y las plataneras de Los Llanos. ¿Te vale, o
-    quieres que la ciudad entera sea pueblo? Eso sacaría unos 15 entrenadores más de Santa Cruz, La Laguna, el
-    Puerto, Los Cristianos y Los Llanos.
-  - **Tu amigo en el muelle de Arrecife** (la revancha) es de la historia: lo he sacado igual, al borde del
-    muelle. ¿Los combates con tu amigo cuentan para esta regla?
-  - Lo que cambió, por si lo notas: 34 entrenadores se movieron unas casillas, a la salida de su pueblo. Pasan a
-    opcionales el pescador de la dársena (Santa Cruz, ahora en el paseo de arriba), la surfista de Los Cristianos
-    y el guarda del barranco (Valle Gran Rey). Pasa a obligatorio el bodeguero de La Matanza. La estudiante de La
-    Laguna espera ahora a la entrada de Anaga, y hay un laurel nuevo a la salida sur de Tegueste. Los obligatorios
-    siguen entre el 35 y el 47 % en cada isla.
-- **La puerta de la Cueva del Hielo (2026-12-15), arreglada, con una duda tuya.** He entendido que era la
-  pared de permafrost de Hieltitan: medía 1,9 de ancho en un pasillo de 1, así que los lados quedaban metidos
-  en las paredes y solo asomaba la parte de arriba, como una «T». Ahora va delante de la boca y se ve entera.
-  **Duda:** si te referías a otra (la boca de la sala del lago que lleva a la cueva, o las escaleras de salida
-  de abajo, medio tapadas por la barra de abajo), dime cuál. Puntúa de 1 a 5 cómo se ve ahora.
-- **Las criaturas, revisadas (2026-12-15), informe en `REVISION-CRIATURAS.md`.** No va a haber demasiados
-  bichos (13 de 208, tu objetivo); lo flojo son dos líneas de relleno en La Gomera y La Palma. El fuego/agua es
-  el Guardián del Tagoro (El Hierro, por hacer). Y sin pedirlo: Gorstoll (670 de total) está muy roto. Te dejo
-  cuatro preguntas en el chat; abajo del informe, las leyendas sin sitio con una propuesta para cada una, los
-  fósiles y 16 puntos de historia por cerrar.
+- **El online (2026-12-15): decidido** (`ONLINE.md`, «Lo que decidió el autor»): Firebase; retos al nivel 50,
+  30 segundos por turno y solo se apuntan las victorias; tres 2 contra 2 antes de la Liga (Agaete, Anaga contra
+  la rama y el volcán de Fuencaliente), con un amigo o con una pareja floja de la máquina; los duros, en el
+  posjuego.
+  - **Lo único que falta para O2:** pégame en el chat el bloque `firebaseConfig` (la rueda → Configuración del
+    proyecto → «Tus apps» → el icono `</>` → apodo `juego` → Registrar). No es secreto. Y dime si hiciste los
+    pasos de Authentication → **Anónimo → Habilitar** y Realtime Database en **Bélgica (`europe-west1`), modo
+    bloqueado**.
+  - **En duda, de mi lado:** Firebase anuncia cambios de precios desde septiembre de 2026; lo que gasta de
+    verdad se mide en O2. La vista de espectador (O6) espera la entrega 1 del combate visual.
+- **Los pueblos, con tus matices (2026-12-15), hecho.** Nadie que te busque está en un pueblo ni mira dentro; las
+  playas de las ciudades, más lejos, no cuentan. Una casa suelta, lo mismo a **8 casillas**: con 10, once
+  entrenadores no cabían en su zona sin dejar de cortar el paso. Los que esperan a que les hables y los de la
+  historia (tu amigo, Chano, la rama) sí pueden estar dentro: **tu amigo vuelve a su sitio del muelle de
+  Arrecife.**
+  - Lo que cambió, por si lo notas: 41 entrenadores movidos, girados o con más vista. Pasan a evitables el
+    pastor de Tejeda, la senderista de Hermigua y el silbador de Agulo; a obligatorios, el excursionista de
+    Garajonay y el geólogo de Agando. Los que más se mueven: La Matanza (los cuatro, junto a las bodegas), Las
+    Cañadas (geóloga, astrónomo y guarda, más al sur), el cabrero de Guayadeque (a la salida de abajo), la
+    senderista de la Caldera y el bodeguero de Fuencaliente (que ahora guarda la bajada al volcán). Los
+    obligatorios siguen entre el 35 y el 47 % en cada isla.
+  - Puntúa de 1 a 5, al jugar: ¿los pueblos se sienten tranquilos? ¿Algún entrenador quedó en un sitio raro?
+- **La puerta de la Cueva del Hielo (2026-12-15), arreglada:** era la pared de permafrost; ahora se ve entera.
+  Puntúa de 1 a 5 cómo se ve.
+- **Las criaturas, revisadas (2026-12-15), informe en `REVISION-CRIATURAS.md`.** Decidido en el chat: Guayota
+  (no «Magecora»), Abisnoon buceando en Radazul y Beetlex fuera de la hierba (hecho). **Las cuatro preguntas que
+  quedaron sin contestar** (Guardián del Tagoro, bichos flojos, leyenda eléctrica y Gorstoll) van con la
+  recomendada si no dices nada: están en el apartado 8 del informe.
+- **Tus fósiles (2026-12-15):** los diseñas tú. Son **4, con 8 formas**: uno sin evolución, dos con una y uno con
+  dos. Súbelos como las demás criaturas (`Pok N. Nombre`, imagen o .glb) aquí:
+  https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/criaturas/meshy
+  Dime cuáles son fósiles. Los revive el informático del museo de Lanzarote desde la cuarta medalla, con tres
+  esquirlas de obsidiana cada uno.
+- **La historia, casi cerrada (2026-12-15):** lo decidido está en `HISTORIA.md`. Quedan tres cosas en
+  `HISTORIA-DUDAS.md`, con mi propuesta: el **nombre del señor**, **qué cuenta el líder de El Hierro** y **qué
+  son las seis reliquias**. Contesta «vale» o cámbialas.
 - **D3, la dificultad:** se verá más adelante.
 - **Lanzarote:** qué entrenadores y zonas de captura hay que mejorar.
 - **Los dos gimnasios que faltaban (2026-12-14): los he hecho con mi recomendación,** porque no podías
@@ -91,22 +78,17 @@ Actualizado: 2026-12-15.
   hasta vencer a su soldado. La historia es mi propuesta. Para probarla: Modo desarrollador → Viajar a
   otra isla → Tenerife, y en Las Cañadas, a la puerta del Sello. Puntúa de 1 a 5: ¿se entienden las
   bocas sin explicación? ¿La cueva se hace larga o corta?
-- **Objetos clave (2026-12-14), propuesta en `OBJETOS-CLAVE.md`.** He revisado todas las islas: no hay saltos
-  graves (el de la inicial sin el amigo ya está arreglado, y sin inicial no se sale de Playa Blanca). Propongo
-  13 objetos clave que se ven en la mochila y abren pasos. Decide tres cosas: **¿los hacemos así?** (recomiendo
-  sí); **¿el gimnasio Eléctrico de Las Palmas, obligatorio?** (recomiendo sí); **¿dos cierres nuevos en
-  Fuerteventura?** (recomiendo solo el de la arqueóloga).
+- **Objetos clave (2026-12-15), decidido** (`OBJETOS-CLAVE.md`): sí, sin cargar el mapa; el gimnasio Eléctrico,
+  obligatorio; en Fuerteventura, solo el calco de la arqueóloga. Como pediste que no todo sean puertas, dos
+  cierres son de ayuda: un desprendimiento en la autopista que despeja el mago de Tegueste (la guagua al sur) y
+  un derrumbe en Guayadeque que abre el último aprendiz del gimnasio Eléctrico. Sin construir aún.
 - **Gimnasios, cómo hacerlos mejor (2026-12-14), estudio en `../investigacion/13-gimnasios-herramientas.md`.**
   Recomiendo, gratis: una ficha de una página por gimnasio (mecánica, qué enseña cada aprendiz, giro y examen)
   y una prueba que resuelva cada puzle sola (dice si tiene solución, cuántos pasos pide y si hay atajos). Los
   editores de niveles (Tiled, LDtk) no compensan con salas tan pequeñas. Dime si lo aplico a los siguientes.
-- **La historia: lo que queda por cuadrar** (2026-12-13), en `HISTORIA-DUDAS.md`: 5 contradicciones, 9 huecos
-  y los fósiles, cada uno con opciones y mi recomendación. Arriba lleva un resumen para pegar en ChatGPT.
-  Cuando lo tengáis, pásamelo tal cual.
-- **Las leyendas que aún no tienen sitio:** Quetzaón ya está (en la sima de los glifos, junto a la estación
-  vieja del teleférico, tras ganar la Liga) y Hieltitan, en la gruta de hielo del Teide. Faltan Abisnoon y Soulbiter. Mi propuesta: Abisnoon, en lo
-  más hondo del buceo de Radazul; Soulbiter, en el fondo de la Caldera de Taburiente tras vencer al gimnasio
-  (el guía ya dice que «allí duerme algo muy antiguo»). Dime sí, o dónde las quieres.
+- **Las leyendas, todas con sitio (2026-12-15):** Quetzaón en la sima de los glifos, Hieltitan en la Cueva del
+  Hielo, Guayota en su cámara del Teide, Soulbiter en el cementerio de Taganana (tras El Hierro y antes de la
+  Liga) y Abisnoon buceando en Radazul, tras la Liga. Por hacer: Guayota, Soulbiter y Abisnoon.
 
 ## 2. Subir
 
