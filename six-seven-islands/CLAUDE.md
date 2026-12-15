@@ -26,7 +26,7 @@ Vitest.
 - `node herramientas/combate.mjs <tuya> <rival> [salida.png]`, con `npx vite --port 5179` abierto: foto de
   un combate real. Cada modelo nuevo de criatura se mira así en los dos lados (en el tuyo no debe verse
   de espaldas; si se ve, `giro` en `RETOQUE`).
-- `node herramientas/obligatorios.ts [isla] [zona]`: cómo hacer obligatorio a cada entrenador evitable
+- `npx tsx herramientas/obligatorios.ts [isla] [zona]`: cómo hacer obligatorio a cada entrenador evitable
   (girarlo, moverlo, más vista o un obstáculo), con el criterio de `tests/obligatorios.test.ts`.
 - `node herramientas/mapa.ts`: dibuja el mapa por casillas de la isla 1 (`isla-1-casillas.svg`)
   para revisar el diseño de nivel; con `la-palma-casillas.svg la-palma`, el de La Palma.
@@ -45,10 +45,12 @@ Vitest.
 Las que surjan de errores observados (regla R6) o de decisiones del autor, cada una con la fecha
 y el porqué.
 
-- **2026-12-15 · Ningún entrenador dentro de los pueblos** (autor). Pueblo, en `src/core/pueblos.ts`: tres o
-  más edificios (sin contar faros ni cúpulas del observatorio) y lo que queda a 4 casillas de ellos; lo vigila
-  `tests/pueblos.test.ts`, y `herramientas/obligatorios.ts` ya no propone casillas de pueblo. Mismo día: los de la
-  Liga no te buscan (esperan a que les hables) y la cumbre del Teide no tiene entrenadores.
+- **2026-12-15 · Ningún entrenador que te busque en los pueblos** (autor). Pueblo, en `src/core/pueblos.ts`: tres
+  o más edificios (sin contar faros ni cúpulas) y lo que queda a 4 casillas; ni el entrenador ni lo que ve caen
+  dentro. Una casa suelta, lo mismo a 8 casillas (el autor pidió 10 «o menos»; con 10 no cabían). Libres: al que
+  hay que hablarle (vista 0) y los combates de la historia (amigo, Chano, la rama). Lo vigila
+  `tests/pueblos.test.ts`, y `herramientas/obligatorios.ts` no propone nada que la incumpla. Los de la Liga no te
+  buscan y la cumbre del Teide no tiene entrenadores.
 - **2026-12-13 · Cada pueblo con su aspecto: las ciudades, grises, y los bosques, con su suelo** (autor:
   «las casillas de suelo y paredes de Santa Cruz o Los Cristianos deben ser grises, parecer de ciudad y no
   ser todas marrones; lo mismo con las zonas de bosque»). Y los bichos, en parte en los bosques, cuando

@@ -3,7 +3,7 @@
 // esquivarlos. El buscador de Garajonay era evitable en los datos y no en el mapa: el silbador de
 // al lado tapaba el otro camino (probador, 2026-12-09). Barrera para todas las islas (APRENDIDO.md).
 import { describe, expect, it } from 'vitest';
-import { TODAS_LAS_CONDICIONES, alcanzables, clave, construirMundo, vision, type Mundo } from '../src/core/mundo';
+import { TODAS_LAS_CONDICIONES, alcanzables, clave, construirMundo, vision, type Condicion, type Mundo } from '../src/core/mundo';
 import { ISLAS } from '../src/data/islas';
 
 const LADOS = [[1, 0], [-1, 0], [0, 1], [0, -1]] as const;
@@ -47,6 +47,18 @@ describe('entrenadores evitables', () => {
         }
       }
       expect(malos).toEqual([]);
+    });
+
+    // Barrera (2026-12-15): al recolocar entrenadores por la regla de pueblos, una pescadora en un muelle de una
+    // casilla tapaba justo lo que miraba. Solo lo vigilaba la prueba de Tenerife; ahora, todas las islas.
+    it(`${isla.nombre}: cada entrenador mira a casillas por las que se pasa`, () => {
+      const m = construirMundo(isla.def);
+      const cierres = isla.def.zonas.flatMap((z) => [z.cierre, ...Object.values(z.cierres ?? {})]).flatMap((c) => (c ? [c.condicion] : []));
+      const en = (l: { zona: string; x: number; y: number }) => clave(m.zonas.get(l.zona)!.origen.x + l.x, m.zonas.get(l.zona)!.origen.y + l.y);
+      const desde = [isla.llegada, ...Object.values(isla.llegadas ?? {}), ...Object.values(isla.paradas ?? {}), ...(isla.numero === 1 ? [isla.def.inicio] : [])].map(en);
+      const r = alcanzables(m, desde, { condiciones: new Set<Condicion>([...TODAS_LAS_CONDICIONES, ...cierres, 'gimnasio5-vencido', 'gimnasio6-vencido']) });
+      const ciegos = [...m.zonas.values()].flatMap((z) => z.personajes.filter((p) => p.entrenador && !vision(m, z.id, p).some((k) => r.has(k))).map((p) => `${z.id}: ${p.id}`));
+      expect(ciegos).toEqual([]);
     });
   }
 });

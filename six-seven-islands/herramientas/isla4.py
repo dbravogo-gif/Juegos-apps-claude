@@ -461,7 +461,7 @@ PERSONAJES = {
    "{ id: 'marinero-santacruz', x: 27, y: 10, mira: 'e', frase: 'Este barco va y viene de Agaete.' }",
    "{ id: 'guia-santacruz', x: 24, y: 5, mira: 's', frase: 'Para subir a La Laguna, coge la carretera de la izquierda, la que sale junto al parque.' }",
    "{ id: 'paseante-rambla', x: 12, y: 4, mira: 'e', entrenador: { vision: 2, obligatorio: false }, frase: 'Paseo por la Rambla todas las tardes, a la sombra de los laureles. ¿Me acompañas con un combate?' }",
-   "{ id: 'pescador-darsena', x: 27, y: 3, mira: 's', entrenador: { vision: 2, obligatorio: false }, frase: 'En la dársena pican las mejores criaturas de la isla. ¡Mira lo que he sacado hoy!' }",
+   "{ id: 'pescador-darsena', x: 27, y: 3, mira: 'n', entrenador: { vision: 2, obligatorio: false }, frase: 'En la dársena pican las mejores criaturas de la isla. ¡Mira lo que he sacado hoy!' }",
    "{ id: 'vecina-santacruz', x: 16, y: 18, mira: 's', frase: 'Por la noche, la Rambla huele a flores. Y en carnaval no se puede ni pasar.' }",
    "{ id: 'nino-santacruz', x: 22, y: 18, mira: 'n', frase: '¡En carnaval esta plaza se llena de comparsas! Yo voy de criatura de agua.' }",
    "{ id: 'paseante-auditorio', x: 17, y: 25, mira: 'e', frase: 'El auditorio parece una ola blanca a punto de romper contra el mar. Dentro dan conciertos.' }",
@@ -470,7 +470,7 @@ PERSONAJES = {
  ],
  'laguna': [
    "{ id: 'guia-laguna', x: 16, y: 7, mira: 's', frase: 'Esta es la catedral de La Laguna. La ciudad entera es patrimonio de la humanidad.' }",
-   "{ id: 'paseante-laguna', x: 10, y: 19, mira: 'o', entrenador: { vision: 2, obligatorio: false }, frase: 'Las calles de aquí son rectas: no hay donde esconderse de un combate.' }",
+   "{ id: 'paseante-laguna', x: 10, y: 19, mira: 'e', entrenador: { vision: 2, obligatorio: false }, frase: 'Las calles de aquí son rectas: no hay donde esconderse de un combate.' }",
    "{ id: 'tuno-laguna', x: 15, y: 19, mira: 'o', entrenador: { vision: 1, obligatorio: false }, frase: '¡La tuna de la universidad nunca pierde una ronda! Ni un combate.' }",
    "{ id: 'vecino-laguna', x: 6, y: 16, mira: 's', frase: 'Aquí siempre hace más fresco que en Santa Cruz. Llévate chaqueta, que en La Laguna llueve cuando quiere.' }",
    # Fase 2: el camino viejo de La Matanza, en obras, y la calle de Tegueste, cortada por la romería,
@@ -483,7 +483,7 @@ PERSONAJES = {
  'anaga': [
    # La estudiante de La Laguna espera a la entrada de Anaga, ya fuera de la ciudad (autor, 2026-12-15: ningún
    # entrenador en los pueblos).
-   "{ id: 'estudiante-laguna', x: 1, y: 11, mira: 's', entrenador: { vision: 2, obligatorio: true }, frase: 'Estudio criaturas en la universidad. ¡Hoy toca práctica de campo contigo!' }",
+   "{ id: 'estudiante-laguna', x: 10, y: 11, mira: 'n', entrenador: { vision: 5, obligatorio: true }, frase: 'Estudio criaturas en la universidad. ¡Hoy toca práctica de campo contigo!' }",
    "{ id: 'excursionista-anaga', x: 11, y: 10, mira: 'n', entrenador: { vision: 4, obligatorio: true }, frase: 'Con esta niebla, el monte parece de otro mundo. Las criaturas de aquí no salen en ningún otro sitio.' }",
    "{ id: 'buscador-anaga', x: 19, y: 9, mira: 'e', entrenador: { vision: 3, obligatorio: true }, frase: 'Busco las criaturas raras de la laurisilva. ¡Tú tienes cara de haber visto alguna!' }",
    "{ id: 'pastor-anaga', x: 21, y: 18, mira: 's', entrenador: { vision: 7, obligatorio: true }, frase: 'Mis cabras conocen cada vereda de Anaga. Mis criaturas, cada truco.' }",
@@ -499,22 +499,22 @@ PERSONAJES['puerto'] = [
    "{ id: 'guia-puerto', x: 30, y: 13, mira: 'o', frase: '¡Bienvenido al Puerto de la Cruz! El gimnasio de Agua está junto a las piscinas, en la costa.' }",
    "{ id: 'nadadora-puerto', x: 20, y: 13, mira: 'n', frase: 'Dentro del gimnasio hay piscinas de agua de mar. ¡Y regatas! Yo nunca he ganado ninguna.' }",
    "{ id: 'surfista-jardin', x: 4, y: 4, mira: 'e', entrenador: { vision: 3, obligatorio: false }, frase: 'La arena de la playa Jardín es negra: quema los pies, pero las olas son buenísimas.' }",
-   "{ id: 'pescador-muelle', x: 27, y: 2, mira: 's', entrenador: { vision: 3, obligatorio: false }, frase: 'Desde este muelle salían los barcos cargados de plátanos. Hoy salgo yo, a por criaturas.' }",
-   "{ id: 'paseante-charco', x: 7, y: 16, mira: 'n', entrenador: { vision: 2, obligatorio: false }, frase: 'Vengo a la plaza del Charco a ver pasar a la gente. ¡Y a retar a quien pase!' }",
+   "{ id: 'pescador-muelle', x: 29, y: 17, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'Desde este muelle salían los barcos cargados de plátanos. Hoy salgo yo, a por criaturas.' }",
+   "{ id: 'paseante-charco', x: 7, y: 16, mira: 'o', entrenador: { vision: 2, obligatorio: false }, frase: 'Vengo a la plaza del Charco a ver pasar a la gente. ¡Y a retar a quien pase!' }",
    "{ id: 'vecina-puerto', x: 5, y: 18, mira: 's', frase: 'Los días claros, desde el paseo se ve el Teide entero, con nieve arriba en invierno.' }",
    # El camino de La Matanza, cortado por la vendimia hasta vencer al gimnasio.
    "{ id: 'vendimiador-puerto', x: 11, y: 24, mira: 'n', sin: 'gimnasio4-vencido', frase: 'Arriba, en La Matanza, estamos de vendimia y el camino está lleno de cajas. Ve antes al gimnasio.' }",
 ]
 PERSONAJES['matanza'] = [
-   "{ id: 'vendimiadora-matanza', x: 13, y: 9, mira: 'o', entrenador: { vision: 2, obligatorio: true }, frase: 'Llevo desde el alba cortando uvas. ¡Un combate me despeja!' }",
-   "{ id: 'bodeguero-matanza', x: 14, y: 16, mira: 's', entrenador: { vision: 3, obligatorio: true }, frase: 'Mi vino lo prueban en todos los guachinches de La Matanza. ¿Y mis criaturas? ¡Pruébalas!' }",
-   "{ id: 'cantador-matanza', x: 26, y: 16, mira: 's', entrenador: { vision: 3, obligatorio: true }, frase: 'En el guachinche se canta y se lucha. Hoy toca lo segundo.' }",
-   "{ id: 'cazador-matanza', x: 28, y: 12, mira: 'n', entrenador: { vision: 1, obligatorio: true }, frase: 'Mi podenco y yo conocemos cada bancal. Mis criaturas, también.' }",
+   "{ id: 'vendimiadora-matanza', x: 13, y: 6, mira: 'o', entrenador: { vision: 2, obligatorio: true }, frase: 'Llevo desde el alba cortando uvas. ¡Un combate me despeja!' }",
+   "{ id: 'bodeguero-matanza', x: 14, y: 4, mira: 'o', entrenador: { vision: 3, obligatorio: true }, frase: 'Mi vino lo prueban en todos los guachinches de La Matanza. ¿Y mis criaturas? ¡Pruébalas!' }",
+   "{ id: 'cantador-matanza', x: 30, y: 4, mira: 'n', entrenador: { vision: 3, obligatorio: true }, frase: 'En el guachinche se canta y se lucha. Hoy toca lo segundo.' }",
+   "{ id: 'cazador-matanza', x: 29, y: 3, mira: 'n', entrenador: { vision: 2, obligatorio: true }, frase: 'Mi podenco y yo conocemos cada bancal. Mis criaturas, también.' }",
    "{ id: 'vecina-matanza', x: 9, y: 16, mira: 's', frase: 'Un guachinche es una casa donde se vende el vino de la cosecha, con comida casera. Solo abren unos meses al año.' }",
 ]
 PERSONAJES['tegueste'] = [
    # El mago que organiza la romería: el último entrenador de la rama del norte.
-   "{ id: 'mago-tegueste', x: 8, y: 3, mira: 's', entrenador: { vision: 2, obligatorio: false }, frase: 'Aquí, a la gente del campo nos dicen magos. Y este mago organiza la romería: si quieres verla de cerca, gánatelo.' }",
+   "{ id: 'mago-tegueste', x: 8, y: 3, mira: 'n', entrenador: { vision: 2, obligatorio: false }, frase: 'Aquí, a la gente del campo nos dicen magos. Y este mago organiza la romería: si quieres verla de cerca, gánatelo.' }",
    "{ id: 'romera-tegueste', x: 5, y: 14, mira: 's', entrenador: { vision: 1, obligatorio: false }, frase: '¡Llevo el traje de maga de mi abuela! Y sus criaturas, que son de las de antes.' }",
    "{ id: 'tocador-tegueste', x: 9, y: 21, mira: 'o', entrenador: { vision: 6, obligatorio: true }, frase: 'Toco el timple en la carreta de mi barrio. ¿Bailas? Mejor, luchamos.' }",
    "{ id: 'vecino-tegueste', x: 12, y: 7, mira: 's', frase: 'En la romería, las carretas van adornadas con flores y frutas, tiradas por bueyes. Y la gente reparte comida a todo el que pasa.' }",
@@ -528,7 +528,7 @@ PERSONAJES['radazul'] = [
    # La parada: el conductor de la 111, que lleva de vuelta a Santa Cruz y, más adelante, a Abades.
    "{ id: 'conductor-radazul', x: 2, y: 2, mira: 'e', frase: 'Parada de Radazul. La 111 sigue hacia el sur.' }",
    "{ id: 'regatista-radazul', x: 24, y: 4, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: '¿Tú eres quien ganó las regatas del Puerto? ¡Aquí, en el mar de verdad, a ver qué tal!' }",
-   "{ id: 'pescadora-escollera', x: 21, y: 12, mira: 'o', entrenador: { vision: 2, obligatorio: false }, frase: 'Desde la escollera se pescan las criaturas que salen de la zona de buceo. ¡Y a quien pase!' }",
+   "{ id: 'pescadora-escollera', x: 25, y: 8, mira: 'o', entrenador: { vision: 2, obligatorio: false }, frase: 'Desde la escollera se pescan las criaturas que salen de la zona de buceo. ¡Y a quien pase!' }",
    "{ id: 'buceador-radazul', x: 13, y: 20, mira: 'e', entrenador: { vision: 2, obligatorio: false }, frase: 'Con las gafas puestas, el fondo se ve como si no hubiera agua. ¡Y mis criaturas también!' }",
    # La instructora de buceo, al fondo de la zona de buceo: vencerla abre la guagua siguiente.
    "{ id: 'instructora-radazul', x: 19, y: 20, mira: 'o', entrenador: { vision: 2, obligatorio: false }, frase: 'Soy la instructora del club. Aquí abajo viven criaturas que no salen en ningún otro sitio de la isla. Demuéstrame que sabes tratarlas.' }",
@@ -540,10 +540,10 @@ PERSONAJES['abades'] = [
    # Los cofrades vienen a rezar por quienes nunca llegaron; luchan, pero con respeto (ISLA-4.md).
    "{ id: 'cofrade-abades-1', x: 7, y: 3, mira: 'o', entrenador: { vision: 6, obligatorio: true }, frase: 'Venimos cada año a recordar a quienes iban a cuidarse aquí. Si quieres pasar, lucha con respeto.' }",
    "{ id: 'cofrade-abades-2', x: 17, y: 7, mira: 'o', entrenador: { vision: 2, obligatorio: false }, frase: 'Dicen que de noche se oyen pasos en estas salas vacías. Yo solo oigo el viento… y a mis criaturas.' }",
-   "{ id: 'estudiosa-abades', x: 7, y: 20, mira: 'e', entrenador: { vision: 3, obligatorio: false }, frase: 'Recojo las leyendas de Abades para que no se pierdan. Esta la escribo contigo: la del combate junto a la iglesia.' }",
-   "{ id: 'pescador-abades', x: 21, y: 18, mira: 'n', entrenador: { vision: 2, obligatorio: false }, frase: 'En esta playa se pesca desde siempre. Lo del sanatorio, mejor ni mencionarlo después de que anochezca.' }",
+   "{ id: 'estudiosa-abades', x: 1, y: 20, mira: 'n', entrenador: { vision: 3, obligatorio: false }, frase: 'Recojo las leyendas de Abades para que no se pierdan. Esta la escribo contigo: la del combate junto a la iglesia.' }",
+   "{ id: 'pescador-abades', x: 21, y: 7, mira: 'e', entrenador: { vision: 2, obligatorio: false }, frase: 'En esta playa se pesca desde siempre. Lo del sanatorio, mejor ni mencionarlo después de que anochezca.' }",
    # La guardesa cuida del lugar: vencerla abre la guagua siguiente.
-   "{ id: 'guardesa-abades', x: 21, y: 12, mira: 'o', entrenador: { vision: 2, obligatorio: false }, frase: 'Cuido de este lugar para que nadie lo maltrate. Si has venido con respeto, enséñamelo en un combate.' }",
+   "{ id: 'guardesa-abades', x: 21, y: 6, mira: 'n', entrenador: { vision: 2, obligatorio: false }, frase: 'Cuido de este lugar para que nadie lo maltrate. Si has venido con respeto, enséñamelo en un combate.' }",
 ]
 PERSONAJES['buzanada'] = [
    "{ id: 'conductor-buzanada', x: 2, y: 2, mira: 'e', frase: 'Parada de Buzanada. De aquí, la guagua baja a Los Cristianos.' }",
@@ -558,7 +558,7 @@ PERSONAJES['cristianos'] = [
    "{ id: 'marinero-cristianos', x: 3, y: 16, mira: 'e', frase: 'Este barco va a La Gomera.' }",
    "{ id: 'surfista-cristianos', x: 18, y: 16, mira: 'e', entrenador: { vision: 6, obligatorio: false }, frase: 'Aquí abajo el sol sale todos los días del año. ¡Y yo salgo a luchar todos los días también!' }",
    "{ id: 'turista-cristianos', x: 11, y: 16, mira: 's', entrenador: { vision: 1, obligatorio: false }, frase: 'He venido de vacaciones y me he traído a mis criaturas. ¡Un combate es lo mejor del viaje!' }",
-   "{ id: 'pescadora-cristianos', x: 6, y: 16, mira: 'n', entrenador: { vision: 2, obligatorio: false }, frase: 'De este muelle salen los barcos a La Gomera. Y yo, a pescar lo que se cruce.' }",
+   "{ id: 'pescadora-cristianos', x: 6, y: 16, mira: 'e', entrenador: { vision: 2, obligatorio: false }, frase: 'De este muelle salen los barcos a La Gomera. Y yo, a pescar lo que se cruce.' }",
    "{ id: 'vecino-cristianos', x: 25, y: 12, mira: 's', frase: 'Desde la playa se ve La Gomera, enfrente. Y si miras hacia arriba, el Teide.' }",
 ]
 PERSONAJES['gigantes'] = [
@@ -571,9 +571,9 @@ PERSONAJES['gigantes'] = [
 PERSONAJES['canadas'] = [
    # La guagua del Teide: baja a Los Cristianos, donde sale el barco.
    "{ id: 'conductor-canadas', x: 7, y: 22, mira: 'e', frase: 'Esta guagua baja del Teide a Los Cristianos.' }",
-   "{ id: 'geologa-canadas', x: 26, y: 13, mira: 'o', entrenador: { vision: 6, obligatorio: true }, frase: 'Cada color de estas piedras es una erupción distinta. ¡Y cada criatura de aquí, más dura que la anterior!' }",
-   "{ id: 'astronomo-canadas', x: 12, y: 24, mira: 'n', entrenador: { vision: 2, obligatorio: false }, frase: 'Subo por las noches a mirar las estrellas. Hoy he subido de día… a luchar.' }",
-   "{ id: 'guarda-canadas', x: 20, y: 17, mira: 'n', entrenador: { vision: 4, obligatorio: true }, frase: 'Soy guarda del parque. Para llegar a la puerta del Teide, antes tienes que pasar por mí.' }",
+   "{ id: 'geologa-canadas', x: 26, y: 28, mira: 'o', entrenador: { vision: 6, obligatorio: true }, frase: 'Cada color de estas piedras es una erupción distinta. ¡Y cada criatura de aquí, más dura que la anterior!' }",
+   "{ id: 'astronomo-canadas', x: 12, y: 28, mira: 'e', entrenador: { vision: 2, obligatorio: false }, frase: 'Subo por las noches a mirar las estrellas. Hoy he subido de día… a luchar.' }",
+   "{ id: 'guarda-canadas', x: 20, y: 28, mira: 'e', entrenador: { vision: 4, obligatorio: true }, frase: 'Soy guarda del parque. Para llegar a la puerta del Teide, antes tienes que pasar por mí.' }",
    # La puerta del Sello, de vuelta con seis pintaderas (guion-teide.ts): Chano y su comandante, al oeste de su boca
    # (20,13) para no tapar la vista de la geóloga ni la del guarda; a tu lado, tu segundo amigo.
    "{ id: 'chano-sello', x: 19, y: 13, mira: 'e', uniforme: 'tuyo', entrenador: { vision: 3, obligatorio: true }, con: 'senor-roque', sin: 'sello-abierto' }",

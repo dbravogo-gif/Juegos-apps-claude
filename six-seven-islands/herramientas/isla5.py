@@ -219,10 +219,10 @@ PERSONAJES = {
  ],
  'hermigua': [
    "{ id: 'platanero-hermigua', x: 13, y: 16, mira: 'e', entrenador: { vision: 3, obligatorio: false }, frase: 'Entre las plataneras se esconden criaturas que no salen en Tenerife. ¡Y yo me escondo con ellas!' }",
-   "{ id: 'senderista-hermigua', x: 29, y: 24, mira: 'e', entrenador: { vision: 3, obligatorio: true }, frase: 'Subo andando desde San Sebastián. Me sobran fuerzas para un combate.' }",
+   "{ id: 'senderista-hermigua', x: 29, y: 24, mira: 'n', entrenador: { vision: 3, obligatorio: false }, frase: 'Subo andando desde San Sebastián. Me sobran fuerzas para un combate.' }",
    "{ id: 'pescadora-hermigua', x: 22, y: 3, mira: 'e', entrenador: { vision: 2, obligatorio: false }, frase: 'Desde esta playa se ven los roques de San Pedro. Dicen que son dos hermanos que se quedaron de piedra.' }",
    # El silbador de Agulo guarda la subida al monte: enseña lo que es el silbo.
-   "{ id: 'silbador-agulo', x: 1, y: 10, mira: 'n', entrenador: { vision: 3, obligatorio: true }, frase: '¡Fiu, fiuuu! Así te he oído venir desde abajo. Si quieres subir al monte, aprende a escuchar.' }",
+   "{ id: 'silbador-agulo', x: 1, y: 10, mira: 's', entrenador: { vision: 3, obligatorio: false }, frase: '¡Fiu, fiuuu! Así te he oído venir desde abajo. Si quieres subir al monte, aprende a escuchar.' }",
    "{ id: 'vecina-hermigua', x: 21, y: 13, mira: 's', frase: 'Todo el valle es de plátanos. Bajan en camiones hasta el muelle y de allí, en barco, a todas partes.' }",
    "{ id: 'vecino-agulo', x: 9, y: 6, mira: 's', frase: 'Agulo está colgado del acantilado. Desde aquí arriba, los días claros, se ve el Teide flotando sobre las nubes.' }",
  ],
@@ -231,7 +231,7 @@ PERSONAJES = {
    "{ id: 'silbador-garajonay-2', x: 18, y: 13, mira: 'o', frase: '¡Fiuuu, fi-fiu! El silbo dice: «baja hacia el sur». Por arriba la vereda se acaba.' }",
    "{ id: 'silbador-garajonay-3', x: 18, y: 25, mira: 'n', frase: '¡Fi-fiuuu! El silbo dice: «al oeste, y luego arriba». Alguien silba desde el Alto: te está buscando.' }",
    "{ id: 'buscador-garajonay', x: 23, y: 12, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'Busco las criaturas que solo salen con niebla. ¡Contigo ya he encontrado una!' }",
-   "{ id: 'excursionista-garajonay', x: 12, y: 24, mira: 'e', entrenador: { vision: 3, obligatorio: false }, frase: 'Llevo una hora dando vueltas. ¿Tú sabes salir de aquí? Primero, un combate.' }",
+   "{ id: 'excursionista-garajonay', x: 9, y: 24, mira: 'o', entrenador: { vision: 3, obligatorio: true }, frase: 'Llevo una hora dando vueltas. ¿Tú sabes salir de aquí? Primero, un combate.' }",
    # El guarda del monte, en la subida al Alto: ocupa media vereda y ve la otra mitad; no se esquiva.
    "{ id: 'guarda-garajonay', x: 6, y: 13, mira: 'e', entrenador: { vision: 1, obligatorio: true }, frase: 'Soy el guarda del parque. Al Alto solo sube quien respeta el monte. Demuéstramelo.' }",
    # Tu segundo amigo, en el Alto: se ha perdido en la niebla y os encontráis silbando (HISTORIA.md).
@@ -242,7 +242,7 @@ PERSONAJES = {
  'chipude': [
    # Ve las dos casillas de la vereda que sale de la niebla: no se esquiva.
    "{ id: 'pastor-agando', x: 10, y: 1, mira: 'o', entrenador: { vision: 2, obligatorio: true }, frase: 'Bajas de la niebla como mis cabras: despistado. A ver si peleas mejor de lo que te orientas.' }",
-   "{ id: 'geologo-agando', x: 30, y: 6, mira: 's', entrenador: { vision: 3, obligatorio: false }, frase: 'Estos roques son las chimeneas de volcanes viejos: la lava se enfrió dentro y el resto se lo llevó el tiempo.' }",
+   "{ id: 'geologo-agando', x: 34, y: 6, mira: 's', entrenador: { vision: 6, obligatorio: true }, frase: 'Estos roques son las chimeneas de volcanes viejos: la lava se enfrió dentro y el resto se lo llevó el tiempo.' }",
    # Al pie de la vereda estrecha, a la entrada del pueblo: ve donde acaba, no se esquiva. Arriba, la
    # cresta la tapaba y solo asomaba el casco (probador, 2026-12-11).
    "{ id: 'escaladora-agando', x: 35, y: 18, mira: 'o', entrenador: { vision: 2, obligatorio: true }, frase: 'He subido al Roque de Agando con cuerdas. Si has bajado esa vereda sin caerte, a ver si también sabes pelear.' }",
@@ -254,11 +254,11 @@ PERSONAJES = {
  ],
  'vallegranrey': [
    # El guarda de la carretera: ocupa media calzada y ve la otra; el derrumbe de arriba ya está despejado.
-   "{ id: 'guarda-barranco', x: 22, y: 0, mira: 's', entrenador: { vision: 1, obligatorio: false }, frase: 'Soy el guarda del barranco. Aquí abajo todo el mundo viene a ver el mar, pero antes de verlo me enseñan lo que traen.' }",
-   "{ id: 'palmero-borbalan', x: 27, y: 14, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'Subo a las palmeras a por el guarapo y me pillan las criaturas por abajo. ¡Ahora te toca a ti!' }",
-   "{ id: 'surfista-playa', x: 9, y: 13, mira: 's', entrenador: { vision: 3, obligatorio: false }, frase: 'Vengo a la playa a coger olas. Hoy no hay, así que cojo combates.' }",
+   "{ id: 'guarda-barranco', x: 9, y: 7, mira: 'o', entrenador: { vision: 1, obligatorio: false }, frase: 'Soy el guarda del barranco. Aquí abajo todo el mundo viene a ver el mar, pero antes de verlo me enseñan lo que traen.' }",
+   "{ id: 'palmero-borbalan', x: 38, y: 9, mira: 'n', entrenador: { vision: 3, obligatorio: false }, frase: 'Subo a las palmeras a por el guarapo y me pillan las criaturas por abajo. ¡Ahora te toca a ti!' }",
+   "{ id: 'surfista-playa', x: 6, y: 13, mira: 's', entrenador: { vision: 3, obligatorio: false }, frase: 'Vengo a la playa a coger olas. Hoy no hay, así que cojo combates.' }",
    # Guarda el paso al puerto: no se rodea (la punta y el muro lo cierran).
-   "{ id: 'pescador-vueltas', x: 12, y: 21, mira: 's', entrenador: { vision: 1, obligatorio: true }, frase: 'Desde Vueltas salen los barcos a todas partes. Pero primero, a ver si mereces subir a uno.' }",
+   "{ id: 'pescador-vueltas', x: 6, y: 23, mira: 'n', entrenador: { vision: 1, obligatorio: true }, frase: 'Desde Vueltas salen los barcos a todas partes. Pero primero, a ver si mereces subir a uno.' }",
    "{ id: 'marinero-vallegranrey', x: 6, y: 21, mira: 'o', frase: 'Este barco sale de Vueltas hacia La Palma y a cualquier isla que ya hayas abierto.' }",
    "{ id: 'guia-vallegranrey', x: 10, y: 11, mira: 'o', frase: 'Esos acantilados de columnas son Los Órganos: solo se ven bien desde el mar. Los días claros se ve hasta La Palma.' }",
    "{ id: 'vecina-calera', x: 17, y: 11, mira: 'n', frase: 'En La Calera siempre corre aire. Por eso las palmeras de Valle Gran Rey son las más altas de la isla.' }",

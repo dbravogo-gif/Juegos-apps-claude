@@ -1,21 +1,36 @@
-// Ningún entrenador dentro de los pueblos (autor, 2026-12-15). Un pueblo, en core/pueblos.ts: tres o más
-// edificios y lo que queda a cuatro casillas de ellos. Los gimnasios y la Liga están en interiores aparte.
+// Ningún entrenador que te busque en los pueblos ni junto a una casa suelta (autor, 2026-12-15). La regla y
+// sus matices, en core/pueblos.ts. Los gimnasios y la Liga están en interiores aparte.
 import { describe, expect, it } from 'vitest';
-import { clave, construirMundo } from '../src/core/mundo';
-import { casillasDePueblo } from '../src/core/pueblos';
+import { clave, construirMundo, type Personaje } from '../src/core/mundo';
+import { casillasDePueblo, reglaPueblos } from '../src/core/pueblos';
 import { ISLAS } from '../src/data/islas';
 
 describe('los pueblos', () => {
   for (const d of Object.values(ISLAS)) {
-    it(`${d.nombre}: ningún entrenador dentro de un pueblo`, () => {
+    it(`${d.nombre}: nadie te busca dentro de un pueblo ni junto a una casa suelta`, () => {
       const m = construirMundo(d.def);
-      const pueblo = casillasDePueblo(m);
-      const dentro = [...m.zonas.values()].flatMap((z) => z.personajes
-        .filter((p) => p.entrenador && pueblo.has(clave(z.origen.x + p.x, z.origen.y + p.y)))
-        .map((p) => `${z.id}: ${p.id} (${p.x},${p.y})`));
-      expect(dentro).toEqual([]);
+      const regla = reglaPueblos(m);
+      const mal = [...m.zonas.values()].flatMap((z) => z.personajes.flatMap((p) => {
+        const por = regla.incumple(z.id, p);
+        return por ? [`${z.id}: ${p.id} (${p.x},${p.y}) ${por}`] : [];
+      }));
+      expect(mal).toEqual([]);
     });
   }
+
+  it('al que hay que hablarle y los combates de la historia sí pueden estar en el pueblo', () => {
+    const m = construirMundo(ISLAS[1]!.def);
+    const capital = m.zonas.get('capital')!;
+    const y = capital.mapa.findIndex((f) => f.includes('CCCC'));
+    const x = capital.mapa[y]!.indexOf('CCCC') - 1;
+    expect(casillasDePueblo(m).has(clave(capital.origen.x + x, capital.origen.y + y))).toBe(true);
+    const regla = reglaPueblos(m);
+    const base: Personaje = { id: 'prueba', x, y, mira: 'n', entrenador: { vision: 3, obligatorio: false } };
+    expect(regla.incumple('capital', base)).toBe('está en un pueblo');
+    expect(regla.incumple('capital', { ...base, entrenador: { vision: 0, obligatorio: false } })).toBeNull();
+    expect(regla.incumple('capital', { ...base, id: 'amigo-prueba' })).toBeNull();
+    expect(regla.incumple('capital', { ...base, uniforme: 'perseguidor' })).toBeNull();
+  });
 
   it('un pueblo necesita tres edificios: el faro y las cúpulas del observatorio, solos, no lo son', () => {
     const m = construirMundo(ISLAS[6]!.def);
