@@ -212,17 +212,17 @@ PERSONAJES = {
  'sansebastian': [
    "{ id: 'marinero-sansebastian', x: 23, y: 8, mira: 'e', frase: 'Este barco va y viene de Los Cristianos.' }",
    "{ id: 'guia-sansebastian', x: 9, y: 4, mira: 's', frase: 'Para ir a Hermigua, coge la carretera del norte. Arriba, en el monte, siempre hay niebla.' }",
-   "{ id: 'pescador-sansebastian', x: 21, y: 9, mira: 'e', entrenador: { vision: 2, obligatorio: true }, frase: 'Desde este muelle se ve el Teide, enfrente. ¿Vienes de allí? ¡A ver qué has aprendido!' }",
-   "{ id: 'paseante-torre', x: 14, y: 14, mira: 's', entrenador: { vision: 2, obligatorio: false }, frase: 'Paseo cada tarde alrededor de la torre del Conde. Hoy, con combate incluido.' }",
+   "{ id: 'pescador-sansebastian', x: 23, y: 10, mira: 'n', entrenador: { vision: 1, obligatorio: true }, frase: 'Desde este muelle se ve el Teide, enfrente. ¿Vienes de allí? ¡A ver qué has aprendido!' }",
+   "{ id: 'paseante-torre', x: 14, y: 16, mira: 's', entrenador: { vision: 2, obligatorio: false }, frase: 'Paseo cada tarde alrededor de la torre del Conde. Hoy, con combate incluido.' }",
    "{ id: 'vecina-sansebastian', x: 4, y: 12, mira: 's', frase: 'En La Gomera la gente se habla silbando de un barranco a otro. Se oye a kilómetros.' }",
    "{ id: 'nino-sansebastian', x: 21, y: 16, mira: 'o', frase: 'Dicen que con una caña se pescan criaturas desde el muelle. Yo nunca he cogido ninguna.' }",
  ],
  'hermigua': [
    "{ id: 'platanero-hermigua', x: 13, y: 16, mira: 'e', entrenador: { vision: 3, obligatorio: false }, frase: 'Entre las plataneras se esconden criaturas que no salen en Tenerife. ¡Y yo me escondo con ellas!' }",
    "{ id: 'senderista-hermigua', x: 29, y: 24, mira: 'e', entrenador: { vision: 3, obligatorio: true }, frase: 'Subo andando desde San Sebastián. Me sobran fuerzas para un combate.' }",
-   "{ id: 'pescadora-hermigua', x: 22, y: 4, mira: 's', entrenador: { vision: 2, obligatorio: false }, frase: 'Desde esta playa se ven los roques de San Pedro. Dicen que son dos hermanos que se quedaron de piedra.' }",
+   "{ id: 'pescadora-hermigua', x: 22, y: 3, mira: 'e', entrenador: { vision: 2, obligatorio: false }, frase: 'Desde esta playa se ven los roques de San Pedro. Dicen que son dos hermanos que se quedaron de piedra.' }",
    # El silbador de Agulo guarda la subida al monte: enseña lo que es el silbo.
-   "{ id: 'silbador-agulo', x: 1, y: 8, mira: 'n', entrenador: { vision: 1, obligatorio: true }, frase: '¡Fiu, fiuuu! Así te he oído venir desde abajo. Si quieres subir al monte, aprende a escuchar.' }",
+   "{ id: 'silbador-agulo', x: 1, y: 10, mira: 'n', entrenador: { vision: 3, obligatorio: true }, frase: '¡Fiu, fiuuu! Así te he oído venir desde abajo. Si quieres subir al monte, aprende a escuchar.' }",
    "{ id: 'vecina-hermigua', x: 21, y: 13, mira: 's', frase: 'Todo el valle es de plátanos. Bajan en camiones hasta el muelle y de allí, en barco, a todas partes.' }",
    "{ id: 'vecino-agulo', x: 9, y: 6, mira: 's', frase: 'Agulo está colgado del acantilado. Desde aquí arriba, los días claros, se ve el Teide flotando sobre las nubes.' }",
  ],
@@ -246,7 +246,7 @@ PERSONAJES = {
    # Al pie de la vereda estrecha, a la entrada del pueblo: ve donde acaba, no se esquiva. Arriba, la
    # cresta la tapaba y solo asomaba el casco (probador, 2026-12-11).
    "{ id: 'escaladora-agando', x: 35, y: 18, mira: 'o', entrenador: { vision: 2, obligatorio: true }, frase: 'He subido al Roque de Agando con cuerdas. Si has bajado esa vereda sin caerte, a ver si también sabes pelear.' }",
-   "{ id: 'pastora-bancales', x: 17, y: 13, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'En estos bancales se sembraba trigo para el gofio. Ahora crece hierba, y entre la hierba, criaturas.' }",
+   "{ id: 'pastora-bancales', x: 19, y: 10, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'En estos bancales se sembraba trigo para el gofio. Ahora crece hierba, y entre la hierba, criaturas.' }",
    "{ id: 'alfarera-chipude', x: 36, y: 24, mira: 'o', entrenador: { vision: 2, obligatorio: false }, frase: 'Hago loza como mi abuela: sin torno, a mano, con barro de aquí. ¿Y tus criaturas, de qué barro son?' }",
    "{ id: 'guia-chipude', x: 11, y: 17, mira: 's', frase: 'Esa mesa de roca es La Fortaleza. Arriba se refugiaban los antiguos gomeros cuando llegaban barcos.' }",
    "{ id: 'vecina-chipude', x: 24, y: 19, mira: 'n', frase: 'El gimnasio está cerrado: la líder anda de viaje. Dicen que vuelve pronto.' }",
@@ -254,7 +254,7 @@ PERSONAJES = {
  ],
  'vallegranrey': [
    # El guarda de la carretera: ocupa media calzada y ve la otra; el derrumbe de arriba ya está despejado.
-   "{ id: 'guarda-barranco', x: 22, y: 3, mira: 'e', entrenador: { vision: 1, obligatorio: true }, frase: 'Soy el guarda del barranco. Aquí abajo todo el mundo viene a ver el mar, pero antes de verlo me enseñan lo que traen.' }",
+   "{ id: 'guarda-barranco', x: 22, y: 0, mira: 's', entrenador: { vision: 1, obligatorio: false }, frase: 'Soy el guarda del barranco. Aquí abajo todo el mundo viene a ver el mar, pero antes de verlo me enseñan lo que traen.' }",
    "{ id: 'palmero-borbalan', x: 27, y: 14, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'Subo a las palmeras a por el guarapo y me pillan las criaturas por abajo. ¡Ahora te toca a ti!' }",
    "{ id: 'surfista-playa', x: 9, y: 13, mira: 's', entrenador: { vision: 3, obligatorio: false }, frase: 'Vengo a la playa a coger olas. Hoy no hay, así que cojo combates.' }",
    # Guarda el paso al puerto: no se rodea (la punta y el muro lo cierran).

@@ -45,6 +45,10 @@ Vitest.
 Las que surjan de errores observados (regla R6) o de decisiones del autor, cada una con la fecha
 y el porqué.
 
+- **2026-12-15 · Ningún entrenador dentro de los pueblos** (autor). Pueblo, en `src/core/pueblos.ts`: tres o
+  más edificios (sin contar faros ni cúpulas del observatorio) y lo que queda a 4 casillas de ellos; lo vigila
+  `tests/pueblos.test.ts`, y `herramientas/obligatorios.ts` ya no propone casillas de pueblo. Mismo día: los de la
+  Liga no te buscan (esperan a que les hables) y la cumbre del Teide no tiene entrenadores.
 - **2026-12-13 · Cada pueblo con su aspecto: las ciudades, grises, y los bosques, con su suelo** (autor:
   «las casillas de suelo y paredes de Santa Cruz o Los Cristianos deben ser grises, parecer de ciudad y no
   ser todas marrones; lo mismo con las zonas de bosque»). Y los bichos, en parte en los bosques, cuando

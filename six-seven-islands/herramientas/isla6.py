@@ -214,8 +214,8 @@ PERSONAJES = {
  'santacruzpalma': [
    "{ id: 'marinero-santacruzpalma', x: 23, y: 13, mira: 'e', frase: 'Este barco va y viene de Valle Gran Rey, y a cualquier isla que ya hayas abierto.' }",
    # El estibador guarda la cuesta que sube a Los Tilos: ocupa media subida y ve la otra.
-   "{ id: 'estibador-santacruzpalma', x: 3, y: 14, mira: 's', entrenador: { vision: 1, obligatorio: true }, frase: 'Cargo barcos de plátanos todo el día. Para subir a Los Tilos hay que pasar por aquí, y yo no dejo pasar a quien no sabe pelear.' }",
-   "{ id: 'turista-santacruzpalma', x: 19, y: 18, mira: 'e', entrenador: { vision: 3, obligatorio: false }, frase: 'Me han dicho que en esta ciudad hasta los balcones tienen historia. ¡Y tú, ahora, un combate!' }",
+   "{ id: 'estibador-santacruzpalma', x: 2, y: 14, mira: 's', entrenador: { vision: 1, obligatorio: true }, frase: 'Cargo barcos de plátanos todo el día. Para subir a Los Tilos hay que pasar por aquí, y yo no dejo pasar a quien no sabe pelear.' }",
+   "{ id: 'turista-santacruzpalma', x: 23, y: 19, mira: 's', entrenador: { vision: 3, obligatorio: false }, frase: 'Me han dicho que en esta ciudad hasta los balcones tienen historia. ¡Y tú, ahora, un combate!' }",
    "{ id: 'guia-santacruzpalma', x: 9, y: 9, mira: 's', frase: 'Esos balcones de madera los hicieron los marineros que volvían de América. Dicen que la ciudad es la más bonita de las islas.' }",
    "{ id: 'vecina-santacruzpalma', x: 16, y: 8, mira: 'n', frase: 'La Palma es la isla bonita. Arriba, entre las nubes, hay un observatorio que mira las estrellas. Eso dicen.' }",
    "{ id: 'nino-santacruzpalma', x: 13, y: 24, mira: 'n', frase: '¡En el Barco de la Virgen cabe un museo entero! Yo sueño con que navega de verdad.' }",
@@ -242,12 +242,12 @@ PERSONAJES = {
  'llanos': [
    "{ id: 'marinero-llanos', x: 11, y: 13, mira: 'o', frase: 'Este barco sale de Tazacorte a cualquier isla que ya hayas abierto.' }",
    # El camino de la Caldera, entre la ladera: el platanero ocupa media vereda y ve la otra.
-   "{ id: 'platanero-llanos', x: 37, y: 14, mira: 's', entrenador: { vision: 1, obligatorio: true }, frase: 'Arriba está la Caldera, y el gimnasio. Yo subo cada día con los plátanos; tú, primero, me ganas.' }",
+   "{ id: 'platanero-llanos', x: 38, y: 14, mira: 's', entrenador: { vision: 1, obligatorio: true }, frase: 'Arriba está la Caldera, y el gimnasio. Yo subo cada día con los plátanos; tú, primero, me ganas.' }",
    "{ id: 'senderista-cumbre', x: 30, y: 26, mira: 'e', entrenador: { vision: 1, obligatorio: true }, frase: 'Este camino baja a Fuencaliente, al volcán. Es duro: si no me ganas a mí, allí no duras nada.' }",
    "{ id: 'platanero-plantacion', x: 20, y: 5, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'Entre las plataneras siempre se esconde algo. Hoy, yo.' }",
    "{ id: 'agricultor-tuneras', x: 33, y: 5, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'Las tuneras pinchan, pero dan higos. Mis criaturas pinchan y no dan nada.' }",
-   "{ id: 'pescador-tazacorte', x: 11, y: 19, mira: 's', entrenador: { vision: 3, obligatorio: false }, frase: 'En Tazacorte se pesca desde que hay barcos. ¿Y tú, qué sabes pescar?' }",
-   "{ id: 'surfista-tazacorte', x: 11, y: 6, mira: 's', entrenador: { vision: 3, obligatorio: false }, frase: 'Las olas de aquí son de arena negra. ¡Igual que mis criaturas: duras!' }",
+   "{ id: 'pescador-tazacorte', x: 11, y: 25, mira: 'n', entrenador: { vision: 3, obligatorio: false }, frase: 'En Tazacorte se pesca desde que hay barcos. ¿Y tú, qué sabes pescar?' }",
+   "{ id: 'surfista-tazacorte', x: 11, y: 5, mira: 'e', entrenador: { vision: 3, obligatorio: false }, frase: 'Las olas de aquí son de arena negra. ¡Igual que mis criaturas: duras!' }",
    "{ id: 'guia-llanos', x: 20, y: 16, mira: 'n', frase: 'Los Llanos es el pueblo más grande del oeste. Arriba, la Caldera; abajo, el volcán; y al mar, Tazacorte.' }",
    "{ id: 'vecina-llanos', x: 25, y: 16, mira: 'o', frase: 'Los laureles de la plaza dan sombra a todo el pueblo. Hay quien dice que son más viejos que la iglesia.' }",
    "{ id: 'nino-llanos', x: 16, y: 16, mira: 's', frase: '¡Mi padre dice que en la Caldera hay un gimnasio, pero que el líder no está nunca!' }",
@@ -255,7 +255,7 @@ PERSONAJES = {
  ],
  'caldera': [
    "{ id: 'guarda-caldera', x: 5, y: 14, mira: 's', entrenador: { vision: 1, obligatorio: true }, frase: 'Esto es la Caldera de Taburiente, parque protegido. Para entrar, demuestra que cuidas a tus criaturas.' }",
-   "{ id: 'senderista-caldera', x: 19, y: 14, mira: 's', entrenador: { vision: 1, obligatorio: true }, frase: 'El río solo se vadea por aquí, y el agua está fría. ¡Antes de mojarte, un combate!' }",
+   "{ id: 'senderista-caldera', x: 19, y: 17, mira: 'n', entrenador: { vision: 3, obligatorio: true }, frase: 'El río solo se vadea por aquí, y el agua está fría. ¡Antes de mojarte, un combate!' }",
    "{ id: 'botanica-caldera', x: 14, y: 20, mira: 'e', entrenador: { vision: 3, obligatorio: false }, frase: 'Aquí crecen plantas que no hay en ningún otro sitio del mundo. Y criaturas también.' }",
    "{ id: 'escaladora-caldera', x: 30, y: 4, mira: 's', entrenador: { vision: 3, obligatorio: false }, frase: 'He subido a todos los picos de la Caldera. Ahora quiero subirte a ti el nivel… ¡perdiendo!' }",
    "{ id: 'montanero-caldera', x: 28, y: 22, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'Del fondo de la Caldera a la cumbre hay casi dos mil metros. Yo los subo con mis criaturas.' }",
@@ -273,7 +273,7 @@ PERSONAJES = {
    "{ id: 'viejo-roque', x: 25, y: 21, mira: 's', uniforme: 'tuyo', frase: 'Mira al sur, entre las nubes.' }",
  ],
  'fuencaliente': [
-   "{ id: 'bodeguero-fuencaliente', x: 10, y: 2, mira: 'e', entrenador: { vision: 1, obligatorio: true }, frase: 'Bajas a Fuencaliente, tierra de volcanes y de vino. Para pasar, a ver qué cosecha traes.' }",
+   "{ id: 'bodeguero-fuencaliente', x: 9, y: 4, mira: 'e', entrenador: { vision: 2, obligatorio: true }, frase: 'Bajas a Fuencaliente, tierra de volcanes y de vino. Para pasar, a ver qué cosecha traes.' }",
    "{ id: 'geologo-fuencaliente', x: 20, y: 12, mira: 'e', entrenador: { vision: 1, obligatorio: true }, frase: 'Al otro lado está el Teneguía, el volcán más joven de la isla. Ahí las criaturas queman.' }",
    "{ id: 'vendimiadora-fuencaliente', x: 30, y: 17, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'Las viñas de aquí crecen en el picón, cada una en su hoyo. ¡Y mis criaturas, en la lava!' }",
    "{ id: 'salinero-fuencaliente', x: 14, y: 19, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'La sal de estas salinas la hace el sol y el viento. Lo mío lo hacen mis criaturas.' }",
