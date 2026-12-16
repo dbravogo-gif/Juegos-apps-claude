@@ -174,6 +174,8 @@ export class Sistema implements Subsistema {
 | `dialogo:cerrar` | `{ guionId, eleccion? }` | `partida` |
 | `guardado:hecho` | `{}` | `partida` |
 | `red:cambio` | `{}`: la lista de quién juega ha cambiado | `red` |
+| `reto:aceptar` | `{ c }`: has dicho que sí a un reto en línea (el id de su combate) | `partida` |
+| `reto:empezar` | `{ lado, equipos, semilla, nombreRival, canal }`: empieza un reto 1 contra 1 en línea | `red` |
 | `entrenador:visto` | `{ id }` | `partida` |
 | `drama:empieza` | `{ id, zona }` | `partida` (empieza una escena de revelación, `core/drama.ts`) |
 | `drama:paso` | `{ paso, zona }` | `partida` (cada paso de la escena: luz, foco, temblor, cámara, rótulo…) |

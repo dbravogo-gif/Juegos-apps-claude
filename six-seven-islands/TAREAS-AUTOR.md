@@ -10,8 +10,8 @@ Actualizado: 2026-12-16 (tarde).
 
 Lo que desbloquea trabajo o pruebas. El detalle de cada cosa está más abajo, en su sección.
 
-1. **Probar el online con un amigo (1 a 5):** abrid el juego los dos en la misma isla y veros andar. Las reglas ya
-   están pegadas (2026-12-16). Sección 1, «El online».
+1. **Probar el online con un amigo (1 a 5):** veros andar en la misma isla y, **nuevo, retaros 1 contra 1** desde
+   Menú → En línea. Sección 1, «El online».
 2. **Subir el .glb de Guayota** («Pok44. Guayota»): llegó solo la imagen, y sin el modelo no puedo meterlo en su
    cámara del Teide. Enlace en la sección 2.
 3. **La segunda opinión de ChatGPT sobre el combate visual:** la entrega 1 la espera. Sección 1, «El combate visual».
@@ -74,9 +74,18 @@ https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands
   - **En duda, de mi lado:** cuánto gasta de verdad (en Firebase, «Uso»); el plan gratuito admite 100
     conectados a la vez y, si se pasa, se apaga hasta el mes siguiente sin cobrar. La vista de espectador (O6)
     espera la entrega 1 del combate visual.
-  - **Los retos 1 contra 1 (O3), a medias:** hechos el motor y las reglas, que ya pegaste;
-    falta la pantalla (Retar, aceptar, el reloj de 30 s y rendirse). Decidido por mí: si el otro se va o no
-    responde en 90 s, ganas tú y cuenta como victoria. Si no te parece bien, dímelo.
+  - **Nuevo (2026-12-16): los retos 1 contra 1 (O3), hechos.** En Menú → En línea, «Retar a X». Al otro le sale
+    la pregunta (empieza en «No», para que nadie acepte sin querer) y, si acepta, el combate empieza solo en los
+    dos. Todas al nivel 50 y curadas, sin objetos, 30 segundos por turno (si se acaba, sale solo el primer ataque
+    con PP) y «Rendirse» en vez de «Huir». No da experiencia ni dinero, ni toca tu equipo. Cada uno suma sus
+    victorias, que los demás ven en «En línea». Probado aquí con dos navegadores: un reto entero, una rendición y
+    un rechazo.
+    - **Pruébalo (1 a 5) con un amigo:** retaos dos veces, una cada uno, y que uno se rinda en la segunda.
+      Puntúa por separado: que sea fácil retar y aceptar, que el combate vaya fluido (sin esperas raras) y que el
+      reloj de 30 s te parezca bien. Si algo se queda en «Esperando a…» más de un minuto, dime qué hacíais.
+    - **Decidido por mí, dímelo si no te gusta:** si el otro se va, se rinde o no manda nada en 2 minutos, ganas
+      tú y cuenta; si nadie contesta a tu reto en 90 s, se cancela solo; las victorias se guardan en cada
+      navegador (si borras sus datos, vuelven a 0).
 - **Los pueblos, con tus matices (2026-12-15), hecho.** Nadie que te busque está en un pueblo ni mira dentro; las
   playas de las ciudades, más lejos, no cuentan. Una casa suelta, lo mismo a **8 casillas**: con 10, once
   entrenadores no cabían en su zona sin dejar de cortar el paso. Los que esperan a que les hables y los de la

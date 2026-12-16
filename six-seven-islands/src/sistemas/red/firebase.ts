@@ -21,6 +21,7 @@ import {
   ref,
   remove,
   set,
+  update,
   type DatabaseReference,
 } from 'firebase/database';
 import { CONFIG_FIREBASE } from './config';
@@ -34,7 +35,29 @@ export interface Conexion {
   escucharLugar(lugar: string, cambia: (uid: string, valor: unknown) => void, quita: (uid: string) => void): () => void;
   /** Escucha la lista entera de quién juega (cambia poco). `fallo`, si la base de datos no deja leer. */
   escucharQuien(cb: (todos: Record<string, unknown>) => void, fallo: (e: Error) => void): () => void;
+  /** Retos 1 contra 1 (O3; ONLINE.md, «Los datos»). */
+  retos: Retos;
   cerrar(): Promise<void>;
+}
+
+/** Lo que pasa por `retos/` y `combates/` en un reto. Los valores que llegan se leen después, sin fiarse. */
+export interface Retos {
+  /** Quien reta: el combate (`p`), su equipo (`j`) y el aviso en `retos/<para>/<uid>`, de una vez. */
+  retar(para: string, c: string, nombre: string, equipo: string, version: number): Promise<void>;
+  /** Escucha los retos que te llegan; devuelve cómo dejar de escuchar. */
+  escuchar(llega: (de: string, valor: unknown) => void, quita: (de: string) => void): () => void;
+  /** Borra el aviso: el retado al aceptar o rechazar; quien reta, al cancelar. */
+  borrarAviso(para: string, de: string): Promise<void>;
+  /** El retado entra con su equipo. */
+  unirse(c: string, nombre: string, equipo: string, version: number): Promise<void>;
+  /** Escucha todo el combate (`p`, `j`, `t`, `f`). */
+  escucharCombate(c: string, cambia: (valor: unknown) => void): () => void;
+  /** Tu jugada de ese paso (una vez). */
+  jugar(c: string, paso: number, texto: string): Promise<void>;
+  /** Cómo acabas tú: te rindes, te vas o se desincroniza. */
+  acabar(c: string, como: 'rendido' | 'fuera' | 'desinc'): Promise<void>;
+  /** Al acabar, quien sea borra el combate entero. */
+  borrar(c: string): Promise<void>;
 }
 
 export async function conectar(emulador: boolean): Promise<Conexion> {
@@ -83,6 +106,41 @@ export async function conectar(emulador: boolean): Promise<Conexion> {
     },
     escucharQuien(cb, fallo) {
       return onValue(ref(db, 'quien'), (s) => cb((s.val() as Record<string, unknown> | null) ?? {}), fallo);
+    },
+    retos: {
+      async retar(para, c, nombre, equipo, version) {
+        await set(ref(db, `combates/${c}/p`), { a: uid, b: para, m: 'reto' });
+        await set(ref(db, `combates/${c}/j/${uid}`), { n: nombre, eq: equipo, v: version });
+        // Si se cierra la pestaña, el otro lo sabe (gana él) y el aviso no se queda colgado.
+        void onDisconnect(ref(db, `combates/${c}/f/${uid}`)).set('fuera');
+        void onDisconnect(ref(db, `retos/${para}/${uid}`)).remove();
+        await set(ref(db, `retos/${para}/${uid}`), { n: nombre, c, v: version });
+      },
+      escuchar(llega, quita) {
+        const r = ref(db, `retos/${uid}`);
+        const fuera = [onChildAdded(r, (s) => llega(s.key!, s.val())), onChildRemoved(r, (s) => quita(s.key!))];
+        return () => fuera.forEach((f) => f());
+      },
+      async borrarAviso(para, de) {
+        await remove(ref(db, `retos/${para}/${de}`));
+      },
+      async unirse(c, nombre, equipo, version) {
+        void onDisconnect(ref(db, `combates/${c}/f/${uid}`)).set('fuera');
+        await set(ref(db, `combates/${c}/j/${uid}`), { n: nombre, eq: equipo, v: version });
+      },
+      escucharCombate(c, cambia) {
+        return onValue(ref(db, `combates/${c}`), (s) => cambia(s.val()), () => cambia(null));
+      },
+      async jugar(c, paso, texto) {
+        await set(ref(db, `combates/${c}/t/${paso}/${uid}`), texto);
+      },
+      async acabar(c, como) {
+        await update(ref(db, `combates/${c}/f`), { [uid]: como });
+      },
+      async borrar(c) {
+        await onDisconnect(ref(db, `combates/${c}/f/${uid}`)).cancel();
+        await remove(ref(db, `combates/${c}`));
+      },
     },
     async cerrar() {
       quitarConectado();

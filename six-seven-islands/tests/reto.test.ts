@@ -5,7 +5,7 @@ import { banquillo, type EstadoCombate, type IdLado } from '../src/core/combate'
 import { crearCriatura } from '../src/core/criatura';
 import { elegirAccionIA } from '../src/core/ia';
 import type { Criatura } from '../src/core/modelo';
-import { aplicarJugadas, Desincronizado, empezarReto, falta, huella, jugadaPorTiempo, versionDatos, leerEquipo, leerJugada, problemasEquipo, REGLAS_1C1, type Jugada } from '../src/core/reto';
+import { aplicarJugadas, Desincronizado, empezarReto, espejo, falta, huella, jugadaPorTiempo, versionDatos, leerEquipo, leerJugada, problemasEquipo, REGLAS_1C1, type Jugada } from '../src/core/reto';
 import { crearRng } from '../src/core/rng';
 import { DATOS_COMBATE_PRUEBA as D } from '../src/data/combate-prueba';
 
@@ -41,6 +41,13 @@ describe('reto 1 contra 1 por turnos', () => {
     expect(a.experiencia).toBe(false);
     expect(a.lados.flatMap((l) => l.equipo.map((c) => c.nivel))).toEqual(Array(6).fill(50));
     expect(huella(empezarReto(equipos, 'otra', { nivel: 50 }, D).estado)).not.toBe(huella(a));
+  });
+
+  it('con el mismo equipo en los dos lados (la misma inicial), cada criatura tiene su uid', () => {
+    const mismo = equipo(5, 30);
+    const e = empezarReto([mismo, structuredClone(mismo)], 's', REGLAS_1C1, D).estado;
+    const uids = e.lados.flatMap((l) => l.equipo.map((c) => c.uid));
+    expect(new Set(uids).size).toBe(6);
   });
 
   it('rechaza un equipo que no cuadra con los datos', () => {
@@ -149,5 +156,26 @@ describe('lo que llega por la red y lo que se manda solo (O3)', () => {
     expect(leerEquipo('{', D)).toBeNull();
     expect(leerEquipo('[1,2]', D)).toBeNull();
     expect(leerEquipo(JSON.stringify([{ ...bueno[0]!, especie: 'inventada' }]), D)).toBeNull();
+  });
+});
+
+describe('la vista del retado (espejo)', () => {
+  it('cambia los lados, cada ref y la victoria, y dos veces deja lo mismo', () => {
+    let r = empezarReto([equipo(1, 30), equipo(2, 30)], 'espejo', REGLAS_1C1, D);
+    for (let i = 0; i < 40 && !r.estado.fin; i++) {
+      const vista = espejo(r);
+      expect(espejo(vista)).toEqual(r);
+      expect(vista.estado.lados[0]).toEqual(espejo(r.estado.lados[1]));
+      expect(vista.estado.lados[1].equipo.map((c) => c.uid)).toEqual(r.estado.lados[0].equipo.map((c) => c.uid));
+      for (const [k, ev] of r.eventos.entries()) {
+        const de = (ev as { ref?: { lado: number } }).ref;
+        if (de) expect((vista.eventos[k] as { ref: { lado: number } }).ref.lado).toBe(1 - de.lado);
+      }
+      r = aplicarJugadas(r.estado, [decidir(r.estado, 0), decidir(r.estado, 1)].filter((_, lado) => falta(r.estado, lado as IdLado) !== null), D);
+    }
+    expect(r.estado.fin === 'victoria' || r.estado.fin === 'derrota').toBe(true);
+    expect(espejo(r.estado).fin).toBe(r.estado.fin === 'victoria' ? 'derrota' : 'victoria');
+    // La acción que elige el retado sobre su vista se traduce al estado de verdad igual.
+    expect(espejo({ tipo: 'movimiento', indice: 1, objetivo: { lado: 1, hueco: 0 } })).toEqual({ tipo: 'movimiento', indice: 1, objetivo: { lado: 0, hueco: 0 } });
   });
 });

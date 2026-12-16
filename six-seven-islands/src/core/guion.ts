@@ -42,6 +42,8 @@ export interface Efecto {
   leyenda?: string;
   /** Tocar un glifo (`<puzle>:<glifo>`; core/glifos.ts): se enciende o, fuera de orden, se apagan todos. */
   glifo?: string;
+  /** Aceptar un reto en línea (el id de su combate; ONLINE.md, O3): lo recoge sistemas/red. */
+  reto?: string;
 }
 
 export type Servicio = 'motes' | 'recordar' | 'barco';

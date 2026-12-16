@@ -1907,6 +1907,25 @@ body:has(.rotulo.visible) .zona-cartel.visible {
 }
 
 /* La tabla de tipos (tecla T): un panel claro arriba, con lo que daña a cada criatura. */
+/* Reto en línea (O3): los segundos que te quedan para decidir, arriba y en el centro. */
+.combate-reloj {
+  position: absolute;
+  left: 50%;
+  top: 18px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(20, 16, 24, 0.78);
+  color: #fff7e6;
+  font: 700 22px/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.combate-reloj.poco {
+  color: #ffb4a0;
+}
+
 .combate-tipos {
   position: absolute;
   left: 50%;

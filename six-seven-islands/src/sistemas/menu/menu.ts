@@ -724,8 +724,34 @@ export class Menu implements Subsistema {
         this.titulo.textContent = 'En línea';
         const red = this.red();
         const quienes = red?.lista() ?? [];
+        // Los retos 1 contra 1 (ONLINE.md, O3): a cualquiera que juegue, con su contador de victorias.
+        const retos = red?.retos ?? null;
+        const reto = retos?.conQuien ?? null;
+        const victorias = (n: number) => (n === 1 ? '1 victoria en retos' : `${n} victorias en retos`);
         this.opciones = [
-          ...quienes.map((q) => ({ texto: q.yo ? `${q.nombre} (tú)` : q.nombre, detalle: q.donde, activa: true, elegir: () => undefined })),
+          ...quienes.map((q) => {
+            const base = `${q.donde} · ${victorias(q.victorias)}`;
+            if (q.yo) return { texto: `${q.nombre} (tú)`, detalle: base, activa: true, elegir: () => undefined };
+            if (reto?.uid === q.uid)
+              return {
+                texto: `${q.nombre}: reto enviado`,
+                detalle: `${base}. Esperando su respuesta: elígelo para cancelar el reto.`,
+                activa: reto.esperando,
+                elegir: () => {
+                  void retos?.cancelar();
+                  this.abrir('enlinea');
+                },
+              };
+            return {
+              texto: `Retar a ${q.nombre}`,
+              detalle: reto ? `${base}. Ya tienes un reto con ${reto.nombre}.` : `${base}. Combate 1 contra 1: todas al nivel 50, sin objetos y 30 segundos por turno.`,
+              activa: Boolean(retos) && !reto,
+              elegir: () => {
+                void retos?.retar(q.uid, q.nombre);
+                this.cerrar();
+              },
+            };
+          }),
           this.opcionEnLinea('enlinea'),
           { texto: 'Volver', detalle: 'Al menú.', activa: true, elegir: () => this.abrir('principal') },
         ];

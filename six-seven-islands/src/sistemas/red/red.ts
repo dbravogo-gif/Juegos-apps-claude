@@ -10,6 +10,7 @@ import type { Partida } from '../partida/partida';
 import type { Personaje } from '../personaje/personaje';
 import { leerPos, leerQuien, lugarDe, mismaPos, mismoQuien, posDe, quienDe, type Pos, type Quien } from '../../core/presencia';
 import type { Conexion } from './firebase';
+import { GestorRetos, leerVictorias } from './retos';
 
 const CLAVE = 'six-seven-islands:en-linea';
 /** Segundos antes de volver a probar si no se pudo conectar. */
@@ -55,6 +56,8 @@ export class Red implements Subsistema {
   private todos = new Map<string, Quien>();
   private posiciones = new Map<string, Pos>();
   private sucio = false;
+  /** Los retos 1 contra 1 (O3), mientras hay conexión. */
+  retos: GestorRetos | null = null;
 
   init(ctx: Ctx): void {
     this.ctx = ctx;
@@ -75,10 +78,10 @@ export class Red implements Subsistema {
   }
 
   /** Quién juega ahora, para el menú: tú primero y luego los demás por nombre. */
-  lista(): { nombre: string; donde: string; yo: boolean }[] {
+  lista(): { uid: string; nombre: string; donde: string; yo: boolean; victorias: number }[] {
     const yo = this.conexion?.uid;
     return [...this.todos.entries()]
-      .map(([uid, q]) => ({ nombre: q.n, donde: q.d, yo: uid === yo }))
+      .map(([uid, q]) => ({ uid, nombre: q.n, donde: q.d, yo: uid === yo, victorias: q.g ?? 0 }))
       .sort((a, b) => Number(b.yo) - Number(a.yo) || a.nombre.localeCompare(b.nombre, 'es'));
   }
 
@@ -96,6 +99,7 @@ export class Red implements Subsistema {
     }
     this.publicar();
     if (this.sucio) this.colocar();
+    this.retos?.actualizar();
   }
 
   private async conectar(): Promise<void> {
@@ -110,6 +114,7 @@ export class Red implements Subsistema {
       }
       this.conexion = c;
       this.estado = 'conectado';
+      this.retos = new GestorRetos(c.retos, c.uid, this.ctx, this.partida, () => JSON.stringify(this.partida.equipo));
       this.fallo = '';
       this.dejarQuien = c.escucharQuien((todos) => {
         this.todos.clear();
@@ -140,6 +145,8 @@ export class Red implements Subsistema {
   private async desconectar(): Promise<void> {
     const c = this.conexion;
     this.conexion = null;
+    this.retos?.dispose();
+    this.retos = null;
     this.dejarLugar?.();
     this.dejarQuien?.();
     this.dejarLugar = this.dejarQuien = null;
@@ -158,7 +165,7 @@ export class Red implements Subsistema {
     const e = this.partida.estado;
     const lugar = lugarDe(this.partida.datos.numero, e.dentro);
     const donde = `${this.partida.datos.nombre} · ${this.partida.nombreZona(e.zona)}`;
-    const q = quienDe(this.partida.nombre, this.partida.persona, lugar, donde);
+    const q = quienDe(this.partida.nombre, this.partida.persona, lugar, donde, leerVictorias());
     if (!mismoQuien(this.quien, q)) {
       this.quien = q;
       c.publicarQuien(q);

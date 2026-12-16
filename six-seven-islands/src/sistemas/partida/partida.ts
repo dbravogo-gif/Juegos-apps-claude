@@ -1164,6 +1164,21 @@ export class Partida implements Subsistema {
   }
 
   /** Lo llama «combate» al empezar (ya en negro) y al terminar. */
+  /**
+   * Un diálogo que no viene de nadie de la isla (los retos en línea, O3): solo si estás explorando sin nada
+   * abierto. Devuelve si se ha abierto.
+   */
+  /** Explorando y sin nada abierto: se puede empezar algo que llega de fuera (un reto en línea). */
+  libre(): boolean {
+    return this.modo === 'explorar' && !this.dialogo;
+  }
+
+  hablarDeFuera(d: Dialogo, id: string): boolean {
+    if (!this.libre()) return false;
+    this.abrir(d, id);
+    return true;
+  }
+
   empezarCombate(): void {
     this.modo = 'combate';
     this.entrada.olvidar();
@@ -1316,6 +1331,7 @@ export class Partida implements Subsistema {
     if (e.servicio) this.servicioPendiente = e.servicio;
     if (e.guagua && this.datos.paradas?.[e.guagua]) this.guaguaPendiente = e.guagua;
     if (e.leyenda) this.leyendaPendiente = e.leyenda;
+    if (e.reto) this.ctx.eventos.emit('reto:aceptar', { c: e.reto });
     if (e.aspas) {
       const cond: Condicion = `aspas:${e.aspas}`;
       if (this.estado.condiciones.includes(cond)) this.estado.condiciones = this.estado.condiciones.filter((c) => c !== cond);

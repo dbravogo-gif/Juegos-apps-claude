@@ -76,9 +76,11 @@ export function empezarReto(equipos: [readonly Criatura[], readonly Criatura[]],
     const p = problemasEquipo(e, datos);
     if (p.length) throw new Error(`Equipo ${i} no válido: ${p.join('; ')}`);
   }
-  const preparar = (e: readonly Criatura[]) => e.map((c) => curarDelTodo(reglas.nivel ? { ...c, nivel: reglas.nivel } : c, datos));
+  // Cada uid, con su lado delante: los dos equipos pueden traer el mismo (la inicial sale igual en todas las
+  // partidas) y el combate y sus figuras van por uid.
+  const preparar = (e: readonly Criatura[], lado: number) => e.map((c) => curarDelTodo({ ...c, uid: `${lado}-${c.uid}`, ...(reglas.nivel ? { nivel: reglas.nivel } : {}) }, datos));
   return iniciarCombate(
-    { equipos: [preparar(equipos[0]), preparar(equipos[1])], formato: 1, salvaje: false, control: ['jugador', 'jugador'], rng: crearRng(semilla), experiencia: false },
+    { equipos: [preparar(equipos[0], 0), preparar(equipos[1], 1)], formato: 1, salvaje: false, control: ['jugador', 'jugador'], rng: crearRng(semilla), experiencia: false },
     datos,
   );
 }
@@ -207,4 +209,27 @@ export function leerEquipo(texto: string, datos: DatosJuego): Criatura[] | null 
   } catch {
     return null;
   }
+}
+
+/** Los nombres de campo que guardan un lado (0 o 1) en el estado, los eventos y las acciones. */
+const CAMPOS_LADO = new Set(['lado', 'ultimaCaida', 'iniciativa']);
+const RESULTADO_ESPEJO: Readonly<Record<string, string>> = { victoria: 'derrota', derrota: 'victoria' };
+
+/**
+ * El combate visto desde el otro lado (ONLINE.md, O3: «tu lado siempre abajo»). El estado de verdad es el
+ * mismo en los dos navegadores (quien reta es el lado 0); el retado lo pinta con los lados cambiados. Vale
+ * para el estado, los eventos y las acciones: cambia de sitio los dos lados, da la vuelta a cada `lado` y a
+ * la victoria. Hacerlo dos veces deja lo mismo. Solo para enseñar: el turno se resuelve con el de verdad.
+ */
+export function espejo<T>(x: T): T {
+  if (Array.isArray(x)) return x.map(espejo) as T;
+  if (!x || typeof x !== 'object') return x;
+  const r: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(x as Record<string, unknown>)) {
+    if (CAMPOS_LADO.has(k) && (v === 0 || v === 1)) r[k] = 1 - v;
+    else if (k === 'lados' && Array.isArray(v) && v.length === 2) r[k] = [espejo(v[1]), espejo(v[0])];
+    else if ((k === 'fin' || k === 'resultado') && typeof v === 'string') r[k] = RESULTADO_ESPEJO[v] ?? v;
+    else r[k] = espejo(v);
+  }
+  return r as T;
 }

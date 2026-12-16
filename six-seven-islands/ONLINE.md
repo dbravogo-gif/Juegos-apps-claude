@@ -12,7 +12,7 @@ Por este orden, cada paso publicado y probado con amigos antes del siguiente:
 | --- | --- | --- | --- |
 | O1 | **Hecho (2026-12-15).** El combate en red, sin red: la huella del estado y dos jugadores simulados que solo se pasan sus acciones (`src/core/reto.ts`, `tests/reto.test.ts`) | bajo | nada |
 | O2 | **Hecho (2026-12-15).** La conexión: Firebase y ver andar a los que juegan en tu isla, con su nombre; «En línea» en el menú | medio | pegar las reglas de la base de datos (`TAREAS-AUTOR.md`) |
-| O3 | Retos 1 contra 1. **En curso (2026-12-16):** hechos el motor y las reglas; falta la pantalla | medio | pegar las reglas (ya los incluyen) |
+| O3 | **Hecho (2026-12-16).** Retos 1 contra 1: «Retar» en «En línea», el aviso al retado, el combate en red con reloj de 30 s y «Rendirse», y el contador de victorias | medio | probarlo con un amigo (`TAREAS-AUTOR.md`) |
 | O4 | Intercambios | bajo | — |
 | O5 | Cooperativo 2 contra 2: los tres combates de antes de la Liga, con un amigo o con la pareja floja de la máquina. **Sin red, hecho (2026-12-16):** Chinamada (Anaga) y el Teneguía (Fuencaliente), con la vecina y el farero; falta que un amigo pueda ocupar su sitio | medio | nada (decidido) |
 | O6 | Ver como espectador el combate de un amigo con una salvaje | bajo | espera la entrega 1 del combate visual |
@@ -110,9 +110,9 @@ cambiar de casilla y cada uno solo escucha su zona.
   no lo carga (en el trozo publicado solo aparece su nombre). Se arreglan con `firebase` 13.5.1, de un día de vida:
   se queda la 13.4.0 y se sube cuando tenga dos semanas.
 
-## O3, cómo va (2026-12-16)
+## O3, cómo quedó (2026-12-16)
 
-- **Hecho lo de dentro, aún sin pantalla:**
+- **Lo de dentro:**
   - `src/core/reto.ts`: las reglas del 1 contra 1 (`REGLAS_1C1`, nivel 50; `SEGUNDOS_TURNO`, 30). Al acabarse el
     tiempo sale sola `jugadaPorTiempo`: el primer ataque con PP o, si hay que sacar a otra, la primera del
     banquillo. `leerJugada` y `leerEquipo` leen sin fiarse lo que llega por la red. En un reto no se usan objetos.
@@ -135,14 +135,29 @@ cambiar de casilla y cada uno solo escucha su zona.
   - La semilla del combate es su id.
   - Solo juegan juntos dos con la misma versión de los datos de combate (`versionDatos`, la huella de los datos, en
     `v` del reto y del jugador); si no, el aviso pide recargar.
-  - Si el otro se va (`f` = fuera) o no manda nada en 90 s, ganas tú, y cuenta como victoria.
-- **Falta la pantalla:**
-  - «Retar» en «En línea» y el aviso al retado (aceptar o no).
-  - El combate en red, con el reloj de 30 s y «Rendirse».
-  - Tu lado siempre abajo, aunque seas el lado 1.
-  - El contador de victorias.
-
-  Se prueba con el emulador y dos navegadores, como O2.
+  - Si el otro se va (`f` = fuera) o no manda nada en 120 s, ganas tú, y cuenta como victoria.
+- **La pantalla (`src/sistemas/red/retos.ts`, el modo reto de `src/sistemas/combate/combate.ts`):**
+  - En «En línea», cada uno que juega sale como «Retar a X», con su sitio y sus victorias. Al retar se cierra el menú
+    y un aviso dice que, si acepta, el combate empieza solo. Elegirlo otra vez cancela el reto; a los 90 s sin
+    respuesta se cancela solo.
+  - Al retado le sale «¡Te reto a un combate 1 contra 1!…» y «¿Aceptas el reto?», con «No» marcado de salida (que
+    nadie acepte sin querer). Si está en un combate o hablando, se le pregunta al acabar.
+  - El combate empieza en cada navegador cuando su jugador está libre. Cada uno ve su lado abajo (`espejo`), con el
+    nombre del rival sobre su ficha. Arriba, el reloj de 30 s (en rojo los 10 últimos); si se acaba, sale sola la
+    jugada por tiempo. «Mochila» sale apagada («No en retos») y «Huir» es «Rendirse». Tras mandar tu jugada,
+    «Esperando a X…».
+  - No da experiencia, ni dinero, ni evoluciones, ni toca tu equipo; si pierdes no vuelves al refugio.
+  - Las victorias se cuentan en este navegador y se enseñan a los demás en `quien/<uid>/g`.
+  - Borra el combate quien gana, al momento; quien pierde, a los 10 s (para que al otro le llegue antes cómo acabó).
+    Un reto rechazado lo borra quien lo creó.
+  - Los uid de las criaturas llevan delante su lado (`0-…`, `1-…`): con la misma inicial, los dos equipos traían el
+    mismo y las figuras se pisaban.
+- **Decisiones técnicas mías de la pantalla:** sin rival 120 s (no 90) tras mandar tu jugada, ganas; si el combate
+  desaparece de la base de datos mientras juegas (lo cerró el otro), queda en nada; lo que ya llegó se resuelve antes.
+- **Probado:** `pruebas-red/reto-en-linea.mjs`, con el emulador y dos navegadores: un reto entero hasta el final
+  (cada uno con su lado abajo y la misma inicial), un segundo al revés en el que Ana se rinde, y un tercero que Bea
+  rechaza. Comprueba que solo suma el que gana, que la lista de «En línea» lo enseña y que no queda ningún combate
+  en la base de datos.
 - **En duda:** los combates que se queden a medias (si los dos cierran a la vez) se quedan en la base de datos. Ocupan
   unos 4 KB cada uno; si se acumulan, se borran a mano en la consola.
 
