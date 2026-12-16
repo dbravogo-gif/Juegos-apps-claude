@@ -4,6 +4,7 @@
 // pantalla del final de cada isla se quitó (autor, 2026-11-22): el barco zarpa sin más.
 // Teclado: flechas para elegir, A (o E, Enter, Espacio) para seguir y X (o Z, Esc) para volver.
 
+import type { Guardado } from '../../core/guardado';
 import { JUGABLES } from '../../arte/personas';
 import { rutaModelo } from '../../arte/modelos';
 import type { Ctx, Subsistema } from '../../motor/motor';
@@ -13,7 +14,7 @@ import type { Partida } from '../partida/partida';
 type Paso = 'portada' | 'persona' | 'nombre' | 'codigo';
 
 /** Lo que se puede hacer en la portada (autor, 2026-11-19). */
-type OpcionPortada = 'continuar' | 'nueva' | 'codigo' | 'noBorrar' | 'siBorrar';
+type OpcionPortada = 'continuar' | 'nueva' | 'codigo' | 'noBorrar' | 'siBorrar' | 'recuperar' | 'siRecuperar';
 
 
 export class Inicio implements Subsistema {
@@ -34,6 +35,8 @@ export class Inicio implements Subsistema {
   private eleccionPortada = 0;
   /** «Partida nueva» con una guardada: antes de borrarla se pregunta, como en Opciones (probador, 2026-11-25). */
   private confirmandoBorrado = false;
+  private recuperando: Guardado | null = null;
+  private avisoGuardado!: HTMLElement;
   private pista!: HTMLElement;
   private aviso: HTMLElement | null = null;
   /** Pasos fijos en que el final no hace caso a las teclas, para que no se salte sin leerlo. */
@@ -56,6 +59,10 @@ export class Inicio implements Subsistema {
       </div>`;
     document.body.append(raiz);
     this.raiz = raiz;
+    this.avisoGuardado = document.createElement('p');
+    this.avisoGuardado.className = 'aviso-guardado';
+    this.avisoGuardado.setAttribute('role', 'alert');
+    document.body.append(this.avisoGuardado);
     this.campo = raiz.querySelector('.inicio-nombre input')!;
     this.campoCodigo = raiz.querySelector('.inicio-codigo input')!;
     this.listaPortada = raiz.querySelector('.inicio-opciones')!;
@@ -141,17 +148,21 @@ export class Inicio implements Subsistema {
 
   /** Las opciones de la portada: continuar (si hay partida), partida nueva y el código. */
   private pintarPortada(): void {
-    this.opcionesPortada = this.confirmandoBorrado
+    this.opcionesPortada = this.recuperando ? ['noBorrar', 'siRecuperar'] : this.confirmandoBorrado
       ? ['noBorrar', 'siBorrar']
-      : [...(this.partida.hayGuardado ? (['continuar'] as const) : []), 'nueva', 'codigo'];
+      : [...(this.partida.hayGuardado ? (['continuar'] as const) : []), 'nueva', 'codigo', ...(this.partida.archivo.copia() ? (['recuperar'] as const) : [])];
     this.eleccionPortada = Math.min(this.eleccionPortada, this.opcionesPortada.length - 1);
     const texto: Record<OpcionPortada, string> = {
       continuar: 'Continuar',
       nueva: this.partida.hayGuardado ? 'Partida nueva (borra la guardada)' : 'Partida nueva',
       codigo: this.partida.desarrollador ? 'Código (ya estás en el modo desarrollador)' : 'Código',
-      noBorrar: '¿Borrar la partida guardada? No, volver',
+      recuperar: 'Recuperar copia',
+      noBorrar: 'No, volver',
+      siRecuperar: `Sí, recuperar a ${this.recuperando?.nombre ?? 'Dani'} en la isla ${this.recuperando?.isla ?? 1}`,
       siBorrar: 'Sí, borrarla y empezar de cero',
     };
+    this.pista.textContent = this.recuperando || this.confirmandoBorrado
+      ? 'La partida actual, si existe, sustituirá la copia anterior.' : '';
     this.listaPortada.replaceChildren(
       ...this.opcionesPortada.map((o, i) => {
         const li = document.createElement('li');
@@ -163,6 +174,8 @@ export class Inicio implements Subsistema {
   }
 
   pasoFijo(): void {
+    const aviso = this.partida.archivo.aviso;
+    if (this.avisoGuardado.textContent !== aviso) this.avisoGuardado.textContent = aviso;
     const modo = this.partida.modo;
     const visible = modo === 'titulo';
     if (this.raiz.hidden === visible) this.raiz.hidden = !visible;
@@ -186,19 +199,19 @@ export class Inicio implements Subsistema {
         if (o === 'continuar') this.partida.continuar();
         else if (o === 'codigo') this.ir('codigo');
         else if (o === 'noBorrar') this.volverDeBorrar();
-        // Confirmado: se borra y vuelve aquí, ya sin ella.
-        else if (o === 'siBorrar') {
-          this.confirmandoBorrado = false;
+        else if (o === 'recuperar') {
+          this.recuperando = this.partida.archivo.copia();
           this.eleccionPortada = 0;
-          this.partida.partidaNueva();
-        }
+          this.pintarPortada();
+        } else if (o === 'siRecuperar' && this.recuperando) this.partida.sustituirPartida(this.recuperando);
+        else if (o === 'siBorrar') this.partida.sustituirPartida(null);
         // Con una partida guardada, primero se pregunta (el cursor empieza en «No»).
-        else if (this.partida.hayGuardado) {
+        else if (this.partida.hayGuardado || this.partida.archivo.ilegible) {
           this.confirmandoBorrado = true;
           this.eleccionPortada = 0;
           this.pintarPortada();
         } else this.ir('persona');
-      } else if (cancelar && this.confirmandoBorrado) {
+      } else if (cancelar && (this.confirmandoBorrado || this.recuperando)) {
         sonar('atras');
         this.volverDeBorrar();
       }
@@ -220,12 +233,14 @@ export class Inicio implements Subsistema {
 
   /** Sin borrar: la portada de siempre, con el cursor en «Partida nueva». */
   private volverDeBorrar(): void {
+    this.recuperando = null;
     this.confirmandoBorrado = false;
     this.eleccionPortada = this.partida.hayGuardado ? 1 : 0;
     this.pintarPortada();
   }
 
   dispose(): void {
+    this.avisoGuardado.remove();
     this.raiz.remove();
     this.aviso?.remove();
   }
