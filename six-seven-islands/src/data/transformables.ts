@@ -54,7 +54,7 @@ export const ESPECIES_TRANSFORMABLES: Especie[] = [
     aprende: ataques2,
     evoluciona: [{ a: 'cx1-3', nivel: EVOLUCION[1] }],
     formaAlterna: 'cx1-2r',
-    altura: 1.2,
+    altura: 2.5,
     descripcion: 'Avión de hélice con un motor que chisporrotea. Se despliega en robot para aguantar.',
   },
   {
@@ -67,7 +67,7 @@ export const ESPECIES_TRANSFORMABLES: Especie[] = [
     aprende: ataques2,
     evoluciona: [{ a: 'cx1-3r', nivel: EVOLUCION[1] }],
     formaAlterna: 'cx1-2',
-    altura: 1.4,
+    altura: 1.8,
     descripcion: 'Las alas, a la espalda; la hélice, en el pecho. Más lento, pero aguanta mucho más.',
   },
   // 3.ª forma: 540.
@@ -80,7 +80,7 @@ export const ESPECIES_TRANSFORMABLES: Especie[] = [
     ratioCaptura: 45,
     aprende: ataques3,
     formaAlterna: 'cx1-3r',
-    altura: 2.0,
+    altura: 3.5,
     descripcion: 'Caza de turbinas eléctricas que deja una estela de rayos. Muy rápido y muy fuerte.',
   },
   {
@@ -92,7 +92,7 @@ export const ESPECIES_TRANSFORMABLES: Especie[] = [
     ratioCaptura: 45,
     aprende: ataques3,
     formaAlterna: 'cx1-3',
-    altura: 2.2,
+    altura: 2.0,
     descripcion: 'Robot de combate con las turbinas por cañones. Lento, pero casi nada lo tumba.',
   },
 ];
