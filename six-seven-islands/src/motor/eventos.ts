@@ -2,6 +2,7 @@
 // ARCHITECTURE.md: un evento nuevo se añade aquí y allí en el mismo commit.
 
 import type { PasoEscena } from '../core/drama';
+import type { Criatura } from '../core/modelo';
 import type { NivelCalidad } from './calidad';
 
 export interface MapaEventos {
@@ -23,6 +24,14 @@ export interface MapaEventos {
   'guardado:hecho': Record<string, never>;
   /** La lista de quién juega en línea ha cambiado (sistemas/red): el menú la repinta si está abierta. */
   'red:cambio': Record<string, never>;
+  /** Has aceptado un reto en línea (O3): el id de su combate. */
+  'reto:aceptar': { c: string };
+  /**
+   * Empieza un reto 1 contra 1 en línea (O3): los dos equipos ya leídos sin fiarse (core/reto.ts), el lado que
+   * te toca (quien reta es el 0), la semilla común y el canal por el que van las jugadas (`CanalReto` de
+   * sistemas/red/retos.ts; aquí sin tipo para que el motor no dependa de los sistemas).
+   */
+  'reto:empezar': { lado: 0 | 1; equipos: [Criatura[], Criatura[]]; semilla: string; nombreRival: string; canal: unknown };
   'calidad:cambio': { nivel: NivelCalidad };
   'objeto:recogido': { id: string; objeto: string };
   /** Se acaba de elegir la inicial en el museo. */

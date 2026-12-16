@@ -19,7 +19,8 @@ repartidos y estilo A, B (a dos tonos) o C al azar, sin los monocromos (2026-12-
 
 1. Cerrado con el autor el 2026-12-15: historia, online, objetos clave, fósiles y leyendas. Hecho: Guayota, los 13
    ataques dudosos, Beetlex fuera de la hierba, la regla de pueblos y los ataques especiales (`ATAQUES-ESPECIALES.md`).
-2. El online: O2 hecho y las reglas pegadas por el autor (2026-12-16); de O3, el motor. Sigue su pantalla.
+2. El online: O2 y O3 hechos (2026-12-16): presencia y retos 1 contra 1 desde «En línea», probados con el
+   emulador y dos navegadores (`pruebas-red/reto-en-linea.mjs`). Espera la prueba del autor con un amigo.
 3. Hechos los objetos clave, los 2 contra 2 de Anaga y Fuencaliente y las reliquias aprobadas (2026-12-16): la
    tuya del anciano, Garajonay (2 contra 2 con tu segundo amigo) y Don Tanausú en el Roque; reparto fijo sin
    repetir en `pueblos.ts`. Faltan El Hierro, Taganana y los círculos. La entrega 1 del combate visual espera a ChatGPT.

@@ -69,6 +69,9 @@ import type { Entrada } from '../entrada/entrada';
 import type { Partida } from '../partida/partida';
 import type { Render } from '../render/render';
 import { sonidoDe, type NombreEfecto } from '../sonido/sonido';
+import { aplicarJugadas, empezarReto, espejo, falta, huella, jugadaPorTiempo, REGLAS_1C1, SEGUNDOS_TURNO, type Jugada } from '../../core/reto';
+import type { IdLado } from '../../core/combate';
+import type { CanalReto, ComoAcaba } from '../red/retos';
 import { ENCAJES, disponer, sitioEvolucion, sitiosDobles, type Encaje, type Sitio } from './encaje';
 
 const DATOS = DATOS_COMBATE_PRUEBA;
@@ -190,7 +193,41 @@ const chipEstado = (estado: string | null | undefined) => {
 };
 const ESTADISTICA: Record<string, string> = { fuerza: 'la fuerza', escudo: 'el escudo', magia: 'la magia', resMagica: 'la resistencia mágica', celeridad: 'la celeridad' };
 
-type Fase = 'fuera' | 'entrando' | 'mensajes' | 'menu' | 'barra' | 'saliendo';
+/** `espera`: en un reto en línea, tu jugada ya ha salido y falta la del rival. */
+type Fase = 'fuera' | 'entrando' | 'mensajes' | 'menu' | 'barra' | 'saliendo' | 'espera';
+
+/** Segundos sin jugada del rival (tras mandar la tuya) para darle el reto por abandonado. */
+const ESPERA_RIVAL = 120;
+
+/** Lo que se dice cuando el rival acaba el reto por su cuenta. */
+function textoFinRival(como: ComoAcaba, nombre: string): { texto: string; gane: boolean } {
+  if (como === 'rendido') return { texto: `${nombre} se rinde. ¡Ganas el reto!`, gane: true };
+  if (como === 'fuera') return { texto: `${nombre} se ha ido del combate. ¡Ganas el reto!`, gane: true };
+  if (como === 'cerrado') return { texto: `${nombre} ha cerrado el reto. Queda en nada.`, gane: false };
+  return { texto: 'Los dos combates ya no van iguales (se han desincronizado). El reto queda en nada.', gane: false };
+}
+
+/**
+ * Un reto 1 contra 1 en línea (ONLINE.md, O3). El estado de verdad (`canon`) es el mismo en los dos navegadores,
+ * con quien reta en el lado 0; el que se pinta (`estado` de Combate) es el de tu lado abajo (`espejo`). Cada
+ * paso, cada uno manda su jugada y, con las dos, los dos navegadores resuelven igual.
+ */
+interface RetoEnCurso {
+  canal: CanalReto;
+  lado: IdLado;
+  nombre: string;
+  canon: EstadoCombate;
+  /** El paso que se está decidiendo: cuenta los turnos y los reemplazos. */
+  paso: number;
+  mia: Jugada | null;
+  suyas: Map<number, Jugada>;
+  /** Segundos que te quedan para decidir. */
+  limite: number;
+  /** Segundos esperando la jugada del rival. */
+  espera: number;
+  /** Si el reto acaba fuera del combate (te rindes, el rival se va…): qué se dice y si ganas. */
+  final: { texto: string; gane: boolean } | null;
+}
 /**
  * Qué menú está abierto: el principal, los ataques, la mochila, el equipo, el cambio obligado, la
  * rival a la que atacar, o qué ataque olvidar para aprender uno nuevo (y su «¿seguro?»).
@@ -239,10 +276,14 @@ export class Combate implements Subsistema {
   static readonly deps: readonly string[] = ['render', 'entrada', 'partida'];
 
   private quienSaca(): string {
+    if (this.reto) return this.reto.nombre;
     return quienSaca(this.entrenador, this.partida.amigos);
   }
 
   private ctx!: Ctx;
+  /** El reto en línea de ahora, o null. */
+  private reto: RetoEnCurso | null = null;
+  private relojReto!: HTMLParagraphElement;
   private partida!: Partida;
   private entrada!: Entrada;
   private render!: Render;
@@ -407,6 +448,7 @@ export class Combate implements Subsistema {
       void this.empezar(equipo, guionId);
     });
     ctx.eventos.on('evolucion:fuera', () => void this.evolucionarFuera());
+    ctx.eventos.on('reto:empezar', ({ lado, equipos, semilla, nombreRival, canal }) => void this.abrirReto(lado, equipos, semilla, nombreRival, canal as CanalReto));
     ctx.eventos.on('encuentro:inicio', ({ salvajes, tipoEvolucion, fondo, dobles }) => {
       this.tipoEvolucion = tipoEvolucion ?? null;
       // Ganchos de prueba: un fondo de cualquier isla y, con dos salvajes, el dos contra dos.
@@ -474,6 +516,7 @@ export class Combate implements Subsistema {
       <div class="combate-ficha rival2"><p class="combate-dueno" hidden></p><p class="combate-nombre"></p><p class="combate-nivel"></p><p class="combate-chips"></p><p class="combate-etapas"></p><div class="combate-vida"><div class="combate-relleno"></div></div></div>
       <div class="combate-caja"><p class="combate-texto" aria-live="assertive"></p><div class="combate-menu" hidden></div></div>
       <div class="combate-tipos" hidden></div>
+      <p class="combate-reloj" hidden aria-live="off"></p>
       <div class="combate-barra" hidden><i class="blanca"></i><i class="verde"></i><b class="flecha"></b></div>
       <div class="combate-velo"></div>`;
     document.body.append(raiz);
@@ -482,6 +525,7 @@ export class Combate implements Subsistema {
     this.menu = raiz.querySelector('.combate-menu')!;
     this.velo = raiz.querySelector('.combate-velo')!;
     this.panelTipos = raiz.querySelector('.combate-tipos')!;
+    this.relojReto = raiz.querySelector('.combate-reloj')!;
     // La arena o el viento del gimnasio, en pantalla durante el combate: las motas de la calima, más.
     this.clima = raiz.querySelector('.combate-clima')!;
     for (let i = 0; i < 36; i++) {
@@ -522,12 +566,13 @@ export class Combate implements Subsistema {
   private async empezar(
     rival: Criatura[],
     entrenador: string | null,
-    op: { formato?: 1 | 2; aliado?: Criatura[]; activosRival?: number[]; nombresRival?: string[]; nombreAliado?: string } = {},
+    op: { formato?: 1 | 2; aliado?: Criatura[]; activosRival?: number[]; nombresRival?: string[]; nombreAliado?: string; inicio?: Resultado } = {},
   ): Promise<void> {
-    if (this.fase !== 'fuera' || !this.partida.equipo.some((c) => c.vida > 0)) return;
+    // `inicio`: un reto en línea, que llega ya empezado (con tu lado abajo) y no usa tu equipo de verdad.
+    if (this.fase !== 'fuera' || (!op.inicio && !this.partida.equipo.some((c) => c.vida > 0))) return;
     this.fase = 'entrando';
     this.entrenador = entrenador;
-    this.ctx.eventos.emit('combate:rival', { entrenador });
+    this.ctx.eventos.emit('combate:rival', { entrenador: op.inicio ? 'reto' : entrenador });
     this.partida.empezarCombate();
     // Que no asome el texto ni el menú del combate anterior mientras se aclara la arena.
     this.texto.textContent = '';
@@ -544,7 +589,7 @@ export class Combate implements Subsistema {
     this.formato = op.formato ?? 1;
     const propias = structuredClone(this.partida.equipo);
     const aliado = op.aliado ?? [];
-    this.nPropias = propias.length;
+    this.nPropias = op.inicio ? op.inicio.estado.lados[0].equipo.length : propias.length;
     this.nombresRival = op.nombresRival ?? [];
     this.nombreAliado = op.nombreAliado ?? '';
     this.corteRival = op.activosRival?.[1] ?? Infinity;
@@ -554,7 +599,7 @@ export class Combate implements Subsistema {
     // El tope de nivel de la opción (autor, 2026-12-13): según el próximo gimnasio sin vencer.
     const tope = topeDeNivel(GIMNASIOS, this.partida.estado.condiciones, leerMargen());
     this.avisadasTope.clear();
-    const r = iniciarCombate(
+    const r = op.inicio ?? iniciarCombate(
       { equipos: [[...propias, ...aliado], rival], formato: this.formato, salvaje: entrenador === null, control: ['jugador', 'ia'], rng, experiencia: true, repartir: this.partida.repartir && (this.partida.mochila.repartidor ?? 0) > 0, rebeldes, ...(tope !== null ? { tope } : {}), ...(entrenador !== null && this.formato === 1 && !aliado.length ? { ofrecerCambio: true } : {}), ...(campo ? { campo } : {}), ...conAliado },
       DATOS,
     );
@@ -583,10 +628,10 @@ export class Combate implements Subsistema {
     );
     // Lo que hace falta para evolucionar al final, ya cargado: el nivel de cada una y su forma siguiente.
     // Las que subieron fuera del combate (el almendrado) cuentan como subidas: evolucionan al ganar.
-    this.nivelesAntes = new Map(this.partida.equipo.map((c) => [c.uid, this.partida.subidasFuera.has(c.uid) ? c.nivel - 1 : c.nivel]));
+    this.nivelesAntes = new Map(op.inicio ? [] : this.partida.equipo.map((c) => [c.uid, this.partida.subidasFuera.has(c.uid) ? c.nivel - 1 : c.nivel]));
     this.figurasEvolucion.clear();
     await Promise.all(
-      this.partida.equipo.flatMap((c) =>
+      (op.inicio ? [] : this.partida.equipo).flatMap((c) =>
         (DATOS.especies[c.especie]?.evoluciona ?? []).map(async (ev) => {
           const modelo = MODELO_DE[ev.a];
           if (!modelo) return;
@@ -855,12 +900,13 @@ export class Combate implements Subsistema {
     this.ctx.camara.position.y += Math.sin(fase * 2.3 + 1) * fuerza * 0.6;
   }
 
-  private terminar(): void {
+  /** `deReto`: un reto en línea, que no toca tu equipo, ni da dinero, ni evoluciona, ni te manda al refugio. */
+  private terminar(deReto = false): void {
     const caja = this.raiz.querySelector<HTMLElement>('.combate-caja')!;
     const paneles = [caja, ...this.fichas.map((f) => f.nombre.parentElement!)];
     // Antes de volver: las que han subido de nivel y ya pueden, evolucionan (si no has perdido).
     const fin = this.estado!;
-    if (fin.fin !== 'derrota') for (const { uid, a } of evolucionesTrasCombate(this.nivelesAntes, fin.lados[0].equipo.slice(0, this.nPropias), DATOS)) this.encolarEvolucion(uid, a);
+    if (!deReto && fin.fin !== 'derrota') for (const { uid, a } of evolucionesTrasCombate(this.nivelesAntes, fin.lados[0].equipo.slice(0, this.nPropias), DATOS)) this.encolarEvolucion(uid, a);
     this.encolar({ duracion: FUNDIDO, saltable: false, animar: (t) => (this.velo.style.cssText = `opacity:${t};background:#1d1720`) });
     this.encolar({
       // En negro: vuelta a la isla. Solo queda el velo, que se aclara.
@@ -875,6 +921,11 @@ export class Combate implements Subsistema {
         this.luchadores = [null, null, null, null];
         this.quitarCuboCaptura();
         const e = this.estado!;
+        if (deReto) {
+          this.partida.terminarCombate();
+          this.ctx.eventos.emit('combate:fin', { resultado: e.fin ?? 'empate' });
+          return;
+        }
         // El equipo vuelve a «partida» como ha quedado: vida, PP, estados y experiencia.
         // Sin las del amigo, que van detrás de las tuyas.
         this.partida.equipo = e.lados[0].equipo.slice(0, this.nPropias);
@@ -919,6 +970,7 @@ export class Combate implements Subsistema {
   private enviar(a: Accion): void {
     if (a.tipo === 'movimiento' && this.transformarPendiente) a = { ...a, transformar: true };
     this.transformarPendiente = false;
+    if (this.reto) return this.mandarReto({ acciones: [a] });
     let r: Resultado;
     try {
       r = resolverTurno(this.estado!, { 0: [a] }, DATOS);
@@ -933,7 +985,145 @@ export class Combate implements Subsistema {
 
   /** Cómo se llama el rival en los mensajes de un uno contra uno: el líder, la guardiana, tu amigo… */
   private quienRival(): string {
+    if (this.reto) return this.reto.nombre;
     return quienSaca(this.entrenador, this.partida.amigos);
+  }
+
+  // ——— Retos en línea (O3) ———
+
+  private async abrirReto(lado: IdLado, equipos: [Criatura[], Criatura[]], semilla: string, nombre: string, canal: CanalReto): Promise<void> {
+    if (this.fase !== 'fuera') {
+      canal.rendirse();
+      canal.cerrar(false);
+      return;
+    }
+    let inicio: Resultado;
+    try {
+      inicio = empezarReto(equipos, semilla, REGLAS_1C1, DATOS);
+    } catch (e) {
+      console.warn('reto:', e);
+      canal.desincronizado();
+      canal.cerrar(false);
+      return;
+    }
+    const reto: RetoEnCurso = { canal, lado, nombre, canon: inicio.estado, paso: 0, mia: null, suyas: new Map(), limite: SEGUNDOS_TURNO, espera: 0, final: null };
+    this.reto = reto;
+    canal.escuchar(
+      (paso, j) => {
+        if (this.reto === reto && j.lado !== lado) reto.suyas.set(paso, j);
+      },
+      (como) => {
+        if (this.reto === reto) reto.final ??= textoFinRival(como, nombre);
+      },
+    );
+    await this.empezar([], null, { inicio: lado === 1 ? espejo(inicio) : inicio });
+  }
+
+  /** Tras los mensajes de un paso: decidir (menú), mandar sola la recarga o esperar al rival. */
+  private siguienteReto(): void {
+    const r = this.reto!;
+    if (r.final || this.estado!.fin) return this.acabarReto();
+    const toca = falta(r.canon, r.lado);
+    if (toca && !r.mia) {
+      if (toca === 'reemplazo') return this.abrirMenu('forzado');
+      if (debeRecargar(this.estado!, { lado: 0, hueco: 0 })) return this.mandarReto({ acciones: [null] });
+      return this.abrirMenu('raiz');
+    }
+    this.esperarRival();
+  }
+
+  private esperarRival(): void {
+    this.fase = 'espera';
+    this.menu.hidden = true;
+    this.relojReto.hidden = true;
+    this.texto.textContent = `Esperando a ${this.reto!.nombre}...`;
+  }
+
+  /**
+   * Manda tu jugada de este paso. Lo que se elige en el menú va con tu lado abajo (`deVista`): si eres el lado 1,
+   * se le da la vuelta para mandarlo en los lados de verdad.
+   */
+  private mandarReto(parte: { acciones?: (Accion | null)[]; reemplazo?: number }, deVista = true): void {
+    const r = this.reto!;
+    if (r.mia) return;
+    const j: Jugada = { turno: r.canon.turno, lado: r.lado, huella: huella(r.canon), ...(deVista && r.lado === 1 ? espejo(parte) : parte) };
+    r.mia = j;
+    r.espera = 0;
+    r.canal.enviar(r.paso, j);
+    this.esperarRival();
+  }
+
+  /**
+   * Esperando: con las jugadas de todos los que tienen que decidir, se resuelve el paso. Lo que ya ha llegado se
+   * resuelve aunque el rival haya acabado después (su última jugada cuenta).
+   */
+  private pasoEspera(dt: number): void {
+    const r = this.reto!;
+    const jugadas: Jugada[] = [];
+    for (const l of [0, 1] as const) {
+      if (!falta(r.canon, l)) continue;
+      const j = l === r.lado ? r.mia : r.suyas.get(r.paso);
+      if (!j) {
+        if (l === r.lado) return void (this.fase = 'mensajes');
+        if (r.final) return this.acabarReto();
+        r.espera += dt;
+        if (r.espera > ESPERA_RIVAL) r.final = { texto: `${r.nombre} no contesta. ¡Ganas el reto!`, gane: true };
+        return;
+      }
+      jugadas.push(j);
+    }
+    if (!jugadas.length) return void (this.fase = 'mensajes');
+    let res: Resultado;
+    try {
+      res = aplicarJugadas(r.canon, jugadas, DATOS);
+    } catch (e) {
+      console.warn('reto:', e);
+      r.canal.desincronizado();
+      r.final = textoFinRival('desinc', r.nombre);
+      return this.acabarReto();
+    }
+    r.canon = res.estado;
+    r.suyas.delete(r.paso);
+    r.paso++;
+    r.mia = null;
+    r.limite = SEGUNDOS_TURNO;
+    this.seguir(r.lado === 1 ? espejo(res) : res);
+  }
+
+  /** En el menú de un reto: el reloj de 30 s. Si se acaba, sale sola la jugada por tiempo (core/reto.ts). */
+  private contarReto(dt: number): void {
+    const r = this.reto!;
+    if (r.final) {
+      this.menu.hidden = true;
+      return this.acabarReto();
+    }
+    r.limite -= dt;
+    this.relojReto.hidden = false;
+    this.relojReto.textContent = `${Math.ceil(Math.max(0, r.limite))} s`;
+    this.relojReto.classList.toggle('poco', r.limite <= 10);
+    if (r.limite > 0) return;
+    this.panelTipos.hidden = true;
+    this.texto.textContent = '¡Se acabó el tiempo!';
+    this.mandarReto(jugadaPorTiempo(r.canon, r.lado), false);
+  }
+
+  private rendirse(): void {
+    const r = this.reto!;
+    r.canal.rendirse();
+    r.final = { texto: 'Te rindes.', gane: false };
+    this.acabarReto();
+  }
+
+  private acabarReto(): void {
+    const r = this.reto!;
+    const fin = this.estado!.fin;
+    const gane = fin ? fin === 'victoria' : (r.final?.gane ?? false);
+    if (!fin && r.final) this.encolar({ texto: r.final.texto, duracion: 2.2, saltable: true });
+    this.menu.hidden = true;
+    this.relojReto.hidden = true;
+    r.canal.cerrar(gane);
+    this.reto = null;
+    this.terminar(true);
   }
 
   private seguir(r: Resultado): void {
@@ -1455,6 +1645,11 @@ export class Combate implements Subsistema {
           this.encolar({ texto: ev.exito ? '¡Escapas sin problemas!' : '¡No has podido escapar!', sonido: ev.exito ? 'huir' : 'atras', duracion: 1.1, saltable: true });
           break;
         case 'fin': {
+          if (this.reto) {
+            const nombre = this.reto.nombre;
+            this.encolar({ texto: ev.resultado === 'victoria' ? `¡Has ganado el reto contra ${nombre}!` : `${nombre} gana el reto. ¡A la próxima!`, duracion: 2.2, saltable: true });
+            break;
+          }
           const premio = this.entrenador ? (this.partida.datos.entrenadores[this.entrenador]?.premio ?? 0) : 0;
           // Antes del primer refugio se despierta en casa, no en un refugio (probador, 2026-11-25).
           const vuelta = this.partida.ultimoRefugio === SALA_INICIAL ? 'Vuelves corriendo a casa' : 'Vuelves corriendo al refugio';
@@ -1592,7 +1787,9 @@ export class Combate implements Subsistema {
     } else if (this.fase === 'barra' && (this.lanzamiento || this.agarre)) {
       (this.lanzamiento ?? this.agarre)!.t += dt;
       this.flecha.style.left = `${this.posicionFlecha() * 100}%`;
-    } else if (this.fase === 'mensajes') {
+    } else if (this.fase === 'espera') this.pasoEspera(dt);
+    else if (this.fase === 'mensajes' && this.reto) this.siguienteReto();
+    else if (this.fase === 'mensajes') {
       if (this.estado?.fin) this.terminar();
       else if (this.estado?.pendientes.length) this.abrirMenu('forzado');
       // Va a salir una del rival: se puede cambiar la tuya (sin gastar turno), sabiendo solo su tipo.
@@ -1607,6 +1804,7 @@ export class Combate implements Subsistema {
       else if (this.agarradaPendiente) this.abrirAgarrada();
       else this.abrirMenu('raiz');
     }
+    if (this.reto && this.fase === 'menu') this.contarReto(dt);
     this.animarLuchadores();
     this.animarParticulas(dt);
     if (this.arena.visible) this.colocarCamara();
@@ -1626,9 +1824,12 @@ export class Combate implements Subsistema {
       case 'raiz':
         this.opciones = [
           { html: boton('Luchar'), activa: true, elegir: () => this.abrirMenu('ataques') },
-          { html: boton('Mochila'), activa: true, elegir: () => this.abrirMenu('mochila') },
+          // En un reto no hay objetos (ONLINE.md).
+          { html: boton('Mochila', this.reto ? 'No en retos' : ''), activa: !this.reto, elegir: () => this.abrirMenu('mochila') },
           { html: boton('Equipo'), activa: (this.formato === 2 ? this.nPropias : e.lados[0].equipo.length) > 1, elegir: () => this.abrirMenu('equipo') },
-          { html: boton('Huir'), activa: e.salvaje, elegir: () => this.enviar({ tipo: 'huir' }) },
+          this.reto
+            ? { html: boton('Rendirse'), activa: true, elegir: () => this.rendirse() }
+            : { html: boton('Huir'), activa: e.salvaje, elegir: () => this.enviar({ tipo: 'huir' }) },
         ];
         {
           // La que se transforma (autor, 2026-11-30): no gasta el turno; después se elige el ataque.
@@ -1759,11 +1960,17 @@ export class Combate implements Subsistema {
         const l = e.lados[0];
         // Con un amigo al lado, solo las tuyas (las suyas las saca él).
         const tuyas = l.equipo.map((x, indice) => ({ x, indice })).filter(({ indice }) => this.formato !== 2 || indice < this.nPropias);
-        const hueco = e.pendientes[0] ?? { lado: 0 as const, hueco: 0 };
+        // En un reto, los dos pueden tener que sacar a la vez: el tuyo es el de tu lado (abajo).
+        const hueco = (this.reto ? e.pendientes.find((p) => p.lado === 0) : e.pendientes[0]) ?? { lado: 0 as const, hueco: 0 };
         this.opciones = tuyas.map(({ x, indice }) => ({
           html: boton(`${nombreDe(x, DATOS)} · Nv. ${x.nivel}`, `Vida ${x.vida}/${vidaMaxima(x, DATOS)}${l.activos.includes(indice) ? ' · en combate' : ''}`),
           activa: x.vida > 0 && !l.activos.includes(indice),
-          elegir: () => (cual === 'forzado' ? this.seguir(reemplazar(this.estado!, hueco, indice, DATOS)) : this.enviar({ tipo: 'cambio', indice })),
+          elegir: () =>
+            cual === 'forzado'
+              ? this.reto
+                ? this.mandarReto({ reemplazo: indice })
+                : this.seguir(reemplazar(this.estado!, hueco, indice, DATOS))
+              : this.enviar({ tipo: 'cambio', indice }),
         }));
         break;
       }
@@ -1919,7 +2126,8 @@ export class Combate implements Subsistema {
    */
   private pintarDueno(p: number, uid: string): void {
     const f = this.fichas[p]!;
-    const dueno = this.formato !== 2 ? '' : p === 0 ? 'Tuya' : p === 1 ? deQuien(this.nombreAliado) : (this.nombresRival[this.duenoRival(uid)] ?? '');
+    // En un reto en línea, de quién es la de arriba: el nombre del rival.
+    const dueno = this.reto && p >= 2 ? deQuien(this.reto.nombre) : this.formato !== 2 ? '' : p === 0 ? 'Tuya' : p === 1 ? deQuien(this.nombreAliado) : (this.nombresRival[this.duenoRival(uid)] ?? '');
     f.dueno.textContent = dueno;
     f.dueno.hidden = !dueno;
     f.dueno.classList.toggle('aliada', p === 1);
@@ -1938,7 +2146,7 @@ export class Combate implements Subsistema {
     this.pintarDueno(p, ficha.uid);
     f.nombre.textContent = ficha.brillante ? `${ficha.nombre} ✦` : ficha.nombre;
     // La salvaje que ya tienes (o has tenido), con un cubo junto al nombre (autor, 2026-12-12).
-    if (p >= 2 && !this.entrenador && this.partida.registrarCapturadas().has(ficha.especie)) f.nombre.insertAdjacentHTML('beforeend', CUBO_CAPTURADA);
+    if (p >= 2 && !this.entrenador && !this.reto && this.partida.registrarCapturadas().has(ficha.especie)) f.nombre.insertAdjacentHTML('beforeend', CUBO_CAPTURADA);
     f.nivel.textContent = `Nv. ${ficha.nivel}`;
     // La que entra llega sin subidas ni bajadas (en el núcleo se ponen a cero al cambiar).
     this.etapasVistas[p] = {};

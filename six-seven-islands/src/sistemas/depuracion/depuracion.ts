@@ -6,6 +6,7 @@ import { Frustum, Matrix4, type InstancedMesh, type Mesh, type Object3D } from '
 import { crearCriatura } from '../../core/criatura';
 import { crearRng } from '../../core/rng';
 import { DATOS_COMBATE_PRUEBA } from '../../data/combate-prueba';
+import type { Red } from '../red/red';
 import { CALIDADES, type NivelCalidad } from '../../motor/calidad';
 import type { Ctx, Subsistema } from '../../motor/motor';
 import type { Contadores, Render } from '../render/render';
@@ -28,7 +29,16 @@ export interface EstadoVisible {
 export interface GanchosJuego {
   estado(): EstadoVisible;
   /** La presencia en línea (sistemas/red): cómo va la conexión, quién juega y a quién se ve. */
-  enLinea(): { estado: string; fallo: string; lista: { nombre: string; donde: string; yo: boolean }[]; vistos: string[] } | null;
+  enLinea(): {
+    estado: string;
+    fallo: string;
+    lista: { uid: string; nombre: string; donde: string; yo: boolean; victorias: number }[];
+    vistos: string[];
+    /** El reto 1 contra 1 en marcha (O3), si lo hay. */
+    reto: { uid: string; nombre: string; esperando: boolean } | null;
+  } | null;
+  /** Reta a otro que juega, por su nombre o al primero (como «Retar» en el menú «En línea»). */
+  retar(nombre?: string): void;
   semilla(n: number | string): void;
   poner(estado: unknown): void;
   /** Viaja en barco a otra isla, como al decir que sí al marinero (recarga la página). */
@@ -100,9 +110,15 @@ export class Depuracion implements Subsistema {
       },
       enLinea: () => {
         if (!ctx.tiene('red')) return null;
-        const red = ctx.get<Subsistema & { estado: string; fallo: string; lista(): { nombre: string; donde: string; yo: boolean }[] }>('red');
+        const red = ctx.get<Red>('red');
         const vistos = ctx.tiene('personaje') ? ctx.get<Subsistema & { otrosPresentes(): string[] }>('personaje').otrosPresentes() : [];
-        return { estado: red.estado, fallo: red.fallo, lista: red.lista(), vistos };
+        return { estado: red.estado, fallo: red.fallo, lista: red.lista(), vistos, reto: red.retos?.conQuien ?? null };
+      },
+      retar: (nombre) => {
+        const red = ctx.get<Red>('red');
+        const q = red.lista().find((x) => !x.yo && (nombre === undefined || x.nombre === nombre));
+        if (!q || !red.retos) throw new Error(`No hay nadie en línea llamado «${nombre}»`);
+        void red.retos.retar(q.uid, q.nombre);
       },
       semilla: (n) => {
         ctx.rng.s = crearRng(n).s;

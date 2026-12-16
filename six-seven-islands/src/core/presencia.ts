@@ -31,6 +31,8 @@ export interface Quien {
   /** Dónde, para leer: «Lanzarote · Arrecife». */
   d: string;
   v: number;
+  /** Retos 1 contra 1 ganados (O3), si ha ganado alguno. */
+  g?: number;
 }
 
 /** La casilla, relativa al origen de su zona: así no importa que otro tenga otra versión de los mapas. */
@@ -54,8 +56,9 @@ export function nombreLimpio(nombre: string): string {
   return nombre.replace(/[\u0000-\u001f\u007f-\u009f]/g, '').replace(/\s+/g, ' ').trim().slice(0, MAX_NOMBRE);
 }
 
-export function quienDe(nombre: string, persona: string, lugar: string, donde: string): Quien {
-  return { n: nombreLimpio(nombre) || 'Sin nombre', p: persona.slice(0, MAX_ID), l: lugar.slice(0, MAX_ID), d: donde.slice(0, MAX_TEXTO), v: VERSION_PRESENCIA };
+export function quienDe(nombre: string, persona: string, lugar: string, donde: string, victorias = 0): Quien {
+  const q: Quien = { n: nombreLimpio(nombre) || 'Sin nombre', p: persona.slice(0, MAX_ID), l: lugar.slice(0, MAX_ID), d: donde.slice(0, MAX_TEXTO), v: VERSION_PRESENCIA };
+  return victorias > 0 ? { ...q, g: Math.min(100000, Math.floor(victorias)) } : q;
 }
 
 export function posDe(lugar: string, zona: string, x: number, y: number, origen: { x: number; y: number }, mira: Direccion): Pos {
@@ -63,7 +66,7 @@ export function posDe(lugar: string, zona: string, x: number, y: number, origen:
 }
 
 export const mismaPos = (a: Pos | null, b: Pos): boolean => a !== null && a.l === b.l && a.z === b.z && a.x === b.x && a.y === b.y && a.m === b.m;
-export const mismoQuien = (a: Quien | null, b: Quien): boolean => a !== null && a.n === b.n && a.p === b.p && a.l === b.l && a.d === b.d;
+export const mismoQuien = (a: Quien | null, b: Quien): boolean => a !== null && a.n === b.n && a.p === b.p && a.l === b.l && a.d === b.d && a.g === b.g;
 
 const texto = (v: unknown, max: number): v is string => typeof v === 'string' && v.length > 0 && v.length <= max;
 const entero = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v) && v >= -1000 && v <= 5000;
@@ -75,7 +78,9 @@ export function leerQuien(x: unknown): Quien | null {
   const q = x as Record<string, unknown>;
   if (q.v !== VERSION_PRESENCIA || !texto(q.n, MAX_NOMBRE) || !texto(q.p, MAX_ID) || !texto(q.l, MAX_ID) || !texto(q.d, MAX_TEXTO)) return null;
   const n = nombreLimpio(q.n);
-  return n ? { n, p: q.p, l: q.l, d: q.d, v: q.v } : null;
+  if (!n) return null;
+  const g = q.g;
+  return { n, p: q.p, l: q.l, d: q.d, v: q.v, ...(Number.isInteger(g) && (g as number) > 0 && (g as number) <= 100000 ? { g: g as number } : {}) };
 }
 
 /** Lo que llega en `pos/<uid>`, si es válido; si no, null. */

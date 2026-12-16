@@ -34,7 +34,8 @@ Vitest.
   Para sacarlo en imagen: `capturar.mjs` con `--consulta "mapa=12" --ancho 1320 --alto 1512`.
 - El online (`ONLINE.md`): en `pruebas-red/`, `npm test` prueba `database.rules.json` en el emulador de Firebase
   (necesita Java). Con `npm run emulador` ahí y `npx vite --port 5179`, `node dos-navegadores.mjs` juega con dos
-  navegadores contra el emulador (el juego, con `?emulador`). Las reglas se pegan a mano en la consola.
+  navegadores contra el emulador (el juego, con `?emulador`), y `node reto-en-linea.mjs` juega tres retos 1 contra 1.
+  Las reglas se pegan a mano en la consola.
 - `python3 herramientas/miniaturas.py`: rehace las miniaturas del Equipo desde las imágenes de las
   criaturas (lo llama `herramientas/criaturas/juego.py`; una prueba exige la de cada especie).
 - `python3 herramientas/brillo.py`: el color de las brillantes de las líneas nuevas (`src/data/brillo.ts`),
