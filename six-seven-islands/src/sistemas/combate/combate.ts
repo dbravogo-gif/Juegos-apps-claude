@@ -1767,6 +1767,8 @@ export class Combate implements Subsistema {
   actualizar(dt: number): void {
     if (this.fase === 'fuera') return;
     this.reloj += dt;
+    // En los retos, ni el turno ni la espera del rival dependen de la velocidad local.
+    const dtReal = dt / this.ctx.tiempo.escala;
     // Avanza la cola.
     if (!this.paso && this.cola.length) {
       this.paso = this.cola.shift()!;
@@ -1787,7 +1789,7 @@ export class Combate implements Subsistema {
     } else if (this.fase === 'barra' && (this.lanzamiento || this.agarre)) {
       (this.lanzamiento ?? this.agarre)!.t += dt;
       this.flecha.style.left = `${this.posicionFlecha() * 100}%`;
-    } else if (this.fase === 'espera') this.pasoEspera(dt);
+    } else if (this.fase === 'espera') this.pasoEspera(dtReal);
     else if (this.fase === 'mensajes' && this.reto) this.siguienteReto();
     else if (this.fase === 'mensajes') {
       if (this.estado?.fin) this.terminar();
@@ -1804,7 +1806,7 @@ export class Combate implements Subsistema {
       else if (this.agarradaPendiente) this.abrirAgarrada();
       else this.abrirMenu('raiz');
     }
-    if (this.reto && this.fase === 'menu') this.contarReto(dt);
+    if (this.reto && this.fase === 'menu') this.contarReto(dtReal);
     this.animarLuchadores();
     this.animarParticulas(dt);
     if (this.arena.visible) this.colocarCamara();
