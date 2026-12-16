@@ -29,7 +29,7 @@ import { guardarMargen, leerMargen, siguienteMargen, textoMargen } from './tope'
 import { GIMNASIOS } from '../../data/gimnasios';
 import { topeDeNivel } from '../../core/tope-nivel';
 import { aprenderMovimiento, evolucionesPosibles, expParaNivel, movimientosDelNivel, recordables, repartirMovimientos } from '../../core/progreso';
-import { describirMovimiento } from '../../core/describir';
+import { fichaAtaque } from '../../core/describir';
 import { svgMochila } from '../../arte/mochila';
 import { svgPintadera } from '../../arte/pintaderas';
 import { rutaMiniatura } from '../../arte/miniaturas';
@@ -1110,10 +1110,9 @@ export class Menu implements Subsistema {
         this.titulo.textContent = `${nombreDe(c, DATOS)} · ${dinero} de dinero`;
         this.opciones = recordables(c, DATOS).map((id) => {
           const m = DATOS.movimientos[id]!;
-          const fuerza = m.categoria === 'estado' ? 'de estado' : `potencia ${m.poder}`;
           return {
             texto: `${m.nombre} · ${PRECIO_RECORDAR}`,
-            detalle: `${TIPO.get(m.tipo)?.nombre ?? m.tipo}, ${fuerza}.${dinero < PRECIO_RECORDAR ? ' No te llega el dinero.' : ''}`,
+            detalle: `${fichaAtaque(m, TIPO.get(m.tipo)?.nombre ?? m.tipo)}${dinero < PRECIO_RECORDAR ? ' No te llega el dinero.' : ''}`,
             activa: dinero >= PRECIO_RECORDAR,
             elegir: () => this.recordar(id),
           };
@@ -1151,13 +1150,16 @@ export class Menu implements Subsistema {
           this.opciones = [
             ...enVentaEspecial(DATOS.objetos).map((o) => {
               const siempre = discoParaSiempre(DATOS.objetos, o)!;
+              if (siempre.tipo !== 'tecnica') throw new Error('Disco sin técnica');
+              const m = DATOS.movimientos[siempre.movimiento];
+              const compatibles = siempre.tipos === 'todos' ? 'todas las criaturas' : siempre.tipos.map(t => TIPO.get(t)?.nombre ?? t).join(' o ');
               const tienesSiempre = (this.partida.mochila[siempre.id] ?? 0) > 0;
               const deUnUso = this.partida.mochila[o.id] ?? 0;
               const pueden = equipo.filter((c) => puedeAprenderTecnica(c, o.id, DATOS) === 'puede').map((c) => nombreDe(c, DATOS));
               return {
                 // Sin «Disco de» delante, para que quepa en un renglón.
-                texto: `${DATOS.movimientos[siempre.tipo === 'tecnica' ? siempre.movimiento : '']?.nombre} · ${tienesSiempre ? 'lo tienes para siempre' : `${o.precio} · para siempre, ${siempre.precio}`}`,
-                detalle: `${siempre.descripcion.replace(' No se gasta.', '')}${deUnUso ? ` Tienes ${deUnUso} de un uso.` : ''} ${pueden.length ? `En tu equipo puede aprenderlo: ${pueden.join(', ')}.` : 'Nadie de tu equipo puede aprenderlo ahora.'}`,
+                texto: `${m.nombre} · ${tienesSiempre ? 'lo tienes para siempre' : `${o.precio} · para siempre, ${siempre.precio}`}`,
+                detalle: `${fichaAtaque(m, TIPO.get(m.tipo)?.nombre ?? m.tipo)} Compatible con ${compatibles}.${deUnUso ? ` Tienes ${deUnUso} de un uso.` : ''} ${pueden.length ? `En tu equipo puede aprenderlo: ${pueden.join(', ')}.` : 'Nadie de tu equipo puede aprenderlo ahora.'}`,
                 activa: !tienesSiempre && dinero >= o.precio!,
                 elegir: () => {
                   this.objeto = o.id;
@@ -1193,7 +1195,7 @@ export class Menu implements Subsistema {
         this.opciones = [
           ...c.movimientos.map((m, hueco) => ({
             texto: DATOS.movimientos[m.id]!.nombre,
-            detalle: textoAtaque(m.id, m.pp),
+            detalle: `Actual · ${textoAtaque(m.id, m.pp)}\nNuevo · ${textoAtaque(nuevo.id)}`,
             activa: true,
             elegir: () => {
               o.hueco = hueco;
@@ -1635,6 +1637,9 @@ export class Menu implements Subsistema {
         if (o?.detalle) hijos.push(el('p', 'menu-ayuda', o.detalle));
         break;
       }
+      case 'olvidar':
+        for (const linea of o?.detalle?.split('\n') ?? []) hijos.push(el('p', 'menu-ayuda', linea));
+        break;
       default:
         hijos.push(el('h2', 'menu-encabezado', this.titulo.textContent ?? ''));
         if (o?.detalle) hijos.push(el('p', 'menu-ayuda', o.detalle));
@@ -2081,10 +2086,7 @@ export class Menu implements Subsistema {
  */
 function textoAtaque(id: string, pp?: number): string {
   const m = DATOS.movimientos[id]!;
-  const d = describirMovimiento(m);
-  const tipo = `${TIPO.get(m.tipo || 'comun')?.nombre ?? 'Común'} · ${NOMBRE_CATEGORIA[m.categoria] ?? ''}`;
-  const cifras = [tipo, d.cifras, `PP ${pp === undefined ? m.pp : `${pp}/${m.pp}`}`].filter(Boolean).join(' · ');
-  return `${m.nombre}: ${cifras}.${d.efecto ? ` ${d.efecto}` : ''}`;
+  return `${m.nombre} · ${fichaAtaque(m, TIPO.get(m.tipo || 'comun')?.nombre ?? 'Común', pp)}`;
 }
 
 /**
