@@ -100,12 +100,12 @@ export const RECORRIDOS: readonly Recorrido[] = [
     tramos: [
       { zona: 'sansebastian', entrenadores: [o('pescador-sansebastian'), o('paseante-torre')] },
       { zona: 'hermigua', entrenadores: [o('senderista-hermigua'), o('platanero-hermigua'), o('pescadora-hermigua'), o('silbador-agulo')] },
-      { zona: 'garajonay', entrenadores: [o('buscador-garajonay'), o('excursionista-garajonay'), o('guarda-garajonay')] },
+      { zona: 'garajonay', entrenadores: [o('buscador-garajonay'), o('excursionista-garajonay'), o('guarda-garajonay'), o('soldado-garajonay-1')] },
       { zona: 'chipude', entrenadores: [o('pastor-agando'), o('geologo-agando'), o('escaladora-agando'), o('pastora-bancales'), o('alfarera-chipude')] },
       { zona: 'gimnasio-chipude', entrenadores: [f('aprendiz-mental-1'), f('aprendiz-mental-2'), f('aprendiz-mental-3'), f('lider-mental')] },
       { zona: 'vallegranrey', entrenadores: [o('guarda-barranco'), o('palmero-borbalan'), o('surfista-playa'), o('pescador-vueltas')] },
     ],
-    jefes: ['lider-mental'],
+    jefes: ['soldado-garajonay-1', 'lider-mental'],
   },
   // La Palma (ISLA-6.md): Santa Cruz, Los Tilos, Garafía, Los Llanos, la Caldera, Fuencaliente, el gimnasio y el Roque.
   {
@@ -146,4 +146,4 @@ export const RECORRIDOS: readonly Recorrido[] = [
 ];
 
 /** Los entrenadores que no se luchan por separado (van con otro en un dos contra dos). */
-export const SOLO_EN_PAREJA: ReadonlySet<string> = new Set(['lider-electrico', 'comandante-sello', 'soldado-chinamada-2', 'vulcanologo-teneguia']);
+export const SOLO_EN_PAREJA: ReadonlySet<string> = new Set(['lider-electrico', 'comandante-sello', 'soldado-chinamada-2', 'soldado-garajonay-2', 'vulcanologo-teneguia']);

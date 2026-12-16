@@ -6,6 +6,7 @@
 // (PROMPT-HISTORIA.md). Los personajes sin diálogo aquí dicen su `frase` del mapa.
 
 import type { Dialogo, Guion, Linea } from '../core/guion';
+import { PUEBLOS, RELIQUIAS, type TipoInicial } from './pueblos';
 
 const DOCTORA = 'Doctora';
 
@@ -83,6 +84,16 @@ const ABUELA: Record<string, string> = {
   electrico: 'Su abuela, la leyenda eléctrica, era desconfiada como un bicho de la noche. Solo se acercaba a quien no le tenía miedo a la tormenta.',
 };
 
+/** El anciano te da la reliquia de tu pueblo y te dice qué es. */
+function reliquiaDelAnciano(tipo: TipoInicial): Linea[] {
+  const r = RELIQUIAS[tipo];
+  return [
+    { quien: 'Anciano', texto: `Y esto también es tuyo. Es la ${r.nombre.toLowerCase()}: la reliquia de tu pueblo. Una rama la robó hace años, y yo se la quité.` },
+    { quien: 'Anciano', texto: 'Hay seis reliquias, una por pueblo. Juntas encienden los círculos de las leyendas. No te encontrarás otra en mucho tiempo: guárdala bien.' },
+    { texto: `Recibes la reliquia: ${r.nombre}.` },
+  ];
+}
+
 function anciano(tipo: string | undefined): Dialogo {
   return {
     lineas: [
@@ -90,6 +101,9 @@ function anciano(tipo: string | undefined): Dialogo {
       { quien: 'Anciano', texto: tipo ? ABUELA[tipo] : 'Las seis leyendas eran orgullosas. Ninguna obedecía a quien no la conocía.' },
       { quien: 'Anciano', texto: 'Háblale de lo que te importa. Verás como poco a poco te escucha.' },
       { quien: 'Anciano', texto: 'Yo defendí a tu pueblo cuando era joven. Hubo otros elegidos antes que tú… y uno sigue vivo.' },
+      // La primera reliquia (HISTORIA.md, autor 2026-12-15): la de tu pueblo, que estuvo en manos de una rama.
+      // La condición la da `reliquiasDebidas` (pueblos.ts) al cumplirse «anciano».
+      ...(tipo ? reliquiaDelAnciano(tipo as TipoInicial) : []),
       { quien: 'Anciano', texto: 'Y toma este pase. Sin él, en el parque no dejan subir a las Montañas del Fuego.' },
       { texto: 'Recibes el Pase de las Montañas del Fuego.' },
       { texto: 'Tu compañera se te acerca despacio y se acurruca contra tus piernas. Ahora sí te hace caso.', gesto: 'carino' },
@@ -382,12 +396,9 @@ export const GUION_ISLA1: Guion = {
   ],
   anciano: [
     { con: 'anciano', dialogo: { lineas: [{ quien: 'Anciano', texto: 'Ya te escucha, ¿ves? Ahora las Montañas del Fuego no os confundirán.' }] } },
-    { inicial: 'planta', dialogo: anciano('planta') },
-    { inicial: 'agua', dialogo: anciano('agua') },
-    { inicial: 'infernal', dialogo: anciano('infernal') },
-    { inicial: 'roca', dialogo: anciano('roca') },
-    // La quinta inicial (2026-11-13) se quedó sin su historia: decía la genérica (probador).
-    { inicial: 'tierra', dialogo: anciano('tierra') },
+    // Una por inicial, de los pueblos: la quinta (2026-11-13) y la sexta (Eléctrico) se quedaron sin su
+    // historia al añadirse a mano, y decían la genérica (probador; tests/reliquias.test.ts).
+    ...(Object.keys(PUEBLOS) as TipoInicial[]).map((tipo) => ({ inicial: tipo, dialogo: anciano(tipo) })),
     { dialogo: anciano(undefined) },
   ],
 };

@@ -1,6 +1,6 @@
 # Estado
 
-Actualizado: 2026-12-15. Solo el presente; el historial está en git. Máximo 40 líneas.
+Actualizado: 2026-12-16. Solo el presente; el historial está en git. Máximo 40 líneas.
 
 **Modo de gasto vigente: normal.**
 
@@ -32,9 +32,9 @@ por turnos. Solo ordenador y teclado (2026-11-08). Meshy aprobado para el arte. 
    vuelos, cumbre ampliada, lava y hielo de Meshy, y Quetzaón en la sima (`six-seven-islands/TEIDE-Y-LIGA.md`).
    Meshy: 564 de los 1000 créditos.
 2. Del 2026-12-15 y 16: historia, online, objetos clave, fósiles y leyendas decididos; hechos Guayota, los ataques
-   especiales, O2 del online (presencia), los objetos clave, el motor de O3 y los 2 contra 2 sin red. Sigue la pantalla de O3; después
-   Soulbiter, El Hierro y la revisión completa (`six-seven-islands/ESTADO.md`).
+   especiales, O2 del online, los objetos clave, el motor de O3, los 2 contra 2 sin red y tres reliquias más (anciano,
+   Garajonay, Roque). Sigue la pantalla de O3; después Soulbiter, El Hierro y la revisión (`six-seven-islands/ESTADO.md`).
 
 ## Pendiente del autor
 
-- Online: pegar las reglas de la base de datos en Firebase (pasos en `six-seven-islands/TAREAS-AUTOR.md`).
+- Probar todo lo nuevo y subir lo que falta (Guayota, fósiles…): `six-seven-islands/TAREAS-AUTOR.md`, sección «Primero».

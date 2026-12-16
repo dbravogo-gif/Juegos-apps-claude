@@ -175,7 +175,7 @@ function modeloDe(p: DefPersonaje): string {
   if (AMIGOS.has(p.id) || p.uniforme === 'amigo2') return 'Rogue';
   // Los soldados de uniforme, con la armadura gris: se tiñe bien del color de su pueblo (con la capa
   // verde de otras figuras, el tinte salía verdoso).
-  if (p.uniforme === 'perseguidor') return 'Knight';
+  if (p.uniforme === 'perseguidor' || p.uniforme === 'rama-amigo2') return 'Knight';
   // Chano, con ropa de tu color: la figura del bárbaro barbudo, mayor y campechano.
   if (p.uniforme === 'tuyo') return 'Barbarian';
   if (p.entrenador) return p.entrenador.obligatorio ? 'Knight' : 'Barbarian';
@@ -922,11 +922,12 @@ export class Personaje implements Subsistema {
     for (const u of this.uniformados) {
       if (u.hecho) continue;
       u.hecho = true;
-      const pueblo = u.p.uniforme === 'tuyo' ? inicial : u.p.uniforme === 'amigo2' ? inicialesDeAmigos(inicial)[0]! : puebloQueTePersigue(inicial);
+      const deAmigo2 = u.p.uniforme === 'amigo2' || u.p.uniforme === 'rama-amigo2';
+      const pueblo = u.p.uniforme === 'tuyo' ? inicial : deAmigo2 ? inicialesDeAmigos(inicial)[0]! : puebloQueTePersigue(inicial);
       // Los soldados, de un tono oscuro de su color: el de Tierra, dorado, se perdía en la arena de
       // las dunas (probador, 2026-11-24). Su comandante, del color vivo y más grande (abajo).
       const color = colorUniforme(pueblo);
-      const oscuro = u.p.uniforme === 'perseguidor' && !esComandante(u.p);
+      const oscuro = (u.p.uniforme === 'perseguidor' || u.p.uniforme === 'rama-amigo2') && !esComandante(u.p);
       void this.hacerUniformado(u, oscuro ? (color.map((c) => c * 0.55) as [number, number, number]) : color, ctx);
     }
   }
@@ -936,7 +937,7 @@ export class Personaje implements Subsistema {
     // Los soldados, de su color bien vivo; Chano y el viejo, más suave (probador: salían pálidos).
     // El comandante, con el casco de acero sin teñir: con el color de Roca, apenas se distinguía de
     // sus soldados.
-    const op = { cabezaSinTinte: true, mezcla: u.p.uniforme === 'perseguidor' ? 0.78 : 0.55, sinTinte: esComandante(u.p) ? /head|helmet/i : undefined };
+    const op = { cabezaSinTinte: true, mezcla: u.p.uniforme === 'perseguidor' || u.p.uniforme === 'rama-amigo2' ? 0.78 : 0.55, sinTinte: esComandante(u.p) ? /head|helmet/i : undefined };
     const f = this.figura(await cargarModelo(rutaModelo(`kaykit/${nombre}.glb`)), nombre, tinte, op);
     const k = enIsla(u.mapa, u.zona, u.p.x, u.p.y);
     const [x, y] = deClave(k);

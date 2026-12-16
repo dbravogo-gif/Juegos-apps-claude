@@ -88,6 +88,19 @@ condiciones y solo se hacen visibles. Ningún cierre nuevo en zonas sin historia
 ## Las reliquias (2026-12-16)
 
 Las seis reliquias de los pueblos (`RELIQUIAS`, en `src/data/pueblos.ts`) son llaves como las demás. Cada una
-sale con su condición `reliquia:<pueblo>`. Hoy solo se gana una: la de la rama que te persigue, en Chinamada
-(Anaga), tras el 2 contra 2. Dónde van las demás lo decide el autor (`TAREAS-AUTOR.md`).
+sale con su condición `reliquia:<pueblo>`. Dónde, aprobado por el autor el 2026-12-16 (`repartoReliquias` en
+`src/data/pueblos.ts`, por orden de viaje):
+
+| Sitio | Quién | Cuál |
+| --- | --- | --- |
+| Lanzarote | el anciano, al contarte la historia de tu compañera | la de tu pueblo |
+| Anaga, Chinamada | la vecina, tras el 2 contra 2 | la de la rama que te persigue |
+| La Gomera, el Alto de Garajonay | tu segundo amigo, tras el 2 contra 2 con él | la del pueblo de tu amigo |
+| La Palma, el Roque | Don Tanausú, al presentarse | la del pueblo de tu rival, que le dio aquel elegido |
+| El Hierro, el Garoé | sin hacer | la siguiente libre |
+| Taganana, el cementerio de Soulbiter | sin hacer | la que queda |
+
+Si la preferida de un sitio ya sale antes, da la siguiente libre del círculo: pasa con la inicial Infernal, cuyo
+segundo amigo es del pueblo que te persigue. Las partidas de antes reciben al cargar las de los sitios por los que
+ya pasaron (`reliquiasDebidas`). Los círculos, que piden las seis, llegan con El Hierro y Taganana.
 

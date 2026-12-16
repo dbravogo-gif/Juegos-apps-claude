@@ -27,7 +27,7 @@ const VECINOS = [[1, 0], [-1, 0], [0, 1], [0, -1]] as const;
 
 /** Los combates de la historia, que sí pueden estar en un pueblo: tu amigo, Chano, sus comandantes y la rama. */
 export function deHistoria(p: Personaje): boolean {
-  return p.uniforme === 'perseguidor' || /^(amigo|chano|comandante)-/.test(p.id);
+  return p.uniforme === 'perseguidor' || p.uniforme === 'rama-amigo2' || /^(amigo|chano|comandante)-/.test(p.id);
 }
 
 /** Lo que hace falta para mirar la regla en una isla, calculado una vez. */

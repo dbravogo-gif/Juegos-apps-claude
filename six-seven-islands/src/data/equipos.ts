@@ -51,7 +51,9 @@ export function equipoDeEntrenador(id: string, entrenadores: Readonly<Record<str
   const crear = (especie: string, nivel: number) => crearCriatura(DATOS, especie, nivel, rng);
   const rivales =
     def.rama
-      ? def.rama.niveles.map((nivel) => crear(formaDeRama(inicial, nivel), nivel))
+      ? def.rama.niveles.map((nivel) =>
+          crear(def.rama!.de === 'amigo2' ? formaAlNivel(DATOS, ESPECIE_RAMA[inicialesDeAmigos(inicial)[0]!], nivel) : formaDeRama(inicial, nivel), nivel),
+        )
       : def.rival
         ? [crear(formaAlNivel(DATOS, ESPECIE_INICIAL[inicialDelRival(inicial)]!, def.rival.nivel), def.rival.nivel), ...(def.rival.extra ?? []).map((e) => crear(e.especie, e.nivel))]
         : def.equipo.map((e) => crear(e.especie, e.nivel));

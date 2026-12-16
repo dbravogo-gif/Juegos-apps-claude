@@ -6,6 +6,7 @@
 // pueblo que ataca al suyo. Los nombres de los pueblos, del autor (2026-12-09); los de las ramas y
 // los comandantes los propuso Claude.
 
+import type { Condicion } from '../core/mundo';
 import { TIPOS } from './tipos';
 
 export type TipoInicial = 'planta' | 'infernal' | 'roca' | 'tierra' | 'agua' | 'electrico';
@@ -101,3 +102,71 @@ export const ESPECIE_RAMA: Readonly<Record<TipoInicial, string>> = {
   electrico: 'c067-1',
 };
 
+
+/**
+ * Dónde se gana cada una de las seis reliquias (autor, 2026-12-16: «las reliquias donde propones»), por orden
+ * de viaje: la tuya, del anciano; la de la rama que te persigue, en Chinamada; la del pueblo de tu segundo
+ * amigo, en el Alto de Garajonay; Don Tanausú te da otra en el Roque; las dos últimas, junto al Garoé (El
+ * Hierro) y en el cementerio de Taganana.
+ */
+export type SitioReliquia = 'anciano' | 'anaga' | 'garajonay' | 'roque' | 'hierro' | 'taganana';
+export const SITIOS_RELIQUIA: readonly SitioReliquia[] = ['anciano', 'anaga', 'garajonay', 'roque', 'hierro', 'taganana'];
+
+/** El círculo de los pueblos, cada uno seguido del que ataca (Planta → Infernal → Roca → Agua → Eléctrico → Tierra). */
+export const CIRCULO: readonly TipoInicial[] = (() => {
+  const orden: TipoInicial[] = ['planta'];
+  while (orden.length < 6) orden.push(PUEBLOS[orden[orden.length - 1]!].ataca);
+  return orden;
+})();
+
+/**
+ * Qué reliquia da cada sitio a quien eligió esta inicial: las seis, sin repetir. Cada sitio tiene su
+ * preferida (Garajonay, la del pueblo de tu segundo amigo; el Roque, la del pueblo de tu rival, que
+ * a Tanausú le dio su elegido); si ya la da un sitio anterior, la siguiente libre del círculo. Pasa con
+ * la inicial Infernal: tu segundo amigo es del pueblo que te persigue, y su reliquia ya sale en Chinamada.
+ */
+export function repartoReliquias(tuya: TipoInicial): Readonly<Record<SitioReliquia, TipoInicial>> {
+  const preferida: Record<SitioReliquia, TipoInicial> = {
+    anciano: tuya,
+    anaga: puebloQueTePersigue(tuya),
+    garajonay: inicialesDeAmigos(tuya)[0]!,
+    roque: inicialDelRival(tuya),
+    hierro: tuya,
+    taganana: tuya,
+  };
+  const usadas = new Set<TipoInicial>();
+  const r = {} as Record<SitioReliquia, TipoInicial>;
+  for (const sitio of SITIOS_RELIQUIA) {
+    let i = CIRCULO.indexOf(preferida[sitio]);
+    while (usadas.has(CIRCULO[i]!)) i = (i + 1) % CIRCULO.length;
+    r[sitio] = CIRCULO[i]!;
+    usadas.add(r[sitio]);
+  }
+  return r;
+}
+
+/**
+ * La condición que marca que ya pasaste por cada sitio de reliquia (El Hierro y Taganana, aún sin hacer). El
+ * anciano y Tanausú dan la suya con la condición de su escena; en Chinamada y Garajonay la da quien va
+ * contigo, después del 2 contra 2.
+ */
+export const MARCA_RELIQUIA: Readonly<Partial<Record<SitioReliquia, Condicion>>> = {
+  anciano: 'anciano',
+  anaga: 'vencido:soldado-chinamada-1',
+  garajonay: 'vencido:soldado-garajonay-1',
+  roque: 'senor-roque',
+};
+
+/**
+ * Las reliquias que se te deben: las de los sitios cuya marca ya tienes y cuya reliquia no. Al cargar, todas
+ * (las partidas de antes de las reliquias); al cumplirse una condición, solo las de esa marca.
+ */
+export function reliquiasDebidas(tuya: TipoInicial, condiciones: readonly string[], solo?: string): Condicion[] {
+  const reparto = repartoReliquias(tuya);
+  return SITIOS_RELIQUIA.filter((s) => {
+    const marca = MARCA_RELIQUIA[s];
+    return marca !== undefined && (solo === undefined || solo === marca) && condiciones.includes(marca);
+  })
+    .map((s): Condicion => `reliquia:${reparto[s]}`)
+    .filter((c) => !condiciones.includes(c));
+}

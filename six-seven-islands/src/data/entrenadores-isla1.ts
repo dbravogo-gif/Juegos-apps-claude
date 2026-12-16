@@ -40,8 +40,11 @@ export interface DefEntrenador {
     extraAliado?: readonly { especie: string; nivel: number }[];
     aliado?: { nombre: string; equipo: readonly { especie: string; nivel: number }[] };
   };
-  /** Un soldado de la rama que te persigue: lucha con criaturas de su pueblo, a estos niveles. */
-  rama?: { niveles: readonly number[] };
+  /**
+   * Un soldado de la rama que te persigue: lucha con criaturas de su pueblo, a estos niveles. Con `de: 'amigo2'`,
+   * de la rama del pueblo de tu segundo amigo (Garajonay), con la especie de ese pueblo sin más.
+   */
+  rama?: { niveles: readonly number[]; de?: 'amigo2' };
   /** Quien te habla nada más acabar lo que dice el vencido (el segundo amigo, tras el comandante). */
   luego?: string;
 }

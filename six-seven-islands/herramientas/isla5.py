@@ -236,6 +236,9 @@ PERSONAJES = {
    "{ id: 'guarda-garajonay', x: 6, y: 13, mira: 'e', entrenador: { vision: 1, obligatorio: true }, frase: 'Soy el guarda del parque. Al Alto solo sube quien respeta el monte. Demuéstramelo.' }",
    # Tu segundo amigo, en el Alto: se ha perdido en la niebla y os encontráis silbando (HISTORIA.md).
    "{ id: 'amigo2-garajonay', x: 6, y: 5, mira: 's', uniforme: 'amigo2' }",
+   # Dos soldados de la rama del pueblo de tu amigo cavan en el Alto en cuanto os encontráis (2 contra 2).
+   "{ id: 'soldado-garajonay-1', x: 9, y: 3, mira: 'o', uniforme: 'rama-amigo2', entrenador: { vision: 1, obligatorio: false }, con: 'silbo-garajonay', sin: 'vencido:soldado-garajonay-1' }",
+   "{ id: 'soldado-garajonay-2', x: 9, y: 4, mira: 'o', uniforme: 'rama-amigo2', con: 'silbo-garajonay', sin: 'vencido:soldado-garajonay-1' }",
    # Cura antes de lo más duro (Agando): de Agulo hasta aquí no hay refugio (probador, 2026-12-11).
    "{ id: 'vecina-alto', x: 9, y: 6, mira: 'o', frase: 'Subo cada día del caserío de El Cedro con agua de la fuente. Bebe, y que beban tus criaturas: lo que queda hasta Chipude es duro.' }",
  ],

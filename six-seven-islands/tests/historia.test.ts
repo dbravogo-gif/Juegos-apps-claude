@@ -49,7 +49,8 @@ describe('historia: la rama que te persigue', () => {
     let combates = 0;
     for (const isla of Object.values(ISLAS)) {
       for (const [id, def] of Object.entries(isla.entrenadores)) {
-        if (!def.rama) continue;
+        // Los de Garajonay (`de: 'amigo2'`) son de otro pueblo: no luchan con la regla de los que te persiguen.
+        if (!def.rama || def.rama.de) continue;
         for (const x of INICIALES) {
           for (const c of equipoDeEntrenador(id, isla.entrenadores, x, crearRng('t')).rivales) {
             const tipos = DATOS.especies[c.especie]!.tipos;
