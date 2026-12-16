@@ -4,39 +4,41 @@ Lo único que hay que mirar: todo lo que le falta al autor está aquí, y Claude
 añade al surgir. Enlace fijo, que va en cada mensaje:
 https://github.com/dbravogo-gif/Juegos-apps-claude/blob/main/six-seven-islands/TAREAS-AUTOR.md
 
-Actualizado: 2026-12-16.
+Actualizado: 2026-12-16 (tarde).
 
 ## Primero: lo que más ayuda, por orden
 
 Lo que desbloquea trabajo o pruebas. El detalle de cada cosa está más abajo, en su sección.
 
-1. **Pegar las reglas de Firebase (2 minutos).** Sin ellas el online no funciona: el menú «En línea» dirá «la base de
-   datos no da permiso». Desde el 2026-12-16 ya incluyen los retos, el cooperativo y los intercambios: con pegarlas
-   una vez basta. Pasos en la sección 1, «El online».
-2. **Probar el online con un amigo (1 a 5),** en cuanto estén las reglas: veros andar en la misma isla.
-3. **Subir el .glb de Guayota** («Pok44. Guayota»): llegó solo la imagen, y sin el modelo no puedo meterlo en su
+1. **Probar el online con un amigo (1 a 5):** abrid el juego los dos en la misma isla y veros andar. Las reglas ya
+   están pegadas (2026-12-16). Sección 1, «El online».
+2. **Subir el .glb de Guayota** («Pok44. Guayota»): llegó solo la imagen, y sin el modelo no puedo meterlo en su
    cámara del Teide. Enlace en la sección 2.
-4. **La segunda opinión de ChatGPT sobre el combate visual:** la entrega 1 la espera. Sección 1, «El combate visual».
-5. **Tus 4 fósiles** (8 formas): sin ellos el informático del museo no tiene qué revivir. Sección 1, «Tus fósiles».
-6. **Probar el Teide y la Liga (1 a 5),** con el modo desarrollador: sección 6, la parte «Nuevo».
-7. **Decir dónde van las otras tres reliquias** (sección 1, la primera): sin eso no hago los círculos.
-8. **Probar los dos 2 contra 2 nuevos (1 a 5):** Anaga y Fuencaliente, sección 6.
+3. **La segunda opinión de ChatGPT sobre el combate visual:** la entrega 1 la espera. Sección 1, «El combate visual».
+4. **Tus 4 fósiles** (8 formas): sin ellos el informático del museo no tiene qué revivir. Sección 1, «Tus fósiles».
+5. **Probar las reliquias y los tres 2 contra 2 (1 a 5):** Anaga, Garajonay y Fuencaliente; sección 6, «Nuevo».
+6. **Probar el Teide y la Liga (1 a 5),** con el modo desarrollador: sección 6, la parte «Nuevo» del 2026-12-15.
+
+**Animaciones de los ataques: no tienes que hacer ninguna.** Van todas por código (movimientos de las criaturas,
+partículas, cámara y sonido; `ANIMACIONES-ATAQUE.md`). Lo tuyo ya está en la sección 1, «El combate visual»: la
+opinión de ChatGPT, la nota de `?animaciones` y, cuando puedas, 14 sonidos cortos. Si en `?animaciones` das 4 o 5,
+lo único útil son **esqueletos de Meshy** (solo el *rig*, sin elegir animaciones: los huesos los muevo yo) de las
+iniciales finales y las legendarias, subidos con su nombre de archivo de siempre aquí:
+https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/public/modelos/esqueletos
 
 ## 1. Decidir
 
-- **Dónde están las otras tres reliquias (2026-12-16; decide tú).** Son seis y encienden los círculos. Ya hay
-  sitio para tres:
-  - la tuya, del anciano;
-  - la de tu rama, en Anaga (hecha hoy);
-  - la de El Hierro, junto al Garoé.
-
-  Mi propuesta para las otras tres, por orden de viaje:
-  1. **La Gomera, Garajonay:** la rama del pueblo de tu segundo amigo cava allí, y él lucha contigo, 2 contra 2.
-     Así se cierra su duda.
-  2. **La Palma, el Roque:** Don Tanausú te da la de su pueblo.
-  3. **Taganana:** en el cementerio de Soulbiter, tras El Hierro.
-
-  Dime «vale» u otra idea. Hasta entonces no hago el resto de las reliquias ni los círculos.
+- **Las reliquias (aprobadas el 2026-12-16), hechas cuatro de seis.** La tuya, del anciano; la de tu rama, en Chinamada;
+  la de Garajonay, tras un 2 contra 2 con tu segundo amigo; y la de Don Tanausú en el Roque. Faltan El Hierro y Taganana.
+  - **Decidido por mí, dímelo si no te gusta:**
+    - **Tanausú es de tu pueblo,** así que no da la suya (te la dio el anciano): da la del pueblo de tu rival, que
+      le dio aquel elegido al despedirse.
+    - **Con la inicial de fuego, tu segundo amigo es del pueblo que te persigue.** Por eso en Garajonay
+      desenterráis otra, la siguiente del círculo. Las seis salen siempre sin repetir.
+    - **Tu segundo amigo duda por la rama de *su* pueblo,** como dice la historia; antes decía «la rama que te persigue».
+    - **Al hablar en el Roque, el pescador se presenta: es Don Tanausú.** Dice también que tu compañera es nieta de su
+      leyenda.
+  - **Arreglado de paso:** con la inicial eléctrica, el anciano contaba la historia genérica en vez de la de su abuela.
 - **Los ataques especiales (2026-12-15): en el juego** (`ATAQUES-ESPECIALES.md`). Son 80 de poder, 10 PP y su efecto al
   40 %. Las cuatro iniciales nuevas lo aprenden al evolucionar a la final (34); Roca y Eléctrico conservan
   Lixiviación (32) y Espolón voltaico (22), ya con la regla. Hieltitan trae Permafrost y Quetzaón, Glifo alado.
@@ -65,19 +67,14 @@ Lo que desbloquea trabajo o pruebas. El detalle de cada cosa está más abajo, e
 - **El online (2026-12-15): la presencia ya está hecha (O2).** Se ve andar, con su nombre, a todos los que
   juegan en tu isla (dentro de un edificio, a los del mismo), sin códigos. En el menú, «En línea» dice quién
   juega y dónde, y en Opciones puedes jugar sin conexión. Lo decidido está en `ONLINE.md`.
-  - **Lo único que falta, 2 minutos: pegar las reglas de la base de datos.** Ahora está en modo bloqueado y no
-    deja leer ni escribir a nadie:
-    1. Abre este archivo y pulsa el botón de copiar (los dos cuadraditos, arriba a la derecha):
-       https://github.com/dbravogo-gif/Juegos-apps-claude/blob/main/six-seven-islands/database.rules.json
-    2. En Firebase: **Realtime Database → pestaña Reglas**, borra todo lo que hay, pega y pulsa **Publicar**.
-    3. Comprueba que **Authentication → Método de acceso → Anónimo** está **Habilitado**.
+  - **Las reglas, pegadas por ti (2026-12-16).** Si algún día cambian, te lo diré con los mismos pasos.
   - **Pruébalo (1 a 5) con un amigo:** abrid el juego los dos y estad en la misma isla. Debéis veros andar,
     cada uno con su nombre encima, y en Menú → En línea, la lista. Si no conecta, esa pantalla dice por qué.
   - **Un aviso:** os ve cualquiera que juegue, con el nombre de la partida. Usad un apodo si preferís.
   - **En duda, de mi lado:** cuánto gasta de verdad (en Firebase, «Uso»); el plan gratuito admite 100
     conectados a la vez y, si se pasa, se apaga hasta el mes siguiente sin cobrar. La vista de espectador (O6)
     espera la entrega 1 del combate visual.
-  - **Los retos 1 contra 1 (O3), a medias:** hechos el motor y las reglas, que ya van en el archivo de arriba;
+  - **Los retos 1 contra 1 (O3), a medias:** hechos el motor y las reglas, que ya pegaste;
     falta la pantalla (Retar, aceptar, el reloj de 30 s y rendirse). Decidido por mí: si el otro se va o no
     responde en 90 s, ganas tú y cuenta como victoria. Si no te parece bien, dímelo.
 - **Los pueblos, con tus matices (2026-12-15), hecho.** Nadie que te busque está en un pueblo ni mira dentro; las
@@ -217,6 +214,13 @@ portátiles.
 ## 6. Probar y puntuar de 1 a 5
 
 En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a otra isla»).
+
+**Nuevo (2026-12-16, tarde): las reliquias.** Mochila → Objetos clave muestra las que llevas.
+- **El anciano** (Lanzarote) te da la de tu pueblo antes del pase. En una partida vieja te llega sola al cargar.
+- **Garajonay** (La Gomera): tras el silbato de tu segundo amigo, dos soldados de la rama de su pueblo cavan en el
+  Alto. Lucháis los dos juntos, 2 contra 2; al ganar, tu amigo te da la reliquia y cierra su duda.
+- **El Roque** (La Palma): el pescador se presenta (Don Tanausú) y te da otra.
+- **Puntúa de 1 a 5** si se entiende qué es cada reliquia y si el 2 contra 2 de Garajonay es difícil pero posible.
 
 **Nuevo (2026-12-16): los dos 2 contra 2 con pareja de la máquina.** Modo desarrollador → Viajar a otra isla.
 - **Anaga, Chinamada** (Tenerife). Sale tras ver la puerta del Sello. Dos soldados de tu rama cavan junto a las

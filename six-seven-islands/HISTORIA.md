@@ -70,7 +70,8 @@ No salen marcas: el móvil tiene una aplicación de mensajes sin nombre.
   viejo que te ayuda (fue de una rama) y te dice qué es; no encuentras otra hasta, como pronto, el final de
   Tenerife.
 - **No hay seis elegidos de hoy:** solo los de hace 50 años. Tú vas con tu compañera. Las otras cinco ramas
-  solo se nombran; los que desentierran reliquias son de la tuya. (El autor no quiere cargar el juego.)
+  solo se nombran; los que desentierran reliquias son de la tuya. (El autor no quiere cargar el juego.) Excepción
+  aprobada el 2026-12-16: en Garajonay cavan dos de la rama del pueblo de tu segundo amigo.
 - **El segundo amigo** es de otro pueblo: duda en La Gomera porque la rama de *su* pueblo le pide que se una.
 - **El señor se llama Don Tanausú** (autor, 2026-12-15). Las reliquias y la historia del líder de El Hierro,
   como en `HISTORIA-DUDAS.md` («Cerrado después»).
@@ -96,6 +97,13 @@ No salen marcas: el móvil tiene una aplicación de mensajes sin nombre.
   - **Fuencaliente:** dos vulcanólogos guardan el malpaís del Teneguía y solo dejan pasar por parejas. Va
     contigo el farero. Premio: el Disco de Estruendo para siempre.
   - Los dos son opcionales.
+- **Las reliquias, dónde (autor, 2026-12-16: «las reliquias donde propones»):** la tuya, del anciano (una rama la
+  había robado y él se la quitó); la de tu rama, en Chinamada; la del pueblo de tu segundo amigo, en el Alto de
+  Garajonay, en un 2 contra 2 con él contra dos de la rama de *su* pueblo (así cierra su duda); otra de Don Tanausú
+  en el Roque; las dos últimas, junto al Garoé y en el cementerio de Taganana. Reparto en `OBJETOS-CLAVE.md`.
+  - **Decidido por Claude:** Tanausú, elegido de *tu* pueblo hace cincuenta años, da la del pueblo de tu rival (se la
+    dio aquel elegido al despedirse). Al presentarse dice que su compañera era la leyenda de vuestro pueblo, y la
+    tuya, su nieta (encaja con «su abuela, la leyenda…» del anciano).
 
 ## 1. La premisa
 

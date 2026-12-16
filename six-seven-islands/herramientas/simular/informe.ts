@@ -13,6 +13,7 @@ const NOMBRE_JEFE: Record<string, string> = {
   'comandante-nublo': 'Comandante (Roque Nublo)',
   'lider-lucha': 'Los dos líderes, 2 contra 2 (Agaete)',
   'soldado-chinamada-1': 'Dos de tu rama, 2 contra 2 con la vecina (Chinamada, Anaga)',
+  'soldado-garajonay-1': 'Los de la rama de tu segundo amigo, 2 contra 2 con él (el Alto de Garajonay)',
   'vulcanologa-teneguia': 'Los vulcanólogos, 2 contra 2 con el farero (el Teneguía)',
   'lider-agua': 'Líder de Agua (Puerto de la Cruz)',
   'lider-mental': 'Líder de Mental (Chipude)',

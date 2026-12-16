@@ -1,7 +1,9 @@
 // Diálogos de la isla 5, La Gomera (2026-12-09), por id de personaje (src/core/guion.ts). Los
 // personajes sin diálogo aquí dicen su `frase` del mapa.
 
-import type { Guion } from '../core/guion';
+import type { Guion, Variante } from '../core/guion';
+import type { Condicion } from '../core/mundo';
+import { inicialesDeAmigos, PUEBLOS, RELIQUIAS, repartoReliquias, type TipoInicial } from './pueblos';
 
 export const GUION_ISLA5: Guion = {
   'marinero-sansebastian': [
@@ -70,15 +72,45 @@ export const GUION_ISLA5: Guion = {
       dialogo: {
         lineas: [
           { quien: '{amigo2}', texto: '¡Fiu-fiuuu! ¡Eras tú! Llevo una hora silbando por si alguien me oía. Con esta niebla no se ve ni el suelo.' },
-          { quien: '{amigo2}', texto: 'Tengo que contarte algo. En San Sebastián se me acercaron unos soldados de {rama}.' },
+          { quien: '{amigo2}', texto: 'Tengo que contarte algo. En San Sebastián se me acercaron unos soldados de {ramaAmigo2}, la rama de mi pueblo.' },
           { quien: '{amigo2}', texto: 'Me dijeron que con ellos sería más fuerte, que mi inicial de {inicialAmigo2} y yo llegaríamos a la Liga antes que nadie.' },
           { quien: '{amigo2}', texto: 'Subí al monte para pensarlo, y me perdí. Y mientras silbaba, solo pensaba en que alguien me encontrara.' },
           { quien: '{amigo2}', texto: 'Y has venido tú. Ellos no habrían subido a buscarme. Ya lo tengo claro: me quedo con vosotros.' },
           { quien: '{amigo2}', texto: 'Toma mi silbato. Con él la niebla no os perderá: silba, y el eco del monte te dice por dónde.' },
           { texto: 'Recibes el Silbato del Alto.' },
+          // Los soldados aparecen al cumplirse «silbo-garajonay» (isla5.py): el 2 contra 2 del Alto.
+          { texto: '(Entre la niebla, junto al Alto, suenan golpes de pico. Dos soldados de uniforme cavan un hoyo.)' },
+          { quien: '{amigo2}', texto: 'Son ellos, los de {ramaAmigo2}. Me han seguido hasta aquí… y buscan algo bajo tierra. Vamos a por ellos, juntos.' },
         ],
         efecto: { condicion: 'silbo-garajonay' },
       },
+    },
+    // Tras echarlos, tu amigo saca del hoyo la reliquia que desenterraban (pueblos.ts, `repartoReliquias`).
+    ...(Object.keys(PUEBLOS) as TipoInicial[]).map((tuya): Variante => {
+      const r = repartoReliquias(tuya).garajonay;
+      const suya = r === inicialesDeAmigos(tuya)[0];
+      return {
+        inicial: tuya,
+        con: 'vencido:soldado-garajonay-1',
+        sin: `reliquia:${r}` as Condicion,
+        dialogo: {
+          lineas: [
+            { quien: '{amigo2}', texto: '¡Se han ido! A ver qué había en ese hoyo…' },
+            { texto: `({amigo2} aparta la tierra y saca la ${RELIQUIAS[r].nombre.toLowerCase()}. ${RELIQUIAS[r].descripcion})` },
+            suya
+              ? { quien: '{amigo2}', texto: 'Es la reliquia de mi pueblo. Mi abuela me contaba que la escondieron en el monte para que nadie la usara en una guerra.' }
+              : { quien: '{amigo2}', texto: `Ni siquiera es de mi pueblo: es de ${PUEBLOS[r].nombre}. Se la iban a llevar a su comandante, como si fuera suya.` },
+            { quien: '{amigo2}', texto: 'Guárdala tú, que vas reuniendo las demás. Yo ya sé de qué lado estoy: del tuyo.' },
+            { texto: `Recibes la reliquia: ${RELIQUIAS[r].nombre}.` },
+          ],
+          efecto: { condicion: `reliquia:${r}` as Condicion },
+        },
+      };
+    }),
+    {
+      con: 'silbo-garajonay',
+      sin: 'vencido:soldado-garajonay-1',
+      dialogo: { lineas: [{ quien: '{amigo2}', texto: 'Esos dos de {ramaAmigo2} siguen cavando. Habla con ellos: yo voy contigo.' }] },
     },
     {
       dialogo: {
@@ -88,6 +120,25 @@ export const GUION_ISLA5: Guion = {
       },
     },
   ],
+  // El 2 contra 2 del Alto (entrenadores-isla5.ts): los de la rama del pueblo de tu amigo, y él contigo.
+  'soldado-garajonay-1': [
+    {
+      sin: 'listo:soldado-garajonay-1',
+      dialogo: {
+        lineas: [
+          { quien: 'Soldado de {ramaAmigo2}', texto: '{amigo2}, te dijimos que vinieras con nosotros. ¿Y te presentas con ese?' },
+          { quien: '{amigo2}', texto: 'Vengo a deciros que no. Y a que dejéis de cavar en el monte.' },
+          { quien: 'Soldado de {ramaAmigo2}', texto: 'Lo que hay en este hoyo es de los pueblos que saben usarlo. Si lo queréis, venid a por ello.' },
+        ],
+        pregunta: { quien: 'Soldado de {ramaAmigo2}', texto: '¿Dos contra dos? Si antes quieres curarte, la vecina del agua está ahí al lado.' },
+        siPorDefecto: true,
+        efecto: { condicion: 'listo:soldado-garajonay-1' },
+        tras: [{ quien: '{amigo2}', texto: '¡Vamos! Esta vez no me pierdo.' }],
+      },
+    },
+    { dialogo: { lineas: [{ quien: 'Soldado de {ramaAmigo2}', texto: '¿Os lo pensáis mucho? La niebla no os va a salvar.' }] } },
+  ],
+  'soldado-garajonay-2': [{ dialogo: { lineas: [{ quien: 'Soldado de {ramaAmigo2}', texto: 'Habla con mi compañera, que es la que manda.' }] } }],
   // El gimnasio de Mental (gimnasio-chipude.ts): el vigilante y los silbadores de cada portillo.
   'vigilante-chipude': [
     {

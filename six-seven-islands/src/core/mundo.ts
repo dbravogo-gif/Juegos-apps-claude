@@ -229,9 +229,10 @@ export interface Personaje {
   sin?: Condicion;
   /**
    * Va teñido del color de un pueblo (HISTORIA.md): el de la rama que te persigue, el tuyo (Chano,
-   * que dice defender a tu pueblo) o el de la inicial de tu segundo amigo (así se le reconoce).
+   * que dice defender a tu pueblo) o el de la inicial de tu segundo amigo (así se le reconoce). `rama-amigo2`:
+   * los soldados de la rama del pueblo de tu segundo amigo (Garajonay), de uniforme como los que te persiguen.
    */
-  uniforme?: 'perseguidor' | 'tuyo' | 'amigo2';
+  uniforme?: 'perseguidor' | 'tuyo' | 'amigo2' | 'rama-amigo2';
   /** Se dibuja en negro, sin dejar ver quién es (el jefe, antes de descubrirse). */
   silueta?: boolean;
   /**

@@ -205,6 +205,8 @@ export const ISLA_5: DefIsla = {
         { id: 'excursionista-garajonay', x: 9, y: 24, mira: 'o', entrenador: { vision: 3, obligatorio: true }, frase: 'Llevo una hora dando vueltas. ¿Tú sabes salir de aquí? Primero, un combate.' },
         { id: 'guarda-garajonay', x: 6, y: 13, mira: 'e', entrenador: { vision: 1, obligatorio: true }, frase: 'Soy el guarda del parque. Al Alto solo sube quien respeta el monte. Demuéstramelo.' },
         { id: 'amigo2-garajonay', x: 6, y: 5, mira: 's', uniforme: 'amigo2' },
+        { id: 'soldado-garajonay-1', x: 9, y: 3, mira: 'o', uniforme: 'rama-amigo2', entrenador: { vision: 1, obligatorio: false }, con: 'silbo-garajonay', sin: 'vencido:soldado-garajonay-1' },
+        { id: 'soldado-garajonay-2', x: 9, y: 4, mira: 'o', uniforme: 'rama-amigo2', con: 'silbo-garajonay', sin: 'vencido:soldado-garajonay-1' },
         { id: 'vecina-alto', x: 9, y: 6, mira: 'o', frase: 'Subo cada día del caserío de El Cedro con agua de la fuente. Bebe, y que beban tus criaturas: lo que queda hasta Chipude es duro.' },
       ],
       objetos: [

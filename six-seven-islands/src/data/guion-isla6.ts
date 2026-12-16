@@ -1,7 +1,42 @@
 // Diálogos de la isla 6, La Palma (2026-12-13), por id de personaje (src/core/guion.ts). Los personajes sin
 // diálogo aquí dicen su `frase` del mapa.
 
-import type { Guion } from '../core/guion';
+import type { Guion, Linea, Variante } from '../core/guion';
+import { PUEBLOS, RELIQUIAS, repartoReliquias, type TipoInicial } from './pueblos';
+
+/**
+ * La escena del Roque: el pescador que te vigila se presenta (Don Tanausú, autor 2026-12-15), te dice de quién
+ * desciende tu compañera y te da una reliquia (autor, 2026-12-16). Una variante por inicial; sin inicial, la de antes.
+ */
+function escenaRoque(tuya: TipoInicial | undefined): Variante {
+  const lineas: Linea[] = [
+    { quien: 'Pescador', texto: '¿Te acuerdas de mí? El del muelle de Arrecife. Llevo tiempo siguiéndote.' },
+    { quien: 'Pescador', texto: 'Te voy a contar una leyenda que me contaron de niño. No sé si será verdad…' },
+    { quien: 'Pescador', texto: 'Hace siglos, seis pueblos peleaban en círculo por las islas, cada uno guiado por una leyenda.' },
+    { quien: 'Pescador', texto: 'Para acabar con la guerra, las leyendas y las ancestrales hicieron el Sello: un aparato de piedra y metal con trece círculos.' },
+    { quien: 'Pescador', texto: 'Siete círculos son las pintaderas, una por isla. Los otros seis son de las leyendas.' },
+    { quien: 'Pescador', texto: 'Con el Sello completo se abre el corazón del Teide. Allí se celebra la Liga y se renueva el pacto.' },
+    { quien: 'Pescador', texto: '…Ahora ya lo sé: eres el elegido.' },
+  ];
+  if (tuya) {
+    const r = repartoReliquias(tuya).roque;
+    lineas.push(
+      { quien: 'Pescador', texto: `Ya es hora de que sepas quién soy. Me llamo Tanausú. Hace cincuenta años, el elegido de ${PUEBLOS[tuya].nombre} fui yo.` },
+      { quien: 'Don Tanausú', texto: 'Mi compañera de entonces era la leyenda de nuestro pueblo. La tuya es su nieta: por eso te mira como me miraba ella a mí.' },
+      { quien: 'Don Tanausú', texto: `Los círculos de las leyendas se encienden con las seis reliquias. Esta me la dio el elegido de ${PUEBLOS[r].nombre} cuando nos despedimos.` },
+      { texto: `(Don Tanausú saca de la chaqueta la ${RELIQUIAS[r].nombre.toLowerCase()}. ${RELIQUIAS[r].descripcion})` },
+      { quien: 'Don Tanausú', texto: 'Ahora es tuya. Yo ya no tengo edad para encender nada.' },
+      { texto: `Recibes la reliquia: ${RELIQUIAS[r].nombre}.` },
+    );
+  }
+  const quien = tuya ? 'Don Tanausú' : 'Pescador';
+  lineas.push(
+    { quien, texto: 'Mira al sur, entre las nubes. ¿Ves esa sombra? Es El Hierro, la isla que no sale en los mapas. Allí está la última pintadera.' },
+    { quien, texto: 'Te llevaré en mi barca. Cuando el mar de nubes se abra, nos vamos.' },
+  );
+  // La reliquia la da `reliquiasDebidas` (pueblos.ts) al cumplirse «senor-roque».
+  return { ...(tuya ? { inicial: tuya } : {}), sin: 'senor-roque', dialogo: { lineas, efecto: { condicion: 'senor-roque' } } };
+}
 
 export const GUION_ISLA6: Guion = {
   // El barco: a cualquier isla que ya hayas abierto (Valle Gran Rey incluida).
@@ -57,30 +92,15 @@ export const GUION_ISLA6: Guion = {
     { dialogo: { lineas: [{ quien: 'Enfermera', texto: 'Bienvenido a Fuencaliente. Cuidado con el malpaís: las piedras queman las patas de las criaturas.' }] } },
   ],
   // El señor que te vigila (HISTORIA.md, parte 6): el pescador del muelle de Arrecife, en el mirador del Roque,
-  // tras la penúltima medalla. PROVISIONAL: su nombre, de quién desciende tu compañera, cómo se encienden los
-  // círculos de las leyendas y cómo cruza su barca el mar de nubes los decide el autor (HISTORIA-DUDAS.md). El
-  // Hierro (isla 7) aún no existe: la barca espera y `isla6-completada` no se cumple.
+  // tras la penúltima medalla. Su nombre (Don Tanausú), de quién
+  // desciende tu compañera y las reliquias, del autor (HISTORIA.md, 2026-12-15 y 16); cómo cruza su barca el mar de
+  // nubes, aún no. El Hierro (isla 7) aún no existe: la barca espera y `isla6-completada` no se cumple.
   'viejo-roque': [
-    {
-      sin: 'senor-roque',
-      dialogo: {
-        lineas: [
-          { quien: 'Pescador', texto: '¿Te acuerdas de mí? El del muelle de Arrecife. Llevo tiempo siguiéndote.' },
-          { quien: 'Pescador', texto: 'Te voy a contar una leyenda que me contaron de niño. No sé si será verdad…' },
-          { quien: 'Pescador', texto: 'Hace siglos, seis pueblos peleaban en círculo por las islas, cada uno guiado por una leyenda.' },
-          { quien: 'Pescador', texto: 'Para acabar con la guerra, las leyendas y las ancestrales hicieron el Sello: un aparato de piedra y metal con trece círculos.' },
-          { quien: 'Pescador', texto: 'Siete círculos son las pintaderas, una por isla. Los otros seis son de las leyendas.' },
-          { quien: 'Pescador', texto: 'Con el Sello completo se abre el corazón del Teide. Allí se celebra la Liga y se renueva el pacto.' },
-          { quien: 'Pescador', texto: '…Ahora ya lo sé: eres el elegido.' },
-          { quien: 'Pescador', texto: 'Mira al sur, entre las nubes. ¿Ves esa sombra? Es El Hierro, la isla que no sale en los mapas. Allí está la última pintadera.' },
-          { quien: 'Pescador', texto: 'Te llevaré en mi barca. Cuando el mar de nubes se abra, nos vamos.' },
-        ],
-        efecto: { condicion: 'senor-roque' },
-      },
-    },
+    ...(Object.keys(PUEBLOS) as TipoInicial[]).map(escenaRoque),
+    escenaRoque(undefined),
     {
       dialogo: {
-        lineas: [{ quien: 'Pescador', texto: 'La barca está lista. Cuando el mar de nubes se abra, cruzaremos a El Hierro. Descansa mientras tanto.' }],
+        lineas: [{ quien: 'Don Tanausú', texto: 'La barca está lista. Cuando el mar de nubes se abra, cruzaremos a El Hierro. Descansa mientras tanto.' }],
       },
     },
   ],

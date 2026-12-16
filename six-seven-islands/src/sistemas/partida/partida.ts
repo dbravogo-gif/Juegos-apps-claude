@@ -25,7 +25,7 @@ import { puntoRecado } from '../../core/recados';
 import { llavesGanadas, porMigrar, textoLlave } from '../../core/llaves';
 import { LLAVES, MIGRACIONES } from '../../data/llaves';
 import { AMIGOS, NOMBRE_TIPO_INICIAL, PRESENTACION } from '../../data/textos-isla1';
-import { PUEBLOS, deRama, inicialDelRival, inicialesDeAmigos, puebloQueTePersigue, type TipoInicial } from '../../data/pueblos';
+import { PUEBLOS, deRama, inicialDelRival, inicialesDeAmigos, puebloQueTePersigue, reliquiasDebidas, type TipoInicial } from '../../data/pueblos';
 import { crearCriatura, curarDelTodo, nombreDe } from '../../core/criatura';
 import { anticiparGlifo, glifoEncendido, glifosResueltos, tocarGlifo } from '../../core/glifos';
 import { TIPOS } from '../../data/tipos';
@@ -515,6 +515,8 @@ export class Partida implements Subsistema {
     }
     // Los pasos cerrados después (OBJETOS-CLAVE.md): quien ya los cruzó no se queda al otro lado.
     for (const c of porMigrar(MIGRACIONES, this.estado.condiciones, this.estado.zona)) cumplir(this.estado, c);
+    // Las reliquias de los sitios por los que ya pasaste antes de que existieran (el anciano, el Roque…).
+    for (const c of this.reliquiasDebidas()) cumplir(this.estado, c);
     // Lo plantado en la Caldera que no llegó a crecer, crece ya: los pasos que faltaban no se guardan.
     this.brotando.clear();
     crecerTodo(this.estado.condiciones);
@@ -1050,6 +1052,8 @@ export class Partida implements Subsistema {
         .replaceAll('{amigo2}', this.amigos.amigo2 ?? 'tu amigo')
         .replaceAll('{inicialAmigo2}', tuya ? NOMBRE_TIPO_INICIAL[inicialesDeAmigos(tuya)[0]!] : '')
         .replaceAll('{comandante}', tuya ? PUEBLOS[puebloQueTePersigue(tuya)].comandante : 'el comandante')
+        .replaceAll('de {ramaAmigo2}', tuya ? deRama(PUEBLOS[inicialesDeAmigos(tuya)[0]!].rama) : 'de la rama')
+        .replaceAll('{ramaAmigo2}', tuya ? PUEBLOS[inicialesDeAmigos(tuya)[0]!].rama : 'la rama')
         .replaceAll('de {rama}', tuya ? deRama(PUEBLOS[puebloQueTePersigue(tuya)].rama) : 'de la rama')
         .replaceAll('{rama}', tuya ? PUEBLOS[puebloQueTePersigue(tuya)].rama : 'la rama')
         .replaceAll('{pueblo}', tuya ? PUEBLOS[tuya].nombre : 'tu pueblo');
@@ -1283,8 +1287,18 @@ export class Partida implements Subsistema {
     return this.equipo.find((c) => c.vida > 0 && DATOS.especies[c.especie]?.tipos.includes(tipo));
   }
 
+  /** Las reliquias que se te deben (pueblos.ts): todas, o solo las que da esa condición. */
+  private reliquiasDebidas(solo?: string): Condicion[] {
+    const tuya = this.estado.inicial;
+    return tuya && tuya in PUEBLOS ? reliquiasDebidas(tuya as TipoInicial, this.estado.condiciones, solo) : [];
+  }
+
   private aplicar(e: Efecto): void {
-    if (e.condicion) cumplir(this.estado, e.condicion);
+    if (e.condicion) {
+      cumplir(this.estado, e.condicion);
+      // El anciano y Don Tanausú dan una reliquia con la condición de su escena.
+      for (const c of this.reliquiasDebidas(e.condicion)) cumplir(this.estado, c);
+    }
     if (e.glifo) {
       const [puzle = '', glifo = ''] = e.glifo.split(':');
       const def = this.datos.glifos?.[puzle];

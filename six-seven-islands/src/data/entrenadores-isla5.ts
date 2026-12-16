@@ -53,6 +53,24 @@ export const ENTRENADORES_ISLA5: Readonly<Record<string, DefEntrenador>> = {
     premio: 2100,
     tras: 'Respetas el monte. Sube al Alto: hace rato que alguien silba allí arriba, como si buscara a alguien.',
   },
+  // El 2 contra 2 del Alto (autor, 2026-12-16): dos soldados de la rama del pueblo de tu segundo amigo
+  // desentierran una reliquia, y tu amigo lucha a tu lado. Opcional como los de Anaga y Fuencaliente.
+  'soldado-garajonay-1': {
+    equipo: [],
+    rama: { niveles: [42, 43], de: 'amigo2' },
+    premio: 2400,
+    tras: '',
+    pregunta: true,
+    pareja: {
+      entrenador: 'soldado-garajonay-2',
+      nombres: ['La soldado', 'El soldado'],
+      nivelAliado: 43,
+      extraAliado: [{ especie: 'c032-2', nivel: 41 }],
+    },
+    luego: 'amigo2-garajonay',
+    alVencer: ['¡Esto no se queda así! El comandante sabrá que te has puesto de su lado.', '(Los dos soldados de {ramaAmigo2} se pierden en la niebla y dejan el hoyo abierto junto al Alto.)'],
+  },
+  'soldado-garajonay-2': { equipo: [], rama: { niveles: [42, 44], de: 'amigo2' }, premio: 0, tras: '' },
   // Agando y Chipude (fase 2): del 42 al 43, lo más duro antes del gimnasio.
   'pastor-agando': {
     equipo: [{ especie: 'c010-3', nivel: 42 }, { especie: 'c003-3', nivel: 42 }],
