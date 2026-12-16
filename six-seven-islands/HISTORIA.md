@@ -89,6 +89,13 @@ No salen marcas: el móvil tiene una aplicación de mensajes sin nombre.
   Fuencaliente, contra dos vulcanólogos. Con un amigo en línea o, si no, con una pareja de la máquina con
   criaturas flojas: algo difícil, no imposible. Los duros, en el posjuego (una isla o zona tipo torre de
   combates; se diseña al terminar el juego).
+- **Hechos sin red (Claude, 2026-12-16; el autor puede cambiarlo):**
+  - **Anaga:** desde que has visto el Sello, dos de tu rama cavan junto a las casas-cueva de Chinamada. Va
+    contigo la vecina. Desentierran la reliquia de *su* pueblo, y la vecina te la da: es la segunda que
+    consigues, como pronto al final de Tenerife.
+  - **Fuencaliente:** dos vulcanólogos guardan el malpaís del Teneguía y solo dejan pasar por parejas. Va
+    contigo el farero. Premio: el Disco de Estruendo para siempre.
+  - Los dos son opcionales.
 
 ## 1. La premisa
 

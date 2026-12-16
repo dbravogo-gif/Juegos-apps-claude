@@ -14,7 +14,7 @@ Por este orden, cada paso publicado y probado con amigos antes del siguiente:
 | O2 | **Hecho (2026-12-15).** La conexión: Firebase y ver andar a los que juegan en tu isla, con su nombre; «En línea» en el menú | medio | pegar las reglas de la base de datos (`TAREAS-AUTOR.md`) |
 | O3 | Retos 1 contra 1. **En curso (2026-12-16):** hechos el motor y las reglas; falta la pantalla | medio | pegar las reglas (ya los incluyen) |
 | O4 | Intercambios | bajo | — |
-| O5 | Cooperativo 2 contra 2: los tres combates de antes de la Liga, con un amigo o con la pareja floja de la máquina | medio | nada (decidido) |
+| O5 | Cooperativo 2 contra 2: los tres combates de antes de la Liga, con un amigo o con la pareja floja de la máquina. **Sin red, hecho (2026-12-16):** Chinamada (Anaga) y el Teneguía (Fuencaliente), con la vecina y el farero; falta que un amigo pueda ocupar su sitio | medio | nada (decidido) |
 | O6 | Ver como espectador el combate de un amigo con una salvaje | bajo | espera la entrega 1 del combate visual |
 
 ## El servicio: Firebase Realtime Database, plan gratuito (Spark)
@@ -145,4 +145,17 @@ cambiar de casilla y cada uno solo escucha su zona.
   Se prueba con el emulador y dos navegadores, como O2.
 - **En duda:** los combates que se queden a medias (si los dos cierran a la vez) se quedan en la base de datos. Ocupan
   unos 4 KB cada uno; si se acumulan, se borran a mano en la consola.
+
+## O5 sin red, cómo quedó (2026-12-16)
+
+- **Los combates:** `soldado-chinamada-1` y `-2` (Anaga; `entrenadores-isla4.ts`) y `vulcanologa-teneguia` y
+  `vulcanologo-teneguia` (Fuencaliente; `entrenadores-isla6.ts`). La pareja de la máquina va en `pareja.aliado`
+  (nombre y equipo).
+  - Fuera de un pueblo, las dos parejas te miran a una casilla: te paras delante y te hablan.
+  - Si pierdes, vuelven a preguntar (como en Agaete).
+- **Cuando haya O5 en línea:** el amigo ocupará el sitio de `pareja.aliado`. Hará falta un aliado manejado por
+  otro jugador en el motor; la IA rival ya decide igual en los dos navegadores.
+- **Equilibrio** (`EQUILIBRIO.md`): se gana a la primera el 76 al 100 %. Ojo: el simulador llega muy por encima
+  de nivel (75 en el Teneguía) porque no modela el tope de nivel. Con el tope, serán más duros: a probar.
+- **Pruebas:** `tests/parejas.test.ts`.
 

@@ -19,9 +19,24 @@ Lo que desbloquea trabajo o pruebas. El detalle de cada cosa está más abajo, e
 4. **La segunda opinión de ChatGPT sobre el combate visual:** la entrega 1 la espera. Sección 1, «El combate visual».
 5. **Tus 4 fósiles** (8 formas): sin ellos el informático del museo no tiene qué revivir. Sección 1, «Tus fósiles».
 6. **Probar el Teide y la Liga (1 a 5),** con el modo desarrollador: sección 6, la parte «Nuevo».
+7. **Decir dónde van las otras tres reliquias** (sección 1, la primera): sin eso no hago los círculos.
+8. **Probar los dos 2 contra 2 nuevos (1 a 5):** Anaga y Fuencaliente, sección 6.
 
 ## 1. Decidir
 
+- **Dónde están las otras tres reliquias (2026-12-16; decide tú).** Son seis y encienden los círculos. Ya hay
+  sitio para tres:
+  - la tuya, del anciano;
+  - la de tu rama, en Anaga (hecha hoy);
+  - la de El Hierro, junto al Garoé.
+
+  Mi propuesta para las otras tres, por orden de viaje:
+  1. **La Gomera, Garajonay:** la rama del pueblo de tu segundo amigo cava allí, y él lucha contigo, 2 contra 2.
+     Así se cierra su duda.
+  2. **La Palma, el Roque:** Don Tanausú te da la de su pueblo.
+  3. **Taganana:** en el cementerio de Soulbiter, tras El Hierro.
+
+  Dime «vale» u otra idea. Hasta entonces no hago el resto de las reliquias ni los círculos.
 - **Los ataques especiales (2026-12-15): en el juego** (`ATAQUES-ESPECIALES.md`). Son 80 de poder, 10 PP y su efecto al
   40 %. Las cuatro iniciales nuevas lo aprenden al evolucionar a la final (34); Roca y Eléctrico conservan
   Lixiviación (32) y Espolón voltaico (22), ya con la regla. Hieltitan trae Permafrost y Quetzaón, Glifo alado.
@@ -202,6 +217,15 @@ portátiles.
 ## 6. Probar y puntuar de 1 a 5
 
 En la web publicada. El modo desarrollador lleva a cualquier isla («Viajar a otra isla»).
+
+**Nuevo (2026-12-16): los dos 2 contra 2 con pareja de la máquina.** Modo desarrollador → Viajar a otra isla.
+- **Anaga, Chinamada** (Tenerife). Sale tras ver la puerta del Sello. Dos soldados de tu rama cavan junto a las
+  casas-cueva. Lucha con ellos junto a la vecina. Al ganar, te da la reliquia de su pueblo (Mochila → Objetos clave).
+- **Fuencaliente, el malpaís del Teneguía** (La Palma). Dos vulcanólogos; el farero va contigo. Premio: el Disco
+  de Estruendo para siempre.
+- **Puntúa de 1 a 5** si son difíciles pero posibles. Si te resultan fáciles, subo niveles.
+- **Decidido por mí:** los dos son opcionales. El de Anaga sale tras ver el Sello: dijiste que no hay otra reliquia
+  hasta, como pronto, el final de Tenerife.
 
 **Nuevo (2026-12-15): la torre enorme, la cumbre grande, la lava y el hielo de Meshy, y Quetzaón en la sima.**
 Modo desarrollador → Viajar a otra isla → Tenerife → Viajar a una zona.

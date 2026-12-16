@@ -9,7 +9,10 @@ import { LLAVES, MIGRACIONES } from '../src/data/llaves';
 import { ISLA_2 } from '../src/data/isla2';
 import { ISLA_3 } from '../src/data/isla3';
 import { ENTRENADORES_ISLA3 } from '../src/data/entrenadores-isla3';
-import { GRAN_CANARIA } from '../src/data/islas';
+import { GRAN_CANARIA, ISLAS } from '../src/data/islas';
+
+// Lo que cumplen los diálogos al acabar (las reliquias se dan en variantes por inicial, hechas con código).
+const DADAS = new Set(Object.values(ISLAS).flatMap((i) => Object.values(i.guion).flatMap((vs) => vs.map((v) => v.dialogo.efecto?.condicion))));
 
 const DATOS = readdirSync('src/data')
   .filter((f) => f.endsWith('.ts') && f !== 'llaves.ts')
@@ -29,7 +32,7 @@ describe('objetos clave', () => {
     expect(new Set(LLAVES.map((l) => l.id)).size).toBe(LLAVES.length);
     for (const l of LLAVES) {
       const recado = l.por.startsWith('recado:') ? `id: '${l.por.slice(7)}'` : null;
-      expect(DATOS.includes(recado ?? `condicion: '${l.por}'`), `${l.id}: nadie cumple «${l.por}»`).toBe(true);
+      expect(DADAS.has(l.por) || DATOS.includes(recado ?? `condicion: '${l.por}'`), `${l.id}: nadie cumple «${l.por}»`).toBe(true);
       // La caña la nombra la redera («Toma la caña de mi padre»); las demás, por su nombre.
       if (l.id !== 'cana-famara') expect(DATOS.toLowerCase().includes(l.nombre.toLowerCase()), `${l.id}: ningún diálogo la nombra`).toBe(true);
     }

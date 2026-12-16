@@ -8,6 +8,7 @@
 
 import type { DefLlave, Migracion } from '../core/llaves';
 import { MEDALLAS } from './medallas';
+import { RELIQUIAS, type TipoInicial } from './pueblos';
 import type { Condicion } from '../core/mundo';
 
 export const LLAVES: readonly DefLlave[] = [
@@ -61,6 +62,8 @@ export const LLAVES: readonly DefLlave[] = [
     descripcion: 'Te la dio la líder de la Caldera al vencerla. Con ella, el guarda deja subir al Roque de los Muchachos.',
     por: 'gimnasio6-vencido',
   },
+  // Las seis reliquias de los pueblos (HISTORIA.md): cada una, con su condición `reliquia:<pueblo>`.
+  ...(Object.keys(RELIQUIAS) as TipoInicial[]).map((p) => ({ id: `reliquia-${p}`, nombre: RELIQUIAS[p].nombre, descripcion: RELIQUIAS[p].descripcion, por: `reliquia:${p}` as Condicion })),
 ];
 
 /**

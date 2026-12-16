@@ -12,6 +12,8 @@ const NOMBRE_JEFE: Record<string, string> = {
   'aprendiz-electrico-3': '3.er aprendiz Eléctrico (llegada a Gran Canaria)',
   'comandante-nublo': 'Comandante (Roque Nublo)',
   'lider-lucha': 'Los dos líderes, 2 contra 2 (Agaete)',
+  'soldado-chinamada-1': 'Dos de tu rama, 2 contra 2 con la vecina (Chinamada, Anaga)',
+  'vulcanologa-teneguia': 'Los vulcanólogos, 2 contra 2 con el farero (el Teneguía)',
   'lider-agua': 'Líder de Agua (Puerto de la Cruz)',
   'lider-mental': 'Líder de Mental (Chipude)',
   'lider-planta': 'Líder de Planta (la Caldera)',

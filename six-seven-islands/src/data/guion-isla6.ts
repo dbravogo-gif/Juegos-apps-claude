@@ -134,4 +134,36 @@ export const GUION_ISLA6: Guion = {
       },
     },
   ],
+  // El 2 contra 2 del Teneguía (entrenadores-isla6.ts): los vulcanólogos y el farero, que va contigo.
+  'vulcanologa-teneguia': [
+    {
+      con: 'vencido:vulcanologa-teneguia',
+      sin: 'disco-teneguia',
+      dialogo: {
+        lineas: [
+          { quien: 'Vulcanóloga', texto: 'Toma, te lo has ganado. Grabamos en él el rugido del Teneguía en 1971.' },
+          { quien: 'Vulcanóloga', texto: 'Cualquier criatura puede aprenderlo, y el disco no se gasta.' },
+          { texto: 'Recibes el Disco de Estruendo (para siempre).' },
+        ],
+        efecto: { condicion: 'disco-teneguia', objeto: 'disco-estruendo-siempre' },
+      },
+    },
+    { con: 'vencido:vulcanologa-teneguia', dialogo: { lineas: [{ quien: 'Vulcanóloga', texto: 'Ya puedes acercarte a la boca del volcán cuando quieras. Sin tocar, ¿eh?' }] } },
+    {
+      sin: 'listo:vulcanologa-teneguia',
+      dialogo: {
+        lineas: [
+          { quien: 'Vulcanóloga', texto: 'Alto. Medimos el Teneguía: es el volcán más joven de esta punta, y todavía respira.' },
+          { quien: 'Vulcanóloga', texto: 'Al malpaís solo dejamos pasar por parejas, y a quien sepa cuidarse. Lo comprobamos luchando: dos contra dos.' },
+          { quien: 'Farero', texto: '¡Yo voy contigo! Llevo años queriendo ganarles a estos dos.' },
+        ],
+        pregunta: { quien: 'Vulcanóloga', texto: '¿Os atrevéis? Si antes queréis curaros, el refugio está en el pueblo.' },
+        siPorDefecto: true,
+        efecto: { condicion: 'listo:vulcanologa-teneguia' },
+        tras: [{ quien: 'Vulcanóloga', texto: '¡Bien! Que tiemble el malpaís.' }],
+      },
+    },
+    { dialogo: { lineas: [{ quien: 'Vulcanóloga', texto: '¿Listos? El farero ya está calentando.' }] } },
+  ],
+  'vulcanologo-teneguia': [{ dialogo: { lineas: [{ quien: 'Vulcanólogo', texto: 'Ella decide quién pasa. Yo solo apunto los temblores.' }] } }],
 };

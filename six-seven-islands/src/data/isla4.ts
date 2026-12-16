@@ -199,6 +199,8 @@ export const ISLA_4: DefIsla = {
         { id: 'pastor-anaga', x: 21, y: 18, mira: 's', entrenador: { vision: 7, obligatorio: true }, frase: 'Mis cabras conocen cada vereda de Anaga. Mis criaturas, cada truco.' },
         { id: 'guarda-anaga', x: 29, y: 9, mira: 'o', entrenador: { vision: 1, obligatorio: true }, frase: 'Soy el guarda del monte. A la playa de Benijo solo baja quien sabe respetar la laurisilva.' },
         { id: 'vecina-chinamada', x: 8, y: 23, mira: 's', frase: 'En Chinamada vivimos dentro de la roca, como los antiguos. Solo se llega andando.' },
+        { id: 'soldado-chinamada-1', x: 12, y: 22, mira: 'o', uniforme: 'perseguidor', entrenador: { vision: 1, obligatorio: false }, con: 'sello-visto', sin: 'vencido:soldado-chinamada-1' },
+        { id: 'soldado-chinamada-2', x: 12, y: 23, mira: 'o', uniforme: 'perseguidor', con: 'sello-visto', sin: 'vencido:soldado-chinamada-1' },
         { id: 'banista-benijo', x: 25, y: 4, mira: 'n', frase: 'Esos roques del agua son los de Anaga. Al atardecer se ponen rojos.' },
         { id: 'aguadora-anaga', x: 26, y: 22, mira: 'n', frase: 'Bebed de mi fuente, que el monte cansa. El agua de Anaga lo cura todo.' },
       ],
