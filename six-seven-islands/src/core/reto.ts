@@ -3,7 +3,7 @@
 // resuelve el turno con el mismo motor y compara la huella del estado con la del otro: si no coinciden,
 // el combate se ha desincronizado y se corta. El transporte (Firebase) llegará en O2 y no está aquí.
 
-import { iniciarCombate, reemplazar, resolverTurno, validarDecisiones, type Accion, type EstadoCombate, type IdLado, type Resultado } from './combate';
+import { banquillo, debeRecargar, iniciarCombate, refsVivas, reemplazar, resolverTurno, validarDecisiones, type Accion, type EstadoCombate, type IdLado, type Resultado } from './combate';
 import { curarDelTodo } from './criatura';
 import type { Criatura, DatosJuego } from './modelo';
 import { crearRng } from './rng';
@@ -35,6 +35,19 @@ export interface ReglasReto {
   /** Todas las criaturas a este nivel; sin él, cada una con el suyo. */
   nivel?: number;
 }
+
+/** Las reglas de los retos 1 contra 1 (autor, 2026-12-15): todas las criaturas al nivel 50. */
+export const REGLAS_1C1: ReglasReto = { nivel: 50 };
+/**
+ * La versión de los datos de combate: su huella. Dos navegadores con versiones distintas del juego (uno sin recargar
+ * tras publicarse otra) calcularían turnos distintos, así que solo juegan juntos si coincide.
+ */
+export function versionDatos(datos: DatosJuego): number {
+  return huella(datos);
+}
+
+/** Lo que dura cada turno de un reto (autor, 2026-12-15). */
+export const SEGUNDOS_TURNO = 30;
 
 /** Por qué no vale un equipo que llega por la red (vacío si vale). Entre amigos basta con que cuadre con los datos. */
 export function problemasEquipo(equipo: readonly Criatura[], datos: DatosJuego): string[] {
@@ -114,8 +127,84 @@ export function aplicarJugadas(e: EstadoCombate, jugadas: readonly Jugada[], dat
   for (const lado of [0, 1] as const) {
     const j = jugadas.find((x) => x.lado === lado && x.acciones);
     if (!j) throw new Error(`faltan las acciones del lado ${lado}`);
+    // En un reto no se usan objetos: la mochila del otro no se ve, y entre amigos se lucha a pelo.
+    if (j.acciones!.some((a) => a?.tipo === 'objeto')) throw new Desincronizado(`el lado ${lado} usa un objeto`);
     validarDecisiones(e, lado, j.acciones!, datos);
     decisiones[lado] = j.acciones!;
   }
   return resolverTurno(e, decisiones, datos);
+}
+
+/**
+ * Lo que se manda solo si se acaban los 30 segundos (ONLINE.md; lo decidí yo: lo más previsible y sin azar):
+ * en cada hueco, el primer ataque con PP (el empujón, si no le queda ninguno); si hay que sacar a otra, la
+ * primera que pueda salir.
+ */
+export function jugadaPorTiempo(e: EstadoCombate, lado: IdLado): { acciones?: (Accion | null)[]; reemplazo?: number } {
+  if (falta(e, lado) === 'reemplazo') return { reemplazo: banquillo(e, lado)[0] };
+  const acciones: (Accion | null)[] = [];
+  for (const ref of refsVivas(e, lado)) {
+    if (debeRecargar(e, ref)) {
+      acciones[ref.hueco] = null;
+      continue;
+    }
+    const c = e.lados[lado].equipo[e.lados[lado].activos[ref.hueco]];
+    acciones[ref.hueco] = { tipo: 'movimiento', indice: Math.max(0, c.movimientos.findIndex((m) => m.pp > 0)) };
+  }
+  return { acciones };
+}
+
+const entero = (x: unknown, min: number, max: number): x is number => Number.isInteger(x) && (x as number) >= min && (x as number) <= max;
+
+/** Una acción que llega por la red, si tiene una forma que se pueda mandar en un reto (sin objetos ni huida). */
+function leerAccion(x: unknown): Accion | null | undefined {
+  if (x === null) return null;
+  if (typeof x !== 'object') return undefined;
+  const a = x as Record<string, unknown>;
+  if (a.tipo === 'cambio' && entero(a.indice, 0, 5) && Object.keys(a).length === 2) return { tipo: 'cambio', indice: a.indice };
+  if (a.tipo !== 'movimiento' || !entero(a.indice, 0, 3)) return undefined;
+  const m: Accion = { tipo: 'movimiento', indice: a.indice };
+  for (const k of Object.keys(a)) if (!['tipo', 'indice', 'objetivo', 'transformar'].includes(k)) return undefined;
+  if (a.objetivo !== undefined) {
+    const o = a.objetivo as Record<string, unknown> | null;
+    if (!o || typeof o !== 'object' || !entero(o.lado, 0, 1) || !entero(o.hueco, 0, 2)) return undefined;
+    m.objetivo = { lado: o.lado as IdLado, hueco: o.hueco };
+  }
+  if (a.transformar !== undefined) {
+    if (a.transformar !== true) return undefined;
+    m.transformar = true;
+  }
+  return m;
+}
+
+/**
+ * Una jugada que llega por la red, leída sin fiarse: null si no tiene la forma de una jugada. Si vale en el
+ * estado del combate lo dice después `aplicarJugadas`.
+ */
+export function leerJugada(texto: string): Jugada | null {
+  let x: unknown;
+  try {
+    x = JSON.parse(texto);
+  } catch {
+    return null;
+  }
+  if (!x || typeof x !== 'object') return null;
+  const j = x as Record<string, unknown>;
+  if (!entero(j.turno, 0, 9999) || !entero(j.lado, 0, 1) || !entero(j.huella, 0, 0xffffffff)) return null;
+  const base = { turno: j.turno, lado: j.lado as IdLado, huella: j.huella };
+  if (j.reemplazo !== undefined) return entero(j.reemplazo, 0, 5) && j.acciones === undefined ? { ...base, reemplazo: j.reemplazo } : null;
+  if (!Array.isArray(j.acciones) || j.acciones.length < 1 || j.acciones.length > 3) return null;
+  const acciones = j.acciones.map(leerAccion);
+  return acciones.some((a) => a === undefined) ? null : { ...base, acciones: acciones as (Accion | null)[] };
+}
+
+/** Un equipo que llega por la red (el JSON de sus criaturas), o null si no cuadra con los datos del juego. */
+export function leerEquipo(texto: string, datos: DatosJuego): Criatura[] | null {
+  try {
+    const e = JSON.parse(texto) as unknown;
+    if (!Array.isArray(e) || e.some((c) => !c || typeof c !== 'object' || !Array.isArray((c as Criatura).movimientos))) return null;
+    return problemasEquipo(e as Criatura[], datos).length ? null : (e as Criatura[]);
+  } catch {
+    return null;
+  }
 }

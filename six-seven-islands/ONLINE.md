@@ -12,7 +12,7 @@ Por este orden, cada paso publicado y probado con amigos antes del siguiente:
 | --- | --- | --- | --- |
 | O1 | **Hecho (2026-12-15).** El combate en red, sin red: la huella del estado y dos jugadores simulados que solo se pasan sus acciones (`src/core/reto.ts`, `tests/reto.test.ts`) | bajo | nada |
 | O2 | **Hecho (2026-12-15).** La conexión: Firebase y ver andar a los que juegan en tu isla, con su nombre; «En línea» en el menú | medio | pegar las reglas de la base de datos (`TAREAS-AUTOR.md`) |
-| O3 | Retos 1 contra 1 | medio | nada (decidido) |
+| O3 | Retos 1 contra 1. **En curso (2026-12-16):** hechos el motor y las reglas; falta la pantalla | medio | pegar las reglas (ya los incluyen) |
 | O4 | Intercambios | bajo | — |
 | O5 | Cooperativo 2 contra 2: los tres combates de antes de la Liga, con un amigo o con la pareja floja de la máquina | medio | nada (decidido) |
 | O6 | Ver como espectador el combate de un amigo con una salvaje | bajo | espera la entrega 1 del combate visual |
@@ -109,4 +109,40 @@ cambiar de casilla y cada uno solo escucha su zona.
 - **Avisos de `npm audit` (2026-12-15):** 4 «altos» en `@grpc/grpc-js`, que solo usa Firestore en Node. El juego
   no lo carga (en el trozo publicado solo aparece su nombre). Se arreglan con `firebase` 13.5.1, de un día de vida:
   se queda la 13.4.0 y se sube cuando tenga dos semanas.
+
+## O3, cómo va (2026-12-16)
+
+- **Hecho lo de dentro, aún sin pantalla:**
+  - `src/core/reto.ts`: las reglas del 1 contra 1 (`REGLAS_1C1`, nivel 50; `SEGUNDOS_TURNO`, 30). Al acabarse el
+    tiempo sale sola `jugadaPorTiempo`: el primer ataque con PP o, si hay que sacar a otra, la primera del
+    banquillo. `leerJugada` y `leerEquipo` leen sin fiarse lo que llega por la red. En un reto no se usan objetos.
+    Pruebas: `tests/reto.test.ts`.
+  - Las reglas de la base de datos ya llevan los retos, y también lo que necesitarán el cooperativo (O5) y los
+    intercambios (O4), para que el autor las pegue **una sola vez**. Probadas en el emulador: 6 pruebas.
+- **Los datos:**
+  - `retos/<retado>/<retador>`: nombre, id del combate y versión. Lo escribe quien reta. El retado lo lee y solo puede
+    borrarlo, al aceptar o al rechazar.
+  - `combates/<id>/p`: los dos que juegan (`a` y `b`) y el modo (reto, coop o trato). En el cooperativo, `r` es el
+    rival de la máquina. Lo escribe `a`, una sola vez.
+  - `combates/<id>/j/<uid>`: nombre, equipo y versión, una vez cada uno. `t/<paso>/<uid>`: la jugada de cada paso, una vez.
+  - `combates/<id>/f/<uid>`: rendido, fuera (lo deja Firebase al cerrarse la pestaña) o desincronizado.
+  - Lo lee cualquiera con sesión: el id es aleatorio, y así podrá mirar un espectador (O6). Lo borra entero
+    cualquiera de los dos al acabar.
+  - `quien/<uid>/g`: las victorias, para enseñarlas en «En línea».
+- **Decisiones técnicas (mías):**
+  - La clave de cada jugada es el paso, no el turno: tras caer una criatura, un mismo turno lleva dos jugadas
+    (sacar otra y atacar).
+  - La semilla del combate es su id.
+  - Solo juegan juntos dos con la misma versión de los datos de combate (`versionDatos`, la huella de los datos, en
+    `v` del reto y del jugador); si no, el aviso pide recargar.
+  - Si el otro se va (`f` = fuera) o no manda nada en 90 s, ganas tú, y cuenta como victoria.
+- **Falta la pantalla:**
+  - «Retar» en «En línea» y el aviso al retado (aceptar o no).
+  - El combate en red, con el reloj de 30 s y «Rendirse».
+  - Tu lado siempre abajo, aunque seas el lado 1.
+  - El contador de victorias.
+
+  Se prueba con el emulador y dos navegadores, como O2.
+- **En duda:** los combates que se queden a medias (si los dos cierran a la vez) se quedan en la base de datos. Ocupan
+  unos 4 KB cada uno; si se acumulan, se borran a mano en la consola.
 

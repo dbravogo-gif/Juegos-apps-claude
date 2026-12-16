@@ -5,7 +5,7 @@ import { banquillo, type EstadoCombate, type IdLado } from '../src/core/combate'
 import { crearCriatura } from '../src/core/criatura';
 import { elegirAccionIA } from '../src/core/ia';
 import type { Criatura } from '../src/core/modelo';
-import { aplicarJugadas, Desincronizado, empezarReto, falta, huella, problemasEquipo, type Jugada } from '../src/core/reto';
+import { aplicarJugadas, Desincronizado, empezarReto, falta, huella, jugadaPorTiempo, versionDatos, leerEquipo, leerJugada, problemasEquipo, REGLAS_1C1, type Jugada } from '../src/core/reto';
 import { crearRng } from '../src/core/rng';
 import { DATOS_COMBATE_PRUEBA as D } from '../src/data/combate-prueba';
 
@@ -84,5 +84,70 @@ describe('reto 1 contra 1 por turnos', () => {
     const a = empezarReto([equipo(7, 40), equipo(8, 40)], 'r', {}, D).estado;
     const tramposa: Jugada = { turno: a.turno, lado: 1, huella: huella(a), acciones: [{ tipo: 'movimiento', indice: 9 }] };
     expect(() => aplicarJugadas(a, [decidir(a, 0), tramposa], D)).toThrow();
+  });
+});
+
+describe('lo que llega por la red y lo que se manda solo (O3)', () => {
+  it('la versión de los datos cambia si cambia cualquier ataque', () => {
+    const otra = structuredClone(D);
+    const id = Object.keys(otra.movimientos)[0]!;
+    otra.movimientos[id] = { ...otra.movimientos[id]!, poder: (otra.movimientos[id]!.poder ?? 0) + 5 };
+    expect(versionDatos(structuredClone(D))).toBe(versionDatos(D));
+    expect(versionDatos(otra)).not.toBe(versionDatos(D));
+  });
+
+  it('en un reto no se usan objetos', () => {
+    const a = empezarReto([equipo(9, 40), equipo(10, 40)], 'r', REGLAS_1C1, D).estado;
+    const con: Jugada = { turno: a.turno, lado: 1, huella: huella(a), acciones: [{ tipo: 'objeto', objeto: Object.keys(D.objetos)[0]! }] };
+    expect(() => aplicarJugadas(a, [decidir(a, 0), con], D)).toThrow(Desincronizado);
+  });
+
+  it('si se acaba el tiempo, sale el primer ataque con PP, o la primera del banquillo', () => {
+    const a = empezarReto([equipo(11, 40), equipo(12, 40)], 'r', REGLAS_1C1, D).estado;
+    expect(jugadaPorTiempo(a, 0)).toEqual({ acciones: [{ tipo: 'movimiento', indice: 0 }] });
+    const sinPP = structuredClone(a);
+    sinPP.lados[0].equipo[sinPP.lados[0].activos[0]!]!.movimientos[0]!.pp = 0;
+    expect(jugadaPorTiempo(sinPP, 0)).toEqual({ acciones: [{ tipo: 'movimiento', indice: 1 }] });
+    // Lo que sale solo siempre es una jugada que se puede aplicar, también hasta el final del combate.
+    let e = a;
+    for (let paso = 0; paso < 400 && !e.fin; paso++) {
+      const jugadas: Jugada[] = [];
+      for (const lado of [0, 1] as const) if (falta(e, lado)) jugadas.push({ turno: e.turno, lado, huella: huella(e), ...jugadaPorTiempo(e, lado) });
+      e = aplicarJugadas(e, jugadas, D).estado;
+    }
+    expect(e.fin).toBeTruthy();
+  });
+
+  it('una jugada mal formada no se lee; una buena, sí y tal cual', () => {
+    const buena: Jugada = { turno: 3, lado: 1, huella: 123456, acciones: [{ tipo: 'movimiento', indice: 2, objetivo: { lado: 0, hueco: 0 }, transformar: true }] };
+    expect(leerJugada(JSON.stringify(buena))).toEqual(buena);
+    expect(leerJugada(JSON.stringify({ turno: 3, lado: 0, huella: 1, reemplazo: 2 }))).toEqual({ turno: 3, lado: 0, huella: 1, reemplazo: 2 });
+    expect(leerJugada(JSON.stringify({ turno: 3, lado: 0, huella: 1, acciones: [null, { tipo: 'cambio', indice: 4 }] }))).not.toBeNull();
+    for (const mala of [
+      'no es json',
+      'null',
+      '[]',
+      JSON.stringify({ ...buena, lado: 2 }),
+      JSON.stringify({ ...buena, turno: -1 }),
+      JSON.stringify({ ...buena, huella: 1.5 }),
+      JSON.stringify({ ...buena, acciones: [] }),
+      JSON.stringify({ ...buena, acciones: [null, null, null, null] }),
+      JSON.stringify({ ...buena, acciones: [{ tipo: 'movimiento', indice: 4 }] }),
+      JSON.stringify({ ...buena, acciones: [{ tipo: 'movimiento', indice: 0, extra: 1 }] }),
+      JSON.stringify({ ...buena, acciones: [{ tipo: 'movimiento', indice: 0, transformar: 'si' }] }),
+      JSON.stringify({ ...buena, acciones: [{ tipo: 'movimiento', indice: 0, objetivo: { lado: 3, hueco: 0 } }] }),
+      JSON.stringify({ ...buena, acciones: [{ tipo: 'objeto', objeto: 'cura' }] }),
+      JSON.stringify({ ...buena, acciones: [{ tipo: 'huir' }] }),
+      JSON.stringify({ ...buena, reemplazo: 1 }),
+      JSON.stringify({ turno: 1, lado: 0, huella: 1, reemplazo: 6 }),
+    ]) expect(leerJugada(mala), mala).toBeNull();
+  });
+
+  it('un equipo que llega por la red se lee solo si cuadra con los datos', () => {
+    const bueno = equipo(13, 40);
+    expect(leerEquipo(JSON.stringify(bueno), D)).toEqual(bueno);
+    expect(leerEquipo('{', D)).toBeNull();
+    expect(leerEquipo('[1,2]', D)).toBeNull();
+    expect(leerEquipo(JSON.stringify([{ ...bueno[0]!, especie: 'inventada' }]), D)).toBeNull();
   });
 });

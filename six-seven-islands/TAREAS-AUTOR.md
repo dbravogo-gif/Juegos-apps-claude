@@ -11,7 +11,8 @@ Actualizado: 2026-12-16.
 Lo que desbloquea trabajo o pruebas. El detalle de cada cosa está más abajo, en su sección.
 
 1. **Pegar las reglas de Firebase (2 minutos).** Sin ellas el online no funciona: el menú «En línea» dirá «la base de
-   datos no da permiso». Pasos en la sección 1, «El online».
+   datos no da permiso». Desde el 2026-12-16 ya incluyen los retos, el cooperativo y los intercambios: con pegarlas
+   una vez basta. Pasos en la sección 1, «El online».
 2. **Probar el online con un amigo (1 a 5),** en cuanto estén las reglas: veros andar en la misma isla.
 3. **Subir el .glb de Guayota** («Pok44. Guayota»): llegó solo la imagen, y sin el modelo no puedo meterlo en su
    cámara del Teide. Enlace en la sección 2.
@@ -60,7 +61,10 @@ Lo que desbloquea trabajo o pruebas. El detalle de cada cosa está más abajo, e
   - **Un aviso:** os ve cualquiera que juegue, con el nombre de la partida. Usad un apodo si preferís.
   - **En duda, de mi lado:** cuánto gasta de verdad (en Firebase, «Uso»); el plan gratuito admite 100
     conectados a la vez y, si se pasa, se apaga hasta el mes siguiente sin cobrar. La vista de espectador (O6)
-    espera la entrega 1 del combate visual. Lo siguiente es O3: los retos 1 contra 1.
+    espera la entrega 1 del combate visual.
+  - **Los retos 1 contra 1 (O3), a medias:** hechos el motor y las reglas, que ya van en el archivo de arriba;
+    falta la pantalla (Retar, aceptar, el reloj de 30 s y rendirse). Decidido por mí: si el otro se va o no
+    responde en 90 s, ganas tú y cuenta como victoria. Si no te parece bien, dímelo.
 - **Los pueblos, con tus matices (2026-12-15), hecho.** Nadie que te busque está en un pueblo ni mira dentro; las
   playas de las ciudades, más lejos, no cuentan. Una casa suelta, lo mismo a **8 casillas**: con 10, once
   entrenadores no cabían en su zona sin dejar de cortar el paso. Los que esperan a que les hables y los de la
