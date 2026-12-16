@@ -34,7 +34,7 @@ import { svgMochila } from '../../arte/mochila';
 import { svgPintadera } from '../../arte/pintaderas';
 import { rutaMiniatura } from '../../arte/miniaturas';
 import { miniaturaBrillante, miniaturaBrillanteHecha } from '../../arte/brillo';
-import { alturaDe, borrarCambiosAltura, cambiosAltura, lineaDe, ponerAltura, textoCambios } from '../../arte/alturas';
+import { ALTURAS_REVISADAS, alturaDe, borrarCambiosAltura, cambiosAltura, lineaDe, ponerAltura, textoCambios } from '../../arte/alturas';
 import { ESCALA_MAXIMA, ESCALA_MAXIMA_TUYA, escalaPorAltura } from '../../arte/escala-criaturas';
 import { BOLSILLOS, bolsilloDe } from '../../data/bolsillos';
 import { DATOS_COMBATE_PRUEBA as DATOS } from '../../data/combate-prueba';
@@ -864,7 +864,7 @@ export class Menu implements Subsistema {
             },
           },
           {
-            texto: 'Alturas',
+            texto: `Alturas · ${ALTURAS_REVISADAS.size} de ${Object.keys(DATOS.especies).length} revisadas`,
             detalle:
               'Cada línea a tamaño real junto a ti (cada raya, un metro). ← → otra criatura, ↑ ↓ más alta o más baja, A para probarla en combate. Se guarda en este navegador y se ve al momento en tu partida.',
             activa: true,
@@ -1741,11 +1741,12 @@ export class Menu implements Subsistema {
     const cabeza = el('div', 'menu-cabeza');
     cabeza.append(el('h2', undefined, `${esp.pok ? `Pok${esp.pok} · ` : ''}${esp.nombre}`), el('span', 'menu-nivel', metros(m)), chipsTipo(esp.tipos));
     caja.append(cabeza);
+    caja.append(el('p', 'menu-dato', ALTURAS_REVISADAS.has(id) ? '✓ Altura revisada' : 'Altura pendiente de revisión'));
     if (m !== esp.altura) caja.append(el('p', 'menu-dato', `Cambiada por ti: en el juego mide ${metros(esp.altura)}.`));
     const linea = el('p', 'menu-dato');
     lineaDe(id).forEach((f, i) => {
       if (i) linea.append(' · ');
-      linea.append(el(f === id ? 'strong' : 'span', undefined, `${DATOS.especies[f]!.nombre} ${metros(alturaDe(f))}`));
+      linea.append(el(f === id ? 'strong' : 'span', undefined, `${ALTURAS_REVISADAS.has(f) ? '✓ ' : ''}${DATOS.especies[f]!.nombre} ${metros(alturaDe(f))}`));
     });
     caja.append(linea);
     caja.append(

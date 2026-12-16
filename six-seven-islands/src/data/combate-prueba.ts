@@ -64,13 +64,13 @@ const especies: Especie[] = [
   // Empiezan con un ataque común y uno de estado; el de su tipo llega al nivel 7 y el segundo al 13
   // (autor, 2026-11-19). La de fuego aprende al 9 su ataque flojo de Acero, antes del gimnasio de
   // Roca. Hasta el 13 no se toca (D1); lo de después lo genera aprendizaje.py (aprendizaje-iniciales.ts).
-  { id: 'inicial-agua', nombre: 'Cronti', tipos: ['agua'], base: base(50, 65, 64, 44, 48, 43), expBase: 60, ratioCaptura: 45, aprende: enNiveles([1, 'topetazo'], [1, 'chapoteo'], [9, 'remojon'], [13, 'ola-de-cresta']), altura: 0.4, descripcion: '' },
-  { id: 'inicial-planta', nombre: 'Lisza', tipos: ['planta'], base: base(36, 39, 36, 77, 50, 76), expBase: 60, ratioCaptura: 45, aprende: enNiveles([1, 'topetazo'], [1, 'mirada-fija'], [7, 'latigazo-de-musgo'], [13, 'esporas-de-hoja']), altura: 0.4, descripcion: '' },
-  { id: 'inicial-infernal', nombre: 'Auris', tipos: ['infernal'], base: base(41, 46, 41, 64, 61, 61), expBase: 60, ratioCaptura: 45, aprende: enNiveles([1, 'topetazo'], [1, 'barrito'], [8, 'soplo-de-brasas'], [9, 'trompazo-de-hierro']), altura: 0.4, descripcion: '' },
-  { id: 'inicial-tierra', nombre: 'Tsubomi', tipos: ['tierra'], base: base(48, 36, 48, 63, 57, 62), expBase: 60, ratioCaptura: 45, aprende: enNiveles([1, 'topetazo'], [1, 'mirada-fija'], [8, 'arenazo'], [13, 'pisoton']), altura: 0.4, descripcion: '' },
-  { id: 'inicial-roca', nombre: 'Armalito', tipos: ['roca'], base: base(62, 65, 68, 33, 57, 29), expBase: 60, ratioCaptura: 45, aprende: enNiveles([1, 'topetazo'], [1, 'caparazon'], [9, 'rodada-de-piedra'], [13, 'pisoton']), altura: 0.4, descripcion: '' },
+  { id: 'inicial-agua', nombre: 'Cronti', tipos: ['agua'], base: base(50, 65, 64, 44, 48, 43), expBase: 60, ratioCaptura: 45, aprende: enNiveles([1, 'topetazo'], [1, 'chapoteo'], [9, 'remojon'], [13, 'ola-de-cresta']), altura: 0.6, descripcion: '' },
+  { id: 'inicial-planta', nombre: 'Lisza', tipos: ['planta'], base: base(36, 39, 36, 77, 50, 76), expBase: 60, ratioCaptura: 45, aprende: enNiveles([1, 'topetazo'], [1, 'mirada-fija'], [7, 'latigazo-de-musgo'], [13, 'esporas-de-hoja']), altura: 0.5, descripcion: '' },
+  { id: 'inicial-infernal', nombre: 'Auris', tipos: ['infernal'], base: base(41, 46, 41, 64, 61, 61), expBase: 60, ratioCaptura: 45, aprende: enNiveles([1, 'topetazo'], [1, 'barrito'], [8, 'soplo-de-brasas'], [9, 'trompazo-de-hierro']), altura: 0.6, descripcion: '' },
+  { id: 'inicial-tierra', nombre: 'Tsubomi', tipos: ['tierra'], base: base(48, 36, 48, 63, 57, 62), expBase: 60, ratioCaptura: 45, aprende: enNiveles([1, 'topetazo'], [1, 'mirada-fija'], [8, 'arenazo'], [13, 'pisoton']), altura: 0.8, descripcion: '' },
+  { id: 'inicial-roca', nombre: 'Armalito', tipos: ['roca'], base: base(62, 65, 68, 33, 57, 29), expBase: 60, ratioCaptura: 45, aprende: enNiveles([1, 'topetazo'], [1, 'caparazon'], [9, 'rodada-de-piedra'], [13, 'pisoton']), altura: 0.7, descripcion: '' },
   // El ornitorrinco (autor, 2026-12-08): Eléctrico y, en la 3.ª forma, Eléctrico/Oscuridad; atacante física.
-  { id: 'inicial-electrico', nombre: 'Chispico', tipos: ['electrico'], base: base(50, 66, 48, 38, 46, 66), expBase: 60, ratioCaptura: 45, aprende: enNiveles([1, 'topetazo'], [1, 'mirada-fija'], [9, 'calambrazo'], [13, 'trastada']), altura: 0.4, descripcion: '' },
+  { id: 'inicial-electrico', nombre: 'Chispico', tipos: ['electrico'], base: base(50, 66, 48, 38, 46, 66), expBase: 60, ratioCaptura: 45, aprende: enNiveles([1, 'topetazo'], [1, 'mirada-fija'], [9, 'calambrazo'], [13, 'trastada']), altura: 0.7, descripcion: '' },
 ];
 
 /** A qué nivel evolucionan las iniciales: a la 2.ª forma y a la 3.ª. */
@@ -94,12 +94,12 @@ export const NIVELES_EVOLUCION_INICIAL = [16, 34] as const;
 const FORMAS_INICIALES: Readonly<
   Record<string, { nombres: [string, string]; tipos: [Especie['tipos'], Especie['tipos']]; alturas: [number, number]; bases: [Estadisticas, Estadisticas] }>
 > = {
-  agua: { nombres: ['Chicront', 'Krantacor'], tipos: [['agua'], ['agua']], alturas: [0.9, 1.6], bases: [base(65, 80, 80, 59, 63, 58), base(85, 105, 100, 79, 83, 78)] },
-  planta: { nombres: ['Sporecko', 'Transcecko'], tipos: [['planta'], ['planta', 'mental']], alturas: [0.9, 1.7], bases: [base(46, 50, 46, 99, 65, 99), base(60, 65, 60, 130, 85, 130)] },
-  infernal: { nombres: ['Orejuz', 'Mimiflam'], tipos: [['infernal'], ['infernal', 'acero']], alturas: [0.9, 1.7], bases: [base(59, 58, 58, 89, 69, 72), base(74, 69, 72, 113, 99, 103)] },
-  roca: { nombres: ['Uralito', 'Reactolito'], tipos: [['roca', 'veneno'], ['roca', 'veneno']], alturas: [1.0, 1.8], bases: [base(76, 92, 88, 42, 69, 38), base(100, 120, 115, 55, 90, 50)] },
-  tierra: { nombres: ['Tsuborei', 'Sunaiki'], tipos: [['tierra', 'espectral'], ['tierra', 'espectral']], alturas: [0.9, 1.7], bases: [base(61, 46, 61, 80, 73, 84), base(80, 60, 80, 105, 95, 110)] },
-  electrico: { nombres: ['Voltorrinco', 'Umbrayo'], tipos: [['electrico'], ['electrico', 'oscuridad']], alturas: [0.9, 1.6], bases: [base(65, 85, 62, 49, 59, 85), base(85, 110, 80, 64, 76, 115)] },
+  agua: { nombres: ['Chicront', 'Krantacor'], tipos: [['agua'], ['agua']], alturas: [1.2, 2.5], bases: [base(65, 80, 80, 59, 63, 58), base(85, 105, 100, 79, 83, 78)] },
+  planta: { nombres: ['Sporecko', 'Transcecko'], tipos: [['planta'], ['planta', 'mental']], alturas: [0.9, 1.5], bases: [base(46, 50, 46, 99, 65, 99), base(60, 65, 60, 130, 85, 130)] },
+  infernal: { nombres: ['Orejuz', 'Mimiflam'], tipos: [['infernal'], ['infernal', 'acero']], alturas: [1.2, 1.8], bases: [base(59, 58, 58, 89, 69, 72), base(74, 69, 72, 113, 99, 103)] },
+  roca: { nombres: ['Uralito', 'Reactolito'], tipos: [['roca', 'veneno'], ['roca', 'veneno']], alturas: [1.1, 2.5], bases: [base(76, 92, 88, 42, 69, 38), base(100, 120, 115, 55, 90, 50)] },
+  tierra: { nombres: ['Tsuborei', 'Sunaiki'], tipos: [['tierra', 'espectral'], ['tierra', 'espectral']], alturas: [1.5, 2.0], bases: [base(61, 46, 61, 80, 73, 84), base(80, 60, 80, 105, 95, 110)] },
+  electrico: { nombres: ['Voltorrinco', 'Umbrayo'], tipos: [['electrico'], ['electrico', 'oscuridad']], alturas: [0.8, 1.2], bases: [base(65, 85, 62, 49, 59, 85), base(85, 110, 80, 64, 76, 115)] },
 };
 
 /**
