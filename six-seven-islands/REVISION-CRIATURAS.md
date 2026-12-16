@@ -181,14 +181,14 @@ fuera de la lista, como la sexta inicial.
 | 3 | Guayota (Pok44) | Infernal/Mental · Reshiram · 680 | leyenda de los Volcanes | cámara de lava del Teide | Decidido; faltan datos y el .glb |
 | 4 | Soulbiter | Tierra/Espectral · Groudon · 670 | leyenda de la Calima | cementerio de Taganana, tras El Hierro, con un vecino que avisa | Decidido; sin hacer |
 | 5 | Abisnoon | Agua/Oscuridad · Kyogre · 670 | leyenda de la Marea | Radazul, buceando: la cueva del pasadizo que abren las corrientes, tras la Liga (`HISTORIA.md`) | Decidido; sin hacer |
-| 6 | Leyenda verde (Pok43) | Planta/Tierra · Dialga · 680 | leyenda del Sol | Garajonay (plan) | Sin hacer |
-| 7 | Gara (Pok170) | Mental · Cresselia · 580 | guardiana | alto de Garajonay (plan) | Sin hacer |
-| 8 | Jonay (Pok171) | Aire/Agua · Latios · 600 | errante | entre Tenerife y La Gomera (plan) | Sin hacer |
-| 9 | Guardián de las estrellas (Pok187) | Acero/Mental · Cobalion · 580 | guardián | observatorio del Roque (plan) | Sin hacer |
-| 10 | Leyenda de roca (Pok45) | Roca/Aire · Zekrom · 680 | leyenda de los Estratos | risco de Tibataje (plan) | Sin hacer |
-| 11 | Guardián del Tagoro (Pok202) | Infernal/Agua · Regirock · 580 | guardián | La Restinga (plan) | Sin hacer; tipo a cambiar |
-| 12 | Guardiana del mar de nubes (Pok203) | Espectral/Ancestral · Giratina · 680 | guardiana | el mar de nubes (plan) | Sin hacer |
-| — | Leyenda eléctrica | **ninguna criatura** | leyenda del Rayo | Los Órganos (`HISTORIA.md`) | **Hueco** |
+| 6 | Leyenda verde (Pok43) | Planta/Bicho · Dialga · 680 | leyenda del Sol | Garajonay (plan) | Sin hacer |
+| 7 | Gara (Pok170) | Eléctrico · Cresselia · 580 | guardiana | alto de Garajonay (plan) | Sin hacer |
+| 8 | Jonay (Pok171) | Eléctrico/Veneno · Latios · 600 | leyenda del Rayo; pareja de Gara | entre Tenerife y La Gomera (plan) | Sin hacer |
+| 9 | Guardián de las estrellas (Pok187) | Oscuridad/Ancestral · Cobalion · 580 | guardián | observatorio del Roque (plan) | Sin hacer |
+| 10 | Leyenda de roca (Pok45) | Roca/Acero · Zekrom · 680 | leyenda de los Estratos | risco de Tibataje (plan) | Sin hacer |
+| 11 | Guardián del Tagoro (Pok202) | Infernal/Agua · Regirock · 580 | guardián | La Restinga (plan) | Sin hacer; tipo confirmado, sin ataque de vapor |
+| — | Guardiana del mar de nubes (Pok203) | **ya no es legendaria:** criatura rara Aire/Agua | — | el mar de nubes (plan) | Sin hacer |
+| — | Leyenda eléctrica | Jonay (fila 8) | leyenda del Rayo | Los Órganos (`HISTORIA.md`) | Cerrado |
 | — | El campeón | sorpresa | — | cima de la Liga | Decidido |
 
 **Propuestas para las que no tienen sitio.** Sin repetir mecánicas ya usadas (palanca, corrientes,
@@ -198,15 +198,15 @@ permafrost y apagón):
 | Leyenda | Sitio | Drama antes de verla | Mecánica para despertarla |
 | --- | --- | --- | --- |
 | Leyenda verde | La Laguna Grande, el claro de Garajonay | La niebla se cierra, se callan los pájaros y cae el primer fruto de oro de un árbol que nadie había visto | **Los frutos de oro:** en la niebla solo se ven sus luces; si se apaga uno, el bosque te devuelve al borde |
-| Jonay, que pasa a ser la leyenda eléctrica (Eléctrico/Roca, mismas estadísticas) | Los Órganos, la salida en barca desde Valle Gran Rey que ya prevé `ISLA-5.md` | Una tormenta cruza el mar cada noche desde Tenerife, y sus rayos hacen sonar las columnas como un órgano | **Contar la tormenta:** tras cada relámpago, cuentas los golpes que tarda el trueno (también se ven en pantalla) y acercas la barca hasta que luz y trueno coinciden |
+| Jonay, la leyenda eléctrica (Eléctrico/Veneno, decidido por el autor) | Los Órganos, la salida en barca desde Valle Gran Rey que ya prevé `ISLA-5.md` | Una tormenta cruza el mar cada noche desde Tenerife, y sus rayos hacen sonar las columnas como un órgano | **Contar la tormenta:** tras cada relámpago, cuentas los golpes que tarda el trueno (también se ven en pantalla) y acercas la barca hasta que luz y trueno coinciden |
 | Gara | Los Chorros de Epina, la fuente de siete caños (en la leyenda, Gara vio en su agua un mal presagio; de memoria, confianza media) | El agua se enturbia y tu reflejo deja de imitarte | Solo aparece si llevas a Jonay en el equipo: eran los dos amantes |
 | Guardián de las estrellas | El Roque de los Muchachos, de noche (la zona ya está hecha) | Las cúpulas del observatorio giran solas hacia el mismo punto | **La estrella que se mueve:** con el telescopio y las flechas buscas, entre las fijas, la que se desplaza; al centrarla, cae como un meteoro sobre el Roque |
 | Leyenda de roca | El risco de Tibataje (El Golfo), subiendo desde El Sabinar | La rama del Basalto pica la roca; de golpe para el viento y el risco respira | **Leer el viento:** las sabinas torcidas señalan entre la niebla el camino a una cornisa; los lagartos gigantes guardan la subida |
 | Guardián del Tagoro | Bajo el mar de La Restinga, buceando desde la barca del señor | El mar hierve y se vuelve verde, como en la erupción de 2011, con un brillo rojo abajo | El espejo de Hieltitan: hace falta una criatura de Agua o Hielo con fuerzas para enfriar la costra (la pregunta empieza en «No») |
 | Guardiana del mar de nubes | Malpaso, la cumbre de El Hierro, sobre el mar de nubes | Tu sombra gigante aparece en las nubes con un halo (el espectro de Brocken, que existe) y te imita… hasta que deja de hacerlo | Sigues a la sombra cuando ya no te copia; tras la Liga y con las siete pintaderas |
 
-- **Jonay como leyenda eléctrica** tapa el hueco sin una 13.ª legendaria. Eléctrico/Roca (por las columnas
-  de basalto) aún no existe y queda equilibrada: recibe 1,19 de daño medio.
+- **Jonay como leyenda eléctrica** tapa el hueco sin una 13.ª legendaria; el autor la hizo Eléctrico/Veneno
+  (2026-12-16).
 - **Cuándo:** todas tras la Liga, como dice el plan, menos Soulbiter, que el autor quiere antes. Ojo: suma
   670, y capturarla antes facilita mucho la Liga.
 
@@ -224,18 +224,14 @@ propuesta. Y además:
 
 ## 8. Preguntas para el autor
 
-**Sin contestar** (2026-12-15: el autor siguió con otra cosa). **Si no dice lo contrario, vale la A** de cada
-una, y se aplica cuando toque cada zona.
+**Contestadas el 2026-12-16** (detalle en `TAREAS-AUTOR.md`, «Definido, pendiente de desarrollo»):
 
-1. **El Guardián del Tagoro (fuego/agua):** **A, Infernal puro con un ataque de vapor (recomendada)**;
-   B, Infernal/Roca; C, Infernal/Agua pero sin poder capturarlo.
-2. **Los bichos flojos:** **A, Ninef evoluciona a 30 y 33, y Winstal, Ninfast y Beetlex salen de las zonas
-   de nivel 38 o más al llegar las nuevas (recomendada)**; B, además, subirles las estadísticas; C, dejarlo.
-3. **La leyenda eléctrica:** **A, Jonay pasa a serlo, como Eléctrico/Roca en Los Órganos (recomendada)**;
-   B, una 13.ª legendaria nueva; C, que el sexto pueblo no tenga criatura legendaria.
-4. **Gorstoll (670 y sin pega):** **A, su 2.ª evolución al 50 y fuera de la hierba hasta que haya pasivas
-   (recomendada)**; B, bajarle las estadísticas a unas 560; C, dejarlo.
+1. **Tagoro:** Infernal/Agua, sin ataque de vapor (el autor deja repetir tipos si cuadra con la historia).
+2. **Bichos:** Ninef evoluciona a 7 y 10 y sale en Lanzarote y Fuerteventura; Winstal y Ninfast, hasta Gran
+   Canaria; en La Gomera y La Palma, solo Cicadread, Beetlex y Escolper.
+3. **Leyenda eléctrica:** Jonay (Eléctrico/Veneno), pareja de Gara (Eléctrico), como Latios y Latias.
+4. **Gorstoll:** sigue con 670 y en la hierba, con las «ganas»: Ataque y Velocidad del 50 % al 100 % según los
+   golpes recibidos (barra 50 % → 70 %, 75 % → 85 %, 100 % → 100 %), con la Velocidad topada.
 
-Con las respuestas, el trabajo es corto y de coste bajo: cambios de datos en `juego.py` y en los encuentros,
-con las pruebas y `npm run equilibrio`. Los sitios de las leyendas, El Hierro y los fósiles se diseñan
-después, cada uno en su paso.
+Además: ninguna legendaria Común; Leyenda verde Planta/Bicho, de roca Roca/Acero, Guardián de las estrellas
+Oscuridad/Ancestral, y la del mar de nubes pasa a criatura rara Aire/Agua.
