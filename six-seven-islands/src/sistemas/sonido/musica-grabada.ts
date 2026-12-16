@@ -3,6 +3,8 @@
 // Las pistas van en src/assets/musica/<lista>/ y el build solo incluye las que haya.
 // Aquí, lo puro: qué lista toca y qué pista de la lista. El reproductor está en sonido.ts.
 
+import { TIPOS_GUARDIAN } from '../../data/liga';
+
 export const LISTAS = ['combate', 'importante', 'lugares'] as const;
 export type ListaMusica = (typeof LISTAS)[number];
 
@@ -14,7 +16,10 @@ export type ListaMusica = (typeof LISTAS)[number];
 export const ZONAS_CON_MUSICA: ReadonlySet<string> = new Set(['pueblo', 'capital', 'corralejo', 'puerto', 'betancuria', 'palmas', 'tejeda', 'agaete']);
 
 /** Combates importantes: líderes de gimnasio, la liga y los jefes de la facción enemiga. */
-export const esCombateImportante = (entrenador: string | null): boolean => !!entrenador && /^(lider|liga|jefe)-/.test(entrenador);
+export function esCombateImportante(entrenador: string | null): boolean {
+  if (!entrenador) return false;
+  return entrenador === 'amigo-liga' || Object.hasOwn(TIPOS_GUARDIAN, entrenador) || /^(lider|liga|jefe)-/.test(entrenador);
+}
 
 export interface Situacion {
   modo: string;
