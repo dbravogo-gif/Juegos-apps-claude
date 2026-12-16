@@ -7,6 +7,7 @@
 // experiencia. Con teclado: flechas para elegir, E, Enter o Espacio para confirmar y Esc para volver.
 
 import { brilloDe } from '../../arte/brillo';
+import { avisoCaja } from './aviso-caja';
 import { quienSaca } from './quien-saca';
 import type { Brillo } from '../../core/brillo';
 import {
@@ -34,7 +35,7 @@ import {
   type Texture,
 } from 'three/webgpu';
 import { CLIMAS, describirMovimiento } from '../../core/describir';
-import { agarrada, climaActual, debeRecargar, delAliado, esperaTransformacion, iniciarCombate, objetivoDe, objetoUtilEnCombate, reemplazar, resolverTurno, type Accion, type EstadoCombate, type Evento, type FichaCombate, type Ref, type Resultado, responderOferta } from '../../core/combate';
+import { agarrada, climaActual, debeRecargar, delAliado, esperaTransformacion, hayBrillanteSalvaje, iniciarCombate, objetivoDe, objetoUtilEnCombate, refsVivas, reemplazar, resolverTurno, type Accion, type EstadoCombate, type Evento, type FichaCombate, type Ref, type Resultado, responderOferta } from '../../core/combate';
 import { separar, soltarPiezas, trocear } from '../../arte/despiece';
 import { nombreDe } from '../../core/criatura';
 import { guardarCapturada, MAX_EQUIPO } from '../../core/caja';
@@ -232,7 +233,7 @@ interface RetoEnCurso {
  * Qué menú está abierto: el principal, los ataques, la mochila, el equipo, el cambio obligado, la
  * rival a la que atacar, o qué ataque olvidar para aprender uno nuevo (y su «¿seguro?»).
  */
-type Menu = 'raiz' | 'ataques' | 'mochila' | 'equipo' | 'forzado' | 'objetivo' | 'olvidar' | 'olvidar-si' | 'oferta' | 'oferta-equipo';
+type Menu = 'raiz' | 'confirmar-huida' | 'ataques' | 'mochila' | 'equipo' | 'forzado' | 'objetivo' | 'olvidar' | 'olvidar-si' | 'oferta' | 'oferta-equipo';
 
 interface Opcion {
   html: string;
@@ -1569,43 +1570,42 @@ export class Combate implements Subsistema {
         case 'objetoUsado': {
           const o = DATOS.objetos[ev.objeto];
           const nombre = o?.nombre ?? ev.objeto;
-          if (o?.tipo === 'captura') {
-            // El cubo vuela en arco hasta la salvaje, que encoge dentro con unas chispas, y cae a
-            // su plataforma (probador, 2026-11-25: antes no salía ningún cubo y la plataforma se
-            // quedaba vacía mientras se sacudía).
-            const hecho = { chispas: false };
-            this.encolar({
-              texto: `¡Lanzas un ${nombre}!`,
-              sonido: 'lanzar',
-              duracion: 1.1,
-              saltable: false,
-              empezar: () => {
-                this.quitarCuboCaptura();
-                this.cuboCaptura = figuraCubo(nivelCubo(ev.objeto), this.materialCubo);
-                this.cuboCaptura.position.copy(this.sitio(0)).setY(1);
-                this.arena.add(this.cuboCaptura);
-              },
-              animar: (t) => this.animarLanzamiento(t, hecho),
-            });
-          } else {
-            // Un remedio sobre la que está luchando le quita el estado de la ficha.
-            const uid = o?.tipo === 'remedio' && ev.objetivo !== null ? this.estado?.lados[ev.lado].equipo[ev.objetivo]?.uid : undefined;
-            this.encolar({
-              texto: ev.lado === 0 ? `Usas ${nombre}.` : `El entrenador usa ${nombre}.`,
-              duracion: 1,
-              saltable: true,
-              empezar: () => {
-                for (let p = 0; p < 4; p++) {
-                  if (!uid || this.uidEn[p] !== uid) continue;
-                  this.estadoVisto[p] = null;
-                  this.pintarChips(p);
-                }
-              },
-            });
-          }
+          if (o?.tipo === 'captura') break; // El evento de captura trae la posición de la presa.
+          // Un remedio sobre la que está luchando le quita el estado de la ficha.
+          const uid = o?.tipo === 'remedio' && ev.objetivo !== null ? this.estado?.lados[ev.lado].equipo[ev.objetivo]?.uid : undefined;
+          this.encolar({
+            texto: ev.lado === 0 ? `Usas ${nombre}.` : `El entrenador usa ${nombre}.`,
+            duracion: 1,
+            saltable: true,
+            empezar: () => {
+              for (let p = 0; p < 4; p++) {
+                if (!uid || this.uidEn[p] !== uid) continue;
+                this.estadoVisto[p] = null;
+                this.pintarChips(p);
+              }
+            },
+          });
           break;
         }
         case 'captura': {
+          const posicion = this.pos(ev.presa);
+          // El cubo vuela en arco hasta la salvaje, que encoge dentro con unas chispas, y cae a
+          // su plataforma (probador, 2026-11-25: antes no salía ningún cubo y la plataforma se
+          // quedaba vacía mientras se sacudía).
+          const hecho = { chispas: false };
+          this.encolar({
+            texto: `¡Lanzas un ${DATOS.objetos[ev.objeto].nombre}!`,
+            sonido: 'lanzar',
+            duracion: 1.1,
+            saltable: false,
+            empezar: () => {
+              this.quitarCuboCaptura();
+              this.cuboCaptura = figuraCubo(nivelCubo(ev.objeto), this.materialCubo);
+              this.cuboCaptura.position.copy(this.sitio(0)).setY(1);
+              this.arena.add(this.cuboCaptura);
+            },
+            animar: (t) => this.animarLanzamiento(t, hecho, posicion),
+          });
           // Se sacude el cubo, con la salvaje dentro.
           for (let i = 0; i < ev.sacudidas; i++) {
             this.encolar({
@@ -1618,12 +1618,13 @@ export class Combate implements Subsistema {
               },
             });
           }
-          const nombre = this.activa(1) ? nombreDe(this.activa(1)!, DATOS) : 'la criatura';
           if (ev.exito) {
+            const presa = this.estado!.capturada!;
+            const nombre = nombreDe(presa, DATOS);
             const cabe = this.partida.equipo.length < MAX_EQUIPO;
             // El cubo se queda cerrado en la plataforma y suelta unas chispas que suben.
-            this.encolar({ texto: `¡Has capturado a ${nombre}!`, sonido: 'captura', duracion: 1.6, saltable: true, empezar: () => this.chispasCubo(0xffe39a, 1) });
-            if (!cabe) this.encolar({ texto: 'Tu equipo está lleno: la mandas a la caja. La verás en el ordenador de cualquier refugio.', duracion: 2, saltable: true });
+            this.encolar({ texto: `¡Has capturado a ${nombre}!`, sonido: 'captura', duracion: 1.6, saltable: true, empezar: () => this.chispasCubo(posicion, 0xffe39a, 1) });
+            if (!cabe) this.encolar({ texto: avisoCaja(this.partida.caja, nombre, !!presa.brillante), duracion: 3, saltable: true });
           } else {
             // El cubo se abre y la salvaje sale de un rebote.
             this.encolar({
@@ -1631,10 +1632,10 @@ export class Combate implements Subsistema {
               sonido: 'escapa',
               duracion: 1.1,
               saltable: true,
-              empezar: () => this.chispasCubo(0xfffbe8, 0),
+              empezar: () => this.chispasCubo(posicion, 0xfffbe8, 0),
               animar: (t) => {
                 if (this.cuboCaptura) this.cuboCaptura.scale.setScalar(Math.max(0, 1 - t * 4));
-                this.luchadores[2]!.escala = rebote(t);
+                this.luchadores[posicion]!.escala = rebote(t);
                 if (t >= 1) this.quitarCuboCaptura();
               },
             });
@@ -1831,7 +1832,7 @@ export class Combate implements Subsistema {
           { html: boton('Equipo'), activa: (this.formato === 2 ? this.nPropias : e.lados[0].equipo.length) > 1, elegir: () => this.abrirMenu('equipo') },
           this.reto
             ? { html: boton('Rendirse'), activa: true, elegir: () => this.rendirse() }
-            : { html: boton('Huir'), activa: e.salvaje, elegir: () => this.enviar({ tipo: 'huir' }) },
+            : { html: boton('Huir'), activa: e.salvaje, elegir: () => hayBrillanteSalvaje(e) ? this.abrirMenu('confirmar-huida') : this.enviar({ tipo: 'huir' }) },
         ];
         {
           // La que se transforma (autor, 2026-11-30): no gasta el turno; después se elige el ataque.
@@ -1848,6 +1849,13 @@ export class Combate implements Subsistema {
             });
           }
         }
+        break;
+      case 'confirmar-huida':
+        texto = '✦ ¡Hay una criatura brillante! Si huyes, la perderás. ¿Quieres huir?';
+        this.opciones = [
+          { html: boton('Cancelar'), activa: true, elegir: () => this.abrirMenu('raiz') },
+          { html: boton('Huir'), activa: true, elegir: () => this.enviar({ tipo: 'huir' }) },
+        ];
         break;
       case 'ataques': {
         // Sin pistas en los botones (al autor no le gustaron, 2026-11-15): la tabla, con la T.
@@ -1877,13 +1885,15 @@ export class Combate implements Subsistema {
         const b = BOLSILLOS.find((x) => x.id === BOLSILLOS_COMBATE[this.bolsillo])!;
         texto = `◀ ${b.nombre} ▶ ¿Qué usas?`;
         const activo = e.lados[0].activos[0];
+        const puedeCapturar = e.salvaje && refsVivas(e, 1).length === 1;
+        if (b.id === 'cubos' && e.salvaje && !puedeCapturar) texto = '◀ Cubos ▶ Solo puedes capturar cuando quede una salvaje en pie.';
         this.opciones = this.objetosMochila().map((id) => {
           const n = this.partida.mochila[id];
           const o = DATOS.objetos[id];
           const captura = o.tipo === 'captura';
           return {
             html: boton(`${o.nombre} ×${n}`, o.descripcion),
-            activa: captura ? e.salvaje : objetoUtilEnCombate(e, 0, activo, id, DATOS),
+            activa: captura ? puedeCapturar : objetoUtilEnCombate(e, 0, activo, id, DATOS),
             elegir: () => (captura ? this.abrirBarra(id) : this.enviar({ tipo: 'objeto', objeto: id, objetivo: activo })),
           };
         });
@@ -2253,12 +2263,12 @@ export class Combate implements Subsistema {
    * altura de la salvaje (hasta 0,5), la salvaje encoge dentro con unas chispas (hasta 0,8) y el
    * cubo cae a su plataforma.
    */
-  private animarLanzamiento(t: number, hecho: { chispas: boolean }): void {
+  private animarLanzamiento(t: number, hecho: { chispas: boolean }, posicion: number): void {
     const cubo = this.cuboCaptura;
-    const l = this.luchadores[2];
+    const l = this.luchadores[posicion];
     if (!cubo || !l) return;
     const desde = this.sitio(0);
-    const hasta = this.sitio(2);
+    const hasta = this.sitio(posicion);
     const centro = l.alto * 0.5;
     const suelo = RADIO_CUBO * 1.05;
     girarCubo(cubo, this.reloj * (t < 0.8 ? 4 : 1.5));
@@ -2270,7 +2280,7 @@ export class Combate implements Subsistema {
     }
     if (!hecho.chispas) {
       hecho.chispas = true;
-      this.chispas(2, 0xfffbe8);
+      this.chispas(posicion, 0xfffbe8);
     }
     if (t < 0.8) {
       cubo.position.copy(hasta).setY(centro);
@@ -2283,8 +2293,8 @@ export class Combate implements Subsistema {
   }
 
   /** Chispas desde el cubo de captura (o desde la salvaje, si no hay cubo). */
-  private chispasCubo(color: number, sube: number): void {
-    this.chispas(2, color, sube, this.cuboCaptura?.position);
+  private chispasCubo(posicion: number, color: number, sube: number): void {
+    this.chispas(posicion, color, sube, this.cuboCaptura?.position);
   }
 
   private quitarCuboCaptura(): void {
