@@ -32,7 +32,7 @@ por turnos. Solo ordenador y teclado (2026-11-08). Meshy aprobado para el arte. 
    vuelos, cumbre ampliada, lava y hielo de Meshy, y Quetzaón en la sima (`six-seven-islands/TEIDE-Y-LIGA.md`).
    Meshy: 564 de los 1000 créditos.
 2. Del 2026-12-15 y 16: historia, online, objetos clave, fósiles y leyendas decididos; hechos Guayota, los ataques
-   especiales, O2 del online (presencia) y los objetos clave. Siguen O3 (retos) y los 2 contra 2; después
+   especiales, O2 del online (presencia), los objetos clave y el motor de O3. Siguen los 2 contra 2 y la pantalla de O3; después
    Soulbiter, El Hierro y la revisión completa (`six-seven-islands/ESTADO.md`).
 
 ## Pendiente del autor
