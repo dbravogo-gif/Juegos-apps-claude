@@ -46,7 +46,7 @@ import { perdidaPorDerrota } from '../../core/economia';
 import { BOLSILLOS, bolsilloDe, type IdBolsillo } from '../../data/bolsillos';
 import { vidaMaxima } from '../../core/estadisticas';
 import { gruposContra } from '../../core/tipos';
-import type { TipoInicial } from '../../data/pueblos';
+import { deQuien, type TipoInicial } from '../../data/pueblos';
 import { MaterialDiorama } from '../../arte/material';
 import { figuraCriatura } from '../../arte/criaturas3d';
 import { crearEscenarioEvolucion, type EscenarioEvolucion } from './escenario-evolucion';
@@ -400,7 +400,7 @@ export class Combate implements Subsistema {
           aliado: pareja.aliado,
           activosRival: [0, equipo.length],
           nombresRival: def.pareja.nombres,
-          nombreAliado: this.partida.amigos.amigo2 ?? 'Tu amigo',
+          nombreAliado: def.pareja.aliado?.nombre ?? this.partida.amigos.amigo2 ?? 'Tu amigo',
         });
         return;
       }
@@ -1919,7 +1919,7 @@ export class Combate implements Subsistema {
    */
   private pintarDueno(p: number, uid: string): void {
     const f = this.fichas[p]!;
-    const dueno = this.formato !== 2 ? '' : p === 0 ? 'Tuya' : p === 1 ? `De ${this.nombreAliado.replace(/^Tu /, 'tu ')}` : (this.nombresRival[this.duenoRival(uid)] ?? '');
+    const dueno = this.formato !== 2 ? '' : p === 0 ? 'Tuya' : p === 1 ? deQuien(this.nombreAliado) : (this.nombresRival[this.duenoRival(uid)] ?? '');
     f.dueno.textContent = dueno;
     f.dueno.hidden = !dueno;
     f.dueno.classList.toggle('aliada', p === 1);

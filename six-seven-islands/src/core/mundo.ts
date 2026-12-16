@@ -147,6 +147,8 @@ export type Condicion =
   | `recado:${string}`
   /** Haber pisado esa zona: `zona:<id>`. Cierra objetivos de «llega a…» sin depender de un combate evitable. */
   | `zona:${string}`
+  /** Tienes la reliquia de ese pueblo (HISTORIA.md; el id del pueblo, el de su inicial): `reliquia:<pueblo>`. */
+  | `reliquia:${string}`
   /** Has subido al faro con el farero y has visto la isla que no sale en los mapas. */
   | 'faro-visto'
   /** Has defendido la estatua ancestral de las dunas de tu rama enemiga (HISTORIA.md, Fuerteventura). */
@@ -158,6 +160,8 @@ export type Condicion =
   /** Ya conoces a Chano, en Corralejo. */
   | 'chano-conocido'
   | 'repartidor-recibido'
+  /** Los vulcanólogos del Teneguía te han dado su disco, tras el 2 contra 2 (Fuencaliente). */
+  | 'disco-teneguia'
   /** Has conocido al segundo amigo en el Roque Nublo (HISTORIA.md, Gran Canaria). */
   | 'amigo2-conocido'
   /** Has vencido a los dos líderes de Gran Canaria en el terrero: la pintadera entera. */

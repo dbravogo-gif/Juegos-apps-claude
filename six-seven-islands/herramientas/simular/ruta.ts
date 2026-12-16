@@ -89,8 +89,10 @@ export const RECORRIDOS: readonly Recorrido[] = [
       { zona: 'cristianos', entrenadores: [o('surfista-cristianos'), o('turista-cristianos'), o('pescadora-cristianos')] },
       { zona: 'gigantes', entrenadores: [o('escaladora-gigantes'), o('pescador-gigantes'), o('montanero-gigantes')] },
       { zona: 'canadas', entrenadores: [o('geologa-canadas'), o('astronomo-canadas'), o('guarda-canadas')] },
+      // Visto el Sello, de vuelta a Anaga: el 2 contra 2 de Chinamada (se puede dejar para más tarde).
+      { zona: 'anaga', entrenadores: [o('soldado-chinamada-1')] },
     ],
-    jefes: ['lider-agua'],
+    jefes: ['lider-agua', 'soldado-chinamada-1'],
   },
   // La Gomera (ISLA-5.md): San Sebastián, Hermigua y Agulo, Garajonay, Agando y Chipude con su gimnasio, y Valle Gran Rey.
   {
@@ -114,11 +116,11 @@ export const RECORRIDOS: readonly Recorrido[] = [
       { zona: 'garafia', entrenadores: [o('pastor-garafia'), o('lenador-garafia'), o('cabrero-garafia'), o('guarda-pinar')] },
       { zona: 'llanos', entrenadores: [o('platanero-plantacion'), o('agricultor-tuneras'), o('pescador-tazacorte'), o('surfista-tazacorte'), o('platanero-llanos'), o('senderista-cumbre')] },
       { zona: 'caldera', entrenadores: [o('guarda-caldera'), o('senderista-caldera'), o('botanica-caldera'), o('escaladora-caldera'), o('montanero-caldera')] },
-      { zona: 'fuencaliente', entrenadores: [o('bodeguero-fuencaliente'), o('geologo-fuencaliente'), o('vendimiadora-fuencaliente'), o('salinero-fuencaliente'), o('farero-fuencaliente')] },
+      { zona: 'fuencaliente', entrenadores: [o('bodeguero-fuencaliente'), o('geologo-fuencaliente'), o('vendimiadora-fuencaliente'), o('salinero-fuencaliente'), o('farero-fuencaliente'), o('vulcanologa-teneguia')] },
       { zona: 'gimnasio-caldera', entrenadores: [f('aprendiz-planta-1'), f('aprendiz-planta-2'), f('aprendiz-planta-3'), f('lider-planta')] },
       { zona: 'roque', entrenadores: [o('astronomo-roque'), o('fotografo-roque'), o('excursionista-roque'), o('montanera-roque')] },
     ],
-    jefes: ['lider-planta'],
+    jefes: ['vulcanologa-teneguia', 'lider-planta'],
   },
   // De vuelta en Tenerife (TEIDE-Y-LIGA.md): la puerta del Sello, el corazón del Teide, la cumbre y la Liga.
   {
@@ -144,4 +146,4 @@ export const RECORRIDOS: readonly Recorrido[] = [
 ];
 
 /** Los entrenadores que no se luchan por separado (van con otro en un dos contra dos). */
-export const SOLO_EN_PAREJA: ReadonlySet<string> = new Set(['lider-electrico', 'comandante-sello']);
+export const SOLO_EN_PAREJA: ReadonlySet<string> = new Set(['lider-electrico', 'comandante-sello', 'soldado-chinamada-2', 'vulcanologo-teneguia']);

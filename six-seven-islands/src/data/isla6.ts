@@ -505,6 +505,8 @@ export const ISLA_6: DefIsla = {
         { id: 'vendimiadora-fuencaliente', x: 30, y: 17, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'Las viñas de aquí crecen en el picón, cada una en su hoyo. ¡Y mis criaturas, en la lava!' },
         { id: 'salinero-fuencaliente', x: 14, y: 19, mira: 'o', entrenador: { vision: 3, obligatorio: false }, frase: 'La sal de estas salinas la hace el sol y el viento. Lo mío lo hacen mis criaturas.' },
         { id: 'farero-fuencaliente', x: 22, y: 23, mira: 'e', entrenador: { vision: 3, obligatorio: false }, frase: 'Desde el faro se ven pasar los barcos y, los días claros, El Hierro. ¿No me crees? ¡Lucha!' },
+        { id: 'vulcanologa-teneguia', x: 26, y: 23, mira: 'o', entrenador: { vision: 1, obligatorio: false } },
+        { id: 'vulcanologo-teneguia', x: 26, y: 24, mira: 'o' },
         { id: 'guia-fuencaliente', x: 17, y: 16, mira: 'e', frase: 'Las salinas, el faro y el volcán: aquí se acaba la isla. Más al sur solo queda el mar… y El Hierro.' },
         { id: 'vecina-fuencaliente', x: 18, y: 9, mira: 'n', frase: 'Aquí la tierra es negra y caliente. Las uvas salen dulces, y las criaturas, con mal genio.' },
       ],

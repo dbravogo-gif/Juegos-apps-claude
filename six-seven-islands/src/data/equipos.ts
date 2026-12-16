@@ -56,9 +56,11 @@ export function equipoDeEntrenador(id: string, entrenadores: Readonly<Record<str
         ? [crear(formaAlNivel(DATOS, ESPECIE_INICIAL[inicialDelRival(inicial)]!, def.rival.nivel), def.rival.nivel), ...(def.rival.extra ?? []).map((e) => crear(e.especie, e.nivel))]
         : def.equipo.map((e) => crear(e.especie, e.nivel));
   if (!def.pareja) return { rivales };
-  const delOtro = (entrenadores[def.pareja.entrenador]?.equipo ?? []).map((e) => crear(e.especie, e.nivel));
+  // El otro, con su equipo como si luchara solo (un soldado de la rama, con las de su pueblo).
+  const delOtro = equipoDeEntrenador(def.pareja.entrenador, entrenadores, inicial, rng).rivales;
+  if (def.pareja.aliado) return { rivales, pareja: { delOtro, aliado: def.pareja.aliado.equipo.map((e) => crear(e.especie, e.nivel)) } };
   const tipo = inicialesDeAmigos(inicial)[0]!;
-  const nivel = def.pareja.nivelAliado;
+  const nivel = def.pareja.nivelAliado ?? 1;
   const aliado = [crear(formaAlNivel(DATOS, ESPECIE_INICIAL[tipo] ?? ESPECIE_INICIAL.roca!, nivel), nivel), ...(def.pareja.extraAliado ?? []).map((e) => crear(e.especie, e.nivel))];
   return { rivales, pareja: { delOtro, aliado } };
 }

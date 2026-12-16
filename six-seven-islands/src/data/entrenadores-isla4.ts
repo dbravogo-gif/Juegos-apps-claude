@@ -244,4 +244,22 @@ export const ENTRENADORES_ISLA4: Readonly<Record<string, DefEntrenador>> = {
     premio: 1900,
     tras: 'La puerta del Teide está al pie del volcán, sube por el camino. Pero no la vas a poder abrir: nadie puede.',
   },
+  // El 2 contra 2 de Chinamada (ONLINE.md, O5; HISTORIA.md): dos de tu rama desentierran la reliquia de su pueblo
+  // en las casas-cueva, desde que has visto el Sello. Te acompaña la vecina, de la máquina y con criaturas flojas
+  // (cuando haya O5 en línea, podrá ser un amigo). Al vencer, la vecina te da la reliquia (guion-isla4.ts).
+  'soldado-chinamada-1': {
+    equipo: [],
+    rama: { niveles: [44, 45] },
+    premio: 3000,
+    tras: '',
+    pregunta: true,
+    pareja: {
+      entrenador: 'soldado-chinamada-2',
+      nombres: ['La soldado', 'El soldado'],
+      aliado: { nombre: 'La vecina de Chinamada', equipo: [{ especie: 'c004-3', nivel: 40 }, { especie: 'c017-2', nivel: 39 }] },
+    },
+    luego: 'vecina-chinamada',
+    alVencer: ['¡Vale, vale! Nos vamos. Pero el jefe se va a enterar de esto.', '(Los dos soldados de {rama} huyen monte arriba y dejan el agujero abierto en la roca.)'],
+  },
+  'soldado-chinamada-2': { equipo: [], rama: { niveles: [44, 46] }, premio: 0, tras: '' },
 };

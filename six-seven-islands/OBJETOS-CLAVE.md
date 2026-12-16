@@ -84,3 +84,10 @@ condiciones y solo se hacen visibles. Ningún cierre nuevo en zonas sin historia
   el mago, al perder, dice que sus criaturas ya apartan las piedras.
 - **Partidas guardadas más allá de un cierre nuevo:** al cargar, reciben su condición y no se quedan al otro
   lado (`MIGRACIONES`). Lo vigila `tests/llaves.test.ts`, que también prueba que los dos cierres cortan el paso.
+
+## Las reliquias (2026-12-16)
+
+Las seis reliquias de los pueblos (`RELIQUIAS`, en `src/data/pueblos.ts`) son llaves como las demás. Cada una
+sale con su condición `reliquia:<pueblo>`. Hoy solo se gana una: la de la rama que te persigue, en Chinamada
+(Anaga), tras el 2 contra 2. Dónde van las demás lo decide el autor (`TAREAS-AUTOR.md`).
+

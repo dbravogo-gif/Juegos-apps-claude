@@ -1,7 +1,9 @@
 // Diálogos de la isla 4, Tenerife (2026-11-30), por id de personaje (src/core/guion.ts). Los
 // personajes sin diálogo aquí dicen su `frase` del mapa.
 
-import type { Guion } from '../core/guion';
+import type { Guion, Variante } from '../core/guion';
+import type { Condicion } from '../core/mundo';
+import { PUEBLOS, puebloQueTePersigue, RELIQUIAS, type TipoInicial } from './pueblos';
 
 export const GUION_ISLA4: Guion = {
   'marinero-santacruz': [
@@ -282,5 +284,56 @@ export const GUION_ISLA4: Guion = {
   ],
   'tendero-radazul': [
     { dialogo: { lineas: [{ quien: 'Tendero', texto: '¡Buenas! Para bucear, pociones. Las criaturas del fondo pegan fuerte.' }] } },
+  ],
+  // El 2 contra 2 de Chinamada (entrenadores-isla4.ts): los soldados cavan y la vecina va contigo.
+  'soldado-chinamada-1': [
+    {
+      sin: 'listo:soldado-chinamada-1',
+      dialogo: {
+        lineas: [
+          { quien: 'Soldado de {rama}', texto: '¿Otra vez tú? Lárgate: aquí no hay nada que ver.' },
+          { texto: '(Junto a las casas-cueva, los dos soldados han abierto un agujero en la roca. Dentro, algo brilla.)' },
+          { quien: 'Vecina de Chinamada', texto: '¡Están cavando en nuestras cuevas! Ahí guardaban los antiguos lo que más querían.' },
+          { quien: 'Vecina de Chinamada', texto: 'Sola no puedo con los dos. Contigo, sí: ¡yo también lucho!' },
+        ],
+        pregunta: { quien: 'Soldado de {rama}', texto: '¿Dos contra dos? Si antes quieres curarte, la aguadora está monte arriba.' },
+        siPorDefecto: true,
+        efecto: { condicion: 'listo:soldado-chinamada-1' },
+        tras: [{ quien: 'Soldado de {rama}', texto: '¡Pues venga! Lo que hay en esa roca es de nuestro pueblo.' }],
+      },
+    },
+    { dialogo: { lineas: [{ quien: 'Soldado de {rama}', texto: '¿Vienes o no? Tenemos prisa.' }] } },
+  ],
+  'soldado-chinamada-2': [{ dialogo: { lineas: [{ quien: 'Soldado de {rama}', texto: 'Habla con mi compañera, que es la que manda.' }] } }],
+  'vecina-chinamada': [
+    // Al echarlos, la reliquia que desenterraban: la de su pueblo, que depende de tu inicial (pueblos.ts).
+    ...(Object.keys(PUEBLOS) as TipoInicial[]).map((tuya): Variante => {
+      const suyo = puebloQueTePersigue(tuya);
+      return {
+        inicial: tuya,
+        con: 'vencido:soldado-chinamada-1',
+        sin: `reliquia:${suyo}` as Condicion,
+        dialogo: {
+          lineas: [
+            { quien: 'Vecina de Chinamada', texto: '¡Se han ido! Y lo que buscaban sigue en el agujero…' },
+            { texto: `(La vecina mete la mano en la roca y saca la ${RELIQUIAS[suyo].nombre.toLowerCase()}. ${RELIQUIAS[suyo].descripcion})` },
+            { quien: 'Vecina de Chinamada', texto: `Es de ${PUEBLOS[suyo].nombre}. Los antiguos la escondieron aquí para que nadie la usara contra los otros pueblos.` },
+            { quien: 'Vecina de Chinamada', texto: 'Llévatela tú. Mi abuela decía que las seis reliquias juntas encienden los círculos de las leyendas.' },
+            { texto: `Recibes la reliquia: ${RELIQUIAS[suyo].nombre}.` },
+          ],
+          efecto: { condicion: `reliquia:${suyo}` as Condicion },
+        },
+      };
+    }),
+    { con: 'vencido:soldado-chinamada-1', dialogo: { lineas: [{ quien: 'Vecina de Chinamada', texto: 'Guarda bien esa reliquia. Aquí ya no vuelven: les hemos dado un buen susto.' }] } },
+    {
+      con: 'sello-visto',
+      dialogo: {
+        lineas: [
+          { quien: 'Vecina de Chinamada', texto: '¡Hay dos soldados cavando junto a las casas-cueva! Llevan uniforme, como los que andan por las islas.' },
+          { quien: 'Vecina de Chinamada', texto: 'Si vas a echarlos, voy contigo. Habla con ellos.' },
+        ],
+      },
+    },
   ],
 };

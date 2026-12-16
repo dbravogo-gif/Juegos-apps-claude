@@ -199,4 +199,20 @@ export const ENTRENADORES_ISLA6: Readonly<Record<string, DefEntrenador>> = {
       'Ya puedes subir por el sendero del este al Roque de los Muchachos. Arriba, entre las nubes, alguien pregunta por ti.',
     ],
   },
+  // El 2 contra 2 del Teneguía (ONLINE.md, O5; HISTORIA.md): dos vulcanólogos que solo dejan acercarse al
+  // volcán por parejas. Te acompaña el farero, de la máquina y con criaturas flojas. Opcional; el premio, un disco.
+  'vulcanologa-teneguia': {
+    equipo: [{ especie: 'c083', nivel: 49 }, { especie: 'c048-1', nivel: 49 }],
+    premio: 3200,
+    tras: '',
+    pregunta: true,
+    pareja: {
+      entrenador: 'vulcanologo-teneguia',
+      nombres: ['La vulcanóloga', 'El vulcanólogo'],
+      aliado: { nombre: 'El farero', equipo: [{ especie: 'c067-2', nivel: 45 }, { especie: 'c003-3', nivel: 44 }] },
+    },
+    luego: 'vulcanologa-teneguia',
+    alVencer: ['¡Qué manera de luchar! El volcán ni se ha movido, pero nosotros hemos temblado.'],
+  },
+  'vulcanologo-teneguia': { equipo: [{ especie: 'c013-3', nivel: 49 }, { especie: 'c062-2', nivel: 48 }], premio: 0, tras: '' },
 };

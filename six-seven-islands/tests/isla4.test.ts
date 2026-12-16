@@ -90,6 +90,12 @@ describe('Tenerife (isla 4), fases 1 y 2', () => {
       // Los del Teide por dentro y los de la Liga se juegan tras La Palma: sus niveles, en
       // tests/teide.test.ts y tests/liga.test.ts.
       if (id in ENTRENADORES_TEIDE || id in ENTRENADORES_LIGA) continue;
+      // Los de la rama (el 2 contra 2 de Chinamada) salen tras ver el Sello, ya al final de Tenerife, con las de su pueblo.
+      if (def.rama) {
+        for (const n of def.rama.niveles) expect(n, id).toBeGreaterThanOrEqual(40);
+        for (const n of def.rama.niveles) expect(n, id).toBeLessThanOrEqual(46);
+        continue;
+      }
       expect(def.equipo.length, id).toBeGreaterThan(0);
       for (const e of def.equipo) {
         expect(DATOS.especies[e.especie], e.especie).toBeDefined();

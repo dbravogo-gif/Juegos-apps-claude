@@ -30,8 +30,16 @@ export interface DefEntrenador {
    * Lucha junto a otro entrenador, dos contra dos, y tú con tu segundo amigo al lado (los líderes del
    * terrero de Agaete). El amigo lleva la primera de las iniciales que quedan, evolucionada a
    * `nivelAliado`, y `extraAliado`. `nombres`: quién saca a cada rival (este y el otro).
+   * Con `aliado`, te acompaña otra persona, de la máquina, con su equipo (los 2 contra 2 de Anaga y
+   * Fuencaliente; ONLINE.md, O5: más adelante, un amigo en línea ocupará su sitio).
    */
-  pareja?: { entrenador: string; nombres: [string, string]; nivelAliado: number; extraAliado?: readonly { especie: string; nivel: number }[] };
+  pareja?: {
+    entrenador: string;
+    nombres: [string, string];
+    nivelAliado?: number;
+    extraAliado?: readonly { especie: string; nivel: number }[];
+    aliado?: { nombre: string; equipo: readonly { especie: string; nivel: number }[] };
+  };
   /** Un soldado de la rama que te persigue: lucha con criaturas de su pueblo, a estos niveles. */
   rama?: { niveles: readonly number[] };
   /** Quien te habla nada más acabar lo que dice el vencido (el segundo amigo, tras el comandante). */
@@ -102,6 +110,9 @@ const OFICIO: Readonly<Record<string, string>> = {
   guardiana: 'Guardiana',
   operario: 'Operario',
   geologo: 'Geólogo',
+  // Los del 2 contra 2 del Teneguía (Fuencaliente, La Palma).
+  vulcanologa: 'Vulcanóloga',
+  vulcanologo: 'Vulcanólogo',
   pastora: 'Pastora',
   alfarera: 'Alfarera',
   // Valle Gran Rey.

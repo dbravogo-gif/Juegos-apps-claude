@@ -29,6 +29,20 @@ export const PUEBLOS: Readonly<Record<TipoInicial, DefPueblo>> = {
   electrico: { nombre: 'los Hijos del Rayo', ataca: 'tierra', rama: 'La Corriente', comandante: 'Airam' },
 };
 
+/**
+ * La reliquia de cada pueblo (HISTORIA-DUDAS.md, «Cerrado después»; autor, 2026-12-15): un objeto que le dio
+ * poder en su momento. Seis encienden los círculos de las leyendas. Se consiguen en momentos de la historia;
+ * por ahora, la de la rama que te persigue, en Anaga (Chinamada).
+ */
+export const RELIQUIAS: Readonly<Record<TipoInicial, { nombre: string; descripcion: string }>> = {
+  planta: { nombre: 'Lágrima de drago', descripcion: 'Savia de drago endurecida, roja como la sangre. La reliquia de los Hijos del Sol.' },
+  infernal: { nombre: 'Tabona de obsidiana', descripcion: 'Un cuchillo de cristal volcánico, negro y afilado. La reliquia de los Hijos de los Volcanes.' },
+  roca: { nombre: 'Molino de mano', descripcion: 'Dos piedras redondas para moler grano, de los antiguos. La reliquia de los Hijos de los Estratos.' },
+  tierra: { nombre: 'Cuenco de la calima', descripcion: 'Un cuenco de barro lleno de arena del Sáhara que nunca se vacía. La reliquia de los Hijos de la Calima.' },
+  agua: { nombre: 'Bucio de la marea', descripcion: 'Una caracola grande que suena a mar aunque no la soples. La reliquia de los Hijos de la Marea.' },
+  electrico: { nombre: 'Piedra del rayo', descripcion: 'Una piedra que un relámpago vidrió por dentro; en la mano, cosquillea. La reliquia de los Hijos del Rayo.' },
+};
+
 /** La inicial de tu rival: la del pueblo al que ataca el tuyo, que te gana en tipos. */
 export function inicialDelRival(tuya: TipoInicial): TipoInicial {
   return PUEBLOS[tuya].ataca;
@@ -52,6 +66,12 @@ export function deRama(rama: string): string {
   if (a === 'el') return `del ${resto.join(' ')}`;
   if (['la', 'los', 'las'].includes(a)) return `de ${a} ${resto.join(' ')}`;
   return `de ${rama}`;
+}
+
+/** «De tu amigo», «De la vecina de Chinamada», «Del farero»: de quién es la criatura aliada en el 2 contra 2. */
+export function deQuien(nombre: string): string {
+  if (nombre.startsWith('El ')) return `Del ${nombre.slice(3)}`;
+  return `De ${nombre.replace(/^(Tu|La|Los|Las) /, (m) => m.toLowerCase())}`;
 }
 
 /** El pueblo cuya rama te persigue: el que ataca al tuyo. */
