@@ -169,6 +169,8 @@ export const ENTRENADORES_ISLA1: Readonly<Record<string, DefEntrenador>> = {
       'Toma: la pintadera de Lanzarote. Con ella, todo el archipiélago sabrá que has vencido al gimnasio de Roca.',
       'Esta pintadera es una pieza de algo más grande. Guárdala bien: hay quien lleva años buscándolas.',
       '({nombre} recibe la pintadera de Lanzarote.)',
+      'Y llévate este estuche: caben siete pintaderas. Te harán falta todas.',
+      '({nombre} recibe el Estuche de pintaderas.)',
       'Ve al puerto: con la pintadera, el marinero te llevará a Fuerteventura.',
     ],
     medalla: 1,

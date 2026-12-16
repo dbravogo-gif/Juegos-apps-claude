@@ -153,6 +153,7 @@ export const ISLA_3: DefIsla = {
       nombre: 'Guayadeque',
       origen: { x: 72, y: 61 },
       hierbaObligatoria: true,
+      cierre: { condicion: 'derrumbe-guayadeque', aviso: 'Un derrumbe tapa la subida a las cumbres. Un vecino dice que los del gimnasio Eléctrico de Las Palmas abren estas piedras de una descarga.', forma: 'derrumbe' },
       personajes: [
         { id: 'cabrero-guayadeque', x: 9, y: 16, mira: 's', entrenador: { vision: 6, obligatorio: true }, frase: 'Mis cabras suben por estas paredes como si nada. ¿Y tú, subes o luchas?' },
         { id: 'excursionista-guayadeque', x: 8, y: 16, mira: 's', entrenador: { vision: 6, obligatorio: true }, frase: 'He bajado a comer a la cueva del restaurante. ¡Y ahora toca bajar la comida luchando!' },
@@ -208,8 +209,8 @@ export const ISLA_3: DefIsla = {
         '#:""""""":T::,,,RRRR:#########',
         '#:"""""""::::,,,RRRR:#########',
         '#::::::::::::,,,RRRR:#########',
-        ',,,,,,,,,,,,,,,,:d:::#########',
-        ',,,T,,,,,,,,,,,,:::::#########',
+        ',X,,,,,,,,,,,,,,:d:::#########',
+        ',X,T,,,,,,,,,,,,:::::#########',
         '#::::::::::::::::::::#########',
         '##############################',
         '##############################',

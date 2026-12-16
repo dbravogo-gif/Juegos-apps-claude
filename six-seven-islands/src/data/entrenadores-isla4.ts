@@ -130,7 +130,8 @@ export const ENTRENADORES_ISLA4: Readonly<Record<string, DefEntrenador>> = {
   'mago-tegueste': {
     equipo: [{ especie: 'c012-3', nivel: 37 }, { especie: 'c007-3', nivel: 37 }, { especie: 'c037-2', nivel: 38 }],
     premio: 1900,
-    tras: '¡Eres de los nuestros! Ven a la romería y come lo que quieras. Luego, baja a Santa Cruz: dicen que la guagua del sur vuelve a salir pronto.',
+    // El desprendimiento de la autopista (OBJETOS-CLAVE.md, #8): al vencerle, lo despejan sus criaturas.
+    tras: '¡Eres de los nuestros! Mis criaturas ya están apartando las piedras de la autopista del sur. Baja a Santa Cruz: la guagua vuelve a salir.',
   },
   // Fase 3: Radazul, la primera parada de la guagua 111 al sur.
   'regatista-radazul': {

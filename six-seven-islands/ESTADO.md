@@ -21,7 +21,7 @@ repartidos y estilo A, B (a dos tonos) o C al azar, sin los monocromos (2026-12-
    ataques dudosos, Beetlex fuera de la hierba, la regla de pueblos y los ataques especiales (`ATAQUES-ESPECIALES.md`).
 2. El online: O2 hecho (se ve a todos los de tu isla; `ONLINE.md`). Falta que el autor pegue las reglas;
    después, O3 (retos 1 contra 1).
-3. Construir lo decidido, por orden: objetos clave (núcleo y llaves visibles; luego los cierres de ayuda), los
+3. Hechos los objetos clave (2026-12-16, `OBJETOS-CLAVE.md`). Siguen, por orden: O3, los
    2 contra 2 de Anaga y Fuencaliente (O5 pide aliado humano en el motor), la entrega 1 del combate visual
    (espera a ChatGPT, salvo sacar la presentación de `combate.ts`).
 4. Después: Soulbiter (la Liga pide El Hierro), El Hierro (subida a La Dehesa), Abisnoon con el buceo de

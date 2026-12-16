@@ -4,7 +4,20 @@ Lo único que hay que mirar: todo lo que le falta al autor está aquí, y Claude
 añade al surgir. Enlace fijo, que va en cada mensaje:
 https://github.com/dbravogo-gif/Juegos-apps-claude/blob/main/six-seven-islands/TAREAS-AUTOR.md
 
-Actualizado: 2026-12-15.
+Actualizado: 2026-12-16.
+
+## Primero: lo que más ayuda, por orden
+
+Lo que desbloquea trabajo o pruebas. El detalle de cada cosa está más abajo, en su sección.
+
+1. **Pegar las reglas de Firebase (2 minutos).** Sin ellas el online no funciona: el menú «En línea» dirá «la base de
+   datos no da permiso». Pasos en la sección 1, «El online».
+2. **Probar el online con un amigo (1 a 5),** en cuanto estén las reglas: veros andar en la misma isla.
+3. **Subir el .glb de Guayota** («Pok44. Guayota»): llegó solo la imagen, y sin el modelo no puedo meterlo en su
+   cámara del Teide. Enlace en la sección 2.
+4. **La segunda opinión de ChatGPT sobre el combate visual:** la entrega 1 la espera. Sección 1, «El combate visual».
+5. **Tus 4 fósiles** (8 formas): sin ellos el informático del museo no tiene qué revivir. Sección 1, «Tus fósiles».
+6. **Probar el Teide y la Liga (1 a 5),** con el modo desarrollador: sección 6, la parte «Nuevo».
 
 ## 1. Decidir
 
@@ -71,9 +84,8 @@ Actualizado: 2026-12-15.
   https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/criaturas/meshy
   Dime cuáles son fósiles. Los revive el informático del museo de Lanzarote desde la cuarta medalla, con tres
   esquirlas de obsidiana cada uno.
-- **La historia, casi cerrada (2026-12-15):** lo decidido está en `HISTORIA.md`. Quedan tres cosas en
-  `HISTORIA-DUDAS.md`, con mi propuesta: el **nombre del señor**, **qué cuenta el líder de El Hierro** y **qué
-  son las seis reliquias**. Contesta «vale» o cámbialas.
+- **La historia, cerrada (2026-12-15):** el señor es **Don Tanausú**, y aceptaste mi propuesta para el líder de
+  El Hierro y las seis reliquias (`HISTORIA.md`). Solo queda revisar la Liga al jugarla (`HISTORIA-DUDAS.md`).
 - **D3, la dificultad:** se verá más adelante.
 - **Lanzarote:** qué entrenadores y zonas de captura hay que mejorar.
 - **Los dos gimnasios que faltaban (2026-12-14): los he hecho con mi recomendación,** porque no podías
@@ -92,10 +104,13 @@ Actualizado: 2026-12-15.
   hasta vencer a su soldado. La historia es mi propuesta. Para probarla: Modo desarrollador → Viajar a
   otra isla → Tenerife, y en Las Cañadas, a la puerta del Sello. Puntúa de 1 a 5: ¿se entienden las
   bocas sin explicación? ¿La cueva se hace larga o corta?
-- **Objetos clave (2026-12-15), decidido** (`OBJETOS-CLAVE.md`): sí, sin cargar el mapa; el gimnasio Eléctrico,
-  obligatorio; en Fuerteventura, solo el calco de la arqueóloga. Como pediste que no todo sean puertas, dos
-  cierres son de ayuda: un desprendimiento en la autopista que despeja el mago de Tegueste (la guagua al sur) y
-  un derrumbe en Guayadeque que abre el último aprendiz del gimnasio Eléctrico. Sin construir aún.
+- **Objetos clave (2026-12-16), hechos** (`OBJETOS-CLAVE.md`, «Cómo quedó»): ocho llaves en la mochila (bolsillo
+  «Objetos clave»), cada una con lo que abre, y tus partidas guardadas ya tienen las que ganaste. Cierres nuevos:
+  el calco de la arqueóloga para bajar a Ajuy, el derrumbe de Guayadeque (lo abre el último aprendiz del gimnasio
+  Eléctrico, que así es obligatorio) y el desprendimiento de la autopista (el mago de Tegueste). **Cambiado sin
+  preguntarte:** de las 13 propuestas dejé fuera el billete del teleférico y el Sello incompleto, porque no abrían
+  nada nuevo. **Pruébalo (1 a 5):** Menú → Mochila → ← → hasta «Objetos clave»: ¿se entiende qué es cada una? Y en
+  Gran Canaria, ¿el derrumbe de Guayadeque se ve como piedras que tapan el paso?
 - **Gimnasios, cómo hacerlos mejor (2026-12-14), estudio en `../investigacion/13-gimnasios-herramientas.md`.**
   Recomiendo, gratis: una ficha de una página por gimnasio (mecánica, qué enseña cada aprendiz, giro y examen)
   y una prueba que resuelva cada puzle sola (dice si tiene solución, cuántos pasos pide y si hay atajos). Los

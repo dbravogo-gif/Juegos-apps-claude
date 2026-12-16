@@ -698,7 +698,10 @@ export class Menu implements Subsistema {
             },
           };
         });
-        if (!objetos.length) this.opciones = [{ texto: 'Vacío', activa: false, elegir: () => undefined }];
+        // Los objetos clave que son el espejo de una condición (core/llaves.ts): se ven y se leen.
+        if (b.id === 'clave' && !destino)
+          for (const l of this.partida.llaves()) this.opciones.push({ texto: l.nombre, activa: true, dato: `llave:${l.id}`, elegir: () => undefined });
+        if (!this.opciones.length) this.opciones = [{ texto: 'Vacío', activa: false, elegir: () => undefined }];
         break;
       }
       case 'objetivo': {
@@ -1797,6 +1800,10 @@ export class Menu implements Subsistema {
   /** Lo que se cuenta del objeto elegido en la mochila (o del bolsillo vacío). */
   private textoObjeto(o: Opcion | undefined): HTMLElement[] {
     if (typeof o?.dato !== 'string') return [el('p', 'menu-ayuda', BOLSILLOS[this.bolsillo].vacio)];
+    if (o.dato.startsWith('llave:')) {
+      const l = this.partida.llaves().find((x) => `llave:${x.id}` === o.dato);
+      return l ? [el('h2', undefined, l.nombre), el('p', 'menu-ayuda', l.texto), el('p', 'menu-dato', 'Un objeto importante: no se gasta.')] : [];
+    }
     const obj = DATOS.objetos[o.dato];
     const tecnica = obj.tipo === 'tecnica';
     const uso =

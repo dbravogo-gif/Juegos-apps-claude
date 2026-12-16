@@ -1,7 +1,7 @@
 // Fuerteventura (2026-11-13; ISLA-2.md): de Corralejo a Morro Jable, con Tindaya y Cofete. Desde el
 // muelle se llega a todo; las zonas se tocan; los entrenadores ven por donde se pasa.
 import { describe, expect, it } from 'vitest';
-import { alcanzables, clave, construirInterior, construirMundo, deClave, transitable, vision, DE_ENCUENTROS } from '../src/core/mundo';
+import { alcanzables, clave, construirInterior, construirMundo, deClave, transitable, vision, DE_ENCUENTROS , type Condicion } from '../src/core/mundo';
 import { interactuar, crearExploracion } from '../src/core/explorar';
 import { ISLAS, FUERTEVENTURA, LANZAROTE } from '../src/data/islas';
 import { ISLA_2, PUERTAS_ISLA2 } from '../src/data/isla2';
@@ -12,7 +12,9 @@ const m = construirMundo(ISLA_2);
 const zona = (id: string) => m.zonas.get(id)!;
 const enIsla = (z: string, x: number, y: number) => clave(zona(z).origen.x + x, zona(z).origen.y + y);
 const llegada = enIsla(FUERTEVENTURA.llegada.zona, FUERTEVENTURA.llegada.x, FUERTEVENTURA.llegada.y);
-const r = alcanzables(m, [llegada]);
+// Con los cierres de ayuda abiertos (OBJETOS-CLAVE.md; tests/llaves.test.ts los prueba cerrados).
+const ABIERTO = { condiciones: new Set<Condicion>(['calco-grabado']) };
+const r = alcanzables(m, [llegada], ABIERTO);
 const vecinas = (k: number) => {
   const [x, y] = deClave(k);
   return [clave(x + 1, y), clave(x - 1, y), clave(x, y + 1), clave(x, y - 1)];
@@ -46,7 +48,8 @@ describe('Fuerteventura (isla 2)', () => {
   });
 
   it('se cruza entera, de Corralejo a Morro Jable, y se llega a la puerta del gimnasio de Aire', () => {
-    expect([...m.casillas.values()].some((c) => c.c === 'X')).toBe(false);
+    // El único paso cerrado es la bajada a Ajuy, con el calco de la arqueóloga (OBJETOS-CLAVE.md).
+    expect(new Set([...m.casillas.values()].filter((c) => c.c === 'X').map((c) => c.zona))).toEqual(new Set(['ajuy']));
     const [xy] = Object.entries(PUERTAS_ISLA2.morro).find(([, sala]) => sala === 'gimnasio-aire')!;
     const [x, y] = xy.split(',').map(Number);
     expect(r.has(enIsla('morro', x, y))).toBe(true);
@@ -78,7 +81,7 @@ describe('Fuerteventura (isla 2)', () => {
   it('el guarda de Betancuria no se esquiva camino de Ajuy', () => {
     const g = zona('betancuria').personajes.find((p) => p.id === 'guarda-betancuria')!;
     const ve = new Set(vision(m, 'betancuria', g));
-    const sinVer = alcanzables(m, [llegada], { prohibidas: ve });
+    const sinVer = alcanzables(m, [llegada], { ...ABIERTO, prohibidas: ve });
     expect([...sinVer].some((k) => m.casillas.get(k)?.zona === 'ajuy')).toBe(false);
   });
 
@@ -94,7 +97,7 @@ describe('Fuerteventura (isla 2)', () => {
     for (const z of OPCIONALES) expect([...r].some((k) => m.casillas.get(k)?.zona === z), z).toBe(true);
     // Las opcionales no son de paso: sin pisarlas, se llega igual al gimnasio.
     const prohibidas = new Set([...m.casillas].filter(([, c]) => OPCIONALES.includes(c.zona)).map(([k]) => k));
-    const sin = alcanzables(m, [llegada], { prohibidas });
+    const sin = alcanzables(m, [llegada], { ...ABIERTO, prohibidas });
     const [xy] = Object.entries(PUERTAS_ISLA2.morro).find(([, sala]) => sala === 'gimnasio-aire')!;
     const [x, y] = xy.split(',').map(Number);
     expect(vecinas(enIsla('morro', x, y)).some((v) => sin.has(v))).toBe(true);
@@ -107,7 +110,7 @@ describe('Fuerteventura (isla 2)', () => {
     ];
     for (const [z, id, meta] of casos) {
       const p = zona(z).personajes.find((q) => q.id === id)!;
-      const sinVer = alcanzables(m, [llegada], { prohibidas: new Set(vision(m, z, p)) });
+      const sinVer = alcanzables(m, [llegada], { ...ABIERTO, prohibidas: new Set(vision(m, z, p)) });
       expect([...sinVer].some(meta), id).toBe(false);
       expect([...r].some(meta), id).toBe(true);
     }

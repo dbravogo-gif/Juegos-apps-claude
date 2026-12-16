@@ -144,6 +144,7 @@ export const FUERTEVENTURA: DatosIsla = {
   entrenadores: ENTRENADORES_ISLA2,
   guion: GUION_ISLA2,
   objetivos: [
+    { hasta: 'calco-grabado', texto: 'En las dunas, ayuda a la arqueóloga con su estatua' },
     { hasta: 'vencido:guarda-betancuria', texto: 'Cruza las dunas y Puerto del Rosario hasta el valle de Betancuria' },
     { hasta: 'gimnasio2-vencido', texto: 'Baja por Ajuy y Sotavento a Morro Jable y vence al gimnasio de Aire' },
     { hasta: 'isla2-completada', texto: 'Toma el barco a Gran Canaria en el muelle de Morro Jable' },

@@ -100,6 +100,9 @@ z.r(21, 15, 5, 2, ':'); z.r(21, 13, 5, 2, 'J'); z.p(23, 15, 'd'); z.puertas.appe
 z.r(26, 15, 4, 2, ',')                                           # el paso a Bandama (fase 4, opcional)
 z.camino([(13,0),(13,20)], ancho=3)                              # el fondo del barranco
 z.camino([(0,20),(15,20)], ancho=2)                              # la curva hacia el oeste
+# El derrumbe (OBJETOS-CLAVE.md, #7): tapa la salida a las cumbres hasta vencer al último aprendiz
+# del gimnasio Eléctrico, que lo abre de una descarga.
+z.r(1, 20, 1, 2, 'X')
 z.edificio(16, 17, 4, 3, 'R', 17, 'refugio-guayadeque')
 z.r(9, 10, 12, 2, '"')                                           # la hierba que cruza el barranco
 z.r(9, 3, 3, 5, '"'); z.r(17, 3, 3, 4, '"'); z.r(2, 17, 7, 2, '"')
@@ -112,7 +115,8 @@ for y in range(26):
         if c in '#J': fila += '2' if 0 < x < 29 and 0 < y < 25 else '1'
         else: fila += '1' if y >= 16 else '0'
     alt.append(fila)
-zonas['guayadeque'] = dict(nombre='Guayadeque', origen=(12, -4), z=z, alturas=alt, hierba=True)
+zonas['guayadeque'] = dict(nombre='Guayadeque', origen=(12, -4), z=z, alturas=alt, hierba=True,
+                          cierre=('derrumbe-guayadeque', 'Un derrumbe tapa la subida a las cumbres. Un vecino dice que los del gimnasio Eléctrico de Las Palmas abren estas piedras de una descarga.', ", forma: 'derrumbe'"))
 
 # 4. Las cumbres (30 × 22, fase 2): la subida al centro de la isla, de este a oeste, en terrazas con
 # muros de piedra (`=`) y almendros en flor. Se entra por el este (y 14..15, desde Guayadeque) y se
@@ -383,6 +387,7 @@ partes=[]; puertas={}
 for zid, v in zonas.items():
     z=v['z']; ox,oy=v['origen']
     t=f"    {{\n      id: '{zid}',\n      nombre: '{v['nombre']}',\n      origen: {{ x: {ox}, y: {oy} }},\n      hierbaObligatoria: {'true' if v.get('hierba') else 'false'},\n"
+    if v.get('cierre'): t+=f"      cierre: {{ condicion: '{v['cierre'][0]}', aviso: '{v['cierre'][1]}'{v['cierre'][2] if len(v['cierre']) > 2 else ''} }},\n"
     if v.get('casas'): t+=f"      casas: '{v['casas']}',\n"
     if v.get('flora'): t+=f"      flora: '{v['flora']}',\n"
     if v.get('clima'): t+=f"      clima: '{v['clima']}',\n"

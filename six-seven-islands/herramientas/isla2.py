@@ -135,6 +135,8 @@ z.camino([(18,9),(18,23)]); z.camino([(18,22),(23,22)], ancho=2); z.camino([(11,
 z.r(14, 12, 4, 6, '"'); z.r(19, 24, 4, 4, '"')                  # hierba en lo alto del acantilado
 z.edificio(14, 25, 3, 2, 'C', 15, 'casa-ajuy')
 z.r(6, 26, 4, 3, '#'); z.r(17, 13, 1, 1, '#')
+# La entrada, acordonada (OBJETOS-CLAVE.md, #4): solo se baja con el calco de la arqueóloga de las dunas.
+z.r(23, 22, 1, 2, 'X')
 zonas['ajuy'] = dict(nombre='Ajuy', origen=(10-30, 64), z=z, altura=0, hierba=True, suelo="{ a: '#3E3638' }")
 
 # 6. Sotavento (36 × 26): la playa del viento, en el istmo. Entrada arriba (x 11..13, desde Ajuy);
@@ -306,7 +308,9 @@ LETREROS = {'puerto': {'24,10': 'Una escultura moderna. La placa dice: «El vien
             'morro': {'25,15': 'Una escultura con forma de vela. La placa dice: «Alisio».\nCuando sopla el viento, silba.'},
             'tindaya': {'7,9': 'Unos pies tallados en la roca, de hace muchísimo tiempo.\nTodos miran hacia el oeste, hacia el mar.',
                         '10,9': 'Más pies grabados. Junto a ellos, el dibujo de una isla con una nube encima.\nAlguien quiso dejar dicho algo que vio.'}}
-CIERRES = {}
+CIERRES = {
+    'ajuy': "cierre: { condicion: 'calco-grabado', aviso: 'El barranco de Ajuy está acordonado: excavan grabados antiguos. Un cartel dice que solo baja quien traiga el calco de la arqueóloga de las dunas.' },",
+}
 
 def bloque(lista, nombre):
     if not lista: return ''

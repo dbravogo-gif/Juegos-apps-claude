@@ -285,7 +285,7 @@ export const ISLA_5: DefIsla = {
       hierbaObligatoria: true,
       casas: 'rural',
       flora: 'volcan',
-      cierre: { condicion: 'gimnasio5-vencido', aviso: 'Un derrumbe ha cortado la carretera de Valle Gran Rey. Dicen que la despejarán en cuanto el gimnasio de Chipude tenga campeón.' },
+      cierre: { condicion: 'gimnasio5-vencido', aviso: 'Un derrumbe ha cortado la carretera de Valle Gran Rey. Dicen que la despejarán en cuanto el gimnasio de Chipude tenga campeón.', forma: 'derrumbe' },
       letreros: {
         '21,3': 'Roques de Agando. Para bajar a Chipude, cruza el malpaís hasta el mirador:\njunto a él empieza la vereda.',
         '37,10': 'Mirador de los Roques: Agando, Ojila, La Zarcita y Carmona, pitones de lava de volcanes muy viejos.\nLos días claros, al fondo, el Teide.',

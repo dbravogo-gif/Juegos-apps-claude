@@ -531,3 +531,7 @@ solo lo cierra. Los botones de ataque no llevan pistas: el autor no las quiso.
     caldera. La primera rebaja sería una colada más ligera (menos lajas por casilla).
 
 Ningún subsistema supera su parte sin documentarlo aquí.
+
+**Objetos clave** (2026-12-16, `OBJETOS-CLAVE.md`): `core/llaves.ts` (puro) saca las llaves de las condiciones cumplidas y
+las migraciones de los cierres nuevos; los datos, en `data/llaves.ts`. «partida» las da a «menu» (`llaves()`) y migra al cargar;
+«mundo» dibuja cada casilla X según su cierre (barrera o derrumbe).

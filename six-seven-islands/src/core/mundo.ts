@@ -151,6 +151,10 @@ export type Condicion =
   | 'faro-visto'
   /** Has defendido la estatua ancestral de las dunas de tu rama enemiga (HISTORIA.md, Fuerteventura). */
   | 'estatua-defendida'
+  /** La arqueóloga te ha dado el calco del grabado: abre la bajada a Ajuy (OBJETOS-CLAVE.md, #4). */
+  | 'calco-grabado'
+  /** El último aprendiz del gimnasio Eléctrico ha abierto el derrumbe de Guayadeque (OBJETOS-CLAVE.md, #7). */
+  | 'derrumbe-guayadeque'
   /** Ya conoces a Chano, en Corralejo. */
   | 'chano-conocido'
   | 'repartidor-recibido'
@@ -343,6 +347,8 @@ export interface DefBoca {
 export interface Cierre {
   condicion: Condicion;
   aviso: string;
+  /** Cómo se ve: una barrera (por defecto) o piedras caídas que tapan el paso. */
+  forma?: 'derrumbe';
 }
 
 /** Estilos de casa canaria: rural de teja, de balcones, la blanca de azotea de Lanzarote o la majorera, baja y de piedra. */
