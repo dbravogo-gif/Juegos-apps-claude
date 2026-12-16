@@ -18,7 +18,7 @@
 import { crearCriatura, curarDelTodo, nombreDe, objetoUtil, puedeAprenderTecnica, usarObjeto } from '../../core/criatura';
 import { transformarCriatura } from '../../core/combate';
 import { calcularEstadisticas, vidaMaxima } from '../../core/estadisticas';
-import { exportarCodigo, importarCodigo } from '../../core/guardado';
+import { exportarCodigo, importarCodigo, type Guardado } from '../../core/guardado';
 import { cajasVisibles, moverCriatura, type Lugar } from '../../core/caja';
 import { dibujarCaja, lugarDe, moverCursor, posicionInicial, type Direccion, type Posicion } from './pantalla-caja';
 import { PRECIO_RECORDAR, discoParaSiempre, enVenta, enVentaEspecial, seGastaAlEnsenar } from '../../core/economia';
@@ -67,6 +67,7 @@ type Pantalla =
   | 'enlinea'
   | 'exportar'
   | 'importar'
+  | 'sustituir'
   | 'sonidos'
   // Las teclas de cada control (autor, 2026-12-10).
   | 'controles'
@@ -119,6 +120,7 @@ const ATRAS: Partial<Record<Pantalla, Pantalla>> = {
   enlinea: 'principal',
   exportar: 'opciones',
   importar: 'opciones',
+  sustituir: 'opciones',
   sonidos: 'opciones',
   controles: 'opciones',
   nueva: 'opciones',
@@ -319,6 +321,7 @@ export class Menu implements Subsistema {
   private ctx!: Ctx;
   private entrada!: Entrada;
   private partida!: Partida;
+  private propuesta!: Guardado;
   private raiz!: HTMLDivElement;
   private titulo!: HTMLElement;
   private lista!: HTMLElement;
@@ -803,7 +806,11 @@ export class Menu implements Subsistema {
           { texto: 'Probar sonidos', detalle: 'Escucha cada efecto, uno a uno, para valorarlo.', activa: true, elegir: () => this.abrir('sonidos') },
           { texto: 'Exportar partida', detalle: 'Un código para llevarte la partida a otro navegador.', activa: true, elegir: () => this.abrir('exportar') },
           { texto: 'Importar partida', detalle: 'Pega un código exportado. Sustituye la partida actual.', activa: true, elegir: () => this.abrir('importar') },
-          { texto: 'Nueva partida', detalle: 'Borra esta partida y empieza desde la portada.', activa: true, elegir: () => this.abrir('nueva') },
+          { texto: 'Recuperar copia', detalle: 'Revisa la partida anterior antes de recuperarla.', activa: !!this.partida.archivo.copia(), elegir: () => {
+            const copia = this.partida.archivo.copia();
+            if (copia) this.confirmarPartida(copia);
+          } },
+          { texto: 'Nueva partida', detalle: 'Conserva una copia de esta partida y vuelve a la portada.', activa: true, elegir: () => this.abrir('nueva') },
           { texto: 'Volver', detalle: 'Al menú.', activa: true, elegir: () => this.abrir('principal') },
         ];
         break;
@@ -1017,11 +1024,18 @@ export class Menu implements Subsistema {
         ];
         break;
       }
+      case 'sustituir':
+        this.titulo.textContent = '¿Sustituir la partida?';
+        this.opciones = [
+          { texto: 'No, volver', activa: true, elegir: () => this.abrir('opciones') },
+          { texto: 'Sí, cargarla', activa: true, elegir: () => this.partida.sustituirPartida(this.propuesta) },
+        ];
+        break;
       case 'nueva':
         this.titulo.textContent = '¿Partida nueva?';
         this.opciones = [
           { texto: 'No, seguir con esta', activa: true, elegir: () => this.abrir('opciones') },
-          { texto: 'Sí, borrarla', activa: true, elegir: () => this.partida.borrarPartida() },
+          { texto: 'Sí, borrarla', activa: true, elegir: () => this.partida.sustituirPartida(null) },
         ];
         break;
       case 'sonidos':
@@ -1125,7 +1139,7 @@ export class Menu implements Subsistema {
         this.opciones = [];
         this.area.readOnly = false;
         this.area.value = '';
-        this.nota.textContent = 'Pega el código (empieza por SSI1:) y pulsa Intro. Sustituye la partida actual. Esc, para salir sin importar.';
+        this.nota.textContent = 'Pega el código (empieza por SSI1:) y pulsa Intro para revisarlo. Esc, para salir sin importar.';
         this.area.focus();
         break;
       case 'tienda': {
@@ -1599,8 +1613,12 @@ export class Menu implements Subsistema {
       case 'mapa':
         hijos.push(el('h2', 'menu-encabezado', this.partida.datos.nombre));
         break;
+      case 'sustituir':
+        hijos.push(el('h2', 'menu-encabezado', this.propuesta.nombre ?? 'Dani'),
+          el('p', 'menu-ayuda', `Isla ${this.propuesta.isla ?? 1} · ${this.propuesta.equipo.length} en el equipo. La partida actual pasará a ser la copia anterior.`));
+        break;
       case 'nueva':
-        hijos.push(el('h2', 'menu-encabezado', '¿Empezar una partida nueva?'), el('p', 'menu-ayuda', 'Se borra la partida de este navegador. Si quieres guardarla, expórtala antes desde Opciones.'));
+        hijos.push(el('h2', 'menu-encabezado', '¿Empezar de cero?'), el('p', 'menu-ayuda', 'Esta partida sustituirá la copia anterior. Puedes recuperarla desde la portada.'));
         break;
       case 'equipo':
       case 'mover':
@@ -1907,10 +1925,13 @@ export class Menu implements Subsistema {
       this.nota.textContent = 'Ese código no es válido. Comprueba que esté entero.';
       return;
     }
-    this.partida.aplicarGuardado(g);
-    this.partida.guardar();
-    this.ctx.eventos.emit('zona:entrar', { zonaId: this.partida.estado.zona });
-    this.cerrar();
+    this.confirmarPartida(g);
+  }
+
+  private confirmarPartida(g: Guardado): void {
+    this.propuesta = g;
+    this.entrada.olvidar();
+    this.abrir('sustituir');
   }
 
   private cerrar(): void {
@@ -1948,7 +1969,7 @@ export class Menu implements Subsistema {
         if (this.pantalla === 'importar') this.importar();
         else this.copiar();
       }
-      if (document.activeElement !== this.area) this.area.focus();
+      if (!this.area.hidden && document.activeElement !== this.area) this.area.focus();
       return;
     }
     let confirmar = this.entrada.consumir('confirmar');

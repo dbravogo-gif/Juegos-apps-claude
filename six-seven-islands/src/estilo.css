@@ -2341,3 +2341,21 @@ body:has(.rotulo.visible) .zona-cartel.visible {
 .silbo-bien .silbo-aviso {
   color: #c9f2b4;
 }
+
+.aviso-guardado:not(:empty) {
+  position: fixed;
+  z-index: 45;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90vw;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 10px;
+  color: white;
+  background: #882e20;
+  font: 700 14px/1.3 system-ui, sans-serif;
+  text-align: center;
+  pointer-events: none;
+}
