@@ -258,6 +258,7 @@ export const ISLA_2: DefIsla = {
       nombre: 'Ajuy',
       origen: { x: 40, y: 74 },
       hierbaObligatoria: true,
+      cierre: { condicion: 'calco-grabado', aviso: 'El barranco de Ajuy está acordonado: excavan grabados antiguos. Un cartel dice que solo baja quien traiga el calco de la arqueóloga de las dunas.' },
       // Arena negra, como la playa de Ajuy.
       suelo: { a: '#3E3638' },
       personajes: [
@@ -288,8 +289,8 @@ export const ISLA_2: DefIsla = {
         '~~~~~~aaaa::::::::,::::#',
         '~~~~~~aaaa::::::::,::::#',
         '~~~~~~aaaa::::::::,::::#',
-        '~~~~~~aaaa::::::::,,,,,,',
-        '~~~~~~aaaa:,,,,,,,,,,,,,',
+        '~~~~~~aaaa::::::::,,,,,X',
+        '~~~~~~aaaa:,,,,,,,,,,,,X',
         '~~~~~~aaaa::,::::::""""#',
         '~~~~~~aaaa::,:CCC::""""#',
         '~~~~~~####::,:CCC::""""#',

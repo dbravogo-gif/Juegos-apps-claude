@@ -163,7 +163,7 @@ z.r(35, 14, 1, 2, 'X')                                          # la subida al R
 for x, y in ((13, 4), (17, 7), (12, 21), (16, 25), (26, 4), (32, 6), (25, 21), (31, 25), (33, 19), (18, 19)): z.p(x, y, 'T')
 alt = alturas(z, lambda x, y, c: 0 if c == '~' else 1 if c == 'i' else 4 if c == '#' else 2 if x in (19, 22) else 3)
 zonas['caldera'] = dict(nombre='La Caldera de Taburiente', origen=(44, 34), z=z, alturas=alt, casas='rural', arboles='pino', flora='humeda',
-                        cierre=('gimnasio6-vencido', 'El sendero a la cumbre está cerrado. El guarda dice que solo sube quien ha vencido al gimnasio de la Caldera.'))
+                        cierre=('gimnasio6-vencido', 'El sendero a la cumbre está cerrado. El guarda solo deja subir con la credencial del Observatorio, que da la líder de la Caldera.'))
 
 # 6. Fuencaliente (40 × 28): el sur volcánico, opcional y lo más duro antes del gimnasio. Se baja de Los
 # Llanos por un paso que guarda un bodeguero; arriba, el pueblo, con refugio. Por el paso del volcán (un

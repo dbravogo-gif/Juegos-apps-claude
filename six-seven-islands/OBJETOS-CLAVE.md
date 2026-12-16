@@ -65,3 +65,22 @@ todo sea una puerta:
 
 Así quedan dos cierres «de rescate o ayuda» y uno de historia (#4); el resto, llaves que ya existen como
 condiciones y solo se hacen visibles. Ningún cierre nuevo en zonas sin historia.
+
+## Cómo quedó (2026-12-16)
+
+- **Ocho llaves en la mochila** (bolsillo «Objetos clave»): Entrada del museo, Pase de las Montañas del Fuego,
+  Estuche de pintaderas (cuenta cuántas llevas de 7), Caña de Famara, Calco del grabado, Cinta de luchador,
+  Silbato del Alto y Credencial del Observatorio. Cada una sale de la condición que ya existía
+  (`src/core/llaves.ts`, `src/data/llaves.ts`), así que las partidas guardadas las tienen solas. Quien la da lo
+  dice en su diálogo.
+- **Fuera de la lista:** el billete del teleférico y el Sello incompleto (no abrían nada que no abra ya la
+  historia; el Sello puede volver con El Hierro) y el salvoconducto de Cofete (no lo quisiste).
+- **S3, el calco:** la arqueóloga te lo da tras defender la estatua; sin él, la entrada de Ajuy está
+  acordonada. Nuevo objetivo en pantalla: «En las dunas, ayuda a la arqueóloga con su estatua».
+- **S4, el derrumbe de Guayadeque:** tapa la salida a las cumbres (se ve como piedras) hasta vencer al último
+  aprendiz del gimnasio Eléctrico, que lo abre de una descarga. El de Valle Gran Rey (La Gomera) también se
+  ve ya como piedras.
+- **S2, la autopista:** el conductor de la 111 cuenta el desprendimiento y que lo despeja el mago de Tegueste;
+  el mago, al perder, dice que sus criaturas ya apartan las piedras.
+- **Partidas guardadas más allá de un cierre nuevo:** al cargar, reciben su condición y no se quedan al otro
+  lado (`MIGRACIONES`). Lo vigila `tests/llaves.test.ts`, que también prueba que los dos cierres cortan el paso.

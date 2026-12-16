@@ -90,6 +90,8 @@ function anciano(tipo: string | undefined): Dialogo {
       { quien: 'Anciano', texto: tipo ? ABUELA[tipo] : 'Las seis leyendas eran orgullosas. Ninguna obedecía a quien no la conocía.' },
       { quien: 'Anciano', texto: 'Háblale de lo que te importa. Verás como poco a poco te escucha.' },
       { quien: 'Anciano', texto: 'Yo defendí a tu pueblo cuando era joven. Hubo otros elegidos antes que tú… y uno sigue vivo.' },
+      { quien: 'Anciano', texto: 'Y toma este pase. Sin él, en el parque no dejan subir a las Montañas del Fuego.' },
+      { texto: 'Recibes el Pase de las Montañas del Fuego.' },
       { texto: 'Tu compañera se te acerca despacio y se acurruca contra tus piernas. Ahora sí te hace caso.', gesto: 'carino' },
     ],
     efecto: { condicion: 'anciano' },
@@ -251,6 +253,7 @@ export const GUION_ISLA1: Guion = {
         lineas: [
           { quien: '{amigo}', texto: '¡Por fin, {nombre}! ¿Nervioso? Yo no he dormido nada.' },
           { quien: '{amigo}', texto: 'Mi abuela dice que en mi familia siempre se elige la misma leyenda. Ya veremos. Yo elijo lo que me dé la gana.' },
+          { quien: '{amigo}', texto: 'Toma, tu entrada del museo. La doctora no deja ver las estatuas sin ella.' },
           { quien: '{amigo}', texto: 'Venga, termina el barraquito, que la doctora nos espera. Ve tú delante, que yo pago.' },
         ],
         efecto: { condicion: 'amigo-conocido' },

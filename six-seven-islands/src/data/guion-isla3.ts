@@ -111,6 +111,8 @@ export const GUION_ISLA3: Guion = {
           { quien: '{amigo2}', texto: 'Me eligió una cría de {inicialAmigo2} hace poco. Desde entonces no paro de recorrer islas.' },
           { quien: '{amigo2}', texto: '¿Has oído lo de Agaete? Los dos líderes de la isla te esperan juntos: dos contra dos.' },
           { quien: '{amigo2}', texto: 'Tú solo no puedes con los dos. ¿Vamos juntos? Te espero en el terrero.' },
+          { quien: '{amigo2}', texto: 'Toma esta cinta de luchador: en el terrero solo dejan luchar en pareja a quien la lleva.' },
+          { texto: 'Recibes la Cinta de luchador.' },
         ],
         efecto: { condicion: 'amigo2-conocido' },
       },

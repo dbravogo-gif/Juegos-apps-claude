@@ -158,7 +158,7 @@ def h_chipude(x, y, c):
 alt = alturas(z, h_chipude)
 zonas['chipude'] = dict(nombre='Agando y Chipude', origen=(-62, 7), z=z, alturas=alt, hierba=True, casas='rural', arboles='pino',
                         flora='volcan',
-                        cierre=('gimnasio5-vencido', 'Un derrumbe ha cortado la carretera de Valle Gran Rey. Dicen que la despejarán en cuanto el gimnasio de Chipude tenga campeón.'))
+                        cierre=('gimnasio5-vencido', 'Un derrumbe ha cortado la carretera de Valle Gran Rey. Dicen que la despejarán en cuanto el gimnasio de Chipude tenga campeón.', ", forma: 'derrumbe'"))
 
 # 5. Valle Gran Rey (40 × 28): el barranco de palmeras que baja de Chipude al mar, al oeste. Arriba, La
 # Calera, con refugio, tienda y casas; en medio, el palmeral de Borbalán, con hierba alta; abajo, el
@@ -296,7 +296,7 @@ for zid, v in zonas.items():
     if v.get('casas'): t+=f"      casas: '{v['casas']}',\n"
     if v.get('flora'): t+=f"      flora: '{v['flora']}',\n"
     if v.get('clima'): t+=f"      clima: '{v['clima']}',\n"
-    if v.get('cierre'): t+=f"      cierre: {{ condicion: '{v['cierre'][0]}', aviso: '{v['cierre'][1]}' }},\n"
+    if v.get('cierre'): t+=f"      cierre: {{ condicion: '{v['cierre'][0]}', aviso: '{v['cierre'][1]}'{v['cierre'][2] if len(v['cierre']) > 2 else ''} }},\n"
     if v.get('suelo'): t+=f"      // {v.get('nota_suelo', 'La ciudad, adoquinada.')}\n      suelo: {v['suelo']},\n"
     if zid in LETREROS:
         t+="      letreros: {\n"+''.join(f"        '{k}': '{txt.replace(chr(10), chr(92)+'n')}',\n" for k, txt in LETREROS[zid].items())+"      },\n"

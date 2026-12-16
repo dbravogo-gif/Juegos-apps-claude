@@ -22,6 +22,8 @@ import { NOMBRE_OBJETO } from '../../data/textos-isla1';
 import { quienEs } from '../../data/entrenadores-isla1';
 import { MOLINOS } from '../../data/gimnasio-aire';
 import { puntoRecado } from '../../core/recados';
+import { llavesGanadas, porMigrar, textoLlave } from '../../core/llaves';
+import { LLAVES, MIGRACIONES } from '../../data/llaves';
 import { AMIGOS, NOMBRE_TIPO_INICIAL, PRESENTACION } from '../../data/textos-isla1';
 import { PUEBLOS, deRama, inicialDelRival, inicialesDeAmigos, puebloQueTePersigue, type TipoInicial } from '../../data/pueblos';
 import { crearCriatura, curarDelTodo, nombreDe } from '../../core/criatura';
@@ -511,6 +513,8 @@ export class Partida implements Subsistema {
       this.estado.recogidos = [...e.recogidos];
       this.estado.inicial = e.inicial;
     }
+    // Los pasos cerrados después (OBJETOS-CLAVE.md): quien ya los cruzó no se queda al otro lado.
+    for (const c of porMigrar(MIGRACIONES, this.estado.condiciones, this.estado.zona)) cumplir(this.estado, c);
     // Lo plantado en la Caldera que no llegó a crecer, crece ya: los pasos que faltaban no se guardan.
     this.brotando.clear();
     crecerTodo(this.estado.condiciones);
@@ -529,6 +533,11 @@ export class Partida implements Subsistema {
     this.nombre = g.nombre ?? 'Dani';
     this.persona = g.persona && g.persona in PERSONAS ? g.persona : PERSONA_JUGADOR;
     this.ctx.rng.s = [...g.rng.s] as typeof this.ctx.rng.s;
+  }
+
+  /** Los objetos clave ganados (core/llaves.ts), con lo que se cuenta de cada uno. */
+  llaves(): { id: string; nombre: string; texto: string }[] {
+    return llavesGanadas(LLAVES, this.estado.condiciones).map((l) => ({ id: l.id, nombre: l.nombre, texto: textoLlave(l, this.estado.condiciones) }));
   }
 
   /** El objetivo que se enseña en pantalla, o null si no queda ninguno. */

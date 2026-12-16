@@ -74,6 +74,8 @@ export const GUION_ISLA5: Guion = {
           { quien: '{amigo2}', texto: 'Me dijeron que con ellos sería más fuerte, que mi inicial de {inicialAmigo2} y yo llegaríamos a la Liga antes que nadie.' },
           { quien: '{amigo2}', texto: 'Subí al monte para pensarlo, y me perdí. Y mientras silbaba, solo pensaba en que alguien me encontrara.' },
           { quien: '{amigo2}', texto: 'Y has venido tú. Ellos no habrían subido a buscarme. Ya lo tengo claro: me quedo con vosotros.' },
+          { quien: '{amigo2}', texto: 'Toma mi silbato. Con él la niebla no os perderá: silba, y el eco del monte te dice por dónde.' },
+          { texto: 'Recibes el Silbato del Alto.' },
         ],
         efecto: { condicion: 'silbo-garajonay' },
       },

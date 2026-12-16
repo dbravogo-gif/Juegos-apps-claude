@@ -194,6 +194,8 @@ export const ENTRENADORES_ISLA6: Readonly<Record<string, DefEntrenador>> = {
     alVencer: [
       'Has hecho crecer tres puentes y has tumbado a mi equipo. La Caldera te reconoce.',
       'Toma la pintadera de La Palma, la de Planta.',
+      'Y esta credencial del Observatorio: sin ella, el guarda no deja subir al Roque.',
+      '({nombre} recibe la Credencial del Observatorio.)',
       'Ya puedes subir por el sendero del este al Roque de los Muchachos. Arriba, entre las nubes, alguien pregunta por ti.',
     ],
   },

@@ -155,7 +155,10 @@ export const GUION_ISLA2: Guion = {
           { quien: 'Arqueóloga', texto: 'Mira lo que había debajo: un grabado con trece círculos. Siete pequeños y seis grandes.' },
           { quien: 'Arqueóloga', texto: 'Los pequeños tienen la forma de las pintaderas de los gimnasios. Los grandes, de las seis leyendas.' },
           { quien: 'Arqueóloga', texto: 'Juntos forman un sello. Dicen que abría algo en el Teide. ¡Ojalá supiera qué!' },
+          { quien: 'Arqueóloga', texto: 'Toma, te he sacado un calco. Enséñaselo a los del barranco de Ajuy: allí hay grabados como este, y sin él no dejan bajar a nadie.' },
+          { texto: 'Recibes el Calco del grabado.' },
         ],
+        efecto: { condicion: 'calco-grabado' },
       },
     },
     {

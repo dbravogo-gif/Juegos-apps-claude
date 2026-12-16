@@ -103,7 +103,8 @@ export const GUION_ISLA4: Guion = {
       dialogo: {
         lineas: [
           { quien: 'Conductor', texto: 'La guagua 111 baja al sur por la autopista, parando en cada pueblo, hasta Los Cristianos.' },
-          { quien: 'Conductor', texto: 'Hoy no sale: están arreglando la carretera. Date una vuelta por el norte, que para cuando vuelvas ya estará.' },
+          { quien: 'Conductor', texto: 'Hoy no sale: un desprendimiento ha cortado la autopista. Hay piedras como casas.' },
+          { quien: 'Conductor', texto: 'Dicen que el mago de Tegueste, el de la romería, las aparta con sus criaturas. Pero solo ayuda a quien le gana.' },
         ],
       },
     },

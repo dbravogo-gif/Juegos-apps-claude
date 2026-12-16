@@ -8,7 +8,7 @@ import { AdditiveBlending, AnimationMixer, Box3, BoxGeometry, BufferAttribute, C
 import { attribute } from 'three/tsl';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { clone as clonarConEsqueleto } from 'three/addons/utils/SkeletonUtils.js';
-import { TRANSITABLES, clave, deClave, edificios, gruposDe, type Casilla, type DefZona } from '../../core/mundo';
+import { TRANSITABLES, cierreEn, clave, deClave, edificios, gruposDe, type Casilla, type DefZona } from '../../core/mundo';
 import { MaterialDiorama, sueloY } from '../../arte/material';
 import { COLORES } from '../../arte/paleta';
 import { NIVEL_MAR, alturaSuelo } from '../../arte/escala';
@@ -26,6 +26,24 @@ import { aMaterialDelJuego, cargarModelo, rutaModelo } from '../../arte/modelos'
 import { materialLava, piezaLava } from '../../arte/lava';
 
 const OCULTA = new Matrix4().makeScale(0, 0, 0);
+
+/** Un derrumbe: tres piedras de basalto amontonadas que tapan la casilla. */
+function piedrasDerrumbe(): BufferGeometry {
+  const piedras = (
+    [
+      [0.44, -0.16, 0.28, -0.1],
+      [0.38, 0.22, 0.22, 0.14],
+      [0.3, 0.02, 0.62, 0.02],
+    ] as const
+  ).map(([r, x, y, z]) => {
+    const g = new IcosahedronGeometry(r, 0);
+    g.translate(x, y, z);
+    return g;
+  });
+  const g = mergeGeometries(piedras)!;
+  for (const p of piedras) p.dispose();
+  return g;
+}
 /** Una gallotia en uno de cada tantos muros de piedra seca y de riscos sin plantas. */
 const CADA_MURO = 9;
 const CADA_RISCO = 29;
@@ -143,7 +161,8 @@ export class Mundo implements Subsistema {
   private piezas = new Map<string, BufferGeometry>();
   /** Material de todo lo hecho por código con color por vértice: casas, kit y malpaís. */
   private materialColores!: MaterialDiorama;
-  private pasos: { malla: InstancedMesh; zonas: string[]; matrices: Matrix4[] } | null = null;
+  /** Los pasos cerrados, por cómo se ven (barrera o derrumbe), con la clave de cada casilla. */
+  private pasos: { malla: InstancedMesh; claves: number[]; matrices: Matrix4[] }[] = [];
   /** Los objetos del suelo, una malla por forma: frascos (lo que cura) y cubos (los de captura). */
   private objetos: { malla: InstancedMesh; ids: string[]; matrices: Matrix4[] }[] = [];
   private vistoCondiciones = -1;
@@ -199,15 +218,20 @@ export class Mundo implements Subsistema {
       this.instanciar(d.geometria, d.color === null ? this.materialColores : materialesDeco.get(d.color)!, d.matrices, false);
     }
 
-    // Pasos cerrados: una barrera por casilla X, que desaparece al cumplir su condición.
+    // Pasos cerrados: una barrera por casilla X, o un montón de piedras si su cierre es un derrumbe
+    // (OBJETOS-CLAVE.md). Desaparecen al cumplir su condición.
     const xs = [...m.casillas].filter(([, v]) => v.c === 'X');
-    if (xs.length) {
-      const matrices = xs.map(([k, v]) => {
+    for (const derrumbe of [false, true]) {
+      const estas = xs.filter(([k]) => (cierreEn(m, k)?.forma === 'derrumbe') === derrumbe);
+      if (!estas.length) continue;
+      const matrices = estas.map(([k, v]) => {
         const [x, y] = deClave(k);
-        return new Matrix4().makeTranslation(x, alturaSuelo(v.h) + 0.35, y);
+        return new Matrix4().makeTranslation(x, alturaSuelo(v.h) + (derrumbe ? 0 : 0.35), y);
       });
-      const im = this.instanciar(new BoxGeometry(0.92, 0.55, 0.2), this.liso(COLORES.acentoCoral, { especular: 0.1 }), matrices);
-      this.pasos = { malla: im, zonas: xs.map(([, v]) => v.zona), matrices };
+      const im = derrumbe
+        ? this.instanciar(piedrasDerrumbe(), this.liso(COLORES.basaltoClaro, { especular: 0.05 }), matrices)
+        : this.instanciar(new BoxGeometry(0.92, 0.55, 0.2), this.liso(COLORES.acentoCoral, { especular: 0.1 }), matrices);
+      this.pasos.push({ malla: im, claves: estas.map(([k]) => k), matrices });
     }
 
     // Objetos en el suelo: un frasco que flota y gira despacio hasta que se recoge (de momento,
@@ -843,15 +867,17 @@ export class Mundo implements Subsistema {
   /** Abre los pasos cumplidos y quita los objetos recogidos. Solo trabaja cuando algo cambia. */
   private sincronizar(): void {
     const e = this.partida.estado;
-    if (this.pasos && e.condiciones.length !== this.vistoCondiciones) {
+    if (this.pasos.length && e.condiciones.length !== this.vistoCondiciones) {
       this.vistoCondiciones = e.condiciones.length;
       const m = this.partida.mundo;
-      this.pasos.zonas.forEach((zona, i) => {
-        const cond = m.zonas.get(zona)?.cierre?.condicion;
-        const abierto = cond !== undefined && e.condiciones.includes(cond);
-        this.pasos!.malla.setMatrixAt(i, abierto ? OCULTA : this.pasos!.matrices[i]);
-      });
-      this.pasos.malla.instanceMatrix.needsUpdate = true;
+      for (const g of this.pasos) {
+        g.claves.forEach((k, i) => {
+          const cond = cierreEn(m, k)?.condicion;
+          const abierto = cond !== undefined && e.condiciones.includes(cond);
+          g.malla.setMatrixAt(i, abierto ? OCULTA : g.matrices[i]);
+        });
+        g.malla.instanceMatrix.needsUpdate = true;
+      }
     }
     if (this.objetos.length && e.recogidos.length !== this.vistoRecogidos) {
       this.vistoRecogidos = e.recogidos.length;

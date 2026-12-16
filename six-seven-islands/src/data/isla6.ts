@@ -402,7 +402,7 @@ export const ISLA_6: DefIsla = {
       hierbaObligatoria: false,
       casas: 'rural',
       flora: 'humeda',
-      cierre: { condicion: 'gimnasio6-vencido', aviso: 'El sendero a la cumbre está cerrado. El guarda dice que solo sube quien ha vencido al gimnasio de la Caldera.' },
+      cierre: { condicion: 'gimnasio6-vencido', aviso: 'El sendero a la cumbre está cerrado. El guarda solo deja subir con la credencial del Observatorio, que da la líder de la Caldera.' },
       letreros: {
         '24,16': 'La Caldera de Taburiente: un cráter enorme, rodeado de cumbres y de pinos.\nPor su fondo baja el agua que riega media isla.',
       },

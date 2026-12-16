@@ -177,10 +177,13 @@ export const ENTRENADORES_ISLA3: Readonly<Record<string, DefEntrenador>> = {
     equipo: [{ especie: 'c044-2', nivel: 24 }, { especie: 'c035-2', nivel: 25 }],
     premio: 700,
     tras: 'El líder está en Agaete, en el terrero. Allí te esperan los dos líderes de la isla.',
+    // El derrumbe de Guayadeque (OBJETOS-CLAVE.md, #7): al vencerle, lo abre con una descarga.
+    condicion: 'derrumbe-guayadeque',
     alVencer: [
       'Uf… Me toca decírtelo: el líder no está.',
       'Se fue a Agaete, al terrero de lucha. Dice que esta vez lucharán los dos líderes juntos.',
       'Cruza la isla hasta el oeste. Y lleva a alguien que te ayude: van a ser dos contra dos.',
+      'Ah, y un derrumbe tapaba la subida de Guayadeque a las cumbres. Mis criaturas acaban de abrirlo de una descarga: ya puedes subir.',
     ],
   },
 };

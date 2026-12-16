@@ -20,7 +20,9 @@ const m = construirMundo(ISLA_3);
 const zona = (id: string) => m.zonas.get(id)!;
 const enIsla = (z: string, x: number, y: number) => clave(zona(z).origen.x + x, zona(z).origen.y + y);
 const llegada = enIsla(GRAN_CANARIA.llegada.zona, GRAN_CANARIA.llegada.x, GRAN_CANARIA.llegada.y);
-const r = alcanzables(m, [llegada]);
+// Con los cierres de ayuda abiertos (OBJETOS-CLAVE.md; tests/llaves.test.ts los prueba cerrados).
+const ABIERTO = { condiciones: new Set<Condicion>(['derrumbe-guayadeque']) };
+const r = alcanzables(m, [llegada], ABIERTO);
 const vecinas = (k: number) => {
   const [x, y] = deClave(k);
   return [clave(x + 1, y), clave(x - 1, y), clave(x, y + 1), clave(x, y - 1)];
@@ -61,7 +63,7 @@ describe('Gran Canaria (isla 3), fase 1', () => {
   it('fase 4: a Bandama se llega desde Guayadeque y a Maspalomas desde las cumbres, y sin ellas se llega igual al terrero', () => {
     for (const z of ['bandama', 'maspalomas']) expect([...r].some((k) => m.casillas.get(k)?.zona === z), z).toBe(true);
     const prohibidas = new Set([...m.casillas].filter(([, c]) => c.zona === 'bandama' || c.zona === 'maspalomas').map(([k]) => k));
-    const sin = alcanzables(m, [llegada], { prohibidas });
+    const sin = alcanzables(m, [llegada], { ...ABIERTO, prohibidas });
     expect([...sin].some((k) => m.casillas.get(k)?.zona === 'agaete')).toBe(true);
   });
 
@@ -71,8 +73,8 @@ describe('Gran Canaria (isla 3), fase 1', () => {
     const c = zona('nublo').personajes.find((p) => p.id === 'comandante-nublo')!;
     const ve = new Set(vision(m, 'nublo', c));
     const cima = (k: number) => m.casillas.get(k)?.zona === 'nublo' && deClave(k)[1] - zona('nublo').origen.y <= 8;
-    expect([...alcanzables(m, [llegada])].some(cima)).toBe(true);
-    expect([...alcanzables(m, [llegada], { prohibidas: ve })].some(cima)).toBe(false);
+    expect([...alcanzables(m, [llegada], ABIERTO)].some(cima)).toBe(true);
+    expect([...alcanzables(m, [llegada], { ...ABIERTO, prohibidas: ve })].some(cima)).toBe(false);
     // Y el segundo amigo llega cuando se va.
     expect(zona('nublo').personajes.find((p) => p.id === 'amigo2-nublo')!.con).toBe('vencido:comandante-nublo');
   });
@@ -230,7 +232,7 @@ describe('el terrero de Agaete (fase 3)', () => {
 describe('el Roque Nublo no se salta (probador, 2026-11-23)', () => {
   /** Desde la llegada, con estas condiciones y sin pasar por los personajes que estén. */
   const llega = (destino: string, condiciones: string[]) => {
-    const op = { condiciones: new Set(condiciones as Condicion[]), sinTemporales: false };
+    const op = { condiciones: new Set([...condiciones, 'derrumbe-guayadeque'] as Condicion[]), sinTemporales: false };
     const hasta = alcanzables(m, [llegada], op);
     return [...hasta].some((k) => m.casillas.get(k)?.zona === destino);
   };
