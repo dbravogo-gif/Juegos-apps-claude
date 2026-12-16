@@ -213,7 +213,7 @@ export type Evento =
   /** `tope`: el nivel que frenó la experiencia (se llevó menos de lo que le tocaba). */
   | { tipo: 'experiencia'; indice: number; nombre: string; cantidad: number; subidas: SubidaNivel[]; repartida?: true; tope?: number }
   | { tipo: 'objetoUsado'; lado: IdLado; objeto: string; objetivo: number | null }
-  | { tipo: 'captura'; exito: boolean; sacudidas: number }
+  | { tipo: 'captura'; presa: Ref; objeto: string; exito: boolean; sacudidas: number }
   | { tipo: 'huida'; exito: boolean }
   | { tipo: 'reemplazoPendiente'; ref: Ref }
   /** Va a salir una del rival, de este tipo (el primero): puedes cambiar la tuya antes (`responderOferta`). */
@@ -320,6 +320,11 @@ export function refsVivas(e: EstadoCombate, lado: IdLado): Ref[] {
   return e.lados[lado].activos
     .map((_, hueco) => ({ lado, hueco }))
     .filter((ref) => vivo(criaturaEn(e, ref)));
+}
+
+// Solo las salvajes que siguen en pie pueden perderse al huir.
+export function hayBrillanteSalvaje(e: EstadoCombate): boolean {
+  return e.salvaje && refsVivas(e, 1).some((ref) => criaturaEn(e, ref)?.brillante);
 }
 
 /** Índices del equipo que pueden salir al campo en un cambio. */
@@ -675,7 +680,7 @@ function actuar(e: EstadoCombate, ref: Ref, a: Accion, datos: DatosJuego, ev: Ev
           },
           e.rng,
         );
-        ev.push({ tipo: 'captura', ...r });
+        ev.push({ tipo: 'captura', presa: presaRef, objeto: a.objeto, ...r });
         if (r.exito) {
           e.capturada = structuredClone(presa);
           terminar(e, 'captura', ev);

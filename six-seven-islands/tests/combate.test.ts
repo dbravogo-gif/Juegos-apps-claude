@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   EMPUJON,
+  hayBrillanteSalvaje,
   iniciarCombate,
   reemplazar,
   resolverTurno,
@@ -187,6 +188,27 @@ describe('reglas del turno', () => {
 });
 
 describe('salvajes, objetos y cambios', () => {
+  it('solo pide confirmar la huida por brillantes salvajes en pie', () => {
+    const brillante = cr('rama', 5, { brillante: true });
+    expect(hayBrillanteSalvaje(combate([cr('agua1')], [brillante], { salvaje: true }))).toBe(true);
+    expect(hayBrillanteSalvaje(combate([cr('agua1')], [brillante]))).toBe(false);
+    expect(hayBrillanteSalvaje(combate([brillante], [cr('rama')], { salvaje: true }))).toBe(false);
+    const doble = combate([cr('agua1'), cr('rama')], [cr('rama'), brillante], { formato: 2, salvaje: true });
+    expect(hayBrillanteSalvaje(doble)).toBe(true);
+    doble.lados[1].equipo[1].vida = 0;
+    expect(hayBrillanteSalvaje(doble)).toBe(false);
+  });
+
+  it('si solo queda la segunda salvaje, el cubo y la captura van a su puesto', () => {
+    const presa = cr('fantasma', 5, { brillante: true, vida: 1 });
+    const e = combate([cr('agua1'), cr('rama')], [cr('rama'), presa], { formato: 2, salvaje: true, control: ['jugador', 'ia'] });
+    e.lados[1].equipo[0].vida = 0;
+    expect(hayBrillanteSalvaje(e)).toBe(true);
+    const r = resolverTurno(e, { 0: [{ tipo: 'objeto', objeto: 'basica', calidad: 1 }, mover(0, 1)] }, D);
+    expect(r.eventos.find((ev) => ev.tipo === 'captura')).toMatchObject({ presa: { lado: 1, hueco: 1 }, objeto: 'basica', exito: true });
+    expect(r.estado.capturada).toMatchObject({ uid: presa.uid, brillante: true });
+  });
+
   it('se captura con el lanzamiento y se devuelve la criatura capturada', () => {
     const presa = cr('fantasma', 5);
     presa.vida = 1;
