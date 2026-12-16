@@ -1,6 +1,6 @@
 // Lo que se lee de cada ataque en combate (autor, 2026-11-19).
 import { describe, expect, it } from 'vitest';
-import { describirMovimiento } from '../src/core/describir';
+import { describirMovimiento, fichaAtaque } from '../src/core/describir';
 import { DATOS_COMBATE_PRUEBA as DATOS } from '../src/data/combate-prueba';
 
 const de = (id: string) => describirMovimiento(DATOS.movimientos[id]);
@@ -25,5 +25,24 @@ describe('describir un ataque', () => {
       expect(`${d.cifras} ${d.efecto}`, m.id).not.toMatch(/undefined|NaN/);
       if (m.categoria === 'estado') expect(d.efecto.length, m.id).toBeGreaterThan(5);
     }
+  });
+});
+
+describe('información al comprar o recordar un ataque', () => {
+  it('distingue protegerse a tiempo de ganar prioridad', () => {
+    expect(de('rodela').efecto).toContain('desde que la usas');
+    for (const id of ['arrancada', 'aletazo']) expect(de(id).efecto).toContain('decide la Celeridad');
+  });
+
+  it('muestra la recarga, el coste en Vida y los PP antes de elegir', () => {
+    const ficha = fichaAtaque(DATOS.movimientos.estruendo, 'Común');
+    expect(ficha).toContain('Mágica · Potencia 150 · Precisión 90 · PP 5');
+    expect(ficha).toContain('pierdes el turno siguiente');
+    expect(fichaAtaque(DATOS.movimientos.arremetida, 'Común', 2)).toContain('PP 2/5. También recibes un tercio');
+  });
+
+  it('muestra los objetivos en dobles y evita cifras inventadas para los estados', () => {
+    expect(fichaAtaque(DATOS.movimientos.temblor, 'Tierra')).toContain('todos los rivales');
+    expect(fichaAtaque(DATOS.movimientos.rodela, 'Común')).not.toMatch(/Potencia|Precisión/);
   });
 });

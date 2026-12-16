@@ -51,9 +51,9 @@ function efecto(e: Efecto): string {
     case 'curar':
       return `Recupera ${fraccion(e.fraccion)} de tu Vida.`;
     case 'proteger':
-      return 'Te protege de todo este turno; usado seguido, falla cada vez más.';
+      return 'Bloquea los ataques que recibas desde que la usas hasta fin de turno. Si la repites, falla más.';
     case 'rebote':
-      return `Te devuelve ${fraccion(e.fraccion)} del daño que hace.`;
+      return `También recibes ${fraccion(e.fraccion)} del daño causado.`;
     case 'recarga':
       return 'Si acierta, pierdes el turno siguiente.';
     case 'clima': {
@@ -78,7 +78,19 @@ export function describirMovimiento(m: Movimiento, op: { variosRivales?: boolean
   for (const e of m.efectos ?? []) partes.push(efecto(e));
   // En un 1 contra 1 no tiene sentido decirlo (probador, 2026-11-19).
   if (m.objetivo === 'rivales' && op.variosRivales) partes.push('Alcanza a todos los rivales.');
-  if ((m.prioridad ?? 0) > 0) partes.push('Va antes que los demás.');
+  if ((m.prioridad ?? 0) > 0) partes.push('Tiene prioridad. Si empatan, decide la Celeridad. La agarrada manda en el primer turno.');
   else if ((m.prioridad ?? 0) < 0) partes.push('Va después que los demás.');
   return { cifras, efecto: partes.join(' ') };
+}
+
+/** En los menús se elige para cualquier combate, incluidos los dobles. */
+export function fichaAtaque(m: Movimiento, tipo: string, pp?: number): string {
+  const categoria = { fisico: 'Física', magico: 'Mágica', estado: 'Estado' }[m.categoria];
+  const cifras = [
+    tipo, categoria, m.poder ? `Potencia ${m.poder}` : '',
+    m.precision !== null ? `Precisión ${m.precision}` : '',
+    `PP ${pp === undefined ? m.pp : `${pp}/${m.pp}`}`,
+  ].filter(Boolean).join(' · ');
+  const { efecto } = describirMovimiento(m, { variosRivales: true });
+  return efecto ? `${cifras}. ${efecto}` : `${cifras}.`;
 }
