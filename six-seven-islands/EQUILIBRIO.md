@@ -155,7 +155,7 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | Líder de Mental (Chipude) | 45/45/46/47 | 65 / 51 (82) | 103 | 113 | 134380 | 100 % | 100 % |
 | Los vulcanólogos, 2 contra 2 con el farero (el Teneguía) | 49/49/49/48 | 75 / 59 (94) | 125 | 145 | 217280 | 100 % | 100 % |
 | Líder de Planta (la Caldera) | 49/50/50/51 | 76 / 60 (95) | 125 | 149 | 228130 | 100 % | 100 % |
-| Chano y su comandante, 2 contra 2 (la puerta del Sello) | 57/58/59/56/57 | 77 / 61 (97) | 131 | 154 | 242830 | 99 % | 100 % |
+| Chano y su comandante, 2 contra 2 (la puerta del Sello) | 57/58/59/56/57 | 77 / 61 (97) | 131 | 154 | 242830 | 100 % | 99 % |
 | Guardiana del volcán, Infernal y Roca (1.er piso de la Liga) | 57/57/57/58/58/58 | 79 / 63 (100) | 140 | 163 | 263030 | 88 % | 100 % |
 | Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga) | 60/60/60/60/60/60 | 82 / 65 (100) | 140 | 167 | 298030 | 30 % | 100 % |
 | Guardián de las estrellas, Mental y Oscuridad (7.º piso de la Liga) | 61/61/61/62/62/62 | 84 / 66 (100) | 140 | 169 | 318530 | 100 % | 99 % |

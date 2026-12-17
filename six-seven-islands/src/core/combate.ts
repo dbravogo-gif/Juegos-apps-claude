@@ -536,9 +536,18 @@ export function resolverTurno(estado: EstadoCombate, decisiones: Decisiones, dat
     const l = e.lados[lado];
     // La IA decide por el lado que maneja y por las criaturas del aliado (dos contra dos con un amigo).
     const decideIA = (hueco: number) => l.control === 'ia' || delAliado(l, l.activos[hueco]!);
+    let primeraOrden: Accion | undefined;
     const acciones: (Accion | null | undefined)[] =
       l.control === 'ia' || l.aliadoDesde !== undefined
-        ? l.activos.map((_, hueco) => (decideIA(hueco) ? (vivo(criaturaEn(e, { lado, hueco })) ? elegirAccionIA(alDecidir, { lado, hueco }, datos) : null) : (decisiones[lado]?.[hueco] ?? null)))
+        ? l.activos.map((_, hueco) => {
+            if (!decideIA(hueco)) return decisiones[lado]?.[hueco] ?? null;
+            const ref = { lado, hueco };
+            if (!vivo(criaturaEn(e, ref))) return null;
+            const accion = elegirAccionIA(alDecidir, ref, datos, primeraOrden);
+            // Compartir exclusivamente una decisión del propio entrenador. Nunca la orden de un jugador.
+            if (lado === 1 && l.control === 'ia' && !e.salvaje && hueco === 0) primeraOrden = accion;
+            return accion;
+          })
         : (decisiones[lado] ?? []);
     validarDecisiones(e, lado, acciones, datos);
     for (const ref of refsVivas(e, lado)) {

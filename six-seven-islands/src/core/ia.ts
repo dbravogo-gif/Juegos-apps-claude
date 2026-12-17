@@ -1,7 +1,7 @@
 // Decisiones de los lados que maneja la máquina. Usa el generador del combate, así que dos
 // jugadores que resuelven el mismo combate obtienen las mismas decisiones de la IA.
 
-import { banquillo, celeridadEfectiva, climaActual, debeRecargar, etapasCero, volatilCero, criaturaEn, multEntorno, objetivoDe, refsVivas, type Accion, type EstadoCombate, type IdLado, type Ref, FALLO_CEGADO, INMUNES_CLIMA, POTENCIA_CLIMA } from './combate';
+import { banquillo, celeridadEfectiva, climaActual, debeRecargar, etapasCero, volatilCero, criaturaEn, multEntorno, objetivoDe, refsVivas, type Accion, type EstadoCombate, type IdLado, type Ref, FALLO_CEGADO, PROB_CONFUSION, PROB_PARALISIS, PROB_ARREBATO, INMUNES_CLIMA, POTENCIA_CLIMA } from './combate';
 import { calcularDanio, MULT_VARIOS_OBJETIVOS } from './danio';
 import { vidaMaxima } from './estadisticas';
 import type { Clima, DatosJuego, Movimiento } from './modelo';
@@ -75,10 +75,35 @@ function puntuar(e: EstadoCombate, ref: Ref, obj: Ref, mov: Movimiento, datos: D
 }
 
 /**
+ * Las dos criaturas del entrenador pueden acordar a quién intentará afectar cada una.
+ * Solo cuenta una orden propia de estado. Un ataque con efecto secundario no reserva un blanco.
+ */
+function reservaDeEstado(e: EstadoCombate, orden: Accion | undefined, datos: DatosJuego) {
+  if (orden?.tipo !== 'movimiento' || orden.objetivo?.lado !== 0) return;
+  const primera = { lado: 1, hueco: 0 } as const;
+  const c = criaturaEn(e, primera);
+  if (!c || c.vida <= 0 || debeRecargar(e, primera)) return;
+  // El núcleo descuenta un turno antes de actuar. Con uno restante ya puede realizar su acción.
+  if (c.estado?.tipo === 'dormido' && c.estado.turnos > 1) return;
+  const elegido = c.movimientos[orden.indice];
+  if (!elegido?.pp) return;
+  const mov = datos.movimientos[elegido.id];
+  if (mov.categoria !== 'estado' || objetivoDe(mov) !== 'uno') return;
+  const efecto = mov.efectos?.find((f) => f.tipo === 'estado' || f.tipo === 'cegar');
+  if (!efecto) return;
+  const cegada = (e.lados[1].volatil[0].ceguera ?? 0) > 1;
+  let prob = (mov.precision ?? 100) / 100 * efecto.prob / 100 * (cegada ? 1 - FALLO_CEGADO / 100 : 1);
+  if ((e.lados[1].volatil[0].confusion ?? 0) > 1) prob *= 1 - PROB_CONFUSION / 100;
+  if (c.estado?.tipo === 'paralizado') prob *= 1 - PROB_PARALISIS / 100;
+  if (c.estado?.tipo === 'colera' && c.movimientos.some((m, i) => i !== orden.indice && m.pp)) prob *= 1 - PROB_ARREBATO / 100;
+  return { hueco: orden.objetivo.hueco, tipo: efecto.tipo, prob };
+}
+
+/**
  * Solo la llama resolverTurno, sobre su copia del estado: consume el generador del combate. Si
  * otro código la llamara sobre el estado en vivo, los jugadores online se desincronizarían.
  */
-export function elegirAccionIA(e: EstadoCombate, ref: Ref, datos: DatosJuego): Accion {
+export function elegirAccionIA(e: EstadoCombate, ref: Ref, datos: DatosJuego, primeraOrden?: Accion): Accion {
   const c = criaturaEn(e, ref)!;
   const rivales = refsVivas(e, ref.lado === 0 ? 1 : 0);
   const usables = c.movimientos.map((m, indice) => ({ m, indice })).filter((x) => x.m.pp > 0);
@@ -95,7 +120,7 @@ export function elegirAccionIA(e: EstadoCombate, ref: Ref, datos: DatosJuego): A
   }
   let mejor: Accion = { tipo: 'movimiento', indice: usables[0].indice, objetivo: rivales[0] };
   let maxPuntos = -Infinity;
-  for (const opcion of valorarAcciones(e, ref, datos)) {
+  for (const opcion of valorarAcciones(e, ref, datos, primeraOrden)) {
     // Conserva una tirada por opción, una vez puntuadas todas. Solo desempata alternativas próximas.
     const puntos = opcion.puntos + entero(e.rng, 0, 99) / 2000;
     if (puntos > maxPuntos) {
@@ -107,9 +132,10 @@ export function elegirAccionIA(e: EstadoCombate, ref: Ref, datos: DatosJuego): A
 }
 
 /** Razones de cada decisión antes del desempate. Nunca se consulta la orden elegida por el jugador. */
-export function valorarAcciones(e: EstadoCombate, ref: Ref, datos: DatosJuego) {
+export function valorarAcciones(e: EstadoCombate, ref: Ref, datos: DatosJuego, primeraOrden?: Accion) {
   const entrenador = ref.lado === 1 && !e.salvaje && e.lados[1].control === 'ia';
   const vista = entrenador ? vistaRival(e) : e;
+  const reserva = entrenador && ref.hueco === 1 ? reservaDeEstado(vista, primeraOrden, datos) : undefined;
   const rivales = refsVivas(vista, ref.lado === 0 ? 1 : 0);
   const c = criaturaEn(vista, ref)!;
   return c.movimientos.flatMap((m, indice) => {
@@ -118,7 +144,15 @@ export function valorarAcciones(e: EstadoCombate, ref: Ref, datos: DatosJuego) {
     const destino = objetivoDe(mov);
     const objetivos = destino === 'uno' ? rivales : rivales.slice(0, 1);
     return objetivos.map((obj) => {
-      const base = puntuar(vista, ref, obj, mov, datos);
+      // En dobles ambos reciben la bajada de etapas. Se conserva una sola opción de área,
+      // independientemente del orden de los blancos y sin añadir tiradas al desempate.
+      const area = entrenador && destino === 'rivales' && mov.categoria === 'estado';
+      const blanco = entrenador && destino === 'propio' ? ref : obj;
+      let base = area ? rivales.reduce((suma, rival) => suma + puntuar(vista, ref, rival, mov, datos), 0)
+        : puntuar(vista, ref, blanco, mov, datos);
+      // Si falla la primera, la segunda aún puede acertar. Ceguera y estado principal son compatibles.
+      if (reserva && destino === 'uno' && mov.categoria === 'estado' && reserva.hueco === obj.hueco
+          && mov.efectos?.some((f) => f.tipo === reserva.tipo)) base *= 1 - reserva.prob;
       // Se estima el remate con la tirada mínima y estadísticas públicas aproximadas.
       const remate = entrenador && !vista.lados[ref.lado].volatil[ref.hueco].ceguera && destino === 'uno' && mov.categoria !== 'estado' && (mov.precision ?? 100) === 100
         && danioEstimado(vista, ref, obj, mov, 1, datos, 85) >= criaturaEn(vista, obj)!.vida;
