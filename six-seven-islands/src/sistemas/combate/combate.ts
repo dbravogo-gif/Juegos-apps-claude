@@ -6,6 +6,11 @@
 // primer entrenador. Lucha el equipo de «partida», y al acabar se le devuelve con su vida y su
 // experiencia. Con teclado: flechas para elegir, E, Enter o Espacio para confirmar y Esc para volver.
 
+import { EfectosAtaque } from './efectos-ataque';
+import { resultadoVisual, type Golpe } from './secuencia';
+import { Toma } from './toma';
+import { presentacion } from '../../core/presentacion';
+import { PRESENTACION_ATAQUES } from '../../data/presentacion-ataques';
 import { brilloDe } from '../../arte/brillo';
 import { avisoCaja } from './aviso-caja';
 import { quienSaca } from './quien-saca';
@@ -266,6 +271,7 @@ interface Luchador {
   giro: number;
   /** Desplazamiento de la animación actual (embestida, temblor, caída), sobre su sitio. */
   extra: Vector3;
+  estira: number;
   escala: number;
   visible: boolean;
   /** Su alto en la arena, según su altura: para poner a su medida el destello y las chispas. */
@@ -376,7 +382,9 @@ export class Combate implements Subsistema {
   /** La agarrada del terrero (su campo, `agarre`): pendiente hasta el primer menú, y su barra. */
   private agarradaPendiente = false;
   private agarre: { t: number } | null = null;
-  private particulas: { malla: Mesh; vel: Vector3; vida: number }[] = [];
+  private efectos = new EfectosAtaque();
+  private clasico = new URLSearchParams(location.search).has('combate-clasico');
+  private trauma = 0;
   private vidaVista = [0, 0, 0, 0];
   /** El dos contra dos: formato, cuántas del lado 0 son tuyas (el resto, del amigo) y quién saca a cada rival. */
   private formato: 1 | 2 = 1;
@@ -489,6 +497,7 @@ export class Combate implements Subsistema {
     this.materialDestello.toneMapped = false;
     this.materiales.push(this.materialCubo, this.materialDestello);
     this.arena.position.copy(ARENA);
+    this.arena.add(this.efectos.malla);
     this.arena.visible = false;
     // Una sombra suave por posición, oscura en el centro y que se desvanece hacia el borde.
     const matSombra = new MeshBasicNodeMaterial({ color: '#1d1410', transparent: true, depthWrite: false });
@@ -739,7 +748,7 @@ export class Combate implements Subsistema {
     const alto = (this.altos.get(uid) ?? TAMANO[lado]) * this.escalaSitio(p);
     // Centradas en su círculo por el centro del cuerpo (figuraCriatura), sin desplazarlas (autor).
     const ajuste = new Vector3();
-    this.luchadores[p] = { raiz: f, giro: GIRO[lado], extra: new Vector3(), escala: 0, visible: false, alto, ajuste };
+    this.luchadores[p] = { raiz: f, giro: GIRO[lado], extra: new Vector3(), estira: 0, escala: 0, visible: false, alto, ajuste };
     this.arena.add(f);
   }
 
@@ -772,7 +781,10 @@ export class Combate implements Subsistema {
     const escena = this.ctx.escena;
     this.arena.visible = si;
     this.raiz.hidden = !si;
-    if (!si) this.clima.hidden = true;
+    if (!si) {
+      this.clima.hidden = true;
+      this.efectos.limpiar();
+    }
     if (si) {
       for (const o of this.apagadasEvolucion) o.visible = true;
       this.apagadasEvolucion = [];
@@ -895,7 +907,12 @@ export class Combate implements Subsistema {
    * decisión siguiente. Ruido de senos, sin azar. Nada si el sistema pide menos movimiento.
    */
   private sacudirCamara(trauma: number): void {
-    this.colocarCamara();
+    this.trauma = trauma;
+  }
+
+  private aplicarSacudida(): void {
+    const trauma = this.trauma;
+    this.trauma = 0;
     if (trauma <= 0 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const fuerza = trauma * trauma * SACUDIDA_MAXIMA;
     const fase = trauma * 60;
@@ -1304,11 +1321,66 @@ export class Combate implements Subsistema {
     return this.formato === 2 ? this.sitio(otro * 2).clone().add(this.sitio(otro * 2 + 1)).multiplyScalar(0.5) : this.sitio(otro * 2).clone();
   }
 
+  /** Une la llegada del ataque, la reacción, el sonido y la barra de Vida en un único paso. */
+  private encolarAtaque(ev: Extract<Evento, { tipo: 'usa' }>, eventos: Evento[], indice: number, color: number): Golpe[] {
+    const mov = DATOS.movimientos[ev.movimiento];
+    const ficha = presentacion(mov, PRESENTACION_ATAQUES);
+    const { golpes, blancos, desenlace } = resultadoVisual(eventos, indice);
+    const toma = new Toma(ficha, desenlace, color, this.ctx.tiempo.escala);
+    const p = this.pos(ev.ref);
+    const fuerte = golpes.some((g) => g.critico || g.eficacia > 1);
+    let resuelto = false;
+    const centro = (i: number) => this.sitio(i).clone().setY((this.luchadores[i]?.alto ?? 1) * 0.54);
+    this.encolar({
+      texto: `¡${ev.nombre} usa ${mov.nombre}!`,
+      sonido: 'ataque',
+      duracion: toma.reloj.total,
+      saltable: true,
+      minimo: toma.reloj.impacto + toma.reloj.pausa,
+      empezar: () => {
+        const origen = centro(p);
+        const destino = new Vector3();
+        if (ficha.sobre === 'propio') destino.copy(origen);
+        else if (ficha.sobre === 'campo') destino.copy(origen).lerp(this.centroRival(ev.ref.lado), 0.5);
+        else if (blancos.length) {
+          for (const blanco of blancos) destino.add(centro(this.pos(blanco)));
+          destino.divideScalar(blancos.length);
+        } else destino.copy(this.centroRival(ev.ref.lado)).setY(0.65);
+        toma.colocar(origen, destino);
+      },
+      animar: (t) => {
+        const segundos = t * toma.reloj.total;
+        const fase = toma.posar(segundos, this.efectos);
+        const l = this.luchadores[p];
+        if (l) {
+          l.extra.copy(toma.avance);
+          l.estira = fase.estira;
+        }
+        if (!resuelto && segundos >= toma.reloj.impacto) {
+          resuelto = true;
+          if (golpes.length) this.ctx.eventos.emit('sonido:tocar', { nombre: 'golpe' });
+          for (const g of golpes) {
+            const i = this.pos(g.ref);
+            this.pintarVida(i, g.vida, g.vidaMax);
+          }
+        }
+        for (const g of golpes) {
+          const receptor = this.luchadores[this.pos(g.ref)];
+          if (!receptor) continue;
+          receptor.extra.copy(toma.rechazo);
+          receptor.estira = -fase.retroceso * 0.38;
+        }
+        if (fuerte && fase.golpe) this.sacudirCamara((1 - fase.reaccion) * 0.85);
+      },
+    });
+    return golpes;
+  }
+
   /** Convierte los eventos del núcleo en la función: mensajes y animaciones, en orden. */
   private mostrarEventos(eventos: Evento[]): void {
     let tipoUsado = 'comun';
-    let atacante = 0;
-    for (const ev of eventos) {
+    let sincronizados: Golpe[] = [];
+    for (const [indice, ev] of eventos.entries()) {
       switch (ev.tipo) {
         case 'entrada': {
           const lado = ev.ref.lado;
@@ -1371,11 +1443,17 @@ export class Combate implements Subsistema {
           break;
         }
         case 'usa': {
-          atacante = ev.ref.lado;
+          sincronizados = [];
           // El evento trae el id del movimiento; se enseña su nombre.
           const mov = DATOS.movimientos[ev.movimiento];
           tipoUsado = mov?.tipo || 'comun';
-          const lado = atacante;
+          // Las pruebas de agua se quedan en el laboratorio hasta revisar su aspecto.
+          if (mov && !this.clasico && presentacion(mov, PRESENTACION_ATAQUES).forma === 'contacto') {
+            sincronizados = this.encolarAtaque(ev, eventos, indice, COLOR_TIPO.get(tipoUsado) ?? 0xffffff);
+            break;
+          }
+          // Presentación anterior para comparar y para movimientos sin ficha (por ejemplo, sin PP).
+          const lado = ev.ref.lado;
           const p = this.pos(ev.ref);
           const estado = mov?.categoria === 'estado';
           this.encolar({
@@ -1416,7 +1494,7 @@ export class Combate implements Subsistema {
           const color = COLOR_TIPO.get(tipoUsado) ?? 0xffffff;
           // Los golpes muy eficaces y los críticos sacuden la cámara (skill pulir, 2026-11-25).
           const fuerte = ev.eficacia > 1 || ev.critico;
-          this.encolar({
+          if (!sincronizados.includes(ev)) this.encolar({
             duracion: 0.55,
             saltable: false,
             sonido: 'golpe',
@@ -1835,7 +1913,10 @@ export class Combate implements Subsistema {
     if (this.reto && this.fase === 'menu') this.contarReto(dtReal);
     this.animarLuchadores();
     this.animarParticulas(dt);
-    if (this.arena.visible) this.colocarCamara();
+    if (this.arena.visible) {
+      this.colocarCamara();
+      this.aplicarSacudida();
+    }
   }
 
   private abrirMenu(cual: Menu): void {
@@ -2762,7 +2843,8 @@ export class Combate implements Subsistema {
       l.raiz.position.set(s.x + l.ajuste.x + l.extra.x, s.y + l.extra.y, s.z + l.ajuste.z + l.extra.z);
       l.raiz.rotation.y = l.giro;
       const k = l.escala * this.escalaSitio(p);
-      l.raiz.scale.set(k, k * respira, k);
+      const ancho = k / Math.sqrt(1 + l.estira);
+      l.raiz.scale.set(ancho, k * respira * (1 + l.estira), ancho);
     }
     // Las sombras, mientras se ve la criatura (en la evolución, no).
     const conSombra = !this.escenaEvolucion;
@@ -2778,33 +2860,12 @@ export class Combate implements Subsistema {
 
   /** Chispas del color del ataque sobre una criatura; `sube` 1 o -1 para las de subir o bajar. */
   private chispas(p: number, color: number, sube = 0, desde?: Vector3): void {
-    const mat = new MeshBasicNodeMaterial({ color, transparent: true });
-    mat.toneMapped = false;
-    this.materiales.push(mat);
-    const centro = desde?.clone() ?? this.sitio(p).clone().add(new Vector3(0, (this.luchadores[p]?.alto ?? TAMANO[(p >> 1) as 0 | 1]) * 0.5, 0));
-    for (let i = 0; i < 14; i++) {
-      const a = (i / 14) * Math.PI * 2;
-      const malla = new Mesh(new SphereGeometry(0.06 + (i % 3) * 0.02, 6, 4), mat);
-      malla.position.copy(centro);
-      const vel = sube ? new Vector3(Math.cos(a) * 0.4, sube * (1.2 + (i % 4) * 0.2), Math.sin(a) * 0.4) : new Vector3(Math.cos(a) * 2.2, 0.8 + Math.sin(a * 3) * 1.2, Math.sin(a) * 2.2);
-      this.arena.add(malla);
-      this.particulas.push({ malla, vel, vida: 0.6 });
-    }
+    const centro = desde ?? this.sitio(p).clone().setY((this.luchadores[p]?.alto ?? TAMANO[(p >> 1) as 0 | 1]) * 0.5);
+    this.efectos.estallar(centro, color, sube);
   }
 
   private animarParticulas(dt: number): void {
-    for (const p of this.particulas) {
-      p.vida -= dt;
-      p.malla.position.addScaledVector(p.vel, dt);
-      p.vel.y -= dt * 2;
-      p.malla.scale.setScalar(Math.max(0, p.vida / 0.6));
-    }
-    const muertas = this.particulas.filter((p) => p.vida <= 0);
-    for (const p of muertas) {
-      p.malla.removeFromParent();
-      p.malla.geometry.dispose();
-    }
-    this.particulas = this.particulas.filter((p) => p.vida > 0);
+    this.efectos.pintar(dt);
   }
 
   redimensionar(): void {
@@ -2814,6 +2875,7 @@ export class Combate implements Subsistema {
   dispose(): void {
     this.raiz.remove();
     this.arena.removeFromParent();
+    this.efectos.dispose();
     for (const m of this.materiales) m.dispose();
     this.fondoProvisional.dispose();
     for (const t of this.salas.values()) t.dispose();
