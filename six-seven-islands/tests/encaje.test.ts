@@ -53,21 +53,25 @@ describe('encaje de las criaturas en los fondos', () => {
     });
   }
 
-  it('en 1280 × 800 y 1280 × 720, nadie se sale de la pantalla ni queda bajo el cuadro de texto o una ficha', () => {
-    // La interfaz mide píxeles fijos (estilo.css): el cuadro de texto, 880 de ancho centrado y unos
+  it('en ventanas de portátil y reducidas, nadie se sale de la pantalla ni queda bajo el cuadro de texto o una ficha', () => {
+    // La interfaz grande mide píxeles fijos (estilo.css): el cuadro de texto, 880 de ancho centrado y unos
     // 150 de alto desde abajo (120 + bottom 28), también con los ataques abiertos (medido en el juego
     // el 2026-12-04: antes medía 188 y el menú tapaba las patas, probador); tus fichas, 270 de ancho a 32 de la derecha, la tuya a
     // 196 de abajo y la del amigo a 322, de unos 105 de alto. En 1280 × 720 (un portátil 1080p al
     // 150 %) todo ocupa más: ahí tapaba la plataforma de Las Palmas (probador, 2026-11-29).
     const MEDIO_ANCHO = 0.05; // media criatura, en fracción de pantalla
-    for (const [ancho, alto] of [[1280, 800], [1280, 720]] as const) {
+    for (const [ancho, alto] of [[1280, 800], [1280, 720], [1152, 648], [1024, 640], [960, 540], [860, 520]] as const) {
       const aspecto = ancho / alto;
       const imagen = 1376 / 768;
       const enPantalla = (st: Sitio): [number, number] =>
         aspecto > imagen ? [st.u, 0.5 + (st.v - 0.5) / (imagen / aspecto)] : [0.5 + (st.u - 0.5) / (aspecto / imagen), st.v];
-      const caja = { izq: (ancho - 880) / 2 / ancho, der: (ancho + 880) / 2 / ancho, arriba: (alto - 150) / alto };
+      const compacta = ancho < 1280 || alto < 720;
+      const anchoCaja = compacta ? 880 * 0.82 : 880;
+      const caja = { izq: (ancho - anchoCaja) / 2 / ancho, der: (ancho + anchoCaja) / 2 / ancho, arriba: (alto - (compacta ? 106 : 150)) / alto };
       const ficha = (abajo: number) => ({ izq: (ancho - 302) / ancho, arriba: (alto - abajo - 105) / alto, abajo: (alto - abajo) / alto });
-      const tuya = ficha(196);
+      // En compacto, la ficha con estadísticas mide 92 px y la caja de ataques ocupa hasta 106 px desde abajo.
+      // La aliada pasa arriba, a la misma distancia del borde derecho.
+      const tuya = compacta ? { izq: 1 - 0.235, arriba: 0.78 - 92 / alto } : ficha(196);
       const amigo = ficha(322);
       for (const [nombre, e] of Object.entries(ENCAJES)) {
         const dos = e.dos ?? sitiosDobles(e.uno);
@@ -86,7 +90,7 @@ describe('encaje de las criaturas en los fondos', () => {
         // En el dos contra dos, las rivales a la izquierda de tus dos fichas (la del amigo va más arriba).
         for (const st of dos.slice(2)) {
           const [x, y] = enPantalla(st);
-          if (y > amigo.arriba - 0.25) expect(x + MEDIO_ANCHO, `${nombre} rival del dos contra dos en ${ancho}×${alto}`).toBeLessThan(tuya.izq);
+          if (compacta || y > amigo.arriba - 0.25) expect(x + MEDIO_ANCHO, `${nombre} rival del dos contra dos en ${ancho}×${alto}`).toBeLessThan(tuya.izq);
         }
       }
     }

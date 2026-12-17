@@ -1906,6 +1906,34 @@ body:has(.rotulo.visible) .zona-cartel.visible {
   gap: 5px;
 }
 
+/* Al reducir la ventana, las fichas fijas llegaban a ocultar a la rival al completo.
+ * La del aliado pasa a la esquina superior para dejar libre el centro de la arena. */
+@media (max-width: 1279px), (max-height: 719px) {
+  .combate-ficha {
+    box-sizing: border-box;
+    width: clamp(184px, calc(23.5vw - 12px), 302px);
+    padding: 5px 10px;
+  }
+
+  .combate-ficha.rival { top: 20px; left: 12px; }
+  .combate-ficha.rival2 { top: 122px; left: 12px; }
+  .combate-ficha.propia { right: 12px; bottom: clamp(114px, 22vh, 196px); }
+  .combate-ficha.propia2 { right: 12px; top: 20px; bottom: auto; }
+
+  .combate-nombre { font-size: 15px; margin-bottom: 3px; }
+  .combate-nivel { font-size: 13px; }
+  .combate-chips { gap: 3px; margin-bottom: 4px; }
+  .combate-chips i { padding-inline: 5px; }
+  .combate-vida { height: 8px; }
+  .combate-numeros { margin-top: 3px; font-size: 13px; }
+  .combate-exp { margin-top: 3px; }
+
+  .combate-caja {
+    bottom: 6px;
+    zoom: 0.82;
+  }
+}
+
 /* La tabla de tipos (tecla T): un panel claro arriba, con lo que daña a cada criatura. */
 /* Reto en línea (O3): los segundos que te quedan para decidir, arriba y en el centro. */
 .combate-reloj {
