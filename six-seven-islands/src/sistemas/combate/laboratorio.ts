@@ -1,3 +1,4 @@
+import { OLAS } from './ola';
 // ?laboratorio monta solo el render y esta escena. No crea una partida ni inicia la red.
 import { CircleGeometry, Mesh, MeshBasicNodeMaterial, SRGBColorSpace, TextureLoader, Vector3, type Group, type Texture } from 'three/webgpu';
 import { figuraCriatura } from '../../arte/criaturas3d';
@@ -20,7 +21,7 @@ const ESTADOS: Record<string, Senal> = {
   tiniebla: 'ceguera', tizne: 'quemado', calambre: 'paralizado', chinchar: 'colera', toxina: 'intoxicado',
   ahogamiento: 'ahogamiento', veneno: 'envenenado', sopor: 'dormido',
 };
-const ATAQUES = ['topetazo', 'marejada', ...Object.keys(ESTADOS), ...Object.values(FAMILIAS).flat()];
+const ATAQUES = ['topetazo', ...OLAS, ...Object.keys(ESTADOS), ...Object.values(FAMILIAS).flat()];
 const INICIOS = ['topetazo', 'marejada', 'tiniebla', ...Object.values(FAMILIAS).map((lista) => lista[0])];
 const ejemplo = (id: string) => datos.movimientos[id] ?? datos.movimientos.tiniebla;
 const MODELOS = ['c054-2', 'c025-2', 'c017-2'];
@@ -71,7 +72,7 @@ export class Laboratorio implements Subsistema {
         <button data-tecla="ArrowLeft" aria-label="Ataque anterior">←</button>
         <button data-tecla="ArrowRight" aria-label="Ataque siguiente">→</button>
         <button data-tecla="Digit1">1 · Contacto</button><button data-tecla="Digit2">2 · Ola</button>
-        <button data-tecla="Digit3">3 · Estado</button><button data-tecla="KeyG">G · Grupo</button><button data-tecla="KeyC">C · Criatura</button>
+        <button data-tecla="Digit3">3 · Estado</button><button data-tecla="KeyG">G · Grupo +</button><button data-tecla="KeyH">H · Grupo −</button><button data-tecla="KeyC">C · Criatura</button>
         <button data-tecla="KeyF"></button><button data-tecla="KeyV"></button>
         <button data-tecla="Space"></button>
         <button data-tecla="Comma" aria-label="Fotograma anterior (coma)" title="Fotograma anterior (coma)">−1 fot.</button>
@@ -116,9 +117,10 @@ export class Laboratorio implements Subsistema {
     else if (tecla === 'KeyV') this.velocidad = this.velocidad === 1 ? 2 : this.velocidad === 2 ? 0.25 : 1;
     else if (tecla === 'ArrowRight' || tecla === 'ArrowLeft') this.indice = (this.indice + ATAQUES.length + (tecla === 'ArrowRight' ? 1 : -1)) % ATAQUES.length;
     else if (/^Digit[1-9]$/.test(tecla)) this.indice = ATAQUES.indexOf(INICIOS[Number(tecla.slice(-1)) - 1]);
-    else if (tecla === 'KeyG') {
-      const siguiente = INICIOS.find((id) => ATAQUES.indexOf(id) > this.indice);
-      this.indice = siguiente ? ATAQUES.indexOf(siguiente) : 0;
+    else if (tecla === 'KeyG' || tecla === 'KeyH') {
+      const grupo = INICIOS.filter((inicio) => ATAQUES.indexOf(inicio) <= this.indice).length - 1;
+      const siguiente = (grupo + (tecla === 'KeyG' ? 1 : -1) + INICIOS.length) % INICIOS.length;
+      this.indice = ATAQUES.indexOf(INICIOS[siguiente]);
     }
     else if (tecla !== 'KeyR' && tecla !== 'Escape') return;
     this.pausa = tecla === 'Escape';
@@ -129,9 +131,9 @@ export class Laboratorio implements Subsistema {
     const id = ATAQUES[this.indice];
     const mov = ejemplo(id);
     this.capa.querySelector('strong')!.textContent = id === 'ahogamiento' ? 'Ahogamiento · prueba visual' : id === 'veneno' ? 'Veneno' : mov.nombre;
-    const familia = ESTADOS[id] === 'colera' ? 'cólera' : ESTADOS[id] ?? familiaDe(id) ?? (id === 'marejada' ? 'ola' : 'contacto');
+    const familia = ESTADOS[id] === 'colera' ? 'cólera' : ESTADOS[id] ?? familiaDe(id) ?? (OLAS.includes(id) ? 'ola' : 'contacto');
     const grupo = INICIOS.filter((inicio) => ATAQUES.indexOf(inicio) <= this.indice).length;
-    this.capa.querySelector('small')!.textContent = `${datos.especies[MODELOS[this.modelo]].nombre} · ${grupo} · ${familia} · ${this.indice + 1} de ${ATAQUES.length}`;
+    this.capa.querySelector('small')!.textContent = `${datos.especies[MODELOS[this.modelo]].nombre} · grupo ${grupo} · ${familia} · ${this.indice + 1} de ${ATAQUES.length}`;
     const etiqueta = (tecla: string, texto: string) => {
       this.capa.querySelector(`[data-tecla="${tecla}"]`)!.textContent = texto;
     };

@@ -1,7 +1,7 @@
 import { Color, Vector3 } from 'three/webgpu';
 import type { Familia } from './familias';
 import type { gestoEn, Desenlace } from './secuencia';
-import { Trazos } from './trazos';
+import { Elementos } from './elementos';
 
 const TAU = 2 * Math.PI;
 const saturar = (x: number) => Math.min(1, Math.max(0, x));
@@ -11,7 +11,7 @@ const lava = new Color(0xff521a), sol = new Color(0xffec78), rojo = new Color(0x
 type Fase = ReturnType<typeof gestoEn>;
 
 // Una sola malla por escena. Los ataques usan coordenadas de la arena, con Y hacia arriba.
-export class Acabado extends Trazos {
+export class Acabado extends Elementos {
   private base = new Color();
   private luz = new Color();
   private sombra = new Color();
@@ -44,6 +44,12 @@ export class Acabado extends Trazos {
     else if (familia === 'arco') this.arco(id, origen, fase, k, acierto);
     else if (familia === 'suelo') this.suelo(id, origen, fase, k, acierto);
     else if (familia === 'brasas') this.brasas(id, origen, fase, k, acierto);
+    else if (familia === 'caída') this.caida(id, centro, fase, k);
+    else if (familia === 'salpicadura') this.liquido(id, origen, centro, fase, k, this.base);
+    else if (familia === 'descarga') this.descarga(id, origen, centro, fase, k, this.base);
+    else if (familia === 'viento') this.viento(id, origen, centro, dir, fase, k);
+    else if (familia === 'hielo') this.hielo(id, origen, centro, dir, fase, k);
+    else if (familia === 'polvo') this.polvo(id, origen, centro, fase, k, this.base);
     this.terminar();
   }
 

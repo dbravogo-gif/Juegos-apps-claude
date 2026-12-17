@@ -6,6 +6,12 @@ export const FAMILIAS = {
   arco: ['terronazo', 'pinazo', 'lapillo', 'cantazo', 'bomba-volcanica'],
   suelo: ['pisoton', 'temblor', 'socavon', 'columna-de-basalto'],
   brasas: ['soplo-de-brasas', 'rescoldo', 'colada', 'hoguera', 'fragua', 'eco-de-brasas'],
+  caída: ['carambano', 'granizada', 'alud', 'lluvia-de-lava', 'yunque', 'caida-de-roque'],
+  salpicadura: ['remojon', 'savia-de-drago', 'savia-toxica', 'leche-de-tabaiba', 'ponzona', 'cienaga-toxica', 'lixiviacion'],
+  descarga: ['chispa', 'descarga', 'arco-voltaico', 'tormenta-seca', 'relampago'],
+  viento: ['rafaga', 'ventolera', 'hoz-de-viento', 'alisio'],
+  hielo: ['escarcha', 'aliento-gelido', 'helada-negra', 'glaciacion', 'permafrost'],
+  polvo: ['arenazo', 'polvareda', 'polvo-de-picon', 'esporas-de-hoja', 'setas-del-delirio'],
 } as const;
 
 export type Familia = keyof typeof FAMILIAS;

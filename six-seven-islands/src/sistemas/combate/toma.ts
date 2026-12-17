@@ -1,3 +1,4 @@
+import { OLAS } from './ola';
 import { Vector3 } from 'three/webgpu';
 import type { Presentacion } from '../../core/presentacion';
 import type { EfectosAtaque } from './efectos-ataque';
@@ -14,13 +15,13 @@ export class Toma {
   private fin = new Vector3();
 
   constructor(readonly p: Presentacion, readonly resultado: Desenlace, readonly color: number, velocidad: number, private id = '') {
-    this.reloj = tiempos(p.intensidad, velocidad, p.forma === 'chorro');
+    this.reloj = tiempos(p.intensidad, velocidad, p.forma === 'chorro' || OLAS.includes(id));
   }
 
   colocar(desde: Vector3, hasta: Vector3): void {
     this.inicio.copy(desde);
     this.fin.copy(hasta);
-    if (this.resultado === 'fallo' && this.id !== 'marejada') {
+    if (this.resultado === 'fallo' && !OLAS.includes(this.id)) {
       const lateral = this.direccion.subVectors(hasta, desde).setY(0).normalize();
       this.fin.x += lateral.z * 1.65;
       this.fin.z -= lateral.x * 1.65;
@@ -46,9 +47,9 @@ export class Toma {
     if (familia) {
       efectos.acabado.animar(familia, this.id, this.inicio, this.fin, this.color, this.p.intensidad, fase, this.resultado);
     } else efectos.acabado.malla.visible = false;
-    if (this.id === 'marejada') {
+    if (OLAS.includes(this.id)) {
       efectos.ola.colocar(this.inicio, this.fin, this.resultado);
-      efectos.ola.animar(fase, this.resultado);
+      efectos.ola.animar(fase, this.resultado, this.id);
     } else efectos.ola.grupo.visible = false;
     return fase;
   }

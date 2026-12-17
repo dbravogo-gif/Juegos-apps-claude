@@ -1,3 +1,4 @@
+import { OLAS } from './ola';
 // Subsistema «combate»: el combate por turnos, visto como en los juegos del género: en diagonal,
 // tu criatura delante a la izquierda, de espaldas, y la rival al fondo a la derecha, mirándote
 // (autor, 2026-11-10). Es una arena aparte, lejos de la isla, con un fondo pintado detrás y las
@@ -1474,7 +1475,7 @@ export class Combate implements Subsistema {
           const mov = DATOS.movimientos[ev.movimiento];
           tipoUsado = mov?.tipo || 'comun';
           // Las familias aún pendientes conservan la presentación anterior.
-          if (mov && !this.clasico && (mov.id === 'marejada' || familiaDe(mov.id) ||
+          if (mov && !this.clasico && (OLAS.includes(mov.id) || familiaDe(mov.id) ||
             presentacion(mov, PRESENTACION_ATAQUES).forma === 'contacto')) {
             sincronizados = this.encolarAtaque(ev, eventos, indice, COLOR_TIPO.get(tipoUsado) ?? 0xffffff);
             break;

@@ -8,11 +8,9 @@ import type { Desenlace, gestoEn } from './secuencia';
 
 const tope = (n: number) => Math.min(1, Math.max(0, n));
 const suave = (n: number) => { const u = tope(n); return u * u * (3 - 2 * u); };
-const azul = new Color(0x0865ad);
-const mar = new Color(0x009de0);
-const turquesa = new Color(0x1ee2de);
-const hielo = new Color(0x9ffff6);
-const espuma = new Color(0xf6ffff);
+export const OLAS = ['marejada', 'pleamar', 'mar-de-fondo', 'marea-toxica'];
+const agua = [0x0865ad, 0x009de0, 0x1ee2de, 0x9ffff6, 0xf6ffff].map((c) => new Color(c));
+const toxica = [0x350c5e, 0x702084, 0xca56da, 0xd3fd6d, 0xf2f9b9].map((c) => new Color(c));
 const tinte = new Color();
 
 function superficie(ancho: number, largo: number, material: MeshBasicNodeMaterial) {
@@ -56,6 +54,8 @@ export class Ola {
   private inicio = new Vector3();
   private largo = 0;
   private separacion = 0;
+  private paleta = agua;
+  private doble = false;
 
   constructor() {
     this.material.forceSinglePass = true;
@@ -72,7 +72,7 @@ export class Ola {
     this.direccion.subVectors(hasta, desde).setY(0);
     if (resultado === 'fallo') {
       const { x, z } = this.direccion;
-      const k = 2.25 / Math.max(1, this.direccion.length());
+      const k = 4 / Math.max(1, this.direccion.length());
       this.direccion.x += z * k;
       this.direccion.z -= x * k;
     }
@@ -81,7 +81,9 @@ export class Ola {
     this.grupo.rotation.y = Math.atan2(-this.direccion.z, this.direccion.x);
   }
 
-  animar(fase: Fase, resultado: Desenlace): void {
+  animar(fase: Fase, resultado: Desenlace, ataque = 'marejada'): void {
+    this.paleta = ataque === 'marea-toxica' ? toxica : agua;
+    this.doble = ataque === 'mar-de-fondo';
     const { salida, reaccion, sigue } = fase;
     this.grupo.visible = salida > 0 && sigue > 0 && this.largo > 0;
     if (!this.grupo.visible) return;
@@ -90,8 +92,11 @@ export class Ola {
     const rompe = suave(reaccion);
     const crece = suave(salida / 0.42);
     this.separacion = resultado === 'inmune' ? suave((salida - 0.55) * 2.5) : 0;
-    const altura = crece * (1 - 0.97 * rompe) * (1 - 0.4 * this.separacion);
-    const ancho = 0.46 + 0.64 * crece + 0.29 * viaje + 0.65 * rompe + 0.36 * this.separacion;
+    const factor = ataque === 'pleamar' ? 1 + 0.59 * suave((salida - 0.51) * 2.4) : this.doble ? 1.17 : 1;
+    const altura = factor * crece * (1 - 0.97 * rompe) * (1 - 0.4 * this.separacion);
+    const anchoBase = (this.doble ? 0.85 : 0.46) + 0.64 * crece + 0.29 * viaje + 0.65 * rompe + 0.36 * this.separacion;
+    // Al fallar, también la espuma del borde debe quedar fuera del cuerpo rival.
+    const ancho = resultado === 'fallo' ? anchoBase * 0.72 : anchoBase;
     const frente = this.largo * viaje + (resultado === 'inmune' ? -0.5 : 0.42) * rompe;
     this.grupo.position.copy(this.inicio).addScaledVector(this.direccion, frente);
     const opacidad = suave(salida / 0.18) * sigue;
@@ -105,6 +110,7 @@ export class Ola {
   }
 
   private lamina(ancho: number, t: number, frente: number, alfa: number, rompe: number): void {
+    const [, mar, turquesa, , espuma] = this.paleta;
     const s = this.estela;
     let k = 0;
     for (let i = 0; i <= s.ancho; i++) {
@@ -124,6 +130,7 @@ export class Ola {
   }
 
   private cresta(ancho: number, t: number, altura: number, alfa: number): void {
+    const [azul, mar, turquesa, hielo, espuma] = this.paleta;
     const s = this.ola;
     let k = 0;
     for (let i = 0; i <= s.ancho; i++) {
@@ -138,11 +145,12 @@ export class Ola {
         // La cara de atrás sube, la parte superior se enrolla y la punta cae hacia dentro.
         const lomo = Math.min(1, v / 0.64);
         const angulo = Math.max(0, v - 0.64) / 0.36 * (2.65 + 0.4 * Math.sin(t * 4 + u * 6));
-        const x = x0 - 0.18 - 2.1 * (1 - lomo) ** 2 + h * 0.42 * Math.sin(angulo) + lomo * (ola + rizo);
-        const y = 0.035 + h * (0.5 - 0.5 * Math.cos(lomo * Math.PI) - 0.32 * (1 - Math.cos(angulo)));
+        const segunda = this.doble ? Math.exp(-(((v - 0.22) * 13) ** 2)) : 0;
+        const x = x0 - 0.18 - (this.doble ? 3.2 : 2.1) * (1 - lomo) ** 2 + h * 0.42 * Math.sin(angulo) + lomo * (ola + rizo);
+        const y = 0.035 + h * (0.58 * segunda + 0.5 - 0.5 * Math.cos(lomo * Math.PI) - 0.32 * (1 - Math.cos(angulo)));
         const z = u * ancho * (0.86 + lomo * 0.18) + lomo * 0.05 * Math.sin(t * 5 + u * 11);
         const veta = Math.sin(u * 20 + v * 4 + Math.sin(7 * u - t * 6 + v * 5) * 2.1);
-        const labio = suave((v - 0.57 + rizo + 0.06 * veta) * 14);
+        const labio = Math.max(suave((v - 0.57 + rizo + 0.06 * veta) * 14), segunda * 0.89);
         const brillo = suave((veta - 0.72) * 3.8) * (0.36 + 0.43 * Math.cos(v * 9 - t * 12 + u * 5));
         tinte.copy(azul).lerp(mar, suave(lomo * 1.4)).lerp(turquesa, suave(lomo * 1.9 - 0.75));
         tinte.lerp(hielo, tope(brillo)).lerp(espuma, labio * (0.92 + 0.08 * veta));
@@ -152,6 +160,7 @@ export class Ola {
   }
 
   private rocio(ancho: number, t: number, altura: number, alfa: number, reaccion: number): void {
+    const [, , turquesa, , espuma] = this.paleta;
     const s = this.gotas;
     for (let i = 0; i < 42; i++) {
       const u = 2 * ((i * 0.618034) % 1) - 1;
