@@ -1,6 +1,6 @@
 # Equilibrio de Six-seven islands
 
-Generado el 2026-12-16 con `npm run equilibrio` (`herramientas/simular/`). No se edita a mano.
+Generado el 2026-12-17 con `npm run equilibrio` (`herramientas/simular/`). No se edita a mano.
 
 **Cómo se calcula** (supuestos, para leer los números con cuidado):
 

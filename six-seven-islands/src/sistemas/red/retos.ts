@@ -7,14 +7,16 @@
 
 import type { Dialogo } from '../../core/guion';
 import { nombreLimpio } from '../../core/presencia';
-import { leerEquipo, leerJugada, versionDatos, type Jugada } from '../../core/reto';
+import { huella, leerEquipo, leerJugada, versionDatos, type Jugada } from '../../core/reto';
 import type { Criatura } from '../../core/modelo';
 import { DATOS_COMBATE_PRUEBA as DATOS } from '../../data/combate-prueba';
 import type { Ctx } from '../../motor/motor';
 import type { Partida } from '../partida/partida';
 import type { Retos } from './firebase';
 
-export const VERSION_RETO = versionDatos(DATOS);
+// Una pestaña antigua daría la victoria al primer corte, sin esperar la reconexión.
+export const VERSION_RETO = huella({ protocolo: 2, datos: versionDatos(DATOS) });
+const MARGEN_CORTE_MS = 20_000;
 const ID_COMBATE = /^[A-Za-z0-9_-]{8,40}$/;
 const CLAVE_VICTORIAS = 'six-seven-victorias';
 /** El id del diálogo con el que se pregunta al retado. */
@@ -47,18 +49,20 @@ function idCombate(): string {
 }
 
 /** Cómo acaba el rival: se rinde, se va, se desincroniza o el combate ya no está (lo cerró él). */
-export type ComoAcaba = 'rendido' | 'fuera' | 'desinc' | 'cerrado';
+export type ComoAcaba = 'sin-red' | 'rendido' | 'fuera' | 'desinc' | 'cerrado';
 
 /** Lo que el combate necesita de la red durante un reto. */
 export interface CanalReto {
   /** Manda tu jugada de este paso. */
-  enviar(paso: number, j: Jugada): void;
+  enviar(paso: number, j: Jugada): Promise<void>;
+  /** Indica si falta nuestra conexión o la del rival. */
+  corte(): 'propio' | 'rival' | null;
   /** Lo que llega del rival: su jugada de cada paso y, si acaba él (se rinde, se va o se desincroniza), cómo. */
   escuchar(jugada: (paso: number, j: Jugada) => void, acaba: (como: ComoAcaba) => void): void;
   rendirse(): void;
   desincronizado(): void;
   /** El combate se ha acabado de ver: cuenta la victoria y borra el combate. */
-  cerrar(gane: boolean): void;
+  cerrar(gane: boolean, victoriaConfirmada?: boolean): void;
 }
 
 interface Aviso {
@@ -91,6 +95,10 @@ interface EnMarcha {
   acabo: ComoAcaba | null;
   /** Ya se avisó al combate de que el rival acabó. */
   acaboAvisado: boolean;
+  cortePropio: number | null;
+  corteRival: number | null;
+  intento: number;
+  dejarConexion: () => void;
   /** Cuándo se mandó el reto (ms), para dejarlo si no contestan. */
   desde: number;
   /** Los dos equipos ya están: el combate empieza en cuanto estés libre (no en mitad de otro o de una charla). */
@@ -141,6 +149,11 @@ export class GestorRetos {
       this.avisar(`${a.nombreRival} no contesta al reto. Prueba más tarde.`);
       return;
     }
+    if (a && !a.acabo) {
+      const ahora = performance.now();
+      if (a.cortePropio !== null && ahora - a.cortePropio >= MARGEN_CORTE_MS) this.fin(a, 'sin-red');
+      else if (a.cortePropio === null && a.corteRival !== null && ahora - a.corteRival >= MARGEN_CORTE_MS) this.fin(a, 'fuera');
+    }
     if (a?.listo && this.partida.libre()) {
       const { lado, equipos } = a.listo;
       a.listo = null;
@@ -167,11 +180,13 @@ export class GestorRetos {
   async retar(para: string, nombre: string): Promise<void> {
     if (this.actual || para === this.uid) return;
     const c = idCombate();
-    this.empezarAEscuchar(c, 'a', para, nombreLimpio(nombre) || 'Tu rival');
+    const actual = this.empezarAEscuchar(c, 'a', para, nombreLimpio(nombre) || 'Tu rival');
     try {
       await this.retos.retar(para, c, this.partida.nombre, this.equipo(), VERSION_RETO);
+      if (this.actual !== actual) return;
       this.avisar(`Has retado a ${nombreLimpio(nombre) || 'tu rival'}. Si acepta, el combate empieza solo.`);
     } catch (e) {
+      if (this.actual !== actual) return;
       console.warn('reto:', e);
       this.soltar();
       this.avisar('No se ha podido mandar el reto. Prueba otra vez en un momento.');
@@ -200,6 +215,7 @@ export class GestorRetos {
     const aviso = leerAviso(v);
     if (!aviso || de === this.uid) return;
     if (aviso.v !== VERSION_RETO) {
+      this.entrantes.delete(de);
       void this.rechazar(de, aviso);
       this.avisar(`${aviso.nombre} te ha retado, pero jugáis versiones distintas del juego. Recargad la página los dos.`);
       return;
@@ -211,13 +227,20 @@ export class GestorRetos {
     const p = this.preguntando;
     this.preguntando = null;
     if (!p) return;
+    // Si lo canceló o lo sustituyó con el diálogo abierto, no aceptar ni borrar otro reto.
+    if (this.entrantes.get(p.de)?.c !== p.aviso.c) {
+      this.avisar(`El reto de ${p.aviso.nombre} ya no está.`);
+      return;
+    }
     this.entrantes.delete(p.de);
     if (!p.aceptado || this.actual) return void this.rechazar(p.de, p.aviso);
-    this.empezarAEscuchar(p.aviso.c, 'b', p.de, p.aviso.nombre);
+    const actual = this.empezarAEscuchar(p.aviso.c, 'b', p.de, p.aviso.nombre);
     try {
       await this.retos.borrarAviso(this.uid, p.de);
+      if (this.actual !== actual) return;
       await this.retos.unirse(p.aviso.c, this.partida.nombre, this.equipo(), VERSION_RETO);
     } catch (e) {
+      if (this.actual !== actual) return;
       console.warn('reto:', e);
       this.soltar();
       this.avisar(`El reto de ${p.aviso.nombre} ya no está.`);
@@ -229,7 +252,7 @@ export class GestorRetos {
     await this.retos.acabar(aviso.c, 'fuera').catch(() => undefined);
   }
 
-  private empezarAEscuchar(c: string, rol: 'a' | 'b', rival: string, nombreRival: string): void {
+  private empezarAEscuchar(c: string, rol: 'a' | 'b', rival: string, nombreRival: string): EnMarcha {
     const a: EnMarcha = {
       c,
       rol,
@@ -243,16 +266,48 @@ export class GestorRetos {
       guardadas: new Map(),
       acabo: null,
       acaboAvisado: false,
+      cortePropio: null,
+      corteRival: null,
+      intento: 0,
+      dejarConexion: () => undefined,
       listo: null,
       desde: performance.now(),
     };
     this.actual = a;
     a.dejar = this.retos.escucharCombate(c, (v) => this.cambia(a, v));
+    return a;
   }
 
   private soltar(): void {
+    this.actual?.dejarConexion();
     this.actual?.dejar();
     this.actual = null;
+  }
+
+  private fin(a: EnMarcha, como: ComoAcaba): void {
+    if (this.actual !== a || a.acabo) return;
+    a.acabo = como;
+    if (a.alAcaba) {
+      a.acaboAvisado = true;
+      a.alAcaba(como);
+    }
+  }
+
+  private conexion(a: EnMarcha, conectado: boolean): void {
+    if (this.actual !== a || a.acabo) return;
+    const intento = ++a.intento;
+    if (!conectado) {
+      a.cortePropio ??= performance.now();
+      return;
+    }
+    if (a.cortePropio === null) return;
+    if (performance.now() - a.cortePropio >= MARGEN_CORTE_MS) return this.fin(a, 'sin-red');
+    const vigente = () => this.actual === a && !a.acabo && a.intento === intento;
+    void this.retos.reanudar(a.c, vigente).then(() => {
+      if (vigente()) a.cortePropio = null;
+    }).catch(() => {
+      if (vigente()) this.fin(a, 'sin-red');
+    });
   }
 
   /** Cambia algo del combate en la base de datos. */
@@ -291,6 +346,7 @@ export class GestorRetos {
       }
       const equipos: [Criatura[], Criatura[]] = [ea, eb];
       a.fase = 'jugando';
+      a.dejarConexion = this.retos.conexion((conectado) => this.conexion(a, conectado));
       a.listo = { lado: a.rol === 'a' ? 0 : 1, equipos };
     }
     // Jugando: las jugadas del rival, paso a paso, y si acaba.
@@ -305,18 +361,17 @@ export class GestorRetos {
         a.alJugada(n, j);
       } else a.guardadas.set(n, j);
     }
-    if (como) {
-      a.acabo = como;
-      if (a.alAcaba && !a.acaboAvisado) {
-        a.acaboAvisado = true;
-        a.alAcaba(como);
-      }
+    if (como === 'fuera') a.corteRival ??= performance.now();
+    else {
+      a.corteRival = null;
+      if (como) this.fin(a, como);
     }
   }
 
   private canal(a: EnMarcha): CanalReto {
     return {
-      enviar: (paso, j) => void this.retos.jugar(a.c, paso, JSON.stringify(j)).catch((e: unknown) => console.warn('reto:', e)),
+      enviar: (paso, j) => this.retos.jugar(a.c, paso, JSON.stringify(j)),
+      corte: () => a.cortePropio !== null ? 'propio' : a.corteRival !== null ? 'rival' : null,
       escuchar: (jugada, acaba) => {
         a.alJugada = jugada;
         a.alAcaba = acaba;
@@ -332,9 +387,11 @@ export class GestorRetos {
       },
       rendirse: () => void this.retos.acabar(a.c, 'rendido').catch(() => undefined),
       desincronizado: () => void this.retos.acabar(a.c, 'desinc').catch(() => undefined),
-      cerrar: (gane) => {
-        if (gane) sumarVictoria();
-        if (this.actual === a) this.soltar();
+      cerrar: (gane, victoriaConfirmada = false) => {
+        if (this.actual !== a) return;
+        // Un corte durante la animación de victoria no invalida un resultado ya resuelto.
+        if (gane && (victoriaConfirmada || a.cortePropio === null)) sumarVictoria();
+        this.soltar();
         // Lo borra quien gana; si no, un poco después, para que al otro le llegue antes cómo acabó.
         const borrar = () => void this.retos.borrar(a.c).catch(() => undefined);
         if (gane) borrar();
