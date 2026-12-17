@@ -31,6 +31,7 @@ Cada cosa, a su enlace, con el nombre que se indica.
 | 14 sonidos cortos de ataque (la lista, en `ANIMACIONES-ATAQUE.md`) | [ataques](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/sonidos/ataques) | El de la lista |
 | Música de Pixabay, tal cual se descarga: combates normales, importantes y ciudades. Y **el enlace de Pixabay de la del gimnasio Eléctrico**, en el chat, para los créditos | `src/assets/musica/LEEME.md` | La carpeta de cada una |
 | Iniciales acercándose y oliendo la mano (la cría, forma 1 de cada una) | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Inicial agua oler», «Inicial roca oler»… |
+| [Plan de fondos](fondos/LEEME.md#plan-de-fondos-pendientes) · 11 legendarias con fondo propio, paisajes y combates importantes opcionales. Empezar por Quetzaón y Hieltitan. | [Subir fondos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/fondos) | Por ejemplo, `Fondos Combate Pok148 Quetzaón.webp` |
 | Fondos de combate repintados por R8, sin letreros ni marcas reales: el terrero (gc-terrero: «Federación de Lucha», «Gimnasio Municipal», patrocinadores), la evolución de Lucha (carteles y escudos), la de Aire («Whirlwind») y la de Roca (rótulos en inglés) | [fondos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/fondos) | «Fondos Combate <paisaje>» |
 | Opcional: estatua del mono para el museo, en arenisca con su pedestal bajo (mientras, sale su 3.ª forma en piedra) | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Estatua fuego mono» |
 | Los modelos de la sección 2 (la pescadora, opcional) | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | El de la tabla |
@@ -105,6 +106,20 @@ Tú no haces nada aquí: es lo ya decidido que me toca construir.
   - **Primera revisión pendiente** · Pok181 y Pok182, posible sustitución de Cochinilla por dos formas
     Espectral sin secundario (propuesta). Pok187, Oscuridad/Ancestral según la tabla de esta sección.
     Contrastar las tres formas con sus imágenes cuando lleguen.
+- **Fondos exclusivos.** Codex o Claude integrará cada ilustración por encuentro, con el fondo normal de la
+  zona como alternativa. [Lista de fondos, escenas y comprobaciones](fondos/LEEME.md#plan-de-fondos-pendientes).
+- **Fase final de rendimiento, después de las mejoras.** Medir antes de optimizar. En la compilación
+  de referencia `7123eee` hay 203,45 MiB de archivos, de los que 185,72 MiB están en `modelos/`.
+  La descarga inicial se mide aparte. Repetir las mediciones con el juego terminado.
+  1. Comparar arranque en frío y con caché, viajes entre islas, primer combate y combates repetidos.
+     Anotar bytes transferidos, tiempos de carga, tirones y memoria antes y después de repetir el recorrido.
+  2. Revisar modelos, texturas, audio, fondos y código de arranque. Probar compresión en diez criaturas
+     representativas. Comprobar materiales, animaciones, color de las brillantes y recuperación de cargas fallidas.
+  3. Medir llamadas de dibujo, triángulos y tiempo por fotograma en la caldera del Fuego, los Roques,
+     Garajonay y combates dobles. Contrastar con el presupuesto de escritorio de `ARCHITECTURE.md`.
+  4. Aplicar primero los cambios con mayor beneficio medido, de uno en uno. Conservar originales y
+     comparar la misma escena, resolución y calidad. Validar partidas, tiempos de juego, WebGL2 y WebGPU
+     en equipos compatibles. Registrar resultados y revertir cualquier regresión.
 - **El Hierro, épica:** la isla y su gimnasio, con muchas estructuras y monumentos de dioses, historias antiguas,
   dragones y ancestrales. El gimnasio no tiene mecánica especial: es difícil en sí, con acertijos bastante fáciles
   pero bonitos. Además, sus reliquias y la de Taganana, Soulbiter (antes de la Liga) y Abisnoon (Radazul, tras ella).
