@@ -218,7 +218,7 @@ function decidir(e: EstadoCombate, pociones: { n: number; objeto: string }): (Ac
 }
 
 /** Un combate hasta el final: ¿gana el jugador? */
-function luchar(equipo: Criatura[], rivales: Criatura[], rng: EstadoRng, op: { campo?: Campo; aliado?: Criatura[]; rebeldes?: string[]; pociones: { n: number; objeto: string } }): boolean {
+function luchar(equipo: Criatura[], rivales: Criatura[], rng: EstadoRng, op: { campo?: Campo; aliado?: Criatura[]; segundoRivalDesde?: number; rebeldes?: string[]; pociones: { n: number; objeto: string } }): boolean {
   const aliado = op.aliado ?? [];
   const dos = aliado.length > 0;
   let r = iniciarCombate(
@@ -231,7 +231,7 @@ function luchar(equipo: Criatura[], rivales: Criatura[], rng: EstadoRng, op: { c
       experiencia: false,
       rebeldes: op.rebeldes,
       ...(op.campo ? { campo: op.campo } : {}),
-      ...(dos ? { aliadoDesde: equipo.length, activosIniciales: [[0, equipo.length], [0, 1]] as [number[], number[]] } : {}),
+      ...(dos ? { aliadoDesde: equipo.length, segundoRivalDesde: op.segundoRivalDesde, activosIniciales: [[0, equipo.length], [0, op.segundoRivalDesde ?? 1]] as [number[], number[]] } : {}),
     },
     DATOS,
   );
@@ -268,7 +268,7 @@ export function probabilidadDeGanar(isla: number, jefe: string, inicial: TipoIni
     const rng = crearRng(`sim-${jefe}-${inicial}-${nivelInicial}-${nivelCompanera}-${k}`);
     const equipo = equipoJugador(inicial, nivelInicial, nivelCompanera, rng);
     const { rivales, pareja } = equipoDeEntrenador(jefe, ISLAS[isla]!.entrenadores, inicial, rng);
-    if (luchar(equipo, [...rivales, ...(pareja?.delOtro ?? [])], rng, { campo: campoDe(isla, jefe), aliado: pareja?.aliado, pociones: { ...pociones } })) ganadas++;
+    if (luchar(equipo, [...rivales, ...(pareja?.delOtro ?? [])], rng, { campo: campoDe(isla, jefe), aliado: pareja?.aliado, segundoRivalDesde: pareja ? rivales.length : undefined, pociones: { ...pociones } })) ganadas++;
   }
   return ganadas / n;
 }
