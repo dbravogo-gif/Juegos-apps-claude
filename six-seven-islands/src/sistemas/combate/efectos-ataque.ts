@@ -1,6 +1,8 @@
 // Un solo lote de instancias para las trayectorias y las chispas. El material y la geometría
 // duran lo que la escena, incluso al encadenar capturas, ataques de área y transformaciones.
 import { Color, DynamicDrawUsage, InstancedMesh, MeshBasicNodeMaterial, Object3D, SphereGeometry, Vector3 } from 'three/webgpu';
+import { Acabado } from './acabado';
+import { Ola } from './ola';
 import type { Presentacion } from '../../core/presentacion';
 import type { Desenlace, gestoEn } from './secuencia';
 
@@ -10,6 +12,8 @@ const BLANCO = new Color(0xfffcf4);
 const TAU = Math.PI * 2;
 
 export class EfectosAtaque {
+  readonly acabado = new Acabado(2560);
+  readonly ola = new Ola();
   private material = new MeshBasicNodeMaterial();
   readonly malla = new InstancedMesh(new SphereGeometry(1, 10, 7), this.material, TOPE_PARTICULAS);
   private pieza = new Object3D();
@@ -125,12 +129,15 @@ export class EfectosAtaque {
   }
 
   limpiar(): void {
+    this.acabado.malla.visible = this.ola.grupo.visible = false;
     this.n = 0;
     for (const p of this.chispas) p.vida = 0;
     this.pintar(0);
   }
 
   dispose(): void {
+    this.acabado.dispose();
+    this.ola.dispose();
     this.malla.removeFromParent();
     this.malla.dispose();
     this.malla.geometry.dispose();

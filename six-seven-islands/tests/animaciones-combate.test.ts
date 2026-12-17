@@ -84,8 +84,8 @@ describe('presentación de los ataques', () => {
     efectos.dispose();
   });
 
-  it('la ola queda fuera del combate normal y se mantiene la alternativa clásica', () => {
-    for (const [movimiento, clasico] of [['marejada', false], ['topetazo', true]] as const) {
+  it('los movimientos pendientes y la alternativa clásica mantienen los pasos anteriores', () => {
+    for (const [movimiento, clasico] of [['remojon', false], ['marejada', true], ['topetazo', true]] as const) {
       const combate = Object.assign(Object.create(Combate.prototype), { clasico, cola: [] });
       combate.mostrarEventos([{ ...uso, movimiento }, golpe(0)]);
       expect(combate.cola).toHaveLength(2);

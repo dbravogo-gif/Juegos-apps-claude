@@ -10,7 +10,7 @@ import type { Ctx, Subsistema } from '../../motor/motor';
 import { ENCAJES, disponer } from './encaje';
 import { EfectosAtaque } from './efectos-ataque';
 import type { Desenlace } from './secuencia';
-import { Ola } from './ola';
+import { FAMILIAS, familiaDe } from './familias';
 import { ESTILOS, SenalEstado, type Senal } from './tiniebla';
 import { Toma } from './toma';
 import './laboratorio.css';
@@ -20,7 +20,8 @@ const ESTADOS: Record<string, Senal> = {
   tiniebla: 'ceguera', tizne: 'quemado', calambre: 'paralizado', chinchar: 'colera', toxina: 'intoxicado',
   ahogamiento: 'ahogamiento', veneno: 'envenenado', sopor: 'dormido',
 };
-const ATAQUES = ['topetazo', 'marejada', ...Object.keys(ESTADOS)];
+const ATAQUES = ['topetazo', 'marejada', ...Object.keys(ESTADOS), ...Object.values(FAMILIAS).flat()];
+const INICIOS = ['topetazo', 'marejada', 'tiniebla', ...Object.values(FAMILIAS).map((lista) => lista[0])];
 const ejemplo = (id: string) => datos.movimientos[id] ?? datos.movimientos.tiniebla;
 const MODELOS = ['c054-2', 'c025-2', 'c017-2'];
 const RESULTADOS: Desenlace[] = ['acierto', 'fallo', 'inmune'];
@@ -41,7 +42,6 @@ export class Laboratorio implements Subsistema {
   private escalas = [1, 1];
   private efectos = new EfectosAtaque();
   private toma!: Toma;
-  private ola = new Ola();
   private senal = new SenalEstado();
   private indice = Math.max(0, ATAQUES.indexOf(new URLSearchParams(location.search).get('laboratorio') ?? ''));
   private modelo = 1;
@@ -63,7 +63,7 @@ export class Laboratorio implements Subsistema {
     ctx.escena.fog = null;
     this.figuras = await Promise.all(MODELOS.map((id) => figuraCriatura(MODELO_DE[id], 'color', 1.16)));
     for (const sombra of this.sombras) sombra.rotation.x = -Math.PI / 2;
-    ctx.escena.add(...this.figuras, ...this.sombras, this.efectos.malla, this.ola.grupo, this.senal.malla);
+    ctx.escena.add(...this.figuras, ...this.sombras, this.efectos.malla, this.efectos.ola.grupo, this.efectos.acabado.malla, this.senal.malla);
     this.capa.className = 'laboratorio-ataques';
     this.capa.innerHTML = `
       <header><span>Laboratorio de combate</span><strong></strong><small></small></header>
@@ -71,7 +71,7 @@ export class Laboratorio implements Subsistema {
         <button data-tecla="ArrowLeft" aria-label="Ataque anterior">←</button>
         <button data-tecla="ArrowRight" aria-label="Ataque siguiente">→</button>
         <button data-tecla="Digit1">1 · Contacto</button><button data-tecla="Digit2">2 · Ola</button>
-        <button data-tecla="Digit3">3 · Estado</button><button data-tecla="KeyC">C · Criatura</button>
+        <button data-tecla="Digit3">3 · Estado</button><button data-tecla="KeyG">G · Grupo</button><button data-tecla="KeyC">C · Criatura</button>
         <button data-tecla="KeyF"></button><button data-tecla="KeyV"></button>
         <button data-tecla="Space"></button>
         <button data-tecla="Comma" aria-label="Fotograma anterior (coma)" title="Fotograma anterior (coma)">−1 fot.</button>
@@ -115,7 +115,11 @@ export class Laboratorio implements Subsistema {
     else if (tecla === 'KeyF') this.desenlace = (this.desenlace + 1) % RESULTADOS.length;
     else if (tecla === 'KeyV') this.velocidad = this.velocidad === 1 ? 2 : this.velocidad === 2 ? 0.25 : 1;
     else if (tecla === 'ArrowRight' || tecla === 'ArrowLeft') this.indice = (this.indice + ATAQUES.length + (tecla === 'ArrowRight' ? 1 : -1)) % ATAQUES.length;
-    else if (/^Digit[123]$/.test(tecla)) this.indice = Number(tecla.slice(-1)) - 1;
+    else if (/^Digit[1-9]$/.test(tecla)) this.indice = ATAQUES.indexOf(INICIOS[Number(tecla.slice(-1)) - 1]);
+    else if (tecla === 'KeyG') {
+      const siguiente = INICIOS.find((id) => ATAQUES.indexOf(id) > this.indice);
+      this.indice = siguiente ? ATAQUES.indexOf(siguiente) : 0;
+    }
     else if (tecla !== 'KeyR' && tecla !== 'Escape') return;
     this.pausa = tecla === 'Escape';
     this.reiniciar();
@@ -125,15 +129,16 @@ export class Laboratorio implements Subsistema {
     const id = ATAQUES[this.indice];
     const mov = ejemplo(id);
     this.capa.querySelector('strong')!.textContent = id === 'ahogamiento' ? 'Ahogamiento · prueba visual' : id === 'veneno' ? 'Veneno' : mov.nombre;
-    const familia = ESTADOS[id] === 'colera' ? 'cólera' : ESTADOS[id] ?? (id === 'marejada' ? 'ola' : 'contacto');
-    this.capa.querySelector('small')!.textContent = `${datos.especies[MODELOS[this.modelo]].nombre} · ${familia} · ${this.indice + 1} de ${ATAQUES.length}`;
+    const familia = ESTADOS[id] === 'colera' ? 'cólera' : ESTADOS[id] ?? familiaDe(id) ?? (id === 'marejada' ? 'ola' : 'contacto');
+    const grupo = INICIOS.filter((inicio) => ATAQUES.indexOf(inicio) <= this.indice).length;
+    this.capa.querySelector('small')!.textContent = `${datos.especies[MODELOS[this.modelo]].nombre} · ${grupo} · ${familia} · ${this.indice + 1} de ${ATAQUES.length}`;
     const etiqueta = (tecla: string, texto: string) => {
       this.capa.querySelector(`[data-tecla="${tecla}"]`)!.textContent = texto;
     };
     etiqueta('KeyV', `V · ×${this.velocidad.toLocaleString('es-ES')}`);
     etiqueta('KeyF', 'F · ' + ['Acierto', 'Fallo', 'Inmune'][this.desenlace]);
     etiqueta('Space', this.pausa ? 'Espacio · Seguir' : 'Espacio · Pausa');
-    this.capa.querySelectorAll('button').forEach((b) => b.classList.toggle('activo', b.dataset.tecla === 'Digit' + (ESTADOS[id] ? 3 : this.indice + 1)));
+    this.capa.querySelectorAll('button').forEach((b) => b.classList.toggle('activo', b.dataset.tecla === (grupo > 3 ? 'KeyG' : 'Digit' + grupo)));
   }
 
   redimensionar(ancho: number, alto: number, ctx: Ctx): void {
@@ -160,9 +165,8 @@ export class Laboratorio implements Subsistema {
     const mov = ejemplo(id);
     const p = presentacion(mov, PRESENTACION_ATAQUES);
     const color = datos.movimientos[id] ? TIPOS.find((t) => t.id === mov.tipo)?.color ?? 0xffffff : ESTILOS[ESTADOS[id]].tintas[2].getHex();
-    this.toma = new Toma(p, RESULTADOS[this.desenlace], color, this.velocidad);
+    this.toma = new Toma(p, RESULTADOS[this.desenlace], color, this.velocidad, id);
     const [a, b] = this.sitios.map((s, i) => s.clone().setY(0.62 * this.escalas[i]));
-    this.ola.colocar(a, b, this.toma.resultado);
     this.senal.colocar(b);
     this.toma.colocar(a, p.sobre === 'propio' ? a : p.sobre === 'campo' ? b.lerp(a, 0.5) : b);
     this.etiquetas();
@@ -175,9 +179,6 @@ export class Laboratorio implements Subsistema {
     if (this.tiempo >= this.toma.reloj.total + 0.92) return this.reiniciar();
     const t = Math.max(0, this.tiempo - 0.35);
     const fase = this.toma.posar(t, this.efectos);
-    const agua = ATAQUES[this.indice] === 'marejada';
-    if (agua) this.ola.animar(fase, this.toma.resultado);
-    else this.ola.grupo.visible = false;
     const estado = ESTADOS[ATAQUES[this.indice]];
     if (estado && this.toma.resultado === 'acierto') this.senal.animar(estado, fase);
     else this.senal.malla.visible = false;
@@ -203,7 +204,6 @@ export class Laboratorio implements Subsistema {
     window.removeEventListener('keydown', this.tecla);
     this.capa.remove();
     this.efectos.dispose();
-    this.ola.dispose();
     this.senal.dispose();
     this.circulo.dispose();
     this.sombra.dispose();
