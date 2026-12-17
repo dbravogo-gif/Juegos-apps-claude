@@ -202,6 +202,7 @@ const ESPERA_RIVAL = 120;
 
 /** Lo que se dice cuando el rival acaba el reto por su cuenta. */
 function textoFinRival(como: ComoAcaba, nombre: string): { texto: string; gane: boolean } {
+  if (como === 'sin-red') return { texto: 'Se perdió la conexión. No se ha podido continuar el reto.', gane: false };
   if (como === 'rendido') return { texto: `${nombre} se rinde. ¡Ganas el reto!`, gane: true };
   if (como === 'fuera') return { texto: `${nombre} se ha ido del combate. ¡Ganas el reto!`, gane: true };
   if (como === 'cerrado') return { texto: `${nombre} ha cerrado el reto. Queda en nada.`, gane: false };
@@ -221,6 +222,7 @@ interface RetoEnCurso {
   /** El paso que se está decidiendo: cuenta los turnos y los reemplazos. */
   paso: number;
   mia: Jugada | null;
+  enviando: boolean;
   suyas: Map<number, Jugada>;
   /** Segundos que te quedan para decidir. */
   limite: number;
@@ -1007,7 +1009,7 @@ export class Combate implements Subsistema {
       canal.cerrar(false);
       return;
     }
-    const reto: RetoEnCurso = { canal, lado, nombre, canon: inicio.estado, paso: 0, mia: null, suyas: new Map(), limite: SEGUNDOS_TURNO, espera: 0, final: null };
+    const reto: RetoEnCurso = { canal, lado, nombre, canon: inicio.estado, paso: 0, mia: null, enviando: false, suyas: new Map(), limite: SEGUNDOS_TURNO, espera: 0, final: null };
     this.reto = reto;
     canal.escuchar(
       (paso, j) => {
@@ -1050,8 +1052,18 @@ export class Combate implements Subsistema {
     const j: Jugada = { turno: r.canon.turno, lado: r.lado, huella: huella(r.canon), ...(deVista && r.lado === 1 ? espejo(parte) : parte) };
     r.mia = j;
     r.espera = 0;
-    r.canal.enviar(r.paso, j);
+    r.enviando = true;
     this.esperarRival();
+    void r.canal.enviar(r.paso, j).then(() => {
+      if (this.reto === r) r.enviando = false;
+    }).catch(() => {
+      if (this.reto !== r) return;
+      r.enviando = false;
+      if (r.final) return;
+      r.canal.desincronizado();
+      r.final = { texto: 'No se pudo enviar la jugada. El reto queda en nada.', gane: false };
+      r.mia = null;
+    });
   }
 
   /**
@@ -1060,6 +1072,17 @@ export class Combate implements Subsistema {
    */
   private pasoEspera(dt: number): void {
     const r = this.reto!;
+    if (r.final && (r.enviando || (falta(r.canon, r.lado) && !r.mia))) return this.acabarReto();
+    const corte = r.canal.corte();
+    if (!r.final && (r.enviando || corte)) {
+      this.texto.textContent = corte === 'propio' ? 'Reconectando…' : corte ? `Esperando a que vuelva ${r.nombre}…` : 'Enviando tu jugada…';
+      if (r.enviando && !corte && (r.espera += dt) > ESPERA_RIVAL) {
+        r.canal.desincronizado();
+        r.final = textoFinRival('sin-red', r.nombre);
+      }
+      return;
+    }
+    this.texto.textContent = `Esperando a ${r.nombre}…`;
     const jugadas: Jugada[] = [];
     for (const l of [0, 1] as const) {
       if (!falta(r.canon, l)) continue;
@@ -1100,7 +1123,9 @@ export class Combate implements Subsistema {
     }
     r.limite -= dt;
     this.relojReto.hidden = false;
-    this.relojReto.textContent = `${Math.ceil(Math.max(0, r.limite))} s`;
+    const corte = r.canal.corte();
+    const aviso = corte === 'propio' ? 'Reconectando · ' : corte ? 'Rival sin conexión · ' : '';
+    this.relojReto.textContent = `${aviso}${Math.ceil(Math.max(0, r.limite))} s`;
     this.relojReto.classList.toggle('poco', r.limite <= 10);
     if (r.limite > 0) return;
     this.panelTipos.hidden = true;
@@ -1122,7 +1147,7 @@ export class Combate implements Subsistema {
     if (!fin && r.final) this.encolar({ texto: r.final.texto, duracion: 2.2, saltable: true });
     this.menu.hidden = true;
     this.relojReto.hidden = true;
-    r.canal.cerrar(gane);
+    r.canal.cerrar(gane, fin === 'victoria');
     this.reto = null;
     this.terminar(true);
   }
