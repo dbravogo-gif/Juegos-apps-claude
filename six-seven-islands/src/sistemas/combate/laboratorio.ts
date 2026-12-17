@@ -1,0 +1,203 @@
+// ?laboratorio monta solo el render y esta escena. No crea una partida ni inicia la red.
+import { CircleGeometry, Mesh, MeshBasicNodeMaterial, SRGBColorSpace, TextureLoader, Vector3, type Group, type Texture } from 'three/webgpu';
+import { figuraCriatura } from '../../arte/criaturas3d';
+import { sueloY } from '../../arte/material';
+import { presentacion } from '../../core/presentacion';
+import { DATOS_COMBATE_PRUEBA as datos, MODELO_DE } from '../../data/combate-prueba';
+import { PRESENTACION_ATAQUES } from '../../data/presentacion-ataques';
+import { TIPOS } from '../../data/tipos';
+import type { Ctx, Subsistema } from '../../motor/motor';
+import { ENCAJES, disponer } from './encaje';
+import { EfectosAtaque } from './efectos-ataque';
+import type { Desenlace } from './secuencia';
+import { Ola } from './ola';
+import { Tiniebla } from './tiniebla';
+import { Toma } from './toma';
+import './laboratorio.css';
+
+const ATAQUES = ['topetazo', 'marejada', 'tiniebla'];
+const MODELOS = ['c054-2', 'c025-2', 'c017-2'];
+const RESULTADOS: Desenlace[] = ['acierto', 'fallo', 'inmune'];
+
+export class Laboratorio implements Subsistema {
+  static readonly id = 'laboratorio';
+  static readonly deps = ['render'];
+
+  private capa = document.createElement('section');
+  private figuras: Group[] = [];
+  private sombra = new MeshBasicNodeMaterial({ color: 0x372030, transparent: true, opacity: 0.22, depthWrite: false });
+  private circulo = new CircleGeometry(1, 48);
+  private sombras = [new Mesh(this.circulo, this.sombra), new Mesh(this.circulo, this.sombra)];
+  private ctx!: Ctx;
+  private fondos!: Record<string, Texture>;
+  private escenario = 'combate-exterior';
+  private sitios = [new Vector3(), new Vector3()];
+  private escalas = [1, 1];
+  private efectos = new EfectosAtaque();
+  private toma!: Toma;
+  private ola = new Ola();
+  private tiniebla = new Tiniebla();
+  private indice = Math.max(0, ATAQUES.indexOf(new URLSearchParams(location.search).get('laboratorio') ?? ''));
+  private modelo = 1;
+  private desenlace = 0;
+  private velocidad = 1;
+  private tiempo = 0;
+  private pausa = false;
+
+  async init(ctx: Ctx): Promise<void> {
+    sueloY.value = 0;
+    this.ctx = ctx;
+    const cargar = new TextureLoader();
+    const [playa, pinar] = await Promise.all([
+      cargar.loadAsync(new URL('../../assets/fondos/combate-exterior.webp', import.meta.url).href),
+      cargar.loadAsync(new URL('../../assets/fondos/gc-pinar.webp', import.meta.url).href),
+    ]);
+    this.fondos = { 'combate-exterior': playa, 'gc-pinar': pinar };
+    for (const fondo of Object.values(this.fondos)) fondo.colorSpace = SRGBColorSpace;
+    ctx.escena.fog = null;
+    this.figuras = await Promise.all(MODELOS.map((id) => figuraCriatura(MODELO_DE[id], 'color', 1.16)));
+    for (const sombra of this.sombras) sombra.rotation.x = -Math.PI / 2;
+    ctx.escena.add(...this.figuras, ...this.sombras, this.efectos.malla, this.ola.grupo, this.tiniebla.malla);
+    this.capa.className = 'laboratorio-ataques';
+    this.capa.innerHTML = `
+      <header><span>Laboratorio de combate</span><strong></strong><small></small></header>
+      <nav aria-label="Controles del laboratorio">
+        <button data-tecla="ArrowLeft" aria-label="Ataque anterior">←</button>
+        <button data-tecla="ArrowRight" aria-label="Ataque siguiente">→</button>
+        <button data-tecla="Digit1">1 · Contacto</button><button data-tecla="Digit2">2 · Ola</button>
+        <button data-tecla="Digit3">3 · Estado</button><button data-tecla="KeyC">C · Criatura</button>
+        <button data-tecla="KeyF"></button><button data-tecla="KeyV"></button>
+        <button data-tecla="Space"></button>
+        <button data-tecla="Comma" aria-label="Fotograma anterior (coma)" title="Fotograma anterior (coma)">−1 fot.</button>
+        <button data-tecla="Period" aria-label="Fotograma siguiente (punto)" title="Fotograma siguiente (punto)">+1 fot.</button><button data-tecla="KeyR">R · Repetir</button>
+      </nav>`;
+    this.capa.querySelectorAll('button').forEach((boton) => {
+      boton.onclick = () => this.accion(boton.dataset.tecla!);
+    });
+    document.body.append(this.capa);
+    this.redimensionar(innerWidth, innerHeight, ctx);
+    window.addEventListener('keydown', this.tecla);
+  }
+
+  private tecla = (e: KeyboardEvent) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
+    if (e.code === 'Space') e.preventDefault();
+    this.accion(e.code);
+  };
+
+  private accion(tecla: string): void {
+    if (tecla === 'Comma' || tecla === 'Period') {
+      this.pausa = true;
+      this.tiempo = Math.max(0, Math.min(this.toma.reloj.total + 0.35, this.tiempo + (tecla === 'Comma' ? -1 : 1) / 30));
+      this.efectos.limpiar();
+      this.etiquetas();
+      return;
+    }
+    if (tecla === 'Space') {
+      this.pausa = !this.pausa;
+      this.etiquetas();
+      return;
+    }
+    if (tecla === 'KeyC') {
+      this.modelo = (this.modelo + 1) % MODELOS.length;
+      // El pelaje claro de Camwee se pierde contra el jable. Usamos el pinar cuando sale.
+      this.escenario = this.modelo === 1 ? 'combate-exterior' : 'gc-pinar';
+      this.pausa = false;
+      this.redimensionar(innerWidth, innerHeight, this.ctx);
+      return;
+    }
+    else if (tecla === 'KeyF') this.desenlace = (this.desenlace + 1) % RESULTADOS.length;
+    else if (tecla === 'KeyV') this.velocidad = this.velocidad === 1 ? 2 : this.velocidad === 2 ? 0.25 : 1;
+    else if (tecla === 'ArrowRight' || tecla === 'ArrowLeft') this.indice = (this.indice + ATAQUES.length + (tecla === 'ArrowRight' ? 1 : -1)) % ATAQUES.length;
+    else if (/^Digit[123]$/.test(tecla)) this.indice = Number(tecla.slice(-1)) - 1;
+    else if (tecla !== 'KeyR' && tecla !== 'Escape') return;
+    this.pausa = tecla === 'Escape';
+    this.reiniciar();
+  }
+
+  private etiquetas(): void {
+    const mov = datos.movimientos[ATAQUES[this.indice]];
+    this.capa.querySelector('strong')!.textContent = mov.nombre;
+    this.capa.querySelector('small')!.textContent = `${datos.especies[MODELOS[this.modelo]].nombre} · ${['contacto', 'ola', 'estado'][this.indice]} · ${this.indice + 1} de ${ATAQUES.length}`;
+    const etiqueta = (tecla: string, texto: string) => {
+      this.capa.querySelector(`[data-tecla="${tecla}"]`)!.textContent = texto;
+    };
+    etiqueta('KeyV', `V · ×${this.velocidad.toLocaleString('es-ES')}`);
+    etiqueta('KeyF', 'F · ' + ['Acierto', 'Fallo', 'Inmune'][this.desenlace]);
+    etiqueta('Space', this.pausa ? 'Espacio · Seguir' : 'Espacio · Pausa');
+    this.capa.querySelectorAll('button').forEach((b) => b.classList.toggle('activo', b.dataset.tecla === 'Digit' + (this.indice + 1)));
+  }
+
+  redimensionar(ancho: number, alto: number, ctx: Ctx): void {
+    const e = ENCAJES[this.escenario];
+    const fondo = this.fondos[this.escenario];
+    ctx.escena.background = fondo;
+    const img = fondo.image as HTMLImageElement;
+    const aspecto = ancho / alto;
+    const imagen = img.width / img.height;
+    const r = fondo.repeat.set(Math.min(1, aspecto / imagen), Math.min(1, imagen / aspecto));
+    fondo.offset.set((1 - r.x) / 2, (1 - r.y) / 2);
+    const d = disponer(e.uno, e.horizonte, aspecto, imagen, ctx.camara.fov);
+    ctx.camara.position.set(...d.camara);
+    ctx.camara.lookAt(...d.mira);
+    this.sitios = d.sitios.map((s) => new Vector3(s.x, 0, s.z));
+    this.escalas = d.sitios.map((s) => s.escala);
+    this.reiniciar();
+  }
+
+  private reiniciar(): void {
+    this.efectos.limpiar();
+    this.tiempo = 0;
+    const mov = datos.movimientos[ATAQUES[this.indice]];
+    const p = presentacion(mov, PRESENTACION_ATAQUES);
+    const color = TIPOS.find((t) => t.id === mov.tipo)?.color ?? 0xffffff;
+    this.toma = new Toma(p, RESULTADOS[this.desenlace], color, this.velocidad);
+    const [a, b] = this.sitios.map((s, i) => s.clone().setY(0.62 * this.escalas[i]));
+    this.ola.colocar(a, b, this.toma.resultado);
+    this.tiniebla.colocar(b, this.toma.resultado);
+    this.toma.colocar(a, p.sobre === 'propio' ? a : p.sobre === 'campo' ? b.lerp(a, 0.5) : b);
+    this.etiquetas();
+    this.actualizar(0);
+  }
+
+  actualizar(dt: number): void {
+    const paso = this.pausa ? 0 : dt * this.velocidad;
+    this.tiempo += paso;
+    if (this.tiempo >= this.toma.reloj.total + 0.92) return this.reiniciar();
+    const t = Math.max(0, this.tiempo - 0.35);
+    const fase = this.toma.posar(t, this.efectos);
+    const agua = ATAQUES[this.indice] === 'marejada';
+    if (agua) this.ola.animar(fase, this.toma.resultado);
+    else this.ola.grupo.visible = false;
+    if (ATAQUES[this.indice] === 'tiniebla') this.tiniebla.animar(fase, this.toma.resultado);
+    else this.tiniebla.malla.visible = false;
+    const dano = datos.movimientos[ATAQUES[this.indice]].categoria !== 'estado' && this.toma.resultado === 'acierto';
+    this.figuras.forEach((f, i) => {
+      const lado = (i - this.modelo + MODELOS.length) % MODELOS.length;
+      f.visible = lado < 2;
+      if (!f.visible) return;
+      const k = this.escalas[lado];
+      const y = 1 + (lado === 0 ? fase.estira : dano ? -fase.retroceso * 0.38 : 0);
+      f.position.copy(this.sitios[lado]);
+      if (lado === 0) f.position.add(this.toma.avance);
+      else if (dano) f.position.add(this.toma.rechazo);
+      f.rotation.y = lado ? -0.75 : 2.4;
+      f.scale.set(k / Math.sqrt(y), k * y, k / Math.sqrt(y));
+      this.sombras[lado].position.copy(f.position).setY(0.01);
+      this.sombras[lado].scale.set(k * 0.66, k * 0.55, 1);
+    });
+    this.efectos.pintar(paso);
+  }
+
+  dispose(): void {
+    window.removeEventListener('keydown', this.tecla);
+    this.capa.remove();
+    this.efectos.dispose();
+    this.ola.dispose();
+    this.tiniebla.dispose();
+    this.circulo.dispose();
+    this.sombra.dispose();
+    for (const fondo of Object.values(this.fondos)) fondo.dispose();
+    for (const f of [...this.figuras, ...this.sombras]) f.removeFromParent();
+  }
+}

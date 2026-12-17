@@ -13,8 +13,9 @@ falle o no te guste.
 2. **Tus 4 fósiles** (8 formas: uno sin evolución, dos con una y uno con dos), como las demás criaturas
    (`Pok N. Nombre`, imagen o .glb) en la carpeta [meshy](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/criaturas/meshy),
    y dime cuáles son. Los revive el informático del museo de Lanzarote.
-3. **La segunda opinión de ChatGPT sobre el combate visual:** pégale `ANIMACIONES-ATAQUE.md` y la foto del combate
-   que te pasé, y pásame lo que conteste. La entrega 1 la espera.
+3. **[Probar Marejada en el laboratorio](https://dbravogo-gif.github.io/Juegos-apps-claude/six-seven-islands/?laboratorio=marejada).**
+   Elige 1 para Topetazo, 2 para la ola y 3 para Tiniebla. Con V cambias la velocidad y con F simulas fallo
+   o inmunidad. Marejada y Tiniebla siguen en pruebas. La versión de agua con forma de haz se ha descartado.
 4. **Probar lo nuevo** (sección 3), empezando por el online con un amigo.
 5. **La clave de Meshy que se escribió en el chat:** bórrala en Meshy y crea otra; me la das con el formulario
    seguro, como la otra vez.
@@ -144,8 +145,7 @@ Tú no haces nada aquí: es lo ya decidido que me toca construir.
   lineal). La Velocidad sube con un tope, para que no se dispare.
 - **Créditos de la música:** las cuatro de gimnasio son las que propuse (Afro percussion loop 2, Missing in wind,
   Intense Taiko War Drums y Deep Water Adventure).
-- **Lo siguiente, en orden:** Guayota (con su .glb), los fósiles (con tus archivos), la entrega 1 del combate visual
-  (con la opinión de ChatGPT) y el online con un amigo en 2 contra 2 (O5).
+- **Lo siguiente, en orden:** Guayota (con su .glb), los fósiles (con tus archivos), la revisión de los tres ataques del laboratorio y el online con un amigo en 2 contra 2 (O5).
 
 **Cerrado sin cambios:** Óscar es solo un protagonista elegible; Corralejo, Morro Jable y Los Gigantes siguen de
 pueblo; la caja de criaturas se queda como está; los números de Pokédex que cambié el 2026-12-11 valen; todo lo

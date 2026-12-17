@@ -1,0 +1,38 @@
+.laboratorio-ataques {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(10px, 3vh, 30px);
+  pointer-events: none;
+  color: #233e48;
+}
+.laboratorio-ataques header, .laboratorio-ataques nav {
+  background: #fff9ebf5;
+  box-shadow: 0 4px 0 #18323f42, 0 6px 24px #17283938;
+  border: 2px solid #fffdf6;
+  border-radius: 20px;
+}
+.laboratorio-ataques header {
+  display: grid;
+  padding: 10px 24px;
+  align-self: flex-start;
+  font-weight: 700;
+}
+.laboratorio-ataques span { font-size: 11px; text-transform: uppercase; letter-spacing: 0.13em; color: #337772; }
+.laboratorio-ataques strong { font-size: clamp(19px, 3vh, 31px); line-height: 1.35; }
+.laboratorio-ataques small { font-size: 13px; font-weight: 600; }
+.laboratorio-ataques nav { display: flex; padding: 6px; gap: 4px; flex-wrap: wrap; justify-content: center; pointer-events: auto; }
+.laboratorio-ataques button {
+  border: none;
+  border-radius: 12px;
+  background: #ebe6da;
+  font: 700 clamp(12px, 1.1vw, 15px) system-ui, sans-serif;
+  color: inherit;
+  padding: 8px clamp(7px, 0.75vw, 14px);
+  cursor: pointer;
+}
+.laboratorio-ataques button:hover { background: #f9cb94; }
+.laboratorio-ataques button.activo, .laboratorio-ataques button:active { background: #216761; color: #fff; }
