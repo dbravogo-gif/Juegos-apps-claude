@@ -133,3 +133,87 @@ describe('decisiones del entrenador', () => {
     expect(r.estado.lados[1].activos).toEqual([0, 3]);
   });
 });
+
+describe('coordinación de los estados en dobles', () => {
+  const segunda = { lado: 1, hueco: 1 } as const;
+  const orden = { tipo: 'movimiento', indice: 0, objetivo: { lado: 0, hueco: 0 } } as const;
+  function doble(primera: string, otra: string[]) {
+    return iniciarCombate({
+      equipos: [[criatura('inicial-agua', 'a', ['caparazon']), criatura('inicial-planta', 'b', ['caparazon'])],
+        [criatura('inicial-agua', 'c', [primera]), criatura('inicial-tierra', 'd', otra)]],
+      formato: 2, salvaje: false, control: ['jugador', 'ia'], rng: crearRng(12), experiencia: false,
+    }, datos).estado;
+  }
+
+  it('solo considera una vez el movimiento de área y evalúa los dos puestos en cualquier orden', () => {
+    const e = doble('barrito', ['mirada-fija']);
+    const valor = () => valorarAcciones(e, segunda, datos);
+    expect(valor()).toHaveLength(1);
+    expect(valor()[0].base).toBeCloseTo(0.30);
+    e.lados[0].etapas[0].escudo = -2;
+    expect(valor()[0].base).toBeCloseTo(0.15);
+    e.lados[0].etapas.reverse();
+    expect(valor()[0].base).toBeCloseTo(0.15);
+    e.lados[0].etapas[0].escudo = -2;
+    expect(valor()[0].base).toBe(0);
+  });
+
+  it('dos aplicaciones seguras de veneno grave se reparten entre los dos blancos', () => {
+    const e = doble('caja-radiactiva', ['caja-radiactiva']);
+    const copia = structuredClone(e);
+    const dos = valorarAcciones(e, segunda, datos, orden);
+    expect(dos.map((v) => v.base)).toEqual([0, 0.35]);
+    expect(e).toEqual(copia);
+    for (let i = 0; i < 24; i++) {
+      const inicio = { ...e, rng: crearRng(i) };
+      const resultado = resolverTurno(inicio, { 0: [{ tipo: 'movimiento', indice: 0 }, { tipo: 'movimiento', indice: 0 }] }, datos);
+      expect(resultado.estado.lados[0].equipo.map((c) => c.estado?.tipo)).toEqual(['intoxicado', 'intoxicado']);
+    }
+  });
+
+  it('si el primer ataque puede fallar queda valor para otro intento y la ceguera sigue siendo compatible', () => {
+    const e = doble('tizne', ['caja-radiactiva', 'tiniebla']);
+    const opciones = valorarAcciones(e, segunda, datos, orden);
+    expect(opciones[0].base).toBeCloseTo(0.35 * 0.15);
+    expect(opciones[1].base).toBeCloseTo(0.35);
+    expect(opciones[2].base).toEqual(opciones[3].base);
+    e.lados[1].volatil[0].ceguera = 2;
+    expect(valorarAcciones(e, segunda, datos, orden)[0].base).toBeCloseTo(0.35 * (1 - 0.85 * 0.7));
+  });
+
+  it('no reserva un objetivo por una orden imposible, un efecto secundario o una decisión humana', () => {
+    for (const motivo of ['recarga', 'sueño', 'sin PP', 'daño', 'jugador', 'salvaje']) {
+      const e = doble(motivo === 'daño' ? 'soplo-de-brasas' : 'caja-radiactiva', ['calambre']);
+      if (motivo === 'recarga') e.lados[1].volatil[0].recarga = true;
+      if (motivo === 'sueño') e.lados[1].equipo[0].estado = { tipo: 'dormido', turnos: 2 };
+      if (motivo === 'sin PP') e.lados[1].equipo[0].movimientos[0].pp = 0;
+      if (motivo === 'jugador') e.lados[1].control = 'jugador';
+      if (motivo === 'salvaje') e.salvaje = true;
+      expect(valorarAcciones(e, segunda, datos, orden)).toEqual(valorarAcciones(e, segunda, datos));
+    }
+  });
+
+  it('cuenta la recuperación al actuar y pondera la confusión y parálisis todavía activas', () => {
+    const e = doble('caja-radiactiva', ['caja-radiactiva']);
+    const repetida = () => valorarAcciones(e, segunda, datos, orden)[0].base;
+    e.lados[1].equipo[0].estado = { tipo: 'dormido', turnos: 1 };
+    e.lados[1].volatil[0].confusion = 1;
+    e.lados[1].volatil[0].ceguera = 1;
+    expect(repetida()).toBe(0);
+    e.lados[1].volatil[0].confusion = 2;
+    expect(repetida()).toBeCloseTo(0.35 * 0.33);
+    e.lados[1].volatil[0].confusion = 0;
+    e.lados[1].equipo[0].estado = { tipo: 'paralizado' };
+    expect(repetida()).toBeCloseTo(0.35 * 0.25);
+  });
+
+  it('la ceguera del entrenador no resta valor a una defensa sobre sí mismo', () => {
+    const e = doble('tiniebla', ['caparazon', 'calambre']);
+    const antes = valorarAcciones(e, segunda, datos);
+    e.lados[1].volatil[1].ceguera = 3;
+    const despues = valorarAcciones(e, segunda, datos);
+    expect(despues[0].base).toBeGreaterThan(0);
+    expect(despues[0].base).toEqual(antes[0].base);
+    expect(despues[1].base).toBeLessThan(antes[1].base);
+  });
+});
