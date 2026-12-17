@@ -1,4 +1,4 @@
-// Marejada en el laboratorio. La cresta se curva hacia delante, rompe y deja una lámina
+// Marejada en el combate y en el laboratorio. La cresta se curva hacia delante, rompe y deja una lámina
 // de espuma sobre el suelo. La malla y los atributos se reutilizan en cada reproducción.
 import {
   BufferAttribute, BufferGeometry, Color, DoubleSide, DynamicDrawUsage, Group,

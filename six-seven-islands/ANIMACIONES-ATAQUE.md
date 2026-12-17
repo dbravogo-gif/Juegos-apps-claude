@@ -30,11 +30,11 @@ El sonido del golpe y la barra de vida coinciden con el impacto. Pálpito conser
 embestir. [Comparar con el movimiento anterior](https://dbravogo-gif.github.io/Juegos-apps-claude/six-seven-islands/?combate-clasico).
 Este enlace abre el juego normal.
 
-**Marejada y Tiniebla siguen en pruebas visuales.** La primera versión de agua en forma de haz queda
+**Marejada y las señales de estado ya están en combate.** G cambia de grupo en el laboratorio y las teclas 4 a 9 abren las seis primeras familias. La primera versión de agua en forma de haz queda
 descartada por el autor. La escena de laboratorio es silenciosa. Quedan la validación del aspecto y los
 sonidos, el trabajo por tipo, los gestos por vértice, los modelos con esqueleto y las pruebas en WebGPU.
 La tabla de abajo sigue describiendo el plan de cada ataque. La etiqueta de familia «chorro» de Marejada
-se interpreta como una ola en la prueba.
+se interpreta como una ola tanto en la prueba como en la partida.
 
 ## Decidido (autor y ChatGPT)
 

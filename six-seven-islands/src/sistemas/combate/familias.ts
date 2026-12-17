@@ -1,0 +1,16 @@
+// Cada familia añade un acabado a la trayectoria y al gesto de la ficha original.
+export const FAMILIAS = {
+  corte: ['corte-de-ilusion', 'zarpa-de-bruma', 'tajo', 'naife', 'tabona', 'espolon-voltaico'],
+  mordisco: ['dentellada', 'colmillo-sombrio', 'tenaza-de-quitina', 'mandibula-de-escarabajo', 'colmillo-venenoso', 'mordida-montanera'],
+  ondas: ['silbo', 'algarabia', 'estruendo', 'barrito', 'alarido', 'lamento', 'tanido', 'eco-antiguo', 'voz-de-los-antiguos', 'chirrido-de-elitros'],
+  arco: ['terronazo', 'pinazo', 'lapillo', 'cantazo', 'bomba-volcanica'],
+  suelo: ['pisoton', 'temblor', 'socavon', 'columna-de-basalto'],
+  brasas: ['soplo-de-brasas', 'rescoldo', 'colada', 'hoguera', 'fragua', 'eco-de-brasas'],
+} as const;
+
+export type Familia = keyof typeof FAMILIAS;
+const porId = new Map<string, Familia>();
+for (const familia of Object.keys(FAMILIAS) as Familia[]) {
+  for (const id of FAMILIAS[familia]) porId.set(id, familia);
+}
+export const familiaDe = (id: string) => porId.get(id);

@@ -9,6 +9,7 @@
 import { EfectosAtaque } from './efectos-ataque';
 import { SenalEstado, type Senal } from './tiniebla';
 import { gestoEn, tiempos, resultadoVisual, type Golpe } from './secuencia';
+import { familiaDe } from './familias';
 import { Toma } from './toma';
 import { presentacion } from '../../core/presentacion';
 import { PRESENTACION_ATAQUES } from '../../data/presentacion-ataques';
@@ -499,7 +500,7 @@ export class Combate implements Subsistema {
     this.materialDestello.toneMapped = false;
     this.materiales.push(this.materialCubo, this.materialDestello);
     this.arena.position.copy(ARENA);
-    this.arena.add(this.efectos.malla, this.senal.malla);
+    this.arena.add(this.efectos.malla, this.senal.malla, this.efectos.acabado.malla, this.efectos.ola.grupo);
     this.arena.visible = false;
     // Una sombra suave por posición, oscura en el centro y que se desvanece hacia el borde.
     const matSombra = new MeshBasicNodeMaterial({ color: '#1d1410', transparent: true, depthWrite: false });
@@ -1329,14 +1330,14 @@ export class Combate implements Subsistema {
     const mov = DATOS.movimientos[ev.movimiento];
     const ficha = presentacion(mov, PRESENTACION_ATAQUES);
     const { golpes, blancos, desenlace } = resultadoVisual(eventos, indice);
-    const toma = new Toma(ficha, desenlace, color, this.ctx.tiempo.escala);
+    const toma = new Toma(ficha, desenlace, color, this.ctx.tiempo.escala, mov.id);
     const p = this.pos(ev.ref);
     const fuerte = golpes.some((g) => g.critico || g.eficacia > 1);
     let resuelto = false;
     const centro = (i: number) => this.sitio(i).clone().setY((this.luchadores[i]?.alto ?? 1) * 0.54);
     this.encolar({
       texto: `¡${ev.nombre} usa ${mov.nombre}!`,
-      sonido: 'ataque',
+      sonido: mov.categoria === 'estado' ? 'confirmar' : 'ataque',
       duracion: toma.reloj.total,
       saltable: true,
       minimo: toma.reloj.impacto + toma.reloj.pausa,
@@ -1364,6 +1365,7 @@ export class Combate implements Subsistema {
           if (golpes.length) this.ctx.eventos.emit('sonido:tocar', { nombre: 'golpe' });
           for (const g of golpes) {
             const i = this.pos(g.ref);
+            if (golpes.length > 1) this.efectos.estallar(centro(i), color);
             this.pintarVida(i, g.vida, g.vidaMax);
           }
         }
@@ -1471,8 +1473,9 @@ export class Combate implements Subsistema {
           // El evento trae el id del movimiento; se enseña su nombre.
           const mov = DATOS.movimientos[ev.movimiento];
           tipoUsado = mov?.tipo || 'comun';
-          // Las pruebas de agua se quedan en el laboratorio hasta revisar su aspecto.
-          if (mov && !this.clasico && presentacion(mov, PRESENTACION_ATAQUES).forma === 'contacto') {
+          // Las familias aún pendientes conservan la presentación anterior.
+          if (mov && !this.clasico && (mov.id === 'marejada' || familiaDe(mov.id) ||
+            presentacion(mov, PRESENTACION_ATAQUES).forma === 'contacto')) {
             sincronizados = this.encolarAtaque(ev, eventos, indice, COLOR_TIPO.get(tipoUsado) ?? 0xffffff);
             break;
           }
