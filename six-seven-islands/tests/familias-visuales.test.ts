@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { Vector3 } from 'three/webgpu';
+import { Mesh, Vector3 } from 'three/webgpu';
 import type { Evento } from '../src/core/combate';
 import { presentacion } from '../src/core/presentacion';
 import { DATOS_COMBATE_PRUEBA as datos } from '../src/data/combate-prueba';
@@ -13,10 +13,10 @@ const ids = Object.values(FAMILIAS).flat();
 const a = new Vector3(-2, 0.6, 2), b = new Vector3(2, 0.75, -2);
 const ficha = (id: string) => presentacion(datos.movimientos[id], PRESENTACION_ATAQUES);
 
-describe('primera tanda de animaciones', () => {
-  it('las seis familias contienen 37 ataques reales y doce conservan su avance de contacto', () => {
-    expect(ids).toHaveLength(37);
-    expect(new Set(ids).size).toBe(37);
+describe('familias de animaciones', () => {
+  it('las doce familias contienen 69 ataques reales y doce conservan su avance de contacto', () => {
+    expect(ids).toHaveLength(69);
+    expect(new Set(ids).size).toBe(69);
     expect(ids.filter((id) => ficha(id).forma === 'contacto')).toEqual([...FAMILIAS.corte, ...FAMILIAS.mordisco]);
     for (const id of ids) expect(datos.movimientos[id]?.id).toBe(id);
   });
@@ -64,7 +64,7 @@ describe('primera tanda de animaciones', () => {
     efectos.dispose();
   });
 
-  it.each(['temblor', 'marejada', 'soplo-de-brasas', 'estruendo', 'cantazo'])('%s sincroniza cada receptor real una sola vez', (id) => {
+  it.each(['temblor', 'marejada', 'soplo-de-brasas', 'estruendo', 'cantazo', 'remojon', 'lapillo', 'chispa', 'alisio', 'polvareda', 'alud', 'permafrost'])('%s sincroniza cada receptor real una sola vez', (id) => {
     const efectos = new EfectosAtaque();
     const pintarVida = vi.fn(), emit = vi.fn();
     const luchadores = Array.from({ length: 4 }, () => ({ alto: 1, extra: new Vector3(), estira: 0 }));
@@ -91,4 +91,53 @@ describe('primera tanda de animaciones', () => {
     expect(efectos.acabado.malla.visible || efectos.ola.grupo.visible).toBe(false);
     efectos.dispose();
   });
+});
+
+it.each(['marejada', 'pleamar', 'mar-de-fondo', 'marea-toxica'])('%s se adelanta, falla o se abre sin dejarse atrás la espuma', (id) => {
+  const efectos = new EfectosAtaque();
+  const distancias: number[] = [];
+  for (const resultado of ['acierto', 'inmune', 'fallo'] as const) {
+    const t = new Toma(ficha(id), resultado, 0x3b82f6, 1, id);
+    t.colocar(a, b);
+    t.posar(t.reloj.impacto, efectos);
+    expect(efectos.ola.grupo.visible).toBe(true);
+    expect(efectos.acabado.malla.visible).toBe(false);
+    distancias.push(efectos.ola.grupo.position.distanceTo(b));
+    t.posar(t.reloj.total, efectos);
+    expect(efectos.ola.grupo.visible).toBe(false);
+  }
+  expect(distancias[1]).toBeGreaterThan(distancias[0] + 1);
+  expect(distancias[2]).toBeGreaterThan(distancias[0] + 1);
+  efectos.dispose();
+});
+
+it('al fallar, tampoco alcanza el cuerpo con la cresta ancha, el rocío ni la espuma', () => {
+  const efectos = new EfectosAtaque();
+  const punto = new Vector3();
+  for (const id of ['marejada', 'pleamar', 'mar-de-fondo', 'marea-toxica']) {
+    for (const [desde, hasta] of [[a, b], [b, a], [new Vector3(0, 0.6, 0), new Vector3(2.5, 0.5, 0)]]) {
+      const t = new Toma(ficha(id), 'fallo', 0x3b82f6, 1, id);
+      t.colocar(desde, hasta);
+      let distancia = Infinity;
+      for (let i = 1; i < 24; i++) {
+        t.posar(t.reloj.total * i / 24, efectos);
+        const grupo = efectos.ola.grupo;
+        if (!grupo.visible) continue;
+        grupo.updateMatrixWorld(true);
+        for (const hijo of grupo.children) {
+          if (!(hijo instanceof Mesh)) continue;
+          const pos = hijo.geometry.getAttribute('position');
+          const color = hijo.geometry.getAttribute('color');
+          for (let j = 0; j < pos.count; j++) {
+            if (color.getW(j) < 0.45) continue;
+            punto.fromBufferAttribute(pos, j).applyMatrix4(hijo.matrixWorld);
+            distancia = Math.min(distancia, Math.hypot(punto.x - hasta.x, punto.z - hasta.z));
+          }
+        }
+      }
+      expect(distancia, id).toBeGreaterThan(0.68);
+      expect(Number.isFinite(distancia)).toBe(true);
+    }
+  }
+  efectos.dispose();
 });
