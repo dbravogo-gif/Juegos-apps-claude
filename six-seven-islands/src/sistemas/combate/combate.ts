@@ -597,7 +597,7 @@ export class Combate implements Subsistema {
     this.nombreAliado = op.nombreAliado ?? '';
     this.corteRival = op.activosRival?.[1] ?? Infinity;
     const conAliado = aliado.length
-      ? { aliadoDesde: propias.length, activosIniciales: [[propias.findIndex((c) => c.vida > 0), propias.length + Math.max(0, aliado.findIndex((c) => c.vida > 0))], op.activosRival ?? [0, 1]] as [number[], number[]] }
+      ? { aliadoDesde: propias.length, segundoRivalDesde: op.nombresRival ? op.activosRival?.[1] : undefined, activosIniciales: [[propias.findIndex((c) => c.vida > 0), propias.length + Math.max(0, aliado.findIndex((c) => c.vida > 0))], op.activosRival ?? [0, 1]] as [number[], number[]] }
       : {};
     // El tope de nivel de la opción (autor, 2026-12-13): según el próximo gimnasio sin vencer.
     const tope = topeDeNivel(GIMNASIOS, this.partida.estado.condiciones, leerMargen());

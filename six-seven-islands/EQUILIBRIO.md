@@ -19,7 +19,7 @@ La inicial sola a nivel 5, que aún desobedece (hasta el anciano), con 2 pocione
 | Inicial | Gana |
 | --- | --- |
 | agua | 100 % |
-| planta | 97 % |
+| planta | 99 % |
 | infernal | 99 % |
 | roca | 100 % |
 | tierra | 99 % |
@@ -34,44 +34,44 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | Jefe | Su nivel | Tus niveles | Salvajes | Entrenadores | Dinero | Ganas a la primera | Con la inicial por delante |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Primer entrenador (El Golfo) | 4 | 5, sola | 0 | 0 | 0 | 100 % | — |
-| Líder de Roca (Lanzarote) | 11/11/12 | 13 / 10 (16) | 11 | 10 | 2130 | 7 % | 96 % |
-| Líder de Aire (Fuerteventura) | 20/21/22 | 22 / 17 (27) | 31 | 26 | 8930 | 51 % | 99 % |
-| 3.er aprendiz Eléctrico (llegada a Gran Canaria) | 24/25 | 24 / 19 (31) | 31 | 31 | 12190 | 2 % | 22 % |
+| Líder de Roca (Lanzarote) | 11/11/12 | 13 / 10 (16) | 11 | 10 | 2130 | 8 % | 98 % |
+| Líder de Aire (Fuerteventura) | 20/21/22 | 22 / 17 (27) | 31 | 26 | 8930 | 61 % | 100 % |
+| 3.er aprendiz Eléctrico (llegada a Gran Canaria) | 24/25 | 24 / 19 (31) | 31 | 31 | 12190 | 0 % | 21 % |
 | Comandante (Roque Nublo) | 24/25/26 | 30 / 24 (38) | 44 | 39 | 17250 | 100 % | 100 % |
-| Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 36 / 28 (45) | 53 | 49 | 25470 | 91 % | 96 % |
-| Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 44 / 35 (56) | 62 | 65 | 43870 | 94 % | 100 % |
-| Dos de tu rama, 2 contra 2 con la vecina (Chinamada, Anaga) | 44/45/44/46 | 59 / 46 (74) | 89 | 94 | 93550 | 76 % | 100 % |
+| Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 36 / 28 (45) | 53 | 49 | 25470 | 91 % | 98 % |
+| Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 44 / 35 (56) | 62 | 65 | 43870 | 95 % | 100 % |
+| Dos de tu rama, 2 contra 2 con la vecina (Chinamada, Anaga) | 44/45/44/46 | 59 / 46 (74) | 89 | 94 | 93550 | 91 % | 100 % |
 | Los de la rama de tu segundo amigo, 2 contra 2 con él (el Alto de Garajonay) | 42/43/42/44 | 62 / 49 (79) | 100 | 104 | 114030 | 100 % | 100 % |
 | Líder de Mental (Chipude) | 45/45/46/47 | 65 / 51 (82) | 103 | 113 | 134380 | 100 % | 100 % |
 | Los vulcanólogos, 2 contra 2 con el farero (el Teneguía) | 49/49/49/48 | 75 / 59 (94) | 125 | 145 | 217280 | 100 % | 100 % |
 | Líder de Planta (la Caldera) | 49/50/50/51 | 76 / 60 (96) | 125 | 149 | 228130 | 100 % | 100 % |
 | Chano y su comandante, 2 contra 2 (la puerta del Sello) | 57/58/59/56/57 | 77 / 61 (98) | 131 | 154 | 242830 | 100 % | 100 % |
 | Guardiana del volcán, Infernal y Roca (1.er piso de la Liga) | 57/57/57/58/58/58 | 81 / 64 (100) | 140 | 163 | 263030 | 100 % | 100 % |
-| Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga) | 60/60/60/60/60/60 | 84 / 66 (100) | 140 | 167 | 298030 | 89 % | 100 % |
-| Guardián de las estrellas, Mental y Oscuridad (7.º piso de la Liga) | 61/61/61/62/62/62 | 85 / 67 (100) | 140 | 169 | 318530 | 100 % | 100 % |
-| Tu amigo, campeón de la Liga (la cima) | 64/62/62/63/63/63 | 86 / 68 (100) | 140 | 170 | 329530 | 53 % | 100 % |
+| Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga) | 60/60/60/60/60/60 | 84 / 66 (100) | 140 | 167 | 298030 | 75 % | 100 % |
+| Guardián de las estrellas, Mental y Oscuridad (7.º piso de la Liga) | 61/61/61/62/62/62 | 85 / 67 (100) | 140 | 169 | 318530 | 94 % | 100 % |
+| Tu amigo, campeón de la Liga (la cima) | 64/62/62/63/63/63 | 86 / 68 (100) | 140 | 170 | 329530 | 49 % | 100 % |
 
 ### Inicial de planta
 
 | Jefe | Su nivel | Tus niveles | Salvajes | Entrenadores | Dinero | Ganas a la primera | Con la inicial por delante |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Primer entrenador (El Golfo) | 4 | 5, sola | 0 | 0 | 0 | 97 % | — |
-| Líder de Roca (Lanzarote) | 11/11/12 | 13 / 10 (16) | 11 | 10 | 2130 | 16 % | 98 % |
+| Primer entrenador (El Golfo) | 4 | 5, sola | 0 | 0 | 0 | 99 % | — |
+| Líder de Roca (Lanzarote) | 11/11/12 | 13 / 10 (16) | 11 | 10 | 2130 | 19 % | 96 % |
 | Líder de Aire (Fuerteventura) | 20/21/22 | 22 / 17 (27) | 31 | 26 | 8930 | 0 % | 0 % |
-| 3.er aprendiz Eléctrico (llegada a Gran Canaria) | 24/25 | 24 / 19 (31) | 31 | 31 | 12190 | 2 % | 58 % |
+| 3.er aprendiz Eléctrico (llegada a Gran Canaria) | 24/25 | 24 / 19 (31) | 31 | 31 | 12190 | 3 % | 58 % |
 | Comandante (Roque Nublo) | 24/25/26 | 30 / 24 (38) | 44 | 39 | 17250 | 100 % | 100 % |
-| Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 36 / 29 (46) | 53 | 49 | 25470 | 83 % | 93 % |
+| Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 36 / 29 (46) | 53 | 49 | 25470 | 92 % | 86 % |
 | Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 44 / 35 (56) | 62 | 65 | 43870 | 100 % | 99 % |
 | Dos de tu rama, 2 contra 2 con la vecina (Chinamada, Anaga) | 44/45/44/46 | 59 / 46 (74) | 89 | 94 | 93550 | 100 % | 100 % |
-| Los de la rama de tu segundo amigo, 2 contra 2 con él (el Alto de Garajonay) | 42/43/42/44 | 62 / 49 (79) | 100 | 104 | 114030 | 90 % | 99 % |
-| Líder de Mental (Chipude) | 45/45/46/47 | 65 / 52 (82) | 103 | 113 | 134380 | 100 % | 100 % |
-| Los vulcanólogos, 2 contra 2 con el farero (el Teneguía) | 49/49/49/48 | 75 / 59 (94) | 125 | 145 | 217280 | 99 % | 100 % |
+| Los de la rama de tu segundo amigo, 2 contra 2 con él (el Alto de Garajonay) | 42/43/42/44 | 62 / 49 (79) | 100 | 104 | 114030 | 86 % | 100 % |
+| Líder de Mental (Chipude) | 45/45/46/47 | 65 / 52 (82) | 103 | 113 | 134380 | 99 % | 100 % |
+| Los vulcanólogos, 2 contra 2 con el farero (el Teneguía) | 49/49/49/48 | 75 / 59 (94) | 125 | 145 | 217280 | 100 % | 99 % |
 | Líder de Planta (la Caldera) | 49/50/50/51 | 76 / 60 (96) | 125 | 149 | 228130 | 100 % | 100 % |
-| Chano y su comandante, 2 contra 2 (la puerta del Sello) | 57/58/59/56/57 | 77 / 61 (98) | 131 | 154 | 242830 | 96 % | 100 % |
-| Guardiana del volcán, Infernal y Roca (1.er piso de la Liga) | 57/57/57/58/58/58 | 80 / 64 (100) | 140 | 163 | 263030 | 83 % | 98 % |
-| Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga) | 60/60/60/60/60/60 | 83 / 66 (100) | 140 | 167 | 298030 | 15 % | 93 % |
-| Guardián de las estrellas, Mental y Oscuridad (7.º piso de la Liga) | 61/61/61/62/62/62 | 85 / 67 (100) | 140 | 169 | 318530 | 82 % | 93 % |
-| Tu amigo, campeón de la Liga (la cima) | 64/62/62/63/63/63 | 86 / 68 (100) | 140 | 170 | 329530 | 43 % | 91 % |
+| Chano y su comandante, 2 contra 2 (la puerta del Sello) | 57/58/59/56/57 | 77 / 61 (98) | 131 | 154 | 242830 | 100 % | 100 % |
+| Guardiana del volcán, Infernal y Roca (1.er piso de la Liga) | 57/57/57/58/58/58 | 80 / 64 (100) | 140 | 163 | 263030 | 67 % | 98 % |
+| Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga) | 60/60/60/60/60/60 | 83 / 66 (100) | 140 | 167 | 298030 | 21 % | 97 % |
+| Guardián de las estrellas, Mental y Oscuridad (7.º piso de la Liga) | 61/61/61/62/62/62 | 85 / 67 (100) | 140 | 169 | 318530 | 74 % | 86 % |
+| Tu amigo, campeón de la Liga (la cima) | 64/62/62/63/63/63 | 86 / 68 (100) | 140 | 170 | 329530 | 40 % | 89 % |
 
 ### Inicial de infernal
 
@@ -79,55 +79,55 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Primer entrenador (El Golfo) | 4 | 5, sola | 0 | 0 | 0 | 99 % | — |
 | Líder de Roca (Lanzarote) | 11/11/12 | 13 / 10 (16) | 11 | 10 | 2130 | 0 % | 0 % |
-| Líder de Aire (Fuerteventura) | 20/21/22 | 22 / 17 (27) | 31 | 26 | 8930 | 28 % | 96 % |
+| Líder de Aire (Fuerteventura) | 20/21/22 | 22 / 17 (27) | 31 | 26 | 8930 | 38 % | 97 % |
 | 3.er aprendiz Eléctrico (llegada a Gran Canaria) | 24/25 | 24 / 19 (31) | 31 | 31 | 12190 | 0 % | 7 % |
 | Comandante (Roque Nublo) | 24/25/26 | 30 / 24 (38) | 44 | 39 | 17250 | 100 % | 100 % |
-| Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 36 / 28 (45) | 53 | 49 | 25470 | 62 % | 86 % |
-| Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 44 / 35 (56) | 62 | 65 | 43870 | 85 % | 100 % |
+| Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 36 / 28 (45) | 53 | 49 | 25470 | 36 % | 81 % |
+| Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 44 / 35 (56) | 62 | 65 | 43870 | 50 % | 99 % |
 | Dos de tu rama, 2 contra 2 con la vecina (Chinamada, Anaga) | 44/45/44/46 | 59 / 46 (74) | 89 | 94 | 93550 | 100 % | 100 % |
 | Los de la rama de tu segundo amigo, 2 contra 2 con él (el Alto de Garajonay) | 42/43/42/44 | 62 / 49 (79) | 100 | 104 | 114030 | 100 % | 100 % |
-| Líder de Mental (Chipude) | 45/45/46/47 | 65 / 51 (82) | 103 | 113 | 134380 | 99 % | 100 % |
+| Líder de Mental (Chipude) | 45/45/46/47 | 65 / 51 (82) | 103 | 113 | 134380 | 100 % | 100 % |
 | Los vulcanólogos, 2 contra 2 con el farero (el Teneguía) | 49/49/49/48 | 75 / 59 (94) | 125 | 145 | 217280 | 100 % | 100 % |
 | Líder de Planta (la Caldera) | 49/50/50/51 | 76 / 60 (96) | 125 | 149 | 228130 | 100 % | 100 % |
 | Chano y su comandante, 2 contra 2 (la puerta del Sello) | 57/58/59/56/57 | 77 / 61 (98) | 131 | 154 | 242830 | 100 % | 100 % |
 | Guardiana del volcán, Infernal y Roca (1.er piso de la Liga) | 57/57/57/58/58/58 | 81 / 64 (100) | 140 | 163 | 263030 | 100 % | 100 % |
-| Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga) | 60/60/60/60/60/60 | 84 / 66 (100) | 140 | 167 | 298030 | 44 % | 99 % |
-| Guardián de las estrellas, Mental y Oscuridad (7.º piso de la Liga) | 61/61/61/62/62/62 | 85 / 67 (100) | 140 | 169 | 318530 | 99 % | 99 % |
-| Tu amigo, campeón de la Liga (la cima) | 64/62/62/63/63/63 | 86 / 68 (100) | 140 | 170 | 329530 | 88 % | 100 % |
+| Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga) | 60/60/60/60/60/60 | 84 / 66 (100) | 140 | 167 | 298030 | 24 % | 95 % |
+| Guardián de las estrellas, Mental y Oscuridad (7.º piso de la Liga) | 61/61/61/62/62/62 | 85 / 67 (100) | 140 | 169 | 318530 | 91 % | 100 % |
+| Tu amigo, campeón de la Liga (la cima) | 64/62/62/63/63/63 | 86 / 68 (100) | 140 | 170 | 329530 | 83 % | 97 % |
 
 ### Inicial de roca
 
 | Jefe | Su nivel | Tus niveles | Salvajes | Entrenadores | Dinero | Ganas a la primera | Con la inicial por delante |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Primer entrenador (El Golfo) | 4 | 5, sola | 0 | 0 | 0 | 100 % | — |
-| Líder de Roca (Lanzarote) | 11/11/12 | 13 / 10 (16) | 11 | 10 | 2130 | 0 % | 69 % |
+| Líder de Roca (Lanzarote) | 11/11/12 | 13 / 10 (16) | 11 | 10 | 2130 | 2 % | 75 % |
 | Líder de Aire (Fuerteventura) | 20/21/22 | 22 / 17 (27) | 31 | 26 | 8930 | 100 % | 100 % |
 | 3.er aprendiz Eléctrico (llegada a Gran Canaria) | 24/25 | 24 / 19 (31) | 31 | 31 | 12190 | 0 % | 2 % |
 | Comandante (Roque Nublo) | 24/25/26 | 30 / 24 (38) | 44 | 39 | 17250 | 100 % | 100 % |
-| Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 36 / 28 (45) | 53 | 49 | 25470 | 54 % | 88 % |
-| Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 44 / 35 (56) | 62 | 65 | 43870 | 56 % | 98 % |
+| Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 36 / 28 (45) | 53 | 49 | 25470 | 65 % | 89 % |
+| Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 44 / 35 (56) | 62 | 65 | 43870 | 36 % | 96 % |
 | Dos de tu rama, 2 contra 2 con la vecina (Chinamada, Anaga) | 44/45/44/46 | 59 / 46 (74) | 89 | 94 | 93550 | 99 % | 100 % |
 | Los de la rama de tu segundo amigo, 2 contra 2 con él (el Alto de Garajonay) | 42/43/42/44 | 62 / 49 (79) | 100 | 104 | 114030 | 100 % | 100 % |
-| Líder de Mental (Chipude) | 45/45/46/47 | 65 / 51 (82) | 103 | 113 | 134380 | 94 % | 100 % |
+| Líder de Mental (Chipude) | 45/45/46/47 | 65 / 51 (82) | 103 | 113 | 134380 | 94 % | 99 % |
 | Los vulcanólogos, 2 contra 2 con el farero (el Teneguía) | 49/49/49/48 | 75 / 59 (94) | 125 | 145 | 217280 | 100 % | 100 % |
 | Líder de Planta (la Caldera) | 49/50/50/51 | 76 / 60 (96) | 125 | 149 | 228130 | 100 % | 100 % |
 | Chano y su comandante, 2 contra 2 (la puerta del Sello) | 57/58/59/56/57 | 77 / 61 (98) | 131 | 154 | 242830 | 99 % | 100 % |
 | Guardiana del volcán, Infernal y Roca (1.er piso de la Liga) | 57/57/57/58/58/58 | 81 / 64 (100) | 140 | 163 | 263030 | 100 % | 100 % |
-| Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga) | 60/60/60/60/60/60 | 84 / 66 (100) | 140 | 167 | 298030 | 56 % | 92 % |
-| Guardián de las estrellas, Mental y Oscuridad (7.º piso de la Liga) | 61/61/61/62/62/62 | 85 / 67 (100) | 140 | 169 | 318530 | 26 % | 93 % |
-| Tu amigo, campeón de la Liga (la cima) | 64/62/62/63/63/63 | 86 / 68 (100) | 140 | 170 | 329530 | 71 % | 97 % |
+| Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga) | 60/60/60/60/60/60 | 84 / 66 (100) | 140 | 167 | 298030 | 1 % | 38 % |
+| Guardián de las estrellas, Mental y Oscuridad (7.º piso de la Liga) | 61/61/61/62/62/62 | 85 / 67 (100) | 140 | 169 | 318530 | 29 % | 92 % |
+| Tu amigo, campeón de la Liga (la cima) | 64/62/62/63/63/63 | 86 / 68 (100) | 140 | 170 | 329530 | 85 % | 98 % |
 
 ### Inicial de tierra
 
 | Jefe | Su nivel | Tus niveles | Salvajes | Entrenadores | Dinero | Ganas a la primera | Con la inicial por delante |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Primer entrenador (El Golfo) | 4 | 5, sola | 0 | 0 | 0 | 99 % | — |
-| Líder de Roca (Lanzarote) | 11/11/12 | 13 / 10 (16) | 11 | 10 | 2130 | 26 % | 91 % |
-| Líder de Aire (Fuerteventura) | 20/21/22 | 22 / 17 (28) | 31 | 26 | 8930 | 4 % | 100 % |
-| 3.er aprendiz Eléctrico (llegada a Gran Canaria) | 24/25 | 24 / 19 (31) | 31 | 31 | 12190 | 0 % | 62 % |
+| Líder de Roca (Lanzarote) | 11/11/12 | 13 / 10 (16) | 11 | 10 | 2130 | 20 % | 89 % |
+| Líder de Aire (Fuerteventura) | 20/21/22 | 22 / 17 (28) | 31 | 26 | 8930 | 1 % | 98 % |
+| 3.er aprendiz Eléctrico (llegada a Gran Canaria) | 24/25 | 24 / 19 (31) | 31 | 31 | 12190 | 0 % | 58 % |
 | Comandante (Roque Nublo) | 24/25/26 | 30 / 24 (38) | 44 | 39 | 17250 | 100 % | 100 % |
-| Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 36 / 28 (45) | 53 | 49 | 25470 | 94 % | 99 % |
-| Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 44 / 35 (56) | 62 | 65 | 43870 | 97 % | 100 % |
+| Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 36 / 28 (45) | 53 | 49 | 25470 | 64 % | 92 % |
+| Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 44 / 35 (56) | 62 | 65 | 43870 | 94 % | 100 % |
 | Dos de tu rama, 2 contra 2 con la vecina (Chinamada, Anaga) | 44/45/44/46 | 59 / 46 (74) | 89 | 94 | 93550 | 100 % | 100 % |
 | Los de la rama de tu segundo amigo, 2 contra 2 con él (el Alto de Garajonay) | 42/43/42/44 | 62 / 49 (78) | 100 | 104 | 114030 | 100 % | 100 % |
 | Líder de Mental (Chipude) | 45/45/46/47 | 65 / 51 (82) | 103 | 113 | 134380 | 100 % | 100 % |
@@ -135,20 +135,20 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | Líder de Planta (la Caldera) | 49/50/50/51 | 76 / 60 (95) | 125 | 149 | 228130 | 100 % | 100 % |
 | Chano y su comandante, 2 contra 2 (la puerta del Sello) | 57/58/59/56/57 | 77 / 61 (97) | 131 | 154 | 242830 | 100 % | 100 % |
 | Guardiana del volcán, Infernal y Roca (1.er piso de la Liga) | 57/57/57/58/58/58 | 80 / 63 (100) | 140 | 163 | 263030 | 100 % | 100 % |
-| Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga) | 60/60/60/60/60/60 | 83 / 65 (100) | 140 | 167 | 298030 | 66 % | 100 % |
+| Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga) | 60/60/60/60/60/60 | 83 / 65 (100) | 140 | 167 | 298030 | 38 % | 100 % |
 | Guardián de las estrellas, Mental y Oscuridad (7.º piso de la Liga) | 61/61/61/62/62/62 | 84 / 67 (100) | 140 | 169 | 318530 | 100 % | 100 % |
-| Tu amigo, campeón de la Liga (la cima) | 64/62/62/63/63/63 | 85 / 67 (100) | 140 | 170 | 329530 | 94 % | 100 % |
+| Tu amigo, campeón de la Liga (la cima) | 64/62/62/63/63/63 | 85 / 67 (100) | 140 | 170 | 329530 | 86 % | 100 % |
 
 ### Inicial de electrico
 
 | Jefe | Su nivel | Tus niveles | Salvajes | Entrenadores | Dinero | Ganas a la primera | Con la inicial por delante |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Primer entrenador (El Golfo) | 4 | 5, sola | 0 | 0 | 0 | 100 % | — |
-| Líder de Roca (Lanzarote) | 11/11/12 | 13 / 10 (16) | 11 | 10 | 2130 | 0 % | 12 % |
+| Líder de Roca (Lanzarote) | 11/11/12 | 13 / 10 (16) | 11 | 10 | 2130 | 1 % | 18 % |
 | Líder de Aire (Fuerteventura) | 20/21/22 | 22 / 17 (27) | 31 | 26 | 8930 | 100 % | 100 % |
 | 3.er aprendiz Eléctrico (llegada a Gran Canaria) | 24/25 | 24 / 19 (31) | 31 | 31 | 12190 | 0 % | 49 % |
 | Comandante (Roque Nublo) | 24/25/26 | 30 / 24 (38) | 44 | 39 | 17250 | 100 % | 100 % |
-| Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 36 / 28 (45) | 53 | 49 | 25470 | 60 % | 97 % |
+| Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 36 / 28 (45) | 53 | 49 | 25470 | 79 % | 89 % |
 | Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 44 / 35 (56) | 62 | 65 | 43870 | 100 % | 100 % |
 | Dos de tu rama, 2 contra 2 con la vecina (Chinamada, Anaga) | 44/45/44/46 | 58 / 46 (74) | 89 | 94 | 93550 | 100 % | 100 % |
 | Los de la rama de tu segundo amigo, 2 contra 2 con él (el Alto de Garajonay) | 42/43/42/44 | 62 / 49 (78) | 100 | 104 | 114030 | 100 % | 100 % |
@@ -156,10 +156,10 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | Los vulcanólogos, 2 contra 2 con el farero (el Teneguía) | 49/49/49/48 | 75 / 59 (94) | 125 | 145 | 217280 | 100 % | 100 % |
 | Líder de Planta (la Caldera) | 49/50/50/51 | 76 / 60 (95) | 125 | 149 | 228130 | 100 % | 100 % |
 | Chano y su comandante, 2 contra 2 (la puerta del Sello) | 57/58/59/56/57 | 77 / 61 (97) | 131 | 154 | 242830 | 99 % | 100 % |
-| Guardiana del volcán, Infernal y Roca (1.er piso de la Liga) | 57/57/57/58/58/58 | 79 / 63 (100) | 140 | 163 | 263030 | 95 % | 100 % |
-| Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga) | 60/60/60/60/60/60 | 82 / 65 (100) | 140 | 167 | 298030 | 100 % | 100 % |
-| Guardián de las estrellas, Mental y Oscuridad (7.º piso de la Liga) | 61/61/61/62/62/62 | 84 / 66 (100) | 140 | 169 | 318530 | 98 % | 100 % |
-| Tu amigo, campeón de la Liga (la cima) | 64/62/62/63/63/63 | 85 / 67 (100) | 140 | 170 | 329530 | 86 % | 97 % |
+| Guardiana del volcán, Infernal y Roca (1.er piso de la Liga) | 57/57/57/58/58/58 | 79 / 63 (100) | 140 | 163 | 263030 | 88 % | 100 % |
+| Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga) | 60/60/60/60/60/60 | 82 / 65 (100) | 140 | 167 | 298030 | 30 % | 100 % |
+| Guardián de las estrellas, Mental y Oscuridad (7.º piso de la Liga) | 61/61/61/62/62/62 | 84 / 66 (100) | 140 | 169 | 318530 | 100 % | 99 % |
+| Tu amigo, campeón de la Liga (la cima) | 64/62/62/63/63/63 | 85 / 67 (100) | 140 | 170 | 329530 | 81 % | 97 % |
 
 ## Golpes contra cada jefe (skill `rpg`)
 
