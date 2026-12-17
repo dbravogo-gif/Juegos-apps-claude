@@ -89,10 +89,22 @@ lo que falle o no te guste.
   demasiado deprisa o algo es muy caro o muy barato, dímelo.
 - **Los FPS:** con `?depurar`, en tu portátil más flojo y en los de tus amigos.
 
-## 4. Definido, pendiente de desarrollo de Claude
+## 4. Definido, pendiente de desarrollo de Codex y Claude
 
 Tú no haces nada aquí: es lo ya decidido que me toca construir.
 
+- **Codex y Claude · revisar los tipos al recibir cada lote de imágenes.** Quien integre el lote revisará
+  cada Pok por separado, incluidas las evoluciones, variantes y sustituciones. Identificará la imagen por
+  número y nombre, contrastará el diseño con la última decisión del autor, el plan y los datos del juego, y
+  anotará el tipo principal y el secundario (o «sin secundario») de cada forma. Si hay dudas, dejará esa
+  forma pendiente y planteará una propuesta al autor antes de cambiar sus tipos. No se heredan por defecto
+  los de la criatura anterior ni los de toda la línea.
+  - Al cerrar el lote, dejar aquí el resultado por Pok, con los tipos confirmados y cualquier discrepancia
+    pendiente. Sincronizar la fuente del plan, sus documentos y los datos generados de las formas integradas.
+    Verificar que todas las imágenes del lote tienen una entrada y que los tipos del juego coinciden con lo acordado.
+  - **Primera revisión pendiente** · Pok181 y Pok182, posible sustitución de Cochinilla por dos formas
+    Espectral sin secundario (propuesta). Pok187, Oscuridad/Ancestral según la tabla de esta sección.
+    Contrastar las tres formas con sus imágenes cuando lleguen.
 - **El Hierro, épica:** la isla y su gimnasio, con muchas estructuras y monumentos de dioses, historias antiguas,
   dragones y ancestrales. El gimnasio no tiene mecánica especial: es difícil en sí, con acertijos bastante fáciles
   pero bonitos. Además, sus reliquias y la de Taganana, Soulbiter (antes de la Liga) y Abisnoon (Radazul, tras ella).
