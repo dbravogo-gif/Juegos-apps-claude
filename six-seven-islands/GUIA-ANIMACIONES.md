@@ -1,0 +1,81 @@
+# Continuar las animaciones de combate · guía para Claude y Codex
+
+El autor aprobó el reparto por familias. Prioridad actual de trabajo en el juego, animaciones e IA de combate. Mantener el equipo de cada entrenador y dejar fuera los cambios de dificultad, red y contenido. No comprar ni generar modelos para estos efectos.
+
+## Punto de partida
+
+- Consultar `ANIMACIONES-ATAQUE.md` para la ficha de cada movimiento y esta guía para los acabados aprobados. Las 46 acciones de contacto ya tienen gesto, estela y respuesta del receptor. Doce reciben además corte o mordisco.
+- Laboratorio aislado en `?laboratorio=marejada` o `?laboratorio=tiniebla`. Sin partida, red ni combate simulado. C cambia los modelos, F recorre acierto, fallo e inmunidad, V alterna ×1, ×2 y ×0,25. Espacio pausa, coma y punto retroceden y avanzan un fotograma, R repite. Las flechas recorren los ejemplos.
+- En la partida, `?combate-clasico` mantiene la comparación. Respetar esta salida mientras se valida cada familia. Conservar el acceso por teclado.
+- No usar un cilindro luminoso entre los dos modelos. El autor descartó ese aspecto de rayo para la magia. El agua tiene superficie, cresta y espuma. El fuego se abre en brasas. La electricidad se ramifica y se apaga en pulsos.
+
+## Cómo construir una toma
+
+1. Buscar el identificador real en `src/data/ataques.ts`. Leer la ficha con `presentacion(mov, PRESENTACION_ATAQUES)`. El lugar, el tipo, la intensidad y el gesto vienen de datos. No modificar movimientos, rivales ni estadísticas para probar una animación.
+2. En `src/sistemas/combate/secuencia.ts`, `resultadoVisual` lee los eventos de una acción ya resuelta. Usar sus blancos reales. En dobles hay una trayectoria al centro de los afectados y cada barra y reacción se actualiza una sola vez. No fabricar impactos si hay fallo, bloqueo, retroceso o daño residual.
+3. En `toma.ts`, `Toma.colocar` recibe puntos locales de la arena. Calcularlos al empezar el paso, cuando ya están colocados los luchadores. Origen y destino dan el sentido del ataque. Usar la altura del receptor, no una altura absoluta ni el tamaño del atacante.
+4. Dibujar desde el instante de `gestoEn`. `carga` anticipa, `salida` recorre el intervalo lineal, `viaje` suaviza el avance, `reaccion` empieza tras la pausa de contacto y `sigue` vuelve a cero al final. No acumular posición, escala ni tiempo entre fotogramas. El mismo instante debe reproducirse igual al rebobinar o saltar.
+5. Conservar la pausa de al menos 50 ms de reloj real incluso a ×2. En `combate.ts`, `encolarAtaque` sincroniza Vida, sonido y respuesta una vez. Nunca volver a descontar Vida ni decidir efectos desde la presentación. Para un estado secundario usar exclusivamente el evento confirmado de ese receptor, incluso en dobles.
+6. Crear la geometría y los materiales una vez por escena. Reutilizar atributos dinámicos y limitar instancias. Ocultar cuando el paso termina, cambia el ejemplo o se abandona la escena. Liberar geometría y material al destruirla. `efectos-ataque.ts` reserva 128 partículas y `ola.ts` sirve de ejemplo para una superficie que cambia de forma.
+7. Incorporar el mismo dibujado en el laboratorio y en la escena normal. Probar primero en los dos sentidos, sin añadir modelos ni tocar el aprendizaje. Si la animación abre una regla jugable nueva, dejarla solo como prueba visual hasta que se decida esa regla.
+
+## Ajustes entregados por el autor
+
+Valores del taller en el orden de las tintas de dentro hacia fuera. Los cuatro colores se convierten de sRGB con `Color` de Three.js. Cada velo tiene 40 tramos. En el giro, el signo invierte el sentido. La apertura se multiplica por la reacción al disiparse el velo.
+
+| Estado | Ejemplo | Velos | Giro | Apertura | Tintas |
+|---|---|---:|---:|---:|---|
+| ceguera | Tiniebla | 3 | -5.1 | 0.1 | #180c38 #333333 #474747 #858585 |
+| quemado | Tizne | 3 | -4.5 | 0.42 | #731026 #c53217 #ff751d #fff287 |
+| paralizado | Calambre | 2 | -6.8 | 0.51 | #d38301 #dc9100 #ffe23d #fefb41 |
+| colera | Chinchar | 2 | 3.4 | 0.54 | #570f28 #b31031 #f83845 #ffb19d |
+| intoxicado | Toxina | 5 | 4.2 | 0.28 | #26063e #7a219e #be38f3 #c4fc64 |
+| ahogamiento | Solo laboratorio | 5 | 8 | 0.35 | #053168 #1a0a52 #01c7fc #c1fffa |
+| envenenado | Veneno normal · sin rediseñar | 2 | 3.6 | 0.31 | #351055 #7920a4 #c25ced #982abc |
+| dormido | Sueño · sin rediseñar | 1 | 8 | 0.3 | #283069 #525dbe #a498f9 #fce6ff |
+
+Conservar Veneno normal y Sueño tal como están en el taller. El autor quiere retocarlos más adelante. Veneno grave tiene ajuste propio. Ahogamiento es una previsualización, sin probabilidad ni efecto jugable. Mantener el color del tipo en el ataque y el del estado al confirmarlo. Espolón voltaico puede aplicar Veneno y Encorajinar provoca Cólera aunque sea Infernal.
+
+## Las 20 familias y las tres bases que se aprovechan
+
+Cada uno de los 162 movimientos tiene una sola entrada principal. El efecto secundario se superpone únicamente cuando el motor lo confirma. La columna de cantidad cuenta nombres distintos, incluidos los movimientos exclusivos.
+
+| Familia y cantidad | Ataques | Dirección visual |
+|---|---|---|
+| **1 · Cortes** (6) | Corte de ilusión, Zarpa de bruma, Tajo, Naife, Tabona, Espolón voltaico | El filo cruza en diagonal y se afina. Una sola incisión para Naife, tres surcos para Zarpa de bruma. |
+| **2 · Mordiscos y pinzas** (6) | Dentellada, Colmillo sombrío, Tenaza de quitina, Mandíbula de escarabajo, Colmillo venenoso, Mordida montañera | Dos arcos se cierran a la vez. Colmillos triangulares o pinzas laterales con una pausa corta al cerrar. |
+| **3 · Ondas sonoras** (10) | Silbo, Algarabía, Estruendo, Barrito, Alarido, Lamento, Tañido, Eco antiguo, Voz de los antiguos, Chirrido de élitros | Anillos de aire se ensanchan y se rompen. Silbo viaja en ondas finas y Estruendo sacude el polvo de ambos lados. |
+| **4 · Impacto en arco** (5) | Terronazo, Piñazo, Lapillo, Cantazo, Bomba volcánica | El objeto gira en parábola, arrastra migas y se fragmenta al caer. El peso cambia el arco y el rebote. |
+| **5 · Erupción de suelo** (4) | Pisotón, Temblor, Socavón, Columna de basalto | Una fisura avanza por el suelo y levanta placas. Temblor cruza los dos puestos juntos y el basalto sale desde abajo. |
+| **6 · Brasas y colada** (6) | Soplo de brasas, Rescoldo, Colada, Hoguera, Fragua, Eco de brasas | Soplo abre un abanico de chispas. Rescoldo lanza un carbón, Colada repta, Hoguera prende bajo el rival y Fragua suelta escoria. |
+| **7 · Caída de masas** (6) | Carámbano, Granizada, Alud, Lluvia de lava, Yunque, Caída de roque | Una sombra anticipa la caída. Alternar una pieza pesada con lluvia escalonada de hielo, lava o rocas. |
+| **8 · Salpicadura y charco** (7) | Remojón, Savia de drago, Savia tóxica, Leche de tabaiba, Ponzoña, Ciénaga tóxica, Lixiviación | Las gotas se aplastan y dejan un charco breve. Si hay drenaje, parte del fluido regresa a quien se cura. |
+| **9 · Descarga ramificada** (5) | Chispa, Descarga, Arco voltaico, Tormenta seca, Relámpago | Bifurcaciones breves saltan entre puntos. Chispa apenas salta y Relámpago cae desde arriba. |
+| **10 · Ráfagas y cuchillas** (4) | Ráfaga, Ventolera, Hoz de viento, Alisio | Dos corrientes de aire levantan hojas. La hoz corta de lado y el alisio barre una franja ancha. |
+| **11 · Frente de hielo** (5) | Escarcha, Aliento gélido, Helada negra, Glaciación, Permafrost | La escarcha corre sobre el suelo. Surgen cristales orientados por el avance y se agrietan al desvanecerse. |
+| **12 · Polvo y esporas** (5) | Arenazo, Polvareda, Polvo de picón, Esporas de hoja, Setas del delirio | Nube irregular arrastrada por aire. El picón cae pronto, las esporas flotan y las setas abren pequeños sombreros. |
+| **13 · Brotes y espinas** (3) | Monteverde, Laurisilva, Espina de tunera | Las raíces marcan el recorrido y brotan hojas bajo el rival. La espina se desprende y sale disparada. |
+| **14 · Enjambre e hilos** (5) | Enjambre, Jején, Cochinilla, Plaga de langosta, Hilo de seda | Pequeñas siluetas siguen curvas distintas y se reúnen. En Hilo de seda las curvas dibujan una red que se tensa. |
+| **15 · Distorsión mental** (7) | Mirada fija, Desafío, Pique, Ensueño, Tarantela, Ofuscación, Trance | Contornos concéntricos se cierran sobre la mirada. Variar la cadencia y el lugar de aparición según el blanco. |
+| **16 · Sombra y aparición** (10) | Mal de ojo, Noche cerrada, Penumbra, Eclipse, Estela fantasma, Alma en pena, Mano de bruma, Aparecido, Más allá, Torbellino de ánimas | Una sombra se extiende y toma forma. Eclipse tapa la luz, Mano de bruma surge del piso y las ánimas giran hacia dentro. |
+| **17 · Sellos y pulsos** (8) | Revoloteo, Electrizarse, Saludo del terrero, Plegaria, Petroglifo, Ira ancestral, Tagoror, Rito | Trazos se encienden uno a uno. Plegaria y Saludo ascienden desde los pies. Petroglifo se desprende del sello y viaja. |
+| **18 · Armadura** (5) | Caparazón, Rodela, Compactar, Coraza, Escudo de plomo | Placas se encajan alrededor del usuario y se disuelven. Diferenciar piedra granulada, metal y concha. |
+| **19 · Recuperación** (2) | Respiro, Remanso | El cuerpo se eleva al inspirar y recoge motas al recuperar vida. Remanso lleva ondas de agua hacia el centro. |
+| **20 · Clima** (5) | Aguacero, Calima, Pedrisco, Solajero, Desprendimiento | El fondo y el suelo cambian juntos. La lluvia cae recta, la calima cruza de lado y el sol calienta las sombras. |
+| **Contacto** (34) | Topetazo, Testarazo, Peso muerto, Arremetida, Arrancada, Chapoteo, Ola de cresta, Golpe de mar, Resaca, Molienda, Latigazo de musgo, Varazo, Picado, Caída del guirre, Picado en barrena, Aletazo, Calambrazo, Latigazo eléctrico, Orejazo ardiente, Cornada ardiente, Manotazo, Agarrón, Garabato, Cogida de cadera, Levantada, Pálpito, Trastada, Emboscada, Manotazo de hierro, Tapazo, Rodada de piedra, Magado, Zambullida eléctrica, Glifo alado | El cuerpo carga, salta o se concentra. Diferenciar el giro de Rodada de piedra y la caída de Picado. |
+| **Ola** (4) | Marejada, Pleamar, Mar de fondo, Marea tóxica | Una cresta baja para Marejada, rotura alta para Pleamar, dos crestas para Mar de fondo y espuma violeta para Marea tóxica. |
+| **Velos y estados** (10) | Tiniebla, Sopor, Calambre, Tizne, Encorajinar, Arrullo, Chinchar, Poseer, Toxina, Caja radiactiva | Los velos rodean al objetivo. Cada estado cambia el movimiento y el remate. Caja radiactiva cierra las caras de una caja alrededor de los velos. |
+
+## Antes de entregar una familia
+
+- Desde `six-seven-islands`, ejecutar `npm ci`, `npm test` y `npm run build`. Ejecutar también `npm run equilibrio` si se cambian datos del juego. Comprobar el diff de cualquier archivo generado antes de incluirlo.
+- Con `npm run dev -- --port 5179`, abrir `http://localhost:5179/?laboratorio=tiniebla`. Comparar un fotograma de avance, otro de impacto y el final. Revisar criatura baja y alta, fondo claro y oscuro, los dos lados, dobles y saltos con el teclado. Verificar el efecto también en una partida de prueba aislada.
+- Probar que el efecto desaparece al final, no quedan transformaciones en los modelos, y el orden de los eventos y los sonidos se conserva. Anotar por separado lo comprobado en WebGL2 y lo que falte comprobar en WebGPU o hardware real.
+- Actualizar el apartado de avance de esta guía con los nombres comprobados. Mantener cada entrega reversible y revisar los cambios de otros autores en la rama principal antes de publicar.
+
+## Avance para el relevo
+
+- En partida se muestran siete señales de estado al confirmar el evento. Cada señal dura lo que su mensaje. La ceguera no ocupa el hueco de estado persistente.
+- En `tiniebla.ts`, editar la entrada de `ESTILOS` de cada estado. `SenalEstado` dibuja velos y remates en una malla dinámica de `trazos.ts`. El caso más grande usa menos de 3072 vértices. En `laboratorio.ts` se puede ensayar el mismo efecto con las flechas desde la tecla 3. Enlace directo con `?laboratorio=ahogamiento`.
+- Verificados los ocho ejemplos en Chromium con WebGL2 y Caja radiactiva en una partida de prueba. Pendiente comprobar WebGPU en equipo real.
+- Siguiente tanda de trabajo, familias 1 a 6.

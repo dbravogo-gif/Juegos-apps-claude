@@ -1,5 +1,7 @@
 # El combate visual: plan (2026-12-15)
 
+[Guía de implementación, ajustes del autor y reparto de los 162 ataques](GUIA-ANIMACIONES.md)
+
 **Aprobado por el autor el 2026-12-15**, después de lo corto de la Liga y los pueblos y antes del online.
 
 Pedido del autor (2026-12-15): animaciones para los ataques, «2 o 3 para los de fuego, otras 2 o 3 para los

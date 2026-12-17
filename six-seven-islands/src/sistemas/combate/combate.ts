@@ -7,7 +7,8 @@
 // experiencia. Con teclado: flechas para elegir, E, Enter o Espacio para confirmar y Esc para volver.
 
 import { EfectosAtaque } from './efectos-ataque';
-import { resultadoVisual, type Golpe } from './secuencia';
+import { SenalEstado, type Senal } from './tiniebla';
+import { gestoEn, tiempos, resultadoVisual, type Golpe } from './secuencia';
 import { Toma } from './toma';
 import { presentacion } from '../../core/presentacion';
 import { PRESENTACION_ATAQUES } from '../../data/presentacion-ataques';
@@ -383,6 +384,7 @@ export class Combate implements Subsistema {
   private agarradaPendiente = false;
   private agarre: { t: number } | null = null;
   private efectos = new EfectosAtaque();
+  private senal = new SenalEstado();
   private clasico = new URLSearchParams(location.search).has('combate-clasico');
   private trauma = 0;
   private vidaVista = [0, 0, 0, 0];
@@ -497,7 +499,7 @@ export class Combate implements Subsistema {
     this.materialDestello.toneMapped = false;
     this.materiales.push(this.materialCubo, this.materialDestello);
     this.arena.position.copy(ARENA);
-    this.arena.add(this.efectos.malla);
+    this.arena.add(this.efectos.malla, this.senal.malla);
     this.arena.visible = false;
     // Una sombra suave por posición, oscura en el centro y que se desvanece hacia el borde.
     const matSombra = new MeshBasicNodeMaterial({ color: '#1d1410', transparent: true, depthWrite: false });
@@ -784,6 +786,7 @@ export class Combate implements Subsistema {
     if (!si) {
       this.clima.hidden = true;
       this.efectos.limpiar();
+      this.senal.malla.visible = false;
     }
     if (si) {
       for (const o of this.apagadasEvolucion) o.visible = true;
@@ -1376,6 +1379,27 @@ export class Combate implements Subsistema {
     return golpes;
   }
 
+  // Un estado se muestra solo cuando el núcleo lo confirma. Aprovechar el segundo de su mensaje,
+  // también en dobles y al aplicarlo como efecto secundario, sin alargar la cola.
+  private encolarEstado(p: number, estado: Exclude<Senal, 'ahogamiento'>, texto: string): void {
+    const ficha = presentacion(DATOS.movimientos.tiniebla, PRESENTACION_ATAQUES);
+    const reloj = tiempos(1, this.ctx.tiempo.escala);
+    this.encolar({
+      texto, duracion: 1, saltable: true,
+      minimo: this.clasico ? undefined : (reloj.impacto + reloj.pausa) / reloj.total,
+      empezar: () => {
+        if (estado !== 'ceguera' && estado !== 'colera') {
+          this.estadoVisto[p] = estado;
+          this.pintarChips(p);
+        }
+        if (!this.clasico) this.senal.colocar(this.sitio(p).clone().setY((this.luchadores[p]?.alto ?? 1) * 0.54));
+      },
+      animar: (t) => {
+        if (!this.clasico) this.senal.animar(estado, gestoEn(ficha, reloj, t * reloj.total, 'acierto'));
+      },
+    });
+  }
+
   /** Convierte los eventos del núcleo en la función: mensajes y animaciones, en orden. */
   private mostrarEventos(eventos: Evento[]): void {
     let tipoUsado = 'comun';
@@ -1535,26 +1559,16 @@ export class Combate implements Subsistema {
           });
           break;
         }
-        case 'estado': {
-          const p = this.pos(ev.ref);
-          this.encolar({
-            texto: ev.estado === 'colera' ? `¡${ev.nombre} se ha puesto en cólera!` : `¡${ev.nombre} está ${ev.estado}!`,
-            duracion: 1,
-            saltable: true,
-            empezar: () => {
-              if (ev.estado === 'colera') return;
-              this.estadoVisto[p] = ev.estado;
-              this.pintarChips(p);
-            },
-          });
+        case 'estado':
+          this.encolarEstado(this.pos(ev.ref), ev.estado,
+            ev.estado === 'colera' ? `¡${ev.nombre} se ha puesto en cólera!` : `¡${ev.nombre} está ${ev.estado}!`);
           break;
-        }
         // La cólera y la ceguera (PLAN-ATAQUES.md).
         case 'arrebato':
           this.encolar({ texto: `¡${ev.nombre} está en cólera y usa otro ataque!`, duracion: 1, saltable: true });
           break;
         case 'cegado':
-          this.encolar({ texto: `¡${ev.nombre} se ha quedado cegada!`, duracion: 1, saltable: true });
+          this.encolarEstado(this.pos(ev.ref), 'ceguera', `¡${ev.nombre} se ha quedado cegada!`);
           break;
         case 'recuperaVista':
           this.encolar({ texto: `${ev.nombre} ya ve bien.`, duracion: 1, saltable: true });
@@ -2876,6 +2890,7 @@ export class Combate implements Subsistema {
     this.raiz.remove();
     this.arena.removeFromParent();
     this.efectos.dispose();
+    this.senal.dispose();
     for (const m of this.materiales) m.dispose();
     this.fondoProvisional.dispose();
     for (const t of this.salas.values()) t.dispose();
