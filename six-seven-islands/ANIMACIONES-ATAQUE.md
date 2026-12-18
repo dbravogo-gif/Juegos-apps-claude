@@ -8,6 +8,8 @@ Pedido del autor (2026-12-15): animaciones para los ataques, «2 o 3 para los de
 físicos…». Después pasó un análisis de ChatGPT con sus comentarios. Este plan junta las dos cosas,
 corregido contra el código.
 
+Antes de terminar cualquier ataque, aplicar la [norma visual de revisión](GUIA-ANIMACIONES.md#norma-visual-para-dar-por-terminado-un-ataque) a cada variante en movimiento.
+
 ## Primera prueba jugable · 17 de diciembre
 
 [Abrir el laboratorio en Marejada](https://dbravogo-gif.github.io/Juegos-apps-claude/six-seven-islands/?laboratorio=marejada).

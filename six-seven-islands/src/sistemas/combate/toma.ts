@@ -1,3 +1,4 @@
+import { DETALLES } from './detalles';
 import { OLAS } from './ola';
 import { Vector3 } from 'three/webgpu';
 import type { Presentacion } from '../../core/presentacion';
@@ -16,7 +17,7 @@ export class Toma {
 
   constructor(readonly p: Presentacion, readonly resultado: Desenlace, readonly color: number, velocidad: number, private id = '') {
     const familia = familiaDe(id);
-    const larga = p.forma === 'chorro' || OLAS.includes(id) || familia === 'mordisco' || usaLlamas(id);
+    const larga = p.forma === 'chorro' || OLAS.includes(id) || familia === 'mordisco' || usaLlamas(id) || DETALLES.has(id);
     this.reloj = tiempos(p.intensidad, velocidad, larga);
   }
 
