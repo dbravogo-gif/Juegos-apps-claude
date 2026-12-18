@@ -15,9 +15,9 @@ export class Toma {
   private inicio = new Vector3();
   private fin = new Vector3();
 
-  constructor(readonly p: Presentacion, readonly resultado: Desenlace, readonly color: number, velocidad: number, private id = '') {
+  constructor(readonly p: Presentacion, readonly resultado: Desenlace, readonly color: number, velocidad: number, private id = '', ensayoLargo = false) {
     const familia = familiaDe(id);
-    const larga = p.forma === 'chorro' || OLAS.includes(id) || familia === 'mordisco' || usaLlamas(id) || DETALLES.has(id);
+    const larga = ensayoLargo || p.forma === 'chorro' || OLAS.includes(id) || familia === 'mordisco' || usaLlamas(id) || DETALLES.has(id);
     this.reloj = tiempos(p.intensidad, velocidad, larga);
   }
 
@@ -60,7 +60,7 @@ export class Toma {
     if (familia !== 'mordisco' || !fase.golpe) {
       efectos.trazar(this.p, fase, this.inicio, this.fin, this.avance, this.color, this.resultado);
     }
-    if (familia) {
+    if (familia || efectos.acabado.ensayos.has(this.id)) {
       efectos.acabado.animar(familia, this.id, this.inicio, this.fin, this.color, this.p.intensidad, fase, this.resultado);
     } else efectos.acabado.malla.visible = false;
     if (OLAS.includes(this.id)) {

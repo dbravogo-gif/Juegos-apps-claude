@@ -1,3 +1,4 @@
+import { enjambre, jejen } from '../src/sistemas/combate/enjambre-taller';
 import { chispa } from '../src/sistemas/combate/chispa-taller';
 import { describe, expect, it, vi } from 'vitest';
 import { Mesh, Vector3 } from 'three/webgpu';
@@ -166,7 +167,7 @@ it('Espina de tunera respeta el suelo y solo estalla al confirmar un acierto', (
   efectos.dispose();
 });
 
-it('Rodela queda entre quien se protege y el lado contrario en individuales y dobles', () => {
+it('Rodela rodea y deja visible a quien se protege en individuales y dobles', () => {
   const efectos = new EfectosAtaque();
   const sitios = [a, new Vector3(1, 0, 2), b, new Vector3(-1, 0, -2)];
   const luchadores = sitios.map(() => ({ alto: 1.25, extra: new Vector3(), estira: 0 }));
@@ -193,25 +194,33 @@ it('Rodela queda entre quien se protege y el lado contrario en individuales y do
         cerca = Math.min(cerca, d);
         lejos = Math.max(lejos, d);
       }
-      expect(cerca).toBeGreaterThan(0.35);
-      expect(lejos).toBeLessThan(3.65);
+      expect(cerca).toBeLessThan(-0.7);
+      expect(lejos).toBeGreaterThan(0.7);
+      expect(cerca + lejos).toBeCloseTo(0);
+      const color = geo.getAttribute('color');
+      const centro = Array.from({ length: geo.drawRange.count }, (_, i) => geo.index!.getX(i))
+        .filter(i => Math.abs(pos.getX(i) - origen.x) < 0.1 && Math.abs(pos.getY(i) - 0.675) < 0.1);
+      expect(centro.length).toBeGreaterThan(0);
+      expect(centro.every(i => color.getW(i) < 0.12)).toBe(true);
       paso.animar(1);
     }
   }
   efectos.dispose();
 });
 
-it('la descarga experimental se limita al taller y permite rebobinar en ambos sentidos', () => {
+it.each(Object.entries({ chispa, enjambre, jejen }))('%s se limita al taller y permite rebobinar en ambos sentidos', (id, dibujo) => {
   const taller = new EfectosAtaque(), partida = new EfectosAtaque();
-  taller.acabado.ensayos.set('chispa', chispa);
+  taller.acabado.ensayos.set(id, dibujo);
   for (const resultado of ['acierto', 'fallo', 'inmune'] as const) {
     for (const [desde, hasta] of [[a, b], [b, a]]) {
-      const t = new Toma(ficha('chispa'), resultado, 0xffaa11, 1, 'chispa');
+      const t = new Toma(ficha(id), resultado, 0xffaa11, 1, id, true);
       t.colocar(desde, hasta);
       const geo = taller.acabado.malla.geometry;
       t.posar(t.reloj.impacto, taller);
+      expect(taller.acabado.malla.visible).toBe(true);
       const original = geo.getAttribute('position').array.slice(0, 60);
       t.posar(t.reloj.impacto, partida);
+      if (id !== 'chispa') expect(partida.acabado.malla.visible).toBe(false);
       expect(partida.acabado.malla.geometry.getAttribute('position').array.slice(0, 60)).not.toEqual(original);
       for (let i = 0; i <= 30; i++) {
         t.posar(t.reloj.total * i / 30, taller);

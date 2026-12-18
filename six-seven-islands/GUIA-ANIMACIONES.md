@@ -121,7 +121,7 @@ Cada uno de los 162 movimientos tiene una sola entrada principal. El efecto secu
 
 ## Recuperación y protección
 
-En `defensa.ts`, Respiro levanta dos corrientes de aire, Remanso recoge el agua desde los pies y Rodela despliega un disco articulado. En partida, la cruz requiere un evento inmediato de curación positiva sobre el usuario y el disco requiere la confirmación de protección. Probar también el fallo con F. El laboratorio permite comparar los tres gestos con los cuatro esqueletos. Quedan pendientes los demás movimientos de armadura.
+En `defensa.ts`, Respiro levanta dos corrientes de aire, Remanso recoge el agua desde los pies y Rodela envuelve a quien la usa en una esfera blanco azulada. En partida, la cruz requiere un evento inmediato de curación positiva sobre el usuario y el campo requiere la confirmación de protección. Probar también el fallo con F. El laboratorio permite comparar los tres gestos con los cuatro esqueletos. Quedan pendientes los demás movimientos de armadura.
 
 ## Revisión del autor en el taller
 
@@ -137,7 +137,7 @@ La posible ampliación del repertorio es una decisión aparte que sigue pendient
 
 ## Comprobación de profundidad y silueta
 
-- Rodela toma la dirección del centro del equipo contrario, también en dobles. El disco debe quedar entre los luchadores en los dos sentidos. En el taller se usa la segunda plataforma como referencia. El destinatario mecánico sigue siendo quien se protege.
+- Rodela sigue centrada en quien la usa. Comprobar que el centro es transparente, el borde está iluminado y el efecto desaparece al concluir. En dobles solo protege visualmente a su usuario.
 - Monteverde y Laurisilva quedan pendientes de arte. Antes de sustituir las versiones actuales, probar una estructura vegetal con volumen y textura en cada ataque. Evitar el follaje de polígonos planos y los troncos simétricos.
 - La Chispa experimental de `chispa-taller.ts` separa el canal principal de las ramificaciones frías. Carámbano converge desde arriba, mientras Escarcha avanza por el suelo y cristaliza en seis direcciones. Comprobar también fallo e inmunidad. Los dos ataques de hielo quedan marcados para revisión. Chispa lleva la etiqueta «Solo taller» y el combate conserva la versión anterior.
 
@@ -158,3 +158,9 @@ Una sola pieza baja y ancha con silueta diagonal. Basalto oscuro de fractura irr
 Animación prevista con el modelo aprobado. Levantar fragmentos de suelo en progresión desde el atacante, con giros y escalas diferentes. Dejar el centro abierto al impacto. Revisar el lado inverso en el taller.
 
 Si la imagen funciona a tamaño de combate, probar un solo GLB texturizado por diseño, sin esqueleto. Comprobar peso, normales, silueta y materiales antes de pedir variantes. Para la descarga eléctrica se prueba primero la geometría dinámica del taller.
+
+## Ensayos de insectos
+
+En `?laboratorio=enjambre&esqueletos`, usar → para ver Jején. Ambos pertenecen al grupo del taller y mantienen la presentación previa en partida. Enjambre concentra insectos de abdomen anillado alrededor del blanco. Jején describe un arco más alto y devuelve una estela de energía al atacante al acertar. Probar también F para verificar que el fallo y la inmunidad no muestran drenaje. Antes de activar Jején en partida, vincular el retorno de energía a la recuperación efectiva que confirme el motor.
+
+Para ensayar otro ataque sin familia de combate, añadirlo al catálogo del laboratorio y registrar su dibujo en la instancia local de `acabado.ensayos`. Evitar cambios en el mapa compartido hasta que se apruebe.
