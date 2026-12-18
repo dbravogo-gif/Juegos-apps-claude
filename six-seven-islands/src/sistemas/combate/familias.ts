@@ -14,7 +14,12 @@ export const FAMILIAS = {
   polvo: ['arenazo', 'polvareda', 'polvo-de-picon', 'esporas-de-hoja', 'setas-del-delirio'],
   curación: ['respiro', 'remanso'],
   armadura: ['rodela'],
+  brotes: ['monteverde', 'laurisilva', 'espina-de-tunera'],
 } as const;
+
+// La marca orienta la revisión del autor y no altera el combate.
+const pendientes = new Set<string>([...FAMILIAS.curación, ...FAMILIAS.armadura, ...FAMILIAS.brotes]);
+export const pendienteDeRevision = (id: string) => pendientes.has(id);
 
 export type Familia = keyof typeof FAMILIAS;
 const porId = new Map<string, Familia>();

@@ -85,7 +85,7 @@ describe('presentación de los ataques', () => {
   });
 
   it('los movimientos pendientes y la alternativa clásica mantienen los pasos anteriores', () => {
-    for (const [movimiento, clasico] of [['monteverde', false], ['marejada', true], ['topetazo', true]] as const) {
+    for (const [movimiento, clasico] of [['enjambre', false], ['monteverde', true], ['marejada', true], ['topetazo', true]] as const) {
       const combate = Object.assign(Object.create(Combate.prototype), { clasico, cola: [] });
       combate.mostrarEventos([{ ...uso, movimiento }, golpe(0)]);
       expect(combate.cola).toHaveLength(2);
