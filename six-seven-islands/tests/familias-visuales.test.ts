@@ -14,9 +14,9 @@ const a = new Vector3(-2, 0.6, 2), b = new Vector3(2, 0.75, -2);
 const ficha = (id: string) => presentacion(datos.movimientos[id], PRESENTACION_ATAQUES);
 
 describe('familias de animaciones', () => {
-  it('las catorce familias contienen 72 ataques reales y doce conservan su avance de contacto', () => {
-    expect(ids).toHaveLength(72);
-    expect(new Set(ids).size).toBe(72);
+  it('las quince familias contienen 75 ataques reales y doce conservan su avance de contacto', () => {
+    expect(ids).toHaveLength(75);
+    expect(new Set(ids).size).toBe(75);
     expect(ids.filter((id) => ficha(id).forma === 'contacto')).toEqual([...FAMILIAS.corte, ...FAMILIAS.mordisco]);
     for (const id of ids) expect(datos.movimientos[id]?.id).toBe(id);
   });
@@ -64,7 +64,7 @@ describe('familias de animaciones', () => {
     efectos.dispose();
   });
 
-  it.each(['temblor', 'marejada', 'soplo-de-brasas', 'estruendo', 'cantazo', 'remojon', 'lapillo', 'chispa', 'alisio', 'polvareda', 'alud', 'permafrost'])('%s sincroniza cada receptor real una sola vez', (id) => {
+  it.each(['monteverde', 'laurisilva', 'espina-de-tunera', 'temblor', 'marejada', 'soplo-de-brasas', 'estruendo', 'cantazo', 'remojon', 'lapillo', 'chispa', 'alisio', 'polvareda', 'alud', 'permafrost'])('%s sincroniza cada receptor real una sola vez', (id) => {
     const efectos = new EfectosAtaque();
     const pintarVida = vi.fn(), emit = vi.fn();
     const luchadores = Array.from({ length: 4 }, () => ({ alto: 1, extra: new Vector3(), estira: 0 }));
@@ -138,6 +138,29 @@ it('al fallar, tampoco alcanza el cuerpo con la cresta ancha, el rocío ni la es
       expect(distancia, id).toBeGreaterThan(0.68);
       expect(Number.isFinite(distancia)).toBe(true);
     }
+  }
+  efectos.dispose();
+});
+
+it('Espina de tunera respeta el suelo y solo estalla al confirmar un acierto', () => {
+  const efectos = new EfectosAtaque();
+  const geo = efectos.acabado.malla.geometry;
+  const id = 'espina-de-tunera';
+  for (const resultado of ['acierto', 'fallo', 'inmune'] as const) {
+    const toma = new Toma(ficha(id), resultado, 0x900099, 1, id);
+    toma.colocar(new Vector3(-2, 0.25, 2), new Vector3(2, 0.3, -2));
+    const { prepara, ejecuta, impacto } = toma.reloj;
+    toma.posar(prepara + ejecuta / 2, efectos);
+    const vuelo = geo.drawRange.count;
+    expect(vuelo).toBeGreaterThan(0);
+    for (let i = 0; i < vuelo; i++) {
+      expect(geo.getAttribute('position').getY(geo.index!.getX(i))).toBeGreaterThan(0);
+    }
+    toma.posar(impacto - 0.001, efectos);
+    expect(geo.drawRange.count).toBe(vuelo);
+    toma.posar(impacto, efectos);
+    if (resultado === 'acierto') expect(geo.drawRange.count).toBeGreaterThan(vuelo);
+    else expect(geo.drawRange.count).toBe(vuelo);
   }
   efectos.dispose();
 });

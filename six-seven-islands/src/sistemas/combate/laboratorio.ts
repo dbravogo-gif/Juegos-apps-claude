@@ -13,7 +13,7 @@ import type { Ctx, Subsistema } from '../../motor/motor';
 import { ENCAJES, disponer } from './encaje';
 import { EfectosAtaque } from './efectos-ataque';
 import type { Desenlace } from './secuencia';
-import { FAMILIAS, familiaDe } from './familias';
+import { FAMILIAS, familiaDe, pendienteDeRevision } from './familias';
 import { ESTILOS, SenalEstado, type Senal } from './tiniebla';
 import { Toma } from './toma';
 import './laboratorio.css';
@@ -156,7 +156,7 @@ export class Laboratorio implements Subsistema {
     const familia = ESTADOS[id] === 'colera' ? 'cólera' : ESTADOS[id] ?? familiaDe(id) ?? (OLAS.includes(id) ? 'ola' : 'contacto');
     const grupo = INICIOS.filter((inicio) => ATAQUES.indexOf(inicio) <= this.indice).length;
     const pose = this.huesos[this.modelo] ? (this.moverHuesos ? ' · con esqueleto' : ' · pose fija') : '';
-    this.capa.querySelector('small')!.textContent = `${datos.especies[this.modelos[this.modelo]].nombre}${pose} · grupo ${grupo} · ${familia} · ${this.indice + 1} de ${ATAQUES.length}`;
+    this.capa.querySelector('small')!.textContent = `${datos.especies[this.modelos[this.modelo]].nombre}${pose} ${pendienteDeRevision(id) ? '· Pendiente de revisión ' : ''}· grupo ${grupo} · ${familia} · ${this.indice + 1} de ${ATAQUES.length}`;
     const etiqueta = (tecla: string, texto: string) => {
       this.capa.querySelector(`[data-tecla="${tecla}"]`)!.textContent = texto;
     };

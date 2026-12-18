@@ -122,3 +122,15 @@ Cada uno de los 162 movimientos tiene una sola entrada principal. El efecto secu
 ## Recuperación y protección
 
 En `defensa.ts`, Respiro levanta dos corrientes de aire, Remanso recoge el agua desde los pies y Rodela despliega un disco articulado. En partida, la cruz requiere un evento inmediato de curación positiva sobre el usuario y el disco requiere la confirmación de protección. Probar también el fallo con F. El laboratorio permite comparar los tres gestos con los cuatro esqueletos. Quedan pendientes los demás movimientos de armadura.
+
+## Revisión del autor en el taller
+
+Abrir `?laboratorio=respiro&esqueletos` y avanzar con → para revisar Respiro, Remanso, Rodela, Monteverde, Laurisilva y Espina de tunera. Están activos en partida. La etiqueta «Pendiente de revisión» solo informa en el taller. Al recibir el visto bueno, retirar los identificadores correspondientes de `pendientes` en `familias.ts` sin quitar los ataques del catálogo.
+
+En `brotes.ts`, Monteverde abre helechos bajos y Laurisilva cierra una bóveda más alta. Comprobar el hueco central de las ramas y la silueta del rival. Espina de tunera abre tres trayectorias que vuelven a juntarse al impactar. Usar F para comprobar que se desvían al fallar.
+
+## Animaciones exclusivas de ataques especiales
+
+El autor ha decidido que algunos [ataques especiales](ATAQUES-ESPECIALES.md) tendrán una animación propia. La selección concreta sigue abierta. Registrar cada uno por su identificador en `detalles.ts` y mantenerlo accesible en el taller, aunque comparta familia con otros ataques. Antes de diseñarlo, comprobar la identidad de la criatura y el efecto real del movimiento. Distinguir el gesto o la trayectoria además del color.
+
+La posible ampliación del repertorio es una decisión aparte que sigue pendiente. Este acuerdo visual no añade movimientos ni cambia efectos, estadísticas o aprendizaje.
