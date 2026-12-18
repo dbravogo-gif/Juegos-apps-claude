@@ -2,6 +2,8 @@ import { OLAS } from './ola';
 // ?laboratorio monta solo el render y esta escena. No crea una partida ni inicia la red.
 import { CircleGeometry, Mesh, MeshBasicNodeMaterial, SRGBColorSpace, TextureLoader, Vector3, type Group, type Texture } from 'three/webgpu';
 import { figuraCriatura } from '../../arte/criaturas3d';
+import { Esqueleto } from '../../arte/huesos';
+import { postura } from './postura';
 import { sueloY } from '../../arte/material';
 import { presentacion } from '../../core/presentacion';
 import { DATOS_COMBATE_PRUEBA as datos, MODELO_DE } from '../../data/combate-prueba';
@@ -25,6 +27,13 @@ const ATAQUES = ['topetazo', ...OLAS, ...Object.keys(ESTADOS), ...Object.values(
 const INICIOS = ['topetazo', 'marejada', 'tiniebla', ...Object.values(FAMILIAS).map((lista) => lista[0])];
 const ejemplo = (id: string) => datos.movimientos[id] ?? datos.movimientos.tiniebla;
 const MODELOS = ['c054-2', 'c025-2', 'c017-2'];
+// Solo se descargan en la prueba explícita. Los GLB de las partidas no cambian.
+const CON_HUESOS = ['inicial-infernal-3', 'inicial-planta-3', 'inicial-roca-3', 'c034-2'];
+const ENSAYOS: Record<string, string> = {
+  'inicial-planta-3': 'esqueletos/inicial-planta-3.glb',
+  'inicial-roca-3': 'esqueletos/inicial-roca-3.glb',
+  'c034-2': 'esqueletos/034-2.glb',
+};
 const RESULTADOS: Desenlace[] = ['acierto', 'fallo', 'inmune'];
 
 export class Laboratorio implements Subsistema {
@@ -45,7 +54,11 @@ export class Laboratorio implements Subsistema {
   private toma!: Toma;
   private senal = new SenalEstado();
   private indice = Math.max(0, ATAQUES.indexOf(new URLSearchParams(location.search).get('laboratorio') ?? ''));
-  private modelo = 1;
+  private ensayar = new URLSearchParams(location.search).has('esqueletos');
+  private modelos = this.ensayar ? CON_HUESOS : MODELOS;
+  private modelo = this.ensayar ? 0 : 1;
+  private moverHuesos = true;
+  private huesos: (Esqueleto | null)[] = [];
   private desenlace = 0;
   private velocidad = 1;
   private tiempo = 0;
@@ -62,7 +75,8 @@ export class Laboratorio implements Subsistema {
     this.fondos = { 'combate-exterior': playa, 'gc-pinar': pinar };
     for (const fondo of Object.values(this.fondos)) fondo.colorSpace = SRGBColorSpace;
     ctx.escena.fog = null;
-    this.figuras = await Promise.all(MODELOS.map((id) => figuraCriatura(MODELO_DE[id], 'color', 1.16)));
+    this.figuras = await Promise.all(this.modelos.map((id) => figuraCriatura(ENSAYOS[id] ?? MODELO_DE[id], 'color', 1.16)));
+    if (this.ensayar) this.huesos = this.figuras.map((figura) => Esqueleto.de(figura));
     for (const sombra of this.sombras) sombra.rotation.x = -Math.PI / 2;
     ctx.escena.add(...this.figuras, ...this.sombras, this.efectos.malla, this.efectos.ola.grupo, this.efectos.acabado.malla, this.senal.malla);
     this.capa.className = 'laboratorio-ataques';
@@ -73,6 +87,7 @@ export class Laboratorio implements Subsistema {
         <button data-tecla="ArrowRight" aria-label="Ataque siguiente">→</button>
         <button data-tecla="Digit1">1 · Contacto</button><button data-tecla="Digit2">2 · Ola</button>
         <button data-tecla="Digit3">3 · Estado</button><button data-tecla="KeyG">G · Grupo +</button><button data-tecla="KeyH">H · Grupo −</button><button data-tecla="KeyC">C · Criatura</button>
+        ${this.ensayar ? '<button data-tecla="KeyB">B · Huesos</button>' : ''}
         <button data-tecla="KeyF"></button><button data-tecla="KeyV"></button>
         <button data-tecla="Space"></button>
         <button data-tecla="Comma" aria-label="Fotograma anterior (coma)" title="Fotograma anterior (coma)">−1 fot.</button>
@@ -105,10 +120,17 @@ export class Laboratorio implements Subsistema {
       this.etiquetas();
       return;
     }
+    if (tecla === 'KeyB' && this.ensayar) {
+      this.moverHuesos = !this.moverHuesos;
+      if (!this.moverHuesos) for (const h of this.huesos) h?.restaurar();
+      this.etiquetas();
+      this.actualizar(0);
+      return;
+    }
     if (tecla === 'KeyC') {
-      this.modelo = (this.modelo + 1) % MODELOS.length;
+      this.modelo = (this.modelo + 1) % this.modelos.length;
       // El pelaje claro de Camwee se pierde contra el jable. Usamos el pinar cuando sale.
-      this.escenario = this.modelo === 1 ? 'combate-exterior' : 'gc-pinar';
+      this.escenario = this.ensayar || this.modelo === 1 ? 'combate-exterior' : 'gc-pinar';
       this.pausa = false;
       this.redimensionar(innerWidth, innerHeight, this.ctx);
       return;
@@ -133,14 +155,19 @@ export class Laboratorio implements Subsistema {
     this.capa.querySelector('strong')!.textContent = id === 'ahogamiento' ? 'Ahogamiento · prueba visual' : id === 'veneno' ? 'Veneno' : mov.nombre;
     const familia = ESTADOS[id] === 'colera' ? 'cólera' : ESTADOS[id] ?? familiaDe(id) ?? (OLAS.includes(id) ? 'ola' : 'contacto');
     const grupo = INICIOS.filter((inicio) => ATAQUES.indexOf(inicio) <= this.indice).length;
-    this.capa.querySelector('small')!.textContent = `${datos.especies[MODELOS[this.modelo]].nombre} · grupo ${grupo} · ${familia} · ${this.indice + 1} de ${ATAQUES.length}`;
+    const pose = this.huesos[this.modelo] ? (this.moverHuesos ? ' · con esqueleto' : ' · pose fija') : '';
+    this.capa.querySelector('small')!.textContent = `${datos.especies[this.modelos[this.modelo]].nombre}${pose} · grupo ${grupo} · ${familia} · ${this.indice + 1} de ${ATAQUES.length}`;
     const etiqueta = (tecla: string, texto: string) => {
       this.capa.querySelector(`[data-tecla="${tecla}"]`)!.textContent = texto;
     };
     etiqueta('KeyV', `V · ×${this.velocidad.toLocaleString('es-ES')}`);
     etiqueta('KeyF', 'F · ' + ['Acierto', 'Fallo', 'Inmune'][this.desenlace]);
     etiqueta('Space', this.pausa ? 'Espacio · Seguir' : 'Espacio · Pausa');
-    this.capa.querySelectorAll('button').forEach((b) => b.classList.toggle('activo', b.dataset.tecla === (grupo > 3 ? 'KeyG' : 'Digit' + grupo)));
+    this.capa.querySelectorAll('button').forEach((b) => {
+      const huesos = b.dataset.tecla === 'KeyB';
+      if (huesos) b.setAttribute('aria-pressed', String(this.moverHuesos));
+      b.classList.toggle('activo', huesos ? this.moverHuesos : b.dataset.tecla === (grupo > 3 ? 'KeyG' : 'Digit' + grupo));
+    });
   }
 
   redimensionar(ancho: number, alto: number, ctx: Ctx): void {
@@ -186,9 +213,11 @@ export class Laboratorio implements Subsistema {
     else this.senal.malla.visible = false;
     const dano = ejemplo(ATAQUES[this.indice]).categoria !== 'estado' && this.toma.resultado === 'acierto';
     this.figuras.forEach((f, i) => {
-      const lado = (i - this.modelo + MODELOS.length) % MODELOS.length;
+      const lado = (i - this.modelo + this.modelos.length) % this.modelos.length;
       f.visible = lado < 2;
       if (!f.visible) return;
+      const huesos = this.huesos[i];
+      if (huesos && this.moverHuesos) postura(huesos, ATAQUES[this.indice], fase, lado === 0, dano, this.tiempo);
       const k = this.escalas[lado];
       const y = 1 + (lado === 0 ? fase.estira : dano ? -fase.retroceso * 0.38 : 0);
       f.position.copy(this.sitios[lado]);

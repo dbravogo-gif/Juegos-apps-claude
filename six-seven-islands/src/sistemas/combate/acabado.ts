@@ -1,5 +1,7 @@
+import { Fuego } from './fuego';
+import { mandibula } from './mandibula';
 import { Color, Vector3 } from 'three/webgpu';
-import type { Familia } from './familias';
+import { usaLlamas, type Familia } from './familias';
 import type { gestoEn, Desenlace } from './secuencia';
 import { Elementos } from './elementos';
 
@@ -10,8 +12,9 @@ const ocre = new Color(0xba784a), tierra = new Color(0x60373c);
 const lava = new Color(0xff521a), sol = new Color(0xffec78), rojo = new Color(0xc02e24);
 type Fase = ReturnType<typeof gestoEn>;
 
-// Una sola malla por escena. Los ataques usan coordenadas de la arena, con Y hacia arriba.
+// Una malla de trazos y, solo si se usa, otra para las llamas. Y hacia arriba.
 export class Acabado extends Elementos {
+  private fuego?: Fuego;
   private base = new Color();
   private luz = new Color();
   private sombra = new Color();
@@ -22,6 +25,7 @@ export class Acabado extends Elementos {
   animar(familia: Familia, id: string, origen: Vector3, destino: Vector3, color: number,
       intensidad: number, fase: Fase, resultado: Desenlace): void {
     this.empezar();
+    if (this.fuego) this.fuego.malla.visible = false;
     if (!fase.sigue || !fase.salida) {
       this.malla.visible = false;
       return;
@@ -38,13 +42,15 @@ export class Acabado extends Elementos {
       if (acierto) {
         const tam = Math.min(1.38, Math.max(0.76, centro.y / 0.62)) * k;
         if (familia === 'corte') this.corte(id, fase, tam);
-        else this.mordisco(id, fase, tam);
+        else mandibula(this, id, centro, fase, tam, Math.sign(dir.x));
       }
     } else if (familia === 'ondas') this.ondas(id, origen, fase, k);
     else if (familia === 'arco') this.arco(id, origen, fase, k, acierto);
     else if (familia === 'suelo') this.suelo(id, origen, fase, k, acierto);
-    else if (familia === 'brasas') this.brasas(id, origen, fase, k, acierto);
-    else if (familia === 'caída') this.caida(id, centro, fase, k);
+    else if (usaLlamas(id)) {
+      this.fuego ??= new Fuego(this);
+      this.fuego.animar(id, origen, centro, dir, fase, k);
+    } else if (familia === 'caída') this.caida(id, centro, fase, k);
     else if (familia === 'salpicadura') this.liquido(id, origen, centro, fase, k, this.base);
     else if (familia === 'descarga') this.descarga(id, origen, centro, fase, k, this.base);
     else if (familia === 'viento') this.viento(id, origen, centro, dir, fase, k);
@@ -76,45 +82,6 @@ export class Acabado extends Elementos {
         this.punto(cx + signo * ancho * 0.28, cy + ancho * 0.28, cz, blanco, alfa);
         this.punto(cx + signo * ancho * 0.52, cy + ancho * 0.52, cz, this.luz, alfa);
         if (j) this.unir(4);
-      }
-    }
-  }
-
-  private mordisco(id: string, f: Fase, k: number): void {
-    const t = saturar((f.salida - 0.57) / 0.43);
-    if (!t) return;
-    const pinza = id === 'tenaza-de-quitina' || id === 'mandibula-de-escarabajo';
-    const ancho = (0.22 + 0.6 * (1 - t * t) + 0.36 * f.reaccion) * k;
-    const alfa = Math.min(1, t * 3) * f.sigue * (1 - f.reaccion * 0.74);
-    const { x, y, z } = this.centro;
-    for (let lado = -1; lado <= 1; lado += 2) {
-      for (let j = 0; j <= 32; j++) {
-        const a = j * Math.PI / 32;
-        const seno = Math.sin(a);
-        const u = Math.cos(a) * k * 0.68;
-        const v = ancho * (pinza ? seno : 0.36 + 0.64 * seno);
-        const d = z + (0.22 + 0.54 * seno) * k;
-        for (let h = 0; h < 3; h++) {
-          const b = lado * (v + (h - 1) * seno * 0.09 * k);
-          this.punto(x + (pinza ? b : u), y + (pinza ? u : b), d, h === 0 ? this.luz : h === 1 ? this.base : this.sombra, alfa);
-        }
-        if (j) this.unir(3);
-      }
-      const n = pinza ? 3 : 6;
-      for (let i = 0; i < n; i++) {
-        const u = ((i + 0.5) / n - 0.5) * 1.08;
-        const arco = Math.sqrt(1 - (u / 0.68) ** 2);
-        const v = ancho * (pinza ? arco : 0.36 + 0.64 * arco);
-        const d = z + (0.23 + 0.54 * arco) * k;
-        const largo = k * (pinza ? 0.13 : (i === 1 || i === 4) ? 0.34 : 0.16);
-        for (let fila = 0; fila < 2; fila++) {
-          for (let h = -1; h <= 1; h++) {
-            const j = k * (u + (fila ? -lado * 0.045 : h * 0.085));
-            const b = lado * (v - fila * largo);
-            this.punto(x + (pinza ? b : j), y + (pinza ? j : b), d + fila * 0.04, h === 1 ? this.base : h ? this.luz : blanco, alfa);
-          }
-          if (fila) this.unir(3);
-        }
       }
     }
   }
@@ -223,68 +190,8 @@ export class Acabado extends Elementos {
     }
   }
 
-  // Cada lengua se estrecha en dirección opuesta al movimiento, con un núcleo y dos bordes cálidos.
-  private llama(x: number, y: number, z: number, r: number, largo: number, vertical: number, a: number, alfa: number): void {
-    for (let j = 0; j <= 7; j++) {
-      const u = j / 7, v = Math.sin(Math.PI * u);
-      const sesgo = Math.sin(6 * u + a) * r * 0.7 * u;
-      const ancho = r * v * (1.45 - u);
-      for (let m = -2; m <= 2; m++) {
-        const d = m * ancho / 2;
-        const dx = (sesgo + d * vertical) * Math.cos(a);
-        const dz = (sesgo + d * vertical) * Math.sin(a);
-        const c = m === 0 ? (u < 0.5 ? blanco : sol) : Math.abs(m) === 1 ? lava : rojo;
-        this.punto(x - this.dir.x * largo * u + dx, y + u * vertical * r * 3.9 + d * (1 - vertical), z - this.dir.z * largo * u + dz,
-          c, alfa * (Math.abs(m) === 2 ? 0.16 : (1 - u * 0.65)));
-      }
-      if (j) this.unir(5);
-    }
-  }
-
-  private brasas(id: string, inicio: Vector3, f: Fase, k: number, acierto: boolean): void {
-    const suelo = id === 'colada';
-    const hoguera = id === 'hoguera';
-    const carbon = id === 'rescoldo' || id === 'eco-de-brasas';
-    const t = f.salida;
-    const n = carbon ? 8 : suelo ? 12 : 15;
-    if (suelo) {
-      // La lava se ensancha sobre el suelo. Bordes de roca enfriada y filamentos calientes.
-      for (let j = 0; j <= 38; j++) {
-        const u = j / 38;
-        const p = this.puntoMovil.lerpVectors(inicio, this.centro, u * t);
-        const radio = (0.19 + u * 0.41 + 0.08 * Math.cos(u * 27)) * k * Math.sin(Math.PI * u) ** 0.38;
-        for (let b = -4; b <= 4; b++) {
-          const d = (b * 0.25 + 0.15 * Math.sin(19 * u + b + t * 9)) * radio;
-          const c = Math.abs(b) === 4 ? tierra : Math.abs(b) === 3 ? rojo : Math.sin(u * 32 - t * 7 + b * 3) > 0.2 ? sol : lava;
-          this.punto(p.x + this.dir.z * d, 0.035 + (4 - Math.abs(b)) * 0.018, p.z - this.dir.x * d, c, f.sigue);
-        }
-        if (j) this.unir(9);
-      }
-    }
-    for (let i = 0; i < n; i++) {
-      const a = i * 2.4;
-      const u = t * (1 - i * (suelo ? 0.051 : carbon ? 0.031 : 0.025));
-      const p = this.puntoMovil.lerpVectors(inicio, this.centro, hoguera ? 1 : u);
-      const d = (hoguera ? 0.55 : carbon || suelo ? 0.2 : 0.61) * Math.sin(a) * u * k;
-      const x = p.x + this.dir.z * d, z = p.z - this.dir.x * d;
-      const y = suelo || hoguera ? 0.06 : p.y + u * Math.cos(a) * (carbon ? 0.17 : 0.4) + (carbon ? 2 * u * (1 - u) : 0);
-      const s = k * (0.095 + 0.033 * (i % 4)) * saturar(u * 5);
-      const alfa = f.sigue * (1 - 0.8 * f.reaccion);
-      this.llama(x, y, z + (hoguera ? 0.52 * Math.cos(a) : 0), s * (hoguera ? 1.7 : suelo ? 0.69 : 1),
-        hoguera ? 0.04 : suelo ? 0.23 : 0.42 + s * 2.1, hoguera || suelo ? 1 : 0.16, a + 8 * t, alfa);
-    }
-    if (carbon) {
-      const p = this.puntoMovil.lerpVectors(inicio, this.centro, t);
-      this.roca(p.x, p.y + 2 * t * (1 - t), p.z, k * 0.16, k * 0.18, t * 9, f.sigue, true);
-    }
-    if (acierto && f.golpe) {
-      for (let i = 0; i < 12; i++) {
-        const a = TAU * i / 12;
-        const d = (0.26 + 0.58 * f.reaccion) * k;
-        const y = (suelo || hoguera ? 0.19 : this.centro.y) + d * (0.36 + Math.sin(a * 3) * 0.73);
-        this.llama(this.centro.x + d * Math.cos(a), y, this.centro.z + d * Math.sin(a),
-          0.086 * k * (1 - f.reaccion), 0.09, 1, a, f.sigue);
-      }
-    }
+  override dispose(): void {
+    this.fuego?.dispose();
+    super.dispose();
   }
 }

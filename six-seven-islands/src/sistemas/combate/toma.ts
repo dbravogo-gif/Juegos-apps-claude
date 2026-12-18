@@ -2,7 +2,7 @@ import { OLAS } from './ola';
 import { Vector3 } from 'three/webgpu';
 import type { Presentacion } from '../../core/presentacion';
 import type { EfectosAtaque } from './efectos-ataque';
-import { familiaDe } from './familias';
+import { familiaDe, usaLlamas } from './familias';
 import { gestoEn, tiempos, type Desenlace } from './secuencia';
 
 /** Posiciones originales. El ataque nunca acumula desplazamientos de un fotograma al siguiente. */
@@ -15,7 +15,9 @@ export class Toma {
   private fin = new Vector3();
 
   constructor(readonly p: Presentacion, readonly resultado: Desenlace, readonly color: number, velocidad: number, private id = '') {
-    this.reloj = tiempos(p.intensidad, velocidad, p.forma === 'chorro' || OLAS.includes(id));
+    const familia = familiaDe(id);
+    const larga = p.forma === 'chorro' || OLAS.includes(id) || familia === 'mordisco' || usaLlamas(id);
+    this.reloj = tiempos(p.intensidad, velocidad, larga);
   }
 
   colocar(desde: Vector3, hasta: Vector3): void {
@@ -35,15 +37,28 @@ export class Toma {
     const distancia = this.direccion.length();
     // Un contacto debe llegar hasta la rival incluso si el gesto inicial es concentrarse (Pálpito).
     const familia = familiaDe(this.id);
-    // Dejar sitio a la hoja o a las pinzas entre los dos cuerpos, también con un atacante ancho.
-    const armado = familia === 'corte' || familia === 'mordisco';
-    const hueco = armado ? Math.max(1.24, Math.min(1.65, this.inicio.y + this.fin.y)) : 0.86;
-    const margen = this.resultado === 'inmune' ? 1.55 : this.resultado === 'fallo' ? 0.35 : hueco;
-    const alcance = this.p.forma === 'contacto' ? Math.max(0, distancia - margen) : 0.11;
+    const margen = this.resultado === 'inmune' ? 1.55 : this.resultado === 'fallo' ? 0.35 : 0.86;
+    let alcance = this.p.forma === 'contacto' ? Math.max(0, distancia - margen) : 0.11;
+    if (familia === 'mordisco') {
+      // La separación en profundidad no evita que el atacante tape los colmillos en
+      // pantalla. Reservar anchura para ambos cuerpos incluso en los fondos estrechos.
+      const reserva = Math.max(2.2, (this.inicio.y + this.fin.y) * 1.85);
+      const fraccion = 1 - reserva / Math.max(0.001, Math.abs(this.direccion.x));
+      alcance = distancia * Math.max(0, Math.min(0.34, fraccion));
+    } else if (familia === 'corte' && this.resultado === 'acierto') {
+      alcance = Math.max(0, distancia - Math.max(1.24, Math.min(1.65, this.inicio.y + this.fin.y)));
+    }
+    // Un salto corto al lanzarse y un rebote al recoger el cuerpo.
+    const salto = familia === 'mordisco'
+      ? Math.min(1, alcance) * (0.19 * Math.sin(fase.salida * Math.PI) + 0.11 * Math.sin(fase.sigue * Math.PI))
+      : fase.salto;
     const impulso = (-0.18 * fase.carga * (1 - fase.viaje) + alcance * fase.viaje) * fase.sigue;
-    this.avance.copy(this.direccion).normalize().multiplyScalar(impulso).setY(fase.salto);
+    this.avance.copy(this.direccion).normalize().multiplyScalar(impulso).setY(fase.sigue ? salto : 0);
     this.rechazo.copy(this.direccion).normalize().multiplyScalar(fase.retroceso);
-    efectos.trazar(this.p, fase, this.inicio, this.fin, this.avance, this.color, this.resultado);
+    // Los colmillos ya dibujan sus propias astillas. Mantener la estela y los bloqueos.
+    if (familia !== 'mordisco' || !fase.golpe) {
+      efectos.trazar(this.p, fase, this.inicio, this.fin, this.avance, this.color, this.resultado);
+    }
     if (familia) {
       efectos.acabado.animar(familia, this.id, this.inicio, this.fin, this.color, this.p.intensidad, fase, this.resultado);
     } else efectos.acabado.malla.visible = false;

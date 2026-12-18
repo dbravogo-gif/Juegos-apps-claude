@@ -62,10 +62,9 @@ export class Elementos extends Trazos {
 
   protected caida(id: string, p: Vector3, f: Fase, k: number): void {
     const helado = id === 'granizada' || id === 'carambano' || id === 'alud';
-    const lava = id === 'lluvia-de-lava';
     const masa = id === 'caida-de-roque' || id === 'yunque';
     const n = masa || id === 'carambano' ? 1 : id === 'alud' ? 14 : 9;
-    const c = helado ? frio : lava ? fuego : oscuro, luz = helado ? cielo : lava ? oro : humo;
+    const c = helado ? frio : oscuro, luz = helado ? cielo : humo;
     const radio = masa ? 0.56 : n === 1 ? 0.22 : 0.14;
     const a = f.sigue * limite(f.salida * 4);
     if (!f.reaccion) this.aro(p.x, 0.03, p.z, k * (0.25 + 0.59 * f.salida), 1.1, oscuro, a * 0.32, true);
