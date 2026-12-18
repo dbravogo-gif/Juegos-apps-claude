@@ -12,7 +12,7 @@ const BLANCO = new Color(0xfffcf4);
 const TAU = Math.PI * 2;
 
 export class EfectosAtaque {
-  readonly acabado = new Acabado(2560);
+  readonly acabado = new Acabado(3072);
   readonly ola = new Ola();
   private material = new MeshBasicNodeMaterial();
   readonly malla = new InstancedMesh(new SphereGeometry(1, 10, 7), this.material, TOPE_PARTICULAS);

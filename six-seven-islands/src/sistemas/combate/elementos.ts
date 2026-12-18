@@ -61,11 +61,11 @@ export class Elementos extends Trazos {
   }
 
   protected caida(id: string, p: Vector3, f: Fase, k: number): void {
-    const helado = id === 'granizada' || id === 'carambano' || id === 'alud';
+    const helado = id === 'granizada' || id === 'alud';
     const masa = id === 'caida-de-roque' || id === 'yunque';
-    const n = masa || id === 'carambano' ? 1 : id === 'alud' ? 14 : 9;
+    const n = masa ? 1 : id === 'alud' ? 14 : 9;
     const c = helado ? frio : oscuro, luz = helado ? cielo : humo;
-    const radio = masa ? 0.56 : n === 1 ? 0.22 : 0.14;
+    const radio = masa ? 0.56 : 0.14;
     const a = f.sigue * limite(f.salida * 4);
     if (!f.reaccion) this.aro(p.x, 0.03, p.z, k * (0.25 + 0.59 * f.salida), 1.1, oscuro, a * 0.32, true);
     for (let i = 0; i < n; i++) {
@@ -77,7 +77,7 @@ export class Elementos extends Trazos {
       if (id === 'yunque') {
         this.yunque(x, y, z, r, a);
       } else {
-        this.pieza(x, y, z, r, r * (n === 1 && helado ? 3.2 : 1.32), ang + u, c, luz, a, 0, helado ? 0.57 : 0.16);
+        this.pieza(x, y, z, r, r * 1.32, ang + u, c, luz, a, 0, helado ? 0.57 : 0.16);
       }
     }
     if (f.golpe) {
@@ -92,7 +92,6 @@ export class Elementos extends Trazos {
   protected liquido(id: string, a: Vector3, b: Vector3, f: Fase, k: number, tono: Color): void {
     const charco = id === 'cienaga-toxica';
     const drena = id === 'lixiviacion' || id === 'savia-de-drago';
-    const luz = id === 'remojon' ? cielo : claro;
     const alfa = f.sigue * limite(f.salida * 5);
     for (let i = 0; i < 18; i++) {
       const ang = i * 2.4, u = (i % 6) / 5;
@@ -104,18 +103,18 @@ export class Elementos extends Trazos {
       const y = charco ? 0.1 + (0.32 + u * 0.55) * Math.abs(Math.sin(ang + f.salida * 4))
         : a.y + (b.y - a.y) * v + (1 + u * 2.1) * v * (1 - v) + Math.cos(ang) * v * 0.34;
       const r = k * (0.064 + 0.11 * u);
-      this.gota(x, y, z, r, tono, luz, alfa);
+      this.gota(x, y, z, r, tono, claro, alfa);
     }
     if (charco || f.golpe) {
       const radio = (charco ? f.viaje : f.reaccion) * k;
       this.aro(b.x, 0.04, b.z, radio, radio, tono, alfa * 0.58, true);
-      this.aro(b.x, 0.05, b.z, 1.12 * radio, 0.045, luz, alfa * 0.68, true);
+      this.aro(b.x, 0.05, b.z, 1.12 * radio, 0.045, claro, alfa * 0.68, true);
     }
   }
 
   protected descarga(id: string, a: Vector3, b: Vector3, f: Fase, k: number, tono: Color): void {
     const cieloAbierto = id === 'relampago' || id === 'tormenta-seca';
-    const n = id === 'chispa' ? 1 : id === 'tormenta-seca' ? 5 : 3;
+    const n = id === 'tormenta-seca' ? 5 : 3;
     const t = f.salida + 0.54 * f.reaccion;
     const pulso = Math.floor(t * 7);
     for (let i = 0; i < n; i++) {

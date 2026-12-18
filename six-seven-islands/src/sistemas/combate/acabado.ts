@@ -1,3 +1,4 @@
+import { DETALLES } from './detalles';
 import { Fuego } from './fuego';
 import { mandibula } from './mandibula';
 import { Color, Vector3 } from 'three/webgpu';
@@ -38,7 +39,11 @@ export class Acabado extends Elementos {
     this.luz.copy(this.base).lerp(blanco, 0.62);
     this.sombra.copy(this.base).lerp(negro, 0.78);
     const k = 0.74 + intensidad * 0.14;
-    if (familia === 'corte' || familia === 'mordisco') {
+    const detalle = DETALLES.get(id);
+    if (detalle) {
+      // La vuelta del cuerpo continúa tras disiparse el material.
+      if (fase.reaccion < 1) detalle(this, origen, centro, dir, fase, k);
+    } else if (familia === 'corte' || familia === 'mordisco') {
       if (acierto) {
         const tam = Math.min(1.38, Math.max(0.76, centro.y / 0.62)) * k;
         if (familia === 'corte') this.corte(id, fase, tam);
@@ -87,7 +92,7 @@ export class Acabado extends Elementos {
   }
 
   private ondas(id: string, inicio: Vector3, f: Fase, k: number): void {
-    const tenue = id === 'silbo' || id === 'chirrido-de-elitros';
+    const tenue = id === 'chirrido-de-elitros';
     const n = tenue ? 3 : id === 'estruendo' ? 5 : 4;
     for (let onda = 0; onda < n; onda++) {
       const t = f.salida - onda * 0.135 + f.reaccion * 0.62;

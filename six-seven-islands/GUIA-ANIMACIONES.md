@@ -9,6 +9,20 @@ El autor aprobó el reparto por familias. Prioridad actual de trabajo en el jueg
 - En la partida, `?combate-clasico` mantiene la comparación. Respetar esta salida mientras se valida cada familia. Conservar el acceso por teclado.
 - No usar un cilindro luminoso entre los dos modelos. El autor descartó ese aspecto de rayo para la magia. El agua tiene superficie, cresta y espuma. El fuego se abre en brasas. La electricidad se ramifica y se apaga en pulsos.
 
+## Norma visual para dar por terminado un ataque
+
+**Oculta el nombre y mira el ataque a velocidad normal.** Tiene que poder reconocerse qué se lanza, de dónde viene, dónde golpea y cómo se deshace. Si hay que leer el nombre, explicarlo o detener la imagen para entenderlo, sigue en el laboratorio. Aplicar esta revisión a cada variante, aunque otra de la misma familia ya haya pasado.
+
+| Qué comprobar | Qué funciona en las referencias | Cuándo rehacerlo |
+|---|---|---|
+| Silueta y material | Marejada tiene una cresta que se curva, transparencias en el agua y espuma en el borde. | El efecto parece un bloque, un cono, una hilera de piezas o un trazo uniforme. Cambiar solo el color o añadir más copias mantiene el problema. |
+| Movimiento | El soplo se ensancha y deja brasas atrás. La velocidad, el peso y la dirección explican la trayectoria. | El objeto se desliza rígido, hay piezas suspendidas o la estela parece una cuerda. |
+| Encuadre | En Dentellada se pueden seguir las dos mitades al cerrar. Se distingue qué criatura recibe el ataque. | El atacante tapa el golpe, la cámara corta la parte principal, las barras lo ocultan o se confunde con el fondo. |
+| Impacto y salida | La ola rompe, el fuego se dispersa y los colmillos se separan. La reacción llega con el sonido y el cambio de Vida. | Al llegar desaparece, queda clavado, atraviesa al rival o todas las técnicas terminan con el mismo destello. Un fallo o bloqueo nunca debe parecer un acierto. |
+| Proporción | Un ataque inicial es breve, con un gesto principal claro y detalles que ayudan a leerlo. | Hacen falta más brillo, más tamaño o más partículas para disimular que la acción no se entiende. |
+
+**Prueba de aceptación.** Conservar capturas del antes y del después con la misma cámara en el avance, el contacto y la reacción. Ver el ciclo a ×1 y ×2. A ×0,25 buscar cortes, temblores y restos al repetir. Comparar en la playa y el pinar, con cuerpos de distinto tamaño y desde ambos lados del combate. Comprobar F para fallo e inmunidad. Cuando proceda, comparar B en el ensayo con esqueletos. Si falla una fase, corregirla y repetir esa comparación antes de publicar. Las pruebas automáticas verifican la geometría y los tiempos. El acabado necesita una segunda mirada en pantalla.
+
 ## Cómo construir una toma
 
 1. Buscar el identificador real en `src/data/ataques.ts`. Leer la ficha con `presentacion(mov, PRESENTACION_ATAQUES)`. El lugar, el tipo, la intensidad y el gesto vienen de datos. No modificar movimientos, rivales ni estadísticas para probar una animación.
@@ -91,3 +105,16 @@ Cada uno de los 162 movimientos tiene una sola entrada principal. El efecto secu
 - En `llamas.ts`, el material de Three.js genera las turbulencias con una textura de ruido calculada al primer uso. `fuego.ts` distribuye hasta 96 volutas en la escena. El soplo se abre, Rescoldo arrastra un carbón, Eco separa tres parábolas y Fragua proyecta limaduras. Hoguera deja libre el frente, Colada tiene relieve y Lluvia de lava comparte las llamas conservando su grupo. Terminar cada superficie antes de intercalar chispas. En `Trazos`, `unir` conecta siempre las dos últimas filas.
 - Ejecutar `npm test -- tests/mordisco-fuego.test.ts` y comprobar además pausa, retroceso fotograma a fotograma y repetición en Chromium. Una imagen quieta no permite juzgar el ritmo. Conservar los estados y las olas en esta revisión.
 - Las familias 13 a 20 siguen fuera de la versión publicada. Antes de integrarlas, revisar Mirada fija e Hilo de seda en el mínimo de una estadística y Remanso y Respiro con la Vida llena. Una variación nula o la ausencia del evento de curación no deben producir un acierto visual.
+
+## Ejemplos revisados con esta norma
+
+`detalles.ts` registra los dibujos que necesitan su propia trayectoria dentro de una familia. Se usan en partida y laboratorio con el mismo reloj. Para revisar una variante, abrir `?laboratorio=` seguido de su identificador.
+
+| Ataque | Qué se veía antes | Qué se debe distinguir en movimiento |
+|---|---|---|
+| `terronazo` | Un poliedro con piedritas en fila | Tierra compactada que gira, pierde grava y se desmorona en polvo. |
+| `carambano` | Un rombo azul suspendido | Una punta de hielo que se condensa, acelera hacia abajo y se astilla. |
+| `remojon` | Gotas idénticas que seguían agrupadas al golpear | Una masa de agua con espuma que se abre en una salpicadura y vuelve al suelo. |
+| `chispa` | Una línea en zigzag de grosor constante | Una carga que avanza, se bifurca y descarga arcos cortos en el contacto. |
+| `escarcha` | Conos aislados en el suelo | Una superficie que se hiela, con vaho, pequeñas ramificaciones y cristales en los pies. |
+| `silbo` | Tres aros casi invisibles | Tres pulsos de aire de distinta amplitud con vibración entre ellos. |
