@@ -20,3 +20,6 @@ for (const familia of Object.keys(FAMILIAS) as Familia[]) {
   for (const id of FAMILIAS[familia]) porId.set(id, familia);
 }
 export const familiaDe = (id: string) => porId.get(id);
+
+// Lluvia conserva su grupo de navegación, pero comparte fuego y postura con las brasas.
+export const usaLlamas = (id: string) => familiaDe(id) === 'brasas' || id === 'lluvia-de-lava';

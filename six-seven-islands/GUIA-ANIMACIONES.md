@@ -4,7 +4,7 @@ El autor aprobó el reparto por familias. Prioridad actual de trabajo en el jueg
 
 ## Punto de partida
 
-- Consultar `ANIMACIONES-ATAQUE.md` para la ficha de cada movimiento y esta guía para los acabados aprobados. Las 46 acciones de contacto ya tienen gesto, estela y respuesta del receptor. Doce reciben además corte o mordisco.
+- Consultar `ANIMACIONES-ATAQUE.md` para la ficha de cada movimiento y esta guía para el avance y las pruebas. Las 46 acciones de contacto ya tienen gesto, estela y respuesta del receptor. Doce reciben además corte o mordisco.
 - Laboratorio aislado en `?laboratorio=marejada` o `?laboratorio=tiniebla`. Sin partida, red ni combate simulado. C cambia los modelos, F recorre acierto, fallo e inmunidad, V alterna ×1, ×2 y ×0,25. Espacio pausa, coma y punto retroceden y avanzan un fotograma, R repite. Las flechas recorren los ejemplos.
 - En la partida, `?combate-clasico` mantiene la comparación. Respetar esta salida mientras se valida cada familia. Conservar el acceso por teclado.
 - No usar un cilindro luminoso entre los dos modelos. El autor descartó ese aspecto de rayo para la magia. El agua tiene superficie, cresta y espuma. El fuego se abre en brasas. La electricidad se ramifica y se apaga en pulsos.
@@ -43,7 +43,7 @@ Cada uno de los 162 movimientos tiene una sola entrada principal. El efecto secu
 | Familia y cantidad | Ataques | Dirección visual |
 |---|---|---|
 | **1 · Cortes** (6) | Corte de ilusión, Zarpa de bruma, Tajo, Naife, Tabona, Espolón voltaico | El filo cruza en diagonal y se afina. Una sola incisión para Naife, tres surcos para Zarpa de bruma. |
-| **2 · Mordiscos y pinzas** (6) | Dentellada, Colmillo sombrío, Tenaza de quitina, Mandíbula de escarabajo, Colmillo venenoso, Mordida montañera | Dos arcos se cierran a la vez. Colmillos triangulares o pinzas laterales con una pausa corta al cerrar. |
+| **2 · Mordiscos y pinzas** (6) | Dentellada, Colmillo sombrío, Tenaza de quitina, Mandíbula de escarabajo, Colmillo venenoso, Mordida montañera | Encías curvas y colmillos que se cruzan, o pinzas laterales. El atacante deja libre el cierre, incluso al venir hacia cámara. |
 | **3 · Ondas sonoras** (10) | Silbo, Algarabía, Estruendo, Barrito, Alarido, Lamento, Tañido, Eco antiguo, Voz de los antiguos, Chirrido de élitros | Anillos de aire se ensanchan y se rompen. Silbo viaja en ondas finas y Estruendo sacude el polvo de ambos lados. |
 | **4 · Impacto en arco** (5) | Terronazo, Piñazo, Lapillo, Cantazo, Bomba volcánica | El objeto gira en parábola, arrastra migas y se fragmenta al caer. El peso cambia el arco y el rebote. |
 | **5 · Erupción de suelo** (4) | Pisotón, Temblor, Socavón, Columna de basalto | Una fisura avanza por el suelo y levanta placas. Temblor cruza los dos puestos juntos y el basalto sale desde abajo. |
@@ -82,3 +82,12 @@ Cada uno de los 162 movimientos tiene una sola entrada principal. El efecto secu
 - Familias 7 a 12 en `elementos.ts`. Incluyen caídas, salpicaduras, descargas, viento, hielo y polvo. `ola.ts` comparte una geometría entre los cuatro ataques de ola. Pleamar crece en la llegada, Mar de fondo trae otra cresta y Marea tóxica cambia de paleta.
 - El laboratorio tiene 82 ejemplos. G y H cambian de grupo. Del 4 al 9 se accede directamente a las seis primeras familias. Las flechas recorren los ejemplos. Comprobar `tests/familias-visuales.test.ts` cada vez que se amplíe el reparto.
 - Probado en combate doble con Temblor y Barrito. Para continuar, familias 13 a 20 y la caja de Caja radiactiva. Conservar los valores de Veneno normal y Sueño hasta que el autor los revise.
+
+## Revisión visual de mordiscos y fuego
+
+- Abrir `?laboratorio=dentellada&esqueletos` o `?laboratorio=soplo-de-brasas&esqueletos`. C recorre Mimiflam, Transcecko, Reactolito y Kurokin. Espacio pausa, B alterna entre la pose original y los huesos animados sin mover el reloj. Comparar la carga, la salida, el impacto y la recuperación. V dos veces baja la velocidad a un cuarto.
+- En `postura.ts`, hacer coincidir el máximo de la inclinación con el cierre del mordisco. Para disparar, girar los hombros y soltar antes, limitando la flexión para que el arco siga apuntando al frente. Aplicar la reacción únicamente si se recibió el golpe. La prueba está aislada en el laboratorio. Mantener los modelos de las partidas hasta validar cada silueta. No hay una articulación de mandíbula identificada en todos los GLB.
+- En `mandibula.ts`, las dos mitades comparten una curva en profundidad. La raíz de cada colmillo sigue la encía y los caninos se intercalan al cerrar. En `toma.ts`, reservar ancho de pantalla antes de calcular el avance. Comprobar ambos lados y los rivales pequeños en los fondos estrechos.
+- En `llamas.ts`, el material de Three.js genera las turbulencias con una textura de ruido calculada al primer uso. `fuego.ts` distribuye hasta 96 volutas en la escena. El soplo se abre, Rescoldo arrastra un carbón, Eco separa tres parábolas y Fragua proyecta limaduras. Hoguera deja libre el frente, Colada tiene relieve y Lluvia de lava comparte las llamas conservando su grupo. Terminar cada superficie antes de intercalar chispas. En `Trazos`, `unir` conecta siempre las dos últimas filas.
+- Ejecutar `npm test -- tests/mordisco-fuego.test.ts` y comprobar además pausa, retroceso fotograma a fotograma y repetición en Chromium. Una imagen quieta no permite juzgar el ritmo. Conservar los estados y las olas en esta revisión.
+- Las familias 13 a 20 siguen fuera de la versión publicada. Antes de integrarlas, revisar Mirada fija e Hilo de seda en el mínimo de una estadística y Remanso y Respiro con la Vida llena. Una variación nula o la ausencia del evento de curación no deben producir un acierto visual.

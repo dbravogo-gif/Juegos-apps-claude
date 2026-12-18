@@ -248,18 +248,24 @@ export class Esqueleto {
     return c;
   }
 
+  /** Devuelve cada hueso a la pose exacta del GLB para comparar en el laboratorio. */
+  restaurar(): void {
+    for (const p of this.piezas) p.hueso.quaternion.copy(p.inicial);
+  }
+
   /** Pone la postura de `accion` en el momento `t` (0 a 1); `reloj`, el tiempo para respirar y mecerse. */
-  posar(accion: Accion, t: number, reloj: number): void {
+  posar(accion: Accion, t: number, reloj: number, torsion = 0, flexion = 1): void {
     const a = angulos(accion, t);
     const respira = Math.sin(reloj * 2.2) * 1.5 * GRADO;
     for (const p of this.piezas) {
       this.suma.identity();
       if (p.rol === 'tronco') {
-        this.suma.multiply(this.q.setFromAxisAngle(p.ejeX, (a.tronco + respira * a.vaiven) * p.parte));
+        this.suma.multiply(this.q.setFromAxisAngle(p.ejeX, (a.tronco * flexion + respira * a.vaiven) * p.parte));
+        if (torsion) this.suma.multiply(this.q.setFromAxisAngle(p.ejeY, torsion * p.parte));
       } else if (p.rol === 'suelto') {
         const mece = Math.sin(reloj * 2.6 - p.hondo * 0.7 + p.fase) * 3.5 * GRADO * a.vaiven;
         this.suma.multiply(this.q.setFromAxisAngle(p.vaiven, mece));
-        if (a.adelante) this.suma.multiply(this.q.setFromAxisAngle(p.adelante, a.adelante * p.parte));
+        if (a.adelante) this.suma.multiply(this.q.setFromAxisAngle(p.adelante, a.adelante * flexion * p.parte));
         if (a.cae) this.suma.multiply(this.q.setFromAxisAngle(p.cae, a.cae * p.parte));
       }
       p.hueso.quaternion.copy(p.inicial).multiply(this.suma);
