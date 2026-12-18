@@ -47,9 +47,9 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | Líder de Planta (la Caldera) | 49/50/50/51 | 76 / 60 (96) | 125 | 149 | 228130 | 100 % | 100 % |
 | Chano y su comandante, 2 contra 2 (la puerta del Sello) | 57/58/59/56/57 | 77 / 61 (98) | 131 | 154 | 242830 | 100 % | 100 % |
 | Guardiana del volcán, Infernal y Roca (1.er piso de la Liga) | 57/57/57/58/58/58 | 81 / 64 (100) | 140 | 163 | 263030 | 100 % | 100 % |
-| Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga) | 60/60/60/60/60/60 | 84 / 66 (100) | 140 | 167 | 298030 | 75 % | 100 % |
+| Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga) | 60/60/60/60/60/60 | 84 / 66 (100) | 140 | 167 | 298030 | 74 % | 100 % |
 | Guardián de las estrellas, Mental y Oscuridad (7.º piso de la Liga) | 61/61/61/62/62/62 | 85 / 67 (100) | 140 | 169 | 318530 | 94 % | 100 % |
-| Tu amigo, campeón de la Liga (la cima) | 64/62/62/63/63/63 | 86 / 68 (100) | 140 | 170 | 329530 | 49 % | 100 % |
+| Tu amigo, campeón de la Liga (la cima) | 64/62/62/63/63/63 | 86 / 68 (100) | 140 | 170 | 329530 | 45 % | 99 % |
 
 ### Inicial de planta
 
@@ -83,7 +83,7 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | 3.er aprendiz Eléctrico (llegada a Gran Canaria) | 24/25 | 24 / 19 (31) | 31 | 31 | 12190 | 0 % | 7 % |
 | Comandante (Roque Nublo) | 24/25/26 | 30 / 24 (38) | 44 | 39 | 17250 | 100 % | 100 % |
 | Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 36 / 28 (45) | 53 | 49 | 25470 | 36 % | 81 % |
-| Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 44 / 35 (56) | 62 | 65 | 43870 | 50 % | 99 % |
+| Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 44 / 35 (56) | 62 | 65 | 43870 | 63 % | 99 % |
 | Dos de tu rama, 2 contra 2 con la vecina (Chinamada, Anaga) | 44/45/44/46 | 59 / 46 (74) | 89 | 94 | 93550 | 100 % | 100 % |
 | Los de la rama de tu segundo amigo, 2 contra 2 con él (el Alto de Garajonay) | 42/43/42/44 | 62 / 49 (79) | 100 | 104 | 114030 | 100 % | 100 % |
 | Líder de Mental (Chipude) | 45/45/46/47 | 65 / 51 (82) | 103 | 113 | 134380 | 100 % | 100 % |
@@ -105,7 +105,7 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | 3.er aprendiz Eléctrico (llegada a Gran Canaria) | 24/25 | 24 / 19 (31) | 31 | 31 | 12190 | 0 % | 2 % |
 | Comandante (Roque Nublo) | 24/25/26 | 30 / 24 (38) | 44 | 39 | 17250 | 100 % | 100 % |
 | Los dos líderes, 2 contra 2 (Agaete) | 29/28/29/29/30 | 36 / 28 (45) | 53 | 49 | 25470 | 65 % | 89 % |
-| Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 44 / 35 (56) | 62 | 65 | 43870 | 36 % | 96 % |
+| Líder de Agua (Puerto de la Cruz) | 34/35/35/36 | 44 / 35 (56) | 62 | 65 | 43870 | 44 % | 97 % |
 | Dos de tu rama, 2 contra 2 con la vecina (Chinamada, Anaga) | 44/45/44/46 | 59 / 46 (74) | 89 | 94 | 93550 | 99 % | 100 % |
 | Los de la rama de tu segundo amigo, 2 contra 2 con él (el Alto de Garajonay) | 42/43/42/44 | 62 / 49 (79) | 100 | 104 | 114030 | 100 % | 100 % |
 | Líder de Mental (Chipude) | 45/45/46/47 | 65 / 51 (82) | 103 | 113 | 134380 | 94 % | 99 % |
@@ -114,8 +114,8 @@ Niveles: la inicial / cada compañera; entre paréntesis, si toda la experiencia
 | Chano y su comandante, 2 contra 2 (la puerta del Sello) | 57/58/59/56/57 | 77 / 61 (98) | 131 | 154 | 242830 | 99 % | 100 % |
 | Guardiana del volcán, Infernal y Roca (1.er piso de la Liga) | 57/57/57/58/58/58 | 81 / 64 (100) | 140 | 163 | 263030 | 100 % | 100 % |
 | Guardiana de los antiguos, Espectral y Tierra (5.º piso de la Liga) | 60/60/60/60/60/60 | 84 / 66 (100) | 140 | 167 | 298030 | 1 % | 38 % |
-| Guardián de las estrellas, Mental y Oscuridad (7.º piso de la Liga) | 61/61/61/62/62/62 | 85 / 67 (100) | 140 | 169 | 318530 | 29 % | 92 % |
-| Tu amigo, campeón de la Liga (la cima) | 64/62/62/63/63/63 | 86 / 68 (100) | 140 | 170 | 329530 | 85 % | 98 % |
+| Guardián de las estrellas, Mental y Oscuridad (7.º piso de la Liga) | 61/61/61/62/62/62 | 85 / 67 (100) | 140 | 169 | 318530 | 28 % | 92 % |
+| Tu amigo, campeón de la Liga (la cima) | 64/62/62/63/63/63 | 86 / 68 (100) | 140 | 170 | 329530 | 77 % | 98 % |
 
 ### Inicial de tierra
 

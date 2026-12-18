@@ -42,7 +42,7 @@ export class Acabado extends Elementos {
     const detalle = DETALLES.get(id);
     if (detalle) {
       // La vuelta del cuerpo continúa tras disiparse el material.
-      if (fase.reaccion < 1) detalle(this, origen, centro, dir, fase, k);
+      if (fase.reaccion < 1 && (acierto || (familia !== 'curación' && familia !== 'armadura'))) detalle(this, origen, centro, dir, fase, k);
     } else if (familia === 'corte' || familia === 'mordisco') {
       if (acierto) {
         const tam = Math.min(1.38, Math.max(0.76, centro.y / 0.62)) * k;

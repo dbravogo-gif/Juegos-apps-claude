@@ -150,6 +150,26 @@ export function valorarAcciones(e: EstadoCombate, ref: Ref, datos: DatosJuego, p
       const blanco = entrenador && destino === 'propio' ? ref : obj;
       let base = area ? rivales.reduce((suma, rival) => suma + puntuar(vista, ref, rival, mov, datos), 0)
         : puntuar(vista, ref, blanco, mov, datos);
+      if (entrenador && destino === 'propio') {
+        // La misma penalización acumulativa que aplica el motor a Rodela.
+        if (mov.efectos?.some((f) => f.tipo === 'proteger')) {
+          for (let i = 0; i < vista.lados[ref.lado].volatil[ref.hueco].usosProteger; i++) base /= 3;
+        }
+        const cura = mov.efectos?.find((f) => f.tipo === 'curar');
+        if (cura?.tipo === 'curar' && base > 0) {
+          const max = vidaMaxima(c, datos);
+          const recupera = Math.min(max - c.vida, Math.floor(max * cura.fraccion));
+          // Una cura que el golpe ya observado puede borrar apenas gana tiempo.
+          // En dobles se considera el riesgo de que ambos apunten a este puesto.
+          let riesgo = 0;
+          for (const rival of rivales) {
+            const vistos = vista.vistosIA?.[vista.lados[0].activos[rival.hueco]];
+            if (debeRecargar(vista, rival) || !vistos?.some((id) => datos.movimientos[id]?.poder > 0)) continue;
+            riesgo += amenaza(vista, rival, ref, datos).golpe;
+          }
+          base = Math.max(0, recupera - riesgo) / max * 1.2;
+        }
+      }
       // Si falla la primera, la segunda aún puede acertar. Ceguera y estado principal son compatibles.
       if (reserva && destino === 'uno' && mov.categoria === 'estado' && reserva.hueco === obj.hueco
           && mov.efectos?.some((f) => f.tipo === reserva.tipo)) base *= 1 - reserva.prob;

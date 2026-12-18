@@ -217,3 +217,35 @@ describe('coordinación de los estados en dobles', () => {
     expect(despues[1].base).toBeLessThan(antes[1].base);
   });
 });
+
+describe('recuperación y defensa del entrenador', () => {
+  function defensa() {
+    const e = escenario();
+    e.lados[1].equipo[0] = criatura('inicial-agua', 'defensa', ['rodela', 'remanso', 'topetazo']);
+    return e;
+  }
+  it('descuenta la dificultad de encadenar Rodela y vuelve a valorarla tras descansar', () => {
+    const e = defensa();
+    const valor = () => valorarAcciones(e, ref, datos)[0].base;
+    const base = valor();
+    expect(base).toBeGreaterThan(0);
+    for (const n of [1, 2, 0]) {
+      e.lados[1].volatil[0].usosProteger = n;
+      expect(valor()).toBeCloseTo(base / (3 ** n));
+    }
+  });
+  it('valora la cura por la Vida que puede conservar tras un ataque visto y aprovecha la recarga rival', () => {
+    const e = defensa();
+    const cura = () => valorarAcciones(e, ref, datos)[1].base;
+    expect(cura()).toBe(0);
+    e.lados[1].equipo[0].vida = 1;
+    const antes = cura();
+    expect(antes).toBeGreaterThan(0);
+    e.vistosIA = { 0: ['rodela'] };
+    expect(cura()).toBe(antes);
+    e.vistosIA = { 0: ['chispa'] };
+    expect(cura()).toBeLessThan(antes);
+    e.lados[0].volatil[0].recarga = true;
+    expect(cura()).toBe(antes);
+  });
+});

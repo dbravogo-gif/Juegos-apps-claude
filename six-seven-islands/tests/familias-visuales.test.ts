@@ -14,9 +14,9 @@ const a = new Vector3(-2, 0.6, 2), b = new Vector3(2, 0.75, -2);
 const ficha = (id: string) => presentacion(datos.movimientos[id], PRESENTACION_ATAQUES);
 
 describe('familias de animaciones', () => {
-  it('las doce familias contienen 69 ataques reales y doce conservan su avance de contacto', () => {
-    expect(ids).toHaveLength(69);
-    expect(new Set(ids).size).toBe(69);
+  it('las catorce familias contienen 72 ataques reales y doce conservan su avance de contacto', () => {
+    expect(ids).toHaveLength(72);
+    expect(new Set(ids).size).toBe(72);
     expect(ids.filter((id) => ficha(id).forma === 'contacto')).toEqual([...FAMILIAS.corte, ...FAMILIAS.mordisco]);
     for (const id of ids) expect(datos.movimientos[id]?.id).toBe(id);
   });

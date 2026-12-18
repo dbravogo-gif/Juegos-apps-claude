@@ -12,6 +12,8 @@ export function resultadoVisual(eventos: Evento[], inicio: number) {
   const golpes: Golpe[] = [];
   const blancos: Ref[] = [];
   let desenlace: Desenlace = 'acierto';
+  let recupera = false;
+  let protege = false;
   let barrera: Ref | undefined;
   for (let i = inicio + 1; i < eventos.length; i++) {
     const ev = eventos[i];
@@ -21,14 +23,20 @@ export function resultadoVisual(eventos: Evento[], inicio: number) {
       barrera = ev.ref;
       desenlace = 'inmune';
     }
+    if (i === inicio + 1 && (ev.tipo === 'curacion' || ev.tipo === 'protege') && ev.ref.lado === uso.ref.lado && ev.ref.hueco === uso.ref.hueco) {
+      if (ev.tipo === 'curacion') recupera ||= ev.cantidad > 0;
+      else protege = true;
+    }
     const golpe = ev.tipo === 'danio' && ev.causa === 'golpe';
     if (golpe) golpes.push(ev);
-    if (golpe || ev.tipo === 'estado' || ev.tipo === 'etapa' || ev.tipo === 'cegado') {
+    if (golpe || ev.tipo === 'estado' || (ev.tipo === 'etapa' && ev.cambio !== 0) || ev.tipo === 'cegado') {
       if (ev.ref.lado !== uso.ref.lado && !blancos.some((r) => r.hueco === ev.ref.hueco)) blancos.push(ev.ref);
     }
   }
   if (blancos.length) desenlace = 'acierto';
   else if (barrera) blancos.push(barrera);
+  if ((uso.movimiento === 'respiro' || uso.movimiento === 'remanso') && !recupera) desenlace = 'fallo';
+  if (uso.movimiento === 'rodela' && !protege) desenlace = 'fallo';
   return { golpes, blancos, desenlace };
 }
 
