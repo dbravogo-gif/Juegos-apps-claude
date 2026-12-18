@@ -1,7 +1,7 @@
 import { blanco, brillo, filo, halo, limita, mezcla, paleta, type Dibujo } from './pincel';
 import type { Trazos } from './trazos';
 
-const [azul, mar, hielo, cristal, nieve] = paleta(0x22478a, 0x008ecf, 0x4bddff, 0xb9ffff, 0xf6ffff);
+const [azul, mar, hielo, cristal, nieve] = paleta(0x242466, 0x1762bf, 0x4bddff, 0xb9ffff, 0xf6ffff);
 
 // Caras de un prisma con punta larga. La arista de brillo no está en el
 // centro, se desplaza al girar y hace visible el espesor de la pieza.
@@ -42,11 +42,11 @@ export const carambano: Dibujo = (m, _, b, dir, f, k) => {
   // La plataforma del jugador está mucho más cerca de la cámara. Dejar aire por
   // encima de la corona cuando cae sobre ella, también en criaturas altas.
   const espacio = Math.max(0.9, (dir.z > 0 ? 2.55 : 3.86) - b.y);
-  const largo = Math.min(k * 1.62, espacio * 0.49);
+  const largo = Math.min(k * 1.86, espacio * 0.56);
   const y = b.y + (1 - cae) * Math.min(1.65, espacio - largo);
-  const x = b.x - sentido * 0.34 * (1 - cae);
+  const x = b.x - sentido * 0.55 * (1 - cae);
   const z = b.z + k * 0.47;
-  const h = largo * nace * (1 - limita(v * 3.8));
+  const h = largo * nace * (1 - limita(v * 2.85));
   const dx = sentido * h * 0.22;
   halo(m, b.x, 0.028, b.z, k * (0.32 + t * 0.52), k * 0.77, azul, hielo, alfa * 0.78, true);
   halo(m, x - dx * 0.65, y + h * 0.65, z, 0.76 * k, h, cristal, hielo, alfa * 0.72);
@@ -59,13 +59,31 @@ export const carambano: Dibujo = (m, _, b, dir, f, k) => {
     copo(m, px, py, z + Math.sin(a) * d, k * (0.04 + 0.058 * (i % 2)), a, alfa);
   }
   if (h > 0) {
-    for (let i = -2; i <= 2; i++) {
+    // La corona se abre al formarse y sus fragmentos convergen al caer.
+    for (let i = -3; i <= 3; i++) {
       if (!i) continue;
-      const lateral = h * (0.75 - 0.12 * Math.abs(i));
-      aguja(m, x - dx + h * 0.124 * i, y + h * (1 - Math.abs(i) * 0.076), z - 0.1,
-        dx * 0.7 - 0.049 * h * i, -lateral, 0.096 * h, t * 4 + i, alfa);
+      const l = Math.abs(i), lateral = h * (0.89 - 0.14 * l);
+      const offset = h * (0.17 + 0.11 * (1 - cae)) * i;
+      const px = x - dx + offset, py = y + h * (0.96 - l * 0.09 + 0.06 * Math.sin(i * 5));
+      aguja(m, px, py, z - 0.18 * l, dx * 0.75 - offset * 0.48, -lateral,
+        h * (0.16 - l * 0.02), t * 4 + i, alfa);
+      brillo(m, px, py, z - 0.1 * l, k * 0.105, blanco, alfa);
     }
-    aguja(m, x - dx, y + h, z, dx, -h, 0.19 * h, t * 5, alfa);
+    aguja(m, x - dx, y + h, z, dx, -h, 0.225 * h, t * 5, alfa);
+    // Dos cintas de nieve cruzan por delante y por detrás de las facetas.
+    for (let i = 0; i < 2; i++) {
+      for (let j = 0; j <= 26; j++) {
+        const s = j / 26, a = s * 4.7 + i * Math.PI + t * 6;
+        const radio = h * (0.36 + s * 0.44);
+        const px = x - dx * s + radio * Math.cos(a), py = y + s * h;
+        const pz = z + radio * Math.sin(a);
+        const w = Math.sin(s * Math.PI) * k;
+        m.punto(px, py - w * 0.085, pz, hielo, 0);
+        m.punto(px, py, pz, blanco, alfa);
+        m.punto(px, py + w * 0.034, pz, mar, alfa);
+        if (j) m.unir(3);
+      }
+    }
     brillo(m, x - dx + h * 0.16, y + h * 0.83, z + 0.42, k * 0.21, cristal, alfa);
     brillo(m, x - dx * 0.54 - h * 0.1, y + h * 0.54, z + 0.4, k * 0.14, nieve, alfa);
   }
@@ -73,11 +91,11 @@ export const carambano: Dibujo = (m, _, b, dir, f, k) => {
   // En el golpe el prisma se parte en astillas, que después caen por su peso.
   halo(m, x, y, z, k * 1.16, k * 0.86, blanco, hielo, alfa * 0.91);
   for (let i = 0; i < 21; i++) {
-    const a = i * 2.4, d = k * (0.21 + v * (0.67 + i % 4 * 0.28));
+    const a = i * 2.4, d = k * (0.38 + v * (0.81 + i % 4 * 0.29));
     const px = x + d * Math.cos(a), py = y + d * Math.sin(a) * 0.7 + v * (1 - 1.53 * v);
-    const l = (0.17 + i % 3 * 0.13) * k * alfa;
+    const l = (0.22 + i % 3 * 0.15) * k * alfa;
     if (py < 0.04) continue;
-    aguja(m, px, py, z, Math.cos(a + v) * l, Math.sin(a + v) * l, l * 0.22, a, alfa);
+    aguja(m, px, py, z, Math.cos(a + v) * l, Math.sin(a + v) * l, l * 0.32, a, alfa);
     if (i % 3 === 0) brillo(m, px, py + 0.11, z + 0.21, 0.15 * k, nieve, alfa);
   }
 };
@@ -87,7 +105,7 @@ export const carambano: Dibujo = (m, _, b, dir, f, k) => {
 export const escarcha: Dibujo = (m, a, b, dir, f, k) => {
   const t = f.salida, v = f.reaccion;
   const alfa = limita(t * 7) * (1 - v ** 2);
-  const ancho = (u: number) => k * (0.27 + u * 0.77 + 0.105 * Math.cos(u * 39)) * limita((t - u) * 13);
+  const ancho = (u: number) => k * (0.32 + u * 1.03 + 0.105 * Math.cos(u * 39)) * limita((t - u) * 13);
   for (let j = 0; j <= 46; j++) {
     const u = j * t / 46;
     const x = mezcla(a.x, b.x, u), z = mezcla(a.z, b.z, u);
@@ -104,10 +122,10 @@ export const escarcha: Dibujo = (m, a, b, dir, f, k) => {
     const u = (i + 1) / 22, crece = limita((t - u) * 10);
     if (!crece) break;
     const lado = i % 2 ? 1 : -1;
-    const d = lado * ancho(u) * 0.52;
+    const d = lado * ancho(u) * 0.68;
     const x = mezcla(a.x, b.x, u) + dir.z * d, z = mezcla(a.z, b.z, u) - dir.x * d;
-    const h = k * (0.14 + u * (0.32 + 0.23 * Math.sin(i * 5))) * crece * (1 - v * 0.64);
-    aguja(m, x, 0.04, z, h * (dir.x * 0.52 + lado * 0.47), h, h * 0.24, i, alfa);
+    const h = k * (0.19 + u * (0.63 + 0.31 * Math.sin(i * 5))) * crece * (1 - v * 0.64);
+    aguja(m, x, 0.04, z, h * (dir.x * 0.24 + dir.z * lado * 0.77), h, h * 0.32, i, alfa);
     // Las ramas de hielo crecen desde el nervio central hacia fuera.
     for (let j = 0; j <= 4; j++) {
       const radio = d * (j / 2);
@@ -122,20 +140,43 @@ export const escarcha: Dibujo = (m, a, b, dir, f, k) => {
     }
     brillo(m, x, h * 0.86, z, 0.1 * k * crece, cristal, alfa * (0.54 + 0.45 * Math.cos(i * 3 + t * 23)));
   }
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < 8; i++) {
     const u = t * (1 - i * 0.044), d = k * Math.sin(i * 2.4 + t * 3) * 0.55 * u;
     const x = mezcla(a.x, b.x, u) + dir.z * d, z = mezcla(a.z, b.z, u) - dir.x * d;
     const r = (0.28 + 0.37 * u) * k;
     const y = 0.18 + (i % 3) * 0.105 + v * 0.49;
-    halo(m, x, y, z, r * 1.34, r * 0.88, nieve, hielo, alfa * 0.64);
+    halo(m, x, y, z, r * 1.34, r * 0.88, nieve, hielo, alfa * 0.46);
     copo(m, x, y + k * (0.22 + 0.28 * Math.sin(i * 5 + t * 4)), z, k * (0.07 + 0.055 * (i % 2)), i + t * 3, alfa);
+  }
+  // El frente de hielo dibuja una estrella de seis ramas sobre el suelo.
+  const cristaliza = limita((t - 0.64) / 0.36);
+  if (cristaliza) {
+    const radio = k * (1.36 + v * 0.37) * cristaliza;
+    halo(m, b.x, 0.052, b.z, radio * 1.24, radio * 1.24, hielo, azul, alfa * 0.88, true);
+    for (let i = 0; i < 6; i++) {
+      const a = i * Math.PI / 3 + 0.19;
+      const dx = Math.cos(a) * radio, dz = Math.sin(a) * radio;
+      for (let j = -2; j <= 2; j++) {
+        const u = j ? 0.28 + Math.abs(j) * 0.19 : 0;
+        for (let l = 0; l <= 2; l++) {
+          const s = l / 2, d = u + s * (j ? 0.24 : 1);
+          const lateral = s * Math.sign(j) * 0.22, w = l === 1 ? (j ? 0.049 : 0.091) : 0;
+          const x = b.x + dx * d - dz * lateral, z = b.z + dz * d + dx * lateral;
+          m.punto(x - dz * w, 0.105, z + dx * w, mar, alfa);
+          m.punto(x, 0.13, z, blanco, alfa);
+          m.punto(x + dz * w, 0.105, z - dx * w, cristal, alfa);
+          if (l) m.unir(3);
+        }
+      }
+      brillo(m, b.x + dx, 0.12, b.z + dz, k * 0.14 * cristaliza, blanco, alfa);
+    }
   }
   if (!f.golpe) return;
   for (let i = 0; i < 12; i++) {
     const a = i * 2.4;
-    const r = (0.43 + v * 0.48) * k;
+    const r = (0.77 + v * 0.54) * k;
     const x = b.x + Math.cos(a) * r, z = b.z + Math.sin(a) * r;
-    const h = (0.65 - Math.sin(a) * 0.36) * Math.min(k, b.y * 1.37) * (0.54 + Math.sin(v * Math.PI) * 0.56);
-    aguja(m, x, 0.04, z, Math.cos(a) * h * 0.43, h, h * 0.195, i, alfa);
+    const h = (0.96 - Math.sin(a) * 0.61) * Math.min(k, b.y * 1.37) * (0.73 + Math.sin(v * Math.PI) * 0.44);
+    aguja(m, x, 0.04, z, Math.cos(a) * h * 0.43, h, h * 0.24, i, alfa);
   }
 };

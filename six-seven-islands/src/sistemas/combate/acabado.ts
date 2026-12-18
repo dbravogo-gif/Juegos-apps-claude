@@ -1,3 +1,4 @@
+import type { Dibujo } from './pincel';
 import { DETALLES } from './detalles';
 import { Fuego } from './fuego';
 import { mandibula } from './mandibula';
@@ -15,6 +16,8 @@ type Fase = ReturnType<typeof gestoEn>;
 
 // Una malla de trazos y, solo si se usa, otra para las llamas. Y hacia arriba.
 export class Acabado extends Elementos {
+  // Un ensayo pertenece a su escena. Nunca sustituye el dibujo global de una partida.
+  readonly ensayos = new Map<string, Dibujo>();
   private fuego?: Fuego;
   private base = new Color();
   private luz = new Color();
@@ -39,7 +42,7 @@ export class Acabado extends Elementos {
     this.luz.copy(this.base).lerp(blanco, 0.62);
     this.sombra.copy(this.base).lerp(negro, 0.78);
     const k = 0.74 + intensidad * 0.14;
-    const detalle = DETALLES.get(id);
+    const detalle = this.ensayos.get(id) ?? DETALLES.get(id);
     if (detalle) {
       // La vuelta del cuerpo continúa tras disiparse el material.
       if (fase.reaccion < 1 && (acierto || (familia !== 'curación' && familia !== 'armadura'))) detalle(this, origen, centro, dir, fase, k);

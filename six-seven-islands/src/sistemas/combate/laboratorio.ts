@@ -1,3 +1,4 @@
+import { chispa } from './chispa-taller';
 import { OLAS } from './ola';
 // ?laboratorio monta solo el render y esta escena. No crea una partida ni inicia la red.
 import { CircleGeometry, Mesh, MeshBasicNodeMaterial, SRGBColorSpace, TextureLoader, Vector3, type Group, type Texture } from 'three/webgpu';
@@ -65,6 +66,7 @@ export class Laboratorio implements Subsistema {
   private pausa = false;
 
   async init(ctx: Ctx): Promise<void> {
+    this.efectos.acabado.ensayos.set('chispa', chispa);
     sueloY.value = 0;
     this.ctx = ctx;
     const cargar = new TextureLoader();
@@ -156,7 +158,7 @@ export class Laboratorio implements Subsistema {
     const familia = ESTADOS[id] === 'colera' ? 'cólera' : ESTADOS[id] ?? familiaDe(id) ?? (OLAS.includes(id) ? 'ola' : 'contacto');
     const grupo = INICIOS.filter((inicio) => ATAQUES.indexOf(inicio) <= this.indice).length;
     const pose = this.huesos[this.modelo] ? (this.moverHuesos ? ' · con esqueleto' : ' · pose fija') : '';
-    this.capa.querySelector('small')!.textContent = `${datos.especies[this.modelos[this.modelo]].nombre}${pose} ${pendienteDeRevision(id) ? '· Pendiente de revisión ' : ''}· grupo ${grupo} · ${familia} · ${this.indice + 1} de ${ATAQUES.length}`;
+    this.capa.querySelector('small')!.textContent = `${datos.especies[this.modelos[this.modelo]].nombre}${pose} ${this.efectos.acabado.ensayos.has(id) ? '· Solo taller ' : pendienteDeRevision(id) ? '· Pendiente de revisión ' : ''}· grupo ${grupo} · ${familia} · ${this.indice + 1} de ${ATAQUES.length}`;
     const etiqueta = (tecla: string, texto: string) => {
       this.capa.querySelector(`[data-tecla="${tecla}"]`)!.textContent = texto;
     };
@@ -197,7 +199,7 @@ export class Laboratorio implements Subsistema {
     this.toma = new Toma(p, RESULTADOS[this.desenlace], color, this.velocidad, id);
     const [a, b] = this.sitios.map((s, i) => s.clone().setY(0.62 * this.escalas[i]));
     this.senal.colocar(b);
-    this.toma.colocar(a, p.sobre === 'propio' ? a : p.sobre === 'campo' ? b.lerp(a, 0.5) : b);
+    this.toma.colocar(a, p.sobre === 'propio' && id !== 'rodela' ? a : p.sobre === 'campo' ? b.lerp(a, 0.5) : b);
     this.etiquetas();
     this.actualizar(0);
   }
