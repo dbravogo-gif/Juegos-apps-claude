@@ -159,3 +159,25 @@ it('todos los contactos vuelven a reposo desde ambos lados, también si se inter
   }
   efectos.dispose();
 });
+
+describe('acciones de recuperación y defensa', () => {
+  const objetivo = { lado: 1, hueco: 0 } as const;
+  const cura: Evento = { tipo: 'curacion', ref: atacante, cantidad: 8, vida: 12, vidaMax: 20 };
+  it.each(['respiro', 'remanso'])('%s requiere Vida recuperada por quien lo usó', (movimiento) => {
+    const accion = { ...uso, movimiento };
+    expect(resultadoVisual([accion], 0).desenlace).toBe('fallo');
+    expect(resultadoVisual([accion, { ...cura, ref: objetivo }], 0).desenlace).toBe('fallo');
+    expect(resultadoVisual([accion, cura], 0).desenlace).toBe('acierto');
+  });
+  it('solo despliega Rodela si el motor confirma la protección', () => {
+    const accion = { ...uso, movimiento: 'rodela' };
+    expect(resultadoVisual([accion], 0).desenlace).toBe('fallo');
+    expect(resultadoVisual([accion, { tipo: 'protege', ref: atacante, nombre: 'Cronti' }], 0).desenlace).toBe('acierto');
+  });
+  it('una bajada nula no convierte la inmunidad en un impacto', () => {
+    const r = resultadoVisual([{ ...uso, movimiento: 'mirada-fija' },
+      { tipo: 'etapa', ref: objetivo, nombre: 'Cronti', estadistica: 'escudo', cambio: 0 },
+      { tipo: 'sinEfecto', ref: objetivo, nombre: 'Cronti' }], 0);
+    expect(r.desenlace).toBe('inmune');
+  });
+});

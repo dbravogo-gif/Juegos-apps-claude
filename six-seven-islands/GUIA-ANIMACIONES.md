@@ -94,8 +94,8 @@ Cada uno de los 162 movimientos tiene una sola entrada principal. El efecto secu
 - Verificados los ocho ejemplos en Chromium con WebGL2 y Caja radiactiva en una partida de prueba. Pendiente comprobar WebGPU en equipo real.
 - Familias 1 a 6 en partida y laboratorio. Se asignan por identificador en `familias.ts` y se dibujan en `acabado.ts`. `Toma.posar` sirve a las dos escenas. Mantener `efectos-ataque.ts` como propietario de las mallas. En los golpes de área se lanza un solo cuerpo y cada blanco afectado tiene su estallido. Marejada también está activa en combate.
 - Familias 7 a 12 en `elementos.ts`. Incluyen caídas, salpicaduras, descargas, viento, hielo y polvo. `ola.ts` comparte una geometría entre los cuatro ataques de ola. Pleamar crece en la llegada, Mar de fondo trae otra cresta y Marea tóxica cambia de paleta.
-- El laboratorio tiene 82 ejemplos. G y H cambian de grupo. Del 4 al 9 se accede directamente a las seis primeras familias. Las flechas recorren los ejemplos. Comprobar `tests/familias-visuales.test.ts` cada vez que se amplíe el reparto.
-- Probado en combate doble con Temblor y Barrito. Para continuar, familias 13 a 20 y la caja de Caja radiactiva. Conservar los valores de Veneno normal y Sueño hasta que el autor los revise.
+- El laboratorio tiene 85 ejemplos. G y H cambian de grupo. Del 4 al 9 se accede directamente a las seis primeras familias. Las flechas recorren los ejemplos. Comprobar `tests/familias-visuales.test.ts` cada vez que se amplíe el reparto.
+- Probado en combate doble con Temblor y Barrito. Para continuar, familias 13 a 17, el resto de armadura, clima y la caja de Caja radiactiva. Conservar los valores de Veneno normal y Sueño hasta que el autor los revise.
 
 ## Revisión visual de mordiscos y fuego
 
@@ -118,3 +118,7 @@ Cada uno de los 162 movimientos tiene una sola entrada principal. El efecto secu
 | `chispa` | Una línea en zigzag de grosor constante | Una carga que avanza, se bifurca y descarga arcos cortos en el contacto. |
 | `escarcha` | Conos aislados en el suelo | Una superficie que se hiela, con vaho, pequeñas ramificaciones y cristales en los pies. |
 | `silbo` | Tres aros casi invisibles | Tres pulsos de aire de distinta amplitud con vibración entre ellos. |
+
+## Recuperación y protección
+
+En `defensa.ts`, Respiro levanta dos corrientes de aire, Remanso recoge el agua desde los pies y Rodela despliega un disco articulado. En partida, la cruz requiere un evento inmediato de curación positiva sobre el usuario y el disco requiere la confirmación de protección. Probar también el fallo con F. El laboratorio permite comparar los tres gestos con los cuatro esqueletos. Quedan pendientes los demás movimientos de armadura.

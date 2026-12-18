@@ -12,6 +12,8 @@ export const FAMILIAS = {
   viento: ['rafaga', 'ventolera', 'hoz-de-viento', 'alisio'],
   hielo: ['escarcha', 'aliento-gelido', 'helada-negra', 'glaciacion', 'permafrost'],
   polvo: ['arenazo', 'polvareda', 'polvo-de-picon', 'esporas-de-hoja', 'setas-del-delirio'],
+  curación: ['respiro', 'remanso'],
+  armadura: ['rodela'],
 } as const;
 
 export type Familia = keyof typeof FAMILIAS;
