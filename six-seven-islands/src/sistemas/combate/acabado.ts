@@ -26,7 +26,7 @@ export class Acabado extends Elementos {
   private centro = new Vector3();
   private puntoMovil = new Vector3();
 
-  animar(familia: Familia, id: string, origen: Vector3, destino: Vector3, color: number,
+  animar(familia: Familia | undefined, id: string, origen: Vector3, destino: Vector3, color: number,
       intensidad: number, fase: Fase, resultado: Desenlace): void {
     this.empezar();
     if (this.fuego) this.fuego.malla.visible = false;

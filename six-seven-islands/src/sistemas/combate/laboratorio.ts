@@ -1,3 +1,4 @@
+import { enjambre, jejen } from './enjambre-taller';
 import { chispa } from './chispa-taller';
 import { OLAS } from './ola';
 // ?laboratorio monta solo el render y esta escena. No crea una partida ni inicia la red.
@@ -24,8 +25,10 @@ const ESTADOS: Record<string, Senal> = {
   tiniebla: 'ceguera', tizne: 'quemado', calambre: 'paralizado', chinchar: 'colera', toxina: 'intoxicado',
   ahogamiento: 'ahogamiento', veneno: 'envenenado', sopor: 'dormido',
 };
-const ATAQUES = ['topetazo', ...OLAS, ...Object.keys(ESTADOS), ...Object.values(FAMILIAS).flat()];
-const INICIOS = ['topetazo', 'marejada', 'tiniebla', ...Object.values(FAMILIAS).map((lista) => lista[0])];
+const INSECTOS = { enjambre, jejen };
+const grupos = [...Object.values(FAMILIAS), Object.keys(INSECTOS)];
+const ATAQUES = ['topetazo', ...OLAS, ...Object.keys(ESTADOS), ...grupos.flat()];
+const INICIOS = ['topetazo', 'marejada', 'tiniebla', ...grupos.map((lista) => lista[0])];
 const ejemplo = (id: string) => datos.movimientos[id] ?? datos.movimientos.tiniebla;
 const MODELOS = ['c054-2', 'c025-2', 'c017-2'];
 // Solo se descargan en la prueba explícita. Los GLB de las partidas no cambian.
@@ -67,6 +70,7 @@ export class Laboratorio implements Subsistema {
 
   async init(ctx: Ctx): Promise<void> {
     this.efectos.acabado.ensayos.set('chispa', chispa);
+    for (const [id, dibujo] of Object.entries(INSECTOS)) this.efectos.acabado.ensayos.set(id, dibujo);
     sueloY.value = 0;
     this.ctx = ctx;
     const cargar = new TextureLoader();
@@ -155,7 +159,7 @@ export class Laboratorio implements Subsistema {
     const id = ATAQUES[this.indice];
     const mov = ejemplo(id);
     this.capa.querySelector('strong')!.textContent = id === 'ahogamiento' ? 'Ahogamiento · prueba visual' : id === 'veneno' ? 'Veneno' : mov.nombre;
-    const familia = ESTADOS[id] === 'colera' ? 'cólera' : ESTADOS[id] ?? familiaDe(id) ?? (OLAS.includes(id) ? 'ola' : 'contacto');
+    const familia = ESTADOS[id] === 'colera' ? 'cólera' : ESTADOS[id] ?? familiaDe(id) ?? (id in INSECTOS ? 'enjambre' : OLAS.includes(id) ? 'ola' : 'contacto');
     const grupo = INICIOS.filter((inicio) => ATAQUES.indexOf(inicio) <= this.indice).length;
     const pose = this.huesos[this.modelo] ? (this.moverHuesos ? ' · con esqueleto' : ' · pose fija') : '';
     this.capa.querySelector('small')!.textContent = `${datos.especies[this.modelos[this.modelo]].nombre}${pose} ${this.efectos.acabado.ensayos.has(id) ? '· Solo taller ' : pendienteDeRevision(id) ? '· Pendiente de revisión ' : ''}· grupo ${grupo} · ${familia} · ${this.indice + 1} de ${ATAQUES.length}`;
@@ -196,10 +200,10 @@ export class Laboratorio implements Subsistema {
     const mov = ejemplo(id);
     const p = presentacion(mov, PRESENTACION_ATAQUES);
     const color = datos.movimientos[id] ? TIPOS.find((t) => t.id === mov.tipo)?.color ?? 0xffffff : ESTILOS[ESTADOS[id]].tintas[2].getHex();
-    this.toma = new Toma(p, RESULTADOS[this.desenlace], color, this.velocidad, id);
+    this.toma = new Toma(p, RESULTADOS[this.desenlace], color, this.velocidad, id, id in INSECTOS);
     const [a, b] = this.sitios.map((s, i) => s.clone().setY(0.62 * this.escalas[i]));
     this.senal.colocar(b);
-    this.toma.colocar(a, p.sobre === 'propio' && id !== 'rodela' ? a : p.sobre === 'campo' ? b.lerp(a, 0.5) : b);
+    this.toma.colocar(a, p.sobre === 'propio' ? a : p.sobre === 'campo' ? b.lerp(a, 0.5) : b);
     this.etiquetas();
     this.actualizar(0);
   }

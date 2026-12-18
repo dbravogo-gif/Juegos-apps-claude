@@ -1,7 +1,7 @@
-import { blanco, brillo, filo, halo, limita, paleta, tau, type Dibujo } from './pincel';
+import { blanco, brillo, halo, limita, paleta, tau, type Dibujo } from './pincel';
 
-const [azul, mar, agua, espuma, verde, lima, luz, bronce, oro] = paleta(
-  0x123362, 0x0966b5, 0x13d7fc, 0xbaffff, 0x0d997a, 0x6fff9b, 0xfaff9c, 0xb25b20, 0xffc948,
+const [mar, agua, espuma, verde, lima, luz] = paleta(
+  0x0966b5, 0x13d7fc, 0xbaffff, 0x0d997a, 0x6fff9b, 0xfaff9c,
 );
 
 // En Respiro dos corrientes suben por la espalda y vuelven al pecho.
@@ -73,45 +73,51 @@ function recuperar(charco: boolean): Dibujo {
 export const respiro = recuperar(false);
 export const remanso = recuperar(true);
 
-// Rodela se despliega por sectores y gira hacia el rival. El borde dorado
-// y el umbo sobresalen del disco, que se hace translúcido al retirarse.
-export const rodela: Dibujo = (m, p, rival, dir, f) => {
+// Campo de fuerza centrado en el usuario. Las dos semiesferas son casi
+// transparentes de frente y concentran el reflejo blanco en el contorno.
+export const rodela: Dibujo = (m, p, _, __, f) => {
   const t = f.salida, v = f.reaccion;
-  const k = Math.max(0.7, Math.min(1.42, p.y / 0.62));
-  const distanciaTotal = Math.hypot(rival.x - p.x, rival.z - p.z);
-  // Desde la plataforma lejana, la perspectiva comprime la separación en pantalla.
-  const distancia = Math.min(0.43 * distanciaTotal, Math.max(2.45 * k, distanciaTotal * (dir.z > 0 ? 0.38 : 0.21)));
-  const x = p.x + dir.x * distancia, z = p.z + dir.z * distancia, y = p.y + k * 0.03;
-  // El canto sigue la tangente al disco. El umbo sobresale hacia quien ataca.
-  const giro = Math.max(-0.74, Math.min(0.74, -dir.x * Math.sign(dir.z)));
-  const perfil = Math.sqrt(1 - giro * giro);
-  const r = k * 0.69 * (0.19 + 0.81 * f.viaje) * (1 + 0.21 * v);
-  const op = limita(t * 4) * (1 - v ** 2);
-  halo(m, x, y, z, r * 1.27, r * 1.37, espuma, agua, op * 0.71);
-  for (let i = 0; i < 12; i++) {
-    for (let j = 0; j <= 6; j++) {
-      const a = (i + (j / 6 - 0.5) * limita(t * 1.27)) * tau / 12 + 1.1 * (1 - f.viaje);
-      const dx = Math.cos(a) * r, dy = Math.sin(a) * r;
-      const cara = Math.cos(a + 1.8 + t * 5) > 0.68;
-      const punto = (d: number, h: number, color: typeof azul, alpha = 1) =>
-        m.punto(x + dx * d * perfil + dir.x * h * r * 0.6, y + dy * d, z + dir.z * h * r * 0.6 + dx * d * giro, color, op * alpha);
-      punto(0, 0.5, blanco);
-      punto(0.2, 0.42, oro);
-      punto(0.28, 0.26, bronce);
-      punto(j === 3 ? 0.75 : 0.39, 0.22, i % 3 ? agua : oro);
-      punto(0.82, 0.1, cara ? mar : azul, 0.79);
-      punto(0.87, 0.14, espuma);
-      punto(0.91, 0.15, bronce);
-      punto(0.97, 0.13, cara ? blanco : oro);
-      punto(1, 0, azul);
-      if (j) m.unir(9);
+  const k = Math.max(0.46, p.y);
+  const op = limita(t * 5) * (1 - v * v);
+  const r = k * (0.25 + 1.16 * (1 - (1 - t) ** 3) + 0.075 * Math.sin(t * Math.PI) + 0.12 * v);
+  const y = k * (0.23 + 0.77 * f.viaje);
+  halo(m, p.x, 0.034, p.z, r * 1.12, r * 1.12, espuma, agua, op * 0.55, true);
+  m.aro(p.x, 0.046, p.z, r * 0.75, k * 0.038, espuma, op * 0.86, true);
+  for (const lado of [-1, 1]) {
+    for (let i = 0; i <= 56; i++) {
+      const a = i * tau / 56, dx = Math.cos(a), dy = Math.sin(a);
+      const reflejo = Math.max(0, Math.cos(a - 2.2 + t * 0.27)) ** 16;
+      for (let j = 0; j <= 12; j++) {
+        const b = j * Math.PI / 24, u = Math.sin(b), h = Math.cos(b);
+        const py = y + dy * u * r;
+        const intensidad = (1 - h) ** 3;
+        const alfa = (0.046 + intensidad * 0.48 + reflejo * u ** 6 * 0.24) * limita(py / (0.12 * k));
+        m.punto(p.x + dx * u * r, Math.max(0.028, py), p.z + lado * h * r,
+          j === 12 ? blanco : j >= 10 ? espuma : j >= 7 ? agua : mar, alfa * op);
+      }
+      if (i) m.unir(13);
+    }
+  }
+  // Destellos curvados sobre el casquete y onda de cierre al confirmar la protección.
+  for (let i = 0; i < 3; i++) {
+    const inicio = [1.71, 2.52, -0.5][i] - t * 0.23 + v * 0.13;
+    const radio = [0.85, 0.79, 0.9][i];
+    for (let j = 0; j <= 22; j++) {
+      const u = j / 22, a = inicio + u * (i === 0 ? 0.94 : 0.44);
+      const ancho = (i === 0 ? 0.046 : 0.022) * Math.sin(u * Math.PI);
+      for (const d of [radio - ancho, radio + ancho]) {
+        m.punto(p.x + Math.cos(a) * d * r, y + Math.sin(a) * d * r,
+          p.z + r * Math.sqrt(1 - d * d), blanco, op * 0.86);
+      }
+      if (j) m.unir();
     }
   }
   if (!f.golpe) return;
-  for (let i = 0; i < 16; i++) {
-    const a = tau * i / 16, d = r * (1.04 + v * 0.41);
-    const dx = Math.cos(a) * perfil, dy = Math.sin(a);
-    filo(m, x + d * dx, y + d * dy, z, dx * r * 0.18, dy * r * 0.18, 0.028 * k, oro, blanco, op);
+  for (let i = 0; i < 12; i++) {
+    const a = tau * i / 12 + v * 0.24;
+    const d = r * (0.97 + v * 0.32);
+    if (y + Math.sin(a) * d < 0.15) continue;
+    brillo(m, p.x + Math.cos(a) * d, y + Math.sin(a) * d, p.z + 0.12 * r,
+      k * (i % 3 ? 0.074 : 0.17) * (1 - v), espuma, op);
   }
-  brillo(m, x - r * 0.42, y + r * 0.68, z + r * 0.25, r * 0.35, blanco, op);
 };

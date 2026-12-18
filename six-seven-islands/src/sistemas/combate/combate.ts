@@ -1345,9 +1345,7 @@ export class Combate implements Subsistema {
       empezar: () => {
         const origen = centro(p);
         const destino = new Vector3();
-        // Rodela protege al usuario, pero el frente del disco mira al otro equipo.
-        if (mov.id === 'rodela') destino.copy(this.centroRival(ev.ref.lado));
-        else if (ficha.sobre === 'propio') destino.copy(origen);
+        if (ficha.sobre === 'propio') destino.copy(origen);
         else if (ficha.sobre === 'campo') destino.copy(origen).lerp(this.centroRival(ev.ref.lado), 0.5);
         else if (blancos.length) {
           for (const blanco of blancos) destino.add(centro(this.pos(blanco)));
