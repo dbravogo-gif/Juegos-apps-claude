@@ -18,7 +18,7 @@ export const FAMILIAS = {
 } as const;
 
 // La marca orienta la revisión del autor y no altera el combate.
-const pendientes = new Set<string>([...FAMILIAS.curación, ...FAMILIAS.armadura, ...FAMILIAS.brotes]);
+const pendientes = new Set<string>([...FAMILIAS.curación, ...FAMILIAS.armadura, ...FAMILIAS.brotes, 'chispa', 'carambano', 'escarcha']);
 export const pendienteDeRevision = (id: string) => pendientes.has(id);
 
 export type Familia = keyof typeof FAMILIAS;

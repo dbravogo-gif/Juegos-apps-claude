@@ -134,3 +134,27 @@ En `brotes.ts`, Monteverde abre helechos bajos y Laurisilva cierra una bóveda m
 El autor ha decidido que algunos [ataques especiales](ATAQUES-ESPECIALES.md) tendrán una animación propia. La selección concreta sigue abierta. Registrar cada uno por su identificador en `detalles.ts` y mantenerlo accesible en el taller, aunque comparta familia con otros ataques. Antes de diseñarlo, comprobar la identidad de la criatura y el efecto real del movimiento. Distinguir el gesto o la trayectoria además del color.
 
 La posible ampliación del repertorio es una decisión aparte que sigue pendiente. Este acuerdo visual no añade movimientos ni cambia efectos, estadísticas o aprendizaje.
+
+## Comprobación de profundidad y silueta
+
+- Rodela toma la dirección del centro del equipo contrario, también en dobles. El disco debe quedar entre los luchadores en los dos sentidos. En el taller se usa la segunda plataforma como referencia. El destinatario mecánico sigue siendo quien se protege.
+- Monteverde y Laurisilva quedan pendientes de arte. Antes de sustituir las versiones actuales, probar una estructura vegetal con volumen y textura en cada ataque. Evitar el follaje de polígonos planos y los troncos simétricos.
+- La Chispa experimental de `chispa-taller.ts` separa el canal principal de las ramificaciones frías. Carámbano converge desde arriba, mientras Escarcha avanza por el suelo y cristaliza en seis direcciones. Comprobar también fallo e inmunidad. Los dos ataques de hielo quedan marcados para revisión. Chispa lleva la etiqueta «Solo taller» y el combate conserva la versión anterior.
+
+## Arte pendiente de Monteverde y Laurisilva
+
+Validar las dos siluetas en imágenes antes de gastar créditos de Meshy. El encuadre del juego es bajo y en tres cuartos. Para empezar basta una imagen por ataque. Dejar aire alrededor de la silueta, con fondo uniforme, sin personaje, partículas, sombra proyectada ni texto. La luz del escenario y los efectos de impacto se añaden en el motor.
+
+### Laurisilva · Un laurel canario antiguo
+
+Una sola pieza asimétrica. Tronco grueso y retorcido, corteza gris parda surcada, raíces expuestas, musgo húmedo, helechos epífitos y ramas que se curvan hacia la derecha. Copa irregular de hojas anchas agrupadas en masas con huecos. Verdes profundos, brotes claros y luz suave. Estilo de aventura 3D con texturas pintadas. Mostrar entero desde las raíces hasta la copa. Evitar la silueta de palmera y las hojas individuales flotantes.
+
+Animación prevista con el modelo aprobado. Hacer que las raíces surjan en un lateral y la copa pase por detrás del objetivo. Usar niebla y hojas sueltas del motor para acompañar el movimiento. Mantener el rostro del rival despejado.
+
+### Monteverde · Un fragmento de ladera volcánica
+
+Una sola pieza baja y ancha con silueta diagonal. Basalto oscuro de fractura irregular, estratos de piedra porosa, musgo verde vivo que desborda la cornisa, matas de helechos y unas pocas flores rojas. Contraste entre la cara de roca rota y la cubierta vegetal. Misma dirección artística que el laurel. Sin árbol, suelo rectangular ni pedestal.
+
+Animación prevista con el modelo aprobado. Levantar fragmentos de suelo en progresión desde el atacante, con giros y escalas diferentes. Dejar el centro abierto al impacto. Revisar el lado inverso en el taller.
+
+Si la imagen funciona a tamaño de combate, probar un solo GLB texturizado por diseño, sin esqueleto. Comprobar peso, normales, silueta y materiales antes de pedir variantes. Para la descarga eléctrica se prueba primero la geometría dinámica del taller.

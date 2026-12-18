@@ -75,21 +75,26 @@ export const remanso = recuperar(true);
 
 // Rodela se despliega por sectores y gira hacia el rival. El borde dorado
 // y el umbo sobresalen del disco, que se hace translúcido al retirarse.
-export const rodela: Dibujo = (m, p, _, dir, f) => {
+export const rodela: Dibujo = (m, p, rival, dir, f) => {
   const t = f.salida, v = f.reaccion;
   const k = Math.max(0.7, Math.min(1.42, p.y / 0.62));
-  const lado = Math.sign(dir.x) || (p.x < 0 ? 1 : -1);
-  const x = p.x + lado * k * 0.64, z = p.z + 0.52 * k, y = p.y + k * 0.03;
+  const distanciaTotal = Math.hypot(rival.x - p.x, rival.z - p.z);
+  // Desde la plataforma lejana, la perspectiva comprime la separación en pantalla.
+  const distancia = Math.min(0.43 * distanciaTotal, Math.max(2.45 * k, distanciaTotal * (dir.z > 0 ? 0.38 : 0.21)));
+  const x = p.x + dir.x * distancia, z = p.z + dir.z * distancia, y = p.y + k * 0.03;
+  // El canto sigue la tangente al disco. El umbo sobresale hacia quien ataca.
+  const giro = Math.max(-0.74, Math.min(0.74, -dir.x * Math.sign(dir.z)));
+  const perfil = Math.sqrt(1 - giro * giro);
   const r = k * 0.69 * (0.19 + 0.81 * f.viaje) * (1 + 0.21 * v);
   const op = limita(t * 4) * (1 - v ** 2);
   halo(m, x, y, z, r * 1.27, r * 1.37, espuma, agua, op * 0.71);
   for (let i = 0; i < 12; i++) {
     for (let j = 0; j <= 6; j++) {
       const a = (i + (j / 6 - 0.5) * limita(t * 1.27)) * tau / 12 + 1.1 * (1 - f.viaje);
-      const dx = Math.cos(a) * r * 0.77, dy = Math.sin(a) * r;
+      const dx = Math.cos(a) * r, dy = Math.sin(a) * r;
       const cara = Math.cos(a + 1.8 + t * 5) > 0.68;
       const punto = (d: number, h: number, color: typeof azul, alpha = 1) =>
-        m.punto(x + dx * d, y + dy * d, z + h * r + dx * d * lado * 0.43, color, op * alpha);
+        m.punto(x + dx * d * perfil + dir.x * h * r * 0.6, y + dy * d, z + dir.z * h * r * 0.6 + dx * d * giro, color, op * alpha);
       punto(0, 0.5, blanco);
       punto(0.2, 0.42, oro);
       punto(0.28, 0.26, bronce);
@@ -105,8 +110,8 @@ export const rodela: Dibujo = (m, p, _, dir, f) => {
   if (!f.golpe) return;
   for (let i = 0; i < 16; i++) {
     const a = tau * i / 16, d = r * (1.04 + v * 0.41);
-    const dx = Math.cos(a) * 0.77, dy = Math.sin(a);
+    const dx = Math.cos(a) * perfil, dy = Math.sin(a);
     filo(m, x + d * dx, y + d * dy, z, dx * r * 0.18, dy * r * 0.18, 0.028 * k, oro, blanco, op);
   }
-  brillo(m, x - r * 0.42, y + r * 0.68, z + r, r * 0.35, blanco, op);
+  brillo(m, x - r * 0.42, y + r * 0.68, z + r * 0.25, r * 0.35, blanco, op);
 };

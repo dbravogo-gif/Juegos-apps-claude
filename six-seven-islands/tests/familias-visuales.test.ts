@@ -1,3 +1,4 @@
+import { chispa } from '../src/sistemas/combate/chispa-taller';
 import { describe, expect, it, vi } from 'vitest';
 import { Mesh, Vector3 } from 'three/webgpu';
 import type { Evento } from '../src/core/combate';
@@ -163,4 +164,65 @@ it('Espina de tunera respeta el suelo y solo estalla al confirmar un acierto', (
     else expect(geo.drawRange.count).toBe(vuelo);
   }
   efectos.dispose();
+});
+
+it('Rodela queda entre quien se protege y el lado contrario en individuales y dobles', () => {
+  const efectos = new EfectosAtaque();
+  const sitios = [a, new Vector3(1, 0, 2), b, new Vector3(-1, 0, -2)];
+  const luchadores = sitios.map(() => ({ alto: 1.25, extra: new Vector3(), estira: 0 }));
+  for (const formato of [1, 2]) for (const lado of [0, 1] as const) {
+    for (const hueco of [0, 1] as const) {
+      if (hueco >= formato) continue;
+      const combate = Object.assign(Object.create(Combate.prototype), {
+        formato, efectos, luchadores, cola: [], sitio: (i: number) => sitios[i],
+        ctx: { tiempo: { escala: 1 } },
+      });
+      const ref = { lado, hueco };
+      combate.mostrarEventos([{ tipo: 'usa', movimiento: 'rodela', nombre: 'Cronti', ref },
+        { tipo: 'protege', nombre: 'Cronti', ref }]);
+      const paso = combate.cola[0];
+      paso.empezar();
+      paso.animar(paso.minimo / paso.duracion);
+      const geo = efectos.acabado.malla.geometry;
+      expect(efectos.acabado.malla.visible).toBe(true);
+      const origen = sitios[2 * lado + hueco], sentido = lado ? 1 : -1;
+      const pos = geo.getAttribute('position');
+      let cerca = Infinity, lejos = -Infinity;
+      for (let j = 0; j < geo.drawRange.count; j++) {
+        const d = (pos.getZ(geo.index!.getX(j)) - origen.z) * sentido;
+        cerca = Math.min(cerca, d);
+        lejos = Math.max(lejos, d);
+      }
+      expect(cerca).toBeGreaterThan(0.35);
+      expect(lejos).toBeLessThan(3.65);
+      paso.animar(1);
+    }
+  }
+  efectos.dispose();
+});
+
+it('la descarga experimental se limita al taller y permite rebobinar en ambos sentidos', () => {
+  const taller = new EfectosAtaque(), partida = new EfectosAtaque();
+  taller.acabado.ensayos.set('chispa', chispa);
+  for (const resultado of ['acierto', 'fallo', 'inmune'] as const) {
+    for (const [desde, hasta] of [[a, b], [b, a]]) {
+      const t = new Toma(ficha('chispa'), resultado, 0xffaa11, 1, 'chispa');
+      t.colocar(desde, hasta);
+      const geo = taller.acabado.malla.geometry;
+      t.posar(t.reloj.impacto, taller);
+      const original = geo.getAttribute('position').array.slice(0, 60);
+      t.posar(t.reloj.impacto, partida);
+      expect(partida.acabado.malla.geometry.getAttribute('position').array.slice(0, 60)).not.toEqual(original);
+      for (let i = 0; i <= 30; i++) {
+        t.posar(t.reloj.total * i / 30, taller);
+        expect(geo.drawRange.count).toBeLessThanOrEqual(geo.index!.count);
+        expect(geo.getAttribute('position').array.every(Number.isFinite)).toBe(true);
+      }
+      expect(taller.acabado.malla.visible).toBe(false);
+      t.posar(t.reloj.impacto, taller);
+      expect(geo.getAttribute('position').array.slice(0, 60)).toEqual(original);
+    }
+  }
+  taller.dispose();
+  partida.dispose();
 });
