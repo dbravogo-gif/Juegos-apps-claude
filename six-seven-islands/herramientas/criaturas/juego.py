@@ -42,7 +42,9 @@ EVOLUCION = {31: [20], 32: [22], 37: [30], 7: [14, 32], 62: [30], 13: [18, 36], 
              # Lote del 2026-12-13 (La Gomera y La Palma), con la misma regla: al menos 3 por encima del máximo de
              # su zona. Silbador (Hermigua y Agulo, Garajonay), duende y bruma (Garajonay): zonas de 38 a 41.
              # El caracol (Valle Gran Rey, 42 a 45 por ahora) y la tea (La Palma, aún sin diseñar) son provisionales.
-             6: [44, 52], 49: [48], 14: [44, 52], 46: [44], 48: [53]}
+             6: [44, 52], 49: [48], 14: [44, 52], 46: [44], 48: [53],
+             # Lote del 2026-12-18 (subido por el autor), misma regla: 3 por encima del máximo de su zona.
+             64: [42], 66: [43], 40: [42], 8: [44, 52], 45: [48], 60: [49], 70: [48], 69: [48]}
 
 # Lo que aprende cada forma lo genera aprendizaje.py (PLAN-ATAQUES.md, paso 4) desde su referencia.
 _APRENDE = {}
@@ -69,7 +71,9 @@ def importar_modelo(fila, origen, carpeta=SALIDA_MODELOS):
     destino = os.path.join(carpeta, f"{fila['archivo']}.glb")
     subprocess.run([sys.executable, '-I', ALIGERAR, origen, destino], check=True)
     # La imagen puede ser .webp, .png o .jpg (autor, 2026-11-19): se guarda en .webp y reducida.
-    imagenes = [origen[:-4] + ext for ext in ('.webp', '.png', '.jpg', '.jpeg', '.WEBP', '.PNG', '.JPG', '.JPEG')]
+    # El autor a veces escribe «Pok 44.» y a veces «Pok44.»: se prueban las dos en la imagen.
+    bases = {origen[:-4], re.sub(r'/Pok (\d)', r'/Pok\1', origen[:-4]), re.sub(r'/Pok(\d)', r'/Pok \1', origen[:-4])}
+    imagenes = [b + ext for b in sorted(bases) for ext in ('.webp', '.png', '.jpg', '.jpeg', '.WEBP', '.PNG', '.JPG', '.JPEG')]
     imagen = next((i for i in imagenes if os.path.exists(i)), None)
     if imagen:
         from PIL import Image

@@ -100,7 +100,9 @@ def main(carpeta):
     refs = sorted({f['ref'] for f in filas if f['tiene_modelo'] and not f['inicial']} | set(INICIALES_PLATINO))
     salida = {}
     for ref in refs:
-        p = pokemon[ref.lower().replace('. ', '-').replace(' ', '-')]
+        clave = ref.lower().replace('. ', '-').replace(' ', '-')
+        # Las que tienen formas (Darmanitan) van en PokeAPI con un sufijo: la primera es la normal.
+        p = pokemon.get(clave) or pokemon[next(k for k in pokemon if k.startswith(clave + '-'))]
         pid = p['id']
         propios = [t for _, t in sorted(tipos[pid])]
         vg = PLATINO if (pid, PLATINO) in aprende else BLANCO_NEGRO

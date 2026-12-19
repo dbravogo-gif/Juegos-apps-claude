@@ -14,6 +14,7 @@ export const TONO_BRILLO: Readonly<Record<string, TonosBrillo>> = {
   'c005': { tono: 63, objetivo: 235, negro: 325, estilo: 'B' }, // saturación 0.061, luz 0.54
   'c006': { tono: 286, objetivo: 25, negro: 200, estilo: 'A' }, // saturación 0.077, luz 0.5
   'c007': { tono: 171, objetivo: 25, negro: 235, estilo: 'B' }, // saturación 0.047, luz 0.59
+  'c008': { tono: 58, objetivo: 235, negro: 355, estilo: 'A' }, // saturación 0.067, luz 0.64
   'c009': { tono: 59, objetivo: 140, negro: 265, estilo: 'B' }, // saturación 0.074, luz 0.67
   'c010': { tono: 66, objetivo: 235, negro: 325, estilo: 'A' }, // saturación 0.054, luz 0.54
   'c011': { tono: 83, objetivo: 170, negro: 355, estilo: 'B' }, // saturación 0.042, luz 0.69
@@ -37,10 +38,12 @@ export const TONO_BRILLO: Readonly<Record<string, TonosBrillo>> = {
   'c037': { tono: 138, objetivo: 55, negro: 325, estilo: 'A' }, // saturación 0.046, luz 0.61
   'c038': { tono: 305, objetivo: 25, negro: 140, estilo: 'B' }, // saturación 0.041, luz 0.51
   'c039': { tono: 110, objetivo: 25, negro: 170, estilo: 'B' }, // saturación 0.061, luz 0.81
+  'c040': { tono: 71, objetivo: 295, negro: 200, estilo: 'C' }, // saturación 0.065, luz 0.5
   'c041': { tono: 242, objetivo: 55, negro: 325, estilo: 'B' }, // saturación 0.052, luz 0.56
   'c042': { tono: 271, objetivo: 85, negro: 355, estilo: 'B' }, // saturación 0.119, luz 0.65
   'c043': { tono: 37, objetivo: 140, negro: 265, estilo: 'B' }, // saturación 0.079, luz 0.54
   'c044': { tono: 83, objetivo: 325, negro: 235, estilo: 'A' }, // saturación 0.08, luz 0.78
+  'c045': { tono: 96, objetivo: 325, negro: 235, estilo: 'C' }, // saturación 0.052, luz 0.63
   'c046': { tono: 279, objetivo: 170, negro: 55, estilo: 'B' }, // saturación 0.051, luz 0.54
   'c047': { tono: 303, objetivo: 170, negro: 55, estilo: 'C' }, // saturación 0.049, luz 0.46
   'c048': { tono: 44, objetivo: 200, negro: 295, estilo: 'B' }, // saturación 0.124, luz 0.55
@@ -54,16 +57,22 @@ export const TONO_BRILLO: Readonly<Record<string, TonosBrillo>> = {
   'c057': { tono: 159, objetivo: 25, negro: 295, estilo: 'B' }, // saturación 0.069, luz 0.78
   'c058': { tono: 233, objetivo: 85, negro: 295, estilo: 'B' }, // saturación 0.041, luz 0.86
   'c059': { tono: 224, objetivo: 110, negro: 325, estilo: 'A' }, // saturación 0.063, luz 0.73
+  'c060': { tono: 111, objetivo: 355, negro: 265, estilo: 'A' }, // saturación 0.059, luz 0.59
   'c061': { tono: 331, objetivo: 55, negro: 170, estilo: 'C' }, // saturación 0.048, luz 0.58
   'c062': { tono: 52, objetivo: 170, negro: 265, estilo: 'A' }, // saturación 0.084, luz 0.53
   'c063': { tono: 38, objetivo: 295, negro: 140, estilo: 'C' }, // saturación 0.032, luz 0.65
+  'c064': { tono: 310, objetivo: 55, negro: 170, estilo: 'C' }, // saturación 0.044, luz 0.36
   'c065': { tono: 286, objetivo: 25, negro: 170, estilo: 'C' }, // saturación 0.048, luz 0.49
+  'c066': { tono: 310, objetivo: 85, negro: 235, estilo: 'B' }, // saturación 0.075, luz 0.66
   'c067': { tono: 247, objetivo: 355, negro: 140, estilo: 'C' }, // saturación 0.042, luz 0.46
   'c068': { tono: 63, objetivo: 325, negro: 200, estilo: 'B' }, // saturación 0.075, luz 0.55
+  'c069': { tono: 18, objetivo: 140, negro: 265, estilo: 'C' }, // saturación 0.076, luz 0.41
+  'c070': { tono: 118, objetivo: 25, negro: 295, estilo: 'C' }, // saturación 0.069, luz 0.57
   'c071': { tono: 321, objetivo: 55, negro: 235, estilo: 'B' }, // saturación 0.036, luz 0.29
   'c072': { tono: 148, objetivo: 355, negro: 265, estilo: 'B' }, // saturación 0.054, luz 0.55
   'c073': { tono: 64, objetivo: 170, negro: 265, estilo: 'B' }, // saturación 0.056, luz 0.79
   'c074': { tono: 38, objetivo: 295, negro: 140, estilo: 'A' }, // saturación 0.105, luz 0.68
+  'c076': { tono: 66, objetivo: 170, negro: 325, estilo: 'C' }, // saturación 0.063, luz 0.61
   'c077': { tono: 171, objetivo: 265, negro: 25, estilo: 'C' }, // saturación 0.051, luz 0.58
   'c078': { tono: 34, objetivo: 140, negro: 295, estilo: 'B' }, // saturación 0.05, luz 0.32
   'c079': { tono: 102, objetivo: 200, negro: 25, estilo: 'C' }, // saturación 0.06, luz 0.48
@@ -71,11 +80,18 @@ export const TONO_BRILLO: Readonly<Record<string, TonosBrillo>> = {
   'c081': { tono: 48, objetivo: 200, negro: 325, estilo: 'B' }, // saturación 0.122, luz 0.63
   'c082': { tono: 313, objetivo: 55, negro: 200, estilo: 'B' }, // saturación 0.067, luz 0.48
   'c083': { tono: 42, objetivo: 235, negro: 325, estilo: 'A' }, // saturación 0.094, luz 0.42
+  'c085': { tono: 79, objetivo: 200, negro: 355, estilo: 'B' }, // saturación 0.062, luz 0.61
+  'c086': { tono: 64, objetivo: 235, negro: 140, estilo: 'A' }, // saturación 0.062, luz 0.54
+  'c087': { tono: 339, objetivo: 110, negro: 265, estilo: 'B' }, // saturación 0.086, luz 0.72
+  'c088': { tono: 231, objetivo: 85, negro: 295, estilo: 'C' }, // saturación 0.057, luz 0.75
   'c090': { tono: 266, objetivo: 355, negro: 170, estilo: 'C' }, // saturación 0.054, luz 0.46
   'c091': { tono: 17, objetivo: 265, negro: 140, estilo: 'C' }, // saturación 0.046, luz 0.56
+  'c092': { tono: 70, objetivo: 265, negro: 355, estilo: 'C' }, // saturación 0.043, luz 0.59
   'c093': { tono: 253, objetivo: 55, negro: 170, estilo: 'B' }, // saturación 0.042, luz 0.45
+  'c095': { tono: 24, objetivo: 295, negro: 140, estilo: 'B' }, // saturación 0.077, luz 0.55
   'c099': { tono: 232, objetivo: 85, negro: 355, estilo: 'B' }, // saturación 0.051, luz 0.67
   'c101': { tono: 87, objetivo: 325, negro: 200, estilo: 'C' }, // saturación 0.038, luz 0.53
+  'c102': { tono: 234, objetivo: 110, negro: 325, estilo: 'B' }, // saturación 0.05, luz 0.73
   'cx1': { tono: 188, objetivo: 295, negro: 55, estilo: 'C' }, // saturación 0.058, luz 0.61
   'inicial-agua': { tono: 224, objetivo: 325, negro: 55, estilo: 'C' }, // saturación 0.052, luz 0.53
   'inicial-electrico': { tono: 229, objetivo: 110, negro: 295, estilo: 'C' }, // saturación 0.056, luz 0.64
