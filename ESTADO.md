@@ -28,8 +28,7 @@ por turnos. Solo ordenador y teclado (2026-11-08). Meshy aprobado para el arte. 
 
 ## Siguiente paso
 
-1. Hechas: de Lanzarote a La Palma, el Teide por dentro, la cumbre y la Liga (`six-seven-islands/TEIDE-Y-LIGA.md`).
-   Meshy: 564 de los 1000 créditos.
+1. Hechas: de Lanzarote a La Palma, el Teide y la Liga. Meshy: 564 de 1000 créditos. Tareas por modelo: `REPARTO-MODELOS.md`.
 2. Del 2026-12-15 y 16: hechos Guayota, los ataques especiales, O2 y O3 del online, los objetos clave, los 2 contra 2
    sin red y las reliquias. Decidido y por hacer: El Hierro épica, tipos de leyendas, bichos y Gorstoll
    (`six-seven-islands/TAREAS-AUTOR.md`, sección 4).
