@@ -6,6 +6,32 @@
 # la sesión): confianza alta, pero por comprobar con una fuente. Se usan los valores actuales (de la
 # 7.ª generación en adelante; p. ej., Swellow con At. Esp. 75).
 BASE = {
+    # Las del 2026-12-19: referencias de las criaturas subidas el 18 (PokeAPI, pokemon_stats.csv).
+    'Amoonguss': (114, 85, 70, 85, 80, 30),
+    'Beheeyem': (75, 75, 75, 125, 95, 40),
+    'Cradily': (86, 81, 97, 81, 107, 43),
+    'Cryogonal': (80, 50, 50, 95, 135, 105),
+    'Darmanitan': (105, 140, 55, 30, 55, 95),
+    'Darumaka': (70, 90, 45, 15, 45, 50),
+    'Elgyem': (55, 55, 55, 85, 55, 30),
+    'Exploud': (104, 91, 63, 91, 73, 68),
+    'Ferroseed': (44, 50, 91, 24, 86, 10),
+    'Ferrothorn': (74, 94, 131, 54, 116, 20),
+    'Foongus': (69, 55, 45, 55, 55, 15),
+    'Giratina': (150, 100, 120, 100, 120, 90),
+    'Heracross': (80, 125, 75, 40, 95, 85),
+    'Lileep': (66, 41, 77, 61, 87, 23),
+    'Lilligant': (70, 60, 75, 110, 75, 90),
+    'Loudred': (84, 71, 43, 71, 43, 48),
+    'Petilil': (45, 35, 50, 70, 50, 30),
+    'Pinsir': (65, 125, 100, 55, 70, 85),
+    'Reshiram': (100, 120, 100, 150, 120, 90),
+    'Sigilyph': (72, 58, 80, 103, 80, 97),
+    'Torkoal': (70, 85, 140, 85, 70, 20),
+    'Whismur': (64, 51, 23, 51, 23, 28),
+    'Zekrom': (100, 150, 120, 120, 100, 90),
+    'Zoroark': (60, 105, 60, 120, 60, 105),
+    'Zorua': (40, 65, 40, 80, 40, 65),
     # Gran Canaria, las Eléctricas (2026-12-09).
     'Electrike': (40, 45, 40, 65, 40, 65),
     'Manectric': (70, 75, 60, 105, 60, 105),

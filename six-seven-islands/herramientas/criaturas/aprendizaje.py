@@ -433,7 +433,9 @@ def reglas_linea(L, evoluciones):
                 if x[0] > evoluciones[k] and x[1] not in finales and not any(
                         L.sabe(j, x[1]) for j in range(len(L.listas)) if j != k):
                     return x[1]
-        return next((x[1] for x in reversed(L.listas[-1]) if MOV[x[1]]['categoria'] == 'estado'), None)
+        # Sin estado que quitar (las de Q5 con la lista de la referencia entera): el que se aprende más tarde.
+        return next((x[1] for x in reversed(L.listas[-1]) if MOV[x[1]]['categoria'] == 'estado'),
+                    L.listas[-1][-1][1] if len(L.listas[-1]) > 1 else None)
     while len(L.usados()) > MAX_POR_LINEA:
         mid = sobrante()
         if not mid:
