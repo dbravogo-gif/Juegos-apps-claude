@@ -11,6 +11,28 @@ const CLAVE = 'six-seven-islands:alturas';
 export const ALTURA_MIN = 0.1;
 export const ALTURA_MAX = 20;
 
+// Revisiones del autor por forma. Los cambios locales son independientes de esta marca.
+export const ALTURAS_REVISADAS: ReadonlySet<string> = new Set([
+  'inicial-agua', 'inicial-agua-2', 'inicial-agua-3',
+  'inicial-planta', 'inicial-planta-3',
+  'inicial-infernal', 'inicial-infernal-2', 'inicial-infernal-3',
+  'inicial-tierra', 'inicial-tierra-2', 'inicial-tierra-3',
+  'inicial-roca', 'inicial-roca-2', 'inicial-roca-3',
+  'inicial-electrico', 'inicial-electrico-2', 'inicial-electrico-3',
+  'c031-1', 'c031-2', 'c032-1', 'c032-2', 'c037-2', 'c007-2', 'c007-3', 'c013-1', 'c013-2',
+  'c013-3', 'c043-1', 'c043-2', 'c012-1', 'c035-1', 'c035-2', 'c018-2', 'c018-3', 'c091',
+  'c093', 'c009-1', 'c038-1', 'c038-2', 'c054-1', 'c004-2', 'c004-3', 'c051-2', 'c017-2',
+  'c017-3', 'c061-1', 'c061-2', 'c079', 'c052-2', 'c082', 'c050-1', 'c050-2', 'c067-1',
+  'c067-2', 'c057-1', 'c057-2', 'c056-1', 'c056-2', 'c080', 'c081', 'c003-2', 'c003-3',
+  'c039-2', 'c083', 'c071', 'c068-1', 'c068-2', 'c078', 'c025-1', 'c025-2', 'c010-3',
+  'c020-2', 'c020-3', 'c036-1', 'c036-2', 'c073', 'c077', 'c033-1', 'c033-2', 'c042-1',
+  'c001-1', 'c001-2', 'c001-3', 'c030-1', 'c030-2', 'c065-1', 'c065-2', 'c002-1', 'c002-2',
+  'c063-1', 'c063-2', 'c062-1', 'c062-2', 'c059-1', 'c059-2', 'c047-2', 'c058-1', 'c058-2',
+  'c015-1', 'c015-2', 'c015-3', 'c019-1', 'c019-3', 'c099', 'c006-1', 'c006-2', 'c049-1',
+  'c049-2', 'c014-2', 'c014-3', 'c046-1', 'c046-2', 'c048-1', 'c048-2',
+  'cx1-2', 'cx1-2r', 'cx1-3', 'cx1-3r',
+]);
+
 let cambios: Record<string, number> | null = null;
 
 /** Redondea a décimas y la deja entre los topes. */

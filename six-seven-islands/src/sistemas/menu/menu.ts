@@ -18,7 +18,7 @@
 import { crearCriatura, curarDelTodo, nombreDe, objetoUtil, puedeAprenderTecnica, usarObjeto } from '../../core/criatura';
 import { transformarCriatura } from '../../core/combate';
 import { calcularEstadisticas, vidaMaxima } from '../../core/estadisticas';
-import { exportarCodigo, importarCodigo } from '../../core/guardado';
+import { exportarCodigo, importarCodigo, type Guardado } from '../../core/guardado';
 import { cajasVisibles, moverCriatura, type Lugar } from '../../core/caja';
 import { dibujarCaja, lugarDe, moverCursor, posicionInicial, type Direccion, type Posicion } from './pantalla-caja';
 import { PRECIO_RECORDAR, discoParaSiempre, enVenta, enVentaEspecial, seGastaAlEnsenar } from '../../core/economia';
@@ -29,12 +29,12 @@ import { guardarMargen, leerMargen, siguienteMargen, textoMargen } from './tope'
 import { GIMNASIOS } from '../../data/gimnasios';
 import { topeDeNivel } from '../../core/tope-nivel';
 import { aprenderMovimiento, evolucionesPosibles, expParaNivel, movimientosDelNivel, recordables, repartirMovimientos } from '../../core/progreso';
-import { describirMovimiento } from '../../core/describir';
+import { fichaAtaque } from '../../core/describir';
 import { svgMochila } from '../../arte/mochila';
 import { svgPintadera } from '../../arte/pintaderas';
 import { rutaMiniatura } from '../../arte/miniaturas';
 import { miniaturaBrillante, miniaturaBrillanteHecha } from '../../arte/brillo';
-import { alturaDe, borrarCambiosAltura, cambiosAltura, lineaDe, ponerAltura, textoCambios } from '../../arte/alturas';
+import { ALTURAS_REVISADAS, alturaDe, borrarCambiosAltura, cambiosAltura, lineaDe, ponerAltura, textoCambios } from '../../arte/alturas';
 import { ESCALA_MAXIMA, ESCALA_MAXIMA_TUYA, escalaPorAltura } from '../../arte/escala-criaturas';
 import { BOLSILLOS, bolsilloDe } from '../../data/bolsillos';
 import { DATOS_COMBATE_PRUEBA as DATOS } from '../../data/combate-prueba';
@@ -67,6 +67,7 @@ type Pantalla =
   | 'enlinea'
   | 'exportar'
   | 'importar'
+  | 'sustituir'
   | 'sonidos'
   // Las teclas de cada control (autor, 2026-12-10).
   | 'controles'
@@ -119,6 +120,7 @@ const ATRAS: Partial<Record<Pantalla, Pantalla>> = {
   enlinea: 'principal',
   exportar: 'opciones',
   importar: 'opciones',
+  sustituir: 'opciones',
   sonidos: 'opciones',
   controles: 'opciones',
   nueva: 'opciones',
@@ -319,6 +321,7 @@ export class Menu implements Subsistema {
   private ctx!: Ctx;
   private entrada!: Entrada;
   private partida!: Partida;
+  private propuesta!: Guardado;
   private raiz!: HTMLDivElement;
   private titulo!: HTMLElement;
   private lista!: HTMLElement;
@@ -803,7 +806,11 @@ export class Menu implements Subsistema {
           { texto: 'Probar sonidos', detalle: 'Escucha cada efecto, uno a uno, para valorarlo.', activa: true, elegir: () => this.abrir('sonidos') },
           { texto: 'Exportar partida', detalle: 'Un código para llevarte la partida a otro navegador.', activa: true, elegir: () => this.abrir('exportar') },
           { texto: 'Importar partida', detalle: 'Pega un código exportado. Sustituye la partida actual.', activa: true, elegir: () => this.abrir('importar') },
-          { texto: 'Nueva partida', detalle: 'Borra esta partida y empieza desde la portada.', activa: true, elegir: () => this.abrir('nueva') },
+          { texto: 'Recuperar copia', detalle: 'Revisa la partida anterior antes de recuperarla.', activa: !!this.partida.archivo.copia(), elegir: () => {
+            const copia = this.partida.archivo.copia();
+            if (copia) this.confirmarPartida(copia);
+          } },
+          { texto: 'Nueva partida', detalle: 'Conserva una copia de esta partida y vuelve a la portada.', activa: true, elegir: () => this.abrir('nueva') },
           { texto: 'Volver', detalle: 'Al menú.', activa: true, elegir: () => this.abrir('principal') },
         ];
         break;
@@ -857,7 +864,7 @@ export class Menu implements Subsistema {
             },
           },
           {
-            texto: 'Alturas',
+            texto: `Alturas · ${ALTURAS_REVISADAS.size} de ${Object.keys(DATOS.especies).length} revisadas`,
             detalle:
               'Cada línea a tamaño real junto a ti (cada raya, un metro). ← → otra criatura, ↑ ↓ más alta o más baja, A para probarla en combate. Se guarda en este navegador y se ve al momento en tu partida.',
             activa: true,
@@ -1017,11 +1024,18 @@ export class Menu implements Subsistema {
         ];
         break;
       }
+      case 'sustituir':
+        this.titulo.textContent = '¿Sustituir la partida?';
+        this.opciones = [
+          { texto: 'No, volver', activa: true, elegir: () => this.abrir('opciones') },
+          { texto: 'Sí, cargarla', activa: true, elegir: () => this.partida.sustituirPartida(this.propuesta) },
+        ];
+        break;
       case 'nueva':
         this.titulo.textContent = '¿Partida nueva?';
         this.opciones = [
           { texto: 'No, seguir con esta', activa: true, elegir: () => this.abrir('opciones') },
-          { texto: 'Sí, borrarla', activa: true, elegir: () => this.partida.borrarPartida() },
+          { texto: 'Sí, borrarla', activa: true, elegir: () => this.partida.sustituirPartida(null) },
         ];
         break;
       case 'sonidos':
@@ -1096,10 +1110,9 @@ export class Menu implements Subsistema {
         this.titulo.textContent = `${nombreDe(c, DATOS)} · ${dinero} de dinero`;
         this.opciones = recordables(c, DATOS).map((id) => {
           const m = DATOS.movimientos[id]!;
-          const fuerza = m.categoria === 'estado' ? 'de estado' : `potencia ${m.poder}`;
           return {
             texto: `${m.nombre} · ${PRECIO_RECORDAR}`,
-            detalle: `${TIPO.get(m.tipo)?.nombre ?? m.tipo}, ${fuerza}.${dinero < PRECIO_RECORDAR ? ' No te llega el dinero.' : ''}`,
+            detalle: `${fichaAtaque(m, TIPO.get(m.tipo)?.nombre ?? m.tipo)}${dinero < PRECIO_RECORDAR ? ' No te llega el dinero.' : ''}`,
             activa: dinero >= PRECIO_RECORDAR,
             elegir: () => this.recordar(id),
           };
@@ -1125,7 +1138,7 @@ export class Menu implements Subsistema {
         this.opciones = [];
         this.area.readOnly = false;
         this.area.value = '';
-        this.nota.textContent = 'Pega el código (empieza por SSI1:) y pulsa Intro. Sustituye la partida actual. Esc, para salir sin importar.';
+        this.nota.textContent = 'Pega el código (empieza por SSI1:) y pulsa Intro para revisarlo. Esc, para salir sin importar.';
         this.area.focus();
         break;
       case 'tienda': {
@@ -1137,13 +1150,16 @@ export class Menu implements Subsistema {
           this.opciones = [
             ...enVentaEspecial(DATOS.objetos).map((o) => {
               const siempre = discoParaSiempre(DATOS.objetos, o)!;
+              if (siempre.tipo !== 'tecnica') throw new Error('Disco sin técnica');
+              const m = DATOS.movimientos[siempre.movimiento];
+              const compatibles = siempre.tipos === 'todos' ? 'todas las criaturas' : siempre.tipos.map(t => TIPO.get(t)?.nombre ?? t).join(' o ');
               const tienesSiempre = (this.partida.mochila[siempre.id] ?? 0) > 0;
               const deUnUso = this.partida.mochila[o.id] ?? 0;
               const pueden = equipo.filter((c) => puedeAprenderTecnica(c, o.id, DATOS) === 'puede').map((c) => nombreDe(c, DATOS));
               return {
                 // Sin «Disco de» delante, para que quepa en un renglón.
-                texto: `${DATOS.movimientos[siempre.tipo === 'tecnica' ? siempre.movimiento : '']?.nombre} · ${tienesSiempre ? 'lo tienes para siempre' : `${o.precio} · para siempre, ${siempre.precio}`}`,
-                detalle: `${siempre.descripcion.replace(' No se gasta.', '')}${deUnUso ? ` Tienes ${deUnUso} de un uso.` : ''} ${pueden.length ? `En tu equipo puede aprenderlo: ${pueden.join(', ')}.` : 'Nadie de tu equipo puede aprenderlo ahora.'}`,
+                texto: `${m.nombre} · ${tienesSiempre ? 'lo tienes para siempre' : `${o.precio} · para siempre, ${siempre.precio}`}`,
+                detalle: `${fichaAtaque(m, TIPO.get(m.tipo)?.nombre ?? m.tipo)} Compatible con ${compatibles}.${deUnUso ? ` Tienes ${deUnUso} de un uso.` : ''} ${pueden.length ? `En tu equipo puede aprenderlo: ${pueden.join(', ')}.` : 'Nadie de tu equipo puede aprenderlo ahora.'}`,
                 activa: !tienesSiempre && dinero >= o.precio!,
                 elegir: () => {
                   this.objeto = o.id;
@@ -1179,7 +1195,7 @@ export class Menu implements Subsistema {
         this.opciones = [
           ...c.movimientos.map((m, hueco) => ({
             texto: DATOS.movimientos[m.id]!.nombre,
-            detalle: textoAtaque(m.id, m.pp),
+            detalle: `Actual · ${textoAtaque(m.id, m.pp)}\nNuevo · ${textoAtaque(nuevo.id)}`,
             activa: true,
             elegir: () => {
               o.hueco = hueco;
@@ -1599,8 +1615,12 @@ export class Menu implements Subsistema {
       case 'mapa':
         hijos.push(el('h2', 'menu-encabezado', this.partida.datos.nombre));
         break;
+      case 'sustituir':
+        hijos.push(el('h2', 'menu-encabezado', this.propuesta.nombre ?? 'Dani'),
+          el('p', 'menu-ayuda', `Isla ${this.propuesta.isla ?? 1} · ${this.propuesta.equipo.length} en el equipo. La partida actual pasará a ser la copia anterior.`));
+        break;
       case 'nueva':
-        hijos.push(el('h2', 'menu-encabezado', '¿Empezar una partida nueva?'), el('p', 'menu-ayuda', 'Se borra la partida de este navegador. Si quieres guardarla, expórtala antes desde Opciones.'));
+        hijos.push(el('h2', 'menu-encabezado', '¿Empezar de cero?'), el('p', 'menu-ayuda', 'Esta partida sustituirá la copia anterior. Puedes recuperarla desde la portada.'));
         break;
       case 'equipo':
       case 'mover':
@@ -1617,6 +1637,9 @@ export class Menu implements Subsistema {
         if (o?.detalle) hijos.push(el('p', 'menu-ayuda', o.detalle));
         break;
       }
+      case 'olvidar':
+        for (const linea of o?.detalle?.split('\n') ?? []) hijos.push(el('p', 'menu-ayuda', linea));
+        break;
       default:
         hijos.push(el('h2', 'menu-encabezado', this.titulo.textContent ?? ''));
         if (o?.detalle) hijos.push(el('p', 'menu-ayuda', o.detalle));
@@ -1718,11 +1741,12 @@ export class Menu implements Subsistema {
     const cabeza = el('div', 'menu-cabeza');
     cabeza.append(el('h2', undefined, `${esp.pok ? `Pok${esp.pok} · ` : ''}${esp.nombre}`), el('span', 'menu-nivel', metros(m)), chipsTipo(esp.tipos));
     caja.append(cabeza);
+    caja.append(el('p', 'menu-dato', ALTURAS_REVISADAS.has(id) ? '✓ Altura revisada' : 'Altura pendiente de revisión'));
     if (m !== esp.altura) caja.append(el('p', 'menu-dato', `Cambiada por ti: en el juego mide ${metros(esp.altura)}.`));
     const linea = el('p', 'menu-dato');
     lineaDe(id).forEach((f, i) => {
       if (i) linea.append(' · ');
-      linea.append(el(f === id ? 'strong' : 'span', undefined, `${DATOS.especies[f]!.nombre} ${metros(alturaDe(f))}`));
+      linea.append(el(f === id ? 'strong' : 'span', undefined, `${ALTURAS_REVISADAS.has(f) ? '✓ ' : ''}${DATOS.especies[f]!.nombre} ${metros(alturaDe(f))}`));
     });
     caja.append(linea);
     caja.append(
@@ -1907,10 +1931,13 @@ export class Menu implements Subsistema {
       this.nota.textContent = 'Ese código no es válido. Comprueba que esté entero.';
       return;
     }
-    this.partida.aplicarGuardado(g);
-    this.partida.guardar();
-    this.ctx.eventos.emit('zona:entrar', { zonaId: this.partida.estado.zona });
-    this.cerrar();
+    this.confirmarPartida(g);
+  }
+
+  private confirmarPartida(g: Guardado): void {
+    this.propuesta = g;
+    this.entrada.olvidar();
+    this.abrir('sustituir');
   }
 
   private cerrar(): void {
@@ -1948,7 +1975,7 @@ export class Menu implements Subsistema {
         if (this.pantalla === 'importar') this.importar();
         else this.copiar();
       }
-      if (document.activeElement !== this.area) this.area.focus();
+      if (!this.area.hidden && document.activeElement !== this.area) this.area.focus();
       return;
     }
     let confirmar = this.entrada.consumir('confirmar');
@@ -2060,10 +2087,7 @@ export class Menu implements Subsistema {
  */
 function textoAtaque(id: string, pp?: number): string {
   const m = DATOS.movimientos[id]!;
-  const d = describirMovimiento(m);
-  const tipo = `${TIPO.get(m.tipo || 'comun')?.nombre ?? 'Común'} · ${NOMBRE_CATEGORIA[m.categoria] ?? ''}`;
-  const cifras = [tipo, d.cifras, `PP ${pp === undefined ? m.pp : `${pp}/${m.pp}`}`].filter(Boolean).join(' · ');
-  return `${m.nombre}: ${cifras}.${d.efecto ? ` ${d.efecto}` : ''}`;
+  return `${m.nombre} · ${fichaAtaque(m, TIPO.get(m.tipo || 'comun')?.nombre ?? 'Común', pp)}`;
 }
 
 /**

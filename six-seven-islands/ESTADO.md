@@ -13,7 +13,7 @@ barco, guagua y música por gimnasio (`src/arte/`). Unos 40 % de entrenadores ob
 alturas en el modo desarrollador. Cinco protagonistas elegibles (Óscar el 2026-12-13; falta Germán). Caja de criaturas estilo Pokémon en el ordenador de cada refugio (`core/caja.ts`, `sistemas/menu/pantalla-caja.ts`): 15 cajas de 6×5 huecos libres, color decorativo sin Oscuridad ni Veneno (autor, 2026-12-13). El barco lleva a cualquier isla ya abierta (`core/barco.ts`; autor, 2026-12-13), el rival da un aviso de su tipo al caer su criatura y el repartidor da 60 %/30 %. Acariciar a la compañera (un toque la mira, A la acaricia; `core/mimo.ts`): objeto 5 %, Valía 3 % con tope +5. Bisel en el terreno (`arte/escala.ts`, `sistemas/mundo/terreno.ts`): rampas cortas entre casillas de suelo con desnivel ≤ 0,7.
 En combate y menús (2026-12-10): velocidad ×1,5 y ×2, barra de experiencia animada, subidas y bajadas
 en chips y con la tecla S, controles configurables y desobediencia al 20 %. Brillantes con 12 tonos
-repartidos y estilo A, B (a dos tonos) o C al azar, sin los monocromos (2026-12-11, `herramientas/brillo.py`).
+repartidos y estilo A, B (a dos tonos) o C al azar, sin los monocromos (2026-12-11, `herramientas/brillo.py`). Huir ante una brillante pide confirmación. Si capturas con el equipo lleno, se indica la caja, fila y columna.
 
 ## Siguiente
 

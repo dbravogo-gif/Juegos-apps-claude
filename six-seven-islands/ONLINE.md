@@ -133,9 +133,16 @@ cambiar de casilla y cada uno solo escucha su zona.
   - La clave de cada jugada es el paso, no el turno: tras caer una criatura, un mismo turno lleva dos jugadas
     (sacar otra y atacar).
   - La semilla del combate es su id.
-  - Solo juegan juntos dos con la misma versión de los datos de combate (`versionDatos`, la huella de los datos, en
-    `v` del reto y del jugador); si no, el aviso pide recargar.
-  - Si el otro se va (`f` = fuera) o no manda nada en 120 s, ganas tú, y cuenta como victoria.
+  - El campo `v` del aviso y del equipo incluye la huella de los datos y la versión del protocolo (2).
+    Si difieren, hay que recargar para que ambos apliquen el mismo margen de reconexión.
+  - Al detectar un corte en combate se esperan 20 segundos de reloj real con la pestaña abierta. Si el rival
+    sigue fuera y tú sigues conectado, ganas. Si tú pierdes la conexión, nunca se te da la victoria por la
+    ausencia del otro. El reloj de elección sigue corriendo. Rendirse y rechazar un reto siguen siendo inmediatos.
+  - Al volver, se rearma `onDisconnect`, se retira la marca propia y se continúa en el mismo paso. Cada orden
+    enviada espera confirmación y cada paso del rival se entrega una sola vez. Un rechazo de escritura anula
+    el reto. Con la red disponible, el límite de espera de la jugada del rival sigue siendo 120 segundos.
+  - Pendiente de una solución persistente quedan la recuperación tras cerrar o recargar y la limpieza de
+    sesiones abandonadas por ambos. Las reglas de Firebase y el formato de la partida guardada se mantienen.
 - **La pantalla (`src/sistemas/red/retos.ts`, el modo reto de `src/sistemas/combate/combate.ts`):**
   - En «En línea», cada uno que juega sale como «Retar a X», con su sitio y sus victorias. Al retar se cierra el menú
     y un aviso dice que, si acepta, el combate empieza solo. Elegirlo otra vez cancela el reto; a los 90 s sin
@@ -154,7 +161,7 @@ cambiar de casilla y cada uno solo escucha su zona.
     mismo y las figuras se pisaban.
 - **Decisiones técnicas mías de la pantalla:** sin rival 120 s (no 90) tras mandar tu jugada, ganas; si el combate
   desaparece de la base de datos mientras juegas (lo cerró el otro), queda en nada; lo que ya llegó se resuelve antes.
-- **Probado:** `pruebas-red/reto-en-linea.mjs`, con el emulador y dos navegadores: un reto entero hasta el final
+- **Probado:** `pruebas-red/reto-en-linea.mjs`, con el emulador y dos navegadores: un reto entero con dos cortes seguidos, el primero con una jugada pendiente de envío
   (cada uno con su lado abajo y la misma inicial), un segundo al revés en el que Ana se rinde, y un tercero que Bea
   rechaza. Comprueba que solo suma el que gana, que la lista de «En línea» lo enseña y que no queda ningún combate
   en la base de datos.

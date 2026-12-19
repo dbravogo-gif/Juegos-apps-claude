@@ -52,6 +52,9 @@ export interface Retos {
   unirse(c: string, nombre: string, equipo: string, version: number): Promise<void>;
   /** Escucha todo el combate (`p`, `j`, `t`, `f`). */
   escucharCombate(c: string, cambia: (valor: unknown) => void): () => void;
+  /** La conexión real con la base, incluida una interrupción temporal del wifi. */
+  conexion(cb: (conectado: boolean) => void): () => void;
+  reanudar(c: string, vigente: () => boolean): Promise<void>;
   /** Tu jugada de ese paso (una vez). */
   jugar(c: string, paso: number, texto: string): Promise<void>;
   /** Cómo acabas tú: te rindes, te vas o se desincroniza. */
@@ -118,7 +121,8 @@ export async function conectar(emulador: boolean): Promise<Conexion> {
       },
       escuchar(llega, quita) {
         const r = ref(db, `retos/${uid}`);
-        const fuera = [onChildAdded(r, (s) => llega(s.key!, s.val())), onChildRemoved(r, (s) => quita(s.key!))];
+        const aviso = (s: { key: string | null; val(): unknown }) => llega(s.key!, s.val());
+        const fuera = [onChildAdded(r, aviso), onChildChanged(r, aviso), onChildRemoved(r, (s) => quita(s.key!))];
         return () => fuera.forEach((f) => f());
       },
       async borrarAviso(para, de) {
@@ -130,6 +134,15 @@ export async function conectar(emulador: boolean): Promise<Conexion> {
       },
       escucharCombate(c, cambia) {
         return onValue(ref(db, `combates/${c}`), (s) => cambia(s.val()), () => cambia(null));
+      },
+      conexion(cb) {
+        return onValue(ref(db, '.info/connected'), (s) => cb(s.val() === true));
+      },
+      async reanudar(c, vigente) {
+        const fin = ref(db, `combates/${c}/f/${uid}`);
+        // onDisconnect se consume en cada corte. Hay que armarlo antes de retirar «fuera».
+        await onDisconnect(fin).set('fuera');
+        if (vigente()) await remove(fin);
       },
       async jugar(c, paso, texto) {
         await set(ref(db, `combates/${c}/t/${paso}/${uid}`), texto);

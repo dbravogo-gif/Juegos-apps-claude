@@ -114,6 +114,8 @@ export interface LadoCombate {
 
 export interface EstadoCombate {
   version: 1;
+  /** Movimientos anunciados por cada miembro del equipo del jugador, solo en duelos contra entrenadores. */
+  vistosIA?: Record<number, string[]>;
   rng: EstadoRng;
   turno: number;
   salvaje: boolean;
@@ -213,7 +215,7 @@ export type Evento =
   /** `tope`: el nivel que frenó la experiencia (se llevó menos de lo que le tocaba). */
   | { tipo: 'experiencia'; indice: number; nombre: string; cantidad: number; subidas: SubidaNivel[]; repartida?: true; tope?: number }
   | { tipo: 'objetoUsado'; lado: IdLado; objeto: string; objetivo: number | null }
-  | { tipo: 'captura'; exito: boolean; sacudidas: number }
+  | { tipo: 'captura'; presa: Ref; objeto: string; exito: boolean; sacudidas: number }
   | { tipo: 'huida'; exito: boolean }
   | { tipo: 'reemplazoPendiente'; ref: Ref }
   /** Va a salir una del rival, de este tipo (el primero): puedes cambiar la tuya antes (`responderOferta`). */
@@ -253,6 +255,8 @@ export interface ParametrosCombate {
   campo?: Campo;
   /** Las criaturas del lado 0 desde este índice son de un aliado que maneja la IA. */
   aliadoDesde?: number;
+  /** Si se enfrentan dos entrenadores distintos, dónde empieza el equipo del segundo. */
+  segundoRivalDesde?: number;
   /** Los índices de las activas al empezar, por lado (si no, las primeras en pie). */
   activosIniciales?: [number[], number[]];
 }
@@ -279,8 +283,8 @@ export const PROB_PARALISIS = 25;
  */
 export const PROB_DESOBEDIENCIA = 20;
 
-const etapasCero = (): Etapas => ({ fuerza: 0, escudo: 0, magia: 0, resMagica: 0, celeridad: 0 });
-const volatilCero = (): Volatil => ({ protegido: false, usosProteger: 0, retrocede: false, actuado: false });
+export const etapasCero = (): Etapas => ({ fuerza: 0, escudo: 0, magia: 0, resMagica: 0, celeridad: 0 });
+export const volatilCero = (): Volatil => ({ protegido: false, usosProteger: 0, retrocede: false, actuado: false });
 const vivo = (c: Criatura | undefined): c is Criatura => !!c && c.vida > 0;
 const otro = (lado: IdLado): IdLado => (lado === 0 ? 1 : 0);
 
@@ -322,6 +326,11 @@ export function refsVivas(e: EstadoCombate, lado: IdLado): Ref[] {
     .filter((ref) => vivo(criaturaEn(e, ref)));
 }
 
+// Solo las salvajes que siguen en pie pueden perderse al huir.
+export function hayBrillanteSalvaje(e: EstadoCombate): boolean {
+  return e.salvaje && refsVivas(e, 1).some((ref) => criaturaEn(e, ref)?.brillante);
+}
+
 /** Índices del equipo que pueden salir al campo en un cambio. */
 export function banquillo(e: EstadoCombate, lado: IdLado): number[] {
   const l = e.lados[lado];
@@ -351,7 +360,7 @@ function sinPP(c: Criatura): boolean {
   return c.movimientos.every((m) => m.pp <= 0);
 }
 
-function celeridadEfectiva(e: EstadoCombate, ref: Ref, datos: DatosJuego): number {
+export function celeridadEfectiva(e: EstadoCombate, ref: Ref, datos: DatosJuego): number {
   const c = criaturaEn(e, ref);
   if (!c) return 0;
   const v = calcularEstadisticas(c, datos).celeridad * multiplicadorEtapa(e.lados[ref.lado].etapas[ref.hueco].celeridad);
@@ -378,6 +387,7 @@ export function iniciarCombate(p: ParametrosCombate, datos: DatosJuego): Resulta
       control: p.control[l],
       participantes: activos.filter((i) => !(l === 0 && p.aliadoDesde !== undefined && i >= p.aliadoDesde)),
       ...(l === 0 && p.aliadoDesde !== undefined ? { aliadoDesde: p.aliadoDesde } : {}),
+      ...(l === 1 && p.segundoRivalDesde !== undefined ? { aliadoDesde: p.segundoRivalDesde } : {}),
     } satisfies LadoCombate;
   }) as [LadoCombate, LadoCombate];
   const e: EstadoCombate = {
@@ -518,14 +528,26 @@ export function resolverTurno(estado: EstadoCombate, decisiones: Decisiones, dat
   const ev: Evento[] = [];
   e.turno += 1;
 
+  // Ambos deciden sobre la posición inicial. Una transformación elegida este turno todavía
+  // es secreta. Solo se comparte el generador de la copia para conservar el orden de tiradas.
+  const alDecidir = { ...estado, turno: e.turno, rng: e.rng };
   const turnos: Turno[] = [];
   for (const lado of [0, 1] as IdLado[]) {
     const l = e.lados[lado];
     // La IA decide por el lado que maneja y por las criaturas del aliado (dos contra dos con un amigo).
     const decideIA = (hueco: number) => l.control === 'ia' || delAliado(l, l.activos[hueco]!);
+    let primeraOrden: Accion | undefined;
     const acciones: (Accion | null | undefined)[] =
       l.control === 'ia' || l.aliadoDesde !== undefined
-        ? l.activos.map((_, hueco) => (decideIA(hueco) ? (vivo(criaturaEn(e, { lado, hueco })) ? elegirAccionIA(e, { lado, hueco }, datos) : null) : (decisiones[lado]?.[hueco] ?? null)))
+        ? l.activos.map((_, hueco) => {
+            if (!decideIA(hueco)) return decisiones[lado]?.[hueco] ?? null;
+            const ref = { lado, hueco };
+            if (!vivo(criaturaEn(e, ref))) return null;
+            const accion = elegirAccionIA(alDecidir, ref, datos, primeraOrden);
+            // Compartir exclusivamente una decisión del propio entrenador. Nunca la orden de un jugador.
+            if (lado === 1 && l.control === 'ia' && !e.salvaje && hueco === 0) primeraOrden = accion;
+            return accion;
+          })
         : (decisiones[lado] ?? []);
     validarDecisiones(e, lado, acciones, datos);
     for (const ref of refsVivas(e, lado)) {
@@ -675,7 +697,7 @@ function actuar(e: EstadoCombate, ref: Ref, a: Accion, datos: DatosJuego, ev: Ev
           },
           e.rng,
         );
-        ev.push({ tipo: 'captura', ...r });
+        ev.push({ tipo: 'captura', presa: presaRef, objeto: a.objeto, ...r });
         if (r.exito) {
           e.capturada = structuredClone(presa);
           terminar(e, 'captura', ev);
@@ -796,6 +818,11 @@ function ejecutarMovimiento(
   const mov = movimientoUsado(c, indice, datos);
   if (mov !== EMPUJON) c.movimientos[indice].pp -= 1;
   ev.push({ tipo: 'usa', ref, nombre, movimiento: mov.id });
+  if (ref.lado === 0 && !e.salvaje && e.lados[1].control === 'ia' && mov !== EMPUJON) {
+    const indiceEquipo = e.lados[0].activos[ref.hueco];
+    const vistos = ((e.vistosIA ??= {})[indiceEquipo] ??= []);
+    if (!vistos.includes(mov.id)) vistos.push(mov.id);
+  }
   const efectos = mov.efectos ?? [];
 
   if (efectos.some((f) => f.tipo === 'proteger')) {
@@ -1084,7 +1111,7 @@ function prepararReemplazos(e: EstadoCombate, datos: DatosJuego, ev: Evento[]): 
       }
       disponibles -= 1;
       if (l.control === 'ia' || aliado) {
-        const indice = elegirReemplazoIA(e, lado, libres, datos);
+        const indice = elegirReemplazoIA(e, lado, libres, datos, hueco);
         if (seOfreceCambio(e, lado, aliado)) {
           e.oferta = { ref, indice };
           ev.push({ tipo: 'ofreceCambio', tipoRival: datos.especies[l.equipo[indice].especie].tipos[0] });

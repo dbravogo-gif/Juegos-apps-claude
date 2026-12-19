@@ -29,6 +29,7 @@ async function jugador(nombre, x, especie) {
   const p = await ctx.newPage();
   p.on('pageerror', (e) => console.log(`[${nombre}] error:`, e.message));
   p.on('console', (m) => m.type() === 'warning' && /reto/.test(m.text()) && console.log(`[${nombre}]`, m.text()));
+  await p.addInitScript(() => performance.setResourceTimingBufferSize(8000));
   await p.goto(`${JUEGO}?nueva&emulador`);
   await p.waitForFunction(() => window.__JUEGO__, null, { timeout: 90000 });
   // La misma inicial en los dos y una más distinta delante; la de Bea, casi sin vida (el reto cura a todas).
@@ -75,6 +76,33 @@ console.log('Bea tras contestar:', await modo(b.p), JSON.stringify(await b.p.eva
 await esperar(a.p, () => window.__JUEGO__.estado().modo === 'combate', null, 30000);
 await esperar(b.p, () => window.__JUEGO__.estado().modo === 'combate', null, 30000);
 console.log('empieza el combate en los dos');
+
+// Dos cortes en el mismo reto. El primero con una jugada pendiente y el segundo tras recuperar el canal.
+await esperar(a.p, () => !document.querySelector('.combate-menu')?.hidden, null, 60000);
+const conexion = async (conectar) => a.p.evaluate(async (conectar) => {
+  const recurso = (nombre) => performance.getEntriesByType('resource').find((e) => e.name.includes('/' + nombre + '.js?')).name;
+  const { getApps } = await import(recurso('firebase_app'));
+  const { getDatabase, ref, goOnline, goOffline } = await import(recurso('firebase_database'));
+  const base = getDatabase(getApps().find((app) => app.name.startsWith('six-seven-')));
+  if (!ref(base).toString().includes('127.0.0.1:9000')) throw new Error('Solo se prueba en el emulador');
+  (conectar ? goOnline : goOffline)(base);
+}, conectar);
+for (let corte = 1; corte <= 2; corte++) {
+  await conexion(false);
+  await esperar(a.p, () => /Reconectando/.test(document.body.innerText), null, 10000);
+  await esperar(b.p, () => /Rival sin conexión|Esperando a que vuelva/.test(document.body.innerText), null, 10000);
+  if (corte === 1) {
+    await a.p.keyboard.press('Enter', {delay: 150});
+    await a.p.waitForTimeout(500);
+    await a.p.keyboard.press('Enter', {delay: 150});
+    await esperar(a.p, () => document.querySelector('.combate-texto')?.textContent.includes('Reconectando'), null, 6000);
+  }
+  await conexion(true);
+  await esperar(a.p, () => !/Reconectando/.test(document.body.innerText), null, 10000);
+  await esperar(b.p, () => !/Rival sin conexión|Esperando a que vuelva/.test(document.body.innerText), null, 10000);
+  if ((await modo(a.p)) !== 'combate' || (await modo(b.p)) !== 'combate') throw new Error('Se interrumpió el reto');
+  console.log('Corte', corte, 'superado en los dos navegadores');
+}
 
 // Cada uno, cuando le sale el menú: Luchar y el primer ataque (o la primera que pueda salir).
 let fotoHecha = false;

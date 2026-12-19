@@ -13,8 +13,9 @@ falle o no te guste.
 2. **Tus 4 fósiles** (8 formas: uno sin evolución, dos con una y uno con dos), como las demás criaturas
    (`Pok N. Nombre`, imagen o .glb) en la carpeta [meshy](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/criaturas/meshy),
    y dime cuáles son. Los revive el informático del museo de Lanzarote.
-3. **La segunda opinión de ChatGPT sobre el combate visual:** pégale `ANIMACIONES-ATAQUE.md` y la foto del combate
-   que te pasé, y pásame lo que conteste. La entrega 1 la espera.
+3. **[Probar Marejada en el laboratorio](https://dbravogo-gif.github.io/Juegos-apps-claude/six-seven-islands/?laboratorio=marejada).**
+   Elige 1 para Topetazo, 2 para la ola y 3 para Tiniebla. Con V cambias la velocidad y con F simulas fallo
+   o inmunidad. Marejada y Tiniebla siguen en pruebas. La versión de agua con forma de haz se ha descartado.
 4. **Probar lo nuevo** (sección 3), empezando por el online con un amigo.
 5. **La clave de Meshy que se escribió en el chat:** bórrala en Meshy y crea otra; me la das con el formulario
    seguro, como la otra vez.
@@ -31,6 +32,7 @@ Cada cosa, a su enlace, con el nombre que se indica.
 | 14 sonidos cortos de ataque (la lista, en `ANIMACIONES-ATAQUE.md`) | [ataques](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/sonidos/ataques) | El de la lista |
 | Música de Pixabay, tal cual se descarga: combates normales, importantes y ciudades. Y **el enlace de Pixabay de la del gimnasio Eléctrico**, en el chat, para los créditos | `src/assets/musica/LEEME.md` | La carpeta de cada una |
 | Iniciales acercándose y oliendo la mano (la cría, forma 1 de cada una) | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Inicial agua oler», «Inicial roca oler»… |
+| [Plan de fondos](fondos/LEEME.md#plan-de-fondos-pendientes) · 11 legendarias con fondo propio, paisajes y combates importantes opcionales. Empezar por Quetzaón y Hieltitan. | [Subir fondos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/fondos) | Por ejemplo, `Fondos Combate Pok148 Quetzaón.webp` |
 | Fondos de combate repintados por R8, sin letreros ni marcas reales: el terrero (gc-terrero: «Federación de Lucha», «Gimnasio Municipal», patrocinadores), la evolución de Lucha (carteles y escudos), la de Aire («Whirlwind») y la de Roca (rótulos en inglés) | [fondos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/fondos) | «Fondos Combate <paisaje>» |
 | Opcional: estatua del mono para el museo, en arenisca con su pedestal bajo (mientras, sale su 3.ª forma en piedra) | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Estatua fuego mono» |
 | Los modelos de la sección 2 (la pescadora, opcional) | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | El de la tabla |
@@ -89,10 +91,36 @@ lo que falle o no te guste.
   demasiado deprisa o algo es muy caro o muy barato, dímelo.
 - **Los FPS:** con `?depurar`, en tu portátil más flojo y en los de tus amigos.
 
-## 4. Definido, pendiente de desarrollo de Claude
+## 4. Definido, pendiente de desarrollo de Codex y Claude
 
 Tú no haces nada aquí: es lo ya decidido que me toca construir.
 
+- **Codex y Claude · revisar los tipos al recibir cada lote de imágenes.** Quien integre el lote revisará
+  cada Pok por separado, incluidas las evoluciones, variantes y sustituciones. Identificará la imagen por
+  número y nombre, contrastará el diseño con la última decisión del autor, el plan y los datos del juego, y
+  anotará el tipo principal y el secundario (o «sin secundario») de cada forma. Si hay dudas, dejará esa
+  forma pendiente y planteará una propuesta al autor antes de cambiar sus tipos. No se heredan por defecto
+  los de la criatura anterior ni los de toda la línea.
+  - Al cerrar el lote, dejar aquí el resultado por Pok, con los tipos confirmados y cualquier discrepancia
+    pendiente. Sincronizar la fuente del plan, sus documentos y los datos generados de las formas integradas.
+    Verificar que todas las imágenes del lote tienen una entrada y que los tipos del juego coinciden con lo acordado.
+  - **Primera revisión pendiente** · Pok181 y Pok182, posible sustitución de Cochinilla por dos formas
+    Espectral sin secundario (propuesta). Pok187, Oscuridad/Ancestral según la tabla de esta sección.
+    Contrastar las tres formas con sus imágenes cuando lleguen.
+- **Fondos exclusivos.** Codex o Claude integrará cada ilustración por encuentro, con el fondo normal de la
+  zona como alternativa. [Lista de fondos, escenas y comprobaciones](fondos/LEEME.md#plan-de-fondos-pendientes).
+- **Fase final de rendimiento, después de las mejoras.** Medir antes de optimizar. En la compilación
+  de referencia `7123eee` hay 203,45 MiB de archivos, de los que 185,72 MiB están en `modelos/`.
+  La descarga inicial se mide aparte. Repetir las mediciones con el juego terminado.
+  1. Comparar arranque en frío y con caché, viajes entre islas, primer combate y combates repetidos.
+     Anotar bytes transferidos, tiempos de carga, tirones y memoria antes y después de repetir el recorrido.
+  2. Revisar modelos, texturas, audio, fondos y código de arranque. Probar compresión en diez criaturas
+     representativas. Comprobar materiales, animaciones, color de las brillantes y recuperación de cargas fallidas.
+  3. Medir llamadas de dibujo, triángulos y tiempo por fotograma en la caldera del Fuego, los Roques,
+     Garajonay y combates dobles. Contrastar con el presupuesto de escritorio de `ARCHITECTURE.md`.
+  4. Aplicar primero los cambios con mayor beneficio medido, de uno en uno. Conservar originales y
+     comparar la misma escena, resolución y calidad. Validar partidas, tiempos de juego, WebGL2 y WebGPU
+     en equipos compatibles. Registrar resultados y revertir cualquier regresión.
 - **El Hierro, épica:** la isla y su gimnasio, con muchas estructuras y monumentos de dioses, historias antiguas,
   dragones y ancestrales. El gimnasio no tiene mecánica especial: es difícil en sí, con acertijos bastante fáciles
   pero bonitos. Además, sus reliquias y la de Taganana, Soulbiter (antes de la Liga) y Abisnoon (Radazul, tras ella).
@@ -117,8 +145,7 @@ Tú no haces nada aquí: es lo ya decidido que me toca construir.
   lineal). La Velocidad sube con un tope, para que no se dispare.
 - **Créditos de la música:** las cuatro de gimnasio son las que propuse (Afro percussion loop 2, Missing in wind,
   Intense Taiko War Drums y Deep Water Adventure).
-- **Lo siguiente, en orden:** Guayota (con su .glb), los fósiles (con tus archivos), la entrega 1 del combate visual
-  (con la opinión de ChatGPT) y el online con un amigo en 2 contra 2 (O5).
+- **Lo siguiente, en orden:** Guayota (con su .glb), los fósiles (con tus archivos), la revisión de los tres ataques del laboratorio y el online con un amigo en 2 contra 2 (O5).
 
 **Cerrado sin cambios:** Óscar es solo un protagonista elegible; Corralejo, Morro Jable y Los Gigantes siguen de
 pueblo; la caja de criaturas se queda como está; los números de Pokédex que cambié el 2026-12-11 valen; todo lo

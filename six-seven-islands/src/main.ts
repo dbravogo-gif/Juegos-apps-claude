@@ -56,7 +56,10 @@ async function arrancar(): Promise<void> {
 
   const camara = new PerspectiveCamera(30, window.innerWidth / window.innerHeight, 0.5, 200);
   const motor = new Motor(new Scene(), camara, nivel, semilla);
-  await motor.iniciar(parametros.has('vitrina') ? VITRINA : parametros.has('catalogo') ? CATALOGO : parametros.has('animaciones') ? ANIMACIONES : JUEGO);
+  if (parametros.has('laboratorio')) {
+    const { Laboratorio } = await import('./sistemas/combate/laboratorio');
+    await motor.iniciar([Render, Laboratorio]);
+  } else await motor.iniciar(parametros.has('vitrina') ? VITRINA : parametros.has('catalogo') ? CATALOGO : parametros.has('animaciones') ? ANIMACIONES : JUEGO);
 
   window.addEventListener('resize', () => motor.redimensionar(window.innerWidth, window.innerHeight));
 

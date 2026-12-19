@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { SALAS_LIGA } from '../src/data/liga';
 import { ISLA_1 } from '../src/data/isla1';
 import { ISLA_2 } from '../src/data/isla2';
 import { ISLA_3 } from '../src/data/isla3';
@@ -16,6 +17,17 @@ describe('música grabada', () => {
     expect(listaPara({ modo: 'combate', entrenador: 'lider-gimnasio' })).toBe('importante');
     expect(listaPara({ modo: 'combate', entrenador: 'pescador-famara' })).toBe('combate');
     expect(listaPara({ modo: 'combate', entrenador: null })).toBe('combate');
+  });
+
+  it('reserva la música importante para los siete pisos y la final de la Liga', () => {
+    const rivales = SALAS_LIGA.flatMap(s => s.personajes.filter(p => p.entrenador).map(p => p.id));
+    expect(rivales).toHaveLength(8);
+    for (const entrenador of rivales) {
+      expect(listaPara({ modo: 'combate', entrenador }), entrenador).toBe('importante');
+    }
+    for (const entrenador of ['aspirante-cumbre-1', 'aspirante-cumbre-2', 'amigo-muelle', 'reto']) {
+      expect(listaPara({ modo: 'combate', entrenador }), entrenador).toBe('combate');
+    }
   });
 
   it('con el almendrado no cambia lo que suena', () => {

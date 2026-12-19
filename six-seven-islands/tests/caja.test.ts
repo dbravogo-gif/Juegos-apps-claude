@@ -12,6 +12,7 @@ import { DATOS_COMBATE_PRUEBA as DATOS } from '../src/data/combate-prueba';
 import { ISLAS } from '../src/data/islas';
 import { TIPOS } from '../src/data/tipos';
 import { COLUMNAS_CAJA, FILAS_CAJA } from '../src/core/caja';
+import { avisoCaja } from '../src/sistemas/combate/aviso-caja';
 import { TIPOS_DE_CAJA, lugarDe, moverCursor, posicionInicial, tipoDeCaja, type Posicion } from '../src/sistemas/menu/pantalla-caja';
 
 const rng = crearRng(7);
@@ -94,6 +95,17 @@ describe('huecos y cajas', () => {
     expect(r.caja[1]!.nivel).toBe(3);
     expect(r.caja[1]!.vida).toBeGreaterThan(1);
     expect(guardarCapturada([una()], [], una(3), DATOS).aCaja).toBe(false);
+  });
+
+  it('el aviso de la brillante coincide con el hueco real, incluso al abrir otra caja', () => {
+    const brillante = { ...una(), brillante: true as const };
+    const equipo = equipoDe(MAX_EQUIPO);
+    const caja: Hueco[] = equipoDe(HUECOS_POR_CAJA * CAJAS_MINIMAS);
+    expect(avisoCaja(caja, 'Cronti', true)).toContain('✦ Cronti brillante va a la caja 16 del refugio (fila 1, columna 1)');
+    expect(guardarCapturada(equipo, caja, brillante, DATOS).caja[caja.length]?.brillante).toBe(true);
+    caja[HUECOS_POR_CAJA + COLUMNAS_CAJA + 2] = null;
+    expect(avisoCaja(caja, 'Cronti', true)).toContain('caja 2 del refugio (fila 2, columna 3)');
+    expect(avisoCaja(caja, 'Cronti', false)).not.toContain('brillante');
   });
 
   it('el primer hueco libre y la caja compactada', () => {

@@ -1,6 +1,7 @@
 // El guardado (F10): guardar y cargar da el mismo estado, el código exportado se importa igual y
 // lo que no es un guardado válido no se carga.
 import { describe, expect, it } from 'vitest';
+import { ArchivoPartida } from '../src/sistemas/partida/archivo';
 import { deserializar, exportarCodigo, importarCodigo, refugiosAlViajar, reubicar, serializar, VERSION_GUARDADO, type Guardado } from '../src/core/guardado';
 import { crearExploracion } from '../src/core/explorar';
 import { construirMundo } from '../src/core/mundo';
@@ -62,5 +63,96 @@ describe('guardado', () => {
     const vuelta = refugiosAlViajar(ida.refugios, 2, 'refugio-morro', 1, 'casa-jugador');
     expect(vuelta.ultimo).toBe('refugio-capital');
     expect(refugiosAlViajar(vuelta.refugios, 1, 'refugio-capital', 2, 'refugio-corralejo').ultimo).toBe('refugio-morro');
+  });
+});
+
+describe('copias locales y protección del progreso', () => {
+  function preparar(g = ejemplo()) {
+    const datos = new Map([['partida', serializar(g)]]);
+    let fallo = '';
+    const almacenamiento = {
+      getItem: (k: string) => datos.get(k) ?? null,
+      setItem(k: string, v: string) {
+        if (fallo === k) throw new Error('Cuota llena');
+        datos.set(k, v);
+      },
+      removeItem(k: string) { datos.delete(k); },
+    };
+    const abrir = () => {
+      const archivo = new ArchivoPartida('partida', () => almacenamiento);
+      archivo.leer();
+      return archivo;
+    };
+    return { archivo: abrir(), abrir, datos, bloquear: (k: string) => { fallo = k; } };
+  }
+
+  it('si no cabe un viaje, conserva el origen, avisa y permite reintentar', () => {
+    const { archivo, datos, bloquear } = preparar();
+    const anterior = datos.get('partida');
+    const destino = { ...ejemplo(), isla: 2 };
+    bloquear('partida');
+    expect(archivo.guardar(destino)).toBe(false);
+    expect(archivo.aviso).toContain('Exportar');
+    expect(datos.get('partida')).toBe(anterior);
+    bloquear('');
+    expect(archivo.guardar(destino)).toBe(true);
+    expect(archivo.aviso).toBe('');
+    expect(archivo.copia()).toEqual(deserializar(anterior!));
+  });
+
+  it('conserva la partida anterior al importar incluso tras autoguardar y cerrar', () => {
+    const { archivo, abrir } = preparar();
+    const antes = { ...ejemplo(), nombre: 'Inés', dinero: 700 };
+    const despues = { ...ejemplo(), isla: 3 };
+    expect(archivo.sustituir(despues, antes)).toBe(true);
+    const otra = abrir();
+    expect(otra.guardar({ ...despues, dinero: 25 })).toBe(true);
+    expect(otra.copia()).toEqual(antes);
+    expect(otra.sustituir(antes)).toBe(true);
+    expect(abrir().leer()).toEqual(antes);
+    expect(otra.copia()?.dinero).toBe(25);
+  });
+
+  it('si falla la copia o la importación no pierde ni la actual ni la recuperable', () => {
+    const { archivo, datos, bloquear } = preparar();
+    expect(archivo.sustituir({ ...ejemplo(), nombre: 'Luz' })).toBe(true);
+    const originales = new Map(datos);
+    for (const k of ['partida:anterior', 'partida']) {
+      bloquear(k);
+      expect(archivo.sustituir({ ...ejemplo(), nombre: 'Sol' })).toBe(false);
+      expect(datos).toEqual(originales);
+    }
+  });
+
+  it('una partida nueva no elimina la copia, tampoco al volver a entrar', () => {
+    const g = ejemplo();
+    const { archivo, abrir } = preparar(g);
+    expect(archivo.sustituir(null)).toBe(true);
+    const otra = abrir();
+    expect(otra.leer()).toBeNull();
+    expect(otra.guardar({ ...g, nombre: 'Ada' })).toBe(true);
+    expect(abrir().copia()).toEqual(g);
+  });
+
+  it('no pisa el progreso de otra pestaña al cerrar', () => {
+    const { archivo, abrir } = preparar();
+    const otra = abrir();
+    expect(otra.guardar({ ...ejemplo(), dinero: 93 })).toBe(true);
+    expect(archivo.guardar(ejemplo())).toBe(false);
+    expect(abrir().leer()?.dinero).toBe(93);
+    expect(archivo.aviso).toContain('pestaña');
+  });
+
+  it('no sustituye automáticamente datos ilegibles ni acepta un código incompleto', () => {
+    const { datos, abrir } = preparar();
+    datos.set('partida', '{roto');
+    const archivo = abrir();
+    expect(archivo.guardar(ejemplo())).toBe(false);
+    expect(datos.get('partida')).toBe('{roto');
+    const g = ejemplo();
+    expect(importarCodigo(exportarCodigo(g).slice(0, -6))).toBeNull();
+    expect(deserializar(JSON.stringify({ ...g, caja: [42] }))).toBeNull();
+    expect(deserializar(JSON.stringify({ ...g, equipo: [null] }))).toBeNull();
+    expect(deserializar(JSON.stringify({ ...g, explorar: { ...g.explorar, condiciones: null } }))).toBeNull();
   });
 });

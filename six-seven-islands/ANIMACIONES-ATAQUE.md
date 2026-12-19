@@ -1,10 +1,42 @@
 # El combate visual: plan (2026-12-15)
 
+[Guía de implementación, ajustes del autor y reparto de los 162 ataques](GUIA-ANIMACIONES.md)
+
 **Aprobado por el autor el 2026-12-15**, después de lo corto de la Liga y los pueblos y antes del online.
 
 Pedido del autor (2026-12-15): animaciones para los ataques, «2 o 3 para los de fuego, otras 2 o 3 para los
 físicos…». Después pasó un análisis de ChatGPT con sus comentarios. Este plan junta las dos cosas,
 corregido contra el código.
+
+Antes de terminar cualquier ataque, aplicar la [norma visual de revisión](GUIA-ANIMACIONES.md#norma-visual-para-dar-por-terminado-un-ataque) a cada variante en movimiento.
+
+## Primera prueba jugable · 17 de diciembre
+
+[Abrir el laboratorio en Marejada](https://dbravogo-gif.github.io/Juegos-apps-claude/six-seven-islands/?laboratorio=marejada).
+Solo carga la escena de prueba con Punchemo, Pitohui y Camwee. La criatura y el ataque se eligen por separado
+para comprobar las animaciones. La prueba no altera los movimientos que aprende cada una, no lee la partida
+ni se conecta a Firebase.
+
+| Control | Qué se ve |
+| --- | --- |
+| 1 · Topetazo | El cuerpo se recoge, embiste y vuelve. Al impactar, la rival retrocede. |
+| 2 · Marejada | Una ola translúcida avanza por el suelo, rompe y deja espuma. Si hay inmunidad se abre antes del contacto. |
+| 3 · Tiniebla | Tres velos oscuros giran alrededor de la cabeza de la rival sin producir daño. |
+| C y F | Cambiar de criatura y alternar acierto, fallo e inmunidad. |
+| V | Alternar velocidad normal, doble y cámara lenta a un cuarto de velocidad. |
+| Espacio, coma y punto | Pausar o continuar y revisar la escena en pasos de 1/30 de segundo. |
+| R y Esc | Repetir y volver al reposo. |
+
+En combate se activan los **ataques de contacto**. La animación lee los eventos del turno ya resuelto.
+El sonido del golpe y la barra de vida coinciden con el impacto. Pálpito conserva la concentración antes de
+embestir. [Comparar con el movimiento anterior](https://dbravogo-gif.github.io/Juegos-apps-claude/six-seven-islands/?combate-clasico).
+Este enlace abre el juego normal.
+
+**Marejada y las señales de estado ya están en combate.** G cambia de grupo en el laboratorio y las teclas 4 a 9 abren las seis primeras familias. La primera versión de agua en forma de haz queda
+descartada por el autor. La escena de laboratorio es silenciosa. Quedan la validación del aspecto y los
+sonidos, el trabajo por tipo, los gestos por vértice, los modelos con esqueleto y las pruebas en WebGPU.
+La tabla de abajo sigue describiendo el plan de cada ataque. La etiqueta de familia «chorro» de Marejada
+se interpreta como una ola tanto en la prueba como en la partida.
 
 ## Decidido (autor y ChatGPT)
 
@@ -144,19 +176,13 @@ src/arte/efectos/
   formas.ts        contacto, proyectil, chorro, vertical, aura, campo e interacción
   tipos.ts         la forma y el color de los 17 tipos
 src/data/presentacion-ataques.ts   los retoques de la tabla de los 156 (entrega 0; la regla, en src/core/presentacion.ts)
-src/sistemas/laboratorio/          ?laboratorio, cargado aparte
+src/sistemas/combate/laboratorio.ts   ?laboratorio, cargado aparte
 ```
 
 ## Lo que puedes hacer tú (y me ahorra créditos)
 
-1. **Ahora, la segunda opinión de ChatGPT.** Me pidió que le lleváramos tres cosas: el informe, una captura del
-   combate actual y la estructura de carpetas. Las tres están aquí: este archivo, con la revisión y la
-   estructura, y la foto, que te paso en el chat. Pégale este archivo y la foto. Lo que te conteste,
-   pásamelo antes de la entrega 1.
-2. **Ahora: `?animaciones`, de 1 a 5.** Ahora la pregunta es más pequeña. Ninguna de las 163 criaturas tiene
-   esqueleto, así que todo irá con movimiento procedural. Tu nota solo decide si vale la pena ponérselo a
-   unas pocas especiales (las iniciales finales y las legendarias). Eso lo harías tú en Meshy: según su
-   documentación, el esqueleto de humanoides y cuadrúpedos es gratis.
+1. **Prueba visual.** El laboratorio permite revisar los tres ejemplos sin avanzar la aventura.
+2. **Esqueletos.** La comparación en `?animaciones` sigue separada de las pruebas de ataques.
 3. **Ahora: corrige la tabla de formas por tipo** si algo no te convence.
 4. **Cuando puedas, 14 sonidos cortos** (menos de 1,5 s; de Pixabay o CC0), uno por cosa:
    - proyectil: un silbido corto;

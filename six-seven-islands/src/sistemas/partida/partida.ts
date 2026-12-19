@@ -36,9 +36,10 @@ import { sortearEncuentro } from '../../core/encuentros';
 import { lanzar, PAUSA_PESCADO, pasoPesca, terminada, textoPesca, type EstadoPesca } from '../../core/pesca';
 import { perdidaPorDerrota } from '../../core/economia';
 import { crearRng, elegir } from '../../core/rng';
+import { ArchivoPartida } from './archivo';
 import { claveGuardado, esCodigoDesarrollador } from '../../core/desarrollador';
 import { avanzarEscena, empezar, escenaEn, vista, type EnCurso } from '../../core/drama';
-import { VERSION_GUARDADO, cambiarRetiradas, deserializar, refugioTrasPerder, refugiosAlViajar, reubicar, serializar, type Guardado, type Origenes } from '../../core/guardado';
+import { VERSION_GUARDADO, cambiarRetiradas, refugioTrasPerder, refugiosAlViajar, reubicar, type Guardado, type Origenes } from '../../core/guardado';
 import type { Criatura } from '../../core/modelo';
 import { DATOS_COMBATE_PRUEBA as DATOS, ESPECIE_INICIAL, ESPECIES_RETIRADAS, MOCHILA_INICIAL } from '../../data/combate-prueba';
 import type { Ctx, Subsistema } from '../../motor/motor';
@@ -206,9 +207,7 @@ export class Partida implements Subsistema {
   /** Modo desarrollador (autor, 2026-11-19): con su partida aparte y su menú. */
   readonly desarrollador = leerModoDesarrollador();
   /** Dónde se guarda esta partida: la del modo desarrollador no pisa la normal. */
-  private get clave(): string {
-    return claveGuardado(this.desarrollador);
-  }
+  readonly archivo = new ArchivoPartida(claveGuardado(this.desarrollador));
   /** Las que han subido de nivel fuera del combate (el almendrado): evolucionan al ganar el siguiente. */
   readonly subidasFuera = new Set<string>();
   /** Si hay una partida guardada que se pueda continuar (para la portada). */
@@ -218,8 +217,8 @@ export class Partida implements Subsistema {
     this.ctx = ctx;
     this.entrada = ctx.get<Entrada>('entrada');
     // Primero, en qué isla está la partida guardada: de ella sale todo lo demás.
-    const nueva = new URLSearchParams(location.search).has('nueva');
-    const guardada = nueva ? null : this.leerGuardado();
+    // Incluso con ?nueva, una partida existente debe pasar por la confirmación de la portada.
+    const guardada = this.archivo.leer();
     this.datos = ISLAS[guardada?.isla ?? 1] ?? LANZAROTE;
     this.ultimoRefugio = this.datos.refugio;
     this.mundo = construirMundo(this.datos.def);
@@ -242,13 +241,13 @@ export class Partida implements Subsistema {
       this.estado.zona = this.mundo.casillas.get(puerta)!.zona;
       entrar(this.estado, sala, this.interiores.get(sala)!);
     }
-    // Se sigue donde se dejó, salvo con ?nueva. Sin partida guardada, se empieza en la portada
+    // Se sigue donde se dejó. Sin partida guardada, se empieza en la portada
     // (elegir persona y nombre). En Safari, se pide que no se borre lo guardado.
     if (guardada) this.aplicarGuardado(guardada);
     this.hayGuardado = guardada !== null;
     // Sin partida, la portada. Con ?portada (al volver al menú), también, encima de la partida
     // cargada: «Continuar» sigue donde estaba.
-    if (!guardada || new URLSearchParams(location.search).has('portada')) this.modo = 'titulo';
+    if (!guardada || new URLSearchParams(location.search).has('portada') || new URLSearchParams(location.search).has('nueva')) this.modo = 'titulo';
     void navigator.storage?.persist?.().catch(() => undefined);
     // Al cerrar u ocultar la pestaña se guarda, para no perder los últimos pasos. En combate no:
     // el combate no se guarda a medias y vale lo guardado al empezarlo.
@@ -319,17 +318,13 @@ export class Partida implements Subsistema {
     return this.capturadas;
   }
 
-  guardar(): void {
-    if (this.modo === 'titulo' || this.borrada) return;
+  guardar(): boolean {
+    if (this.modo === 'titulo' || this.borrada) return false;
     this.pasosSinGuardar = 0;
-    try {
-      localStorage.setItem(this.clave, serializar(this.guardado()));
-      this.ctx.eventos.emit('guardado:hecho', {});
-    } catch {
-      // Sin almacenamiento (ventana privada, cuota llena): se sigue jugando sin guardar.
-    }
+    if (!this.archivo.guardar(this.guardado())) return false;
+    this.ctx.eventos.emit('guardado:hecho', {});
+    return true;
   }
-
 
   /** Las islas a las que el barco puede llevar desde aquí: las desbloqueadas (core/barco.ts). */
   destinosBarco(): number[] {
@@ -352,10 +347,8 @@ export class Partida implements Subsistema {
     if (this.pasosViaje !== PASOS_FUNDIDO * 3) return;
     const n = this.viajePendiente!;
     const destino = ISLAS[n];
-    try {
-      localStorage.setItem(this.clave, serializar(this.guardadoEnIsla(n)));
-    } catch {
-      // Sin almacenamiento no se puede viajar recargando: se queda donde está.
+    if (!this.archivo.guardar(this.guardadoEnIsla(n))) {
+      this.viajePendiente = null;
       this.modo = 'explorar';
       this.fundido = 0;
       return;
@@ -385,7 +378,7 @@ export class Partida implements Subsistema {
 
   /** Vuelve a la portada (Continuar, Partida nueva o Código), guardando antes. Sale del modo desarrollador. */
   volverAlMenu(): void {
-    this.guardar();
+    if (!this.guardar()) return;
     try {
       sessionStorage.removeItem(CLAVE_SESION_DESARROLLADOR);
     } catch {
@@ -402,11 +395,6 @@ export class Partida implements Subsistema {
     this.modo = 'explorar';
     this.entrada.olvidar();
     this.ctx.eventos.emit('zona:entrar', { zonaId: this.estado.zona });
-  }
-
-  /** Desde la portada: una partida nueva en este hueco (borra la guardada de este hueco). */
-  partidaNueva(): void {
-    this.borrarPartida();
   }
 
   /** El código del modo desarrollador: si vale, se recarga en su partida aparte. */
@@ -472,25 +460,22 @@ export class Partida implements Subsistema {
     this.guardar();
   }
 
-  /** Borra la partida guardada y vuelve a la portada (desde el menú, con confirmación). */
-  borrarPartida(): void {
+  /** Desde la portada o el menú, siempre tras confirmar. La recarga construye el mapa de destino. */
+  sustituirPartida(g: Guardado | null): void {
+    if (this.borrada) return;
+    const desconocida = (c: Criatura | null) => c !== null && (
+      (!Object.hasOwn(DATOS.especies, c.especie) && !Object.hasOwn(ESPECIES_RETIRADAS, c.especie)) ||
+      c.movimientos.some(m => !Object.hasOwn(DATOS.movimientos, m.id))
+    );
+    if (g && (!ISLAS[g.isla ?? 1] || (g.explorar.inicial != null && !Object.hasOwn(PUEBLOS, g.explorar.inicial)) ||
+      g.equipo.some(desconocida) || g.caja?.some(desconocida))) {
+      this.archivo.aviso = 'Esa partida contiene datos desconocidos. Se conserva la actual.';
+      return;
+    }
+    const actual = this.modo === 'titulo' ? undefined : this.guardado();
+    if (!this.archivo.sustituir(g, actual)) return;
     this.borrada = true;
-    try {
-      localStorage.removeItem(this.clave);
-    } catch {
-      // Sin almacenamiento no había nada guardado.
-    }
-    // Se recarga sin parámetros de prueba: la portada sale porque ya no hay partida guardada.
     location.replace(location.pathname);
-  }
-
-  /** La partida guardada en el navegador, si la hay. */
-  private leerGuardado(): Guardado | null {
-    try {
-      return deserializar(localStorage.getItem(this.clave));
-    } catch {
-      return null;
-    }
   }
 
   /**

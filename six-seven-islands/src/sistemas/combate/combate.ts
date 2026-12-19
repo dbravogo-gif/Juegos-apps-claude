@@ -1,3 +1,4 @@
+import { OLAS } from './ola';
 // Subsistema «combate»: el combate por turnos, visto como en los juegos del género: en diagonal,
 // tu criatura delante a la izquierda, de espaldas, y la rival al fondo a la derecha, mirándote
 // (autor, 2026-11-10). Es una arena aparte, lejos de la isla, con un fondo pintado detrás y las
@@ -6,7 +7,15 @@
 // primer entrenador. Lucha el equipo de «partida», y al acabar se le devuelve con su vida y su
 // experiencia. Con teclado: flechas para elegir, E, Enter o Espacio para confirmar y Esc para volver.
 
+import { EfectosAtaque } from './efectos-ataque';
+import { SenalEstado, type Senal } from './tiniebla';
+import { gestoEn, tiempos, resultadoVisual, type Golpe } from './secuencia';
+import { familiaDe } from './familias';
+import { Toma } from './toma';
+import { presentacion } from '../../core/presentacion';
+import { PRESENTACION_ATAQUES } from '../../data/presentacion-ataques';
 import { brilloDe } from '../../arte/brillo';
+import { avisoCaja } from './aviso-caja';
 import { quienSaca } from './quien-saca';
 import type { Brillo } from '../../core/brillo';
 import {
@@ -34,7 +43,7 @@ import {
   type Texture,
 } from 'three/webgpu';
 import { CLIMAS, describirMovimiento } from '../../core/describir';
-import { agarrada, climaActual, debeRecargar, delAliado, esperaTransformacion, iniciarCombate, objetivoDe, objetoUtilEnCombate, reemplazar, resolverTurno, type Accion, type EstadoCombate, type Evento, type FichaCombate, type Ref, type Resultado, responderOferta } from '../../core/combate';
+import { agarrada, climaActual, debeRecargar, delAliado, esperaTransformacion, hayBrillanteSalvaje, iniciarCombate, objetivoDe, objetoUtilEnCombate, refsVivas, reemplazar, resolverTurno, type Accion, type EstadoCombate, type Evento, type FichaCombate, type Ref, type Resultado, responderOferta } from '../../core/combate';
 import { separar, soltarPiezas, trocear } from '../../arte/despiece';
 import { nombreDe } from '../../core/criatura';
 import { guardarCapturada, MAX_EQUIPO } from '../../core/caja';
@@ -201,6 +210,7 @@ const ESPERA_RIVAL = 120;
 
 /** Lo que se dice cuando el rival acaba el reto por su cuenta. */
 function textoFinRival(como: ComoAcaba, nombre: string): { texto: string; gane: boolean } {
+  if (como === 'sin-red') return { texto: 'Se perdió la conexión. No se ha podido continuar el reto.', gane: false };
   if (como === 'rendido') return { texto: `${nombre} se rinde. ¡Ganas el reto!`, gane: true };
   if (como === 'fuera') return { texto: `${nombre} se ha ido del combate. ¡Ganas el reto!`, gane: true };
   if (como === 'cerrado') return { texto: `${nombre} ha cerrado el reto. Queda en nada.`, gane: false };
@@ -220,6 +230,7 @@ interface RetoEnCurso {
   /** El paso que se está decidiendo: cuenta los turnos y los reemplazos. */
   paso: number;
   mia: Jugada | null;
+  enviando: boolean;
   suyas: Map<number, Jugada>;
   /** Segundos que te quedan para decidir. */
   limite: number;
@@ -232,7 +243,7 @@ interface RetoEnCurso {
  * Qué menú está abierto: el principal, los ataques, la mochila, el equipo, el cambio obligado, la
  * rival a la que atacar, o qué ataque olvidar para aprender uno nuevo (y su «¿seguro?»).
  */
-type Menu = 'raiz' | 'ataques' | 'mochila' | 'equipo' | 'forzado' | 'objetivo' | 'olvidar' | 'olvidar-si' | 'oferta' | 'oferta-equipo';
+type Menu = 'raiz' | 'confirmar-huida' | 'ataques' | 'mochila' | 'equipo' | 'forzado' | 'objetivo' | 'olvidar' | 'olvidar-si' | 'oferta' | 'oferta-equipo';
 
 interface Opcion {
   html: string;
@@ -263,6 +274,7 @@ interface Luchador {
   giro: number;
   /** Desplazamiento de la animación actual (embestida, temblor, caída), sobre su sitio. */
   extra: Vector3;
+  estira: number;
   escala: number;
   visible: boolean;
   /** Su alto en la arena, según su altura: para poner a su medida el destello y las chispas. */
@@ -373,7 +385,10 @@ export class Combate implements Subsistema {
   /** La agarrada del terrero (su campo, `agarre`): pendiente hasta el primer menú, y su barra. */
   private agarradaPendiente = false;
   private agarre: { t: number } | null = null;
-  private particulas: { malla: Mesh; vel: Vector3; vida: number }[] = [];
+  private efectos = new EfectosAtaque();
+  private senal = new SenalEstado();
+  private clasico = new URLSearchParams(location.search).has('combate-clasico');
+  private trauma = 0;
   private vidaVista = [0, 0, 0, 0];
   /** El dos contra dos: formato, cuántas del lado 0 son tuyas (el resto, del amigo) y quién saca a cada rival. */
   private formato: 1 | 2 = 1;
@@ -486,6 +501,7 @@ export class Combate implements Subsistema {
     this.materialDestello.toneMapped = false;
     this.materiales.push(this.materialCubo, this.materialDestello);
     this.arena.position.copy(ARENA);
+    this.arena.add(this.efectos.malla, this.senal.malla, this.efectos.acabado.malla, this.efectos.ola.grupo);
     this.arena.visible = false;
     // Una sombra suave por posición, oscura en el centro y que se desvanece hacia el borde.
     const matSombra = new MeshBasicNodeMaterial({ color: '#1d1410', transparent: true, depthWrite: false });
@@ -594,7 +610,7 @@ export class Combate implements Subsistema {
     this.nombreAliado = op.nombreAliado ?? '';
     this.corteRival = op.activosRival?.[1] ?? Infinity;
     const conAliado = aliado.length
-      ? { aliadoDesde: propias.length, activosIniciales: [[propias.findIndex((c) => c.vida > 0), propias.length + Math.max(0, aliado.findIndex((c) => c.vida > 0))], op.activosRival ?? [0, 1]] as [number[], number[]] }
+      ? { aliadoDesde: propias.length, segundoRivalDesde: op.nombresRival ? op.activosRival?.[1] : undefined, activosIniciales: [[propias.findIndex((c) => c.vida > 0), propias.length + Math.max(0, aliado.findIndex((c) => c.vida > 0))], op.activosRival ?? [0, 1]] as [number[], number[]] }
       : {};
     // El tope de nivel de la opción (autor, 2026-12-13): según el próximo gimnasio sin vencer.
     const tope = topeDeNivel(GIMNASIOS, this.partida.estado.condiciones, leerMargen());
@@ -736,7 +752,7 @@ export class Combate implements Subsistema {
     const alto = (this.altos.get(uid) ?? TAMANO[lado]) * this.escalaSitio(p);
     // Centradas en su círculo por el centro del cuerpo (figuraCriatura), sin desplazarlas (autor).
     const ajuste = new Vector3();
-    this.luchadores[p] = { raiz: f, giro: GIRO[lado], extra: new Vector3(), escala: 0, visible: false, alto, ajuste };
+    this.luchadores[p] = { raiz: f, giro: GIRO[lado], extra: new Vector3(), estira: 0, escala: 0, visible: false, alto, ajuste };
     this.arena.add(f);
   }
 
@@ -769,7 +785,11 @@ export class Combate implements Subsistema {
     const escena = this.ctx.escena;
     this.arena.visible = si;
     this.raiz.hidden = !si;
-    if (!si) this.clima.hidden = true;
+    if (!si) {
+      this.clima.hidden = true;
+      this.efectos.limpiar();
+      this.senal.malla.visible = false;
+    }
     if (si) {
       for (const o of this.apagadasEvolucion) o.visible = true;
       this.apagadasEvolucion = [];
@@ -892,7 +912,12 @@ export class Combate implements Subsistema {
    * decisión siguiente. Ruido de senos, sin azar. Nada si el sistema pide menos movimiento.
    */
   private sacudirCamara(trauma: number): void {
-    this.colocarCamara();
+    this.trauma = trauma;
+  }
+
+  private aplicarSacudida(): void {
+    const trauma = this.trauma;
+    this.trauma = 0;
     if (trauma <= 0 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const fuerza = trauma * trauma * SACUDIDA_MAXIMA;
     const fase = trauma * 60;
@@ -1006,7 +1031,7 @@ export class Combate implements Subsistema {
       canal.cerrar(false);
       return;
     }
-    const reto: RetoEnCurso = { canal, lado, nombre, canon: inicio.estado, paso: 0, mia: null, suyas: new Map(), limite: SEGUNDOS_TURNO, espera: 0, final: null };
+    const reto: RetoEnCurso = { canal, lado, nombre, canon: inicio.estado, paso: 0, mia: null, enviando: false, suyas: new Map(), limite: SEGUNDOS_TURNO, espera: 0, final: null };
     this.reto = reto;
     canal.escuchar(
       (paso, j) => {
@@ -1049,8 +1074,18 @@ export class Combate implements Subsistema {
     const j: Jugada = { turno: r.canon.turno, lado: r.lado, huella: huella(r.canon), ...(deVista && r.lado === 1 ? espejo(parte) : parte) };
     r.mia = j;
     r.espera = 0;
-    r.canal.enviar(r.paso, j);
+    r.enviando = true;
     this.esperarRival();
+    void r.canal.enviar(r.paso, j).then(() => {
+      if (this.reto === r) r.enviando = false;
+    }).catch(() => {
+      if (this.reto !== r) return;
+      r.enviando = false;
+      if (r.final) return;
+      r.canal.desincronizado();
+      r.final = { texto: 'No se pudo enviar la jugada. El reto queda en nada.', gane: false };
+      r.mia = null;
+    });
   }
 
   /**
@@ -1059,6 +1094,17 @@ export class Combate implements Subsistema {
    */
   private pasoEspera(dt: number): void {
     const r = this.reto!;
+    if (r.final && (r.enviando || (falta(r.canon, r.lado) && !r.mia))) return this.acabarReto();
+    const corte = r.canal.corte();
+    if (!r.final && (r.enviando || corte)) {
+      this.texto.textContent = corte === 'propio' ? 'Reconectando…' : corte ? `Esperando a que vuelva ${r.nombre}…` : 'Enviando tu jugada…';
+      if (r.enviando && !corte && (r.espera += dt) > ESPERA_RIVAL) {
+        r.canal.desincronizado();
+        r.final = textoFinRival('sin-red', r.nombre);
+      }
+      return;
+    }
+    this.texto.textContent = `Esperando a ${r.nombre}…`;
     const jugadas: Jugada[] = [];
     for (const l of [0, 1] as const) {
       if (!falta(r.canon, l)) continue;
@@ -1099,7 +1145,9 @@ export class Combate implements Subsistema {
     }
     r.limite -= dt;
     this.relojReto.hidden = false;
-    this.relojReto.textContent = `${Math.ceil(Math.max(0, r.limite))} s`;
+    const corte = r.canal.corte();
+    const aviso = corte === 'propio' ? 'Reconectando · ' : corte ? 'Rival sin conexión · ' : '';
+    this.relojReto.textContent = `${aviso}${Math.ceil(Math.max(0, r.limite))} s`;
     this.relojReto.classList.toggle('poco', r.limite <= 10);
     if (r.limite > 0) return;
     this.panelTipos.hidden = true;
@@ -1121,7 +1169,7 @@ export class Combate implements Subsistema {
     if (!fin && r.final) this.encolar({ texto: r.final.texto, duracion: 2.2, saltable: true });
     this.menu.hidden = true;
     this.relojReto.hidden = true;
-    r.canal.cerrar(gane);
+    r.canal.cerrar(gane, fin === 'victoria');
     this.reto = null;
     this.terminar(true);
   }
@@ -1278,11 +1326,88 @@ export class Combate implements Subsistema {
     return this.formato === 2 ? this.sitio(otro * 2).clone().add(this.sitio(otro * 2 + 1)).multiplyScalar(0.5) : this.sitio(otro * 2).clone();
   }
 
+  /** Une la llegada del ataque, la reacción, el sonido y la barra de Vida en un único paso. */
+  private encolarAtaque(ev: Extract<Evento, { tipo: 'usa' }>, eventos: Evento[], indice: number, color: number): Golpe[] {
+    const mov = DATOS.movimientos[ev.movimiento];
+    const ficha = presentacion(mov, PRESENTACION_ATAQUES);
+    const { golpes, blancos, desenlace } = resultadoVisual(eventos, indice);
+    const toma = new Toma(ficha, desenlace, color, this.ctx.tiempo.escala, mov.id);
+    const p = this.pos(ev.ref);
+    const fuerte = golpes.some((g) => g.critico || g.eficacia > 1);
+    let resuelto = false;
+    const centro = (i: number) => this.sitio(i).clone().setY((this.luchadores[i]?.alto ?? 1) * 0.54);
+    this.encolar({
+      texto: `¡${ev.nombre} usa ${mov.nombre}!`,
+      sonido: mov.categoria === 'estado' ? 'confirmar' : 'ataque',
+      duracion: toma.reloj.total,
+      saltable: true,
+      minimo: toma.reloj.impacto + toma.reloj.pausa,
+      empezar: () => {
+        const origen = centro(p);
+        const destino = new Vector3();
+        if (ficha.sobre === 'propio') destino.copy(origen);
+        else if (ficha.sobre === 'campo') destino.copy(origen).lerp(this.centroRival(ev.ref.lado), 0.5);
+        else if (blancos.length) {
+          for (const blanco of blancos) destino.add(centro(this.pos(blanco)));
+          destino.divideScalar(blancos.length);
+        } else destino.copy(this.centroRival(ev.ref.lado)).setY(0.65);
+        toma.colocar(origen, destino);
+      },
+      animar: (t) => {
+        const segundos = t * toma.reloj.total;
+        const fase = toma.posar(segundos, this.efectos);
+        const l = this.luchadores[p];
+        if (l) {
+          l.extra.copy(toma.avance);
+          l.estira = fase.estira;
+        }
+        if (!resuelto && segundos >= toma.reloj.impacto) {
+          resuelto = true;
+          if (golpes.length) this.ctx.eventos.emit('sonido:tocar', { nombre: 'golpe' });
+          for (const g of golpes) {
+            const i = this.pos(g.ref);
+            if (golpes.length > 1) this.efectos.estallar(centro(i), color);
+            this.pintarVida(i, g.vida, g.vidaMax);
+          }
+        }
+        for (const g of golpes) {
+          const receptor = this.luchadores[this.pos(g.ref)];
+          if (!receptor) continue;
+          receptor.extra.copy(toma.rechazo);
+          receptor.estira = -fase.retroceso * 0.38;
+        }
+        if (fuerte && fase.golpe) this.sacudirCamara((1 - fase.reaccion) * 0.85);
+      },
+    });
+    return golpes;
+  }
+
+  // Un estado se muestra solo cuando el núcleo lo confirma. Aprovechar el segundo de su mensaje,
+  // también en dobles y al aplicarlo como efecto secundario, sin alargar la cola.
+  private encolarEstado(p: number, estado: Exclude<Senal, 'ahogamiento'>, texto: string): void {
+    const ficha = presentacion(DATOS.movimientos.tiniebla, PRESENTACION_ATAQUES);
+    const reloj = tiempos(1, this.ctx.tiempo.escala);
+    this.encolar({
+      texto, duracion: 1, saltable: true,
+      minimo: this.clasico ? undefined : (reloj.impacto + reloj.pausa) / reloj.total,
+      empezar: () => {
+        if (estado !== 'ceguera' && estado !== 'colera') {
+          this.estadoVisto[p] = estado;
+          this.pintarChips(p);
+        }
+        if (!this.clasico) this.senal.colocar(this.sitio(p).clone().setY((this.luchadores[p]?.alto ?? 1) * 0.54));
+      },
+      animar: (t) => {
+        if (!this.clasico) this.senal.animar(estado, gestoEn(ficha, reloj, t * reloj.total, 'acierto'));
+      },
+    });
+  }
+
   /** Convierte los eventos del núcleo en la función: mensajes y animaciones, en orden. */
   private mostrarEventos(eventos: Evento[]): void {
     let tipoUsado = 'comun';
-    let atacante = 0;
-    for (const ev of eventos) {
+    let sincronizados: Golpe[] = [];
+    for (const [indice, ev] of eventos.entries()) {
       switch (ev.tipo) {
         case 'entrada': {
           const lado = ev.ref.lado;
@@ -1345,11 +1470,18 @@ export class Combate implements Subsistema {
           break;
         }
         case 'usa': {
-          atacante = ev.ref.lado;
+          sincronizados = [];
           // El evento trae el id del movimiento; se enseña su nombre.
           const mov = DATOS.movimientos[ev.movimiento];
           tipoUsado = mov?.tipo || 'comun';
-          const lado = atacante;
+          // Las familias aún pendientes conservan la presentación anterior.
+          if (mov && !this.clasico && (OLAS.includes(mov.id) || familiaDe(mov.id) ||
+            presentacion(mov, PRESENTACION_ATAQUES).forma === 'contacto')) {
+            sincronizados = this.encolarAtaque(ev, eventos, indice, COLOR_TIPO.get(tipoUsado) ?? 0xffffff);
+            break;
+          }
+          // Presentación anterior para comparar y para movimientos sin ficha (por ejemplo, sin PP).
+          const lado = ev.ref.lado;
           const p = this.pos(ev.ref);
           const estado = mov?.categoria === 'estado';
           this.encolar({
@@ -1390,7 +1522,7 @@ export class Combate implements Subsistema {
           const color = COLOR_TIPO.get(tipoUsado) ?? 0xffffff;
           // Los golpes muy eficaces y los críticos sacuden la cámara (skill pulir, 2026-11-25).
           const fuerte = ev.eficacia > 1 || ev.critico;
-          this.encolar({
+          if (!sincronizados.includes(ev)) this.encolar({
             duracion: 0.55,
             saltable: false,
             sonido: 'golpe',
@@ -1431,26 +1563,16 @@ export class Combate implements Subsistema {
           });
           break;
         }
-        case 'estado': {
-          const p = this.pos(ev.ref);
-          this.encolar({
-            texto: ev.estado === 'colera' ? `¡${ev.nombre} se ha puesto en cólera!` : `¡${ev.nombre} está ${ev.estado}!`,
-            duracion: 1,
-            saltable: true,
-            empezar: () => {
-              if (ev.estado === 'colera') return;
-              this.estadoVisto[p] = ev.estado;
-              this.pintarChips(p);
-            },
-          });
+        case 'estado':
+          this.encolarEstado(this.pos(ev.ref), ev.estado,
+            ev.estado === 'colera' ? `¡${ev.nombre} se ha puesto en cólera!` : `¡${ev.nombre} está ${ev.estado}!`);
           break;
-        }
         // La cólera y la ceguera (PLAN-ATAQUES.md).
         case 'arrebato':
           this.encolar({ texto: `¡${ev.nombre} está en cólera y usa otro ataque!`, duracion: 1, saltable: true });
           break;
         case 'cegado':
-          this.encolar({ texto: `¡${ev.nombre} se ha quedado cegada!`, duracion: 1, saltable: true });
+          this.encolarEstado(this.pos(ev.ref), 'ceguera', `¡${ev.nombre} se ha quedado cegada!`);
           break;
         case 'recuperaVista':
           this.encolar({ texto: `${ev.nombre} ya ve bien.`, duracion: 1, saltable: true });
@@ -1569,43 +1691,42 @@ export class Combate implements Subsistema {
         case 'objetoUsado': {
           const o = DATOS.objetos[ev.objeto];
           const nombre = o?.nombre ?? ev.objeto;
-          if (o?.tipo === 'captura') {
-            // El cubo vuela en arco hasta la salvaje, que encoge dentro con unas chispas, y cae a
-            // su plataforma (probador, 2026-11-25: antes no salía ningún cubo y la plataforma se
-            // quedaba vacía mientras se sacudía).
-            const hecho = { chispas: false };
-            this.encolar({
-              texto: `¡Lanzas un ${nombre}!`,
-              sonido: 'lanzar',
-              duracion: 1.1,
-              saltable: false,
-              empezar: () => {
-                this.quitarCuboCaptura();
-                this.cuboCaptura = figuraCubo(nivelCubo(ev.objeto), this.materialCubo);
-                this.cuboCaptura.position.copy(this.sitio(0)).setY(1);
-                this.arena.add(this.cuboCaptura);
-              },
-              animar: (t) => this.animarLanzamiento(t, hecho),
-            });
-          } else {
-            // Un remedio sobre la que está luchando le quita el estado de la ficha.
-            const uid = o?.tipo === 'remedio' && ev.objetivo !== null ? this.estado?.lados[ev.lado].equipo[ev.objetivo]?.uid : undefined;
-            this.encolar({
-              texto: ev.lado === 0 ? `Usas ${nombre}.` : `El entrenador usa ${nombre}.`,
-              duracion: 1,
-              saltable: true,
-              empezar: () => {
-                for (let p = 0; p < 4; p++) {
-                  if (!uid || this.uidEn[p] !== uid) continue;
-                  this.estadoVisto[p] = null;
-                  this.pintarChips(p);
-                }
-              },
-            });
-          }
+          if (o?.tipo === 'captura') break; // El evento de captura trae la posición de la presa.
+          // Un remedio sobre la que está luchando le quita el estado de la ficha.
+          const uid = o?.tipo === 'remedio' && ev.objetivo !== null ? this.estado?.lados[ev.lado].equipo[ev.objetivo]?.uid : undefined;
+          this.encolar({
+            texto: ev.lado === 0 ? `Usas ${nombre}.` : `El entrenador usa ${nombre}.`,
+            duracion: 1,
+            saltable: true,
+            empezar: () => {
+              for (let p = 0; p < 4; p++) {
+                if (!uid || this.uidEn[p] !== uid) continue;
+                this.estadoVisto[p] = null;
+                this.pintarChips(p);
+              }
+            },
+          });
           break;
         }
         case 'captura': {
+          const posicion = this.pos(ev.presa);
+          // El cubo vuela en arco hasta la salvaje, que encoge dentro con unas chispas, y cae a
+          // su plataforma (probador, 2026-11-25: antes no salía ningún cubo y la plataforma se
+          // quedaba vacía mientras se sacudía).
+          const hecho = { chispas: false };
+          this.encolar({
+            texto: `¡Lanzas un ${DATOS.objetos[ev.objeto].nombre}!`,
+            sonido: 'lanzar',
+            duracion: 1.1,
+            saltable: false,
+            empezar: () => {
+              this.quitarCuboCaptura();
+              this.cuboCaptura = figuraCubo(nivelCubo(ev.objeto), this.materialCubo);
+              this.cuboCaptura.position.copy(this.sitio(0)).setY(1);
+              this.arena.add(this.cuboCaptura);
+            },
+            animar: (t) => this.animarLanzamiento(t, hecho, posicion),
+          });
           // Se sacude el cubo, con la salvaje dentro.
           for (let i = 0; i < ev.sacudidas; i++) {
             this.encolar({
@@ -1618,12 +1739,13 @@ export class Combate implements Subsistema {
               },
             });
           }
-          const nombre = this.activa(1) ? nombreDe(this.activa(1)!, DATOS) : 'la criatura';
           if (ev.exito) {
+            const presa = this.estado!.capturada!;
+            const nombre = nombreDe(presa, DATOS);
             const cabe = this.partida.equipo.length < MAX_EQUIPO;
             // El cubo se queda cerrado en la plataforma y suelta unas chispas que suben.
-            this.encolar({ texto: `¡Has capturado a ${nombre}!`, sonido: 'captura', duracion: 1.6, saltable: true, empezar: () => this.chispasCubo(0xffe39a, 1) });
-            if (!cabe) this.encolar({ texto: 'Tu equipo está lleno: la mandas a la caja. La verás en el ordenador de cualquier refugio.', duracion: 2, saltable: true });
+            this.encolar({ texto: `¡Has capturado a ${nombre}!`, sonido: 'captura', duracion: 1.6, saltable: true, empezar: () => this.chispasCubo(posicion, 0xffe39a, 1) });
+            if (!cabe) this.encolar({ texto: avisoCaja(this.partida.caja, nombre, !!presa.brillante), duracion: 3, saltable: true });
           } else {
             // El cubo se abre y la salvaje sale de un rebote.
             this.encolar({
@@ -1631,10 +1753,10 @@ export class Combate implements Subsistema {
               sonido: 'escapa',
               duracion: 1.1,
               saltable: true,
-              empezar: () => this.chispasCubo(0xfffbe8, 0),
+              empezar: () => this.chispasCubo(posicion, 0xfffbe8, 0),
               animar: (t) => {
                 if (this.cuboCaptura) this.cuboCaptura.scale.setScalar(Math.max(0, 1 - t * 4));
-                this.luchadores[2]!.escala = rebote(t);
+                this.luchadores[posicion]!.escala = rebote(t);
                 if (t >= 1) this.quitarCuboCaptura();
               },
             });
@@ -1767,6 +1889,8 @@ export class Combate implements Subsistema {
   actualizar(dt: number): void {
     if (this.fase === 'fuera') return;
     this.reloj += dt;
+    // En los retos, ni el turno ni la espera del rival dependen de la velocidad local.
+    const dtReal = dt / this.ctx.tiempo.escala;
     // Avanza la cola.
     if (!this.paso && this.cola.length) {
       this.paso = this.cola.shift()!;
@@ -1787,7 +1911,7 @@ export class Combate implements Subsistema {
     } else if (this.fase === 'barra' && (this.lanzamiento || this.agarre)) {
       (this.lanzamiento ?? this.agarre)!.t += dt;
       this.flecha.style.left = `${this.posicionFlecha() * 100}%`;
-    } else if (this.fase === 'espera') this.pasoEspera(dt);
+    } else if (this.fase === 'espera') this.pasoEspera(dtReal);
     else if (this.fase === 'mensajes' && this.reto) this.siguienteReto();
     else if (this.fase === 'mensajes') {
       if (this.estado?.fin) this.terminar();
@@ -1804,10 +1928,13 @@ export class Combate implements Subsistema {
       else if (this.agarradaPendiente) this.abrirAgarrada();
       else this.abrirMenu('raiz');
     }
-    if (this.reto && this.fase === 'menu') this.contarReto(dt);
+    if (this.reto && this.fase === 'menu') this.contarReto(dtReal);
     this.animarLuchadores();
     this.animarParticulas(dt);
-    if (this.arena.visible) this.colocarCamara();
+    if (this.arena.visible) {
+      this.colocarCamara();
+      this.aplicarSacudida();
+    }
   }
 
   private abrirMenu(cual: Menu): void {
@@ -1829,7 +1956,7 @@ export class Combate implements Subsistema {
           { html: boton('Equipo'), activa: (this.formato === 2 ? this.nPropias : e.lados[0].equipo.length) > 1, elegir: () => this.abrirMenu('equipo') },
           this.reto
             ? { html: boton('Rendirse'), activa: true, elegir: () => this.rendirse() }
-            : { html: boton('Huir'), activa: e.salvaje, elegir: () => this.enviar({ tipo: 'huir' }) },
+            : { html: boton('Huir'), activa: e.salvaje, elegir: () => hayBrillanteSalvaje(e) ? this.abrirMenu('confirmar-huida') : this.enviar({ tipo: 'huir' }) },
         ];
         {
           // La que se transforma (autor, 2026-11-30): no gasta el turno; después se elige el ataque.
@@ -1846,6 +1973,13 @@ export class Combate implements Subsistema {
             });
           }
         }
+        break;
+      case 'confirmar-huida':
+        texto = '✦ ¡Hay una criatura brillante! Si huyes, la perderás. ¿Quieres huir?';
+        this.opciones = [
+          { html: boton('Cancelar'), activa: true, elegir: () => this.abrirMenu('raiz') },
+          { html: boton('Huir'), activa: true, elegir: () => this.enviar({ tipo: 'huir' }) },
+        ];
         break;
       case 'ataques': {
         // Sin pistas en los botones (al autor no le gustaron, 2026-11-15): la tabla, con la T.
@@ -1875,13 +2009,15 @@ export class Combate implements Subsistema {
         const b = BOLSILLOS.find((x) => x.id === BOLSILLOS_COMBATE[this.bolsillo])!;
         texto = `◀ ${b.nombre} ▶ ¿Qué usas?`;
         const activo = e.lados[0].activos[0];
+        const puedeCapturar = e.salvaje && refsVivas(e, 1).length === 1;
+        if (b.id === 'cubos' && e.salvaje && !puedeCapturar) texto = '◀ Cubos ▶ Solo puedes capturar cuando quede una salvaje en pie.';
         this.opciones = this.objetosMochila().map((id) => {
           const n = this.partida.mochila[id];
           const o = DATOS.objetos[id];
           const captura = o.tipo === 'captura';
           return {
             html: boton(`${o.nombre} ×${n}`, o.descripcion),
-            activa: captura ? e.salvaje : objetoUtilEnCombate(e, 0, activo, id, DATOS),
+            activa: captura ? puedeCapturar : objetoUtilEnCombate(e, 0, activo, id, DATOS),
             elegir: () => (captura ? this.abrirBarra(id) : this.enviar({ tipo: 'objeto', objeto: id, objetivo: activo })),
           };
         });
@@ -2251,12 +2387,12 @@ export class Combate implements Subsistema {
    * altura de la salvaje (hasta 0,5), la salvaje encoge dentro con unas chispas (hasta 0,8) y el
    * cubo cae a su plataforma.
    */
-  private animarLanzamiento(t: number, hecho: { chispas: boolean }): void {
+  private animarLanzamiento(t: number, hecho: { chispas: boolean }, posicion: number): void {
     const cubo = this.cuboCaptura;
-    const l = this.luchadores[2];
+    const l = this.luchadores[posicion];
     if (!cubo || !l) return;
     const desde = this.sitio(0);
-    const hasta = this.sitio(2);
+    const hasta = this.sitio(posicion);
     const centro = l.alto * 0.5;
     const suelo = RADIO_CUBO * 1.05;
     girarCubo(cubo, this.reloj * (t < 0.8 ? 4 : 1.5));
@@ -2268,7 +2404,7 @@ export class Combate implements Subsistema {
     }
     if (!hecho.chispas) {
       hecho.chispas = true;
-      this.chispas(2, 0xfffbe8);
+      this.chispas(posicion, 0xfffbe8);
     }
     if (t < 0.8) {
       cubo.position.copy(hasta).setY(centro);
@@ -2281,8 +2417,8 @@ export class Combate implements Subsistema {
   }
 
   /** Chispas desde el cubo de captura (o desde la salvaje, si no hay cubo). */
-  private chispasCubo(color: number, sube: number): void {
-    this.chispas(2, color, sube, this.cuboCaptura?.position);
+  private chispasCubo(posicion: number, color: number, sube: number): void {
+    this.chispas(posicion, color, sube, this.cuboCaptura?.position);
   }
 
   private quitarCuboCaptura(): void {
@@ -2725,7 +2861,8 @@ export class Combate implements Subsistema {
       l.raiz.position.set(s.x + l.ajuste.x + l.extra.x, s.y + l.extra.y, s.z + l.ajuste.z + l.extra.z);
       l.raiz.rotation.y = l.giro;
       const k = l.escala * this.escalaSitio(p);
-      l.raiz.scale.set(k, k * respira, k);
+      const ancho = k / Math.sqrt(1 + l.estira);
+      l.raiz.scale.set(ancho, k * respira * (1 + l.estira), ancho);
     }
     // Las sombras, mientras se ve la criatura (en la evolución, no).
     const conSombra = !this.escenaEvolucion;
@@ -2741,33 +2878,12 @@ export class Combate implements Subsistema {
 
   /** Chispas del color del ataque sobre una criatura; `sube` 1 o -1 para las de subir o bajar. */
   private chispas(p: number, color: number, sube = 0, desde?: Vector3): void {
-    const mat = new MeshBasicNodeMaterial({ color, transparent: true });
-    mat.toneMapped = false;
-    this.materiales.push(mat);
-    const centro = desde?.clone() ?? this.sitio(p).clone().add(new Vector3(0, (this.luchadores[p]?.alto ?? TAMANO[(p >> 1) as 0 | 1]) * 0.5, 0));
-    for (let i = 0; i < 14; i++) {
-      const a = (i / 14) * Math.PI * 2;
-      const malla = new Mesh(new SphereGeometry(0.06 + (i % 3) * 0.02, 6, 4), mat);
-      malla.position.copy(centro);
-      const vel = sube ? new Vector3(Math.cos(a) * 0.4, sube * (1.2 + (i % 4) * 0.2), Math.sin(a) * 0.4) : new Vector3(Math.cos(a) * 2.2, 0.8 + Math.sin(a * 3) * 1.2, Math.sin(a) * 2.2);
-      this.arena.add(malla);
-      this.particulas.push({ malla, vel, vida: 0.6 });
-    }
+    const centro = desde ?? this.sitio(p).clone().setY((this.luchadores[p]?.alto ?? TAMANO[(p >> 1) as 0 | 1]) * 0.5);
+    this.efectos.estallar(centro, color, sube);
   }
 
   private animarParticulas(dt: number): void {
-    for (const p of this.particulas) {
-      p.vida -= dt;
-      p.malla.position.addScaledVector(p.vel, dt);
-      p.vel.y -= dt * 2;
-      p.malla.scale.setScalar(Math.max(0, p.vida / 0.6));
-    }
-    const muertas = this.particulas.filter((p) => p.vida <= 0);
-    for (const p of muertas) {
-      p.malla.removeFromParent();
-      p.malla.geometry.dispose();
-    }
-    this.particulas = this.particulas.filter((p) => p.vida > 0);
+    this.efectos.pintar(dt);
   }
 
   redimensionar(): void {
@@ -2777,6 +2893,8 @@ export class Combate implements Subsistema {
   dispose(): void {
     this.raiz.remove();
     this.arena.removeFromParent();
+    this.efectos.dispose();
+    this.senal.dispose();
     for (const m of this.materiales) m.dispose();
     this.fondoProvisional.dispose();
     for (const t of this.salas.values()) t.dispose();

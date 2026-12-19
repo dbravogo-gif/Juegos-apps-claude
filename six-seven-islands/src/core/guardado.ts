@@ -132,8 +132,15 @@ export function deserializar(texto: string | null): Guardado | null {
     return null;
   }
   if (!esGuardado(g)) return null;
-  // Aquí irán las migraciones de una versión a la siguiente.
+  // Las partidas antiguas pueden omitir las listas vacías del mapa.
+  g.explorar.condiciones ??= [];
+  g.explorar.recogidos ??= [];
   return g;
+}
+
+function criaturaLegible(c: Criatura): boolean {
+  return !!c && typeof c.especie === 'string' && Number.isFinite(c.nivel) && Number.isFinite(c.vida) &&
+    Array.isArray(c.movimientos) && c.movimientos.every(m => m && typeof m.id === 'string' && Number.isFinite(m.pp));
 }
 
 function esGuardado(g: unknown): g is Guardado {
@@ -145,13 +152,20 @@ function esGuardado(g: unknown): g is Guardado {
     typeof x.explorar.x === 'number' &&
     typeof x.explorar.y === 'number' &&
     typeof x.explorar.zona === 'string' &&
-    Array.isArray(x.equipo) &&
+    (x.origenes === undefined || (Number.isFinite(x.origenes?.actual?.x) && Number.isFinite(x.origenes?.actual?.y))) &&
+    (x.explorar.condiciones === undefined || (Array.isArray(x.explorar.condiciones) && x.explorar.condiciones.every(c => typeof c === 'string'))) &&
+    (x.explorar.recogidos === undefined || Array.isArray(x.explorar.recogidos)) &&
+    (x.isla === undefined || Number.isInteger(x.isla)) &&
+    (x.nombre === undefined || typeof x.nombre === 'string') &&
+    (x.capturadas === undefined || Array.isArray(x.capturadas)) &&
+    (x.caja === undefined || (Array.isArray(x.caja) && x.caja.every(c => c === null || criaturaLegible(c)))) &&
+    Array.isArray(x.equipo) && x.equipo.every(criaturaLegible) &&
     !!x.mochila &&
     typeof x.mochila === 'object' &&
     typeof x.ultimoRefugio === 'string' &&
     Array.isArray(x.vencidos) &&
     Array.isArray(x.rng?.s) &&
-    x.rng.s.length === 4
+    x.rng.s.length === 4 && x.rng.s.every(Number.isFinite)
   );
 }
 
