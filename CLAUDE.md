@@ -68,7 +68,7 @@ proyecto nuevo necesita su ruta en `paths`, sus pruebas y su copia en «Montar e
 - `CONSTITUCION.md`: los 12 mandamientos y los modos de gasto. Se cargan arriba.
 - `COMO-TRABAJAMOS.md`: la guía del autor y la versión de la constitución para claude.ai.
 - `APRENDIDO.md`: errores ya pagados y su barrera. Se mira antes de una tarea parecida.
-- `REPARTO-MODELOS.md`: qué modelo y esfuerzo usar en cada tarea pendiente, y qué va a ChatGPT.
+- `COORDINACION-CLAUDE-CODEX.md`: trabajo a la vez con Codex (dueños, issues, fusiones, modelo y esfuerzo).
 - `investigacion/`: lo estudiado, con fuentes. La síntesis está en `00-sintesis.md`.
 - Skills:
   - `/nuevo-proyecto`: de la idea a la primera versión. `juego-3d`: producción 3D.
