@@ -4,18 +4,15 @@ Lo único que hay que mirar: todo lo que le falta al autor está aquí, y Claude
 añade al surgir. Enlace fijo, que va en cada mensaje:
 https://github.com/dbravogo-gif/Juegos-apps-claude/blob/main/six-seven-islands/TAREAS-AUTOR.md
 
-Actualizado: 2026-12-16 (noche). **No hay nada que puntuar:** pruebas cuando puedas y me dices solo lo que
-falle o no te guste.
+Reparto tras la integración de #373. Las reservas y el estado en directo están en los [issues de GitHub](https://github.com/dbravogo-gif/Juegos-apps-claude/issues).
+Las decisiones del autor se pueden comunicar en el chat.
 
 ## Primero: lo que más ayuda, por orden
 
-0. **Desde el 2026-12-19, tus decisiones también están en GitHub** ([issues `autor`](https://github.com/dbravogo-gif/Juegos-apps-claude/issues?q=is%3Aopen+label%3Aautor)).
-   Las tres primeras: los tipos de las 24 criaturas que subiste el 18 (#345; hasta entonces no se integran),
-   si quitas del combate las animaciones aún no aprobadas (#365) y probar los retos con un amigo cortando el wifi (#369).
-1. **Subir el .glb de Guayota** («Pok44. Guayota»): sin él no sale en su cámara del Teide. Enlace en la sección 1.
-2. **Tus 4 fósiles** (8 formas: uno sin evolución, dos con una y uno con dos), como las demás criaturas
-   (`Pok N. Nombre`, imagen o .glb) en la carpeta [meshy](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/criaturas/meshy),
-   y dime cuáles son. Los revive el informático del museo de Lanzarote.
+1. **Subir los seis fósiles nuevos**, ya diseñados, con su imagen y modelo GLB a
+   [Meshy del proyecto](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/criaturas/meshy).
+   Indica qué formas evolucionan entre sí para el museo (#357). Los seis están fuera del recuento de la sección 5.
+2. **Revisar las animaciones** (#365) y probar la reconexión con un amigo (#369).
 3. **[Probar Marejada en el laboratorio](https://dbravogo-gif.github.io/Juegos-apps-claude/six-seven-islands/?laboratorio=marejada).**
    Elige 1 para Topetazo, 2 para la ola y 3 para Tiniebla. Con V cambias la velocidad y con F simulas fallo
    o inmunidad. Marejada y Tiniebla siguen en pruebas. La versión de agua con forma de haz se ha descartado.
@@ -23,7 +20,43 @@ falle o no te guste.
 5. **La clave de Meshy que se escribió en el chat:** bórrala en Meshy y crea otra; me la das con el formulario
    seguro, como la otra vez.
 
-**Animaciones de los ataques: no tienes que hacer ninguna.** Van todas por código (`ANIMACIONES-ATAQUE.md`).
+**Arte de ataques.** Primero validar las imágenes limpias con Codex y después decidir si hace falta Meshy. Ver el [protocolo](https://github.com/dbravogo-gif/Juegos-apps-claude/issues/362#issuecomment-7867325700).
+
+## Reparto de tareas
+
+El modelo y el esfuerzo son los previstos en cada issue. Para Codex se usa el modelo disponible en la sesión. La revisión de los PR de menú corresponde a Claude.
+
+| Tarea | Responsable | Modelo | Esfuerzo |
+|---|---|---|---|
+| [#344](https://github.com/dbravogo-gif/Juegos-apps-claude/issues/344) Comprobar el cierre del fallo de generación tras #373 | Claude | Sonnet | medio |
+| [#346](https://github.com/dbravogo-gif/Juegos-apps-claude/issues/346) Revisar las 24 incorporaciones de #373 y sus tipos | Claude | Sonnet | medio |
+| [#347](https://github.com/dbravogo-gif/Juegos-apps-claude/issues/347) Ninef y los bichos; tipos de las legendarias y Pok203 | Claude | Sonnet | medio |
+| [#348](https://github.com/dbravogo-gif/Juegos-apps-claude/issues/348) Gorstoll y sus «ganas» (pasiva nueva en el núcleo) | Claude | Opus | alto |
+| [#349](https://github.com/dbravogo-gif/Juegos-apps-claude/issues/349) C2 y C3 · Guardado: salir sin guardar si falla y sacar una partida ilegible | Claude | Sonnet | bajo |
+| [#350](https://github.com/dbravogo-gif/Juegos-apps-claude/issues/350) C4 · Retos: irse los dos a la vez | Claude | Opus | medio |
+| [#351](https://github.com/dbravogo-gif/Juegos-apps-claude/issues/351) Propuesta de diseño: Ahogamiento (estado de Agua) | Claude | Opus | medio |
+| [#352](https://github.com/dbravogo-gif/Juegos-apps-claude/issues/352) Propuesta de diseño: megaevoluciones (cuáles y estadísticas) | Claude | Opus | alto |
+| [#353](https://github.com/dbravogo-gif/Juegos-apps-claude/issues/353) Plan de El Hierro épica | Claude | Opus | alto |
+| [#354](https://github.com/dbravogo-gif/Juegos-apps-claude/issues/354) Gimnasios enteros por dentro: diseño (uno por sesión) | Claude | Opus / Sonnet | medio / alto |
+| [#355](https://github.com/dbravogo-gif/Juegos-apps-claude/issues/355) Soulbiter y el cementerio de Taganana | Claude | Sonnet | alto |
+| [#356](https://github.com/dbravogo-gif/Juegos-apps-claude/issues/356) Abisnoon y el buceo de Radazul | Claude | Opus | medio |
+| [#357](https://github.com/dbravogo-gif/Juegos-apps-claude/issues/357) Fósiles: revivir en el museo | Claude | Sonnet | medio |
+| [#358](https://github.com/dbravogo-gif/Juegos-apps-claude/issues/358) Online O5: 2 contra 2 con un amigo | Claude | Opus | alto |
+| [#359](https://github.com/dbravogo-gif/Juegos-apps-claude/issues/359) Historia y momentos importantes: revisión | Claude | Opus | medio |
+| [#360](https://github.com/dbravogo-gif/Juegos-apps-claude/issues/360) Estudiar Everything Claude Code y proponer cambios a las reglas | Claude | Opus | medio |
+| [#361](https://github.com/dbravogo-gif/Juegos-apps-claude/issues/361) Auditoría de criaturas: estadísticas, ataques que aprenden, carencias de tipos y nombres de ataques mejorables | Codex | Codex | medio |
+| [#362](https://github.com/dbravogo-gif/Juegos-apps-claude/issues/362) Rodela: un escudo sólido y potente (propuesta en el laboratorio) | Codex | Codex | alto |
+| [#363](https://github.com/dbravogo-gif/Juegos-apps-claude/issues/363) Monteverde y Laurisilva: planteamiento nuevo (laboratorio) | Codex | Codex | alto |
+| [#364](https://github.com/dbravogo-gif/Juegos-apps-claude/issues/364) Electricidad, fuego, dormir y veneno: mejorar en el taller | Codex | Codex | alto |
+| [#365](https://github.com/dbravogo-gif/Juegos-apps-claude/issues/365) C5 · Animaciones aún no aprobadas que ya salen en el combate real: ¿dejarlas o quitarlas? | Autor | — | — |
+| [#366](https://github.com/dbravogo-gif/Juegos-apps-claude/issues/366) Fondos exclusivos de las legendarias: lista de lo que se necesita y previsualización | Codex | Codex | medio |
+| [#367](https://github.com/dbravogo-gif/Juegos-apps-claude/issues/367) Reliquias en 3D para los círculos de la cueva previa a la Liga | Codex | Codex | medio |
+| [#368](https://github.com/dbravogo-gif/Juegos-apps-claude/issues/368) Pruebas automáticas de interfaz y regresión | Codex | Codex | medio |
+| [#369](https://github.com/dbravogo-gif/Juegos-apps-claude/issues/369) Probar los retos con un amigo en redes reales (reconexión de 20 s) | Autor | — | — |
+| [#374](https://github.com/dbravogo-gif/Juegos-apps-claude/issues/374) Actualizar TAREAS-AUTOR con reparto, subidas y seis fósiles | Codex | Codex | medio |
+| [#375](https://github.com/dbravogo-gif/Juegos-apps-claude/issues/375) Enciclopedia de criaturas en el menú del juego | Codex | Codex | medio |
+| [#376](https://github.com/dbravogo-gif/Juegos-apps-claude/issues/376) Dos cajas de 225 huecos y aviso de captura coherente | Codex | Codex | medio |
+| Subir los seis fósiles para #357 | Autor | — | — |
 
 ## 1. Subir
 
@@ -31,7 +64,7 @@ Cada cosa, a su enlace, con el nombre que se indica.
 
 | Qué | Dónde | Nombre |
 | --- | --- | --- |
-| El .glb de Guayota (llegó solo la imagen) y la imagen de Euphoraz (llegó solo el .glb) | [meshy](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/criaturas/meshy) | «Pok44. Guayota», «Pok77. Euphoraz» |
+| 6 fósiles nuevos | [Subir archivos](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/criaturas/meshy) | Pok N. Nombre, imagen y GLB |
 | 14 sonidos cortos de ataque (la lista, en `ANIMACIONES-ATAQUE.md`) | [ataques](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/sonidos/ataques) | El de la lista |
 | Música de Pixabay, tal cual se descarga: combates normales, importantes y ciudades. Y **el enlace de Pixabay de la del gimnasio Eléctrico**, en el chat, para los créditos | `src/assets/musica/LEEME.md` | La carpeta de cada una |
 | Iniciales acercándose y oliendo la mano (la cría, forma 1 de cada una) | [personajes](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/personajes) | «Inicial agua oler», «Inicial roca oler»… |
@@ -148,22 +181,27 @@ Tú no haces nada aquí: es lo ya decidido que me toca construir.
   lineal). La Velocidad sube con un tope, para que no se dispare.
 - **Créditos de la música:** las cuatro de gimnasio son las que propuse (Afro percussion loop 2, Missing in wind,
   Intense Taiko War Drums y Deep Water Adventure).
-- **Lo siguiente, en orden:** Guayota (con su .glb), los fósiles (con tus archivos), la revisión de los tres ataques del laboratorio y el online con un amigo en 2 contra 2 (O5).
+- **Lo siguiente, en orden:** los seis fósiles nuevos, la revisión de los tres ataques del laboratorio y el online con un amigo en 2 contra 2 (O5).
 
 **Cerrado sin cambios:** Óscar es solo un protagonista elegible; Corralejo, Morro Jable y Los Gigantes siguen de
-pueblo; la caja de criaturas se queda como está; los números de Pokédex que cambié el 2026-12-11 valen; todo lo
+pueblo; los números de Pokédex que cambié el 2026-12-11 valen; todo lo
 que decidí por mí hasta hoy queda aprobado (reliquias, 2 contra 2 opcionales, «Sangre de drago», retos).
 
 ## 5. Meshy y criaturas
 
-**Todas las que faltan por generar** (47 formas, de 29 líneas), por isla y en el orden del plan: las 6 de
-Tenerife son el siguiente lote; después La Gomera (13), La Palma (14) y El Hierro (14). Imagen 2D y después
-Image to 3D (`prompts-meshy.md`); Gemini te las va diciendo de una en una, en este mismo orden, con
-`conceptos/criaturas/guia-gemini.txt`. Se suben como «PokN. Nombre» (imagen y .glb) a
-[meshy](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/criaturas/meshy).
-Coste: unos 25 créditos cada una: unos 150 el lote siguiente y unos 1.175 todas. Entre comillas, apodo
-provisional: el nombre lo pones tú. **Ojo:** las legendarias llevan aún los tipos viejos; valen los de la
-sección 4.
+**Ya recibidas e incluidas en el catálogo** en [#373](https://github.com/dbravogo-gif/Juegos-apps-claude/pull/373). No hay que volver a subirlas. La aparición en el mundo y los cambios de tipo se revisan aparte en #346 y #347.
+
+| Números | Nombres, en orden |
+|---|---|
+| Pok44 y 45 | Guayota y Griphroc |
+| Pok160–169 | Zoro, Zuri, Giralin, Girplex, Piñet, Pinelur, Orquidbral, Rodils, Rodilaos y Rodiltor |
+| Pok172–180 | Seedem, Tajínol, Rodandinh, Perez, Perzdra, Cryox, Waspum, Tunpal y Tunner |
+| Pok183–184 | Devish y Deftish |
+| Pok198 y 203 | Peyofion y Seacloudax |
+
+La imagen y el GLB de Euphoraz (Pok77) también están subidos. Pok170–171 y Pok181–182 siguen pendientes.
+
+**Faltan 22 formas en la lista de las islas**. Tenerife 5, La Gomera 3, La Palma 3 y El Hierro 11. Los seis fósiles se suben aparte. Para los tipos de las legendarias prevalecen las decisiones de la sección 4.
 
 **Se parece en estadísticas a:** el Pokémon del que copia las estadísticas (solo referencia interna), y entre
 paréntesis su fuerza, de Q1 a Q5. **Cómo es:** lo que dicen las estadísticas de su última forma, para que su
@@ -172,54 +210,38 @@ aspecto cuadre: una lenta y dura, tosca y pesada; una muy rápida y frágil, lig
 
 <!-- plan.py: criaturas por generar (no se edita a mano) -->
 
-**Tenerife** (6)
+**Tenerife** (5)
 
 | Pokédex | Criatura (formas) | Tipos | Dónde | Se parece en estadísticas a | Cómo es (la última forma) | Idea |
 | --- | --- | --- | --- | --- | --- | --- |
-| Pok44 | Guayota | Infernal/Mental | El Teide, por dentro (leyenda; al abrir el Sello) | Reshiram (Q5) | rápida (90), muy dura, mágica | [Tu lámina 1](conceptos/criaturas/lamina-1.jpg), abajo a la derecha. La leyenda infernal, del pueblo de la colada. encerrada dentro del teide, como guayota en el mito: por eso el teide está cerrado y retumba; se la encuentra al abrir el sello. |
 | Pok120 | «Hurón» | Veneno | Anaga | Stunky (Q2) | rápida (84), aguante medio, física | Hurón de la caza del conejo, que suelta mal olor; la 2.ª, grande y de cola esponjada. |
 | Pok133 | «Ánima de lava» | Espectral | Cueva del Viento (rara) | Spiritomb (Q4) | muy lenta (35), dura, mixta | Ánima atrapada en una lágrima de lava del tubo volcánico. |
 | Pok191–193 | Magmín → Lavtún → Teidrón | Infernal | Las Cañadas | Litwick → Lampent → Chandelure (Q4) | rápida (80), dura, mágica | [Tu lámina 1](conceptos/criaturas/lamina-1.jpg), en el centro |
 
-**La Gomera** (13)
+**La Gomera** (3)
 
 | Pokédex | Criatura (formas) | Tipos | Dónde | Se parece en estadísticas a | Cómo es (la última forma) | Idea |
 | --- | --- | --- | --- | --- | --- | --- |
 | Pok43 | «Leyenda verde» | Planta/Tierra | Garajonay, el jardín de las Hespérides (leyenda) | Dialga (Q5) | rápida (90), muy dura, mágica | La leyenda verde, del pueblo del Hoyo: escondida en la laurisilva de Garajonay, el jardín de las Hespérides de los antiguos; guarda frutos de oro y sangra savia de drago. |
-| Pok160–161 | «Coruja» (2) | Oscuridad → Oscuridad/Mental | Garajonay | Zorua → Zoroark (Q4) | muy rápida (105), aguante medio, mixta | Coruja (lechuza) que crea ilusiones; la 2.ª, gran lechuza de cara blanca como una máscara. |
-| Pok162–163 | Miralín → Reflexán | Mental | Roque de Agando | Elgyem → Beheeyem (Q4) | lenta (40), dura, mágica | [Tu lámina 2](conceptos/criaturas/lamina-2.jpg), abajo, la tercera |
-| Pok164–165 | Esporín → Micelord | Planta | Garajonay | Foongus → Amoonguss (Q3) | muy lenta (30), dura, mixta | [Tu lámina 2](conceptos/criaturas/lamina-2.jpg), abajo a la izquierda |
-| Pok166 | «Mantis» | Bicho/Mental | Valle Gran Rey | Sigilyph (Q4) | rápida (97), aguante medio, mágica | Mantis que reza y lee la mente. |
-| Pok167–169 | «Bucio» (3) | Común | Los Órganos (costa) | Whismur → Loudred → Exploud (Q4) | de celeridad media (68), dura, mixta | Bucio: caracola que retumba al soplar; la 2.ª, más grande; la 3.ª, enorme caracola que atruena. |
 | Pok170 | «Gara» | Mental | Alto de Garajonay (leyenda) | Cresselia (Q5) | rápida (85), muy dura, mixta | Inspirada en Gara, de la leyenda de Gara y Jonay: criatura de niebla y luna del alto de la isla. |
 | Pok171 | «Jonay» | Aire/Agua | Entre Tenerife y La Gomera (leyenda errante) | Latios (Q5) | muy rápida (110), dura, mágica | Inspirada en Jonay, el que cruzó el mar desde Tenerife: vuela entre las dos islas. |
 
-**La Palma** (14)
+**La Palma** (3)
 
 | Pokédex | Criatura (formas) | Tipos | Dónde | Se parece en estadísticas a | Cómo es (la última forma) | Idea |
 | --- | --- | --- | --- | --- | --- | --- |
-| Pok172–173 | «Flor de cumbre» (2) | Planta | La Caldera de Taburiente | Petilil → Lilligant (Q4) | rápida (90), aguante medio, mágica | Capullo de flor de cumbre; la 2.ª, bailarina de pétalos. |
-| Pok174 | «Pelotero» | Bicho/Tierra | La Caldera de Taburiente | Pinsir (Q4) | rápida (85), aguante medio, física | Escarabajo pelotero que empuja una bola de tierra más grande que él. |
-| Pok175–176 | «Bejeque» (2) | Planta → Planta/Roca | Garafía | Lileep → Cradily (Q4) | lenta (43), muy dura, mixta | Bejeque: roseta de hojas gordas pegada a la roca; la 2.ª, gran bejeque con hojas en abanico. |
-| Pok177 | «Carámbano» | Hielo | Roque de los Muchachos | Cryogonal (Q4) | muy rápida (105), dura, mágica | Carámbano: estalactita de hielo con ojos que cuelga de las rocas de la cumbre. |
-| Pok178 | «Saltamontes gigante» | Bicho/Lucha | Roque de los Muchachos | Heracross (Q4) | rápida (85), dura, física | Saltamontes gigante sin alas de las cumbres, que da patadas. |
-| Pok179–180 | «Tunera» (2) | Planta → Planta/Acero | Los Llanos y Tazacorte | Ferroseed → Ferrothorn (Q4) | muy lenta (20), muy dura, física | Tunera: palita de tunera con espinas de metal; la 2.ª, gran tunera que lanza espinas. |
 | Pok181–182 | «Cochinilla» (2) | Bicho | Los Llanos y Tazacorte | Dwebble → Crustle (Q3) | lenta (45), dura, física | Cochinilla de la tunera, blanca y algodonosa; la 2.ª, gran bicho de caparazón rojo carmín. Sustituye a Cangrix, descartado. |
-| Pok183–184 | «Diablillo» (2) | Infernal → Infernal/Oscuridad | Los Llanos y Tazacorte | Darumaka → Darmanitan (Q4) | rápida (95), aguante medio, física | Diablillo de fuegos artificiales, como el de las fiestas de Tijarafe; la 2.ª, gran diablo que escupe cohetes. |
 | Pok187 | «Guardián de las estrellas» | Acero/Mental | El observatorio del Roque (leyenda) | Cobalion (Q5) | muy rápida (108), muy dura, mixta | Guardián de las estrellas, en el observatorio del Roque. |
 
-**El Hierro** (14)
+**El Hierro** (11)
 
 | Pokédex | Criatura (formas) | Tipos | Dónde | Se parece en estadísticas a | Cómo es (la última forma) | Idea |
 | --- | --- | --- | --- | --- | --- | --- |
-| Pok45 | «Leyenda de roca» | Roca/Aire | El risco de Tibataje (leyenda) | Zekrom (Q5) | rápida (90), muy dura, física | La leyenda de roca, del pueblo del Risco: de basalto y viento, escondida en el risco de Tibataje, en la isla que ocultaron las ancestrales. |
 | Pok188–190 | Sanbor → Borondis → Atlantea | Agua → Agua/Ancestral | Orchilla (llegada) (rara) | Deino → Zweilous → Hydreigon (Q5) | rápida (98), dura, mágica | [Tu lámina 2](conceptos/criaturas/lamina-2.jpg), en el centro |
 | Pok194 | «Curandera» | Común | El Garoé | Audino (Q3) | lenta (50), dura, mixta | Curandera: criatura redonda cubierta de hierbas medicinales que cura a las demás. |
 | Pok195–197 | Guanchín → Menceyor → Achamán | Infernal → Infernal/Ancestral | La Cumbre (camino de la Bajada) | Bagon → Shelgon → Salamence (Q5) | muy rápida (100), dura, física | [Tu lámina 2](conceptos/criaturas/lamina-2.jpg), arriba en el centro |
-| Pok198 | «Tostador de gofio» | Infernal/Tierra | La Cumbre (camino de la Bajada) | Torkoal (Q3) | muy lenta (20), dura, mixta | Tostador de gofio: criatura horno de barro que tuesta el grano en la tripa. |
 | Pok199–201 | «Lagarto gigante» (3) | Ancestral → Ancestral/Tierra | Frontera (opcional) (rara) | Gible → Gabite → Garchomp (Q5) | muy rápida (102), muy dura, física | Lagarto gigante, que se creía extinto: cría de escamas grises; la 2.ª, con cresta; la 3.ª, enorme y antiguo, casi legendario. |
 | Pok202 | «Guardián del Tagoro» | Infernal/Agua | El volcán bajo el mar de La Restinga (leyenda) | Regirock (Q5) | lenta (50), muy dura, física | Guardián del volcán que nació bajo el mar de La Restinga. |
-| Pok203 | «Guardiana del mar de nubes» | Espectral/Ancestral | El mar de nubes (leyenda) | Giratina (Q5) | rápida (90), muy dura, mixta | La que guarda el mar de nubes que escondió El Hierro. |
 
 <!-- plan.py: fin de la lista -->
 
