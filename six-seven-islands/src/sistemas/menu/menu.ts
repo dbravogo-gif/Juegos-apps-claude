@@ -15,6 +15,7 @@
 // para no comprar sin querer al venir pulsando E desde el diálogo. Todo con el teclado: flechas
 // para elegir, A (o E, Enter, Espacio) para confirmar y X (o Z, Esc) para volver.
 
+import { GuiaCriaturas } from './guia-criaturas';
 import { crearCriatura, curarDelTodo, nombreDe, objetoUtil, puedeAprenderTecnica, usarObjeto } from '../../core/criatura';
 import { transformarCriatura } from '../../core/combate';
 import { calcularEstadisticas, vidaMaxima } from '../../core/estadisticas';
@@ -53,6 +54,8 @@ import { EFECTOS_CANDIDATOS, candidatos } from '../sonido/efectos-grabados';
 type Pantalla =
   | 'cerrado'
   | 'principal'
+  | 'guia'
+  | 'guia-3d'
   | 'equipo'
   | 'criatura'
   | 'datos'
@@ -341,6 +344,7 @@ export class Menu implements Subsistema {
    * enseñan a ella en vez de una del equipo. `cajaIndice`, su sitio en la caja.
    */
   private muestra: Criatura | null = null;
+  private guia!: GuiaCriaturas;
   private cajaIndice = 0;
   /** «Quitar mis cambios de alturas» pide una segunda A: así no se borran por un despiste. */
   private borrarAlturas = false;
@@ -529,8 +533,9 @@ export class Menu implements Subsistema {
     this.area.rows = p === 'mote' ? 1 : p === 'dev-alturas-copiar' ? Math.min(14, textoCambios(cambiosAltura()).split('\n').length) : 2;
     this.nota.textContent = '';
     // La vitrina 3D (subsistema «estudio»): junto a la ficha de Datos y, con →, a pantalla completa.
-    this.raiz.classList.toggle('en-vitrina', p === 'vitrina' || p === 'dev-alturas');
+    this.raiz.classList.toggle('en-vitrina', p === 'vitrina' || p === 'guia-3d' || p === 'dev-alturas');
     // El mapa usa todo el panel de la izquierda: con el ancho máximo del detalle se cortaba (probador, 2026-12-09).
+    this.raiz.classList.toggle('en-guia', p === 'guia');
     this.raiz.classList.toggle('en-mapa', p === 'mapa');
     // La caja usa todo el ancho: su pantalla lleva el equipo, las cajas y la ficha.
     this.raiz.classList.toggle('en-caja', p === 'caja-refugio');
@@ -538,6 +543,8 @@ export class Menu implements Subsistema {
     const enEstudio = this.vista();
     if (p !== 'desarrollador') this.borrarAlturas = false;
     if (p === 'dev-alturas') this.ctx.eventos.emit('estudio:alturas', { especie: this.especieAlturas() });
+    else if (p === 'guia-3d' && this.guia.actual)
+      this.ctx.eventos.emit('estudio:mostrar', { especie: this.guia.actual.id, modo: 'grande', brillante: false });
     else if ((p === 'datos' || p === 'vitrina') && enEstudio)
       this.ctx.eventos.emit('estudio:mostrar', { especie: enEstudio.especie, modo: p === 'datos' ? 'ficha' : 'grande', brillante: Boolean(enEstudio.brillante) });
     else this.ctx.eventos.emit('estudio:cerrar', {});
@@ -563,6 +570,11 @@ export class Menu implements Subsistema {
               this.abrir('mochila');
             },
           },
+          { texto: 'Guía insular', detalle: 'Consulta las criaturas obtenidas, sus evoluciones y su modelo en 3D.', activa: true,
+            elegir: () => {
+              this.guia = new GuiaCriaturas(this.partida.registrarCapturadas());
+              this.abrir('guia');
+            } },
           { texto: 'Medallero', detalle: `${ganadas} de ${MEDALLAS.length} pintaderas. Se gana una en el gimnasio de cada isla.`, activa: true, elegir: () => this.abrir('medallero') },
           { texto: 'Mapa', detalle: `${this.partida.datos.nombre}, con tu posición.`, activa: true, elegir: () => this.abrir('mapa') },
           { texto: 'En línea', detalle: this.detalleRed(), activa: true, elegir: () => this.abrir('enlinea') },
@@ -1059,6 +1071,11 @@ export class Menu implements Subsistema {
         this.area.focus();
         this.area.select();
         this.nota.textContent = 'Pulsa Intro para copiar el código y guárdalo en una nota: con él recuperas la partida en otro navegador. Esc, para salir sin copiar.';
+        break;
+      case 'guia':
+      case 'guia-3d':
+        this.titulo.textContent = 'Guía insular';
+        this.opciones = [];
         break;
       case 'caja-refugio':
         // Toda la pantalla es la rejilla (dibujarCaja); las teclas, en teclasCaja.
@@ -1594,6 +1611,12 @@ export class Menu implements Subsistema {
         hijos.push(this.resumen());
         if (o?.detalle) hijos.push(el('p', 'menu-ayuda', o.detalle));
         break;
+      case 'guia':
+        hijos.push(this.guia.dibujar());
+        break;
+      case 'guia-3d':
+        hijos.push(el('h2', 'menu-encabezado', this.guia.actual?.nombre ?? ''));
+        break;
       case 'criatura':
         if (o?.detalle) hijos.push(el('p', 'menu-ayuda', o.detalle));
         break;
@@ -1984,6 +2007,22 @@ export class Menu implements Subsistema {
     if (this.espera > 0) {
       this.espera--;
       confirmar = false;
+    }
+    if (this.pantalla === 'guia' || this.pantalla === 'guia-3d') {
+      const modelo = this.pantalla === 'guia-3d';
+      if (cancelar) {
+        this.ctx.eventos.emit('sonido:tocar', { nombre: 'atras' });
+        this.abrir(modelo ? 'guia' : 'principal');
+      } else if (confirmar) {
+        if (modelo) this.ctx.eventos.emit('estudio:pose', {});
+        else if (this.guia.enFiltro) { this.guia.enFiltro = false; this.pintar(); }
+        else if (this.guia.actual) this.abrir('guia-3d');
+      } else if (dir && !modelo) {
+        this.guia.mover(dir);
+        this.ctx.eventos.emit('sonido:tocar', { nombre: 'seleccion' });
+        this.pintar();
+      }
+      return;
     }
     // En el medidor de alturas, las flechas son suyas: ← → otra criatura, ↑ ↓ su altura; A, a combatir.
     if (this.pantalla === 'dev-alturas') {
