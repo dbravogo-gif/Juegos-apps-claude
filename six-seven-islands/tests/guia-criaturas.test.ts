@@ -28,3 +28,12 @@ it('alcanza todas las páginas y conserva los números oficiales', () => {
   expect(g.indice).toBe(0);
   expect(catalogo.find(e => e.pok === 44)?.nombre).toBe('Guayota');
 });
+
+it('abre los filtros desde la primera fila de la segunda página', () => {
+  const g = new GuiaCriaturas(new Set());
+  g.indice = 24;
+  g.mover('n');
+  expect(g.enFiltro).toBe(true);
+  g.mover('s');
+  expect(g.indice).toBe(24);
+});

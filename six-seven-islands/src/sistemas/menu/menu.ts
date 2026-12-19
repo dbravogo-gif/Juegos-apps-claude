@@ -1609,13 +1609,13 @@ export class Menu implements Subsistema {
     switch (this.pantalla) {
       case 'principal':
         hijos.push(this.resumen());
+        if (o?.detalle) hijos.push(el('p', 'menu-ayuda', o.detalle));
         break;
       case 'guia':
         hijos.push(this.guia.dibujar());
         break;
       case 'guia-3d':
         hijos.push(el('h2', 'menu-encabezado', this.guia.actual?.nombre ?? ''));
-        if (o?.detalle) hijos.push(el('p', 'menu-ayuda', o.detalle));
         break;
       case 'criatura':
         if (o?.detalle) hijos.push(el('p', 'menu-ayuda', o.detalle));

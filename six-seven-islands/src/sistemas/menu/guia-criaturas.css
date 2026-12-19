@@ -1,9 +1,9 @@
-.menu-juego.en-guia {grid-template-columns:1fr;background:radial-gradient(ellipse at 15% 0%,#254551f7,#0d192afa 75%)}
+.menu-juego.estilo-pausa.en-guia {grid-template-columns:1fr;background:radial-gradient(ellipse at 15% 0%,#254551f7,#0d192afa 75%)}
 .en-guia .menu-columna {display:none}
 .menu-juego.en-guia .menu-detalle {padding:2vh 3vw;width:100%;max-width:1280px;justify-self:center}
 .guia-panel {font-size:clamp(12px,min(2.2vh,1.55vw),19px);color:#eaf9f7}
 .guia-cab,.guia-retrato,.guia-fila {display:flex;align-items:center;gap:1em}
-.guia-cab {justify-content:space-between;margin-bottom:1em}
+.guia-cab {justify-content:flex-start;margin-bottom:1em}
 .guia-titulo,.guia-nombre {font-weight:850;font-size:1.75em;letter-spacing:-.03em}
 .guia-cuenta,.guia-filtro {color:#81f1dc;font-weight:750}
 .guia-cuerpo {display:grid;grid-template-columns:1.26fr 1fr;gap:2vw;align-items:stretch}

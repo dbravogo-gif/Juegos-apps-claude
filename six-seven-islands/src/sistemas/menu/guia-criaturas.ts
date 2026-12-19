@@ -56,7 +56,7 @@ export class GuiaCriaturas {
       return;
     }
     const n = this.lista.length;
-    if (dir === 'n' && this.indice < columnas) this.enFiltro = true;
+    if (dir === 'n' && this.indice % pagina < columnas) this.enFiltro = true;
     else if (dir === 'n') this.indice -= columnas;
     else if (dir === 's') this.indice = Math.min(n - 1, this.indice + columnas);
     else this.indice = (this.indice + n + (dir === 'e' ? 1 : -1)) % n;
