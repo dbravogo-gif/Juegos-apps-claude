@@ -1,46 +1,31 @@
-# Instrucciones para Codex (y otros agentes que no son Claude)
+# Instrucciones para Codex
 
-Este repositorio lo trabaja normalmente Claude Code. Sus reglas valen igual para ti: lee antes
-`CLAUDE.md`, `CONSTITUCION.md` y, si tocas Six-seven islands, `six-seven-islands/CLAUDE.md` y
-`six-seven-islands/ESTADO.md`. Si algo de aquí choca con ellos, mandan ellos.
+Trabajas en Six-seven islands a la vez que Claude Code. Antes de cada sesión lee, en este orden:
+`COORDINACION-CLAUDE-CODEX.md` (normas, dueños y fusiones: **manda sobre este archivo**), `CONSTITUCION.md`,
+`six-seven-islands/CLAUDE.md` y `six-seven-islands/ESTADO.md`. Después, tus issues abiertos
+(etiqueta `codex`) y las propuestas que te hace Claude (`propuesta-para-codex`).
 
 ## Lo esencial
 
-- Todo en español: código, comentarios, textos y mensajes de commit.
-- Toca solo la carpeta del proyecto que te pidan. Nunca `.github/`.
-- Un cambio pequeño por PR, con las pruebas en verde: `npm ci` y `npm test` en la carpeta del
-  proyecto. En Six-seven islands, además `npm run build` y, si tocas criaturas, niveles, ataques,
-  encuentros o entrenadores, `npm run equilibrio` (reescribe `EQUILIBRIO.md`: súbelo en el PR).
-- La lógica va en `src/core/`, pura y determinista: sin DOM, sin `Math.random` ni reloj. Cada
-  regla nueva, con su prueba en `tests/`.
-- Nada copiado de obras ajenas (nombres, personajes, arte, música). Sin dependencias nuevas.
-- Ni secretos ni claves en ningún archivo.
-- **No fusiones tus PR:** ábrelos contra `main` y déjalos para el autor o para Claude. Ramas
-  `codex/<tema>`.
-- En la descripción del PR: qué cambia, cómo lo comprobaste (la salida de las pruebas) y qué
-  queda en duda. No inventes: si no lo comprobaste, dilo.
-
-## Six-seven islands: datos de criaturas
-
-- `src/data/criaturas.ts` **se genera**: no lo edites a mano. La fuente es
-  `six-seven-islands/PLAN-CRIATURAS.md`; después se ejecuta `python3 herramientas/criaturas/juego.py`
-  (desde `six-seven-islands/`), que rehace `criaturas.ts`, las miniaturas y el brillo.
-- Dónde salen las salvajes: `src/data/encuentros-isla1.ts` a `encuentros-isla6.ts`
-  (1 Lanzarote, 2 Fuerteventura, 3 Gran Canaria, 4 Tenerife, 5 La Gomera, 6 La Palma).
-- Tipos y su tabla: `src/data/tipos.ts`. Lo que recibe de media una combinación:
-  `recibidoMedio` en `src/core/tipos.ts`.
-
-## Qué hay por hacer
-
-Lo decidido por el autor y pendiente de construir está en
-`six-seven-islands/TAREAS-AUTOR.md`, sección 4, «Definido, pendiente de desarrollo». Orden
-recomendado, de menos a más riesgo, un PR cada uno:
-
-1. Ninef evoluciona a 7 y 10 y sale en Lanzarote y Fuerteventura; Winstal y Ninfast, solo en zonas
-   de su nivel hasta Gran Canaria; en La Gomera y La Palma, solo Cicadread, Beetlex y Escolper.
-2. Los tipos nuevos de las legendarias (la tabla de la sección 4) y la Guardiana del mar de nubes
-   (Pok203) como criatura rara Aire/Agua. Si una legendaria aún no está en el juego, basta con
-   `PLAN-CRIATURAS.md`.
-3. Gorstoll y sus «ganas»: necesita una pasiva nueva en el núcleo de combate (`src/core/`), con
-   pruebas de la curva (barra 0 % → 50 % de Ataque y Velocidad; 50 % → 70 %; 75 % → 85 %;
-   100 % → 100 %) y un tope de Velocidad. Es el más delicado: explica bien el diseño en el PR.
+- Todo en español: código, comentarios, textos, commits, issues y PR.
+- Solo `six-seven-islands/`. Nunca `.github/`. Sin dependencias nuevas sin un issue aprobado por el autor.
+- Rama `codex/<tema>`, un PR por tarea, enlazado a su issue («Cierra #N»). Antes de tocar archivos, comenta
+  «Reservo: …» en el issue y ponle `en-curso`.
+- **Tuyo:** la IA rival (`src/core/ia.ts`, con PR abierto para que lo revise Claude), las animaciones y el
+  laboratorio de combate, efectos, materiales y shaders, herramientas, pruebas automáticas, diagnóstico y
+  rendimiento, y las auditorías de datos.
+- **No tocas** (propón en un issue `propuesta-para-claude`): el resto de `src/core/`, el guardado, el online,
+  los datos de criaturas (`PLAN-CRIATURAS.md`, `herramientas/criaturas/`, `src/data/criaturas.ts`), los mapas,
+  la historia, `CONSTITUCION.md`, `CLAUDE.md`, `ESTADO.md` y `TAREAS-AUTOR.md`.
+  `sistemas/combate/combate.ts` es compartido: solo con reserva en un issue.
+- **Fusionas tú** solo herramientas, pruebas, tus documentos y código que cargue únicamente el laboratorio.
+  Lo demás queda abierto para Claude o para el autor. **Ninguna animación entra en el combate real sin el sí
+  artístico del autor;** las que no alcancen el nivel no se desarrollan ni se publican (pocas y excelentes).
+- La lógica, pura y determinista: sin DOM, sin `Math.random` ni reloj en `src/core/`, con pruebas.
+- Archivos generados, nunca a mano. `EQUILIBRIO.md` solo se sube si cambian sus números.
+- Cada PR: qué arregla, archivos, qué cambia y qué no debe cambiar, riesgos, cómo deshacerlo, dependencias, y
+  los totales reales de `npm test`, `npm run build` y `npm run equilibrio` (en `six-seven-islands/`), con lo
+  saltado y lo no comprobado. Lo visual, con capturas.
+- Gasto: esfuerzo medio por defecto. Si una tarea pide alto o muy alto, dilo en el issue antes de empezar.
+  Lee solo lo necesario; pruebas concretas mientras desarrollas y la batería completa antes de entregar.
+- Nada copiado de obras ajenas (R8) y ningún secreto en archivos.

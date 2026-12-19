@@ -1,6 +1,6 @@
 # Estado
 
-Actualizado: 2026-12-16. Solo el presente; el historial está en git. Máximo 40 líneas.
+Actualizado: 2026-12-19. Solo el presente; el historial está en git. Máximo 40 líneas.
 
 **Modo de gasto vigente: normal.**
 
@@ -28,12 +28,12 @@ por turnos. Solo ordenador y teclado (2026-11-08). Meshy aprobado para el arte. 
 
 ## Siguiente paso
 
-1. Hechas: de Lanzarote a La Palma, el Teide y la Liga. Meshy: 564 de 1000 créditos. Tareas por modelo: `REPARTO-MODELOS.md`.
+1. Hechas: de Lanzarote a La Palma, el Teide y la Liga. Meshy: 564 de 1000 créditos. Codex trabaja a la vez: `COORDINACION-CLAUDE-CODEX.md`.
 2. Del 2026-12-15 y 16: hechos Guayota, los ataques especiales, O2 y O3 del online, los objetos clave, los 2 contra 2
    sin red y las reliquias. Decidido y por hacer: El Hierro épica, tipos de leyendas, bichos y Gorstoll
    (`six-seven-islands/TAREAS-AUTOR.md`, sección 4).
-3. Al volver los tokens (2026-12-21): revisar los PR de Codex (el autor lo usa con `AGENTS.md`) y estudiar el
-   repositorio Everything Claude Code para proponer cambios a la constitución y a las reglas (autor, 2026-12-16).
+3. Auditoría de Codex hecha (`six-seven-islands/AUDITORIA-CODEX.md`): se conserva todo. Las tareas, en issues de
+   GitHub. Pendiente: estudiar Everything Claude Code (autor, 2026-12-16).
 
 ## Pendiente del autor
 
