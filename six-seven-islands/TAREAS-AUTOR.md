@@ -9,9 +9,11 @@ falle o no te guste.
 
 ## Primero: lo que más ayuda, por orden
 
-0. **Desde el 2026-12-19, tus decisiones también están en GitHub** ([issues `autor`](https://github.com/dbravogo-gif/Juegos-apps-claude/issues?q=is%3Aopen+label%3Aautor)).
-   Las tres primeras: los tipos de las 24 criaturas que subiste el 18 (#345; hasta entonces no se integran),
-   si quitas del combate las animaciones aún no aprobadas (#365) y probar los retos con un amigo cortando el wifi (#369).
+0. **Los fósiles nuevos (6 conceptos):** cuando quieras, sube imágenes y `.glb` a
+   https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/criaturas/meshy
+   y dime el tipo de cada uno en el chat; yo les doy número y los meto. Las 24 criaturas del 18 ya están en el
+   juego con el tipo del plan: si alguno no te gusta al verlo, me lo dices y lo cambio (no hay que decidir nada antes).
+   Los issues de GitHub son para Codex y para mí, no te tocan.
 1. **Subir el .glb de Guayota** («Pok44. Guayota»): sin él no sale en su cámara del Teide. Enlace en la sección 1.
 2. **Tus 4 fósiles** (8 formas: uno sin evolución, dos con una y uno con dos), como las demás criaturas
    (`Pok N. Nombre`, imagen o .glb) en la carpeta [meshy](https://github.com/dbravogo-gif/Juegos-apps-claude/upload/main/six-seven-islands/conceptos/criaturas/meshy),
